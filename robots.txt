@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /posts/
+Sitemap: https://protennis-player.github.io/sitemap.xml
