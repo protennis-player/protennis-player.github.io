@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Facebook Page Post Graph API Reference · Tennis Unified Library</title>
+<meta name="description" content="Archived technical reference for Page post objects, fields, expiration, and Reels coverage limitations.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css"></head><body>
+<header class="site-top"><a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a><nav class="site-nav" aria-label="Sections"><a href="../../index.html">Tennis Research</a><a href="../taichi-volley.html">Featured Article</a><a class="active" href="../manus-artifacts.html">Manus Archive</a><a href="../../index.html#draft-calendar">Draft Calendar</a></nav><div class="site-right">Tennis Unified Library</div></header>
+<main class="wrap"><div class="breadcrumb"><a href="../../index.html">Tennis Research</a> / <a href="../manus-artifacts.html">Manus Archive</a> / Facebook Page Post Graph API Reference</div>
+<header class="post-head"><div class="eyebrow">Archived Manus Artifact</div><h1>Facebook Page Post Graph API Reference</h1><p class="muted">Archived technical reference for Page post objects, fields, expiration, and Reels coverage limitations.</p></header>
+<div class="notice"><strong>Archive note:</strong> This page is a web rendering of an uploaded source artifact. It contains no PDF attachment and no publishing credentials.</div>
+<article class="artifact-document"><pre>On This Page
+
+Graph API Version
+
+A Post that has been published or is scheduled to be published on a Facebook Page. 
+
+The 
+    
+    
+    source
+
+field will not be returned for Page-owned videos unless the User making the request is an admin of the owning Page.
+
+  * If a Post has expired, you will no longer be able to view the content using the Graph API.
+  * This endpoint does not return Reels. To get a list of Reels published to your Page, use the Page VideoReels edge. See Reels Publishing API: Get a List of Reels for more information.
+
+NameDescriptionPage Public Content AccessThis feature permission may be required.
+    
+    
+    GET /v27.0/{page-id}_{post-id}/ HTTP/1.1
+    Host: graph.facebook.com
+
+FieldDescription
+    
+    
+    id
+
+token with structure: Post ID
+
+The post ID
+    
+    
+    actions
+
+list
+
+Action links
+    
+    
+    admin_creator
+
+BusinessUser|User|Application
+
+The admin creator of a Page Post. Only available if there exists more than one admin for the page.
+    
+    
+    allowed_advertising_objectives
+
+list&lt;string&gt;
+
+Objectives under which this post can be advertised
+    
+    
+    application
+
+Information about the app this post was published by.
+    
+    
+    backdated_time
+
+datetime
+
+The backdated time for backdate post. For regular post, this field will be set to null.
+    
+    
+    call_to_action
+
+struct with keys: type, value
+
+The call to action type used in any Page posts for mobile app engagement ads.
+    
+    
+    can_reply_privately
+
+bool
+
+Whether the page viewer can send a private reply to this post
+    
+    
+    child_attachments
+
+list
+
+Sub-shares of a multi-link share post
+    
+    
+    comments_mirroring_domain
+
+string
+
+If comments are being mirrored to an external site, this function returns the domain of that external site.
+    
+    
+    coordinates
+
+struct with keys: checkin_id, author_uid, page_id, target_id, target_href, coords, tagged_uids, timestamp, message, target_type
+
+An array of information about the attachment to the post
+    
+    
+    created_time
+
+datetime
+
+The time the post was published, expressed as UNIX timestamp
+
+If this Post has a place, the event associated with the place
+    
+    
+    expanded_height
+
+unsigned int32
+
+An array of information about the attachment to the post
+    
+    
+    expanded_width
+
+unsigned int32
+
+An array of information about the attachment to the post
+    
+    
+    feed_targeting
+
+struct with keys: country, cities, regions, genders, age_min, age_max, education_statuses, college_years, relationship_statuses, interests, interested_in, user_adclusters, locales, countries, geo_locations, work_positions, work_employers, education_majors, education_schools, family_statuses, life_events, industries, politics, ethnic_affinity, generation, fan_of, relevant_until_ts
+
+Object that controls Feed targeting for this post. Anyone in these groups will be more likely to see this post, others will be less likely, but may still see it anyway. Any of the targeting fields shown here can be used, none are required (applies to Pages only).
+    
+    
+    from
+
+User|Page
+
+The ID of the user, page, group, or event that published the post
+    
+    
+    full_picture
+
+string
+
+Full size picture from attachment
+    
+    
+    height
+
+unsigned int32
+
+An array of information about the attachment to the post
+    
+    
+    icon
+
+string
+
+A link to an icon representing the type of this post.
+    
+    
+    is_app_share
+
+bool
+
+Whether or not the post references an app
+    
+    
+    is_eligible_for_promotion
+
+bool
+
+Whether the post is eligible for promotion.
+    
+    
+    is_expired
+
+bool
+
+Whether the post has expiration time that has passed
+    
+    
+    is_hidden
+
+bool
+
+Whether a post has been set to hidden
+    
+    
+    is_inline_created
+
+bool
+
+Returns True if the post was created inline when creating ads.
+    
+    
+    is_popular
+
+bool
+
+Whether the post is currently popular. Based on whether the total actions as a percentage of reach exceeds a certain threshold
+    
+    
+    is_published
+
+bool
+
+Indicates whether a scheduled post was published (applies to scheduled Page Post only, for users post and instanlty published posts this value is always true)
+    
+    
+    is_spherical
+
+bool
+
+Whether the post is a spherical video post
+    
+    
+    message
+
+string
+
+The message written in the post
+    
+    
+    message_tags
+
+list
+
+Profiles tagged in message. This is an object with a unique key for each tag in the message
+    
+    
+    multi_share_end_card
+
+bool
+
+Whether display the end card for a multi-link share post
+    
+    
+    multi_share_optimized
+
+bool
+
+Whether automatically select the order of the links in multi-link share post when used in an ad
+    
+    
+    parent_id
+
+token with structure: Post ID
+
+The ID of a parent post for this post, if it exists. For example, if this story is a &#x27;Your Page was mentioned in a post&#x27; story, the parent_id will be the original post where the mention happened
+    
+    
+    permalink_url
+
+uri
+
+The permanent static URL to the post on www.facebook.com. Example: https://www.facebook.com/FacebookforDevelopers/posts/10153449196353553
+    
+    
+    place
+
+ID of the place associated with the post
+    
+    
+    privacy
+
+The privacy settings for a post
+
+token with structure: Post ID
+
+ID of post to use for promotion for stories that cannot be promoted directly
+    
+    
+    properties
+
+list
+
+A list of properties for any attached video, for example, the length of the video.
+    
+    
+    scheduled_publish_time
+
+float
+
+UNIX timestamp of the scheduled publish time for the post
+    
+    
+    shares
+
+struct with keys: count
+
+Number of times the post has been shared
+    
+    
+    status_type
+
+string
+
+Description of the type of a status update.
+    
+    
+    story
+
+string
+
+Text of stories not intentionally generated by users, such as those generated when two users become friends. You must have the &quot;Include recent activity stories&quot; migration enabled in your app to retrieve this field
+    
+    
+    story_tags
+
+list
+
+The list of tags in the post description
+    
+    
+    subscribed
+
+bool
+
+Whether user is subscribed to the post
+
+The profile this was posted on if different from the author
+    
+    
+    targeting
+
+struct with keys: country, cities, regions, zips, genders, college_networks, work_networks, age_min, age_max, education_statuses, college_years, college_majors, political_views, relationship_statuses, interests, keywords, interested_in, user_clusters, user_clusters2, user_clusters3, user_adclusters, excluded_user_adclusters, custom_audiences, excluded_custom_audiences, locales, radius, connections, excluded_connections, friends_of_connections, countries, excluded_user_clusters, adgroup_id, user_event, qrt_versions, page_types, user_os, user_device, action_spec, action_spec_friend, action_spec_excluded, geo_locations, excluded_geo_locations, targeted_entities, conjunctive_user_adclusters, wireless_carrier, site_category, work_positions, work_employers, education_majors, education_schools, family_statuses, life_events, behaviors, travel_status, industries, politics, markets, income, net_worth, home_type, home_ownership, home_value, ethnic_affinity, generation, household_composition, moms, office_type, interest_clusters_expansion, dynamic_audience_ids, product_audience_specs, excluded_product_audience_specs, exclusions, flexible_spec, engagement_specs, excluded_engagement_specs
+
+Object that limited the audience for this content. Anyone not in these demographics will not be able to view this content. This will not override any Page-level demographic restrictions that may be in place.
+    
+    
+    timeline_visibility
+
+string
+
+Timeline visibility information of the post
+    
+    
+    updated_time
+
+datetime
+
+The time the post was last updated, which occurs when a user comments on the post.
+    
+    
+    via
+
+User|Page
+
+ID of the user or Page the post was shared from
+    
+    
+    width
+
+unsigned int32
+
+An array of information about the attachment to the post
+
+EdgeDescription
+
+Edge&lt;StoryAttachment&gt;
+
+Any attachments that are associated with the story
+
+Edge&lt;Comment&gt;
+
+Comments made on this
+
+Edge&lt;RTBDynamicPost&gt;
+
+All dynamic ad creatives
+
+Edge&lt;InsightsResult&gt;
+
+Insights for this post (only for Pages).
+
+Edge&lt;Profile&gt;
+
+People who like this
+
+Edge&lt;Profile&gt;
+
+People who reacted on this
+
+Edge&lt;Post&gt;
+
+Shared posts
+
+Edge&lt;Page&gt;
+
+An array sponsor pages tagged in the post
+
+Edge&lt;Profile&gt;
+
+Profiles mentioned or targeted in this post.
+
+ErrorDescription100Invalid parameter200Permissions error190Invalid OAuth 2.0 Access Token80001There have been too many calls to this Page account. Wait a bit and try again. For more info, please refer to https://developers.facebook.com/docs/graph-api/overview/rate-limiting.368The action attempted has been deemed abusive or is otherwise disallowed459The session is invalid because the user has been checkpointed2500Error parsing graph query283That action requires the extended permission pages_read_engagement and/or pages_read_user_content and/or pages_manage_ads and/or pages_manage_metadata3001Invalid query
+
+You can update a PagePost by making a POST request to 
+
+### Example
+
+If you want to learn how to use the Graph API, read our Using Graph API guide.
+
+### Parameters
+
+### Return Type
+
+### Error Codes
+    
+    
+    /{page_post_id}
+
+.
+    
+    
+    POST /v27.0/{page-id}_{post-id}/ HTTP/1.1
+    Host: graph.facebook.com
+    
+    message=This+is+a+test+value
+
+ParameterDescription
+    
+    
+    attached_media
+
+list&lt;Object&gt;
+
+attached_media
+    
+    
+    backdated_time
+
+datetime
+
+backdated_time
+    
+    
+    backdated_time_granularity
+
+enum{year, month, day, hour, min, none}
+
+Default value: 
+    
+    
+    none
+
+backdated_time_granularity
+    
+    
+    composer_session_id
+
+string
+
+composer_session_id
+    
+    
+    direct_share_status
+
+int64
+
+direct_share_status
+    
+    
+    explicitly_added_mentionee_ids
+
+list&lt;int64&gt;
+
+explicitly_added_mentionee_ids
+    
+    
+    feed_story_visibility
+
+enum{hidden, visible}
+
+feed_story_visibility
+    
+    
+    is_ai_generated
+
+boolean
+
+is_ai_generated
+    
+    
+    is_approved
+
+boolean
+
+is_approved
+    
+    
+    is_explicit_location
+
+boolean
+
+is_explicit_location
+    
+    
+    is_hidden
+
+boolean
+
+is_hidden
+    
+    
+    is_pinned
+
+boolean
+
+is_pinned
+    
+    
+    is_published
+
+boolean
+
+is_published
+    
+    
+    message
+
+UTF-8 string
+
+message
+
+Supports Emoji
+    
+    
+    og_action_type_id
+
+numeric string or integer
+
+og_action_type_id
+    
+    
+    og_hide_object_attachment
+
+boolean
+
+og_hide_object_attachment
+    
+    
+    og_icon_id
+
+numeric string or integer
+
+og_icon_id
+    
+    
+    og_object_id
+
+OG object ID or URL string
+
+og_object_id
+    
+    
+    og_phrase
+
+string
+
+og_phrase
+    
+    
+    og_set_profile_badge
+
+boolean
+
+og_set_profile_badge
+    
+    
+    og_suggestion_mechanism
+
+string
+
+og_suggestion_mechanism
+    
+    
+    place
+
+place tag
+
+place
+    
+    
+    privacy
+
+Privacy Parameter
+
+privacy
+    
+    
+    product_item
+
+Object
+
+product_item
+
+Supports Emoji
+    
+    
+    scheduled_publish_time
+
+int64
+
+scheduled_publish_time
+    
+    
+    should_sync_product_edit
+
+boolean
+
+should_sync_product_edit
+    
+    
+    source_type
+
+string
+
+source_type
+    
+    
+    sponsor_id
+
+numeric string or integer
+
+sponsor_id
+    
+    
+    sponsor_relationship
+
+int64
+
+sponsor_relationship
+    
+    
+    tags
+
+list&lt;int&gt;
+
+tags
+    
+    
+    text_format_preset_id
+
+numeric string or integer
+
+text_format_preset_id
+    
+    
+    timeline_visibility
+
+enum{hidden, normal, forced_allow}
+
+timeline_visibility
+    
+    
+    tracking
+
+JSON-encoded string
+
+tracking
+
+This endpoint supports read-after-write and will read the node to which you POSTed.
+
+Struct {}
+    
+    
+    success
+
+: bool, ErrorDescription200Permissions error100Invalid parameter210User not visible368The action attempted has been deemed abusive or is otherwise disallowed190Invalid OAuth 2.0 Access Token104Incorrect signature80001There have been too many calls to this Page account. Wait a bit and try again. For more info, please refer to https://developers.facebook.com/docs/graph-api/overview/rate-limiting.
+
+Only select developers can perform this operation using the API. You can use the Business Manager to delete posts.
+
+You can delete a PagePost by making a DELETE request to 
+
+### Example
+
+If you want to learn how to use the Graph API, read our Using Graph API guide.
+
+### Parameters
+
+This endpoint doesn&#x27;t have any parameters.
+
+### Return Type
+
+### Error Codes
+    
+    
+    /{page_post_id}
+
+.
+    
+    
+    DELETE /v27.0/{page-id}_{post-id}/ HTTP/1.1
+    Host: graph.facebook.com
+
+Struct {}
+    
+    
+    success
+
+: bool, ErrorDescription100Invalid parameter200Permissions error368The action attempted has been deemed abusive or is otherwise disallowed190Invalid OAuth 2.0 Access Token80001There have been too many calls to this Page account. Wait a bit and try again. For more info, please refer to https://developers.facebook.com/docs/graph-api/overview/rate-limiting.</pre></article>
+<footer class="tu-footer"><div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div><div class="tu-footer__meta">Tennis Unified Library · Manus artifact archive</div></footer></main></body></html>

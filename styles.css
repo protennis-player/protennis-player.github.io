@@ -74,3 +74,6 @@ a:hover { color: #f0ff8d; text-decoration: underline; }
 .research-callout strong { color: var(--cyan); }
 .references { color: var(--ink-muted); padding-left: 1.5rem; }
 .references li { margin: .55rem 0; }
+.artifact-document { margin: 30px auto 0; max-width: 1000px; }
+.artifact-document pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--teal); padding: 22px; color: var(--ink-muted); font: .9rem/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; box-shadow: var(--shadow); }
+.artifact-grid { margin-top: 30px; }

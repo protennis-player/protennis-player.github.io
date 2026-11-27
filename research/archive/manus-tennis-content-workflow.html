@@ -1,0 +1,2187 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manus Tennis Content Workflow Notes · Tennis Unified Library</title>
+<meta name="description" content="Archived workflow notes for structuring tennis biomechanics research, generating carousel assets, and maintaining review gates.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css"></head><body>
+<header class="site-top"><a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a><nav class="site-nav" aria-label="Sections"><a href="../../index.html">Tennis Research</a><a href="../taichi-volley.html">Featured Article</a><a class="active" href="../manus-artifacts.html">Manus Archive</a><a href="../../index.html#draft-calendar">Draft Calendar</a></nav><div class="site-right">Tennis Unified Library</div></header>
+<main class="wrap"><div class="breadcrumb"><a href="../../index.html">Tennis Research</a> / <a href="../manus-artifacts.html">Manus Archive</a> / Manus Tennis Content Workflow Notes</div>
+<header class="post-head"><div class="eyebrow">Archived Manus Artifact</div><h1>Manus Tennis Content Workflow Notes</h1><p class="muted">Archived workflow notes for structuring tennis biomechanics research, generating carousel assets, and maintaining review gates.</p></header>
+<div class="notice"><strong>Archive note:</strong> This page is a web rendering of an uploaded source artifact. It contains no PDF attachment and no publishing credentials.</div>
+<article class="artifact-document"><pre>
+I would go with Manus for building and publishing technical content to your Facebook Page, especially since Meta Muse is currently geo-locked to the US (whereas Manus is accessible from Canada and offers direct browser and API automation).
+While you have already explored connecting Muse to Tennis Knowledgebase, Manus gives you a much smoother pipeline for turning biomechanical notes or player analysis—like breaking down a topspin forehand, one-handed backhand, or serve—into structured posts, custom diagrams, and scheduled uploads.
+
+How to Set Up Your Content Pipeline in Manus
+
+You can run this workflow either in the Manus web app or locally via Manus Studio if your reference notes, videos, or Markdown files live on your computer.
+
+1. Gather &amp; Structure the Analysis
+
+• Feed Your Source Material: Upload your reference PDFs, local Markdown notes, or match video clips directly into a Manus session (or point My Computer to your local notes folder).
+• Prompt for Structured Breakdowns: Ask Manus to act as a technical coach and draft a multi-part post—such as a hook, a kinetic-chain breakdown (e.g., hip-to-shoulder separation, racquet drop, pronation), and a takeaway drill—formatted specifically for Facebook&#x27;s readability.
+
+2. Generate Annotated Visuals or Carousels
+
+• Create Custom Diagrams: Have Manus generate clean visual assets—like side-by-side comparison cards, annotated freeze-frames, or multi-slide educational carousels—using its built-in image and slide-generation tools.
+• Batch Assets: Ask Manus to export all carousel slides as numbered PNGs into a single folder ready for upload.
+
+3. Publish or Schedule to Facebook
+
+You have two ways to push the finished post to your Page:
+• Option A — Browser Automation (Easiest, No API Setup): Open Manus&#x27;s cloud browser (or local browser via Manus Studio), log into Meta Business Suite once, and ask Manus to upload your carousel images, paste the formatted caption, and schedule the post on your content calendar.
+• Option B — Fully Automated via Facebook Graph API / MCP: If you want hands-off publishing, generate a Page Access Token in the Meta for Developers portal (pages_manage_posts permission), store it in Manus&#x27;s secrets, and instruct Manus to publish posts directly via the Graph API or a Facebook MCP server.
+
+What If You Still Want to Use Meta Muse?
+
+If you access Meta Muse via a US connection and already have it linked to your Page:
+• Use Workflow Briefs: Write a reusable Workflow Brief in Muse defining your exact post template (e.g., Hook → 3 Biomechanical Checkpoints → Common Mistake → Practical Cue) so every draft stays consistent.
+• Keep Approval Gates Active: Because Muse treats publishing to social pages as a Write / Sensitive Write action, it will draft the post and generate visuals in its cloud VM, then pause for your one-click approval before anything goes live on Tennis Knowledgebase.
+Would you like me to draft a reusable master prompt / Workflow Brief tailored for breaking down tennis stroke mechanics, or walk through setting up the automated Facebook publishing step (browser scheduling vs. Graph API)?
+Here is both a reusable master prompt engineered for breaking down tennis stroke mechanics and a step-by-step setup to automate your Facebook publishing in Manus (with a quick fallback for Meta Muse).
+
+Part 1: Reusable Master Prompt (Stroke Mechanics Breakdown)
+
+Save this template inside a Manus Project (or as a Muse Workflow Brief) so you only need to swap out the bracketed topic each time you create a post:
+text
+Act as an elite tennis biomechanics analyst and high-performance coach writing for the Facebook page &quot;Tennis Knowledgebase&quot;. 
+
+Create a high-value educational Facebook post analyzing: [INSERT STROKE / PLAYER, e.g., &quot;Jannik Sinner&#x27;s Topspin Forehand&quot; or &quot;Dominic Thiem&#x27;s One-Handed Backhand&quot;].
+
+Follow this exact structure and formatting:
+1. HOOK (2 lines max): Start with a counterintuitive insight or common myth about this stroke. Avoid generic hype.
+2. THE KINETIC CHAIN BREAKDOWN (3–4 bullet points): Explain how energy transfers from the ground up (e.g., ground reaction force, hip-to-shoulder separation, lag/racquet drop, contact point, and pronation/supination). Use clear, precise biomechanical terms paired with plain-English visuals.
+3. THE #1 CLUB PLAYER MISTAKE: Identify the most common technical flaw recreational players make on this shot and why it leaks power or causes injury.
+4. ON-COURT FEEL CUE: Give 1 actionable external-focus drill or physical cue players can test immediately.
+5. ENGAGEMENT QUESTION: End with a single, specific technical question to spark discussion in the comments.
+
+Tone &amp; Formatting Rules:
+- Keep paragraphs to 1–3 sentences for mobile readability.
+- Use clean Unicode bullet points (• or →) since Facebook doesn&#x27;t render Markdown bolding natively.
+- Include 3–5 relevant hashtags at the very bottom.
+
+VISUAL ASSET TASK:
+After drafting the copy, generate a clean 4-slide educational carousel (1080x1350 portrait PNGs) summarizing:
+- Slide 1: Title Card with bold visual hook
+- Slide 2: Kinetic Chain Sequence (3 key checkpoints)
+- Slide 3: Pro Mechanics vs. Club Mistake comparison
+- Slide 4: Actionable Drill &amp; Page Callout (&quot;Tennis Knowledgebase&quot;)
+Save all slides in a folder named `/output_post`.
+Use code with caution.
+
+Part 2: Automating the Facebook Publishing Step
+
+Choose whichever publishing method fits how hands-off you want your workflow to be:
+
+Method A: Meta Business Suite Browser Automation (Recommended &amp; Safest)
+
+This avoids Facebook developer app reviews and handles multi-image carousels cleanly.
+1. Authenticate Once: Open Manus (either the cloud browser or Manus Studio on your desktop), go to Meta Business Suite, and log into Tennis Knowledgebase.
+2. Run the Publishing Prompt: Once your post and /output_post images are generated, give Manus this follow-up instruction:&quot;Open Meta Business Suite in the browser for the &#x27;Tennis Knowledgebase&#x27; page. Click &#x27;Create Post&#x27;, upload the PNG slides from /output_post in numerical order, paste the finalized caption into the text box, and schedule it for [Day/Time]—or save it as a draft for my final review.&quot;
+3. Human-in-the-Loop Check: Have Manus leave the post as a Draft or Scheduled Post so you can quickly preview how the carousel crops on mobile before it publishes.
+
+Method B: Direct Publishing via Facebook Graph API (Hands-Off)
+
+If you want Manus to post programmatically via Python or an MCP connector without opening a browser:
+1. Create a Meta App: Go to Meta for Developers, create a Business app, and add the Pages API product.
+2. Generate a Page Access Token: Open the Graph API Explorer, select your app, choose Get Page Access Token for Tennis Knowledgebase, and check the pages_manage_posts and pages_read_engagement permissions. (Exchange it for a Long-Lived Page Token so it doesn&#x27;t expire in an hour).
+3. Save Token in Manus: Add FB_PAGE_ID and FB_PAGE_ACCESS_TOKEN to your Manus environment secrets.
+4. Trigger via Prompt: Instruct Manus:&quot;Write and execute a Python script using my FB_PAGE_ID and FB_PAGE_ACCESS_TOKEN secrets to upload the images in /output_post as unpublished photos (published=false), then attach their media_fbids to a single multi-photo post on /feed with the caption.&quot;
+(Note: If you run this inside Meta Muse, paste the Part 1 template into a Workflow Brief—Muse will automatically draft the post and pause at its built-in Write Approval Gate before posting to your connected Page).
+Would you like to test this workflow right now on your first stroke topic (e.g., topspin forehand, one-handed backhand, or serve), or do you need help generating the Long-Lived Facebook Page Token for API automation?
+To automate Facebook Page posts without tokens expiring every hour, you generate a non-expiring Page Access Token once and pass it to a lightweight Python script (which Manus or Muse can execute for you on demand).
+
+Step 1: Get a Non-Expiring Facebook Page Access Token
+
+Facebook&#x27;s token chain works in three quick jumps: Short-Lived User Token → Long-Lived User Token (60 days) → Permanent Page Token.
+1. Create a Meta App:
+	• Go to the Meta for Developers Apps Portal and click Create App.
+	• Choose Other → Business as the app type, and name it something internal (e.g., Page Publisher).
+2. Generate a Short-Lived User Token:
+	• Open the Graph API Explorer.
+	• In the right sidebar, select your newly created Meta App, set User or Page to User Token, and add these permissions:
+		• pages_show_list
+		• pages_read_engagement
+		• pages_manage_posts
+	• Click Generate Access Token, approve your Page (Tennis Knowledgebase), and copy the token.
+3. Extend to a 60-Day User Token:
+	• Open the Access Token Debugger, paste your token, click Debug, and then click Extend Access Token at the bottom. Copy this new long-lived user token.
+4. Fetch the Permanent Page Access Token:
+	• Return to the Graph API Explorer, paste that 60-day token into the Access Token field, and run a GET request to:text
+/me/accounts
+Use code with caution.
+	• Look for Tennis Knowledgebase in the JSON output and copy its id (your FB_PAGE_ID) and its access_token (your Permanent Page Access Token). Verify it in the Access Token Debugger—it should now say Expires: Never.
+
+Step 2: Python Script for Multi-Image Carousel Posts
+
+Save your FB_PAGE_ID and FB_PAGE_ACCESS_TOKEN in your Manus environment secrets (or a local .env file if running Manus Studio), then have Manus run this script to upload your /output_post slides as a single multi-photo post:
+python
+import os
+import glob
+import requests
+
+PAGE_ID = os.environ[&quot;FB_PAGE_ID&quot;]
+ACCESS_TOKEN = os.environ[&quot;FB_PAGE_ACCESS_TOKEN&quot;]
+GRAPH_URL = &quot;https://facebook.com&quot;
+
+def publish_carousel(caption: str, image_folder: str = &quot;./output_post&quot;):
+    image_paths = sorted(glob.glob(f&quot;{image_folder}/*.png&quot;))
+    attached_media = []
+
+    # 1. Upload each slide as an unpublished photo to get media_fbid
+    for path in image_paths:
+        with open(path, &quot;rb&quot;) as img:
+            res = requests.post(
+                f&quot;{GRAPH_URL}/{PAGE_ID}/photos&quot;,
+                data={&quot;published&quot;: &quot;false&quot;, &quot;access_token&quot;: ACCESS_TOKEN},
+                files={&quot;source&quot;: img},
+            ).json()
+        if &quot;id&quot; not in res:
+            raise RuntimeError(f&quot;Photo upload failed: {res}&quot;)
+        attached_media.append({&quot;media_fbid&quot;: res[&quot;id&quot;]})
+
+    # 2. Publish all uploaded photos together as one feed post
+    post_payload = {
+        &quot;message&quot;: caption,
+        &quot;access_token&quot;: ACCESS_TOKEN,
+    }
+    for idx, media in enumerate(attached_media):
+        post_payload[f&quot;attached_media[{idx}]&quot;] = f&#x27;{{&quot;media_fbid&quot;:&quot;{media[&quot;media_fbid&quot;]}&quot;}}&#x27;
+
+    feed_res = requests.post(f&quot;{GRAPH_URL}/{PAGE_ID}/feed&quot;, data=post_payload).json()
+    return feed_res
+
+if __name__ == &quot;__main__&quot;:
+    sample_caption = &quot;Your generated stroke mechanics breakdown goes here.&quot;
+    print(publish_carousel(sample_caption))
+Use code with caution.
+
+Step 3: Triggering It Automatically in Manus
+
+• In Manus Web / Manus Studio: Add FB_PAGE_ID and FB_PAGE_ACCESS_TOKEN under Settings → Secrets (or your local workspace .env). Whenever you generate a post and /output_post slides, simply prompt: &quot;Run publish_fb.py with the final caption and /output_post images.&quot;
+• Important Caveat (Live Mode vs. Development Mode): Keep your Meta App in Development Mode if only you (as the Page admin) are publishing to your own Page—this avoids having to submit your app for Meta&#x27;s formal App Review.
+Would you like to add scheduled publishing (published=false + scheduled_publish_time Unix timestamp) to that script so Manus queues posts ahead of time, or adapt it to publish Reels/videos via the /videos endpoint?
+
+Here is the upgraded Python script (publish_fb.py) that handles both scheduled multi-image carousel posts and Facebook Reels / video uploads (including scheduled Reels).
+
+Upgraded Python Publisher (Carousels, Reels &amp; Scheduling)
+
+Save this script in your Manus workspace (or local Manus Studio folder). It reads FB_PAGE_ID and FB_PAGE_ACCESS_TOKEN from your environment secrets:
+python
+import os
+import glob
+import time
+import datetime
+import requests
+
+PAGE_ID = os.environ[&quot;FB_PAGE_ID&quot;]
+ACCESS_TOKEN = os.environ[&quot;FB_PAGE_ACCESS_TOKEN&quot;]
+GRAPH_URL = &quot;https://facebook.com&quot;
+
+
+def to_unix_timestamp(iso_datetime_str: str) -&gt; int:
+    &quot;&quot;&quot;
+    Converts &#x27;YYYY-MM-DD HH:MM&#x27; (local system time) to a Unix timestamp.
+    Note: Facebook requires scheduled posts to be 10 mins to 30 days in the future.
+    &quot;&quot;&quot;
+    dt = datetime.datetime.strptime(iso_datetime_str, &quot;%Y-%m-%d %H:%M&quot;)
+    return int(time.mktime(dt.timetuple()))
+
+
+def publish_carousel(
+    caption: str,
+    image_folder: str = &quot;./output_post&quot;,
+    schedule_time: str | None = None,
+):
+    &quot;&quot;&quot;Publishes or schedules a multi-image carousel post to the Page feed.&quot;&quot;&quot;
+    image_paths = sorted(glob.glob(f&quot;{image_folder}/*.png&quot;))
+    if not image_paths:
+        raise FileNotFoundError(f&quot;No PNG files found in {image_folder}&quot;)
+
+    attached_media = []
+
+    # 1. Upload each slide as an unpublished photo
+    for path in image_paths:
+        with open(path, &quot;rb&quot;) as img:
+            res = requests.post(
+                f&quot;{GRAPH_URL}/{PAGE_ID}/photos&quot;,
+                data={&quot;published&quot;: &quot;false&quot;, &quot;access_token&quot;: ACCESS_TOKEN},
+                files={&quot;source&quot;: img},
+            ).json()
+        if &quot;id&quot; not in res:
+            raise RuntimeError(f&quot;Photo upload failed for {path}: {res}&quot;)
+        attached_media.append(res[&quot;id&quot;])
+
+    # 2. Build feed post payload (immediate or scheduled)
+    payload = {
+        &quot;message&quot;: caption,
+        &quot;access_token&quot;: ACCESS_TOKEN,
+    }
+    for idx, media_id in enumerate(attached_media):
+        payload[f&quot;attached_media[{idx}]&quot;] = f&#x27;{{&quot;media_fbid&quot;:&quot;{media_id}&quot;}}&#x27;
+
+    if schedule_time:
+        payload[&quot;published&quot;] = &quot;false&quot;
+        payload[&quot;scheduled_publish_time&quot;] = str(to_unix_timestamp(schedule_time))
+
+    feed_res = requests.post(f&quot;{GRAPH_URL}/{PAGE_ID}/feed&quot;, data=payload).json()
+    return feed_res
+
+
+def publish_reel(
+    video_path: str,
+    description: str,
+    schedule_time: str | None = None,
+):
+    &quot;&quot;&quot;Uploads and publishes (or schedules) a vertical video as a Facebook Reel.&quot;&quot;&quot;
+    # Step 1: Initialize upload session
+    init_res = requests.post(
+        f&quot;{GRAPH_URL}/{PAGE_ID}/video_reels&quot;,
+        data={&quot;upload_phase&quot;: &quot;start&quot;, &quot;access_token&quot;: ACCESS_TOKEN},
+    ).json()
+
+    video_id = init_res.get(&quot;video_id&quot;)
+    upload_url = init_res.get(&quot;upload_url&quot;)
+    if not video_id or not upload_url:
+        raise RuntimeError(f&quot;Reel init failed: {init_res}&quot;)
+
+    # Step 2: Upload binary video file
+    file_size = os.path.getsize(video_path)
+    with open(video_path, &quot;rb&quot;) as vid:
+        upload_res = requests.post(
+            upload_url,
+            headers={
+                &quot;Authorization&quot;: f&quot;OAuth {ACCESS_TOKEN}&quot;,
+                &quot;offset&quot;: &quot;0&quot;,
+                &quot;file_size&quot;: str(file_size),
+            },
+            data=vid,
+        ).json()
+
+    if not upload_res.get(&quot;success&quot;):
+        raise RuntimeError(f&quot;Reel binary upload failed: {upload_res}&quot;)
+
+    # Step 3: Finalize and publish/schedule Reel
+    finish_payload = {
+        &quot;upload_phase&quot;: &quot;finish&quot;,
+        &quot;video_id&quot;: video_id,
+        &quot;video_state&quot;: &quot;SCHEDULED&quot; if schedule_time else &quot;PUBLISHED&quot;,
+        &quot;description&quot;: description,
+        &quot;access_token&quot;: ACCESS_TOKEN,
+    }
+    if schedule_time:
+        finish_payload[&quot;scheduled_publish_time&quot;] = str(to_unix_timestamp(schedule_time))
+
+    finish_res = requests.post(
+        f&quot;{GRAPH_URL}/{PAGE_ID}/video_reels&quot;, data=finish_payload
+    ).json()
+    return {&quot;video_id&quot;: video_id, &quot;status&quot;: finish_res}
+
+
+if __name__ == &quot;__main__&quot;:
+    # Example 1: Schedule a carousel post (format: &#x27;YYYY-MM-DD HH:MM&#x27;)
+    # print(publish_carousel(&quot;Your breakdown text&quot;, &quot;./output_post&quot;, &quot;2026-11-28 09:00&quot;))
+
+    # Example 2: Publish a slow-motion stroke breakdown Reel immediately
+    # print(publish_reel(&quot;./output_post/forehand_lag.mp4&quot;, &quot;Notice the racquet drop timing...&quot;))
+    pass
+Use code with caution.
+
+Key Rules &amp; Quirks to Keep in Mind
+
+• Facebook&#x27;s Scheduling Window: Meta&#x27;s API strictly requires scheduled_publish_time to be between 10 minutes and 30 days in the future; anything outside that window returns an API error.
+• Timezone Alignment: to_unix_timestamp() uses your Manus container&#x27;s or local PC&#x27;s clock—if you run this in a cloud VM (which defaults to UTC), pass the time in UTC or set TZ=America/Vancouver in your environment variables so local Vancouver times match accurately.
+• Reel Specs: For publish_reel() to succeed without rejection, keep clips between 3 and 90 seconds in a 9:16 vertical aspect ratio (1080x1920 MP4, H.264).
+• How to Trigger in Manus: Add this instruction to your Manus Project rules:&quot;After generating the caption and assets in ./output_post, import publish_carousel or publish_reel from publish_fb.py and schedule the post for [Target Date/Time].&quot;
+Would you like to test generating your first complete stroke breakdown (post copy + slide text) right now—for example, on the topspin forehand, one-handed backhand, or serve?
+
+Here is a ready-to-publish Facebook post and 4-slide carousel blueprint breaking down the biomechanical kinetic chain of the pro tennis serve, formatted specifically for Tennis Knowledgebase.
+
+1. Copy-Paste Facebook Post Caption
+
+text
+Most club players think serve power comes from swinging the arm harder. In reality, the hitting arm is just the final whip—over 50% of serve velocity is generated before the shoulder even starts rotating upward.
+
+When you watch elite servers like Jannik Sinner, Ben Shelton, or Aryna Sabalenka, their power comes from a strict proximal-to-distal kinetic chain:
+
+→ Ground Reaction Force &amp; Hip-Shoulder Separation: As the knees bend and the hips drive up and into the court, the pelvis rotates forward while the shoulders stay coiled sideways. That stretch across the anterior oblique sling stores massive elastic energy.
+→ Thoracic Extension &amp; The Trophy Drop: The chest opens toward the sky while the hitting elbow stays aligned with the shoulder plane. As the legs peak their upward drive, the torso snaps forward, pulling the racquet head down into a deep &quot;back-scratch&quot; drop passively—not by muscling it down.
+→ Shoulder External-to-Internal Rotation: The glenohumeral joint rapidly transitions from extreme external rotation (layback) into explosive internal rotation. This long-axis rotation of the upper arm accounts for the single largest spike in racquet head speed just before impact.
+→ Pronation Through Contact: Contrary to the old &quot;wrist snap&quot; myth, the forearm pronates (rotates inward so the thumb turns down) right through the ball, squaring the strings at the exact millisecond of contact.
+
+The #1 Club Player Mistake:
+Pulling the tossing arm down too early. Dropping the left arm collapses your front shoulder, cuts your thoracic extension short, and forces your hitting arm to push the ball into the net.
+
+On-Court Feel Cue:
+Keep your tossing hand pointing toward the sky until your chin tucks into your front shoulder—let your legs and torso pull the racquet up, rather than muscling it from the shoulder.
+
+Which phase of the serve feels hardest to synchronize in your own game—the leg drive timing, the trophy position, or pronation?
+
+#TennisBiomechanics #TennisServe #TennisTechnique #KineticChain #TennisCoaching
+Use code with caution.
+
+2. 4-Slide Carousel Blueprint (1080×1350 Portrait)
+
+Feed these exact slide specifications into Manus&#x27;s image/slide generator to export into ./output_post:
+• Slide 1 — Title Card (01_hook.png):
+	• Headline: STOP MUSCLING YOUR SERVE
+	• Subheadline: How the Pro Kinetic Chain Generates Effortless MPH
+	• Visual Direction: High-contrast dark court background with a clean biomechanical silhouette of a server in the trophy position, highlighting energy arrows flowing upward from the feet through the hips, torso, and shoulder.
+• Slide 2 — The 3-Step Kinetic Sequence (02_chain.png):
+	• Header: THE PROXIMAL-TO-DISTAL CHAIN
+	• Card 1: 1. Ground &amp; Hip Coil — Legs drive up; pelvis turns while shoulders stay coiled (anterior sling stretch).
+	• Card 2: 2. Passive Racquet Drop — Chest opens upward; torso snap pulls the racquet deep behind the back.
+	• Card 3: 3. Internal Rotation &amp; Pronation — Explosive upper-arm long-axis rotation squares the strings at impact.
+• Slide 3 — Pro Mechanics vs. Club Mistake (03_comparison.png):
+	• Header: WHY SERVES HIT THE NET
+	• Left Column (Club Mistake ❌): Tossing arm drops early → Front shoulder collapses → Arm pushes the ball downward.
+	• Right Column (Pro Standard ✅): Tossing arm stays high → Chest stays open to the sky → Hips and torso whip the arm upward.
+• Slide 4 — Actionable Drill &amp; Brand Callout (04_drill.png):
+	• Header: TRY THIS ON COURT TODAY
+	• Drill Cue: &quot;Hold the Sky&quot; — Freeze your tossing hand pointed upward until your racquet reaches the drop phase. Feel your front shoulder stay tall through contact.
+	• Footer Callout: Follow Tennis Knowledgebase for weekly pro biomechanics breakdowns.
+Would you like me to tailor this exact template to a specific pro&#x27;s serve (e.g., Ben Shelton, Nick Kyrgios, Novak Djokovic, or Aryna Sabalenka), or generate the next breakdown on the topspin forehand or one-handed backhand?
+
+Here is a ready-to-publish Facebook post and 7-slide carousel blueprint comparing the serve biomechanics of the current ATP Top 4 (Alexander Zverev (https://www.google.com/search?kgmid=%2Fm%2F0w336lx&amp;q=For+all+4+top+male+players+and+Aryna+Sabalenka+alexander+zverev), Jannik Sinner (https://www.google.com/search?kgmid=%2Fg%2F11fk09t6nz&amp;q=For+all+4+top+male+players+and+Aryna+Sabalenka+jannik+sinner), Carlos Alcaraz (https://www.google.com/search?kgmid=%2Fg%2F11f50292yv&amp;q=For+all+4+top+male+players+and+Aryna+Sabalenka+carlos+alcaraz), and Ben Shelton (https://www.google.com/search?kgmid=%2Fg%2F11rggvgqq5&amp;q=For+all+4+top+male+players+and+Aryna+Sabalenka+ben+shelton)) alongside Aryna Sabalenka (https://www.google.com/search?kgmid=%2Fg%2F11b_01mp2h&amp;q=For+all+4+top+male+players+and+Aryna+Sabalenka+aryna+sabalenka). [1] (https://www.facebook.com/PlayYourCourt/videos/why-is-arynasabalenkas-serve-so-good%EF%B8%8F1-smoother-motion-a-biomechanics-specialist/2075171449913550/), [2] (https://support.google.com/knowledgepanel/answer/9787176)
+
+1. Copy-Paste Facebook Post Caption
+
+text
+Every elite server follows the same proximal-to-distal kinetic chain—yet the ATP Top 4 and Aryna Sabalenka each solve the power-and-spin equation in a completely different way.
+
+Here is how the game&#x27;s best servers generate effortless speed and disguisability:
+
+1️⃣ Alexander Zverev (ATP #1) — High-Contact Leverage &amp; Platform Stability
+At 6&#x27;6&quot;, Zverev uses a wide, stable platform stance and a high ball toss to maximize downward angle. His key mechanical edge is maintaining vertical torso alignment at impact—rather than collapsing sideways, he extends straight up through the ball, turning pure height into steep trajectory and heavy kick.
+
+2️⃣ Jannik Sinner (ATP #2) — Elastic Hip-Shoulder Separation &amp; Pinpoint Drive
+Sinner pairs a compact, rhythmic pinpoint stance with extreme thoracic coil. Notice how his front hip drives into the court while his hitting shoulder stays back in deep external rotation—creating a rubber-band snap through the anterior oblique sling that produces massive speed with minimal visible effort.
+
+3️⃣ Carlos Alcaraz (ATP #3) — Compact Takeback &amp; Explosive Pronation
+After refining his motion into a shorter, faster takeback, Alcaraz eliminates wasted rhythm loops. His power comes from rapid ground-reaction force off a deep knee bend paired with violent internal shoulder rotation (ISR) and forearm pronation—allowing him to hit heavy slice out wide or flat bombs down the T from the exact same toss.
+
+4️⃣ Ben Shelton (ATP #4) — Left-Handed Torque &amp; Whip-Like Shoulder Layback
+Shelton&#x27;s 140+ mph lefty serve relies on extreme hip-to-shoulder separation and deep glenohumeral layback (nearly 180° of external rotation). His rear leg drives aggressively upward while his torso uncoils like a catapult, launching him well inside the baseline at landing.
+
+5️⃣ Aryna Sabalenka — Synchronized Weight Transfer &amp; Edge-First Acceleration
+Working with biomechanics coach Gavin MacMillan, Sabalenka transformed her serve by syncing her weight shift with a compact takeback and lowering her ball toss. Instead of muscling the ball early, she leads upward with the racquet edge, holds her tossing arm high to prevent over-rotation, and unleashes explosive forearm pronation through a high contact point.
+
+The Common Thread Across All 5:
+None of them &quot;arm&quot; the ball. Every single one uses their legs and torso to launch the shoulder, letting the forearm pronate passively at the last millisecond.
+
+Which of these five serve motions do you think is the most mechanically efficient model for club players to study?
+
+#TennisBiomechanics #TennisServe #AlexanderZverev #JannikSinner #CarlosAlcaraz #BenShelton #ArynaSabalenka #TennisCoaching
+Use code with caution.
+
+2. 7-Slide Carousel Blueprint (1080×1350 Portrait)
+
+Feed these exact slide prompts into Manus to generate a cohesive carousel in ./output_post ready for your publish_fb.py script:
+• Slide 1 — Cover Card (01_cover.png):
+	• Headline: 5 ELITE SERVES. 5 BIOMECHANICAL SECRETS.
+	• Subheadline: Inside the Serve Mechanics of Zverev, Sinner (https://www.google.com/search?kgmid=%2Fg%2F11fk09t6nz&amp;q=For+all+4+top+male+players+and+Aryna+Sabalenka+sinner), Alcaraz, Shelton (https://www.google.com/search?kgmid=%2Fg%2F11rggvgqq5&amp;q=For+all+4+top+male+players+and+Aryna+Sabalenka+shelton) &amp; Sabalenka (https://www.google.com/search?kgmid=%2Fg%2F11b_01mp2h&amp;q=For+all+4+top+male+players+and+Aryna+Sabalenka+sabalenka)
+	• Visual Direction: Split-panel athletic graphic on a dark navy/slate court background showing silhouette freeze-frames of trophy positions with glowing kinetic-chain vectors.
+• Slide 2 — Alexander Zverev (https://www.google.com/search?kgmid=%2Fm%2F0w336lx&amp;q=For+all+4+top+male+players+and+Aryna+Sabalenka+alexander+zverev) (02_zverev.png):
+	• Header: 1. ALEXANDER ZVEREV (https://www.google.com/search?kgmid=%2Fm%2F0w336lx&amp;q=For+all+4+top+male+players+and+Aryna+Sabalenka+alexander+zverev) — VERTICAL LEVERAGE
+	• Key Biomechanical Trait: Platform stance + high contact point + upright spine angle at impact.
+	• Takeaway: Uses height and vertical extension instead of lateral lean to create steep bounce and heavy kick.
+• Slide 3 — Jannik Sinner (https://www.google.com/search?kgmid=%2Fg%2F11fk09t6nz&amp;q=For+all+4+top+male+players+and+Aryna+Sabalenka+jannik+sinner) (03_sinner.png):
+	• Header: 2. JANNIK SINNER (https://www.google.com/search?kgmid=%2Fg%2F11fk09t6nz&amp;q=For+all+4+top+male+players+and+Aryna+Sabalenka+jannik+sinner) — ELASTIC COIL
+	• Key Biomechanical Trait: Pinpoint stance + deep hip-to-shoulder separation + smooth rhythmic tempo.
+	• Takeaway: Stores elastic tension across the core sling so the arm whips effortlessly without over-swinging.
+• Slide 4 — Carlos Alcaraz (https://www.google.com/search?kgmid=%2Fg%2F11f50292yv&amp;q=For+all+4+top+male+players+and+Aryna+Sabalenka+carlos+alcaraz) (04_alcaraz.png):
+	• Header: 3. CARLOS ALCARAZ (https://www.google.com/search?kgmid=%2Fg%2F11f50292yv&amp;q=For+all+4+top+male+players+and+Aryna+Sabalenka+carlos+alcaraz) — COMPACT DISGUISE
+	• Key Biomechanical Trait: Abbreviated takeback + explosive knee drive + rapid internal shoulder rotation (ISR).
+	• Takeaway: Shortens timing variables while hiding slice, kick, and flat serves behind an identical toss.
+• Slide 5 — Ben Shelton (https://www.google.com/search?kgmid=%2Fg%2F11rggvgqq5&amp;q=For+all+4+top+male+players+and+Aryna+Sabalenka+ben+shelton) (05_shelton.png):
+	• Header: 4. BEN SHELTON (https://www.google.com/search?kgmid=%2Fg%2F11rggvgqq5&amp;q=For+all+4+top+male+players+and+Aryna+Sabalenka+ben+shelton) — CATAPULT TORQUE
+	• Key Biomechanical Trait: Extreme shoulder layback (~180° external rotation) + aggressive forward jump into the court.
+	• Takeaway: Maximizes long-axis upper-arm rotation to turn raw leg drive into 140+ mph velocity.
+• Slide 6 — Aryna Sabalenka (https://www.google.com/search?kgmid=%2Fg%2F11b_01mp2h&amp;q=For+all+4+top+male+players+and+Aryna+Sabalenka+aryna+sabalenka) (06_sabalenka.png):
+	• Header: 5. ARYNA SABALENKA (https://www.google.com/search?kgmid=%2Fg%2F11b_01mp2h&amp;q=For+all+4+top+male+players+and+Aryna+Sabalenka+aryna+sabalenka) — EDGE-FIRST PRONATION
+	• Key Biomechanical Trait: Lowered toss + synced weight transfer + high tossing-arm stability.
+	• Takeaway: Leads upward with the racquet edge and keeps the front shoulder tall so forearm pronation squares the strings cleanly. [1] (https://www.youtube.com/watch?v=9vv5PRdQgC0), [2] (http://tt.tennis-warehouse.com/index.php?threads/sabalenkas-serve-fixed-by-biomechanics-expert.744427/), [3] (https://www.instagram.com/p/DdWlIOetfQO/)
+• Slide 7 — Summary &amp; Callout (07_takeaway.png):
+	• Header: THE UNIVERSAL RULE OF PRO SERVES
+	• Body: Legs drive up → Hips lead shoulders → Torso snaps → Forearm pronates at contact.
+	• Footer Callout: Follow Tennis Knowledgebase for weekly pro biomechanics breakdowns.
+Would you like me to generate the next multi-player breakdown (e.g., comparing the topspin forehands or backhands of these same five players), or help you configure the Manus prompt to render these 7 slides and schedule the post?
+Here is your next ready-to-publish Facebook post and 7-slide carousel blueprint, breaking down the topspin forehand biomechanics of Alexander Zverev (https://www.google.com/search?kgmid=%2Fm%2F0w336lx&amp;q=next+multi-player+breakdown+alexander+zverev), Jannik Sinner (https://www.google.com/search?kgmid=%2Fg%2F11fk09t6nz&amp;q=next+multi-player+breakdown+jannik+sinner), Carlos Alcaraz (https://www.google.com/search?kgmid=%2Fg%2F11f50292yv&amp;q=next+multi-player+breakdown+carlos+alcaraz), Ben Shelton (https://www.google.com/search?kgmid=%2Fg%2F11rggvgqq5&amp;q=next+multi-player+breakdown+ben+shelton), and Aryna Sabalenka (https://www.google.com/search?kgmid=%2Fg%2F11b_01mp2h&amp;q=next+multi-player+breakdown+aryna+sabalenka) for Tennis Knowledgebase.
+
+1. Copy-Paste Facebook Post Caption
+
+text
+Five elite players. Five forehands. Five completely different ways to generate 80+ mph groundstrokes.
+
+While club players try to force topspin by brushing straight up with the wrist, the ATP Top 4 and Aryna Sabalenka generate heavy spin and blistering ball speed through distinct kinetic-chain mechanics:
+
+1️⃣ Alexander Zverev (ATP #1) — Extended Lever &amp; High-Bounce Absorption
+With a long, sweeping takeback and an Eastern-to-Semi-Western grip, Zverev maximizes lever length. His superpower is neutralizing high, heavy balls: he lets his hitting arm extend cleanly away from his torso at impact, using torso rotation rather than tight wrist snap to drive deep, penetrating crosscourt weight.
+
+2️⃣ Jannik Sinner (ATP #2) — Wide Stance, Hip Snap &amp; &quot;Slingshot&quot; Lag
+Sinner loads into a wide, low open stance that anchors his center of mass. As his hips violently unwind, his wrist stays relaxed in deep radial/ulnar lag—creating a whip-like racquet head drop below the ball before accelerating forward and across with massive 3,000+ RPM topspin.
+
+3️⃣ Carlos Alcaraz (ATP #3) — Compact Unit Turn &amp; Explosive Supination-to-Pronation
+Alcaraz pairs a super-compact takeback with extreme kinetic-chain acceleration. Because his preparation is so short, he can wait until the last split-second before unloading violent hip-shoulder separation and forearm pronation—allowing him to switch seamlessly between heavy looping topspin and 100+ mph flat winners.
+
+4️⃣ Ben Shelton (ATP #4) — Left-Handed Whip &amp; Vertical Ground Drive
+Shelton attacks the forehand with an aggressive upward leg drive, often leaving the ground at impact. His left-handed Semi-Western/Western hybrid swing path combines deep elbow-tuck lag with steep upward acceleration, producing vicious kicking topspin that jumps out of the opponent&#x27;s strike zone.
+
+5️⃣ Aryna Sabalenka — Early Contact &amp; Linear Mass Transfer
+Sabalenka routinely hits faster average forehand speeds (~80 mph / 129 km/h) than the top men by taking the ball early on the rise. Rather than looping high over the net with extreme spin, she steps forward into the court, catches the ball well out in front, and drives linearly through the hitting zone with full body weight behind the strings.
+
+The #1 Takeaway for Your Own Forehand:
+Topspin doesn&#x27;t come from flipping your wrist at the ball—it comes from dropping the racquet head below the contact point via a relaxed arm while your hips and torso rotate forward.
+
+Which of these five forehand styles matches your own natural swing path—compact and explosive like Alcaraz, or linear and flat-heavy like Sabalenka?
+
+#TennisBiomechanics #TennisForehand #TopspinForehand #JannikSinner #CarlosAlcaraz #AlexanderZverev #BenShelton #ArynaSabalenka
+Use code with caution.
+
+2. 7-Slide Carousel Blueprint (1080×1350 Portrait)
+
+Feed these exact slide prompts into Manus to export numbered PNGs into ./output_post for your publish_fb.py script:
+• Slide 1 — Cover Card (01_cover.png):
+	• Headline: 5 ELITE FOREHANDS. 5 WAYS TO CREATE PACE &amp; SPIN.
+	• Subheadline: Biomechanical Breakdown: Zverev (https://www.google.com/search?kgmid=%2Fm%2F0w336lx&amp;q=next+multi-player+breakdown+zverev), Sinner (https://www.google.com/search?kgmid=%2Fg%2F11fk09t6nz&amp;q=next+multi-player+breakdown+sinner), Alcaraz (https://www.google.com/search?kgmid=%2Fg%2F11f50292yv&amp;q=next+multi-player+breakdown+alcaraz), Shelton (https://www.google.com/search?kgmid=%2Fg%2F11rggvgqq5&amp;q=next+multi-player+breakdown+shelton) &amp; Sabalenka (https://www.google.com/search?kgmid=%2Fg%2F11b_01mp2h&amp;q=next+multi-player+breakdown+sabalenka)
+	• Visual Direction: Clean athletic infographic on a dark court background showing freeze-frame forehand contact silhouettes with glowing lag-and-whip swing path arcs.
+• Slide 2 — Alexander Zverev (https://www.google.com/search?kgmid=%2Fm%2F0w336lx&amp;q=next+multi-player+breakdown+alexander+zverev) (02_zverev.png):
+	• Header: 1. ALEXANDER ZVEREV (https://www.google.com/search?kgmid=%2Fm%2F0w336lx&amp;q=next+multi-player+breakdown+alexander+zverev) — LONG LEVER EXTENSION
+	• Key Biomechanical Trait: Full loop takeback + extended hitting arm away from the body at contact.
+	• Takeaway: Uses lever radius and torso rotation to absorb high balls and drive heavy, deep crosscourt pace.
+• Slide 3 — Jannik Sinner (https://www.google.com/search?kgmid=%2Fg%2F11fk09t6nz&amp;q=next+multi-player+breakdown+jannik+sinner) (03_sinner.png):
+	• Header: 2. JANNIK SINNER (https://www.google.com/search?kgmid=%2Fg%2F11fk09t6nz&amp;q=next+multi-player+breakdown+jannik+sinner) — LOW STANCE &amp; SLINGSHOT LAG
+	• Key Biomechanical Trait: Wide, grounded open stance + relaxed wrist lag below the ball + explosive hip unwind.
+	• Takeaway: Anchors the lower body so the arm whips effortlessly into 3,000+ RPM heavy topspin.
+• Slide 4 — Carlos Alcaraz (https://www.google.com/search?kgmid=%2Fg%2F11f50292yv&amp;q=next+multi-player+breakdown+carlos+alcaraz) (04_alcaraz.png):
+	• Header: 3. CARLOS ALCARAZ (https://www.google.com/search?kgmid=%2Fg%2F11f50292yv&amp;q=next+multi-player+breakdown+carlos+alcaraz) — COMPACT EXPLOSIVENESS
+	• Key Biomechanical Trait: Shortened backswing + violent hip-to-shoulder separation + rapid forearm pronation.
+	• Takeaway: Buys extra reaction time while disguising heavy topspin loops vs. 100+ mph flat winners.
+• Slide 5 — Ben Shelton (https://www.google.com/search?kgmid=%2Fg%2F11rggvgqq5&amp;q=next+multi-player+breakdown+ben+shelton) (05_shelton.png):
+	• Header: 4. BEN SHELTON (https://www.google.com/search?kgmid=%2Fg%2F11rggvgqq5&amp;q=next+multi-player+breakdown+ben+shelton) — VERTICAL LEFTY WHIP
+	• Key Biomechanical Trait: Aggressive upward leg drive + deep elbow lag + steep low-to-high swing plane.
+	• Takeaway: Converts vertical ground reaction force into kicking lefty topspin that jumps high off the bounce.
+• Slide 6 — Aryna Sabalenka (https://www.google.com/search?kgmid=%2Fg%2F11b_01mp2h&amp;q=next+multi-player+breakdown+aryna+sabalenka) (06_sabalenka.png):
+	• Header: 5. ARYNA SABALENKA (https://www.google.com/search?kgmid=%2Fg%2F11b_01mp2h&amp;q=next+multi-player+breakdown+aryna+sabalenka) — EARLY LINEAR DRIVE
+	• Key Biomechanical Trait: Early preparation before the bounce + contact well in front + forward weight transfer.
+	• Takeaway: Hits through the ball on the rise with flatter, linear momentum—averaging ~80 mph. [1] (https://www.facebook.com/pmouratoglou/posts/i-came-across-a-stat-that-said-aryna-sabalenkas-forehand-is-faster-than-some-of/1662264188602270/), [2] (https://www.instagram.com/reel/DVMSOzZjK4u/)
+• Slide 7 — Summary &amp; Callout (07_takeaway.png):
+	• Header: HOW PROS ACTUALLY CREATE TOPSPIN
+	• Body: Hips unwind first → Relaxed arm drops racquet below the ball → Torso pulls the racquet up and through impact.
+	• Footer Callout: Follow Tennis Knowledgebase for weekly pro biomechanics breakdowns.
+Would you like to continue the series with a backhand multi-player breakdown (comparing two-handed backhands like Sinner, Alcaraz, Zverev, Shelton, and Sabalenka—or classic one-handed backhands like Federer, Wawrinka, and Tsitsipas), or move on to return of serve mechanics?
+Here is your next ready-to-publish Facebook post and 7-slide carousel blueprint, breaking down the two-handed backhand biomechanics of Alexander Zverev, Jannik Sinner, Carlos Alcaraz, Ben Shelton, and Aryna Sabalenka for Tennis Knowledgebase.
+
+1. Copy-Paste Facebook Post Caption
+
+text
+The two-handed backhand is often called a &quot;left-handed forehand&quot; (for righties)—yet the ATP Top 4 and Aryna Sabalenka use dramatically different arm dominance, stance loading, and swing paths to turn their backhand into an offensive weapon.
+
+Here is how the game&#x27;s best two-handers generate effortless depth, angles, and down-the-line winners:
+
+1️⃣ Alexander Zverev (ATP #1) — Extended Two-Arm Lever &amp; Linear Stability
+Widely regarded as having one of the best two-handed backhands in tennis history, Zverev keeps both arms remarkably straight through the hitting zone. By turning his shoulders past 90° on the unit turn and driving linearly through a closed or neutral stance, he creates a massive, repeatable pendulum that absorbs 130+ mph serves and redirects pace effortlessly down the line.
+
+2️⃣ Jannik Sinner (ATP #2) — Wide Base, Core Coil &amp; Whip-Like Left-Arm Acceleration
+Sinner attacks the backhand from an ultra-wide, low base that keeps his head completely level through contact. As his hips unwind into the court, his dominant top (left) hand pulls the racquet butt toward the ball before releasing the tip forward—generating heavy, penetrating topspin even when stretched wide on defense.
+
+3️⃣ Carlos Alcaraz (ATP #3) — Compact Preparation &amp; Rapid Hip Unwind
+Alcaraz eliminates excess backswing on his two-hander, letting the racquet drop cleanly below the ball during the forward swing rather than taking a high loop. That compact setup allows him to catch balls early on the rise, whip sharp crosscourt angles, and disguise his signature backhand drop shot with the exact same shoulder turn.
+
+4️⃣ Ben Shelton (ATP #4) — Left-Handed Power Drive &amp; Heavy Top-Hand Dominance
+As a lefty, Shelton&#x27;s right arm acts as his dominant top hand—and he uses it like a true second forehand. Loading aggressively onto his front leg, he accelerates upward through the ball with steep low-to-high racquet head speed, giving his backhand heavy kicking bounce into a right-hander&#x27;s strike zone.
+
+5️⃣ Aryna Sabalenka — Early Contact &amp; Compact Linear Punch
+Sabalenka&#x27;s two-handed backhand thrives on timing and forward weight transfer rather than big windups. She turns her upper body early, keeps her elbows close to her ribs during the forward pull, and strikes the ball well out in front—turning defensive rallies into instant down-the-line winners.
+
+The #1 Takeaway for Your Own Two-Handed Backhand:
+Stop trying to push the ball with your bottom arm. Let your top hand (left hand for righties, right hand for lefties) lead the swing like a non-dominant forehand while your torso rotates through impact.
+
+Which of these five two-handed backhands is your favorite to watch—Zverev&#x27;s laser down-the-line or Sinner&#x27;s heavy crosscourt rally ball?
+
+#TennisBiomechanics #TwoHandedBackhand #TennisBackhand #AlexanderZverev #JannikSinner #CarlosAlcaraz #BenShelton #ArynaSabalenka
+Use code with caution.
+
+2. 7-Slide Carousel Blueprint (1080×1350 Portrait)
+
+Feed these exact slide prompts into Manus to export numbered PNGs into ./output_post for your publish_fb.py script:
+• Slide 1 — Cover Card (01_cover.png):
+	• Headline: 5 ELITE TWO-HANDERS. 5 WAYS TO OWN THE BACKHAND WING.
+	• Subheadline: Biomechanical Breakdown: Zverev, Sinner, Alcaraz, Shelton &amp; Sabalenka
+	• Visual Direction: Clean athletic infographic on a dark court background showing freeze-frame two-handed backhand contact silhouettes with glowing shoulder-turn and top-hand acceleration vectors.
+• Slide 2 — Alexander Zverev (02_zverev.png):
+	• Header: 1. ALEXANDER ZVEREV — EXTENDED PENDULUM LEVER
+	• Key Biomechanical Trait: 90°+ shoulder coil + straight-arm extension through contact + linear weight transfer.
+	• Takeaway: Maximizes lever stability to absorb heavy pace and fire laser winners down the line.
+• Slide 3 — Jannik Sinner (03_sinner.png):
+	• Header: 2. JANNIK SINNER — LOW STANCE &amp; TOP-HAND WHIP
+	• Key Biomechanical Trait: Ultra-wide grounded base + quiet head + explosive left-arm acceleration.
+	• Takeaway: Generates heavy, consistent depth even from stretched open-stance defensive positions.
+• Slide 4 — Carlos Alcaraz (04_alcaraz.png):
+	• Header: 3. CARLOS ALCARAZ — COMPACT ON-THE-RISE TIMING
+	• Key Biomechanical Trait: Minimal backswing + smooth racquet drop + identical setup for drive or drop shot.
+	• Takeaway: Takes time away from opponents while keeping total tactical disguise.
+• Slide 5 — Ben Shelton (05_shelton.png):
+	• Header: 4. BEN SHELTON — LEFTY TOP-HAND DRIVE
+	• Key Biomechanical Trait: Aggressive front-leg load + steep low-to-high swing path driven by his right top hand.
+	• Takeaway: Turns his backhand into a heavy-spinning weapon that kicks high to a righty&#x27;s backhand.
+• Slide 6 — Aryna Sabalenka (06_sabalenka.png):
+	• Header: 5. ARYNA SABALENKA — COMPACT LINEAR PUNCH
+	• Key Biomechanical Trait: Early unit turn + elbows tucked close to the core + early contact in front.
+	• Takeaway: Redirects opponent speed into flat, penetrating winners with zero wasted motion.
+• Slide 7 — Summary &amp; Callout (07_takeaway.png):
+	• Header: THE SECRET TO TWO-HANDED POWER
+	• Body: Turn the shoulders early → Drop the racquet head below the ball → Let your top hand drive through impact.
+	• Footer Callout: Follow Tennis Knowledgebase for weekly pro biomechanics breakdowns.
+Would you like to do a dedicated One-Handed Backhand multi-player breakdown next (comparing Roger Federer, Stan Wawrinka, Stefanos Tsitsipas, Lorenzo Musetti, and Grigor Dimitrov), or move on to return of serve or volley mechanics?
+
+Here is your next ready-to-publish Facebook post and 7-slide carousel blueprint, breaking down the one-handed backhand biomechanics of Roger Federer, Stan Wawrinka, Stefanos Tsitsipas, Lorenzo Musetti, and Grigor Dimitrov for Tennis Knowledgebase.
+
+1. Copy-Paste Facebook Post Caption
+
+text
+The one-handed backhand isn&#x27;t powered by a big arm swing—it&#x27;s powered by thoracic coil, a locked hitting shoulder, and the &quot;double-bend&quot; braking action of your non-dominant arm.
+
+Yet when you compare five of the greatest one-handers in modern tennis, each uses a distinct grip, backswing loop, and release mechanic to generate effortless speed and heavy topspin:
+
+1️⃣ Roger Federer — Compact Timing, Early Contact &amp; Fluid Pronation-to-Supination
+Federer uses a conservative Eastern backhand grip paired with a compact, rhythmic loop. His secret is catching the ball early on the rise well in front of his lead hip while his left arm pulls backward like a brake—halting torso rotation at the exact instant of contact so all rotational energy transfers cleanly into the racquet head.
+
+2️⃣ Stan Wawrinka — Deep Thoracic Coil &amp; Explosive Full-Body Unwind
+Wawrinka&#x27;s legendary heavy backhand starts with an extreme shoulder turn—often showing his back to the net—paired with a slightly stronger Eastern/Semi-Western backhand grip. Loading deeply onto his front leg, he unwinds from the ground up with violent posterior-shoulder acceleration, launching 95+ mph missiles down the line even from behind the baseline.
+
+3️⃣ Stefanos Tsitsipas — High Loop Takeback &amp; Steep Low-to-High Spin Generation
+Tsitsipas takes the racquet higher on his preparation loop than almost any other pro, letting gravity accelerate the racquet head down into a deep drop below the ball. That steep vertical swing path allows him to generate massive topspin clearance over the net—though its longer windup requires early footwork against flat, fast-paced balls.
+
+4️⃣ Lorenzo Musetti — Elastic Wrist Lag, Extreme Grip &amp; Effortless Variety
+Musetti uses an aggressive, slightly extreme backhand grip with remarkable forearm and wrist elasticity. By keeping his hitting arm relaxed during the forward pull and snapping into supination right through impact, he creates ferocious heavy topspin crosscourt—while effortlessly disguising his signature biting backhand slice from the exact same shoulder turn.
+
+5️⃣ Grigor Dimitrov — Classic Kinetic Chain &amp; Seamless Transition to Slice
+Dimitrov blends textbook closed-stance balance with explosive hip-to-shoulder separation. Notice how his chest stays sideways through impact while his non-hitting hand spreads wide behind him—stabilizing his spine angle so he can either drive heavy topspin or seamlessly knife a low, skidding slice when stretched wide.
+
+The #1 Takeaway for Your Own One-Handed Backhand:
+Never over-rotate your chest toward the net during the swing. Keep your shoulders sideways through impact and pull your non-hitting arm backward as a counterweight—that single braking action unlocks effortless racquet head speed.
+
+Which of these five one-handed backhands is the ultimate gold standard to watch—Federer&#x27;s effortless timing or Wawrinka&#x27;s pure raw power?
+
+#TennisBiomechanics #OneHandedBackhand #TennisBackhand #RogerFederer #StanWawrinka #StefanosTsitsipas #LorenzoMusetti #GrigorDimitrov
+Use code with caution.
+
+2. 7-Slide Carousel Blueprint (1080×1350 Portrait)
+
+Feed these exact slide prompts into Manus to export numbered PNGs into ./output_post for your publish_fb.py script:
+• Slide 1 — Cover Card (01_cover.png):
+	• Headline: 5 MASTERCLASSES IN THE ONE-HANDED BACKHAND
+	• Subheadline: Biomechanical Breakdown: Federer, Wawrinka, Tsitsipas, Musetti &amp; Dimitrov
+	• Visual Direction: Sleek dark-slate court graphic featuring freeze-frame silhouettes of one-handed backhand contact points, highlighting the non-dominant arm counterweight and sideways shoulder alignment.
+• Slide 2 — Roger Federer (02_federer.png):
+	• Header: 1. ROGER FEDERER — EARLY ON-THE-RISE TIMING
+	• Key Biomechanical Trait: Eastern grip + compact loop + sharp left-arm counterweight brake at contact.
+	• Takeaway: Takes time away from opponents by meeting the ball early well in front of the lead hip.
+• Slide 3 — Stan Wawrinka (03_wawrinka.png):
+	• Header: 2. STAN WAWRINKA — EXTREME COIL &amp; RAW TORQUE
+	• Key Biomechanical Trait: 110°+ shoulder turn + heavy front-leg load + explosive posterior-shoulder drive.
+	• Takeaway: Generates unmatched linear power and heavy ball weight from deep behind the baseline.
+• Slide 4 — Stefanos Tsitsipas (04_tsitsipas.png):
+	• Header: 3. STEFANOS TSITSIPAS — HIGH LOOP &amp; HEAVY TOPSPIN
+	• Key Biomechanical Trait: High preparation loop + deep gravity drop + steep low-to-high swing plane.
+	• Takeaway: Creates huge net clearance and kicking topspin, ideal for dominating baseline rallies.
+• Slide 5 — Lorenzo Musetti (05_musetti.png):
+	• Header: 4. LORENZO MUSETTI — ELASTIC LAG &amp; DISGUISE
+	• Key Biomechanical Trait: Strong backhand grip + relaxed forearm lag + rapid supination through impact.
+	• Takeaway: Delivers sharp crosscourt angles and hides biting slices behind an identical unit turn.
+• Slide 6 — Grigor Dimitrov (06_dimitrov.png):
+	• Header: 5. GRIGOR DIMITROV — TEXTBOOK BALANCE &amp; VARIETY
+	• Key Biomechanical Trait: Closed-stance stability + wide counter-balancing off-arm + quiet chest angle.
+	• Takeaway: Maintains a rock-solid spine axis to attack with topspin or neutralize with low skidding slices.
+• Slide 7 — Summary &amp; Callout (07_takeaway.png):
+	• Header: THE GOLDEN RULE OF THE ONE-HANDER
+	• Body: Coil sideways → Drop the racquet below the ball → Pull your off-arm back as a brake while keeping your chest sideways at impact.
+	• Footer Callout: Follow Tennis Knowledgebase for weekly pro biomechanics breakdowns.
+Would you like to continue the series with return of serve mechanics next (comparing elite returners like Jannik Sinner, Novak Djokovic, Carlos Alcaraz, Alexander Zverev, and Aryna Sabalenka), or move on to volley &amp; net transition mechanics?
+Here is your next ready-to-publish Facebook post and 7-slide carousel blueprint, breaking down the return of serve biomechanics of Novak Djokovic, Jannik Sinner, Carlos Alcaraz, Alexander Zverev, and Aryna Sabalenka for Tennis Knowledgebase.
+
+1. Copy-Paste Facebook Post Caption
+
+text
+Against a 135 mph first serve, you have less than 0.45 seconds from racquet impact to contact on your side of the net. There is zero time for a full backswing—yet the game&#x27;s best returners turn defensive blocks into neutral or offensive depth on the very first shot.
+
+Here is how Novak Djokovic, Jannik Sinner, Carlos Alcaraz, Alexander Zverev, and Aryna Sabalenka engineer their return mechanics:
+
+1️⃣ Novak Djokovic — Wide Elastic Split-Step &amp; Compact Torso Block
+The gold standard of returning starts before the server hits the ball. Djokovic lands his wide, low split-step at the exact millisecond the server strikes the ball, loading his ankles like coiled springs. Instead of taking his hands back, he rotates his shoulders as a single unit with the racquet head staying in front of his chest—using core stability and firm wrist alignment to redirect 130+ mph pace deep down the middle.
+
+2️⃣ Jannik Sinner — Low Center of Gravity &amp; Explosive First-Step Push-Off
+Sinner returns from an ultra-wide, grounded athletic base that keeps his head completely level through contact. By pairing a synchronized split-step with an immediate outside-foot push-off (crossover or lateral step), he channels opponent speed into a compact, whip-like forward swing—allowing him to attack second serves and neutralize heavy kick serves on the rise.
+
+3️⃣ Carlos Alcaraz — Dynamic Court Positioning &amp; Split-Second Acceleration
+Alcaraz constantly disrupts a server&#x27;s rhythm by varying his return depth—from stepping right onto the baseline to dropping deep behind it to unleash full swings. On aggressive baseline returns, his ultra-short unit turn lets him absorb pace with a firm front shoulder while still generating violent hip-to-shoulder snap to rip winners off mediocre first serves.
+
+4️⃣ Alexander Zverev — Deep-Court Leverage &amp; Full-Swing Absorption
+At 6&#x27;6&quot;, Zverev often stands several feet behind the baseline on first serves to buy extra reaction time. That extra space allows his long levers to take a fuller, rhythmic swing path—converting high-bouncing kick and slice serves into heavy, deep crosscourt rally balls that immediately erase the server&#x27;s advantage.
+
+5️⃣ Aryna Sabalenka — Forward Momentum &amp; Early Strike-Zone Attack
+Sabalenka treats the return as a first-strike weapon rather than a neutralizer. She steps forward through her split-step to catch the ball early at the top of the bounce, keeping her elbows close to her ribs for a compact, linear punch that sends flat, heavy returns skidding deep into the corners before the server recovers from their landing.
+
+The #1 Takeaway for Your Own Return of Serve:
+Stop taking a backswing on fast first serves. Land your split-step just as the server makes contact, turn your shoulders instead of pulling your arm back, and let the server&#x27;s own pace supply 80% of your power.
+
+Which return philosophy works best for your own game—standing right on the baseline to block early like Djokovic, or stepping back to take a full swing like Zverev?
+
+#TennisBiomechanics #ReturnOfServe #TennisReturn #NovakDjokovic #JannikSinner #CarlosAlcaraz #AlexanderZverev #ArynaSabalenka
+Use code with caution.
+
+2. 7-Slide Carousel Blueprint (1080×1350 Portrait)
+
+Feed these exact slide prompts into Manus to export numbered PNGs into ./output_post for your publish_fb.py script:
+• Slide 1 — Cover Card (01_cover.png):
+	• Headline: 0.45 SECONDS TO REACT: ELITE RETURN MECHANICS
+	• Subheadline: Biomechanical Breakdown: Djokovic, Sinner, Alcaraz, Zverev &amp; Sabalenka
+	• Visual Direction: Dark-slate court graphic featuring freeze-frame silhouettes of a low split-step and compact shoulder turn, with reaction-time markers and ball trajectory lines.
+• Slide 2 — Novak Djokovic (02_djokovic.png):
+	• Header: 1. NOVAK DJOKOVIC — ELASTIC SPLIT &amp; COMPACT BLOCK
+	• Key Biomechanical Trait: Wide low split-step timed to opponent impact + zero hand backswing + firm wrist/core unit turn.
+	• Takeaway: Redirects 130+ mph serves deep down the middle by borrowing the server&#x27;s own pace.
+• Slide 3 — Jannik Sinner (03_sinner.png):
+	• Header: 2. JANNIK SINNER — GROUNDED BASE &amp; LATERAL PUSH
+	• Key Biomechanical Trait: Ultra-wide stance + level head + explosive outside-foot push-off into a compact swing.
+	• Takeaway: Maintains balance on stretched wide serves while taking second serves early on the rise.
+• Slide 4 — Carlos Alcaraz (04_alcaraz.png):
+	• Header: 3. CARLOS ALCARAZ — POSITIONING &amp; COMPACT SNAP
+	• Key Biomechanical Trait: Variable depth positioning + abbreviated unit turn + rapid hip-shoulder unwind.
+	• Takeaway: Disrupts server targets while turning short-angle or middle serves into instant winners.
+• Slide 5 — Alexander Zverev (05_zverev.png):
+	• Header: 4. ALEXANDER ZVEREV — DEEP-COURT LEVERAGE
+	• Key Biomechanical Trait: Deep return stance + extra reaction time + extended swing arc through high contact.
+	• Takeaway: Uses his 6&#x27;6&quot; reach to neutralize heavy kick serves and reset points with deep crosscourt weight.
+• Slide 6 — Aryna Sabalenka (06_sabalenka.png):
+	• Header: 5. ARYNA SABALENKA — EARLY FIRST-STRIKE PUNCH
+	• Key Biomechanical Trait: Forward split-step momentum + compact elbows + early linear contact in front.
+	• Takeaway: Turns the return into an immediate offensive weapon that puts servers on defense on shot two.
+• Slide 7 — Summary &amp; Callout (07_takeaway.png):
+	• Header: THE 3-STEP PRO RETURN FORMULA
+	• Body: 1. Land your split-step as the server hits → 2. Turn your shoulders (no arm backswing) → 3. Meet the ball out in front with a firm wrist.
+	• Footer Callout: Follow Tennis Knowledgebase for weekly pro biomechanics breakdowns.
+Would you like to continue the series with volley &amp; net transition mechanics next (comparing Carlos Alcaraz, Jannik Sinner, Roger Federer, Novak Djokovic, and Aryna Sabalenka), or focus on footwork &amp; split-step biomechanics across the baseline?
+
+Here is your next ready-to-publish Facebook post and 7-slide carousel blueprint, breaking down the volley and net transition biomechanics of Carlos Alcaraz, Jannik Sinner, Roger Federer, Novak Djokovic, and Aryna Sabalenka for Tennis Knowledgebase.
+
+1. Copy-Paste Facebook Post Caption
+
+text
+Most club players miss volleys because they treat them like mini-groundstrokes—taking a backswing, swinging down at the ball, and running straight through the split-step.
+
+At the elite level, finishing at the net is all about braking momentum, controlling the racquet head above the wrist, and absorbing or redirecting pace with minimal joint motion. Here is how Carlos Alcaraz, Jannik Sinner, Roger Federer, Novak Djokovic, and Aryna Sabalenka engineer their net transitions and volleys:
+
+1️⃣ Carlos Alcaraz — Explosive First-Step Burst &amp; Soft-Hand Deceleration
+Alcaraz transitions to the net behind heavy forehands using rapid acceleration, then executes a crisp, wide split-step just before his opponent makes contact. His secret is sudden deceleration: his lower body anchors low to the court while his Continental grip and relaxed fingers absorb 90+ mph passing shots into feathered drop volleys—or punch crisp angles off high floaters.
+
+2️⃣ Jannik Sinner — Linear Forward Momentum &amp; Compact Shoulder Block
+Sinner rarely rushes the net recklessly; he follows deep, heavy baseline strikes that pin opponents behind the court. At the net, he keeps his elbows tucked well in front of his torso with a locked wrist angle, using a short, linear forward step with the opposite foot to punch deep, skidding volleys into the open court without any backswing.
+
+3️⃣ Roger Federer — Quiet Head, Diagonal Step &amp; Effortless Wrist Stability
+The textbook model of net biomechanics. Federer&#x27;s head stays completely still from split-step to follow-through while his racquet head stays above his wrist (the &quot;L-position&quot;). Instead of lunging straight at the ball, he steps diagonally toward the contact point—creating natural underspin slice and pinpoint placement with zero wasted motion.
+
+4️⃣ Novak Djokovic — Low Center of Gravity &amp; Defensive Absorption
+Djokovic excels at handling low, dipping passing shots below net height. Rather than bending at the waist (which drops the racquet head), he drops his hips vertically into a deep squat, keeping his spine upright and the racquet face slightly open so he can lift low balls cleanly over the tape without popping them up.
+
+5️⃣ Aryna Sabalenka — Aggressive Court-Closing &amp; High-Contact Put-Aways
+Sabalenka uses her massive baseline weight to force short replies, closing the net quickly to cut off angles. On high and mid-height volleys, she keeps her non-hitting arm engaged for balance and drives her body weight linearly through a firm Continental grip—turning defensive floating replies into decisive, unreturnable put-aways.
+
+The #1 Takeaway for Your Own Volleys:
+Never swing back or break your wrist. Keep your elbows in front of your ribs, keep the racquet head higher than your wrist, and step diagonally into the ball with your opposite foot as you make contact.
+
+Which net skill gives you the biggest challenge on court—timing your split-step during the transition, or handling low volleys below the net?
+
+#TennisBiomechanics #TennisVolley #NetPlay #CarlosAlcaraz #JannikSinner #RogerFederer #NovakDjokovic #ArynaSabalenka
+Use code with caution.
+
+2. 7-Slide Carousel Blueprint (1080×1350 Portrait)
+
+Feed these exact slide prompts into Manus to export numbered PNGs into ./output_post for your publish_fb.py script:
+• Slide 1 — Cover Card (01_cover.png):
+	• Headline: STOP SWINGING AT VOLLEYS: PRO NET MECHANICS
+	• Subheadline: Biomechanical Breakdown: Alcaraz, Sinner, Federer, Djokovic &amp; Sabalenka
+	• Visual Direction: Clean athletic infographic on a dark court background featuring freeze-frame silhouettes of a low split-step and Continental-grip volley contact, highlighting the wrist-above-racquet angle and diagonal step vector.
+• Slide 2 — Carlos Alcaraz (02_alcaraz.png):
+	• Header: 1. CARLOS ALCARAZ — EXPLOSIVE TRANSITION &amp; TOUCH
+	• Key Biomechanical Trait: Rapid baseline-to-net burst + wide braking split-step + soft finger deceleration.
+	• Takeaway: Anchors his center of mass before opponent impact to absorb hard passing shots into drop volleys.
+• Slide 3 — Jannik Sinner (03_sinner.png):
+	• Header: 2. JANNIK SINNER — COMPACT SHOULDER BLOCK
+	• Key Biomechanical Trait: Elbows tucked in front of ribs + locked wrist angle + linear opposite-foot step.
+	• Takeaway: Punches deep, skidding volleys into the open court with zero backswing.
+• Slide 4 — Roger Federer (04_federer.png):
+	• Header: 3. ROGER FEDERER — QUIET HEAD &amp; DIAGONAL STEP
+	• Key Biomechanical Trait: Level head through contact + racquet head above wrist + 45° diagonal step to the ball.
+	• Takeaway: Uses body weight and a firm Continental angle to carve natural underspin with effortless precision.
+• Slide 5 — Novak Djokovic (05_djokovic.png):
+	• Header: 4. NOVAK DJOKOVIC — HIP-DROP LOW VOLLEY CONTROL
+	• Key Biomechanical Trait: Deep knee/hip bend + upright spine + slightly open racquet face on low balls.
+	• Takeaway: Drops his hips instead of bending his waist to lift dipping passing shots cleanly over the net.
+• Slide 6 — Aryna Sabalenka (06_sabalenka.png):
+	• Header: 5. ARYNA SABALENKA — AGGRESSIVE HIGH-CONTACT FINISH
+	• Key Biomechanical Trait: Fast court-closing footwork + active off-arm balance + firm linear weight transfer.
+	• Takeaway: Cuts off opponent angles early to turn floating defensive balls into instant put-aways.
+• Slide 7 — Summary &amp; Callout (07_takeaway.png):
+	• Header: THE 3 GOLDEN RULES OF PRO VOLLEYING
+	• Body: 1. Split-step before the opponent swings → 2. Keep elbows in front &amp; racquet head above wrist → 3. Step diagonally into contact with zero backswing.
+	• Footer Callout: Follow Tennis Knowledgebase for weekly pro biomechanics breakdowns.
+You now have a complete 5-part pro biomechanics series ready to schedule across Tennis Knowledgebase (Serve, Topspin Forehand, Two-Handed Backhand, One-Handed Backhand, Return of Serve, and Volleys). Would you like to:
+• Generate one more installment on overhead smash &amp; defensive lob recovery mechanics or baseline footwork &amp; split-step timing?
+• Have me write a batch scheduling script that queues all of these posts automatically across upcoming weeks using your publish_fb.py setup?
+
+Here are the final two complete installments for your Tennis Knowledgebase biomechanics series—covering Overhead Smash &amp; Defensive Lob Recovery and Baseline Footwork &amp; Split-Step Timing.
+
+Installment 7: Overhead Smash &amp; Defensive Lob Recovery Mechanics
+
+
+1. Copy-Paste Facebook Post Caption
+
+text
+Why do club players either dump overheads into the net or let deep lobs bounce right over their heads? Because they backpedal with their chest facing the net—killing both their court speed and their kinetic chain.
+
+When an opponent throws up a defensive lob, elite players execute an instant sideways turn, scissor-kick transfer, and serve-like pronation whip. Here is how Carlos Alcaraz, Jannik Sinner, Novak Djokovic, Roger Federer, and Aryna Sabalenka master the overhead and deep lob recovery:
+
+1️⃣ Carlos Alcaraz — Explosive Sideways Crossover &amp; Scissor-Kick Power
+The moment an opponent&#x27;s racquet face opens for a lob, Alcaraz pivots sideways and uses rapid crossover steps instead of backpedaling. On deep, high lobs, he plants his back leg, drives upward off the court, and executes a mid-air scissor kick—rotating his hips 180° in the air so he can smash winners even from behind the baseline.
+
+2️⃣ Jannik Sinner — Early Racquet Preparation &amp; Long-Lever Extension
+Sinner eliminates wasted overhead windups by lifting his racquet straight into the trophy position as he moves back. At 6&#x27;3&quot;, he uses his tossing/non-dominant arm to track the ball like a sightline while keeping his spine tall—unleashing full shoulder internal rotation and forearm pronation at maximum reach so he never collapses into the ball.
+
+3️⃣ Novak Djokovic — Defensive Lob Retrieval &amp; Reverse-Hip Recovery
+When stretched by a top-spin lob that clears his reach, Djokovic sprints diagonally backward in a sideways sprint, tracks the ball over his inside shoulder, and uses a deep knee-drop open-stance plant to whip a high defensive counter-lob—or an acute-angle tweener/forehand squash shot—before pushing off his outside leg to recover immediately.
+
+4️⃣ Roger Federer — Quiet Head &amp; Effortless Angle Placement
+Federer rarely tries to hit overheads through the court; instead, he prioritizes balance and acute angles. Notice how his non-hitting hand points directly at the descending ball until the final split-second, keeping his front shoulder elevated and his head still so he can carve crisp short-angle smashes out of reach.
+
+5️⃣ Aryna Sabalenka — Aggressive Net-Closing &amp; High-Contact Acceleration
+Sabalenka attacks mid-court lobs by reading the opponent&#x27;s defensive grip early and taking small adjustment steps right up to the contact point. Rather than letting the ball drop into her strike zone, she meets it at its peak with a firm Continental grip and explosive forearm pronation—crushing overheads straight into the open court.
+
+The #1 Takeaway for Your Own Overheads:
+Never backpedal facing the net. Turn sideways immediately, point your non-dominant hand at the ball like a radar dish, and use small adjustment steps so the ball stays slightly in front of your hitting shoulder at impact.
+
+Which overhead situation gives you the most trouble—deep lobs that force you to scissor-kick backward, or high floating lobs where you have too much time to think?
+
+#TennisBiomechanics #OverheadSmash #TennisFootwork #CarlosAlcaraz #JannikSinner #NovakDjokovic #RogerFederer #ArynaSabalenka
+Use code with caution.
+
+2. 7-Slide Carousel Blueprint (1080×1350 Portrait)
+
+• Slide 1 — Cover Card (01_cover.png):
+	• Headline: STOP BACKPEDALING ON LOBS: PRO OVERHEAD MECHANICS
+	• Subheadline: Biomechanical Breakdown: Alcaraz, Sinner, Djokovic, Federer &amp; Sabalenka
+	• Visual Direction: Dark-slate court graphic showing freeze-frame silhouettes of a sideways crossover step, pointing non-hitting arm, and mid-air scissor-kick overhead contact.
+• Slide 2 — Carlos Alcaraz (02_alcaraz.png):
+	• Header: 1. CARLOS ALCARAZ — CROSSOVER &amp; SCISSOR-KICK POWER
+	• Key Biomechanical Trait: Immediate sideways pivot + crossover sprint + 180° mid-air hip rotation.
+	• Takeaway: Turns deep defensive lobs into offensive winners even from behind the baseline.
+• Slide 3 — Jannik Sinner (03_sinner.png):
+	• Header: 2. JANNIK SINNER — EARLY TROPHY &amp; FULL EXTENSION
+	• Key Biomechanical Trait: Direct lift into trophy position + tall spine + explosive forearm pronation.
+	• Takeaway: Maximizes vertical reach without collapsing his front shoulder into the net.
+• Slide 4 — Novak Djokovic (04_djokovic.png):
+	• Header: 3. NOVAK DJOKOVIC — DEEP LOB RETRIEVAL &amp; RECOVERY
+	• Key Biomechanical Trait: Diagonal sideways sprint + over-the-shoulder tracking + open-stance outside-foot push-off.
+	• Takeaway: Neutralizes over-the-head lobs and recovers center-court position in two explosive steps.
+• Slide 5 — Roger Federer (05_federer.png):
+	• Header: 4. ROGER FEDERER — RADAR ARM &amp; ANGLE PRECISION
+	• Key Biomechanical Trait: Non-hitting hand tracking the ball + quiet head + acute-angle wrist pronation.
+	• Takeaway: Uses balance and placement rather than raw brute force to end points cleanly.
+• Slide 6 — Aryna Sabalenka (06_sabalenka.png):
+	• Header: 5. ARYNA SABALENKA — PEAK-HEIGHT ACCELERATION
+	• Key Biomechanical Trait: Early defensive read + micro-adjustment steps + high-contact downward whip.
+	• Takeaway: Attacks mid-court lobs at their highest point before they drop into a tough strike zone.
+• Slide 7 — Summary &amp; Callout (07_takeaway.png):
+	• Header: THE 3-STEP PRO OVERHEAD CHECKLIST
+	• Body: 1. Turn sideways &amp; crossover (never backpedal) → 2. Point your off-hand at the ball → 3. Adjust with small steps &amp; pronate through impact.
+	• Footer Callout: Follow Tennis Knowledgebase for weekly pro biomechanics breakdowns.
+
+Installment 8: Baseline Footwork &amp; Split-Step Timing Biomechanics
+
+
+1. Copy-Paste Facebook Post Caption
+
+text
+Great groundstrokes don&#x27;t start with your hands—they start with your ankles, center of gravity, and split-step timing.
+
+Club players often split-step too late (after the ball has already crossed the net) or stand upright on their heels, forcing them to reach with their arms. Here is how Jannik Sinner, Carlos Alcaraz, Novak Djokovic, Alexander Zverev, and Aryna Sabalenka engineer elite baseline footwork and court recovery:
+
+1️⃣ Novak Djokovic — Elastic Ankle Pre-Tension &amp; Open-Stance Slide Recovery
+Djokovic&#x27;s movement is built on timed elastic rebound. He lands his wide split-step at the exact instant the opponent&#x27;s strings touch the ball—loading his Achilles tendons so he can explode laterally on his very first step. When stretched wide, he slides into an open stance and pushes directly off his outside leg to recover toward the center without taking extra deceleration steps.
+
+2️⃣ Jannik Sinner — Low Center of Gravity &amp; Micro-Adjustment Steps
+Sinner maintains one of the lowest, widest athletic bases on tour. Because his hips stay low throughout the rally, he doesn&#x27;t waste time squatting down before a shot. As the ball approaches, he switches from long crossover strides into rapid, tiny adjustment steps—aligning his spacing with millimeter precision so he can unload full hip rotation on every ball.
+
+3️⃣ Carlos Alcaraz — Explosive First-Step Acceleration &amp; Dynamic Stance Switching
+Alcaraz generates jaw-dropping court coverage through pure horizontal ground reaction force—pushing violently off his inside/outside edge at a 45° angle to sprint forward or diagonally. Just as importantly, he fluidly switches between neutral/closed stances when stepping inside the baseline to attack and open stances when absorbing heavy pace on defense.
+
+4️⃣ Alexander Zverev — Long-Stride Efficiency &amp; Wide-Base Deceleration
+At 6&#x27;6&quot;, Zverev can&#x27;t rely on choppy, high-frequency steps like shorter players. Instead, he uses long, gliding crossover strides to cover massive lateral ground in fewer steps, followed by a wide, grounded braking stance that stabilizes his tall torso so his long levers stay balanced through contact.
+
+5️⃣ Aryna Sabalenka — Forward-Pressuring Footwork &amp; Early Baseline Hold
+Sabalenka uses aggressive forward footwork to hold her ground right on top of the baseline rather than retreating. By timing her split-step with forward momentum and stepping into a semi-open or neutral stance early, she takes the ball on the rise—robbing opponents of recovery time between shots.
+
+The #1 Takeaway for Your Own Footwork:
+Time your split-step so your feet hit the court at the exact moment your opponent strikes the ball—not when it crosses the net. That split-second pre-load turns gravity into instant first-step speed.
+
+Which footwork habit makes the biggest difference when you consciously focus on it—landing your split-step on time, or pushing off your outside foot to recover after wide shots?
+
+#TennisBiomechanics #TennisFootwork #SplitStep #NovakDjokovic #JannikSinner #CarlosAlcaraz #AlexanderZverev #ArynaSabalenka
+Use code with caution.
+
+2. 7-Slide Carousel Blueprint (1080×1350 Portrait)
+
+• Slide 1 — Cover Card (01_cover.png):
+	• Headline: WHY PROS NEVER LOOK RUSHED: FOOTWORK &amp; SPLIT-STEP TIMING
+	• Subheadline: Biomechanical Breakdown: Djokovic, Sinner, Alcaraz, Zverev &amp; Sabalenka
+	• Visual Direction: Dark-slate court graphic showing freeze-frame silhouettes of a wide elastic split-step, crossover sprint vectors, and outside-leg recovery push-off.
+• Slide 2 — Novak Djokovic (02_djokovic.png):
+	• Header: 1. NOVAK DJOKOVIC — ELASTIC SPLIT &amp; OUTSIDE-LEG PUSH
+	• Key Biomechanical Trait: Split-step synced to opponent contact + ankle tendon pre-load + open-stance outside-foot recovery.
+	• Takeaway: Converts deceleration directly into explosive recovery back to the center of the court.
+• Slide 3 — Jannik Sinner (03_sinner.png):
+	• Header: 2. JANNIK SINNER — LOW HIP BASE &amp; MICRO-STEPS
+	• Key Biomechanical Trait: Consistently low center of gravity + rapid fine-tuning adjustment steps before contact.
+	• Takeaway: Eliminates vertical head bobbing so every groundstroke launches from a balanced base.
+• Slide 4 — Carlos Alcaraz (04_alcaraz.png):
+	• Header: 3. CARLOS ALCARAZ — 45° FIRST-STEP EXPLOSION
+	• Key Biomechanical Trait: High horizontal ground reaction force + seamless open-to-neutral stance transitions.
+	• Takeaway: Covers drop shots and wide angles effortlessly while staying coiled to attack.
+• Slide 5 — Alexander Zverev (05_zverev.png):
+	• Header: 4. ALEXANDER ZVEREV — LONG-STRIDE EFFICIENCY
+	• Key Biomechanical Trait: Long crossover strides + wide braking stance to anchor a 6&#x27;6&quot; frame.
+	• Takeaway: Covers maximum court in minimal steps without losing upper-body balance.
+• Slide 6 — Aryna Sabalenka (06_sabalenka.png):
+	• Header: 5. ARYNA SABALENKA — FORWARD BASELINE HOLD
+	• Key Biomechanical Trait: Forward-weighted split-step + early semi-open/neutral step-in.
+	• Takeaway: Holds court position on the baseline to take balls on the rise and rush opponents.
+• Slide 7 — Summary &amp; Callout (07_takeaway.png):
+	• Header: THE 3-STEP PRO MOVEMENT LOOP
+	• Body: 1. Land your split-step at opponent impact → 2. Use crossover strides + small adjustment steps → 3. Push off your outside foot to recover immediately.
+	• Footer Callout: Follow Tennis Knowledgebase for weekly pro biomechanics breakdowns.
+You now have an 8-part biomechanics content series ready for Tennis Knowledgebase. Would you like me to generate a batch scheduling script that queues all 8 posts across your calendar automatically using publish_fb.py, or adapt any of these into 30-second Facebook Reel voiceover scripts?
+Here is both the batch scheduling Python script (batch_schedule_series.py) to queue all 8 posts into Tennis Knowledgebase via publish_fb.py, and 30-second Facebook Reel voiceover &amp; visual scripts for each installment so you can pair your audio overviews or slow-motion clips with your carousel posts.
+
+Part 1: Batch Scheduling Script (batch_schedule_series.py)
+
+
+1. Recommended Folder Structure
+
+Place each post&#x27;s PNG slides inside numbered subfolders before running the script:
+Show Code
+Download diagram SVG
+
+2. Python Batch Scheduler (batch_schedule_series.py)
+
+This script schedules two posts per week (Tuesdays &amp; Fridays at 09:00 AM America/Vancouver) starting next Tuesday, December 1, 2026, keeping every post safely inside Meta&#x27;s 30-day scheduling limit:
+python
+import os
+import time
+from publish_fb import publish_carousel
+
+# Ensure Vancouver local time is used for Unix timestamp conversion
+os.environ[&quot;TZ&quot;] = &quot;America/Vancouver&quot;
+if hasattr(time, &quot;tzset&quot;):
+    time.tzset()
+
+SERIES_QUEUE = [
+    {
+        &quot;folder&quot;: &quot;./series_posts/01_serve_chain&quot;,
+        &quot;schedule_time&quot;: &quot;2026-12-01 09:00&quot;,
+        &quot;caption_file&quot;: &quot;./series_posts/01_serve_chain/caption.txt&quot;,
+    },
+    {
+        &quot;folder&quot;: &quot;./series_posts/02_serve_top5&quot;,
+        &quot;schedule_time&quot;: &quot;2026-12-04 09:00&quot;,
+        &quot;caption_file&quot;: &quot;./series_posts/02_serve_top5/caption.txt&quot;,
+    },
+    {
+        &quot;folder&quot;: &quot;./series_posts/03_forehand_top5&quot;,
+        &quot;schedule_time&quot;: &quot;2026-12-08 09:00&quot;,
+        &quot;caption_file&quot;: &quot;./series_posts/03_forehand_top5/caption.txt&quot;,
+    },
+    {
+        &quot;folder&quot;: &quot;./series_posts/04_two_handed_bh&quot;,
+        &quot;schedule_time&quot;: &quot;2026-12-11 09:00&quot;,
+        &quot;caption_file&quot;: &quot;./series_posts/04_two_handed_bh/caption.txt&quot;,
+    },
+    {
+        &quot;folder&quot;: &quot;./series_posts/05_one_handed_bh&quot;,
+        &quot;schedule_time&quot;: &quot;2026-12-15 09:00&quot;,
+        &quot;caption_file&quot;: &quot;./series_posts/05_one_handed_bh/caption.txt&quot;,
+    },
+    {
+        &quot;folder&quot;: &quot;./series_posts/06_return_of_serve&quot;,
+        &quot;schedule_time&quot;: &quot;2026-12-18 09:00&quot;,
+        &quot;caption_file&quot;: &quot;./series_posts/06_return_of_serve/caption.txt&quot;,
+    },
+    {
+        &quot;folder&quot;: &quot;./series_posts/07_volley_net_play&quot;,
+        &quot;schedule_time&quot;: &quot;2026-12-22 09:00&quot;,
+        &quot;caption_file&quot;: &quot;./series_posts/07_volley_net_play/caption.txt&quot;,
+    },
+    {
+        &quot;folder&quot;: &quot;./series_posts/08_overhead_footwork&quot;,
+        &quot;schedule_time&quot;: &quot;2026-12-25 09:00&quot;,
+        &quot;caption_file&quot;: &quot;./series_posts/08_overhead_footwork/caption.txt&quot;,
+    },
+]
+
+def run_batch():
+    for idx, item in enumerate(SERIES_QUEUE, start=1):
+        with open(item[&quot;caption_file&quot;], &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:
+            caption = f.read().strip()
+
+        print(f&quot;[{idx}/8] Scheduling {item[&#x27;folder&#x27;]} for {item[&#x27;schedule_time&#x27;]}...&quot;)
+        result = publish_carousel(
+            caption=caption,
+            image_folder=item[&quot;folder&quot;],
+            schedule_time=item[&quot;schedule_time&quot;],
+        )
+        print(f&quot;   -&gt; Scheduled Post ID: {result.get(&#x27;id&#x27;, result)}&quot;)
+        time.sleep(2)  # Brief pause to avoid Graph API rate limits
+
+if __name__ == &quot;__main__&quot;:
+    run_batch()
+Use code with caution.
+• Manus Prompt to Run Everything: Save each caption from our previous messages into caption.txt inside its matching subfolder (or instruct Manus: &quot;Create the 8 folders in ./series_posts, save each post&#x27;s caption into caption.txt, generate the PNG slides for each folder, and run batch_schedule_series.py&quot;).
+
+Part 2: 30-Second Facebook Reel Scripts (Voiceover + Visuals)
+
+Pair each carousel with a 30-second vertical Reel (1080×1920)—either by cutting slow-motion clips in CapCut or exporting short audio snippets from your existing biomechanics audio overviews: [1] (https://mail.google.com/mail/?extsrc=sync&amp;client=h&amp;plid=ACUX6DPBKBaUoMW0PiLmdutNVABQn3LxebmD5ws), [2] (https://mail.google.com/mail/?extsrc=sync&amp;client=h&amp;plid=ACUX6DPbgFUppxjnOeT_nsm_NJAwfkz9f0d8yRA), [3] (https://mail.google.com/mail/?extsrc=sync&amp;client=h&amp;plid=ACUX6DNp6chCWLlvXL4p8vRHYqZOZFBtfhoilW0), [4] (https://mail.google.com/mail/?extsrc=sync&amp;client=h&amp;plid=ACUX6DOZ64FsAVezwqsAncEOqDC-88ele9qemao)
+
+Reel 1: The Serve Kinetic Chain
+
+• Visual (0–5s): Slow-motion trophy position freeze-frame with upward arrows from feet to shoulder.
+• Voiceover: &quot;Stop trying to muscle your serve. Over 50% of pro serve speed happens before the arm even swings upward. Watch how the legs drive up, the hips turn while the shoulders stay coiled, and the torso snap drops the racquet behind the back—so internal shoulder rotation and pronation whip the ball at the last millisecond. Keep your tossing arm high, and let your legs launch the shot.&quot;
+• On-Screen Text Hook: WHY YOUR SERVE HITS THE NET (IT&#x27;S NOT YOUR ARM)
+
+Reel 2: Top 5 Pro Serves (Zverev, Sinner, Alcaraz, Shelton, Sabalenka)
+
+• Visual (0–30s): 5-second split clips comparing each player&#x27;s trophy-to-contact sequence.
+• Voiceover: &quot;Five elite servers, five ways to hit 130+ mph. Zverev uses 6&#x27;6&quot; vertical extension for steep angles. Sinner loads deep hip-shoulder separation for effortless elastic snap. Alcaraz uses a compact takeback to disguise every spin. Shelton unleashes 180-degree lefty shoulder layback. And Sabalenka leads upward with the racquet edge into high-contact pronation. Same kinetic chain—five different weapons.&quot;
+• On-Screen Text Hook: 5 ELITE SERVES. 5 BIOMECHANICAL SECRETS.
+
+Reel 3: Topspin Forehand Mechanics
+
+• Visual (0–30s): Side-view slow-motion racquet drop below ball height, highlighting hip unwind before wrist release.
+• Voiceover: &quot;Topspin doesn&#x27;t come from flipping your wrist up at the ball. Look at Jannik Sinner and Carlos Alcaraz: their hips unwind first while a relaxed arm lets the racquet head drop below the ball. That slingshot lag brushes up through impact naturally, while Aryna Sabalenka steps in early for flat, 80-mph linear drive. Drop the racquet with your legs—not your wrist.&quot;
+• On-Screen Text Hook: STOP FLIPPING YOUR WRIST FOR TOPSPIN
+
+Reel 4: Two-Handed Backhand Mechanics
+
+• Visual (0–30s): Highlighting the non-dominant top hand driving through contact while the bottom arm stays relaxed.
+• Voiceover: &quot;Treat your two-handed backhand like a non-dominant forehand. Notice how Alexander Zverev extends both arms through a linear pendulum, while Jannik Sinner stays ultra-low and lets his left top hand pull the racquet through impact. Stop pushing with your bottom arm—turn your shoulders past 90 degrees and let your top hand lead the strike.&quot;
+• On-Screen Text Hook: THE #1 FIX FOR TWO-HANDED BACKHAND POWER
+
+Reel 5: One-Handed Backhand Mechanics
+
+• Visual (0–30s): Freeze-frame at contact showing the non-hitting arm pulling backward and chest staying sideways.
+• Voiceover: &quot;The secret to a heavy one-handed backhand isn&#x27;t a bigger swing—it&#x27;s your non-hitting arm. Watch Roger Federer and Stan Wawrinka at contact: as the racquet accelerates forward, their left arm pulls backward like a brake. That keeps the chest sideways and transfers every ounce of thoracic coil straight into the ball.&quot;
+• On-Screen Text Hook: THE SECRET BRAKE BEHIND FEDERER &amp; WAWRINKA&#x27;S BACKHAND
+
+Reel 6: Return of Serve Mechanics
+
+• Visual (0–30s): Split-screen of Novak Djokovic&#x27;s split-step timing vs. server racquet impact.
+• Voiceover: &quot;Against a 130 mph serve, you have less than half a second to react—zero time for a backswing. Watch Novak Djokovic and Jannik Sinner: their feet land in a wide split-step at the exact millisecond the server hits the ball. Turn your shoulders as one unit, keep the racquet in front of your chest, and borrow the server&#x27;s own pace.&quot;
+• On-Screen Text Hook: 0.45 SECONDS TO REACT: PRO RETURN FORMULA
+
+Reel 7: Volley &amp; Net Transition Mechanics
+
+• Visual (0–30s): Close-up of Continental grip with racquet head above wrist + 45° diagonal step.
+• Voiceover: &quot;Stop swinging down at volleys. Watch Roger Federer and Carlos Alcaraz at the net: they split-step before the opponent swings, keep their elbows in front of their ribs, and hold the racquet head above the wrist. Step diagonally into the ball with your opposite foot and let the Continental angle carve natural underspin.&quot;
+• On-Screen Text Hook: 3 RULES THAT FIX 90% OF MISSED VOLLEYS
+
+Reel 8: Overhead Smash &amp; Split-Step Footwork
+
+• Visual (0–30s): Sideways crossover step with non-dominant hand pointing at the ball + wide split-step rebound.
+• Voiceover: &quot;Never backpedal facing the net when you see a lob. Pivot sideways immediately, use crossover steps, and point your non-hitting hand at the ball like a radar dish. Pair that with a split-step timed to your opponent&#x27;s contact, and you&#x27;ll never feel rushed on the court again.&quot;
+• On-Screen Text Hook: STOP BACKPEDALING ON LOBS: DO THIS INSTEAD
+Would you like help generating a Python script using Pillow (PIL) that automatically renders these slide blueprints into clean, branded 1080×1350 PNG images locally so you don&#x27;t have to design each slide manually?
+Here is a complete, self-contained Python script (render_carousel.py) using Pillow (PIL) that automatically renders clean, branded 1080×1350 portrait carousel slides with dark-slate court styling, neon tennis-ball accents, structured cards, automatic text wrapping, and Tennis Knowledgebase branding—ready to feed directly into your batch_schedule_series.py pipeline.
+
+1. Install Pillow (if not already installed)
+
+bash
+pip install pillow
+Use code with caution.
+
+2. Carousel Renderer Script (render_carousel.py)
+
+Save this script in your project_folder/ alongside publish_fb.py and batch_schedule_series.py:
+python
+import os
+import textwrap
+from PIL import Image, ImageDraw, ImageFont
+
+# Brand Palette (Dark Court Slate + Tennis Optic Yellow)
+BG_DARK = (15, 23, 36)         # #0F1724 Deep Navy/Slate
+CARD_BG = (26, 38, 58)         # #1A263A Elevated Card Surface
+ACCENT_YELLOW = (212, 245, 52) # #D4F534 Tennis Ball Optic Yellow
+ACCENT_CYAN = (56, 189, 248)   # #38BDF8 Biomechanical Vector Blue
+TEXT_WHITE = (248, 250, 252)   # #F8FAFC Primary Text
+TEXT_MUTED = (148, 163, 184)   # #94A3B8 Secondary Text
+BORDER_SUBTLE = (45, 62, 88)   # #2D3E58 Card Border
+
+WIDTH, HEIGHT = 1080, 1350
+
+
+def load_font(size: int, bold: bool = False) -&gt; ImageFont.FreeTypeFont:
+    &quot;&quot;&quot;Loads system TrueType fonts across Linux, macOS, and Windows with fallback.&quot;&quot;&quot;
+    candidates = (
+        [
+            &quot;/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf&quot;,
+            &quot;/System/Library/Fonts/Supplemental/Arial Bold.ttf&quot;,
+            &quot;C:/Windows/Fonts/arialbd.ttf&quot;,
+        ]
+        if bold
+        else [
+            &quot;/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf&quot;,
+            &quot;/System/Library/Fonts/Supplemental/Arial.ttf&quot;,
+            &quot;C:/Windows/Fonts/arial.ttf&quot;,
+        ]
+    )
+    for path in candidates:
+        if os.path.exists(path):
+            return ImageFont.truetype(path, size=size)
+    return ImageFont.load_default()
+
+
+def draw_wrapped_text(
+    draw: ImageDraw.ImageDraw,
+    text: str,
+    x: int,
+    y: int,
+    font: ImageFont.FreeTypeFont,
+    fill: tuple,
+    max_chars: int,
+    line_spacing: int = 12,
+) -&gt; int:
+    &quot;&quot;&quot;Draws wrapped text and returns the bottom Y coordinate.&quot;&quot;&quot;
+    lines = textwrap.wrap(text, width=max_chars)
+    current_y = y
+    for line in lines:
+        draw.text((x, current_y), line, font=font, fill=fill)
+        bbox = draw.textbbox((x, current_y), line, font=font)
+        current_y += (bbox[3] - bbox[1]) + line_spacing
+    return current_y
+
+
+def draw_court_watermark(draw: ImageDraw.ImageDraw):
+    &quot;&quot;&quot;Draws subtle tennis court baseline &amp; service box lines in the background.&quot;&quot;&quot;
+    line_color = (24, 35, 54)
+    draw.rectangle([60, 60, WIDTH - 60, HEIGHT - 60], outline=line_color, width=3)
+    draw.line([(WIDTH // 2, 60), (WIDTH // 2, HEIGHT - 60)], fill=line_color, width=2)
+    draw.line([(60, HEIGHT // 2), (WIDTH - 60, HEIGHT // 2)], fill=line_color, width=2)
+
+
+def draw_footer(draw: ImageDraw.ImageDraw, slide_num: int, total_slides: int):
+    &quot;&quot;&quot;Draws consistent brand bar and slide indicator at the bottom.&quot;&quot;&quot;
+    font_brand = load_font(26, bold=True)
+    font_page = load_font(24, bold=False)
+
+    draw.line([(80, HEIGHT - 120), (WIDTH - 80, HEIGHT - 120)], fill=BORDER_SUBTLE, width=2)
+    # Small optic-yellow dot accent
+    draw.ellipse([80, HEIGHT - 92, 102, HEIGHT - 70], fill=ACCENT_YELLOW)
+    draw.text((116, HEIGHT - 96), &quot;TENNIS KNOWLEDGEBASE&quot;, font=font_brand, fill=TEXT_WHITE)
+
+    counter = f&quot;{slide_num} / {total_slides}&quot;
+    draw.text((WIDTH - 150, HEIGHT - 95), counter, font=font_page, fill=TEXT_MUTED)
+
+
+def render_cover_slide(output_path: str, tag: str, headline: str, subheadline: str, total_slides: int):
+    &quot;&quot;&quot;Renders Slide 1 (Cover Card).&quot;&quot;&quot;
+    img = Image.new(&quot;RGB&quot;, (WIDTH, HEIGHT), BG_DARK)
+    draw = ImageDraw.Draw(img)
+    draw_court_watermark(draw)
+
+    font_tag = load_font(28, bold=True)
+    font_title = load_font(68, bold=True)
+    font_sub = load_font(36, bold=False)
+
+    # Top Series Pill
+    draw.rounded_rectangle([80, 140, 560, 200], radius=12, fill=CARD_BG, outline=ACCENT_YELLOW, width=2)
+    draw.text((105, 155), tag.upper(), font=font_tag, fill=ACCENT_YELLOW)
+
+    # Accent Bar
+    draw.rectangle([80, 260, 200, 272], fill=ACCENT_YELLOW)
+
+    # Main Headline
+    next_y = draw_wrapped_text(
+        draw, headline.upper(), x=80, y=310, font=font_title, fill=TEXT_WHITE, max_chars=22, line_spacing=18
+    )
+
+    # Subheadline
+    draw_wrapped_text(
+        draw, subheadline, x=80, y=next_y + 40, font=font_sub, fill=TEXT_MUTED, max_chars=38, line_spacing=14
+    )
+
+    # Swipe Prompt
+    font_swipe = load_font(28, bold=True)
+    draw.text((80, HEIGHT - 200), &quot;SWIPE FOR BIOMECHANICAL BREAKDOWN  →&quot;, font=font_swipe, fill=ACCENT_CYAN)
+
+    draw_footer(draw, 1, total_slides)
+    img.save(output_path, &quot;PNG&quot;)
+
+
+def render_content_slide(
+    output_path: str,
+    slide_num: int,
+    total_slides: int,
+    header: str,
+    trait_label: str,
+    trait_text: str,
+    takeaway_label: str,
+    takeaway_text: str,
+):
+    &quot;&quot;&quot;Renders Player / Checkpoint Breakdown Slides.&quot;&quot;&quot;
+    img = Image.new(&quot;RGB&quot;, (WIDTH, HEIGHT), BG_DARK)
+    draw = ImageDraw.Draw(img)
+    draw_court_watermark(draw)
+
+    font_header = load_font(48, bold=True)
+    font_label = load_font(28, bold=True)
+    font_body = load_font(34, bold=False)
+
+    # Header
+    y = draw_wrapped_text(
+        draw, header.upper(), x=80, y=120, font=font_header, fill=ACCENT_YELLOW, max_chars=28, line_spacing=14
+    )
+
+    # Card 1: Biomechanical Trait
+    card1_top = y + 45
+    card1_bottom = card1_top + 360
+    draw.rounded_rectangle(
+        [80, card1_top, WIDTH - 80, card1_bottom], radius=20, fill=CARD_BG, outline=BORDER_SUBTLE, width=2
+    )
+    draw.text((115, card1_top + 35), trait_label.upper(), font=font_label, fill=ACCENT_CYAN)
+    draw_wrapped_text(
+        draw, trait_text, x=115, y=card1_top + 90, font=font_body, fill=TEXT_WHITE, max_chars=38, line_spacing=14
+    )
+
+    # Card 2: Key Takeaway
+    card2_top = card1_bottom + 40
+    card2_bottom = card2_top + 360
+    draw.rounded_rectangle(
+        [80, card2_top, WIDTH - 80, card2_bottom], radius=20, fill=CARD_BG, outline=ACCENT_YELLOW, width=2
+    )
+    draw.text((115, card2_top + 35), takeaway_label.upper(), font=font_label, fill=ACCENT_YELLOW)
+    draw_wrapped_text(
+        draw, takeaway_text, x=115, y=card2_top + 90, font=font_body, fill=TEXT_WHITE, max_chars=38, line_spacing=14
+    )
+
+    draw_footer(draw, slide_num, total_slides)
+    img.save(output_path, &quot;PNG&quot;)
+
+
+def build_post_slides(output_folder: str, post_spec: dict):
+    &quot;&quot;&quot;Generates all PNG slides for a single post into output_folder.&quot;&quot;&quot;
+    os.makedirs(output_folder, exist_ok=True)
+    slides = post_spec[&quot;slides&quot;]
+    total = len(slides) + 1
+
+    # Slide 1: Cover
+    render_cover_slide(
+        output_path=os.path.join(output_folder, &quot;01_cover.png&quot;),
+        tag=post_spec[&quot;tag&quot;],
+        headline=post_spec[&quot;headline&quot;],
+        subheadline=post_spec[&quot;subheadline&quot;],
+        total_slides=total,
+    )
+
+    # Slides 2..N: Content Cards
+    for idx, slide in enumerate(slides, start=2):
+        filename = f&quot;{idx:02d}_slide.png&quot;
+        render_content_slide(
+            output_path=os.path.join(output_folder, filename),
+            slide_num=idx,
+            total_slides=total,
+            header=slide[&quot;header&quot;],
+            trait_label=slide.get(&quot;label_1&quot;, &quot;KEY BIOMECHANICAL TRAIT&quot;),
+            trait_text=slide[&quot;body_1&quot;],
+            takeaway_label=slide.get(&quot;label_2&quot;, &quot;ON-COURT TAKEAWAY&quot;),
+            takeaway_text=slide[&quot;body_2&quot;],
+        )
+    print(f&quot;Rendered {total} slides -&gt; {output_folder}&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    # Example test build for Post 02 (Top 5 Pro Serves)
+    sample_post = {
+        &quot;tag&quot;: &quot;Biomechanics Series #02&quot;,
+        &quot;headline&quot;: &quot;5 Elite Serves. 5 Biomechanical Secrets.&quot;,
+        &quot;subheadline&quot;: &quot;Inside the Serve Mechanics of Zverev, Sinner, Alcaraz, Shelton &amp; Sabalenka&quot;,
+        &quot;slides&quot;: [
+            {
+                &quot;header&quot;: &quot;1. Alexander Zverev — Vertical Leverage&quot;,
+                &quot;body_1&quot;: &quot;Platform stance + high contact point + upright spine angle at impact.&quot;,
+                &quot;body_2&quot;: &quot;Uses 6&#x27;6\&quot; height and vertical extension instead of lateral lean to create steep bounce and heavy kick.&quot;,
+            },
+            {
+                &quot;header&quot;: &quot;2. Jannik Sinner — Elastic Coil&quot;,
+                &quot;body_1&quot;: &quot;Pinpoint stance + deep hip-to-shoulder separation + smooth rhythmic tempo.&quot;,
+                &quot;body_2&quot;: &quot;Stores elastic tension across the anterior sling so the arm whips effortlessly without over-swinging.&quot;,
+            },
+            {
+                &quot;header&quot;: &quot;3. Carlos Alcaraz — Compact Disguise&quot;,
+                &quot;body_1&quot;: &quot;Abbreviated takeback + explosive knee drive + rapid internal shoulder rotation (ISR).&quot;,
+                &quot;body_2&quot;: &quot;Shortens timing variables while hiding slice, kick, and flat serves behind an identical toss.&quot;,
+            },
+            {
+                &quot;header&quot;: &quot;4. Ben Shelton — Catapult Torque&quot;,
+                &quot;body_1&quot;: &quot;Extreme shoulder layback (~180° external rotation) + aggressive forward jump into the court.&quot;,
+                &quot;body_2&quot;: &quot;Maximizes long-axis upper-arm rotation to turn raw leg drive into 140+ mph velocity.&quot;,
+            },
+            {
+                &quot;header&quot;: &quot;5. Aryna Sabalenka — Edge-First Pronation&quot;,
+                &quot;body_1&quot;: &quot;Lowered toss + synced weight transfer + high tossing-arm stability.&quot;,
+                &quot;body_2&quot;: &quot;Leads upward with the racquet edge and keeps the front shoulder tall so forearm pronation squares the strings.&quot;,
+            },
+            {
+                &quot;header&quot;: &quot;The Universal Rule of Pro Serves&quot;,
+                &quot;label_1&quot;: &quot;THE KINETIC SEQUENCE&quot;,
+                &quot;body_1&quot;: &quot;Legs drive up → Hips lead shoulders → Torso snaps → Forearm pronates at contact.&quot;,
+                &quot;label_2&quot;: &quot;FOLLOW FOR MORE&quot;,
+                &quot;body_2&quot;: &quot;Follow Tennis Knowledgebase for weekly pro biomechanics breakdowns and court drills.&quot;,
+            },
+        ],
+    }
+    build_post_slides(&quot;./series_posts/02_serve_top5&quot;, sample_post)
+Use code with caution.
+
+3. How to Run the Full End-to-End Pipeline in Manus
+
+Give Manus this single prompt inside your workspace to generate all 8 folders, render every PNG slide, and schedule the entire 4-week series automatically:
+&quot;Using render_carousel.py, populate the post_spec dictionaries and caption.txt files for all 8 biomechanics installments into ./series_posts/01_serve_chain through ./series_posts/08_overhead_footwork. Render all PNG slides, verify that each folder contains its images and caption.txt, and then run batch_schedule_series.py to schedule all 8 posts to Tennis Knowledgebase.&quot;
+Would you like me to output a single complete Python data file (series_data.py) containing all 8 captions and slide dictionaries pre-formatted so you can run the entire 8-post build and schedule in one click without pasting each installment manually?
+
+Here is the complete, ready-to-run series_data.py file containing all 8 captions, slide specifications, and schedule timestamps—plus a 10-line run_all.py launcher that generates all 8 folders, writes every caption.txt, renders all 53 branded PNG slides, and queues all 8 posts into Tennis Knowledgebase.
+
+1. Save series_data.py
+
+Put this file in your project_folder/ alongside render_carousel.py, publish_fb.py, and batch_schedule_series.py:
+python
+ALL_POSTS = [
+    {
+        &quot;folder&quot;: &quot;./series_posts/01_serve_chain&quot;,
+        &quot;schedule_time&quot;: &quot;2026-12-01 09:00&quot;,
+        &quot;caption&quot;: &quot;&quot;&quot;Most club players think serve power comes from swinging the arm harder. In reality, the hitting arm is just the final whip—over 50% of serve velocity is generated before the shoulder even starts rotating upward.
+
+When you watch elite servers like Jannik Sinner, Ben Shelton, or Aryna Sabalenka, their power comes from a strict proximal-to-distal kinetic chain:
+
+→ Ground Reaction Force &amp; Hip-Shoulder Separation: As the knees bend and the hips drive up and into the court, the pelvis rotates forward while the shoulders stay coiled sideways. That stretch across the anterior oblique sling stores massive elastic energy.
+→ Thoracic Extension &amp; The Trophy Drop: The chest opens toward the sky while the hitting elbow stays aligned with the shoulder plane. As the legs peak their upward drive, the torso snaps forward, pulling the racquet head down into a deep &quot;back-scratch&quot; drop passively—not by muscling it down.
+→ Shoulder External-to-Internal Rotation: The glenohumeral joint rapidly transitions from extreme external rotation (layback) into explosive internal rotation. This long-axis rotation of the upper arm accounts for the single largest spike in racquet head speed just before impact.
+→ Pronation Through Contact: Contrary to the old &quot;wrist snap&quot; myth, the forearm pronates (rotates inward so the thumb turns down) right through the ball, squaring the strings at the exact millisecond of contact.
+
+The #1 Club Player Mistake:
+Pulling the tossing arm down too early. Dropping the left arm collapses your front shoulder, cuts your thoracic extension short, and forces your hitting arm to push the ball into the net.
+
+On-Court Feel Cue:
+Keep your tossing hand pointing toward the sky until your chin tucks into your front shoulder—let your legs and torso pull the racquet up, rather than muscling it from the shoulder.
+
+Which phase of the serve feels hardest to synchronize in your own game—the leg drive timing, the trophy position, or pronation?
+
+#TennisBiomechanics #TennisServe #TennisTechnique #KineticChain #TennisCoaching&quot;&quot;&quot;,
+        &quot;spec&quot;: {
+            &quot;tag&quot;: &quot;Biomechanics Series #01&quot;,
+            &quot;headline&quot;: &quot;Stop Muscling Your Serve&quot;,
+            &quot;subheadline&quot;: &quot;How the Pro Kinetic Chain Generates Effortless MPH&quot;,
+            &quot;slides&quot;: [
+                {
+                    &quot;header&quot;: &quot;1. Ground Drive &amp; Hip Coil&quot;,
+                    &quot;label_1&quot;: &quot;LOWER-BODY LOADING&quot;,
+                    &quot;body_1&quot;: &quot;Legs drive upward into the court; pelvis turns forward while shoulders stay coiled sideways.&quot;,
+                    &quot;label_2&quot;: &quot;ELASTIC ENERGY&quot;,
+                    &quot;body_2&quot;: &quot;Stretches the anterior oblique sling like a rubber band before the arm ever swings up.&quot;,
+                },
+                {
+                    &quot;header&quot;: &quot;2. Passive Trophy Racquet Drop&quot;,
+                    &quot;label_1&quot;: &quot;THORACIC EXTENSION&quot;,
+                    &quot;body_1&quot;: &quot;Chest opens to the sky while the torso snaps forward, pulling the racquet into a deep drop.&quot;,
+                    &quot;label_2&quot;: &quot;WHY IT MATTERS&quot;,
+                    &quot;body_2&quot;: &quot;The racquet drops passively from torso rotation—never by muscling it down with your arm.&quot;,
+                },
+                {
+                    &quot;header&quot;: &quot;3. Internal Rotation &amp; Pronation&quot;,
+                    &quot;label_1&quot;: &quot;LONG-AXIS ACCELERATION&quot;,
+                    &quot;body_1&quot;: &quot;Explosive upper-arm internal rotation pairs with forearm pronation right through impact.&quot;,
+                    &quot;label_2&quot;: &quot;CLUB MISTAKE TO AVOID&quot;,
+                    &quot;body_2&quot;: &quot;Don&#x27;t drop your tossing arm early—keep it high so your front shoulder stays tall through contact.&quot;,
+                },
+            ],
+        },
+    },
+    {
+        &quot;folder&quot;: &quot;./series_posts/02_serve_top5&quot;,
+        &quot;schedule_time&quot;: &quot;2026-12-04 09:00&quot;,
+        &quot;caption&quot;: &quot;&quot;&quot;Every elite server follows the same proximal-to-distal kinetic chain—yet the ATP Top 4 and Aryna Sabalenka each solve the power-and-spin equation in a completely different way.
+
+Here is how the game&#x27;s best servers generate effortless speed and disguisability:
+
+1️⃣ Alexander Zverev (ATP #1) — High-Contact Leverage &amp; Platform Stability
+At 6&#x27;6&quot;, Zverev uses a wide, stable platform stance and a high ball toss to maximize downward angle. His key mechanical edge is maintaining vertical torso alignment at impact—rather than collapsing sideways, he extends straight up through the ball, turning pure height into steep trajectory and heavy kick.
+
+2️⃣ Jannik Sinner (ATP #2) — Elastic Hip-Shoulder Separation &amp; Pinpoint Drive
+Sinner pairs a compact, rhythmic pinpoint stance with extreme thoracic coil. Notice how his front hip drives into the court while his hitting shoulder stays back in deep external rotation—creating a rubber-band snap through the anterior oblique sling that produces massive speed with minimal visible effort.
+
+3️⃣ Carlos Alcaraz (ATP #3) — Compact Takeback &amp; Explosive Pronation
+After refining his motion into a shorter, faster takeback, Alcaraz eliminates wasted rhythm loops. His power comes from rapid ground-reaction force off a deep knee bend paired with violent internal shoulder rotation (ISR) and forearm pronation—allowing him to hit heavy slice out wide or flat bombs down the T from the exact same toss.
+
+4️⃣ Ben Shelton (ATP #4) — Left-Handed Torque &amp; Whip-Like Shoulder Layback
+Shelton&#x27;s 140+ mph lefty serve relies on extreme hip-to-shoulder separation and deep glenohumeral layback (nearly 180° of external rotation). His rear leg drives aggressively upward while his torso uncoils like a catapult, launching him well inside the baseline at landing.
+
+5️⃣ Aryna Sabalenka — Synchronized Weight Transfer &amp; Edge-First Acceleration
+Working with biomechanics coach Gavin MacMillan, Sabalenka transformed her serve by syncing her weight shift with a compact takeback and lowering her ball toss. Instead of muscling the ball early, she leads upward with the racquet edge, holds her tossing arm high to prevent over-rotation, and unleashes explosive forearm pronation through a high contact point.
+
+The Common Thread Across All 5:
+None of them &quot;arm&quot; the ball. Every single one uses their legs and torso to launch the shoulder, letting the forearm pronate passively at the last millisecond.
+
+Which of these five serve motions do you think is the most mechanically efficient model for club players to study?
+
+#TennisBiomechanics #TennisServe #AlexanderZverev #JannikSinner #CarlosAlcaraz #BenShelton #ArynaSabalenka #TennisCoaching&quot;&quot;&quot;,
+        &quot;spec&quot;: {
+            &quot;tag&quot;: &quot;Biomechanics Series #02&quot;,
+            &quot;headline&quot;: &quot;5 Elite Serves. 5 Biomechanical Secrets.&quot;,
+            &quot;subheadline&quot;: &quot;Inside the Serve Mechanics of Zverev, Sinner, Alcaraz, Shelton &amp; Sabalenka&quot;,
+            &quot;slides&quot;: [
+                {
+                    &quot;header&quot;: &quot;1. Alexander Zverev — Vertical Leverage&quot;,
+                    &quot;body_1&quot;: &quot;Platform stance + high contact point + upright spine angle at impact.&quot;,
+                    &quot;body_2&quot;: &quot;Uses 6&#x27;6\&quot; height and vertical extension instead of lateral lean to create steep bounce and heavy kick.&quot;,
+                },
+                {
+                    &quot;header&quot;: &quot;2. Jannik Sinner — Elastic Coil&quot;,
+                    &quot;body_1&quot;: &quot;Pinpoint stance + deep hip-to-shoulder separation + smooth rhythmic tempo.&quot;,
+                    &quot;body_2&quot;: &quot;Stores elastic tension across the core sling so the arm whips effortlessly without over-swinging.&quot;,
+                },
+                {
+                    &quot;header&quot;: &quot;3. Carlos Alcaraz — Compact Disguise&quot;,
+                    &quot;body_1&quot;: &quot;Abbreviated takeback + explosive knee drive + rapid internal shoulder rotation (ISR).&quot;,
+                    &quot;body_2&quot;: &quot;Shortens timing variables while hiding slice, kick, and flat serves behind an identical toss.&quot;,
+                },
+                {
+                    &quot;header&quot;: &quot;4. Ben Shelton — Catapult Torque&quot;,
+                    &quot;body_1&quot;: &quot;Extreme shoulder layback (~180° external rotation) + aggressive forward jump into the court.&quot;,
+                    &quot;body_2&quot;: &quot;Maximizes long-axis upper-arm rotation to turn raw leg drive into 140+ mph velocity.&quot;,
+                },
+                {
+                    &quot;header&quot;: &quot;5. Aryna Sabalenka — Edge-First Pronation&quot;,
+                    &quot;body_1&quot;: &quot;Lowered toss + synced weight transfer + high tossing-arm stability.&quot;,
+                    &quot;body_2&quot;: &quot;Leads upward with the racquet edge and keeps the front shoulder tall so forearm pronation squares the strings.&quot;,
+                },
+                {
+                    &quot;header&quot;: &quot;The Universal Rule of Pro Serves&quot;,
+                    &quot;label_1&quot;: &quot;THE KINETIC SEQUENCE&quot;,
+                    &quot;body_1&quot;: &quot;Legs drive up → Hips lead shoulders → Torso snaps → Forearm pronates at contact.&quot;,
+                    &quot;label_2&quot;: &quot;FOLLOW FOR MORE&quot;,
+                    &quot;body_2&quot;: &quot;Follow Tennis Knowledgebase for weekly pro biomechanics breakdowns.&quot;,
+                },
+            ],
+        },
+    },
+    {
+        &quot;folder&quot;: &quot;./series_posts/03_forehand_top5&quot;,
+        &quot;schedule_time&quot;: &quot;2026-12-08 09:00&quot;,
+        &quot;caption&quot;: &quot;&quot;&quot;Five elite players. Five forehands. Five completely different ways to generate 80+ mph groundstrokes.
+
+While club players try to force topspin by brushing straight up with the wrist, the ATP Top 4 and Aryna Sabalenka generate heavy spin and blistering ball speed through distinct kinetic-chain mechanics:
+
+1️⃣ Alexander Zverev (ATP #1) — Extended Lever &amp; High-Bounce Absorption
+With a long, sweeping takeback and an Eastern-to-Semi-Western grip, Zverev maximizes lever length. His superpower is neutralizing high, heavy balls: he lets his hitting arm extend cleanly away from his torso at impact, using torso rotation rather than tight wrist snap to drive deep, penetrating crosscourt weight.
+
+2️⃣ Jannik Sinner (ATP #2) — Wide Stance, Hip Snap &amp; &quot;Slingshot&quot; Lag
+Use code with caution.
+Sinner loads into a wide, low open stance that anchors his center of mass. As his hips violently unwind, his wrist stays relaxed in deep radial/ulnar lag—creating a whip-like racquet head drop below the ball before accelerating forward and across with massive 3,000+ RPM topspin.
+3️⃣ Carlos Alcaraz (ATP #3) — Compact Unit Turn &amp; Explosive Supination-to-Pronation
+Alcaraz pairs a super-compact takeback with extreme kinetic-chain acceleration. Because his preparation is so short, he can wait until the last split-second before unloading violent hip-shoulder separation and forearm pronation—allowing him to switch seamlessly between heavy looping topspin and 100+ mph flat winners.
+4️⃣ Ben Shelton (ATP #4) — Left-Handed Whip &amp; Vertical Ground Drive
+Shelton attacks the forehand with an aggressive upward leg drive, often leaving the ground at impact. His left-handed Semi-Western/Western hybrid swing path combines deep elbow-tuck lag with steep upward acceleration, producing vicious kicking topspin that jumps out of the opponent&#x27;s strike zone.
+5️⃣ Aryna Sabalenka — Early Contact &amp; Linear Mass Transfer
+Sabalenka routinely hits faster average forehand speeds (~80 mph / 129 km/h) than the top men by taking the ball early on the rise. Rather than looping high over the net with extreme spin, she steps forward into the court, catches the ball well out in front, and drives linearly through the hitting zone with full body weight behind the strings.
+The #1 Takeaway for Your Own Forehand:
+Topspin doesn&#x27;t come from flipping your wrist at the ball—it comes from dropping the racquet head below the contact point via a relaxed arm while your hips and torso rotate forward.
+Which of these five forehand styles matches your own natural swing path—compact and explosive like Alcaraz, or linear and flat-heavy like Sabalenka?
+#TennisBiomechanics #TennisForehand #TopspinForehand #JannikSinner #CarlosAlcaraz #AlexanderZverev #BenShelton #ArynaSabalenka&quot;&quot;&quot;,
+&quot;spec&quot;: {
+&quot;tag&quot;: &quot;Biomechanics Series #03&quot;,
+&quot;headline&quot;: &quot;5 Elite Forehands. 5 Ways to Create Pace &amp; Spin.&quot;,
+&quot;subheadline&quot;: &quot;Biomechanical Breakdown: Zverev, Sinner, Alcaraz, Shelton &amp; Sabalenka&quot;,
+&quot;slides&quot;: [
+{
+&quot;header&quot;: &quot;1. Alexander Zverev — Long Lever Extension&quot;,
+&quot;body_1&quot;: &quot;Full loop takeback + extended hitting arm away from the body at contact.&quot;,
+&quot;body_2&quot;: &quot;Uses lever radius and torso rotation to absorb high balls and drive heavy crosscourt pace.&quot;,
+},
+{
+&quot;header&quot;: &quot;2. Jannik Sinner — Low Stance &amp; Slingshot Lag&quot;,
+&quot;body_1&quot;: &quot;Wide, grounded open stance + relaxed wrist lag below the ball + explosive hip unwind.&quot;,
+&quot;body_2&quot;: &quot;Anchors the lower body so the arm whips effortlessly into 3,000+ RPM heavy topspin.&quot;,
+},
+{
+&quot;header&quot;: &quot;3. Carlos Alcaraz — Compact Explosiveness&quot;,
+&quot;body_1&quot;: &quot;Shortened backswing + violent hip-to-shoulder separation + rapid forearm pronation.&quot;,
+&quot;body_2&quot;: &quot;Buys extra reaction time while disguising heavy topspin loops vs. 100+ mph flat winners.&quot;,
+},
+{
+&quot;header&quot;: &quot;4. Ben Shelton — Vertical Lefty Whip&quot;,
+&quot;body_1&quot;: &quot;Aggressive upward leg drive + deep elbow lag + steep low-to-high swing plane.&quot;,
+&quot;body_2&quot;: &quot;Converts vertical ground reaction force into kicking lefty topspin that jumps high off the bounce.&quot;,
+},
+{
+&quot;header&quot;: &quot;5. Aryna Sabalenka — Early Linear Drive&quot;,
+&quot;body_1&quot;: &quot;Early preparation before the bounce + contact well in front + forward weight transfer.&quot;,
+&quot;body_2&quot;: &quot;Hits through the ball on the rise with flatter, linear momentum—averaging ~80 mph.&quot;,
+},
+{
+&quot;header&quot;: &quot;How Pros Actually Create Topspin&quot;,
+&quot;label_1&quot;: &quot;THE WHIP MECHANIC&quot;,
+&quot;body_1&quot;: &quot;Hips unwind first → Relaxed arm drops racquet below the ball → Torso pulls racquet up through impact.&quot;,
+&quot;label_2&quot;: &quot;FOLLOW FOR MORE&quot;,
+&quot;body_2&quot;: &quot;Follow Tennis Knowledgebase for weekly pro biomechanics breakdowns.&quot;,
+},
+],
+},
+},
+{
+&quot;folder&quot;: &quot;./series_posts/04_two_handed_bh&quot;,
+&quot;schedule_time&quot;: &quot;2026-12-11 09:00&quot;,
+&quot;caption&quot;: &quot;&quot;&quot;The two-handed backhand is often called a &quot;left-handed forehand&quot; (for righties)—yet the ATP Top 4 and Aryna Sabalenka use dramatically different arm dominance, stance loading, and swing paths to turn their backhand into an offensive weapon.
+Here is how the game&#x27;s best two-handers generate effortless depth, angles, and down-the-line winners:
+1️⃣ Alexander Zverev (ATP #1) — Extended Two-Arm Lever &amp; Linear Stability
+Widely regarded as having one of the best two-handed backhands in tennis history, Zverev keeps both arms remarkably straight through the hitting zone. By turning his shoulders past 90° on the unit turn and driving linearly through a closed or neutral stance, he creates a massive, repeatable pendulum that absorbs 130+ mph serves and redirects pace effortlessly down the line.
+2️⃣ Jannik Sinner (ATP #2) — Wide Base, Core Coil &amp; Whip-Like Left-Arm Acceleration
+Sinner attacks the backhand from an ultra-wide, low base that keeps his head completely level through contact. As his hips unwind into the court, his dominant top (left) hand pulls the racquet butt toward the ball before releasing the tip forward—generating heavy, penetrating topspin even when stretched wide on defense.
+3️⃣ Carlos Alcaraz (ATP #3) — Compact Preparation &amp; Rapid Hip Unwind
+Alcaraz eliminates excess backswing on his two-hander, letting the racquet drop cleanly below the ball during the forward swing rather than taking a high loop. That compact setup allows him to catch balls early on the rise, whip sharp crosscourt angles, and disguise his signature backhand drop shot with the exact same shoulder turn.
+4️⃣ Ben Shelton (ATP #4) — Left-Handed Power Drive &amp; Heavy Top-Hand Dominance
+As a lefty, Shelton&#x27;s right arm acts as his dominant top hand—and he uses it like a true second forehand. Loading aggressively onto his front leg, he accelerates upward through the ball with steep low-to-high racquet head speed, giving his backhand heavy kicking bounce into a right-hander&#x27;s strike zone.
+5️⃣ Aryna Sabalenka — Early Contact &amp; Compact Linear Punch
+Sabalenka&#x27;s two-handed backhand thrives on timing and forward weight transfer rather than big windups. She turns her upper body early, keeps her elbows close to her ribs during the forward pull, and strikes the ball well out in front—turning defensive rallies into instant down-the-line winners.
+The #1 Takeaway for Your Own Two-Handed Backhand:
+Stop trying to push the ball with your bottom arm. Let your top hand (left hand for righties, right hand for lefties) lead the swing like a non-dominant forehand while your torso rotates through impact.
+Which of these five two-handed backhands is your favorite to watch—Zverev&#x27;s laser down-the-line or Sinner&#x27;s heavy crosscourt rally ball?
+#TennisBiomechanics #TwoHandedBackhand #TennisBackhand #AlexanderZverev #JannikSinner #CarlosAlcaraz #BenShelton #ArynaSabalenka&quot;&quot;&quot;,
+&quot;spec&quot;: {
+&quot;tag&quot;: &quot;Biomechanics Series #04&quot;,
+&quot;headline&quot;: &quot;5 Elite Two-Handers. 5 Ways to Own the Backhand Wing.&quot;,
+&quot;subheadline&quot;: &quot;Biomechanical Breakdown: Zverev, Sinner, Alcaraz, Shelton &amp; Sabalenka&quot;,
+&quot;slides&quot;: [
+{
+&quot;header&quot;: &quot;1. Alexander Zverev — Extended Pendulum Lever&quot;,
+&quot;body_1&quot;: &quot;90°+ shoulder coil + straight-arm extension through contact + linear weight transfer.&quot;,
+&quot;body_2&quot;: &quot;Maximizes lever stability to absorb heavy pace and fire laser winners down the line.&quot;,
+},
+{
+&quot;header&quot;: &quot;2. Jannik Sinner — Low Stance &amp; Top-Hand Whip&quot;,
+&quot;body_1&quot;: &quot;Ultra-wide grounded base + quiet head + explosive left-arm acceleration.&quot;,
+&quot;body_2&quot;: &quot;Generates heavy, consistent depth even from stretched open-stance defensive positions.&quot;,
+},
+{
+&quot;header&quot;: &quot;3. Carlos Alcaraz — Compact On-The-Rise Timing&quot;,
+&quot;body_1&quot;: &quot;Minimal backswing + smooth racquet drop + identical setup for drive or drop shot.&quot;,
+&quot;body_2&quot;: &quot;Takes time away from opponents while keeping total tactical disguise.&quot;,
+},
+{
+&quot;header&quot;: &quot;4. Ben Shelton — Lefty Top-Hand Drive&quot;,
+&quot;body_1&quot;: &quot;Aggressive front-leg load + steep low-to-high swing path driven by his right top hand.&quot;,
+&quot;body_2&quot;: &quot;Turns his backhand into a heavy-spinning weapon that kicks high to a righty&#x27;s backhand.&quot;,
+},
+{
+&quot;header&quot;: &quot;5. Aryna Sabalenka — Compact Linear Punch&quot;,
+&quot;body_1&quot;: &quot;Early unit turn + elbows tucked close to the core + early contact in front.&quot;,
+&quot;body_2&quot;: &quot;Redirects opponent speed into flat, penetrating winners with zero wasted motion.&quot;,
+},
+{
+&quot;header&quot;: &quot;The Secret to Two-Handed Power&quot;,
+&quot;label_1&quot;: &quot;TOP-HAND DOMINANCE&quot;,
+&quot;body_1&quot;: &quot;Turn shoulders early → Drop racquet below the ball → Let your top hand drive through impact.&quot;,
+&quot;label_2&quot;: &quot;FOLLOW FOR MORE&quot;,
+&quot;body_2&quot;: &quot;Follow Tennis Knowledgebase for weekly pro biomechanics breakdowns.&quot;,
+},
+],
+},
+},
+{
+&quot;folder&quot;: &quot;./series_posts/05_one_handed_bh&quot;,
+&quot;schedule_time&quot;: &quot;2026-12-15 09:00&quot;,
+&quot;caption&quot;: &quot;&quot;&quot;The one-handed backhand isn&#x27;t powered by a big arm swing—it&#x27;s powered by thoracic coil, a locked hitting shoulder, and the &quot;double-bend&quot; braking action of your non-dominant arm.
+Yet when you compare five of the greatest one-handers in modern tennis, each uses a distinct grip, backswing loop, and release mechanic to generate effortless speed and heavy topspin:
+1️⃣ Roger Federer — Compact Timing, Early Contact &amp; Fluid Pronation-to-Supination
+Federer uses a conservative Eastern backhand grip paired with a compact, rhythmic loop. His secret is catching the ball early on the rise well in front of his lead hip while his left arm pulls backward like a brake—halting torso rotation at the exact instant of contact so all rotational energy transfers cleanly into the racquet head.
+2️⃣ Stan Wawrinka — Deep Thoracic Coil &amp; Explosive Full-Body Unwind
+Wawrinka&#x27;s legendary heavy backhand starts with an extreme shoulder turn—often showing his back to the net—paired with a slightly stronger Eastern/Semi-Western backhand grip. Loading deeply onto his front leg, he unwinds from the ground up with violent posterior-shoulder acceleration, launching 95+ mph missiles down the line even from behind the baseline.
+3️⃣ Stefanos Tsitsipas — High Loop Takeback &amp; Steep Low-to-High Spin Generation
+Tsitsipas takes the racquet higher on his preparation loop than almost any other pro, letting gravity accelerate the racquet head down into a deep drop below the ball. That steep vertical swing path allows him to generate massive topspin clearance over the net—though its longer windup requires early footwork against flat, fast-paced balls.
+4️⃣ Lorenzo Musetti — Elastic Wrist Lag, Extreme Grip &amp; Effortless Variety
+Musetti uses an aggressive, slightly extreme backhand grip with remarkable forearm and wrist elasticity. By keeping his hitting arm relaxed during the forward pull and snapping into supination right through impact, he creates ferocious heavy topspin crosscourt—while effortlessly disguising his signature biting backhand slice from the exact same shoulder turn.
+5️⃣ Grigor Dimitrov — Classic Kinetic Chain &amp; Seamless Transition to Slice
+Dimitrov blends textbook closed-stance balance with explosive hip-to-shoulder separation. Notice how his chest stays sideways through impact while his non-hitting hand spreads wide behind him—stabilizing his spine angle so he can either drive heavy topspin or seamlessly knife a low, skidding slice when stretched wide.
+The #1 Takeaway for Your Own One-Handed Backhand:
+Never over-rotate your chest toward the net during the swing. Keep your shoulders sideways through impact and pull your non-hitting arm backward as a counterweight—that single braking action unlocks effortless racquet head speed.
+Which of these five one-handed backhands is the ultimate gold standard to watch—Federer&#x27;s effortless timing or Wawrinka&#x27;s pure raw power?
+#TennisBiomechanics #OneHandedBackhand #TennisBackhand #RogerFederer #StanWawrinka #StefanosTsitsipas #LorenzoMusetti #GrigorDimitrov&quot;&quot;&quot;,
+&quot;spec&quot;: {
+&quot;tag&quot;: &quot;Biomechanics Series #05&quot;,
+&quot;headline&quot;: &quot;5 Masterclasses in the One-Handed Backhand&quot;,
+&quot;subheadline&quot;: &quot;Biomechanical Breakdown: Federer, Wawrinka, Tsitsipas, Musetti &amp; Dimitrov&quot;,
+&quot;slides&quot;: [
+{
+&quot;header&quot;: &quot;1. Roger Federer — Early On-The-Rise Timing&quot;,
+&quot;body_1&quot;: &quot;Eastern grip + compact loop + sharp left-arm counterweight brake at contact.&quot;,
+&quot;body_2&quot;: &quot;Takes time away from opponents by meeting the ball early well in front of the lead hip.&quot;,
+},
+{
+&quot;header&quot;: &quot;2. Stan Wawrinka — Extreme Coil &amp; Raw Torque&quot;,
+&quot;body_1&quot;: &quot;110°+ shoulder turn + heavy front-leg load + explosive posterior-shoulder drive.&quot;,
+&quot;body_2&quot;: &quot;Generates unmatched linear power and heavy ball weight from deep behind the baseline.&quot;,
+},
+{
+&quot;header&quot;: &quot;3. Stefanos Tsitsipas — High Loop &amp; Heavy Spin&quot;,
+&quot;body_1&quot;: &quot;High preparation loop + deep gravity drop + steep low-to-high swing plane.&quot;,
+&quot;body_2&quot;: &quot;Creates huge net clearance and kicking topspin, ideal for dominating baseline rallies.&quot;,
+},
+{
+&quot;header&quot;: &quot;4. Lorenzo Musetti — Elastic Lag &amp; Disguise&quot;,
+&quot;body_1&quot;: &quot;Strong backhand grip + relaxed forearm lag + rapid supination through impact.&quot;,
+&quot;body_2&quot;: &quot;Delivers sharp crosscourt angles and hides biting slices behind an identical unit turn.&quot;,
+},
+{
+&quot;header&quot;: &quot;5. Grigor Dimitrov — Textbook Balance &amp; Variety&quot;,
+&quot;body_1&quot;: &quot;Closed-stance stability + wide counter-balancing off-arm + quiet chest angle.&quot;,
+&quot;body_2&quot;: &quot;Maintains a rock-solid spine axis to attack with topspin or neutralize with low skidding slices.&quot;,
+},
+{
+&quot;header&quot;: &quot;The Golden Rule of the One-Hander&quot;,
+&quot;label_1&quot;: &quot;THE COUNTERWEIGHT BRAKE&quot;,
+&quot;body_1&quot;: &quot;Coil sideways → Drop racquet below ball → Pull off-arm back while keeping chest sideways at impact.&quot;,
+&quot;label_2&quot;: &quot;FOLLOW FOR MORE&quot;,
+&quot;body_2&quot;: &quot;Follow Tennis Knowledgebase for weekly pro biomechanics breakdowns.&quot;,
+},
+],
+},
+},
+{
+&quot;folder&quot;: &quot;./series_posts/06_return_of_serve&quot;,
+&quot;schedule_time&quot;: &quot;2026-12-18 09:00&quot;,
+&quot;caption&quot;: &quot;&quot;&quot;Against a 135 mph first serve, you have less than 0.45 seconds from racquet impact to contact on your side of the net. There is zero time for a full backswing—yet the game&#x27;s best returners turn defensive blocks into neutral or offensive depth on the very first shot.
+Here is how Novak Djokovic, Jannik Sinner, Carlos Alcaraz, Alexander Zverev, and Aryna Sabalenka engineer their return mechanics:
+1️⃣ Novak Djokovic — Wide Elastic Split-Step &amp; Compact Torso Block
+The gold standard of returning starts before the server hits the ball. Djokovic lands his wide, low split-step at the exact millisecond the server strikes the ball, loading his ankles like coiled springs. Instead of taking his hands back, he rotates his shoulders as a single unit with the racquet head staying in front of his chest—using core stability and firm wrist alignment to redirect 130+ mph pace deep down the middle.
+2️⃣ Jannik Sinner — Low Center of Gravity &amp; Explosive First-Step Push-Off
+Sinner returns from an ultra-wide, grounded athletic base that keeps his head completely level through contact. By pairing a synchronized split-step with an immediate outside-foot push-off (crossover or lateral step), he channels opponent speed into a compact, whip-like forward swing—allowing him to attack second serves and neutralize heavy kick serves on the rise.
+3️⃣ Carlos Alcaraz — Dynamic Court Positioning &amp; Split-Second Acceleration
+Alcaraz constantly disrupts a server&#x27;s rhythm by varying his return depth—from stepping right onto the baseline to dropping deep behind it to unleash full swings. On aggressive baseline returns, his ultra-short unit turn lets him absorb pace with a firm front shoulder while still generating violent hip-to-shoulder snap to rip winners off mediocre first serves.
+4️⃣ Alexander Zverev — Deep-Court Leverage &amp; Full-Swing Absorption
+At 6&#x27;6&quot;, Zverev often stands several feet behind the baseline on first serves to buy extra reaction time. That extra space allows his long levers to take a fuller, rhythmic swing path—converting high-bouncing kick and slice serves into heavy, deep crosscourt rally balls that immediately erase the server&#x27;s advantage.
+5️⃣ Aryna Sabalenka — Forward Momentum &amp; Early Strike-Zone Attack
+Sabalenka treats the return as a first-strike weapon rather than a neutralizer. She steps forward through her split-step to catch the ball early at the top of the bounce, keeping her elbows close to her ribs for a compact, linear punch that sends flat, heavy returns skidding deep into the corners before the server recovers from their landing.
+The #1 Takeaway for Your Own Return of Serve:
+Stop taking a backswing on fast first serves. Land your split-step just as the server makes contact, turn your shoulders instead of pulling your arm back, and let the server&#x27;s own pace supply 80% of your power.
+Which return philosophy works best for your own game—standing right on the baseline to block early like Djokovic, or stepping back to take a full swing like Zverev?
+#TennisBiomechanics #ReturnOfServe #TennisReturn #NovakDjokovic #JannikSinner #CarlosAlcaraz #AlexanderZverev #ArynaSabalenka&quot;&quot;&quot;,
+&quot;spec&quot;: {
+&quot;tag&quot;: &quot;Biomechanics Series #06&quot;,
+&quot;headline&quot;: &quot;0.45 Seconds to React: Elite Return Mechanics&quot;,
+&quot;subheadline&quot;: &quot;Biomechanical Breakdown: Djokovic, Sinner, Alcaraz, Zverev &amp; Sabalenka&quot;,
+&quot;slides&quot;: [
+{
+&quot;header&quot;: &quot;1. Novak Djokovic — Elastic Split &amp; Compact Block&quot;,
+&quot;body_1&quot;: &quot;Wide low split-step timed to opponent impact + zero hand backswing + firm wrist unit turn.&quot;,
+&quot;body_2&quot;: &quot;Redirects 130+ mph serves deep down the middle by borrowing the server&#x27;s own pace.&quot;,
+},
+{
+&quot;header&quot;: &quot;2. Jannik Sinner — Grounded Base &amp; Lateral Push&quot;,
+&quot;body_1&quot;: &quot;Ultra-wide stance + level head + explosive outside-foot push-off into a compact swing.&quot;,
+&quot;body_2&quot;: &quot;Maintains balance on wide serves while taking second serves early on the rise.&quot;,
+},
+{
+&quot;header&quot;: &quot;3. Carlos Alcaraz — Positioning &amp; Compact Snap&quot;,
+&quot;body_1&quot;: &quot;Variable depth positioning + abbreviated unit turn + rapid hip-shoulder unwind.&quot;,
+&quot;body_2&quot;: &quot;Disrupts server targets while turning short-angle or middle serves into instant winners.&quot;,
+},
+{
+&quot;header&quot;: &quot;4. Alexander Zverev — Deep-Court Leverage&quot;,
+&quot;body_1&quot;: &quot;Deep return stance + extra reaction time + extended swing arc through high contact.&quot;,
+&quot;body_2&quot;: &quot;Uses his 6&#x27;6&quot; reach to neutralize heavy kick serves and reset points with deep crosscourt weight.&quot;,
+},
+{
+&quot;header&quot;: &quot;5. Aryna Sabalenka — Early First-Strike Punch&quot;,
+&quot;body_1&quot;: &quot;Forward split-step momentum + compact elbows + early linear contact in front.&quot;,
+&quot;body_2&quot;: &quot;Turns the return into an immediate offensive weapon that puts servers on defense on shot two.&quot;,
+},
+{
+&quot;header&quot;: &quot;The 3-Step Pro Return Formula&quot;,
+&quot;label_1&quot;: &quot;NO BACKSWING NEEDED&quot;,
+&quot;body_1&quot;: &quot;1. Split-step at opponent impact → 2. Turn shoulders as one unit → 3. Meet ball in front with firm wrist.&quot;,
+&quot;label_2&quot;: &quot;FOLLOW FOR MORE&quot;,
+&quot;body_2&quot;: &quot;Follow Tennis Knowledgebase for weekly pro biomechanics breakdowns.&quot;,
+},
+],
+},
+},
+{
+&quot;folder&quot;: &quot;./series_posts/07_volley_net_play&quot;,
+&quot;schedule_time&quot;: &quot;2026-12-22 09:00&quot;,
+&quot;caption&quot;: &quot;&quot;&quot;Most club players miss volleys because they treat them like mini-groundstrokes—taking a backswing, swinging down at the ball, and running straight through the split-step.
+At the elite level, finishing at the net is all about braking momentum, controlling the racquet head above the wrist, and absorbing or redirecting pace with minimal joint motion. Here is how Carlos Alcaraz, Jannik Sinner, Roger Federer, Novak Djokovic, and Aryna Sabalenka engineer their net transitions and volleys:
+1️⃣ Carlos Alcaraz — Explosive First-Step Burst &amp; Soft-Hand Deceleration
+Alcaraz transitions to the net behind heavy forehands using rapid acceleration, then executes a crisp, wide split-step just before his opponent makes contact. His secret is sudden deceleration: his lower body anchors low to the court while his Continental grip and relaxed fingers absorb 90+ mph passing shots into feathered drop volleys—or punch crisp angles off high floaters.
+2️⃣ Jannik Sinner — Linear Forward Momentum &amp; Compact Shoulder Block
+Sinner rarely rushes the net recklessly; he follows deep, heavy baseline strikes that pin opponents behind the court. At the net, he keeps his elbows tucked well in front of his torso with a locked wrist angle, using a short, linear forward step with the opposite foot to punch deep, skidding volleys into the open court without any backswing.
+3️⃣ Roger Federer — Quiet Head, Diagonal Step &amp; Effortless Wrist Stability
+The textbook model of net biomechanics. Federer&#x27;s head stays completely still from split-step to follow-through while his racquet head stays above his wrist (the &quot;L-position&quot;). Instead of lunging straight at the ball, he steps diagonally toward the contact point—creating natural underspin slice and pinpoint placement with zero wasted motion.
+4️⃣ Novak Djokovic — Low Center of Gravity &amp; Defensive Absorption
+Djokovic excels at handling low, dipping passing shots below net height. Rather than bending at the waist (which drops the racquet head), he drops his hips vertically into a deep squat, keeping his spine upright and the racquet face slightly open so he can lift low balls cleanly over the tape without popping them up.
+5️⃣ Aryna Sabalenka — Aggressive Court-Closing &amp; High-Contact Put-Aways
+Sabalenka uses her massive baseline weight to force short replies, closing the net quickly to cut off angles. On high and mid-height volleys, she keeps her non-hitting arm engaged for balance and drives her body weight linearly through a firm Continental grip—turning defensive floating replies into decisive, unreturnable put-aways.
+The #1 Takeaway for Your Own Volleys:
+Never swing back or break your wrist. Keep your elbows in front of your ribs, keep the racquet head higher than your wrist, and step diagonally into the ball with your opposite foot as you make contact.
+Which net skill gives you the biggest challenge on court—timing your split-step during the transition, or handling low volleys below the net?
+#TennisBiomechanics #TennisVolley #NetPlay #CarlosAlcaraz #JannikSinner #RogerFederer #NovakDjokovic #ArynaSabalenka&quot;&quot;&quot;,
+&quot;spec&quot;: {
+&quot;tag&quot;: &quot;Biomechanics Series #07&quot;,
+&quot;headline&quot;: &quot;Stop Swinging at Volleys: Pro Net Mechanics&quot;,
+&quot;subheadline&quot;: &quot;Biomechanical Breakdown: Alcaraz, Sinner, Federer, Djokovic &amp; Sabalenka&quot;,
+&quot;slides&quot;: [
+{
+&quot;header&quot;: &quot;1. Carlos Alcaraz — Explosive Transition &amp; Touch&quot;,
+&quot;body_1&quot;: &quot;Rapid baseline-to-net burst + wide braking split-step + soft finger deceleration.&quot;,
+&quot;body_2&quot;: &quot;Anchors his center of mass before opponent impact to absorb hard passing shots into drop volleys.&quot;,
+},
+{
+&quot;header&quot;: &quot;2. Jannik Sinner — Compact Shoulder Block&quot;,
+&quot;body_1&quot;: &quot;Elbows tucked in front of ribs + locked wrist angle + linear opposite-foot step.&quot;,
+&quot;body_2&quot;: &quot;Punches deep, skidding volleys into the open court with zero backswing.&quot;,
+},
+{
+&quot;header&quot;: &quot;3. Roger Federer — Quiet Head &amp; Diagonal Step&quot;,
+&quot;body_1&quot;: &quot;Level head through contact + racquet head above wrist + 45° diagonal step to the ball.&quot;,
+&quot;body_2&quot;: &quot;Uses body weight and a firm Continental angle to carve natural underspin with effortless precision.&quot;,
+},
+{
+&quot;header&quot;: &quot;4. Novak Djokovic — Hip-Drop Low Volley Control&quot;,
+&quot;body_1&quot;: &quot;Deep knee/hip bend + upright spine + slightly open racquet face on low balls.&quot;,
+&quot;body_2&quot;: &quot;Drops his hips instead of bending his waist to lift dipping passing shots cleanly over the net.&quot;,
+},
+{
+&quot;header&quot;: &quot;5. Aryna Sabalenka — Aggressive High-Contact Finish&quot;,
+&quot;body_1&quot;: &quot;Fast court-closing footwork + active off-arm balance + firm linear weight transfer.&quot;,
+&quot;body_2&quot;: &quot;Cuts off opponent angles early to turn floating defensive balls into instant put-aways.&quot;,
+},
+{
+&quot;header&quot;: &quot;The 3 Golden Rules of Pro Volleying&quot;,
+&quot;label_1&quot;: &quot;CLEAN NET TECHNIQUE&quot;,
+&quot;body_1&quot;: &quot;1. Split-step before opponent swings → 2. Keep racquet head above wrist → 3. Step diagonally into contact.&quot;,
+&quot;label_2&quot;: &quot;FOLLOW FOR MORE&quot;,
+&quot;body_2&quot;: &quot;Follow Tennis Knowledgebase for weekly pro biomechanics breakdowns.&quot;,
+},
+],
+},
+},
+{
+&quot;folder&quot;: &quot;./series_posts/08_overhead_footwork&quot;,
+&quot;schedule_time&quot;: &quot;2026-12-25 09:00&quot;,
+&quot;caption&quot;: &quot;&quot;&quot;Why do club players either dump overheads into the net or let deep lobs bounce right over their heads? Because they backpedal with their chest facing the net—killing both their court speed and their kinetic chain.
+When an opponent throws up a defensive lob, elite players execute an instant sideways turn, scissor-kick transfer, and serve-like pronation whip. Here is how Carlos Alcaraz, Jannik Sinner, Novak Djokovic, Roger Federer, and Aryna Sabalenka master the overhead and deep lob recovery:
+1️⃣ Carlos Alcaraz — Explosive Sideways Crossover &amp; Scissor-Kick Power
+The moment an opponent&#x27;s racquet face opens for a lob, Alcaraz pivots sideways and uses rapid crossover steps instead of backpedaling. On deep, high lobs, he plants his back leg, drives upward off the court, and executes a mid-air scissor kick—rotating his hips 180° in the air so he can smash winners even from behind the baseline.
+2️⃣ Jannik Sinner — Early Racquet Preparation &amp; Long-Lever Extension
+Sinner eliminates wasted overhead windups by lifting his racquet straight into the trophy position as he moves back. At 6&#x27;3&quot;, he uses his tossing/non-dominant arm to track the ball like a sightline while keeping his spine tall—unleashing full shoulder internal rotation and forearm pronation at maximum reach so he never collapses into the ball.
+3️⃣ Novak Djokovic — Defensive Lob Retrieval &amp; Reverse-Hip Recovery
+When stretched by a top-spin lob that clears his reach, Djokovic sprints diagonally backward in a sideways sprint, tracks the ball over his inside shoulder, and uses a deep knee-drop open-stance plant to whip a high defensive counter-lob—or an acute-angle tweener/forehand squash shot—before pushing off his outside leg to recover immediately.
+4️⃣ Roger Federer — Quiet Head &amp; Effortless Angle Placement
+Federer rarely tries to hit overheads through the court; instead, he prioritizes balance and acute angles. Notice how his non-hitting hand points directly at the descending ball until the final split-second, keeping his front shoulder elevated and his head still so he can carve crisp short-angle smashes out of reach.
+5️⃣ Aryna Sabalenka — Aggressive Net-Closing &amp; High-Contact Acceleration
+Sabalenka attacks mid-court lobs by reading the opponent&#x27;s defensive grip early and taking small adjustment steps right up to the contact point. Rather than letting the ball drop into her strike zone, she meets it at its peak with a firm Continental grip and explosive forearm pronation—crushing overheads straight into the open court.
+The #1 Takeaway for Your Own Overheads:
+Never backpedal facing the net. Turn sideways immediately, point your non-dominant hand at the ball like a radar dish, and use small adjustment steps so the ball stays slightly in front of your hitting shoulder at impact.
+Which overhead situation gives you the most trouble—deep lobs that force you to scissor-kick backward, or high floating lobs where you have too much time to think?
+#TennisBiomechanics #OverheadSmash #TennisFootwork #CarlosAlcaraz #JannikSinner #NovakDjokovic #RogerFederer #ArynaSabalenka&quot;&quot;&quot;,
+&quot;spec&quot;: {
+&quot;tag&quot;: &quot;Biomechanics Series #08&quot;,
+&quot;headline&quot;: &quot;Stop Backpedaling on Lobs: Pro Overhead Mechanics&quot;,
+&quot;subheadline&quot;: &quot;Biomechanical Breakdown: Alcaraz, Sinner, Djokovic, Federer &amp; Sabalenka&quot;,
+&quot;slides&quot;: [
+{
+&quot;header&quot;: &quot;1. Carlos Alcaraz — Crossover &amp; Scissor-Kick Power&quot;,
+&quot;body_1&quot;: &quot;Immediate sideways pivot + crossover sprint + 180° mid-air hip rotation.&quot;,
+&quot;body_2&quot;: &quot;Turns deep defensive lobs into offensive winners even from behind the baseline.&quot;,
+},
+{
+&quot;header&quot;: &quot;2. Jannik Sinner — Early Trophy &amp; Full Extension&quot;,
+&quot;body_1&quot;: &quot;Direct lift into trophy position + tall spine + explosive forearm pronation.&quot;,
+&quot;body_2&quot;: &quot;Maximizes vertical reach without collapsing his front shoulder into the net.&quot;,
+},
+{
+&quot;header&quot;: &quot;3. Novak Djokovic — Deep Lob Retrieval &amp; Recovery&quot;,
+&quot;body_1&quot;: &quot;Diagonal sideways sprint + over-the-shoulder tracking + open-stance outside-foot push-off.&quot;,
+&quot;body_2&quot;: &quot;Neutralizes over-the-head lobs and recovers center-court position in two explosive steps.&quot;,
+},
+{
+&quot;header&quot;: &quot;4. Roger Federer — Radar Arm &amp; Angle Precision&quot;,
+&quot;body_1&quot;: &quot;Non-hitting hand tracking the ball + quiet head + acute-angle wrist pronation.&quot;,
+&quot;body_2&quot;: &quot;Uses balance and placement rather than raw brute force to end points cleanly.&quot;,
+},
+{
+&quot;header&quot;: &quot;5. Aryna Sabalenka — Peak-Height Acceleration&quot;,
+&quot;body_1&quot;: &quot;Early defensive read + micro-adjustment steps + high-contact downward whip.&quot;,
+&quot;body_2&quot;: &quot;Attacks mid-court lobs at their highest point before they drop into a tough strike zone.&quot;,
+},
+{
+&quot;header&quot;: &quot;The 3-Step Pro Overhead Checklist&quot;,
+&quot;label_1&quot;: &quot;NEVER BACKPEDAL&quot;,
+&quot;body_1&quot;: &quot;1. Turn sideways &amp; crossover → 2. Point off-hand at the ball → 3. Small steps &amp; pronate through impact.&quot;,
+&quot;label_2&quot;: &quot;FOLLOW FOR MORE&quot;,
+&quot;body_2&quot;: &quot;Follow Tennis Knowledgebase for weekly pro biomechanics breakdowns.&quot;,
+},
+],
+},
+},
+]
+
+---
+
+### 2. One-Click Build &amp; Schedule Launcher (`run_all.py`)
+
+Save this launcher in the same folder and run `python run_all.py` (or tell **Manus**: *&quot;Run `run_all.py`&quot;*):
+
+```python
+import os
+import time
+from series_data import ALL_POSTS
+from render_carousel import build_post_slides
+from publish_fb import publish_carousel
+
+os.environ[&quot;TZ&quot;] = &quot;America/Vancouver&quot;
+if hasattr(time, &quot;tzset&quot;):
+    time.tzset()
+
+def build_and_schedule_all(dry_run: bool = False):
+    for idx, post in enumerate(ALL_POSTS, start=1):
+        folder = post[&quot;folder&quot;]
+        os.makedirs(folder, exist_ok=True)
+
+        # 1. Write caption.txt
+        caption_path = os.path.join(folder, &quot;caption.txt&quot;)
+        with open(caption_path, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:
+            f.write(post[&quot;caption&quot;].strip())
+
+        # 2. Render all PNG slides
+        build_post_slides(folder, post[&quot;spec&quot;])
+
+        # 3. Schedule via Facebook Graph API (unless dry_run=True)
+        if not dry_run:
+            print(f&quot;[{idx}/{len(ALL_POSTS)}] Scheduling {folder} -&gt; {post[&#x27;schedule_time&#x27;]}...&quot;)
+            res = publish_carousel(
+                caption=post[&quot;caption&quot;].strip(),
+                image_folder=folder,
+                schedule_time=post[&quot;schedule_time&quot;],
+            )
+            print(f&quot;   -&gt; Scheduled Post ID: {res.get(&#x27;id&#x27;, res)}&quot;)
+            time.sleep(2)
+
+if __name__ == &quot;__main__&quot;:
+    # Tip: Set dry_run=True first if you want to inspect the rendered PNGs before scheduling!
+    build_and_schedule_all(dry_run=False)
+
+Quick Tip Before Running
+
+• Run with dry_run=True once if you want to preview the generated 1080×1350 slides locally first, then switch to dry_run=False to queue all 8 posts onto your Tennis Knowledgebase calendar through December 25, 2026.
+Would you like to add a custom logo watermark or player silhouette/court diagram overlay to render_carousel.py before running run_all.py, or is the clean typographic layout ready to launch?
+
+Here is the updated render_carousel.py with your TFL — The Tennis Future Lab circular emblem integrated into every slide.
+Because your uploaded image contains a baked-in checkerboard pattern around the outer circle, the script automatically applies a clean circular alpha mask (crop_circular_logo) so the badge blends seamlessly onto the dark court background with zero checkerboard edges.
+
+1. Save Your Logo File
+
+Save your logo image into your project_folder/ as logo.png (so the folder looks like this):
+Show Code
+Download diagram SVG
+
+2. Updated render_carousel.py (With Auto-Masked Circular Logo)
+
+Replace your render_carousel.py with this updated version—it places a crisp 150×150 badge in the top-right corner of Cover Slides and a 54×54 badge in the bottom-left footer of every slide:
+python
+import os
+import textwrap
+from PIL import Image, ImageDraw, ImageFont
+
+# Brand Palette (Dark Court Slate + Bronze/Optic Yellow Accents)
+BG_DARK = (15, 23, 36)         # #0F1724 Deep Navy/Slate
+CARD_BG = (26, 38, 58)         # #1A263A Elevated Card Surface
+ACCENT_YELLOW = (212, 245, 52) # #D4F534 Tennis Ball Optic Yellow
+ACCENT_CYAN = (56, 189, 248)   # #38BDF8 Biomechanical Vector Blue
+TEXT_WHITE = (248, 250, 252)   # #F8FAFC Primary Text
+TEXT_MUTED = (148, 163, 184)   # #94A3B8 Secondary Text
+BORDER_SUBTLE = (45, 62, 88)   # #2D3E58 Card Border
+
+WIDTH, HEIGHT = 1080, 1350
+DEFAULT_LOGO_PATH = &quot;./logo.png&quot;
+
+
+def load_font(size: int, bold: bool = False) -&gt; ImageFont.FreeTypeFont:
+    &quot;&quot;&quot;Loads system TrueType fonts across Linux, macOS, and Windows with fallback.&quot;&quot;&quot;
+    candidates = (
+        [
+            &quot;/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf&quot;,
+            &quot;/System/Library/Fonts/Supplemental/Arial Bold.ttf&quot;,
+            &quot;C:/Windows/Fonts/arialbd.ttf&quot;,
+        ]
+        if bold
+        else [
+            &quot;/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf&quot;,
+            &quot;/System/Library/Fonts/Supplemental/Arial.ttf&quot;,
+            &quot;C:/Windows/Fonts/arial.ttf&quot;,
+        ]
+    )
+    for path in candidates:
+        if os.path.exists(path):
+            return ImageFont.truetype(path, size=size)
+    return ImageFont.load_default()
+
+
+def prepare_circular_logo(logo_path: str, size: int) -&gt; Image.Image | None:
+    &quot;&quot;&quot;
+    Loads the TFL emblem, crops snugly to the circular medallion,
+    and applies a smooth circular alpha mask to remove outer checkerboard corners.
+    &quot;&quot;&quot;
+    if not os.path.exists(logo_path):
+        return None
+
+    raw = Image.open(logo_path).convert(&quot;RGBA&quot;)
+    w, h = raw.size
+    # Trim ~5% outer margin where the emblem meets the checkerboard border
+    margin = int(min(w, h) * 0.052)
+    cropped = raw.crop((margin, margin, w - margin, h - margin))
+    resized = cropped.resize((size, size), Image.Resampling.LANCZOS)
+
+    # Create anti-aliased circular alpha mask (4x supersampling)
+    mask_large = Image.new(&quot;L&quot;, (size * 4, size * 4), 0)
+    mask_draw = ImageDraw.Draw(mask_large)
+    mask_draw.ellipse((0, 0, size * 4 - 1, size * 4 - 1), fill=255)
+    mask = mask_large.resize((size, size), Image.Resampling.LANCZOS)
+
+    output = Image.new(&quot;RGBA&quot;, (size, size), (0, 0, 0, 0))
+    output.paste(resized, (0, 0), mask=mask)
+    return output
+
+
+def draw_wrapped_text(
+    draw: ImageDraw.ImageDraw,
+    text: str,
+    x: int,
+    y: int,
+    font: ImageFont.FreeTypeFont,
+    fill: tuple,
+    max_chars: int,
+    line_spacing: int = 12,
+) -&gt; int:
+    &quot;&quot;&quot;Draws wrapped text and returns the bottom Y coordinate.&quot;&quot;&quot;
+    lines = textwrap.wrap(text, width=max_chars)
+    current_y = y
+    for line in lines:
+        draw.text((x, current_y), line, font=font, fill=fill)
+        bbox = draw.textbbox((x, current_y), line, font=font)
+        current_y += (bbox - bbox) + line_spacing
+    return current_y
+
+
+def draw_court_watermark(draw: ImageDraw.ImageDraw):
+    &quot;&quot;&quot;Draws subtle tennis court baseline &amp; service box lines in the background.&quot;&quot;&quot;
+    line_color = (24, 35, 54)
+    draw.rectangle([60, 60, WIDTH - 60, HEIGHT - 60], outline=line_color, width=3)
+    draw.line([(WIDTH // 2, 60), (WIDTH // 2, HEIGHT - 60)], fill=line_color, width=2)
+    draw.line([(60, HEIGHT // 2), (WIDTH - 60, HEIGHT // 2)], fill=line_color, width=2)
+
+
+def draw_footer(img: Image.Image, draw: ImageDraw.ImageDraw, slide_num: int, total_slides: int, logo_path: str):
+    &quot;&quot;&quot;Draws consistent brand bar with the TFL emblem and slide indicator.&quot;&quot;&quot;
+    font_brand = load_font(24, bold=True)
+    font_page = load_font(24, bold=False)
+
+    draw.line([(80, HEIGHT - 125), (WIDTH - 80, HEIGHT - 125)], fill=BORDER_SUBTLE, width=2)
+
+    badge = prepare_circular_logo(logo_path, size=56)
+    if badge:
+        img.paste(badge, (80, HEIGHT - 108), mask=badge)
+        text_x = 152
+    else:
+        draw.ellipse([80, HEIGHT - 92, 102, HEIGHT - 70], fill=ACCENT_YELLOW)
+        text_x = 116
+
+    draw.text((text_x, HEIGHT - 94), &quot;TENNIS KNOWLEDGEBASE  •  TFL&quot;, font=font_brand, fill=TEXT_WHITE)
+
+    counter = f&quot;{slide_num} / {total_slides}&quot;
+    draw.text((WIDTH - 150, HEIGHT - 94), counter, font=font_page, fill=TEXT_MUTED)
+
+
+def render_cover_slide(
+    output_path: str,
+    tag: str,
+    headline: str,
+    subheadline: str,
+    total_slides: int,
+    logo_path: str = DEFAULT_LOGO_PATH,
+):
+    &quot;&quot;&quot;Renders Slide 1 (Cover Card) with prominent top-right TFL medallion.&quot;&quot;&quot;
+    img = Image.new(&quot;RGB&quot;, (WIDTH, HEIGHT), BG_DARK)
+    draw = ImageDraw.Draw(img)
+    draw_court_watermark(draw)
+
+    font_tag = load_font(28, bold=True)
+    font_title = load_font(68, bold=True)
+    font_sub = load_font(36, bold=False)
+
+    # Top Series Pill
+    draw.rounded_rectangle(, radius=12, fill=CARD_BG, outline=ACCENT_YELLOW, width=2)
+    draw.text((105, 155), tag.upper(), font=font_tag, fill=ACCENT_YELLOW)
+
+    # Top-Right Hero TFL Medallion
+    hero_badge = prepare_circular_logo(logo_path, size=165)
+    if hero_badge:
+        img.paste(hero_badge, (WIDTH - 245, 115), mask=hero_badge)
+
+    # Accent Bar
+    draw.rectangle(, fill=ACCENT_YELLOW)
+
+    # Main Headline
+    next_y = draw_wrapped_text(
+        draw, headline.upper(), x=80, y=315, font=font_title, fill=TEXT_WHITE, max_chars=22, line_spacing=18
+    )
+
+    # Subheadline
+    draw_wrapped_text(
+        draw, subheadline, x=80, y=next_y + 40, font=font_sub, fill=TEXT_MUTED, max_chars=38, line_spacing=14
+    )
+
+    # Swipe Prompt
+    font_swipe = load_font(28, bold=True)
+    draw.text((80, HEIGHT - 205), &quot;SWIPE FOR BIOMECHANICAL BREAKDOWN  →&quot;, font=font_swipe, fill=ACCENT_CYAN)
+
+    draw_footer(img, draw, 1, total_slides, logo_path)
+    img.save(output_path, &quot;PNG&quot;)
+
+
+def render_content_slide(
+    output_path: str,
+    slide_num: int,
+    total_slides: int,
+    header: str,
+    trait_label: str,
+    trait_text: str,
+    takeaway_label: str,
+    takeaway_text: str,
+    logo_path: str = DEFAULT_LOGO_PATH,
+):
+    &quot;&quot;&quot;Renders Player / Checkpoint Breakdown Slides with footer TFL medallion.&quot;&quot;&quot;
+    img = Image.new(&quot;RGB&quot;, (WIDTH, HEIGHT), BG_DARK)
+    draw = ImageDraw.Draw(img)
+    draw_court_watermark(draw)
+
+    font_header = load_font(48, bold=True)
+    font_label = load_font(28, bold=True)
+    font_body = load_font(34, bold=False)
+
+    # Header
+    y = draw_wrapped_text(
+        draw, header.upper(), x=80, y=120, font=font_header, fill=ACCENT_YELLOW, max_chars=28, line_spacing=14
+    )
+
+    # Card 1: Biomechanical Trait
+    card1_top = y + 45
+    card1_bottom = card1_top + 360
+    draw.rounded_rectangle(
+        [80, card1_top, WIDTH - 80, card1_bottom], radius=20, fill=CARD_BG, outline=BORDER_SUBTLE, width=2
+    )
+    draw.text((115, card1_top + 35), trait_label.upper(), font=font_label, fill=ACCENT_CYAN)
+    draw_wrapped_text(
+        draw, trait_text, x=115, y=card1_top + 90, font=font_body, fill=TEXT_WHITE, max_chars=38, line_spacing=14
+    )
+
+    # Card 2: Key Takeaway
+    card2_top = card1_bottom + 40
+    card2_bottom = card2_top + 360
+    draw.rounded_rectangle(
+        [80, card2_top, WIDTH - 80, card2_bottom], radius=20, fill=CARD_BG, outline=ACCENT_YELLOW, width=2
+    )
+    draw.text((115, card2_top + 35), takeaway_label.upper(), font=font_label, fill=ACCENT_YELLOW)
+    draw_wrapped_text(
+        draw, takeaway_text, x=115, y=card2_top + 90, font=font_body, fill=TEXT_WHITE, max_chars=38, line_spacing=14
+    )
+
+    draw_footer(img, draw, slide_num, total_slides, logo_path)
+    img.save(output_path, &quot;PNG&quot;)
+
+
+def build_post_slides(output_folder: str, post_spec: dict, logo_path: str = DEFAULT_LOGO_PATH):
+    &quot;&quot;&quot;Generates all PNG slides for a single post into output_folder.&quot;&quot;&quot;
+    os.makedirs(output_folder, exist_ok=True)
+    slides = post_spec[&quot;slides&quot;]
+    total = len(slides) + 1
+
+    # Slide 1: Cover
+    render_cover_slide(
+        output_path=os.path.join(output_folder, &quot;01_cover.png&quot;),
+        tag=post_spec[&quot;tag&quot;],
+        headline=post_spec[&quot;headline&quot;],
+        subheadline=post_spec[&quot;subheadline&quot;],
+        total_slides=total,
+        logo_path=logo_path,
+    )
+
+    # Slides 2..N: Content Cards
+    for idx, slide in enumerate(slides, start=2):
+        filename = f&quot;{idx:02d}_slide.png&quot;
+        render_content_slide(
+            output_path=os.path.join(output_folder, filename),
+            slide_num=idx,
+            total_slides=total,
+            header=slide[&quot;header&quot;],
+            trait_label=slide.get(&quot;label_1&quot;, &quot;KEY BIOMECHANICAL TRAIT&quot;),
+            trait_text=slide[&quot;body_1&quot;],
+            takeaway_label=slide.get(&quot;label_2&quot;, &quot;ON-COURT TAKEAWAY&quot;),
+            takeaway_text=slide[&quot;body_2&quot;],
+            logo_path=logo_path,
+        )
+    print(f&quot;Rendered {total} slides -&gt; {output_folder}&quot;)
+Use code with caution.
+
+3. Next Step to Run
+
+1. Save your emblem image as logo.png inside your project_folder/.
+2. Run python run_all.py (or ask Manus: &quot;Save my uploaded logo image as logo.png in the workspace and run run_all.py&quot;).
+Would you like me to also generate a matching Facebook Page Profile Picture &amp; Cover Banner layout using your TFL — The Tennis Future Lab emblem, or are you ready to run run_all.py and schedule the 8 posts?
+
+Here is a standalone Python script (render_brand_assets.py) that uses your logo.png (TFL — The Tennis Future Lab) to generate both a circular-cropped Facebook Profile Picture (1080×1080) and a matching Facebook Page Cover Banner (1640×924 — Facebook&#x27;s recommended desktop + mobile safe-zone ratio) so your Page branding matches your carousel posts seamlessly.
+
+1. Save &amp; Run render_brand_assets.py
+
+Put this file in your project_folder/ alongside logo.png and render_carousel.py, then run python render_brand_assets.py:
+python
+import os
+from PIL import Image, ImageDraw
+from render_carousel import (
+    BG_DARK,
+    CARD_BG,
+    ACCENT_YELLOW,
+    ACCENT_CYAN,
+    TEXT_WHITE,
+    TEXT_MUTED,
+    BORDER_SUBTLE,
+    DEFAULT_LOGO_PATH,
+    load_font,
+    prepare_circular_logo,
+)
+
+
+def render_profile_picture(
+    output_path: str = &quot;./brand_assets/fb_profile_1080x1080.png&quot;,
+    logo_path: str = DEFAULT_LOGO_PATH,
+):
+    &quot;&quot;&quot;Generates a 1080x1080 Facebook Page Profile Picture with dark court slate backdrop.&quot;&quot;&quot;
+    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    size = 1080
+    img = Image.new(&quot;RGB&quot;, (size, size), BG_DARK)
+    draw = ImageDraw.Draw(img)
+
+    # Subtle outer optic-yellow ring inside Facebook&#x27;s circular crop safe zone
+    draw.ellipse([44, 44, size - 44, size - 44], outline=ACCENT_YELLOW, width=6)
+
+    badge = prepare_circular_logo(logo_path, size=940)
+    if badge:
+        img.paste(badge, (70, 70), mask=badge)
+
+    img.save(output_path, &quot;PNG&quot;)
+    print(f&quot;Saved Profile Picture -&gt; {output_path}&quot;)
+
+
+def render_cover_banner(
+    output_path: str = &quot;./brand_assets/fb_cover_1640x924.png&quot;,
+    logo_path: str = DEFAULT_LOGO_PATH,
+):
+    &quot;&quot;&quot;
+    Generates a 1640x924 Facebook Page Cover Banner.
+    Keeps all text and emblem strictly inside Facebook&#x27;s central mobile/desktop safe zone.
+    &quot;&quot;&quot;
+    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    w, h = 1640, 924
+    img = Image.new(&quot;RGB&quot;, (w, h), BG_DARK)
+    draw = ImageDraw.Draw(img)
+
+    # Subtle court blueprint lines across the banner
+    court_line = (24, 35, 54)
+    draw.rectangle([90, 90, w - 90, h - 90], outline=court_line, width=4)
+    draw.line([(w // 2, 90), (w // 2, h - 90)], fill=court_line, width=3)
+    draw.line([(90, h // 2), (w - 90, h // 2)], fill=court_line, width=3)
+
+    # Central Safe-Zone Card (fits cleanly on both desktop &amp; mobile screens)
+    safe_left, safe_top, safe_right, safe_bottom = 240, 170, w - 240, h - 170
+    draw.rounded_rectangle(
+        [safe_left, safe_top, safe_right, safe_bottom],
+        radius=28,
+        fill=CARD_BG,
+        outline=BORDER_SUBTLE,
+        width=3,
+    )
+
+    # Left: TFL Circular Medallion
+    badge_size = 400
+    badge = prepare_circular_logo(logo_path, size=badge_size)
+    if badge:
+        img.paste(badge, (safe_left + 65, (h - badge_size) // 2), mask=badge)
+
+    # Right: Brand Typography &amp; Value Proposition
+    text_x = safe_left + 515
+    font_kicker = load_font(26, bold=True)
+    font_title = load_font(62, bold=True)
+    font_sub = load_font(30, bold=False)
+    font_pill = load_font(24, bold=True)
+
+    draw.text((text_x, safe_top + 75), &quot;THE TENNIS FUTURE LAB&quot;, font=font_kicker, fill=ACCENT_YELLOW)
+    draw.text((text_x, safe_top + 125), &quot;TENNIS&quot;, font=font_title, fill=TEXT_WHITE)
+    draw.text((text_x, safe_top + 195), &quot;KNOWLEDGEBASE&quot;, font=font_title, fill=TEXT_WHITE)
+
+    # Accent divider
+    draw.rectangle([text_x, safe_top + 285, text_x + 140, safe_top + 293], fill=ACCENT_YELLOW)
+
+    draw.text(
+        (text_x, safe_top + 320),
+        &quot;Pro Biomechanics  •  Kinetic Chain Analysis  •  Court Drills&quot;,
+        font=font_sub,
+        fill=TEXT_MUTED,
+    )
+
+    # Bottom Tagline Pill
+    draw.rounded_rectangle(
+        [text_x, safe_top + 390, text_x + 470, safe_top + 448],
+        radius=12,
+        fill=BG_DARK,
+        outline=ACCENT_CYAN,
+        width=2,
+    )
+    draw.text((text_x + 24, safe_top + 405), &quot;NEW PRO BREAKDOWNS EVERY WEEK&quot;, font=font_pill, fill=ACCENT_CYAN)
+
+    img.save(output_path, &quot;PNG&quot;)
+    print(f&quot;Saved Cover Banner    -&gt; {output_path}&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    render_profile_picture()
+    render_cover_banner()
+Use code with caution.
+
+2. Your Complete Workspace Checklist
+
+Once you save logo.png in your project_folder/, you can execute the entire setup in two commands (or instruct Manus to run both):
+1. python render_brand_assets.py → Creates ./brand_assets/fb_profile_1080x1080.png and ./brand_assets/fb_cover_1640x924.png ready to upload to your Facebook Page header.
+2. python run_all.py → Renders all 53 carousel PNGs with your TFL emblem and schedules all 8 posts onto Tennis Knowledgebase through December 25, 2026.
+Everything is now coded and ready to launch. Once you run the scripts, let me know if you run into any Graph API token or formatting errors, or if you&#x27;d like to plan your January 2027 content series next (such as tactical pattern breakdowns, string/equipment physics, or mental match-play frameworks).
+
+
+
+
+</pre></article>
+<footer class="tu-footer"><div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div><div class="tu-footer__meta">Tennis Unified Library · Manus artifact archive</div></footer></main></body></html>

@@ -1,0 +1,2399 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Facebook Page Graph API Reference · Tennis Unified Library</title>
+<meta name="description" content="Archived technical reference for Page objects, permissions, fields, and access limitations.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css"></head><body>
+<header class="site-top"><a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a><nav class="site-nav" aria-label="Sections"><a href="../../index.html">Tennis Research</a><a href="../taichi-volley.html">Featured Article</a><a class="active" href="../manus-artifacts.html">Manus Archive</a><a href="../../index.html#draft-calendar">Draft Calendar</a></nav><div class="site-right">Tennis Unified Library</div></header>
+<main class="wrap"><div class="breadcrumb"><a href="../../index.html">Tennis Research</a> / <a href="../manus-artifacts.html">Manus Archive</a> / Facebook Page Graph API Reference</div>
+<header class="post-head"><div class="eyebrow">Archived Manus Artifact</div><h1>Facebook Page Graph API Reference</h1><p class="muted">Archived technical reference for Page objects, permissions, fields, and access limitations.</p></header>
+<div class="notice"><strong>Archive note:</strong> This page is a web rendering of an uploaded source artifact. It contains no PDF attachment and no publishing credentials.</div>
+<article class="artifact-document"><pre>On This Page
+
+Graph API Version
+
+Represents a Facebook Page.
+
+Over the coming months, all classic Pages will be migrated to the New Pages Experience. Use the 
+    
+    
+    has_transitioned_to_new_page_experience
+
+Page field to determine if a Page has been migrated. After all Pages have been migrated, the classic Pages experience will no longer be available.
+
+Refer to our Pages API Guides for additional usage information.
+
+Get information about a Facebook Page. 
+
+### Requirements
+
+#### Limitations
+
+#### Public Page Data
+
+  * For apps that have been granted the
+
+and
+
+permissions, only data owned by the Page is accessible.
+
+  * For apps that have been approved for either the
+
+Page Public Content Access (PPCA)
+
+or
+
+Page Public Metadata Access (PPMA)
+
+feature, only public data is accessible.
+
+Learn more.
+  * The
+        
+        instagram_business_account
+
+field requires a User access token from a User who is able to perform appropriate tasks on the Page. Refer to the Instagram Graph API&#x27;s Page reference for more information.
+  * If using a business system user in your request, the
+        
+        business_management
+
+permission may be required.
+
+
+  * A Page access token is required for any fields that may include User information.
+  * All users requesting access to a Page using permissions must be able to perform the
+
+on the Page being queried.
+
+  * When using the Page Public Content Access feature, use a system user access token to avoid rate limiting issues.
+  * If the page url is being used as the query input, ensure the page url is set up the following way: facebook.com/&lt;pageusername&gt;. More information on the page username.
+
+
+
+Requirements vary based on the Page&#x27;s status, unpublished or published, and unrestricted or restricted. Restrictions include any visibility restrictions such as by age or region. Note that for restricted Pages, the app user must also satisfy any restrictions in order for data to be returned.
+
+Page StatusAccess TokenFeature, to retrieve public dataPermissions, to retrieve Page owned data
+
+Unpublished
+
+None
+
+None
+
+Published, Unrestricted
+
+PPCA or PPMA
+
+Published, Restricted
+
+PPCA or PPMA
+
+&gt; curl -i -X GET &quot;https://graph.facebook.com/PAGE-ID?access_token=ACCESS-TOKEN&quot;
+
+ParameterDescription
+    
+    
+    account_linking_token
+
+UTF-8 encoded string
+
+Short lived account linking token (5 mins expiry) to get the PSID for a user-page pair
+
+FieldDescription
+    
+    
+    id
+
+numeric string
+
+The ID representing a Facebook Page.
+    
+    
+    about
+
+string
+
+Information about the Page. Can be read with Page Public Content Access or Page Public Metadata Access. This value maps to the Description setting in the Edit Page Info user interface. Limit of 100 characters.
+    
+    
+    access_token
+
+string
+
+The Page&#x27;s access token. Only returned if the User making the request has a role (other than Live Contributor) on the Page. If your business requires two-factor authentication, the User must also be authenticated
+    
+    
+    ad_campaign
+
+The Page&#x27;s currently running an ad campaign
+    
+    
+    affiliation
+
+string
+
+Affiliation of this person. Applicable to Pages representing people. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    app_id
+
+id
+
+App ID for app-owned Pages and app Pages
+    
+    
+    artists_we_like
+
+string
+
+Artists the band likes. Applicable to Bands. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    attire
+
+string
+
+Dress code of the business. Applicable to Restaurants or Nightlife. Can be one of Casual, Dressy or Unspecified. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    available_promo_offer_ids
+
+list&lt;KeyValue:enum,list&lt;KeyValue:string,string&gt;&gt;
+
+available_promo_offer_ids
+    
+    
+    awards
+
+string
+
+The awards information of the film. Applicable to Films. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    band_interests
+
+string
+
+Band interests. Applicable to Bands. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    band_members
+
+string
+
+Members of the band. Applicable to Bands. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    best_page
+
+The best available Page on Facebook for the concept represented by this Page. The best available Page takes into account authenticity and the number of likes
+    
+    
+    birthday
+
+string
+
+Birthday of this person. Applicable to Pages representing people. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    booking_agent
+
+string
+
+Booking agent of the band. Applicable to Bands. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    breaking_news_usage
+
+null
+
+Information about the availability of daily and monthly usages of the breaking news indicator
+
+Deprecated
+    
+    
+    built
+
+string
+
+Year vehicle was built. Applicable to Vehicles. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    business
+
+The Business associated with this Page. Requires business_management permissions, and a page or user access token. The person requesting the access token must be an admin of the page.
+    
+    
+    can_checkin
+
+bool
+
+Whether the Page has checkin functionality enabled. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    can_post
+
+bool
+
+Indicates whether the current app user can post on this Page. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    category
+
+string
+
+The Page&#x27;s category. e.g. Product/Service, Computers/Technology. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    category_list
+
+The Page&#x27;s sub-categories. This field will not return the parent category.
+    
+    
+    checkins
+
+unsigned int32
+
+Number of checkins at a place represented by a Page
+    
+    
+    company_overview
+
+string
+
+The company overview. Applicable to Companies. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    connected_instagram_account
+
+Instagram account connected to page via page settings
+    
+    
+    connected_page_backed_instagram_account
+
+Linked page backed instagram account for this page
+    
+    
+    contact_address
+
+The mailing or contact address for this page. This field will be blank if the contact address is the same as the physical address
+    
+    
+    copyright_attribution_insights
+
+CopyrightAttributionInsights
+
+Insight metrics that measures performance of copyright attribution. An example metric would be number of incremental followers from attribution
+    
+    
+    copyright_whitelisted_ig_partners
+
+list&lt;string&gt;
+
+Instagram usernames who will not be reported in copyright match systems
+    
+    
+    country_page_likes
+
+unsigned int32
+
+If this is a Page in a Global Pages hierarchy, the number of people who are being directed to this Page. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    cover
+
+Information about the page&#x27;s cover photo
+    
+    
+    culinary_team
+
+string
+
+Culinary team of the business. Applicable to Restaurants or Nightlife. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    current_location
+
+string
+
+Current location of the Page. Can be read with Page Public Content Access or Page Public Metadata Access. To manage a child Page&#x27;s location use the 
+    
+    
+    delivery_and_pickup_option_info
+
+list&lt;string&gt;
+
+A Vector of url strings for delivery_and_pickup_option_info of the Page.
+    
+    
+    description
+
+string
+
+The description of the Page. Can be read with Page Public Content Access or Page Public Metadata Access. Note that this value is mapped to the Additional Information setting in the Edit Page Info user interface.
+    
+    
+    description_html
+
+string
+
+The description of the Page in raw HTML. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    differently_open_offerings
+
+list&lt;KeyValue:enum,bool&gt;
+
+To be used when 
+    
+    
+    directed_by
+
+string
+
+The director of the film. Applicable to Films. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    display_subtext
+
+string
+
+Subtext about the Page being viewed. Can be read with Page Public Content Access or Page Public Metadata Access.
+
+string
+
+Page estimated message response time displayed to user. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    does_viewer_have_page_permission_link_ig
+
+bool
+
+does_viewer_have_page_permission_link_ig
+    
+    
+    emails
+
+list&lt;string&gt;
+
+The emails listed in the About section of a Page. Can be read with Page Public Content Access or Page Public Metadata Access.
+
+The social sentence and like count information for this Page. This is the same info used for the like button
+
+unsigned int32
+
+The number of users who like the Page. For Global Pages this is the count for all Pages across the brand. Can be read with Page Public Content Access or Page Public Metadata Access. For New Page Experience Pages, this field will return 
+    
+    
+    features
+
+string
+
+Features of the vehicle. Applicable to Vehicles. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    followers_count
+
+unsigned int32
+
+Number of page followers
+    
+    
+    food_styles
+
+list&lt;string&gt;
+
+The restaurant&#x27;s food styles. Applicable to Restaurants
+    
+    
+    founded
+
+string
+
+When the company was founded. Applicable to Pages in the Company category. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    general_info
+
+string
+
+General information provided by the Page. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    general_manager
+
+string
+
+General manager of the business. Applicable to Restaurants or Nightlife. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    genre
+
+string
+
+The genre of the film. Applicable to Films. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    global_brand_page_name
+
+string
+
+The name of the Page with country codes appended for Global Pages. Only visible to the Page admin. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    global_brand_root_id
+
+numeric string
+
+This brand&#x27;s global Root ID
+    
+    
+    has_added_app
+
+bool
+
+Indicates whether this Page has added the app making the query in a Page tab. Can be read with Page Public Content Access.
+    
+    
+    has_lead_access
+
+has_lead_access
+    
+    
+    has_transitioned_to_new_page_experience
+
+bool
+
+indicates whether a page has transitioned to new page experience or not
+    
+    
+    has_whatsapp_business_number
+
+bool
+
+Indicates whether WhatsApp number connected to this page is a WhatsApp business number. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    has_whatsapp_number
+
+bool
+
+Indicates whether WhatsApp number connected to this page is a WhatsApp number. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    hometown
+
+string
+
+Hometown of the band. Applicable to Bands
+    
+    
+    hours
+
+map&lt;string, string&gt;
+
+Indicates a single range of opening hours for a day. Each day can have 2 different 
+
+string
+
+Legal information about the Page publishers. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    influences
+
+string
+
+Influences on the band. Applicable to Bands. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    instagram_business_account
+
+Instagram account linked to page during Instagram business conversion flow
+
+bool
+
+Indicates whether this location is always open. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    is_calling_eligible
+
+bool
+
+is_calling_eligible
+    
+    
+    is_chain
+
+bool
+
+Indicates whether location is part of a chain. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    is_community_page
+
+bool
+
+Indicates whether the Page is a community Page. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    is_eligible_for_branded_content
+
+bool
+
+Indicates whether the page is eligible for the branded content tool
+    
+    
+    is_eligible_for_disable_connect_ig_btn_for_non_page_admin_am_web
+
+bool
+
+is_eligible_for_disable_connect_ig_btn_for_non_page_admin_am_web
+    
+    
+    is_messenger_bot_get_started_enabled
+
+bool
+
+Indicates whether the page is a Messenger Platform Bot with Get Started button enabled
+    
+    
+    is_messenger_platform_bot
+
+bool
+
+Indicates whether the page is a Messenger Platform Bot. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    is_owned
+
+bool
+
+Indicates whether Page is owned. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    is_permanently_closed
+
+bool
+
+Whether the business corresponding to this Page is permanently closed. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    is_published
+
+bool
+
+Indicates whether the Page is published and visible to non-admins
+    
+    
+    is_unclaimed
+
+bool
+
+Indicates whether the Page is unclaimed
+    
+    
+    is_verified
+
+bool
+
+Deprecated, use &quot;verification_status&quot;. Pages with a large number of followers can be manually verified by Facebook as [having an authentic identity] (https://www.facebook.com/help/196050490547892). This field indicates whether the Page is verified by this process. Can be read with Page Public Content Access or Page Public Metadata Access.
+
+Deprecated
+
+bool
+
+Indicates whether the application is subscribed for real time updates from this page
+    
+    
+    keywords
+
+null
+
+Deprecated. Returns null
+
+Deprecated
+    
+    
+    leadgen_tos_acceptance_time
+
+datetime
+
+Indicates the time when the TOS for running LeadGen Ads on the page was accepted
+    
+    
+    leadgen_tos_accepted
+
+bool
+
+Indicates whether a user has accepted the TOS for running LeadGen Ads on the Page
+    
+    
+    leadgen_tos_accepting_user
+
+Indicates the user who accepted the TOS for running LeadGen Ads on the page
+    
+    
+    link
+
+string
+
+The Page&#x27;s Facebook URL
+    
+    
+    location
+
+The location of this place. Applicable to all Places
+    
+    
+    members
+
+string
+
+Members of this org. Applicable to Pages representing Team Orgs. Can be read with Page Public Content Access.
+    
+    
+    merchant_id
+
+string
+
+The instant workflow merchant ID associated with the Page. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    merchant_review_status
+
+enum
+
+Review status of the Page against FB commerce policies, this status decides whether the Page can use component flow
+    
+    
+    messaging_feature_status
+
+MessagingFeatureStatus
+
+messaging_feature_status
+    
+    
+    messenger_ads_default_icebreakers
+
+list&lt;string&gt;
+
+The default ice breakers for a certain page
+    
+    
+    messenger_ads_default_quick_replies
+
+list&lt;string&gt;
+
+The default quick replies for a certain page
+    
+    
+    messenger_ads_quick_replies_type
+
+enum
+
+Indicates what type this page is and we will generate different sets of quick replies based on it. Values include 
+    
+    
+    mission
+
+string
+
+The company mission. Applicable to Companies
+    
+    
+    mpg
+
+string
+
+MPG of the vehicle. Applicable to Vehicles. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    name
+
+string
+
+The name of the Page
+
+string
+
+The name of the Page with its location and/or global brand descriptor. Only visible to a page admin. Non-page admins will get the same value as 
+    
+    
+    network
+
+string
+
+The TV network for the TV show. Applicable to TV Shows. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    new_like_count
+
+unsigned int32
+
+The number of people who have liked the Page, since the last login. Only visible to a Page admin. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    offer_eligible
+
+bool
+
+Offer eligibility status. Only visible to a page admin
+    
+    
+    overall_star_rating
+
+float
+
+Overall page rating based on rating survey from users on a scale of 1-5. This value is normalized and is not guaranteed to be a strict average of user ratings. If there are 0 or a small number of ratings, this field will not be returned.
+    
+    
+    page_token
+
+string
+
+SELF_EXPLANATORY
+    
+    
+    parent_page
+
+Parent Page of this Page. If the Page is part of a Global Root Structure and you have permission to the Global Root, the Global Root Parent Page is returned. If you do not have Global Root permission, the Market Page for your current region is returned as the Parent Page. If your Page is not part of a Global Root Structure, the Parent Page is returned.
+    
+    
+    parking
+
+Parking information. Applicable to Businesses and Places
+    
+    
+    payment_options
+
+Payment options accepted by the business. Applicable to Restaurants or Nightlife
+    
+    
+    personal_info
+
+string
+
+Personal information. Applicable to Pages representing People. Can be read with Page Public Content Access.
+    
+    
+    personal_interests
+
+string
+
+Personal interests. Applicable to Pages representing People. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    pharma_safety_info
+
+string
+
+Pharmacy safety information. Applicable to Pharmaceutical companies. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    phone
+
+string
+
+Phone number provided by a Page. Can be read with Page Public Content Access.
+    
+    
+    pickup_options
+
+list&lt;enum&gt;
+
+List of pickup options available at this Page&#x27;s store location. Values can include 
+    
+    
+    place_type
+
+enum
+
+For places, the category of the place. Value can be 
+    
+    
+    plot_outline
+
+string
+
+The plot outline of the film. Applicable to Films. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    preferred_audience
+
+Group of tags describing the preferred audienceof ads created for the Page
+    
+    
+    press_contact
+
+string
+
+Press contact information of the band. Applicable to Bands
+    
+    
+    price_range
+
+string
+
+Price range of the business, such as a restaurant or salon. Values can be one of 
+    
+    
+    priority_hours
+
+list&lt;KeyValue:string,string&gt;
+
+priority_hours
+    
+    
+    privacy_info_url
+
+string
+
+Privacy url in page info section
+    
+    
+    produced_by
+
+string
+
+The productor of the film. Applicable to Films. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    products
+
+string
+
+The products of this company. Applicable to Companies
+    
+    
+    promotion_eligible
+
+bool
+
+Boosted posts eligibility status. Only visible to a page admin
+    
+    
+    promotion_ineligible_reason
+
+string
+
+Reason for which boosted posts are not eligible. Only visible to a page admin
+    
+    
+    public_transit
+
+string
+
+Public transit to the business. Applicable to Restaurants or Nightlife. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    rating_count
+
+unsigned int32
+
+Number of ratings for the Page (limited to ratings that are publicly accessible). Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    recipient
+
+numeric string
+
+Messenger page scope id associated with page and a user using account_linking_token
+    
+    
+    record_label
+
+string
+
+Record label of the band. Applicable to Bands. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    release_date
+
+string
+
+The film&#x27;s release date. Applicable to Films. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    restaurant_services
+
+Services the restaurant provides. Applicable to Restaurants
+    
+    
+    restaurant_specialties
+
+The restaurant&#x27;s specialties. Applicable to Restaurants
+    
+    
+    schedule
+
+string
+
+The air schedule of the TV show. Applicable to TV Shows. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    screenplay_by
+
+string
+
+The screenwriter of the film. Applicable to Films. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    season
+
+string
+
+The season information of the TV Show. Applicable to TV Shows. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    single_line_address
+
+string
+
+The Page address, if any, in a simple single line format. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    starring
+
+string
+
+The cast of the film. Applicable to Films. Can be read with Page Public Content Access or Page Public Metadata Access.
+
+Information about when the entity represented by the Page was started
+
+string
+
+Unique store code for this location Page. Can be read with Page Public Content Access or Page Public Metadata Access.
+
+string
+
+Location Page&#x27;s store location descriptor
+    
+    
+    store_number
+
+unsigned int32
+
+Unique store number for this location Page
+    
+    
+    studio
+
+string
+
+The studio for the film production. Applicable to Films
+    
+    
+    supports_donate_button_in_live_video
+
+bool
+
+Whether the user can add a Donate Button to their Live Videos.
+    
+    
+    talking_about_count
+
+unsigned int32
+
+The number of people talking about this Page
+    
+    
+    temporary_status
+
+enum
+
+Indicates how the business corresponding to this Page is operating differently than usual. Possible values:
+
+  * differently_open
+
+  * temporarily_closed
+
+  * operating_as_usual
+
+  * no_data
+
+
+
+
+If set to 
+    
+    
+    unread_message_count
+
+unsigned int32
+
+Unread message count for the Page. Only visible to a page admin
+    
+    
+    unread_notif_count
+
+unsigned int32
+
+Number of unread notifications. Only visible to a page admin
+    
+    
+    unseen_message_count
+
+unsigned int32
+
+Unseen message count for the Page. Only visible to a page admin
+    
+    
+    user_access_expire_time
+
+datetime
+
+user_access_expire_time
+    
+    
+    username
+
+string
+
+The alias of the Page. For example, for www.facebook.com/platform the username is &#x27;platform&#x27;
+
+string
+
+Showing whether this Page is verified. Value can be 
+    
+    
+    voip_info
+
+Voip info
+    
+    
+    website
+
+string
+
+The URL of the Page&#x27;s website. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    were_here_count
+
+unsigned int32
+
+The number of visits to this Page&#x27;s location. If the Page setting Show map, check-ins and star ratings on the Page (under Page Settings &gt; Page Info &gt; Address) is disabled, then this value will also be disabled. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    whatsapp_number
+
+string
+
+The Page&#x27;s WhatsApp number. Can be read with Page Public Content Access or Page Public Metadata Access.
+    
+    
+    written_by
+
+string
+
+The writer of the TV show. Applicable to TV Shows. Can be read with Page Public Content Access or Page Public Metadata Access.
+
+EdgeDescription
+
+Edge&lt;PagePostExperiment&gt;
+
+ab_tests
+
+Edge&lt;PagePost&gt;
+
+The ad posts for this Page
+
+Edge&lt;Business&gt;
+
+Businesses that have agency permissions on the Page
+
+Edge&lt;Album&gt;
+
+Photo albums for this Page. Can be read with Page Public Content Access.
+
+Edge&lt;ArAdsDataContainer&gt;
+
+ar_experience
+
+Edge&lt;AssignedUser&gt;
+
+Users assigned to this Page. Can be read with Page Public Content Access.
+
+Edge&lt;AudioCopyright&gt;
+
+The music copyrights owned by this page (using alacorn)
+
+Edge&lt;Profile&gt;
+
+User or Page Profiles blocked from this Page
+
+Edge&lt;BusinessProject&gt;
+
+Business projects
+
+Edge&lt;PageCallToAction&gt;
+
+The call-to-action created by this Page. Can be read with Page Public Content Access.
+
+Edge&lt;CanvasBodyElement&gt;
+
+The canvas elements associated with this page
+
+Edge&lt;Canvas&gt;
+
+The canvas documents associated with this page
+
+Edge&lt;ChatPlugin&gt;
+
+customization configuration values of the Page&#x27;s corresponding Chat Plugin
+
+Edge&lt;CommerceOrder&gt;
+
+The commerce orders of this Page
+
+Edge&lt;UnifiedThread&gt;
+
+This Page&#x27;s conversations
+
+Edge&lt;Page&gt;
+
+Pages that are allowed to crosspost
+
+Edge&lt;CTXOptimizationEligibility&gt;
+
+ctx_optimization_eligibility
+
+Edge&lt;PageUserMessageThreadLabel&gt;
+
+custom_labels
+
+Edge&lt;CustomUserSettings&gt;
+
+Custom user settings for a page
+
+Edge&lt;FantasyGame&gt;
+
+fantasy_games
+
+Edge&lt;PagePost&gt;
+
+This Page&#x27;s feed. Can be read with Page Public Content Access.
+
+Edge&lt;Page&gt;
+
+Children Pages of a Global Pages root Page. Both default and root Page can return children Pages. Can be read with Page Public Content Access.
+
+Edge&lt;ImageCopyright&gt;
+
+Image copyrights from this page
+
+Edge&lt;InsightsResult&gt;
+
+This Page&#x27;s Insights data
+
+Edge&lt;LeadGenData&gt;
+
+A library of lead generation forms created for this page.
+
+Edge&lt;Page&gt;
+
+The Pages that this Page has liked. Can be read with Page Public Content Access. For New Page Experience Pages, this field will return 
+
+Edge&lt;LiveVideo&gt;
+
+Live videos on this Page. Can be read with Page Public Content Access.
+
+Edge&lt;Page&gt;
+
+The location Pages that are children of this Page. Can be read with Page Public Content Access. To manage a child Page&#x27;s location use the 
+
+Edge&lt;MediaFingerprint&gt;
+
+Media fingerprints from this page
+
+Edge&lt;MessengerBusinessTemplate&gt;
+
+message_templates
+
+Edge&lt;MessagingFeatureReview&gt;
+
+Feature status of the page that has been granted through feature review that show up in the page settings
+
+Edge&lt;MessengerCallPermissions&gt;
+
+messenger_call_permissions
+
+Edge&lt;MessengerCallSettings&gt;
+
+messenger_call_settings
+
+Edge&lt;MessengerAdsPartialAutomatedStepList&gt;
+
+messenger_lead_forms
+
+Edge&lt;MessengerProfile&gt;
+
+SELF_EXPLANATORY
+
+Edge&lt;Persona&gt;
+
+Messenger Platform Bot personas for the Page
+
+Edge&lt;Photo&gt;
+
+This Page&#x27;s Photos. Can be read with Page Public Content Access.
+
+Edge&lt;ProfilePictureSource&gt;
+
+This Page&#x27;s profile picture
+
+Edge&lt;PagePost&gt;
+
+This Page&#x27;s own Posts, a derivative of the 
+
+Edge&lt;ProductCatalog&gt;
+
+Product catalogs owned by this page
+
+Edge&lt;PagePost&gt;
+
+All published posts by this page
+
+Edge&lt;Recommendation&gt;
+
+Open Graph ratings given to this Page
+
+Edge&lt;User&gt;
+
+The Page&#x27;s Admins
+
+Edge&lt;PagePost&gt;
+
+All posts that are scheduled to a future date by a page
+
+Edge&lt;PageSettings&gt;
+
+Controllable settings for this page
+
+Edge&lt;CommerceMerchantSettingsSetupStatus&gt;
+
+Shows the shop setup status
+
+Edge&lt;Page&gt;
+
+space_participants
+
+Edge&lt;StoreLocation&gt;
+
+list of the page&#x27;s store locations.
+
+Edge&lt;Application&gt;
+
+Applications that have real time update subscriptions for this Page. Note that we will only return information about the current app
+
+Edge&lt;Tab&gt;
+
+This Page&#x27;s tabs and the apps in them. Can be read with Page Public Content Access.
+
+Edge&lt;PagePost&gt;
+
+The Photos, Videos, and Posts in which the Page has been tagged. A derivative of 
+
+Edge&lt;PageThreadOwner&gt;
+
+App which owns a thread for Handover Protocol
+
+Edge&lt;UnifiedThread&gt;
+
+Deprecated. Use conversations instead
+
+Edge&lt;VideoCopyrightRule&gt;
+
+Video copyright rules from this page
+
+Edge&lt;VideoList&gt;
+
+Video Playlists for this Page
+
+Edge&lt;Video&gt;
+
+Videos for this Page. Can be read with Page Public Content Access.
+
+Edge&lt;PagePost&gt;
+
+Shows all public Posts published by Page visitors on the Page. Can be read with Page Public Content Access.
+
+ErrorDescription100Invalid parameter200Permissions error190Invalid OAuth 2.0 Access Token80001There have been too many calls to this Page account. Wait a bit and try again. For more info, please refer to https://developers.facebook.com/docs/graph-api/overview/rate-limiting.80002There have been too many calls to this Instagram account. Wait a bit and try again. For more info, please refer to https://developers.facebook.com/docs/graph-api/overview/rate-limiting.102Session key invalid or no longer valid368The action attempted has been deemed abusive or is otherwise disallowed80005There have been too many leadgen api calls to this Page account. Wait a bit and try again. For more info, please refer to https://developers.facebook.com/docs/graph-api/overview/rate-limiting.230Permissions disallow message to user210User not visible
+
+This is only available to select developers. Please contact your Facebook Partner for more information.
+
+You can make a POST request to 
+
+### Parameters
+
+### Return Type
+
+### Error Codes
+    
+    
+    take_thread_control
+
+edge from the following paths: 
+
+When posting to this edge, a Page will be created.
+
+ParameterDescription
+    
+    
+    metadata
+
+string
+
+Additional information about the conversation
+    
+    
+    recipient
+
+Object
+
+The PSID for the customer who sent the message to your business
+
+Required
+
+Struct {}
+    
+    
+    success
+
+: bool, ErrorDescription551This person isn&#x27;t available right now.100Invalid parameter190Invalid OAuth 2.0 Access Token200Permissions error
+
+You can make a POST request to 
+
+### Parameters
+
+### Return Type
+
+### Error Codes
+    
+    
+    personas
+
+edge from the following paths: 
+
+When posting to this edge, a Page will be created.
+
+ParameterDescription
+    
+    
+    name
+
+string
+
+Name of a Persona
+
+Required
+    
+    
+    profile_picture_url
+
+URI
+
+Profile picture of a Persona
+
+Required
+
+Struct {}
+    
+    
+    id
+
+: numeric string, ErrorDescription100Invalid parameter230Permissions disallow message to user
+
+You can make a POST request to 
+
+### Parameters
+
+### Return Type
+
+### Error Codes
+    
+    
+    owned_pages
+
+edge from the following paths: 
+
+When posting to this edge, a Page will be created.
+
+ParameterDescription
+    
+    
+    entry_point
+
+string
+
+entry point of claiming BusinessClaimAssetEntryPoint
+    
+    
+    page_id
+
+Page ID
+
+Page ID.
+
+Required
+
+This endpoint supports read-after-write and will read the node to which you POSTed.
+
+Struct {}
+    
+    
+    access_status
+
+: string, ErrorDescription3944Your Business Manager already has access to this object.3977To claim a Page in Business Manager, you must already be an Admin of the Page.368The action attempted has been deemed abusive or is otherwise disallowed190Invalid OAuth 2.0 Access Token415Two factor authentication required. User have to enter a code from SMS or TOTP code generator to pass 2fac. This could happen when accessing a 2fac-protected asset like a page that is owned by a 2fac-protected business manager.100Invalid parameter42001This Page can&#x27;t be removed because it&#x27;s already linked to an Instagram business profile. To remove this Page from Business Manager, go to Instagram and convert to a personal account or change the Page linked to your business profile.200Permissions error413Invalid password3982You do not have sufficient permissions to import this asset into the given Business Manager.
+
+You can make a POST request to 
+
+### Parameters
+
+### Return Type
+
+### Error Codes
+    
+    
+    nlp_configs
+
+edge from the following paths: 
+
+When posting to this edge, a Page will be created.
+
+ParameterDescription
+    
+    
+    api_version
+
+enum {}
+
+api_version
+    
+    
+    custom_token
+
+string
+
+An optional Wit token enable custom entities
+    
+    
+    model
+
+enum {ARABIC, CHINESE, CROATIAN, CUSTOM, DANISH, DUTCH, ENGLISH, FRENCH_STANDARD, GEORGIAN, GERMAN_STANDARD, GREEK, HEBREW, HUNGARIAN, IRISH, ITALIAN_STANDARD, KOREAN, NORWEGIAN_BOKMAL, POLISH, PORTUGUESE, ROMANIAN, SPANISH, SWEDISH, VIETNAMESE}
+
+An option for which model to use in production.
+    
+    
+    n_best
+
+int64
+
+The number of intents and traits to return, other than the best one.
+    
+    
+    nlp_enabled
+
+boolean
+
+A boolean to enable/disable Built-In NLP.
+    
+    
+    other_language_support
+
+JSON object {string : JSON object}
+
+A map of language to model type and Wit token for language identification.
+
+This endpoint supports read-after-write and will read the node to which you POSTed.
+
+Struct {}
+    
+    
+    success
+
+: bool, ErrorDescription80006There have been too many messenger api calls to this Page account. Wait a bit and try again. For more info, please refer to https://developers.facebook.com/docs/graph-api/overview/rate-limiting.200Permissions error
+
+You can make a POST request to 
+
+### Example
+
+If you want to learn how to use the Graph API, read our Using Graph API guide.
+
+### Parameters
+
+### Return Type
+
+### Error Codes
+    
+    
+    subscribed_apps
+
+edge from the following paths: 
+
+When posting to this edge, a Page will be created.
+    
+    
+    POST /v27.0/{page-id}/subscribed_apps HTTP/1.1
+    Host: graph.facebook.com
+    
+    subscribed_fields=leadgen
+
+ParameterDescription
+
+array&lt;enum {feed, mention, name, picture, category, description, conversations, agent_messages, agent_questions, feature_access_list, inbox_labels, standby, message_mention, messages, message_reactions, messaging_account_linking, messaging_checkout_updates, messaging_customer_information, message_echoes, message_edits, message_deliveries, message_context, messaging_game_plays, messaging_optins, messaging_optouts, messaging_payments, messaging_postbacks, messaging_pre_checkouts, message_reads, messaging_referrals, messaging_handovers, messaging_policy_enforcement, marketing_message_delivery_failed, marketing_message_echoes, marketing_message_deliveries, marketing_message_clicks, marketing_message_reads, messaging_appointments, messaging_direct_sends, messaging_fblogin_account_linking, user_action, messaging_feedback, send_cart, group_feed, calls, call_permission_reply, call_settings_update, response_feedback, messaging_integrity, business_integrity, messaging_in_thread_lead_form_submit, message_template_status_update, founded, company_overview, mission, products, general_info, leadgen, leadgen_fat, leadgen_update, location, hours, parking, public_transit, page_about_story, mcom_invoice_change, invoice_access_invoice_change, invoice_access_invoice_draft_change, invoice_access_onboarding_status_active, invoice_access_bank_slip_events, local_delivery, phone, email, website, ratings, attire, payment_options, culinary_team, general_manager, price_range, awards, hometown, current_location, bio, affiliation, birthday, personal_info, personal_interests, members, checkins, page_upcoming_change, page_change_proposal, merchant_review, product_review, videos, live_videos, video_text_question_responses, registration, payment_request_update, publisher_subscriptions, invalid_topic_placeholder, marketing_messages_subscriber_upload_status, follow, story_share, comment_poll_response, story_poll_response}&gt;
+
+Page Webhooks fields that you want to subscribe
+
+Required
+
+This endpoint supports read-after-write and will read the node to which you POSTed.
+
+Struct {}
+    
+    
+    success
+
+: bool, ErrorDescription200Permissions error190Invalid OAuth 2.0 Access Token100Invalid parameter104Incorrect signature210User not visible80001There have been too many calls to this Page account. Wait a bit and try again. For more info, please refer to https://developers.facebook.com/docs/graph-api/overview/rate-limiting.102Session key invalid or no longer valid
+
+You can make a POST request to 
+
+### Parameters
+
+### Return Type
+
+### Error Codes
+    
+    
+    messenger_lead_forms
+
+edge from the following paths: 
+
+When posting to this edge, a Page will be created.
+
+ParameterDescription
+    
+    
+    account_id
+
+int64
+
+ID of the account
+    
+    
+    block_send_api
+
+boolean
+
+Whether to block messages sent using Send API while user is in Lead Gen Experience
+    
+    
+    handover_app_id
+
+int64
+
+Hand over thread to specified app after leadgen is complete
+    
+    
+    handover_summary
+
+boolean
+
+Opt-in to get a summary message sent to the target HOP app at the end of the automated flow
+    
+    
+    privacy_url
+
+URI
+
+Privacy URL for Messenger Lead Gen Experience
+    
+    
+    reminder_text
+
+string
+
+Reminder text that will be sent to user after inactivity
+    
+    
+    step_list
+
+array&lt;JSON object&gt;
+
+List of steps in Messenger Lead Gen Experience
+
+Required
+    
+    
+    stop_question_message
+
+string
+
+Confirmation message after user clicks on the Stop Question option in persistent menu
+    
+    
+    template_name
+
+string
+
+Name for the form
+    
+    
+    tracking_parameters
+
+JSON object {string : string}
+
+Tracking Parameters of Lead Forms
+
+This endpoint supports read-after-write and will read the node represented by 
+    
+    
+    id
+
+in the return type.
+
+Struct {}
+    
+    
+    id
+
+: numeric string, ErrorDescription100Invalid parameter368The action attempted has been deemed abusive or is otherwise disallowed
+
+You can make a POST request to 
+
+### Parameters
+
+### Return Type
+
+### Error Codes
+    
+    
+    leadgen_forms
+
+edge from the following paths: 
+
+When posting to this edge, a Page will be created.
+
+ParameterDescription
+    
+    
+    allow_organic_lead_retrieval
+
+boolean
+
+Default value: 
+    
+    
+    true
+
+Previously, this flag controlled whether any leads submitted in a non-Ad context were retrievable. Now this flag will not be considered and it will be deprecated entirely. To control visibility of Lead Forms in a non-Ad context you should use &#x27;block_display_for_non_targeted_viewer&#x27;
+    
+    
+    block_display_for_non_targeted_viewer
+
+boolean
+
+Whether to make the organic post invisible to viewers in non-Ad context
+    
+    
+    context_card
+
+Object
+
+Optional context card shown as the intro page
+
+Supports Emoji
+    
+    
+    cover_photo
+
+file
+
+Custom cover photo for context card
+    
+    
+    custom_disclaimer
+
+Object
+
+Customized disclaimer including title, body content with inline links, and consent checkboxes
+
+Supports Emoji
+    
+    
+    follow_up_action_url
+
+URI
+
+The final destination URL that user will go to when clicking view website button
+    
+    
+    is_for_canvas
+
+boolean
+
+Default value: 
+    
+    
+    false
+
+Flag to indicate that the form is going to be used under a canvas
+    
+    
+    is_lead_capture_ai_agent_enabled
+
+boolean
+
+Default value: 
+    
+    
+    false
+
+is_lead_capture_ai_agent_enabled
+    
+    
+    is_optimized_for_quality
+
+boolean
+
+Default value: 
+    
+    
+    false
+
+Flag to indicate whether the form will be optimized for quality
+    
+    
+    is_phone_sms_verify_enabled
+
+boolean
+
+Whether the form requires phone sms verification when user submits
+    
+    
+    locale
+
+enum {AR_AR, CS_CZ, DA_DK, DE_DE, EL_GR, EN_GB, EN_US, ES_ES, ES_LA, FI_FI, FR_FR, HE_IL, HI_IN, HU_HU, ID_ID, IT_IT, JA_JP, KO_KR, NB_NO, NL_NL, PL_PL, PT_BR, PT_PT, RO_RO, RU_RU, SV_SE, TH_TH, TR_TR, VI_VN, ZH_CN, ZH_HK, ZH_TW}
+
+The locale of the form. Pre-defined questions renders in this locale
+    
+    
+    name
+
+string
+
+The name that will help identity the form
+
+Required
+    
+    
+    privacy_policy
+
+Object
+
+The url and link_text of the privacy policy of advertiser. link_text is limited to a maximum of 70 characters.
+
+Supports Emoji
+    
+    
+    question_page_custom_headline
+
+string
+
+The custom headline for the question page within the form
+    
+    
+    questions
+
+list&lt;Object&gt;
+
+An array of questions of the form
+
+Required
+    
+    
+    should_enforce_work_email
+
+boolean
+
+Whether to enable work email enforcement.
+    
+    
+    thank_you_page
+
+Object
+
+Optional customized thank you page displayed post submission
+
+Supports Emoji
+    
+    
+    tracking_parameters
+
+JSON object {string : string}
+
+Map for additional tracking parameters to include with the form&#x27;s field data
+    
+    
+    upload_gated_file
+
+file
+
+When using Meta&#x27;s marketing API to create a lead ad, you can use this field to create a gated content thank you page. This field would be the file that you&#x27;d like to use as the gated file, and the thank you page button type should be VIEW_ON_FACEBOOK
+
+This endpoint supports read-after-write and will read the node represented by 
+    
+    
+    id
+
+in the return type.
+
+Struct {}
+    
+    
+    id
+
+: numeric string, ErrorDescription100Invalid parameter192Invalid phone number368The action attempted has been deemed abusive or is otherwise disallowed80005There have been too many leadgen api calls to this Page account. Wait a bit and try again. For more info, please refer to https://developers.facebook.com/docs/graph-api/overview/rate-limiting.200Permissions error105The number of parameters exceeded the maximum for this operation190Invalid OAuth 2.0 Access Token
+
+You can update a Page by making a POST request to 
+
+### Parameters
+
+### Return Type
+
+### Error Codes
+    
+    
+    /{page_id}
+
+.ParameterDescription
+    
+    
+    about
+
+UTF-8 string
+
+Update the 
+
+Supports Emoji
+    
+    
+    accept_crossposting_handshake
+
+array&lt;JSON object&gt;
+
+Accepts a pending crossposting request initiated by another Page
+    
+    
+    allow_spherical_photo
+
+boolean
+
+Default value: 
+    
+    
+    false
+
+Indicates that we should allow this photo to be treated as a spherical photo. This param will only be used when uploading a new image file. This will not change the behavior unless the server is able to interpret the photo as spherical, such as via Photosphere XMP metadata. Regular non-spherical photos will still be treated as regular photos even if this parameter is true.
+
+enum{Unspecified, Casual, Dressy}
+
+Update the 
+    
+    
+    begin_crossposting_handshake
+
+array&lt;JSON object&gt;
+
+Begins the video crossposting handshake with another page
+    
+    
+    category_list
+
+list&lt;numeric string&gt;
+
+Update the 
+    
+    
+    company_overview
+
+string
+
+Update the 
+
+Object
+
+Update the 
+    
+    
+    cover
+
+numeric string or integer
+
+Update the 
+
+string
+
+Update the 
+    
+    
+    delivery_and_pickup_option_info
+
+array&lt;string&gt;
+
+delivery_and_pickup_option_info. Each String represent the url link to a delivery and pick up option webpage. The API filters out duplicated urls as well as invalidated urls. If empty array is input, 
+    
+    
+    description
+
+string
+
+Update the 
+    
+    
+    differently_open_offerings
+
+JSON object {enum {ONLINE_SERVICES, DELIVERY, PICKUP, OTHER} : boolean}
+
+Indication of services currently offered by this business. Specify &quot;true&quot; for all that apply. Intended to be used when 
+
+Note to restaurants: See 
+
+string
+
+Update the 
+
+string
+
+Page estimated message response time displayed to user
+
+list&lt;string&gt;
+
+Update the 
+    
+    
+    focus_x
+
+float
+
+Cover photo focus x
+    
+    
+    focus_y
+
+float
+
+Cover photo focus y
+
+list&lt;enum{Afghani, American (New), American (Traditional), Asian fusion, Barbeque, Brazilian, Breakfast, British, Brunch, Buffets, Burgers, Burmese, Cajun/Creole, Caribbean, Chinese, Creperies, Cuban, Delis, Diners, Ethiopian, Fast food, Filipino, Fondue, Food stands, French, German, Greek and Mediterranean, Hawaiian, Himalayan/Nepalese, Hot dogs, Indian/Pakistani, Irish, Italian, Japanese, Korean, Latin American, Mexican, Middle Eastern, Moroccan, Pizza, Russian, Sandwiches, Seafood, Singaporean, Soul food, Southern, Spanish/Basque, Steakhouses, Sushi bars, Taiwanese, Tapas bars, Tex-Mex, Thai, Turkish, Vegan, Vegetarian, Vietnamese}&gt;
+
+Update the 
+    
+    
+    gen_ai_provenance_type
+
+enum {C2PA, IPTC, EXPLICIT, INVISIBLE_WATERMARK, C2PA_METADATA_EDITED, IPTC_METADATA_EDITED, EXPLICIT_IMAGINE, EXPLICIT_IMAGINE_ME, EXPLICIT_RESTYLE, EXPLICIT_ANIMATE, EXPLICIT_FACE_SWAP, EXPLICIT_WARDROBE, EXPLICIT_DROP_IN, EXPLICIT_AI_EDIT, EXPLICIT_AI_EXPANDER, EXPLICIT_AI_CUT, EXPLICIT_AI_TRANSITION, EXPLICIT_MAGIC_CUT, EXPLICIT_CLIPGEN, EXPLICIT_AI_V2V_RESTYLE, EXPLICIT_RESTYLE_EFFECTS_MERGE, EXPLICIT_SUBJECT_EFFECT, EXPLICIT_CUTOUT, EXPLICIT_AI_REWRITE_WITH_META_AI_INTENT, EXPLICIT_AI_EDIT_PRESETS_SHEET, PAIGM_CLASSIFIER, NONE}
+
+gen_ai_provenance_type
+    
+    
+    general_info
+
+string
+
+Update the 
+
+string
+
+Update the 
+
+string
+
+Update the 
+    
+    
+    hours
+
+dictionary { string : &lt;&gt; }
+
+Update the 
+    
+    
+    ignore_coordinate_warnings
+
+boolean
+
+Ignore coordinate warnings when updating this Page&#x27;s location
+
+string
+
+Update the 
+
+boolean
+
+Is this location always open?
+    
+    
+    is_permanently_closed
+
+boolean
+
+Update the 
+
+boolean
+
+Update the 
+
+boolean
+
+Is the application subscribed for real time updates from this page?
+    
+    
+    location
+
+Object
+
+Update the 
+    
+    
+    mission
+
+string
+
+Update the 
+    
+    
+    no_feed_story
+
+boolean
+
+Default value: 
+    
+    
+    false
+
+Don&#x27;t generate a feed story for the cover photo
+    
+    
+    no_notification
+
+boolean
+
+Default value: 
+    
+    
+    false
+
+Don&#x27;t generate a notification for the cover photo
+    
+    
+    offset_x
+
+integer
+
+Default value: 
+    
+    
+    50
+
+Cover photo offset x
+    
+    
+    offset_y
+
+integer
+
+Default value: 
+    
+    
+    50
+
+Cover photo offset y
+    
+    
+    parking
+
+dictionary { enum{street, lot, valet} : &lt;boolean&gt; }
+
+Update the 
+
+dictionary { enum{cash_only, visa, amex, mastercard, discover, credit_cards} : &lt;boolean&gt; }
+
+Update the 
+    
+    
+    phone
+
+string
+
+Update the 
+    
+    
+    pickup_options
+
+array&lt;enum {CURBSIDE, IN_STORE, OTHER}&gt;
+
+List of pickup option types available at this Page&#x27;s business location
+
+string
+
+Update the 
+
+string
+
+Update the 
+
+string
+
+Update the 
+
+dictionary { enum{reserve, walkins, groups, kids, takeout, delivery, catering, waiter, outdoor} : &lt;boolean&gt; }
+
+Update the 
+
+dictionary { enum{breakfast, lunch, dinner, coffee, drinks} : &lt;boolean&gt; }
+
+Update the 
+    
+    
+    scrape
+
+boolean
+
+Re-scrape the website associated with this Page
+    
+    
+    spherical_metadata
+
+JSON object
+
+A set of params describing an uploaded spherical photo. This param will only be used when uploading a new image file. This field is not required; if it is not present we will try to generate spherical metadata from the metadata embedded in the image. If it is present, it takes precedence over any embedded metadata. Please click to the left to expand this list and see more information on each parameter. See also the Google Photo Sphere spec for more info on the meaning of the params: https://developers.google.com/streetview/spherical-metadata
+
+Object
+
+Update the 
+
+string
+
+Update the 
+    
+    
+    temporary_status
+
+enum {DIFFERENTLY_OPEN, TEMPORARILY_CLOSED, OPERATING_AS_USUAL, NO_DATA}
+
+Update the 
+    
+    
+    website
+
+URL
+
+Update the 
+    
+    
+    zoom_scale_x
+
+float
+
+Cover photo zoom scale x
+    
+    
+    zoom_scale_y
+
+float
+
+Cover photo zoom scale y
+
+This endpoint supports read-after-write and will read the node to which you POSTed.
+
+Struct {}
+    
+    
+    success
+
+: bool, ErrorDescription100Invalid parameter200Permissions error210User not visible190Invalid OAuth 2.0 Access Token375This Page doesn&#x27;t have a location descriptor. Add one to continue.368The action attempted has been deemed abusive or is otherwise disallowed320Photo edit failure283That action requires the extended permission pages_read_engagement and/or pages_read_user_content and/or pages_manage_ads and/or pages_manage_metadata160Invalid geolocation type374Invalid store location descriptor update since this Page is not a location Page.
+
+You can update a Page by making a POST request to 
+
+### Parameters
+
+### Return Type
+
+### Error Codes
+    
+    
+    /{page_id}/assigned_users
+
+.ParameterDescription
+    
+    
+    tasks
+
+array&lt;enum {MANAGE, CREATE_CONTENT, MODERATE, MESSAGING, ADVERTISE, ANALYZE, MODERATE_COMMUNITY, PAGES_MESSAGING, PAGES_MESSAGING_SUBSCRIPTIONS, READ_PAGE_MAILBOXES, VIEW_MONETIZATION_INSIGHTS, MANAGE_LEADS, PROFILE_PLUS_FULL_CONTROL, PROFILE_PLUS_MANAGE, PROFILE_PLUS_FACEBOOK_ACCESS, PROFILE_PLUS_CREATE_CONTENT, PROFILE_PLUS_MODERATE, PROFILE_PLUS_MODERATE_DELEGATE_COMMUNITY, PROFILE_PLUS_MESSAGING, PROFILE_PLUS_ADVERTISE, PROFILE_PLUS_ANALYZE, PROFILE_PLUS_REVENUE, PROFILE_PLUS_MANAGE_LEADS, PROFILE_PLUS_CREATIVE_MANAGEMENT, PROFILE_PLUS_CREATOR_MANAGEMENT, GLOBAL_STRUCTURE_MANAGEMENT, PROFILE_PLUS_GLOBAL_STRUCTURE_MANAGEMENT}&gt;
+
+Page permission tasks to assign this user
+    
+    
+    user
+
+UID
+
+Business user id or system user id
+
+Required
+
+This endpoint supports read-after-write and will read the node to which you POSTed.
+
+Struct {}
+    
+    
+    success
+
+: bool, ErrorDescription100Invalid parameter200Permissions error368The action attempted has been deemed abusive or is otherwise disallowed
+
+You can update a Page by making a POST request to 
+
+### Parameters
+
+### Return Type
+
+### Error Codes
+    
+    
+    /{page_id}/page_whatsapp_number_verification
+
+.ParameterDescription
+    
+    
+    verification_code
+
+string
+
+The verification code which was sent to the WhatsApp number.
+    
+    
+    whatsapp_number
+
+string
+
+The WhatsApp number to be verified.
+
+Required
+
+Struct {}
+    
+    
+    error_message
+
+: string, 
+    
+    
+    verification_status
+
+: enum, 
+    
+    
+    whatsapp_number_type
+
+: int32, 
+    
+    
+    whatsapp_display_number
+
+: string, 
+    
+    
+    biz_link_attempted
+
+: bool, ErrorDescription200Permissions error100Invalid parameter104Incorrect signature
+
+This is only available to select developers. Please contact your Facebook Partner for more information.
+
+You can dissociate a Page from a Page by making a DELETE request to 
+
+### Parameters
+
+### Return Type
+
+### Error Codes
+    
+    
+    /{page_id}/assigned_users
+
+.ParameterDescription
+    
+    
+    user
+
+UID
+
+Business scoped user id
+
+Required
+
+Struct {}
+    
+    
+    success
+
+: bool, ErrorDescription100Invalid parameter368The action attempted has been deemed abusive or is otherwise disallowed
+
+You can dissociate a Page from a Page by making a DELETE request to 
+
+### Parameters
+
+### Return Type
+
+### Error Codes
+    
+    
+    /{page_id}/locations
+
+.ParameterDescription
+    
+    
+    location_page_ids
+
+array&lt;numeric string&gt;
+
+Array of Page IDs for the pages to delete
+
+Required
+    
+    
+    store_numbers
+
+array&lt;int64&gt;
+
+Array of Store numbers for the pages to delete
+
+Required
+
+Struct {}
+    
+    
+    status
+
+: bool, 
+    
+    
+    data
+
+: List [
+
+Struct {}
+
+], 
+    
+    
+    child_id
+
+: string, 
+    
+    
+    success
+
+: bool, ErrorDescription368The action attempted has been deemed abusive or is otherwise disallowed190Invalid OAuth 2.0 Access Token371Invalid Page location update100Invalid parameter</pre></article>
+<footer class="tu-footer"><div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div><div class="tu-footer__meta">Tennis Unified Library · Manus artifact archive</div></footer></main></body></html>
