@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+<link rel="stylesheet" href="../styles.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Nghiên cứu cú thuận tay của Sinner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      :root {
+        --bg: #f4f6f4;
+        --surface: #ffffff;
+        --surface-2: #e9ede9;
+        --ink: #16211a;
+        --ink-soft: #3d4a41;
+        --muted: #68766c;
+        --line: #d3dad3;
+        --accent: #14663f;
+        --accent-ink: #0d4d2f;
+        --accent-soft: #e2efe6;
+        --amber: #8a5c0d;
+        --amber-soft: #f7ecd4;
+        --red: #9c2b1d;
+        --red-soft: #f9e6e2;
+        --court: #1d5c40;
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1411;
+          --surface: #18201b;
+          --surface-2: #212b24;
+          --ink: #e9efea;
+          --ink-soft: #c2cec4;
+          --muted: #93a396;
+          --line: #2e3a31;
+          --accent: #57c98c;
+          --accent-ink: #8fe0b2;
+          --accent-soft: #1d2f24;
+          --amber: #e0aa4e;
+          --amber-soft: #332a17;
+          --red: #ef9a8c;
+          --red-soft: #38211d;
+          --court: #57c98c;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+      }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px 72px; }
+      h1, h2, h3, .disp { font-family: "Archivo", -apple-system, sans-serif; letter-spacing: -0.01em; }
+      h1 { font-size: clamp(30px, 5.4vw, 46px); line-height: 1.08; font-weight: 800; margin: 0 0 14px; }
+      h2 { font-size: clamp(23px, 3.6vw, 30px); font-weight: 700; margin: 0 0 8px; line-height: 1.2; }
+      h3 { font-size: 19px; font-weight: 700; margin: 0 0 6px; }
+      p { margin: 0 0 14px; }
+      a { color: var(--accent-ink); text-underline-offset: 3px; }
+      .lede { font-family: "Source Serif 4", Georgia, serif; font-size: clamp(18px, 2.6vw, 21px); line-height: 1.55; color: var(--ink-soft); max-width: 46em; }
+      .kicker { font-family: "Archivo", sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+      header.top { padding: 40px 0 8px; border-bottom: 3px solid var(--court); margin-bottom: 30px; }
+      .meta-row { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: var(--muted); margin-top: 16px; }
+      .meta-row b { color: var(--ink-soft); font-weight: 600; }
+      section { margin: 52px 0 0; }
+      .sec-head { border-top: 2px solid var(--line); padding-top: 26px; margin-bottom: 18px; }
+      .sec-head p { color: var(--ink-soft); max-width: 46em; }
+
+      /* Video */
+      .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+      @media (max-width: 640px) { .video-grid { grid-template-columns: 1fr; } }
+      figure.clip { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+      figure.clip video { display: block; width: 100%; aspect-ratio: 9 / 16; max-height: 560px; object-fit: contain; background: #000; }
+      figure.clip figcaption { padding: 14px 16px 16px; }
+      figure.clip figcaption h3 { margin-bottom: 4px; }
+      figure.clip figcaption p { font-size: 15px; color: var(--ink-soft); margin-bottom: 10px; }
+      .dl { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; padding: 6px 0; min-height: 36px; }
+      .fullreel { margin-top: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+      .fullreel video { width: 100%; max-height: 420px; background: #000; border-radius: 6px; display: block; }
+      .sheet { margin-top: 22px; }
+      .sheet img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 10px; }
+      .sheet figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+
+      /* Takeaways */
+      .takeaways { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      @media (max-width: 640px) { .takeaways { grid-template-columns: 1fr; } }
+      .take { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+      .take .n { font-family: "Archivo", sans-serif; font-weight: 800; color: var(--accent); font-size: 15px; display: block; margin-bottom: 6px; }
+      .take p { margin: 0; font-size: 15.5px; color: var(--ink-soft); }
+      .take p b { color: var(--ink); }
+
+      /* Phase explorer */
+      .phase-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+      @media (max-width: 640px) { .phase-tabs { grid-template-columns: repeat(2, 1fr); } }
+      .phase-tab {
+        font-family: "Archivo", sans-serif; font-size: 14.5px; font-weight: 600; text-align: left;
+        background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 8px;
+        padding: 12px 14px; cursor: pointer; min-height: 52px;
+      }
+      .phase-tab .pn { display: block; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; margin-bottom: 2px; }
+      .phase-tab[aria-selected="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); }
+      .phase-tab[aria-selected="true"] .pn { color: var(--accent); }
+      .phase-tab:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .phase-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 24px; }
+      .phase-panel h3 { font-size: 22px; margin-bottom: 4px; }
+      .phase-panel .verdict { font-family: "Archivo", sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 14px; }
+      .verdict.ok { color: var(--accent); }
+      .verdict.warn { color: var(--amber); }
+      .phase-panel ul { margin: 0 0 14px; padding-left: 20px; }
+      .phase-panel li { margin-bottom: 7px; color: var(--ink-soft); }
+      .phase-panel li b { color: var(--ink); }
+      .phase-panel .src { font-size: 13.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; margin: 0; }
+
+      /* Stat cards + bars */
+      .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0; }
+      @media (max-width: 800px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+      .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+      .stat .v { font-family: "Archivo", sans-serif; font-size: 30px; font-weight: 800; line-height: 1.05; }
+      .stat .v small { font-size: 15px; font-weight: 600; color: var(--muted); }
+      .stat .l { font-size: 13.5px; color: var(--ink-soft); margin-top: 5px; line-height: 1.45; }
+      .bars { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; margin: 18px 0; }
+      .bar-row { display: grid; grid-template-columns: 130px 1fr 52px; align-items: center; gap: 12px; margin: 10px 0; font-size: 15px; }
+      @media (max-width: 480px) { .bar-row { grid-template-columns: 96px 1fr 46px; font-size: 14px; } }
+      .bar-track { background: var(--surface-2); border-radius: 4px; height: 18px; overflow: hidden; }
+      .bar-fill { height: 100%; background: var(--accent); border-radius: 4px;color:#10160f}
+      .bar-fill.dim { background: var(--muted);color:#10160f}
+      .bar-val { font-family: "Archivo", sans-serif; font-weight: 700; text-align: right; }
+      .note { font-size: 14.5px; color: var(--ink-soft); }
+      .callout { border-radius: 10px; padding: 18px 20px; margin: 18px 0; font-size: 15.5px; }
+      .callout p:last-child { margin-bottom: 0; }
+      .callout.amber { background: var(--amber-soft); }
+      .callout.red { background: var(--red-soft); }
+      .callout.green { background: var(--accent-soft); }
+      .callout .ct { font-family: "Archivo", sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; display: block; margin-bottom: 6px; }
+      .callout.amber .ct { color: var(--amber); }
+      .callout.red .ct { color: var(--red); }
+      .callout.green .ct { color: var(--accent); }
+
+      /* Tables */
+      .tbl-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 16px 0; }
+      table { border-collapse: collapse; width: 100%; font-size: 15px; }
+      th, td { text-align: left; padding: 11px 14px; vertical-align: top; }
+      thead th { font-family: "Archivo", sans-serif; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--line); }
+      tbody tr + tr td { border-top: 1px solid var(--line); }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      @media (max-width: 640px) {
+        table { font-size: 13.5px; }
+        th, td { padding: 9px 10px; }
+        td.num, th.num { white-space: normal; }
+        .tag { white-space: normal; }
+      }
+      td .sub { display: block; font-size: 13px; color: var(--muted); }
+      .tag { display: inline-block; font-family: "Archivo", sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 8px; border-radius: 20px; vertical-align: middle; }
+      .tag.primary { background: var(--accent-soft); color: var(--accent-ink); }
+      .tag.warn { background: var(--amber-soft); color: var(--amber); }
+      .tag.bad { background: var(--red-soft); color: var(--red); }
+
+      /* Drills */
+      .drills { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      @media (max-width: 640px) { .drills { grid-template-columns: 1fr; } }
+      .drill { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+      .drill h3 { color: var(--accent-ink); }
+      .drill p { font-size: 15px; color: var(--ink-soft); margin: 0; }
+      .drill p b { color: var(--ink); }
+      .dont { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; margin-top: 14px; }
+      .dont ul { margin: 6px 0 0; padding-left: 20px; }
+      .dont li { margin-bottom: 7px; color: var(--ink-soft); }
+      .dont li b { color: var(--ink); }
+
+      .limits ul, .unverified ol { padding-left: 22px; }
+      .limits li, .unverified li { margin-bottom: 9px; color: var(--ink-soft); }
+      .limits li b, .unverified li b { color: var(--ink); }
+      .sources { font-size: 14.5px; }
+      .sources h3 { margin-top: 22px; font-size: 16px; }
+      .sources ul { padding-left: 20px; margin: 6px 0 0; }
+      .sources li { margin-bottom: 6px; color: var(--ink-soft); overflow-wrap: anywhere; }
+      footer { margin-top: 60px; border-top: 2px solid var(--line); padding-top: 18px; font-size: 13.5px; color: var(--muted); }
+    </style>
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  
+  <link rel="canonical" href="https://protennis-player.github.io/research/sinner-forehand-research-vi.html">
+  <link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/sinner-forehand-research.html">
+  <link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/sinner-forehand-research-vi.html">
+  <link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/sinner-forehand-research.html">
+
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1{color:#14201a}}</style>
+</head>
+  <body>
+  <header class="site-top">
+    <a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a>
+    <nav class="site-nav" aria-label="Các mục">
+      <a href="../index-vi.html">Nghiên cứu quần vợt</a>
+      <a class="active" href="index-vi.html">Mục lục nghiên cứu</a>
+      <a href="../index-vi.html#stroke-guides">Hướng dẫn cú đánh</a>
+      <a href="taichi-volley-vi.html">Volley Thái Cực</a>
+      <span class="lang-toggle"><a href="sinner-forehand-research.html">EN</a> | <a href="sinner-forehand-research-vi.html" aria-current="page">VI</a></span>
+          </nav>
+    <div class="site-right">Tennis Unified Library</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index-vi.html">Nghiên cứu quần vợt</a> / <a href="index-vi.html">Mục lục nghiên cứu</a> / Nghiên cứu cú thuận tay của Sinner</div>
+  </div>
+
+    <div class="wrap">
+      <header class="top">
+        <p class="kicker">Nghiên cứu chuyên sâu · Kỹ thuật cú thuận tay</p>
+        <h1>Cú thuận tay của Jannik Sinner, được mổ xẻ</h1>
+        <p class="lede">Một cú thuận tay double-bend hiện đại được xây dựng trên sự chuẩn bị đảo ngược, dẫn dắt bằng khuỷu tay, chất lượng quả bóng dẫn đầu tour — và một cách cầm vợt mà ai cũng mô tả nhưng chưa ai đo lường chính thức. Trang này tách bạch những gì dữ liệu theo dõi chứng minh, những gì huấn luyện viên quan sát, và những gì vẫn chưa được xác minh.</p>
+        <div class="meta-row">
+          <span><b>Đối tượng</b> Jannik Sinner — chỉ cú thuận tay</span>
+          <span><b>Ngày nghiên cứu</b> 28 tháng mười một năm 2026</span>
+          <span><b>Tư liệu</b> Reel của Tennis TV, thi đấu thật</span>
+        </div>
+      </header>
+
+      <section id="video" style="margin-top:0">
+        <div class="sec-head" style="border-top:none;padding-top:0">
+          <h2>Tư liệu hình ảnh</h2>
+          <p>Reel nguồn: tuyển tập của Tennis TV <i>“5 Times Sinner Blew Our Minds in 2026”</i> (Indian Wells gặp Svrcina, Miami gặp Michelsen, và các điểm tiếp theo), đăng ngày 25 tháng mười một năm 2026. Tư liệu thi đấu thật từ một trang chất lượng — không phải vật liệu do AI tạo ra. Đoạn clip chính là đoạn đường bóng 20 giây ở Miami gặp Michelsen; hãy xem phiên bản quay chậm để thấy cú hạ vợt đảo ngược và điểm tiếp xúc với khuỷu tay gập.</p>
+        </div>
+        <div class="video-grid">
+          <figure class="clip">
+            <video controls preload="metadata" playsinline src="../media/sinner-forehand-research/sinner_forehand_crop.mp4"></video>
+            <figcaption>
+              <h3>Đoạn đường bóng — gặp Michelsen, Miami</h3>
+              <p>20 giây ở tốc độ đầy đủ. Tư thế đứng nửa mở và trung lập, tiếp xúc sớm, kết thúc xả xoắn hoàn toàn.</p>
+              <a class="dl" href="../media/sinner-forehand-research/sinner_forehand_crop.mp4" download>Tải xuống clip (MP4, 1.9 MB)</a>
+            </figcaption>
+          </figure>
+          <figure class="clip">
+            <video controls preload="metadata" playsinline src="../media/sinner-forehand-research/sinner_forehand_crop_slowmotion_0.5x.mp4"></video>
+            <figcaption>
+              <h3>Cùng đoạn đó ở tốc độ 0.5×</h3>
+              <p>Quay chậm, 720p, không có âm thanh. Hãy chú ý mặt vợt quay về phía hàng rào phía sau trong cú hạ vợt, rồi lật vào rãnh (slot).</p>
+              <a class="dl" href="../media/sinner-forehand-research/sinner_forehand_crop_slowmotion_0.5x.mp4" download>Tải xuống bản quay chậm (MP4, 3.9 MB)</a>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="fullreel">
+          <h3>Tuyển tập đầy đủ (98.7 s)</h3>
+          <p class="note">Reel đầy đủ của Tennis TV, 1080×1920 ở 25 fps — cả năm điểm, gồm Indian Wells gặp Svrcina và các điểm Medvedev/Moutet.</p>
+          <video controls preload="none" playsinline src="../media/sinner-forehand-research/sinner_forehand_reel.mp4"></video>
+          <a class="dl" href="../media/sinner-forehand-research/sinner_forehand_reel.mp4" download>Tải xuống reel đầy đủ (MP4, 10.5 MB)</a>
+          &nbsp;·&nbsp; <a class="dl" href="https://www.facebook.com/reel/969511942679473/" target="_blank" rel="noopener">Reel gốc trên Facebook</a>
+        </div>
+        <figure class="sheet">
+          <img src="../media/sinner-forehand-research/contact_sheet.jpg" alt="Bảng khung hình tiếp xúc gồm các khung hình được lấy mẫu mỗi giây từ tuyển tập Sinner của Tennis TV, cho thấy điểm ở Indian Wells gặp Svrcina và đường bóng ở Miami gặp Michelsen" loading="lazy" />
+          <figcaption>Bảng khung hình tiếp xúc (contact sheet) — một khung hình mỗi giây trên toàn bộ tuyển tập. Góc phát sóng rộng xuyên suốt: các cú thuận tay nhỏ trong khung hình, vì vậy các bevel của cách cầm vợt và điểm tiếp xúc chính xác không thể đọc một cách đáng tin cậy từ tư liệu này (xem giới hạn đọc khung hình bên dưới).</figcaption>
+        </figure>
+      </section>
+
+      <section id="takeaways">
+        <div class="sec-head">
+          <h2>Điểm rút ra chính</h2>
+        </div>
+        <div class="takeaways">
+          <div class="take"><span class="n">01</span><p><b>Dấu ấn nằm ở sự chuẩn bị, không phải ở cú xoay người.</b> Sinner sử dụng unit turn đầy đủ như mọi người khác — điều bất thường là cú vung về sau (backswing) đảo ngược, dẫn dắt bằng khuỷu tay: mặt đánh quay về phía hàng rào phía sau và phải lật trở lại trước khi tiếp xúc, mua thêm lag với cái giá là “nhiễu” về căn thời điểm.</p></div>
+          <div class="take"><span class="n">02</span><p><b>Double-bend, không phải tay thẳng.</b> Phần lớn phân tích huấn luyện (Brian Gordon qua TennisPlayer, Mouratoglou, OTI) cho rằng Sinner tiếp xúc với khuỷu tay hơi gập và cổ tay ngửa ra sau — không giống Federer, Nadal và Alcaraz. Một nguồn truy vết khung hình nói “gần như thẳng”; sự bất đồng được đánh dấu ở Giai đoạn 5.</p></div>
+          <div class="take"><span class="n">03</span><p><b>Cách cầm vợt: đồng thuận bevel-4, chưa bao giờ được đo.</b> Các nguồn huấn luyện và dựa trên ảnh nhất quán báo cáo một cách cầm vợt semi-western, khớp ngón trỏ trên bevel 4. Không nguồn nào trích dẫn một phép đo của đội của Sinner, HEAD, hay một phòng lab — và một nguồn cẩn trọng từ chối nêu cách cầm vợt nào cả. Có khả năng, chưa được xác minh.</p></div>
+          <div class="take"><span class="n">04</span><p><b>Dữ liệu quả bóng là đỉnh cao và là nguồn sơ cấp.</b> Dữ liệu theo dõi ATP/TDI cho năm 2024: <b>78 mph</b> cú thuận tay trung bình (tour 73), <b>3,049 rpm</b> (tour 2,708), độ cao qua lưới thấp hơn mặt bằng chung ~2 cm, và Chất lượng cú đánh thuận tay (Forehand Shot Quality) <b>8.87 — #1 trên tour</b>.</p></div>
+          <div class="take"><span class="n">05</span><p><b>Bác bỏ con số 2,400–2,600 rpm.</b> Nó bắt nguồn từ một bài tiểu luận “vật lý” duy nhất không có nguồn và mâu thuẫn với mọi con số suy ra từ TDI (3,041–3,164 rpm qua các cửa sổ). Nghịch lý của Sinner — độ xoáy nặng, quỹ đạo phẳng — được giải thích bởi độ cao qua lưới thấp của anh ấy, không phải độ xoáy thấp.</p></div>
+          <div class="take"><span class="n">06</span><p><b>Không tồn tại cơ sinh học phòng lab của Sinner.</b> Không có góc độ khớp, vận tốc góc, tốc độ đầu vợt, hay chiều cao tiếp xúc nào được công bố cho chính Sinner. Mọi con số độ và m/s trên trang này đều là chuẩn của nhóm đỉnh cao, được ghi nhãn như vậy.</p></div>
+        </div>
+      </section>
+
+      <section id="phases">
+        <div class="sec-head">
+          <h2>Theo từng giai đoạn</h2>
+          <p>Tám giai đoạn của cú đánh như được mô tả bởi các phân tích huấn luyện đã công bố và bài viết về cơ sinh học. Mỗi giai đoạn mang trạng thái bằng chứng của nó — đồng thuận huấn luyện không giống với một phép đo, và trang này giữ chúng tách biệt.</p>
+        </div>
+        <div class="phase-tabs" role="tablist" aria-label="Các giai đoạn cú thuận tay" id="phaseTabs"></div>
+        <div class="phase-panel" id="phasePanel" role="tabpanel"></div>
+
+        <h3 style="margin-top:30px">Cách cầm vợt, theo từng nguồn</h3>
+        <p class="note">Tranh cãi không phải là Eastern đối đầu Western. Đó là (a) đệm gót bàn tay nằm sau bevel 4 bao xa, và (b) liệu các tuyên bố huấn luyện dựa trên ảnh có đáng tin cậy chút nào hay không.</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Nguồn</th><th>Tuyên bố</th><th>Loại</th></tr></thead>
+            <tbody>
+              <tr><td>Play! Tennis Singapore (2024)</td><td>“Cách cầm vợt semi-western mạnh… khớp ngón trỏ trên bevel 4”</td><td>Phân tích huấn luyện, dựa trên ảnh</td></tr>
+              <tr><td>Gripsnake (2025)</td><td>Khớp ngón trỏ bevel 4, đệm gót bàn tay “ngay phía sau” → “semi-western nhẹ” với “hương vị eastern mạnh”; quỹ đạo phẳng hơn Alcaraz</td><td>Trang thương mại về dụng cụ luyện cầm vợt, dựa trên ảnh</td></tr>
+              <tr><td>Trang đồng hành của Gripsnake</td><td>“Lai giữa Eastern và semi-western, khoảng bevel 3–4”</td><td>Cùng nhà xuất bản</td></tr>
+              <tr><td>Tennis Companion</td><td>Semi-western, khớp ngón tay trên bevel thứ tư; cầm hơi thấp hơn nắp đuôi vợt (butt cap)</td><td>Phân tích thiết bị / ảnh</td></tr>
+              <tr><td>Simon Konov (Instagram, tháng bảy năm 2025)</td><td>Sửa “huyền thoại cách cầm vợt Western”: semi-western, đệm gót bàn tay + khớp gốc ngón tay trên bevel 4</td><td>Tóm tắt video huấn luyện</td></tr>
+              <tr><td>Dominating Tennis (2026)</td><td><b>“Chúng tôi không tìm thấy nguồn đáng tin cậy nào nêu cách cầm vợt thuận tay của Sinner, vì vậy chúng tôi không đưa ra cách cầm vợt nào.”</b></td><td>Tổng hợp thứ cấp — không tuyên bố một cách rõ ràng</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout amber">
+          <span class="ct">Cách diễn đạt có thể bảo vệ được</span>
+          <p>“Các phân tích huấn luyện nhất quán báo cáo một cách cầm vợt semi-western (khớp ngón trỏ trên bevel 4), đôi khi được mô tả là semi-western nhẹ hoặc mạnh; điều này chưa được xác nhận bởi một phép đo sơ cấp.”</p>
+        </div>
+      </section>
+
+      <section id="tracking">
+        <div class="sec-head">
+          <h2>Các con số của Sinner — dữ liệu theo dõi ATP / TDI</h2>
+          <p>Mọi thứ trong phần này là dữ liệu theo dõi quả bóng (Hawk-Eye qua Tennis Data Innovations và TennisViz), không phải cơ sinh học phòng lab. Các cửa sổ được đóng dấu ngày vì các con số thay đổi theo mẫu. Độ xoáy theo dõi mang sai số đo khoảng ±219 rpm RMSE so với máy quay tốc độ cao (xác thực của Cant et al.), vì vậy các khác biệt nhỏ hơn ~200 rpm không có ý nghĩa.</p>
+        </div>
+        <div class="stat-grid">
+          <div class="stat"><div class="v">78 <small>mph</small></div><div class="l">Tốc độ cú thuận tay trung bình, mùa giải 2024 — trung bình tour 73 mph (ATP/TDI Insights, tháng chín năm 2024)</div></div>
+          <div class="stat"><div class="v">3,049 <small>rpm</small></div><div class="l">Xoáy cuộn cú thuận tay trung bình, 2024 — trung bình tour 2,708 rpm (ATP/TDI)</div></div>
+          <div class="stat"><div class="v">8.87</div><div class="l">Chất lượng cú đánh thuận tay (Forehand Shot Quality), bảng xếp hạng cuối cùng năm 2024 — <b>#1 trên tour</b> (tổng hợp tốc độ, độ xoáy, độ sâu, độ rộng, tác động lên đối thủ; thang 1–10)</div></div>
+          <div class="stat"><div class="v">−2 <small>cm</small></div><div class="l">Độ cao qua lưới so với mặt bằng chung vào năm 2024 — độ xoáy cấp độ Nadal qua một cửa sổ phẳng hơn</div></div>
+        </div>
+
+        <div class="bars" aria-label="Bảng xếp hạng Chất lượng cú đánh thuận tay (Forehand Shot Quality), cuối cùng năm 2024, ATP TDI">
+          <h3>Chất lượng cú đánh thuận tay (Forehand Shot Quality) — bảng xếp hạng cuối cùng năm 2024 (ATP/TDI)</h3>
+          <div class="bar-row"><span>Jannik Sinner</span><div class="bar-track"><div class="bar-fill" style="width:88.7%"></div></div><span class="bar-val">8.87</span></div>
+          <div class="bar-row"><span>Novak Djokovic</span><div class="bar-track"><div class="bar-fill dim" style="width:86.7%"></div></div><span class="bar-val">8.67</span></div>
+          <div class="bar-row"><span>Carlos Alcaraz</span><div class="bar-track"><div class="bar-fill dim" style="width:85.4%"></div></div><span class="bar-val">8.54</span></div>
+          <div class="bar-row"><span>Grigor Dimitrov</span><div class="bar-track"><div class="bar-fill dim" style="width:85%"></div></div><span class="bar-val">8.50</span></div>
+          <div class="bar-row"><span>Alexander Zverev</span><div class="bar-track"><div class="bar-fill dim" style="width:84%"></div></div><span class="bar-val">8.40</span></div>
+          <div class="bar-row"><span>Trung bình tour FH</span><div class="bar-track"><div class="bar-fill dim" style="width:75%"></div></div><span class="bar-val">~7.5</span></div>
+          <p class="note" style="margin:10px 0 0">Các lát cắt giữa mùa khác nhau đôi chút (tháng chín năm 2024: Sinner 8.8, Alcaraz 8.62) — cùng chỉ số, cửa sổ sớm hơn. Cú trái tay của Sinner cũng kết thúc ở #1 với 8.46.</p>
+        </div>
+
+        <h3>Tranh cãi về độ xoáy, được giải quyết theo nguồn</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Con số</th><th>Nguồn</th><th>Cửa sổ / quy trình</th><th>Trạng thái</th></tr></thead>
+            <tbody>
+              <tr><td class="num"><b>3,049 rpm</b><span class="sub">78 mph trung bình</span></td><td>ATP Insights (TDI + TennisViz)</td><td>Mùa giải 2024 đến tháng chín năm 2024</td><td><span class="tag primary">Sơ cấp</span></td></tr>
+              <tr><td class="num"><b>3,041 rpm</b><span class="sub">2021: 2,883 rpm</span></td><td>ESPN, trích dẫn TennisViz</td><td>Lát cắt 2024</td><td><span class="tag primary">Suy ra từ sơ cấp</span> <span class="sub">Khoảng cách 8 rpm = lát cắt khác, trong sai số</span></td></tr>
+              <tr><td class="num"><b>3,164 rpm</b><span class="sub">81 mph trung bình</span></td><td>Tuyển tập của Fault or Fiction</td><td>52 tuần đến 28 tháng bảy năm 2026, các sự kiện ATP không gồm Slams</td><td><span class="tag primary">Suy ra từ sơ cấp</span></td></tr>
+              <tr><td class="num"><b>2,400–2,600 rpm</b></td><td>Michael Quoc, “Physics of Alcaraz vs Sinner”</td><td>Bài tiểu luận không ghi ngày, không trích dẫn quy trình</td><td><span class="tag bad">Không có nguồn — bác bỏ</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Mọi con số suy ra từ TDI/TennisViz đều tập trung ở 3,040–3,165 rpm. Khoảng 2,400–2,600 chỉ xuất hiện trong bài tiểu luận không có nguồn. Trong cùng tuyển tập 52 tuần đó, Sinner chỉ đánh <b>8.2 lỗi tự đánh hỏng ở cú thuận tay mỗi trận</b> (thấp thứ 3 trong top 30; trung bình tour 12.2), và cú thuận tay nặng nhất thuộc về Arthur Fils (84 mph / 3,293 rpm); phẳng nhất thuộc về Alex de Minaur (74 mph / 2,210 rpm).</p>
+
+        <div class="callout green">
+          <span class="ct">Sinner vs Alcaraz, TDI 2024</span>
+          <p>Tốc độ trung bình giống hệt nhau — <b>78 mph mỗi người</b>. Alcaraz xoáy nó nhiều hơn (<b>3,208 rpm</b> so với 3,049 của Sinner), nhưng Chất lượng cú đánh tổng hợp của Sinner cao hơn (8.87 so với 8.54), được nâng đỡ bởi các thành phần độ sâu, độ rộng và tác động lên đối thủ. Đỉnh của một cú đánh đơn là chuyện khác: đồ họa Hawk-Eye phát sóng đã cho thấy các cú thuận tay của Sinner ở <b>101 mph</b> (gặp de Minaur, Turin 2024) và <b>102 mph</b> (clip tháng mười năm 2025) — các số đọc cá nhân hợp lý, không phải trung bình.</p>
+        </div>
+        <p class="note">Ghi chú về mẫu hình: trong trận chung kết Shanghai 2024 gặp Djokovic, các điểm mà Sinner đánh một cú thuận tay inside-out trong đường bóng, anh ấy thắng <b>9 trên 13 (69%)</b> — thuộc nhóm loại cú thuận tay thành công nhất của anh ấy đêm đó (dữ liệu Tennis Abstract qua Breakpoint). Một bảng chiến thuật do diễn đàn tổng hợp (53 trận, định nghĩa không được nêu) đặt tỷ lệ cú thắng điểm bằng cú thuận tay của anh ấy ở 12.5% và tỷ lệ cú thắng điểm inside-out ở 12.9% — một hồ sơ giống Djokovic, nhưng hãy xử lý nó với nhiều lưu ý nặng.</p>
+      </section>
+
+      <section id="benchmarks">
+        <div class="sec-head">
+          <h2>Chuẩn đỉnh cao — không phải phép đo của Sinner</h2>
+          <p>Khung tham chiếu được bình duyệt về việc một cú thuận tay đỉnh cao trông như thế nào trong phòng lab. Không vận động viên nào trong số này là Sinner; các con số này xác định vùng lân cận mà dữ liệu quả bóng được theo dõi của anh ấy nằm trong đó, và chúng là vật thay thế trung thực cho dữ liệu khớp dành riêng cho Sinner vốn không tồn tại trong các nguồn công khai.</p>
+        </div>
+        <h3>Landlinger et al. 2010 — 6 tay vợt chuyên nghiệp ATP, ghi hình chuyển động 400 Hz</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Biến số (trung bình đỉnh cao)</th><th class="num">Đỉnh cao</th><th class="num">Hiệu suất cao</th></tr></thead>
+            <tbody>
+              <tr><td>Vận tốc đầu vợt theo phương ngang</td><td class="num"><b>33.1 ± 2.4 m/s</b></td><td class="num">31.1 ± 1.9 m/s</td></tr>
+              <tr><td>Vận tốc đầu vợt theo phương dọc</td><td class="num">18.7 ± 2.6 m/s</td><td class="num">19.2 ± 1.3 m/s</td></tr>
+              <tr><td>Vận tốc xoay khung chậu</td><td class="num"><b>540.5 ± 40.5 °/s</b></td><td class="num">505.2 ± 63.2 °/s</td></tr>
+              <tr><td>Vận tốc xoay thân người</td><td class="num"><b>745.0 ± 82.1 °/s</b></td><td class="num">728.0 ± 71.7 °/s</td></tr>
+              <tr><td>Vận tốc xoay trong vai</td><td class="num"><b>793.7 ± 83.0 °/s</b></td><td class="num">791.4 ± 218.1 °/s</td></tr>
+              <tr><td>Góc tách hông–vai (tối đa)</td><td class="num"><b>−27.0 ± 8.9°</b></td><td class="num">−33.0 ± 9.8°</td></tr>
+              <tr><td>Duỗi cổ tay (tối đa)</td><td class="num">88.7 ± 10.2°</td><td class="num">84.5 ± 7.8°</td></tr>
+              <tr><td>Thời gian vung về phía trước</td><td class="num">0.324 ± 0.086 s</td><td class="num">0.326 ± 0.064 s</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Căn thời điểm là yếu tố phân biệt đỉnh cao: vận tốc khung chậu đỉnh đến <b>−0.075 s</b> và thân người <b>−0.057 s</b> trước khi chạm bóng — muộn hơn đáng kể (gần quả bóng hơn) so với nhóm hiệu suất cao — với một chuỗi gần–xa hoàn chỉnh (hông → vai → khuỷu tay → cổ tay → vợt). Xoay trong vai đỉnh thực ra xảy ra <i>sau</i> khi chạm bóng (+0.024 s). Lưu ý: mẫu nhỏ, tay vợt thời kỳ 2010, bóng được máy bắn.</p>
+        <h3 style="margin-top:26px">Reid, Elliott &amp; Crespo 2013 — các mốc tổng quan</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tbody>
+              <tr><td><b>Tốc độ vợt đến từ đâu</b></td><td>Xoay trong cánh tay trên ~35%, hành động bàn tay ~25%, gập ngang cánh tay trên ~25%; tốc độ vai về phía trước chỉ ~10% trực tiếp — nhưng nó kéo giãn trước các cơ xoay trong.</td></tr>
+              <tr><td><b>Sự tách biệt trong backswing trưởng thành</b></td><td>Hông ~90°, vai ~110° so với vạch cuối sân; sự tách vai–khung chậu <b>20–30°</b> (Takahashi et al. 1996). Các quy ước định nghĩa khác với −27° của Landlinger; cả hai đều chỉ ra độ lớn ~25–30°.</td></tr>
+              <tr><td><b>Tốc độ vợt của tay vợt phong trào so với chuyên nghiệp</b></td><td>Tay vợt phong trào <b>21–24 m/s</b> (Blackwell &amp; Knudson 2005) so với chuyên nghiệp ~33 m/s. Khoảng cách là trình tự, không phải nỗ lực.</td></tr>
+              <tr><td><b>Góc khuỷu tay khi chạm bóng, theo cách cầm vợt</b></td><td>Eastern ~130°, western ~100° (Elliott et al. 1989/1997). Một semi-western như của Sinner sẽ dự đoán đầu gập hơn — suy luận, không phải phép đo của Sinner.</td></tr>
+              <tr><td><b>Chiều cao tiếp xúc, theo cách cầm vợt</b></td><td>Eastern ~4 cm <i>dưới</i> chiều cao hông; semi-western/western <b>≥6 cm trên hông</b> (sân cứng, tình huống ưa thích). Phù hợp với quan sát rằng cú thuận tay của Sinner trông thoải mái nhất trên đầu gối.</td></tr>
+              <tr><td><b>Đường đi của vợt khi chạm bóng</b></td><td>Phẳng ~20° trên phương ngang, xoáy cuộn ~40°, lốp xoáy cuộn ~70° (Takahashi et al. 1996).</td></tr>
+              <tr><td><b>Động học tư thế đứng</b></td><td>Tư thế đứng vuông (square) tạo ra <i>lớn hơn</i> mô-men xoắn xoay trong vai đỉnh và gập cổ tay so với tư thế đứng mở (Bahamonde &amp; Knudson 2003) — luận cứ cơ sinh học cho thói quen chân trước của Sinner.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">So sánh phòng lab lịch sử, không trộn với dữ liệu theo dõi: Choppin et al. 2011 đo buổi tập vòng loại Wimbledon (2006, 1,000 fps) ở vận tốc quả bóng 33.9 m/s (~76 mph) và 1,480 rpm — một thời kỳ, cường độ và phương pháp khác.</p>
+      </section>
+
+      <section id="drills">
+        <div class="sec-head">
+          <h2>Chuyển đổi cho tay vợt phong trào (3.0–5.0 NTRP)</h2>
+          <p>Các nguồn huấn luyện uy tín hội tụ vào việc dạy các <i>chức năng</i> của cú thuận tay của Sinner — xoay sớm, lag thụ động, tiếp xúc ở phía trước, kết thúc cân bằng — thay vì sao chép cú lật đảo ngược của anh ấy, mà một số huấn luyện viên đánh dấu là đòi hỏi căn thời điểm và gây tải cho cổ tay đối với tay vợt nghiệp dư.</p>
+        </div>
+        <div class="drills">
+          <div class="drill"><h3>Unit turn (xoay người đồng bộ)</h3><p><b>Gợi ý:</b> “Xoay vai khi quả bóng rời mặt lưới của đối thủ; cả hai tay trên vợt cho đến khi vai không thuận chỉ về phía quả bóng; cánh tay không thuận duỗi ngang ngực như một cảm biến khoảng cách.” <b>Bài tập:</b> các unit turn không bóng đến điểm đóng băng (vợt vẫn trong tầm nhìn ngoại vi), rồi các quả bóng được đưa bằng tay đòi hỏi cú xoay trước khi bóng nảy. Đặt cách cầm vợt trước — neo semi-western bevel 4 trước khi quả bóng qua lưới nếu đó là cách cầm vợt của bạn; Eastern (bevel 3) vẫn là cách cầm vợt khởi đầu tiêu chuẩn cho người mới bắt đầu.</p></div>
+          <div class="drill"><h3>Backswing gọn</h3><p><b>Gợi ý:</b> “Hãy để unit turn làm việc — đừng kéo về sau bằng tay đánh.” Giữ đầu vợt dưới chiều cao vai. <b>Bài tập:</b> cú hạ “pat the dog” (mặt lưới xuống) từ một cú đưa vợt về sau rút ngắn; bài tập hàng rào — đứng gần hàng rào phía sau để một vòng lớn là không thể về mặt vật lý.</p></div>
+          <div class="drill"><h3>Lag — thụ động, không bao giờ ép buộc</h3><p><b>Gợi ý:</b> độ căng cầm vợt 3/10; nắp đuôi vợt chỉ về phía quả bóng khi hông bắt đầu; <b>không bao giờ búng cổ tay</b> — một cách cầm vợt chết cứng, một cánh tay dẫn trước thân người, hay một cổ tay vẩy đều giết chết lag. <b>Bài tập:</b> tiến trình bóng y tế Pause-and-Fire (Mercier): quả bóng 2–4 lb, tư thế đứng nửa mở, xoắn và dừng 2 giây, rồi xoay hông để ném — cảm nhận tốc độ chân và cơ lõi, và chuyển nó thẳng lên sân.</p></div>
+          <div class="drill"><h3>Tiếp xúc ở phía trước</h3><p><b>Gợi ý:</b> tiếp xúc 6–12 inches ở phía trước hông dẫn, giữa chiều cao hông và vai, hơi sang bên; “quả bóng đi đến nơi mặt lưới chỉ.” <b>Bài tập:</b> các quả bóng đưa bằng tay có kiểm soát vào vùng thoải mái, các cú đánh thả bóng tự tập để nhất quán, đếm nhất quán chéo sân, bài tập độ sâu mục tiêu phía sau vạch giao bóng.</p></div>
+          <div class="drill"><h3>Kết thúc</h3><p><b>Gợi ý:</b> hãy để cú gạt kính chắn gió (windshield-wiper) ngang qua cơ thể <i>hoặc</i> kết thúc qua vai xảy ra từ đường vung — đừng chế tạo kết thúc; công việc duy nhất của nó là giảm tốc. <b>Kiểm tra:</b> quay phim góc từ điểm thấp đến tiếp xúc (~30–40° cho xoáy cuộn theo Reid et al.) thay vì tạo dáng điểm cuối.</p></div>
+          <div class="drill"><h3>Tư thế đứng theo tình huống</h3><p><b>Gợi ý:</b> nạp chân ngoài (~70% trọng lượng, đầu gối ~45° — một heuristic huấn luyện, không phải chuẩn phòng lab), ngồi vào nó, rồi đẩy lên và vòng quanh. Bước vào trung lập khi thời gian cho phép — bài học chân trước của Sinner — và mở khi rộng hoặc muộn. <b>Bài tập:</b> bộ chân 3 quả bóng (trung tâm / rộng vừa / rất rộng → trung lập, nửa mở, mở). Tiến trình theo Reid et al.: tập luyện theo khối trước cho tay vợt ít kỹ năng hơn, rồi tập luyện ngẫu nhiên và biến đổi.</p></div>
+        </div>
+        <div class="dont">
+          <h3>Những gì không nên sao chép</h3>
+          <ul>
+            <li><b>Cú lật mặt vợt đảo ngược.</b> Konov: nó “có thể gây nguy cơ chấn thương… đòi hỏi căn thời điểm.” Ludlow cảnh báo chống sao chép nó mà không có nền tảng bên dưới. Cú lật là sản phẩm phụ của cấu trúc của anh ấy, không phải một bài tập.</li>
+            <li><b>Hành động cổ tay siêu di động.</b> Phạm vi cổ tay của anh ấy là một đặc điểm thể chất ngoại lệ; ép ngửa cổ tay là cách tay vợt phong trào tự làm mình bị thương.</li>
+            <li><b>Thiết lập dây vợt của anh ấy.</b> Một mặt lưới full-poly 61 lb (theo Play! Tennis) “không được khuyến nghị cho tay vợt phong trào… có thể dẫn đến vấn đề ở tay.”</li>
+            <li><b>Cửa sổ quỹ đạo của anh ấy.</b> Làm phẳng đến độ cao qua lưới thấp của Sinner là sự đánh đổi của tay vợt chuyên nghiệp. Tay vợt phong trào được lợi nhiều hơn từ tiếp xúc ở phía trước hơn là từ làm phẳng (Dominating Tennis).</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="limits" class="limits">
+        <div class="sec-head">
+          <h2>Giới hạn đọc khung hình</h2>
+          <p>Những gì tư liệu trên trang này có thể và không thể hỗ trợ — ghi chú quan sát từ lượt duyệt khung hình trên reel, được nêu rõ ràng.</p>
+        </div>
+        <ul>
+          <li><b>Tuyển tập đã biên tập, không phải nguồn cấp nghiên cứu.</b> Reel là một bản biên tập điểm nhấn 98.7 giây của Tennis TV qua một số trận (Indian Wells gặp Svrcina, Miami gặp Michelsen, cộng các điểm Medvedev/Moutet). Các đoạn cắt loại bỏ sự chuẩn bị và thu hồi vị trí.</li>
+          <li><b>Góc phát sóng rộng xuyên suốt.</b> Sinner xuất hiện trong màu hồng (Indian Wells, sân tím) và đỏ (Miami, sân xanh mòng két), nhưng các cú thuận tay nhỏ trong khung hình.</li>
+          <li><b>Những gì có thể quan sát:</b> các đường bóng ở vạch cuối sân với các cú thuận tay từ tư thế đứng nửa mở và trung lập, tiếp xúc sớm, kết thúc xả xoắn hoàn toàn.</li>
+          <li><b>Những gì không thể đọc:</b> các bevel của cách cầm vợt và điểm tiếp xúc chính xác không thể xác định một cách đáng tin cậy ở khoảng cách này. Không có phép đo cú vung nào được xác minh bằng khung hình được thực hiện.</li>
+          <li><b>Hệ quả:</b> mọi tuyên bố kỹ thuật trên trang này đều đến từ các phân tích đã công bố được trích dẫn bên dưới; các con số dành riêng cho Sinner chỉ xuất hiện ở nơi dữ liệu theo dõi sơ cấp (ATP/TDI) hỗ trợ chúng.</li>
+        </ul>
+      </section>
+
+      <section id="unverified" class="unverified">
+        <div class="sec-head">
+          <h2>Không thể xác minh</h2>
+          <p>Các câu hỏi mở mà nghiên cứu không thể khép lại. Chúng được nêu ở đây thay vì được lấp đầy.</p>
+        </div>
+        <ol>
+          <li><b>Cách cầm vợt chính xác của Sinner.</b> Không tìm thấy phép đo sơ cấp; semi-western bevel-4 chỉ là đồng thuận huấn luyện. Dominating Tennis rõ ràng giữ lại một tuyên bố về cách cầm vợt.</li>
+          <li><b>Cơ sinh học dành riêng cho Sinner.</b> Không có góc độ khớp (gồm góc khuỷu tay của anh ấy khi tiếp xúc tính bằng độ), vận tốc góc, góc tách, tốc độ đầu vợt, hay chiều cao/khoảng cách tiếp xúc nào được công bố cho Sinner. Tất cả các con số như vậy ở đây đều là chuẩn của nhóm đỉnh cao.</li>
+          <li><b>Tần suất tư thế đứng.</b> Không có bộ dữ liệu đã đếm về % mở / nửa mở / trung lập của Sinner qua các trận hay mùa giải. “Chân trước nhiều hơn bất kỳ ai” là quan sát của chuyên gia (Clarke), không phải một phép đếm.</li>
+          <li><b>Tốc độ cú thuận tay tối đa.</b> Không có mức tối đa sự nghiệp chính thức nào được công bố; tìm thấy các số đọc phát sóng của một cú đánh đơn 101–102 mph. Một con số “119 mph” trong một bản tóm tắt điểm nhấn không đáng tin cậy như đã nêu.</li>
+          <li><b>Tần suất inside-out</b> (trái ngược với tỷ lệ thắng khi đánh). Chỉ tìm thấy con số một trận Shanghai (9/13) và các phần trăm diễn đàn không xác định.</li>
+          <li><b>Chất lượng cú đánh (Shot Quality) 2025–2026.</b> Các bảng xếp hạng cuối cùng năm 2024 được xác minh; các tuyên bố sau này (ví dụ: một Alcaraz 8.99 “đầu năm nay” trong một bài viết của Mouratoglou) không được truy vết đến một bản phát hành TDI sơ cấp.</li>
+          <li><b>Thống kê cú thuận tay cấp trận Wimbledon 2025</b> (một bảng OffCourt: 23 cú thắng điểm FH / 9 lỗi gặp Alcaraz). Không có phương pháp hay nguồn sơ cấp — chưa xác minh.</li>
+          <li><b>Phân tích Sinner đầy đủ năm 2022 của Brian Gordon</b> bị khóa trả phí (TennisPlayer); trang này dựa vào bản tóm tắt của Sportsin60 và các trích đoạn diễn đàn. Cách diễn đạt và con số gốc không được đọc trực tiếp.</li>
+          <li><b>Liệu khuỷu tay của Sinner có “gần như thẳng” trên một số quả bóng hay không.</b> Biến đổi tình huống hợp lý, nhưng không tồn tại dữ liệu góc độ để định lượng khi nào.</li>
+          <li><b>Các tuyên bố về nguy cơ chấn thương</b> về cổ tay/khuỷu tay của Sinner lưu hành trên mạng xã hội. Chỉ là thảo luận giai thoại; không tìm thấy nguồn y tế. Không được báo cáo như sự thật.</li>
+        </ol>
+        <div class="callout amber">
+          <span class="ct">Cũng được đánh dấu</span>
+          <p>Một tuyển tập thứ cấp (nairavoice, không có phương pháp) tuyên bố điểm tiếp xúc của Sinner là 1.03 m phía sau vạch cuối sân — chưa xác minh, và không được sử dụng ở bất cứ đâu trên trang này. Điều tương tự áp dụng cho dữ liệu đo từ xa không có nguồn (các con số mùa giải 82 mph / 3,177 rpm) từ các cơ quan ít uy tín.</p>
+        </div>
+      </section>
+
+      <section id="sources" class="sources">
+        <div class="sec-head">
+          <h2>Nguồn</h2>
+          <p>Mọi con số và tuyên bố ở trên đều truy vết đến một trong số này. Nghiên cứu được biên soạn ngày 28 tháng mười một năm 2026.</p>
+        </div>
+        <h3>Dữ liệu theo dõi sơ cấp / cơ quan quản lý</h3>
+        <ul>
+          <li>ATP Tour, “Jannik Sinner's 1-2 baseline punch…” (TDI Insights, 11 tháng chín năm 2024) — <a href="https://www.atptour.com/en/news/sinner-2024-insights/" target="_blank" rel="noopener">atptour.com/en/news/sinner-2024-insights</a></li>
+          <li>ATP Tour, “Sinner Supremacy…” (bảng xếp hạng TDI 2024, 6 tháng mười hai năm 2024) — <a href="https://wwwx.atptour.com/en/news/sinner-insights-2024-december" target="_blank" rel="noopener">atptour.com/en/news/sinner-insights-2024-december</a></li>
+        </ul>
+        <h3>Cơ sinh học được bình duyệt</h3>
+        <ul>
+          <li>Landlinger et al. (2010), <i>Journal of Sports Sciences / J Sports Sci Med</i> 9:643–651 — <a href="https://www.researchgate.net/profile/Herbert-Wagner-3/publication/258035966_Key_Factors_and_Timing_Patterns_in_the_Tennis_Forehand_of_Different_Skill_Levels/links/0912f5138baef12e47000000/Key-Factors-and-Timing-Patterns-in-the-Tennis-Forehand-of-Different-Skill-Levels.pdf" target="_blank" rel="noopener">PDF trên ResearchGate</a></li>
+          <li>Reid, Elliott &amp; Crespo (2013), <i>J Sports Sci Med</i> 12:225–231 — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3761830/" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov/articles/PMC3761830</a></li>
+          <li>Choppin, Goodwill &amp; Haake (2011), <i>Sports Engineering</i> 13:163–170 — <a href="https://link.springer.com/article/10.1007/s12283-011-0062-7?error=cookies_not_supported&code=94d8f773-e483-4cfc-90e2-7db9e584dcb3" target="_blank" rel="noopener">link.springer.com</a></li>
+        </ul>
+        <h3>Các phân tích kỹ thuật của Sinner &amp; báo cáo dữ liệu theo dõi</h3>
+        <ul>
+          <li>Play! Tennis Singapore (12 tháng Năm, 2024) — <a href="https://www.playtennis.sg/online-tennis-education/jannik-sinners-tennis-game" target="_blank" rel="noopener">playtennis.sg</a></li>
+          <li>Hugh Clarke, Player Spotlight (28 tháng ba năm 2022) — <a href="https://hughclarke.substack.com/p/player-spotlight-jannik-sinner" target="_blank" rel="noopener">hughclarke.substack.com</a></li>
+          <li>Hugh Clarke, tóm tắt Sinner vs Tien ở Beijing — <a href="https://hughclarke.substack.com/p/sinner-vs-tien-beijing-final-recap" target="_blank" rel="noopener">hughclarke.substack.com</a></li>
+          <li>Sportsin60, “Is Sinner's Forehand the Best Ever…” (trích dẫn Gordon 2022) — <a href="https://www.sportsin60.com/originals/sinner-forehand/" target="_blank" rel="noopener">sportsin60.com</a></li>
+          <li>TennisPlayer, “Do Hitting Arm Positions Really Matter?” (bản xem trước) — <a href="https://www.tennisplayer.net/article/do-hitting-arm-positions-really-matter/" target="_blank" rel="noopener">tennisplayer.net</a></li>
+          <li>Gripsnake, cách cầm vợt của Alcaraz/Sinner (13 tháng bảy năm 2025) — <a href="https://www.gripsnake.com/what-can-we-learn-from-alcaraz-and-sinners-forehand-grips/" target="_blank" rel="noopener">gripsnake.com</a></li>
+          <li>Tennis Companion, thiết bị/cách cầm vợt của Sinner — <a href="https://tenniscompanion.org/players/gear/jannik-sinner/" target="_blank" rel="noopener">tenniscompanion.org</a></li>
+          <li>Dominating Tennis, cú thuận tay của Sinner — <a href="https://www.dominatingtennis.com/pros/sinner/forehand" target="_blank" rel="noopener">dominatingtennis.com/pros/sinner/forehand</a></li>
+          <li>Dominating Tennis, cú thuận tay của Alcaraz — <a href="https://www.dominatingtennis.com/pros/alcaraz/forehand" target="_blank" rel="noopener">dominatingtennis.com/pros/alcaraz/forehand</a></li>
+          <li>ESPN, “Why Jannik Sinner's forehand is unique…” (tiến trình độ xoáy TennisViz) — <a href="https://www.espn.ph/tennis/story/_/id/41111494/us-open-2024-jannik-sinner-forehand-unique" target="_blank" rel="noopener">espn.ph</a></li>
+          <li>Fault or Fiction, “Forehand Forensics” (tuyển tập TDI 52 tuần) — <a href="https://faultorfiction.substack.com/p/forehand-forensics" target="_blank" rel="noopener">faultorfiction.substack.com</a></li>
+          <li>Breakpoint, phân tích Sinner vs Djokovic ở Shanghai — <a href="https://thebreakpoint.substack.com/p/sinner-vs-djokovic-shanghai-final" target="_blank" rel="noopener">thebreakpoint.substack.com</a></li>
+          <li>Tennis T-Mate, tư thế đứng mở của Sinner — <a href="https://tennistmate.com/blog/jannik-sinner-forehand-mechanics" target="_blank" rel="noopener">tennistmate.com</a></li>
+          <li>Michael Quoc, “Physics of Alcaraz vs Sinner” — chỉ được trích dẫn để bác bỏ tuyên bố 2,400–2,600 rpm không có nguồn của nó — <a href="https://www.michaelquoc.com/physics/tennis-rivalry/" target="_blank" rel="noopener">michaelquoc.com</a></li>
+        </ul>
+        <h3>Huấn luyện / bài tập</h3>
+        <ul>
+          <li>Michael Mercier (USPTA Master Pro), Modern Forehand Kinetic Chain — <a href="https://michael-mercier-tennis.netlify.app/blog/modern-forehand-power-topspin" target="_blank" rel="noopener">michael-mercier-tennis.netlify.app</a></li>
+          <li>BioMotix, Modern Tennis Forehand Biomechanics — <a href="https://biomotix.com/en/blog/modern-tennis-forehand-biomechanics" target="_blank" rel="noopener">biomotix.com</a></li>
+          <li>Tennisnerd / hướng dẫn cú thuận tay của Coach Adri — <a href="https://www.tennisnerd.net/tennisinstruction/master-your-forehand-coach-adris-complete-guide/48183" target="_blank" rel="noopener">tennisnerd.net</a></li>
+          <li>Athletes Untapped (tóm tắt tiến trình USTA) — <a href="https://athletesuntapped.com/blog/perfect-your-forehand-and-backhand-with-tennis-drills/" target="_blank" rel="noopener">athletesuntapped.com</a></li>
+        </ul>
+        <h3>Tư liệu</h3>
+        <ul>
+          <li>Reel của Tennis TV, “5 Times Sinner Blew Our Minds in 2026” (đăng ngày 25 tháng mười một năm 2026) — <a href="https://www.facebook.com/reel/969511942679473/" target="_blank" rel="noopener">facebook.com/reel/969511942679473</a></li>
+        </ul>
+      </section>
+
+      <footer>
+        Trang nghiên cứu chuyên sâu · Kỹ thuật cú thuận tay của Sinner · Được biên soạn ngày 28 tháng mười một năm 2026 từ các nguồn được liệt kê ở trên. Các con số theo dõi là ảnh chụp có ngày từ các bộ dữ liệu được trích dẫn, không phải phép đo phong độ hiện tại. Các chuẩn được ghi nhãn là dữ liệu nhóm đỉnh cao không phải là phép đo của Jannik Sinner.
+      </footer>
+    </div>
+
+    <script>
+      var PHASES = [
+        {
+          n: "Giai đoạn 1", title: "Cách cầm vợt — semi-western, bevel 4", verdict: "Đồng thuận huấn luyện · chưa xác minh sơ cấp", vclass: "warn",
+          body: "<ul>" +
+            "<li><b>Khớp ngón trỏ trên bevel 4</b> là báo cáo nhất quán trên Play! Tennis, Gripsnake, Tennis Companion và Simon Konov — được mô tả khác nhau là semi-western mạnh, nhẹ, hoặc mang hương vị eastern mạnh tùy thuộc vào vị trí đệm gót bàn tay nằm.</li>" +
+            "<li><b>Tuyên bố “full western” là một huyền thoại</b> mà Konov rõ ràng sửa chữa; một trang đồng hành của Gripsnake rào đón ở “khoảng bevel 3–4.”</li>" +
+            "<li><b>Không tồn tại phép đo sơ cấp</b> — không có gì từ đội của Sinner, HEAD, hay một phòng lab cơ sinh học. Dominating Tennis từ chối nêu một cách cầm vợt nào cả vì thiếu nguồn đáng tin cậy.</li>" +
+            "<li>Anh ấy cũng cầm <b>hơi thấp hơn nắp đuôi vợt (butt cap)</b> (Tennis Companion, dựa trên ảnh).</li>" +
+            "</ul>",
+          src: "Nguồn: Play! Tennis Singapore (2024); Gripsnake (2025); Tennis Companion; Konov (2025); Dominating Tennis (2026)."
+        },
+        {
+          n: "Giai đoạn 2", title: "Unit turn & chuẩn bị", verdict: "Đồng thuận mạnh trên các phân tích", vclass: "ok",
+          body: "<ul>" +
+            "<li><b>Anh ấy thực sự sử dụng unit turn đầy đủ.</b> Brian Gordon (2022): “Sinner vẫn sử dụng unit turn. Xoay vai và chuẩn bị cơ thể tách biệt khỏi kích thước và hình dạng backswing của vợt.” Sự tiết kiệm nằm ở đường đi của vợt, không phải ở cú xoay người.</li>" +
+            "<li><b>Tay trái đỡ cổ vợt (throat)</b> xuyên qua cú xoay và thả ra khi mặt vợt chỉ hoàn toàn sang phải; khuỷu tay trái ở ~90° (Play! Tennis).</li>" +
+            "<li>Cánh tay trái sau đó <b>vẫn ở ngoài để đo khoảng cách</b> đến quả bóng.</li>" +
+            "<li>Ngay cả trong tư thế đứng mở, thân trên xoắn hoàn toàn sang bên — “vai không thuận kẹp dưới cằm của anh ấy, lưng gần như hướng về lưới” (Tennis T-Mate).</li>" +
+            "</ul>",
+          src: "Nguồn: Play! Tennis; Sportsin60 trích dẫn Brian Gordon / TennisPlayer (2022); Ludlow / TPA Tennis Zone; Tennis T-Mate."
+        },
+        {
+          n: "Giai đoạn 3", title: "Backswing đảo ngược, lật & lag", verdict: "Dấu ấn của anh ấy · được mô tả nhất quán", vclass: "ok",
+          body: "<ul>" +
+            "<li><b>Mặt vợt đảo ngược:</b> sau khi thả ra, anh ấy hạ vợt về sau với mặt đánh chỉ về phía hàng rào phía sau — không theo quy ước, và mặt vợt phải được sửa trước khi tiếp xúc. Alcaraz, ngược lại, giữ vợt trên cạnh (so sánh OTI).</li>" +
+            "<li><b>Phân loại của Gordon (2022):</b> một dạng lai — một backswing theo vị trí dẫn dắt bằng khuỷu tay kết hợp với một cú vung về phía trước tay gập. Không phải một loại cú đánh hoàn toàn mới.</li>" +
+            "<li><b>Hugh Clarke:</b> Sinner đặt cổ tay ở trạng thái duỗi khi thiết lập (như Djokovic, hữu ích chống lại tốc độ) nhưng, không giống Djokovic, không sử dụng trọng lực — anh ấy đặt đầu vợt thấp hơn và đảo ngược nó về phía đối thủ, cho một đường đi dài hơn đến tiếp xúc và <b>nhiều lag hơn</b>, với cái giá là nhiều “nhiễu” căn thời điểm hơn.</li>" +
+            "<li><b>Cú lật là thụ động</b> — sản phẩm của độ xoay thân người và một cổ tay thả lỏng, không phải một cú búng chủ động. Cú vung về phía trước bắt đầu với cổ tay quay mặt vợt về phía trước, nắp đuôi vợt chỉ về phía quả bóng.</li>" +
+            "<li><b>“Gọn” so với “dài” là sự chia rẽ về cách diễn đạt:</b> đường đi của bàn tay gọn và dẫn dắt bằng khuỷu tay; đầu vợt di chuyển xa vì cú hạ đảo ngược — Clarke lưu ý nó kết thúc “ở xa phía sau chân sau của anh ấy.” Cả hai mô tả đều đo những thứ khác nhau.</li>" +
+            "</ul>",
+          src: "Nguồn: Play! Tennis; Hugh Clarke (2022); Sportsin60 / Gordon; Topspin Tennis (2026); các so sánh OTI / Konov."
+        },
+        {
+          n: "Giai đoạn 4", title: "Chuỗi động lực & sự tách hông–vai", verdict: "Định tính cho Sinner · không tồn tại góc độ đã đo", vclass: "warn",
+          body: "<ul>" +
+            "<li>Các phân tích huấn luyện mô tả mẫu hình: <b>vai xoắn vượt qua hông</b> để lưu trữ năng lượng kéo giãn, rồi xả xoắn từ mặt đất lên — đẩy chân (đầu gối gập) → xoay thân → cánh tay và cổ tay (Ludlow / TPA).</li>" +
+            "<li>Anh ấy <b>xoay trên chân trước (trái)</b> để khởi đầu độ xoay hông và xả xoắn hoàn toàn đến vuông góc khi kết thúc (Play! Tennis).</li>" +
+            "<li><b>Không nguồn nào công bố một góc tách đã đo cho Sinner.</b> Các giá trị tham chiếu đỉnh cao là 20–30° (Reid et al., trích dẫn Takahashi) và tối đa −27.0 ± 8.9° trong mẫu ATP của Landlinger — các chuẩn, không phải dữ liệu của Sinner. Bất kỳ con số độ nào gắn với Sinner trong nội dung phổ biến đều mang tính minh họa.</li>" +
+            "</ul>",
+          src: "Nguồn: Ludlow / TPA; hướng dẫn của Baccelli; Play! Tennis; các chuẩn từ Reid et al. 2013 và Landlinger et al. 2010."
+        },
+        {
+          n: "Giai đoạn 5", title: "Tiếp xúc — double-bend", verdict: "Đồng thuận khuỷu tay gập · một mô tả bất đồng", vclass: "warn",
+          body: "<ul>" +
+            "<li><b>Tiếp xúc ở xa phía trước, sớm, trên đường lên</b>, bắt đầu dưới quả bóng và vuốt lên — đồng thuận trên các phân tích. Đánh bằng chân trước đưa hông sang bên “dọc sân” và vợt di chuyển xuyên qua quả bóng (Clarke).</li>" +
+            "<li><b>Cấu trúc double-bend</b> (TennisPlayer): khi bắt đầu vung về phía trước, khuỷu tay gập và kẹp về phía thân, cổ tay ngửa ra sau — và cấu trúc được <b>duy trì khi tiếp xúc và vào follow-through</b>; cổ tay chỉ thả ra rất lâu sau khi quả bóng đã rời đi.</li>" +
+            "<li><b>Mouratoglou:</b> “Lý tưởng nhất, cánh tay nên thẳng… Hơi gập một chút, như Sinner, là ổn.” Federer, Nadal và Alcaraz là các mẫu duỗi hoàn toàn; khuỷu tay gập của Djokovic gần với của Sinner hơn (Sportsin60).</li>" +
+            "<li><b>Tại sao gập vẫn tạo ra tốc độ đỉnh cao:</b> trong khung của Gordon, tay vợt tay thẳng đạt tốc độ bàn tay từ chiều dài đòn bẩy và kéo giãn lag; tay vợt tay gập bù đắp bằng một backswing “chức năng” đường đi dài hơn — chính xác là cú hạ đảo ngược của Sinner. Khuỷu tay gập cũng thêm khả năng điều chỉnh.</li>" +
+            "<li><b>Sự bất đồng được đánh dấu:</b> truy vết khung hình của Dominating Tennis mô tả tiếp xúc “với tay đánh gần như thẳng.” Điều đó có thể phản ánh việc truy vết các quả bóng bị kéo giãn (duỗi tăng khi anh ấy đang với) hoặc một định nghĩa lỏng hơn tiêu chí 165–180° của Gordon. <b>Trọng lượng bằng chứng: gập / double-bend trên các cú thuận tay đường bóng tiêu chuẩn.</b> Không tồn tại góc đo bằng giác kế cho Sinner.</li>" +
+            "<li><b>Hạn chế:</b> cú thuận tay “luôn trông thoải mái hơn khi đánh trên đầu gối” (Clarke) — các quả bóng thấp, trượt (mẫu hình Medvedev) phơi bày nó, nhất quán với sở thích semi-western cho tiếp xúc trên chiều cao hông.</li>" +
+            "</ul>",
+          src: "Nguồn: TennisPlayer, “Do Hitting Arm Positions Really Matter?”; Sportsin60; Mouratoglou qua Yardbarker/LinkedIn; OTI / Konov; Dominating Tennis (bất đồng); tóm tắt AO của Clarke."
+        },
+        {
+          n: "Giai đoạn 6", title: "Follow-through & kết thúc", verdict: "Cả hai kết thúc đều được quan sát · phụ thuộc vào cú đánh", vclass: "ok",
+          body: "<ul>" +
+            "<li>Follow-through đầy đủ với cơ thể <b>xả xoắn hoàn toàn, vuông góc với lưới</b> ở cuối (Play! Tennis); truy vết khung hình cho thấy kết thúc quấn qua vai đối diện (Dominating Tennis).</li>" +
+            "<li>Tennis T-Mate mô tả một follow-through “<b>windshield-wiper</b> khổng lồ ngang qua cơ thể, thay vì qua vai.”</li>" +
+            "<li><b>Sự hòa giải:</b> Sinner cho thấy cả hai kết thúc tùy thuộc vào chiều cao tiếp xúc, hướng và cân bằng — biến đổi bình thường, không phải mâu thuẫn. Kết thúc cao là <i>hệ quả</i> của cú nâng vòng tròn xuyên qua tiếp xúc, không phải một vị trí được chế tạo; chức năng duy nhất của follow-through là giảm tốc (Essential Tennis).</li>" +
+            "<li>“Vòng thứ hai” của Sportsin60 — đường trở về của vợt tạo thành một vòng khác sau cú quấn — là một nhãn huấn luyện, <b>không phải một cơ chế lực đã đo</b>: quả bóng đã đi rồi.</li>" +
+            "</ul>",
+          src: "Nguồn: Play! Tennis; Dominating Tennis; Tennis T-Mate; Essential Tennis; Sportsin60. Reid et al. lưu ý follow-through là “quan trọng nhưng ít được nghiên cứu.”"
+        },
+        {
+          n: "Giai đoạn 7", title: "Tư thế đứng — dấu ấn chân trước", verdict: "Quan sát của chuyên gia · không có bộ dữ liệu đã đếm", vclass: "warn",
+          body: "<ul>" +
+            "<li>Play! Tennis: anh ấy di chuyển chân trái về phía trước vào <b>tư thế đứng nửa mở hoặc trung lập</b>, trọng lượng chuyển về phía trước.</li>" +
+            "<li><b>Tuyên bố dấu ấn của Clarke:</b> Sinner cam kết với chân trước (trung lập/vuông) “thường xuyên hơn bất kỳ ai khác rất nhiều — ngay cả khi nhận bóng nóng và sâu.” Nó tốn thời gian — bàn chân trái di chuyển xa về phía trước và sang phải — nhưng mua thêm chuyển trọng lượng về phía trước, tiếp xúc sớm hơn và nhiều tốc độ hơn.</li>" +
+            "<li>Cơ sinh học ủng hộ sự đánh đổi: tư thế đứng vuông tạo ra <b>mô-men xoắn xoay trong vai đỉnh lớn hơn</b> so với tư thế đứng mở (Bahamonde &amp; Knudson 2003, được Clarke và Reid et al. trích dẫn).</li>" +
+            "<li>Khi bị đẩy rộng hoặc phòng thủ, anh ấy mở với thân xoắn hoàn toàn và nạp chân ngoài — tư thế đứng theo tình huống. (Con số “80% trọng lượng trên chân ngoài” của một hướng dẫn là không có nguồn.)</li>" +
+            "<li><b>Không tồn tại phép đếm tần suất tư thế đứng đã công bố cho Sinner</b> — không tìm thấy % mở so với trung lập qua một mùa giải, và tài liệu rộng hơn cũng thiếu dữ liệu tỷ lệ tư thế đứng.</li>" +
+            "</ul>",
+          src: "Nguồn: Play! Tennis; Hugh Clarke (2022, tóm tắt Beijing); Tennis Highlight Arena; Tennis T-Mate; Reid et al. 2013."
+        },
+        {
+          n: "Giai đoạn 8", title: "Cú thuận tay phòng thủ & đang chạy", verdict: "Vũ khí đã cải thiện · không có động học của Sinner được công bố", vclass: "warn",
+          body: "<ul>" +
+            "<li><b>Nó từng là điểm yếu:</b> tóm tắt AO của Clarke lưu ý cú thuận tay đang chạy tư thế mở của Sinner trong lịch sử “khiến anh ấy gặp rắc rối.” Cách sửa là một quả bóng phòng thủ cao hơn, nặng hơn, sử dụng khả năng rpm của anh ấy để mua thêm thời gian và độ sâu.</li>" +
+            "<li><b>Cahill (qua ATP, tháng chín năm 2024):</b> đội đã làm việc trên “sự chuyển đổi từ phòng thủ… để có một số lực trên những quả đó ở các góc.”</li>" +
+            "<li>Bằng chứng nó đã thành công: cú thắng điểm thuận tay đang chạy dọc biên trong trận chung kết Shanghai ở điểm bẻ giao bóng gặp Djokovic, được đánh sau khi bị đẩy hoàn toàn ra khỏi sân — thể lực cộng với tốc độ cổ tay và đầu vợt từ các vị trí kéo giãn (Breakpoint / Clarke).</li>" +
+            "<li>Bối cảnh: Sinner xếp thứ 10 trong chỉ số “Steal” của ATP, thắng <b>37.5% số điểm mà anh ấy chơi phòng thủ</b> ở một giai đoạn nào đó (Insights tháng chín năm 2024 — mọi cú đánh, không dành riêng cho cú thuận tay).</li>" +
+            "<li>Bối cảnh đỉnh cao chung (Reid et al.): ~70% các cú đánh cuối sân đỉnh cao liên quan đến việc bao phủ ~3–4 m; ~45% các cú đánh trên sân cứng được đánh dưới áp lực thời gian so với ~30% trên sân đất nện. <b>Không tìm thấy động học cú thuận tay đang chạy dành riêng cho Sinner.</b></li>" +
+            "</ul>",
+          src: "Nguồn: tóm tắt AO của Clarke; ATP Insights (tháng chín năm 2024); Breakpoint, trận chung kết Shanghai; Reid et al. 2013."
+        }
+      ];
+
+      var tabsEl = document.getElementById("phaseTabs");
+      var panelEl = document.getElementById("phasePanel");
+      var tabBtns = [];
+
+      function renderPhase(i) {
+        var p = PHASES[i];
+        panelEl.innerHTML = "<h3>" + p.title + "</h3>" +
+          "<p class='verdict " + p.vclass + "'>" + p.verdict + "</p>" +
+          p.body + "<p class='src'>" + p.src + "</p>";
+        tabBtns.forEach(function (b, j) {
+          b.setAttribute("aria-selected", j === i ? "true" : "false");
+          b.tabIndex = j === i ? 0 : -1;
+        });
+      }
+
+      PHASES.forEach(function (p, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "phase-tab";
+        b.setAttribute("role", "tab");
+        b.innerHTML = "<span class='pn'>" + p.n + "</span>" + p.title.split(" — ")[0].split(" – ")[0];
+        b.addEventListener("click", function () { renderPhase(i); });
+        b.addEventListener("keydown", function (e) {
+          var j = null;
+          if (e.key === "ArrowRight") j = (i + 1) % PHASES.length;
+          if (e.key === "ArrowLeft") j = (i - 1 + PHASES.length) % PHASES.length;
+          if (j !== null) { e.preventDefault(); renderPhase(j); tabBtns[j].focus(); }
+        });
+        tabsEl.appendChild(b);
+        tabBtns.push(b);
+      });
+      renderPhase(2);
+    </script>
+  
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Điều hướng nghiên cứu">
+      <a href="index-vi.html">← Mục lục nghiên cứu</a>
+      <a href="index-vi.html">Tất cả nghiên cứu</a>
+      <a href="forehand-force-engines-vi.html">Động cơ lực cú thuận tay: Tay không thuận A… →</a>
+    </nav>
+
+    <footer class="tu-footer">
+      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Unified Library · Tennis Future Lab · <a href="index-vi.html">Mục lục nghiên cứu</a></div>
+    </footer>
+  </div>
+</body>
+</html>
