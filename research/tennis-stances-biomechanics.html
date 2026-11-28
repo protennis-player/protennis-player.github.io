@@ -1,92 +1,551 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Biomechanical Analysis of Tennis Stances: Open, Parallel &amp; Closed — Tennis Unified Library</title>
-  <meta name="description" content="Comparative biomechanics of the Pizza (wide open), Parallel (neutral), and V (narrow) stances through neurological control and kinetic-chain loading.">
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="canonical" href="https://protennis-player.github.io/research/tennis-stances-biomechanics.html">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Biomechanical Analysis of Tennis Stances: Open, Parallel &amp; Closed — Tennis Unified Library">
-  <meta property="og:description" content="Comparative biomechanics of the Pizza (wide open), Parallel (neutral), and V (narrow) stances through neurological control and kinetic-chain loading.">
-  <meta property="og:url" content="https://protennis-player.github.io/research/tennis-stances-biomechanics.html">
-  <meta property="og:site_name" content="Tennis Unified Library">
-  <meta property="og:image" content="https://protennis-player.github.io/media/manus/tennis-stances-biomechanics/fig-01.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Biomechanical Analysis of Tennis Stances: Open, Parallel &amp; Closed — Tennis Unified Library">
-  <meta name="twitter:description" content="Comparative biomechanics of the Pizza (wide open), Parallel (neutral), and V (narrow) stances through neurological control and kinetic-chain loading.">
-  <meta name="twitter:image" content="https://protennis-player.github.io/media/manus/tennis-stances-biomechanics/fig-01.png">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="canonical" href="https://protennis-player.github.io/research/tennis-stances-biomechanics.html">
+<style>
+.breadcrumb,.breadcrumb a,.tu-footer,.tu-footer p,.tu-footer a{color:#54656f}
+h1{color:#14201a}
+@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a,.tu-footer,.tu-footer p,.tu-footer a{color:#a7b7c2}h1{color:#edf4f7}}
+</style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Tennis Stances Research: Open, Semi-Open &amp; Square</title>
+<style>
+  button, [role="button"], select, summary, a.btn { min-height: 2.25rem; }
+  :root{
+    color-scheme: light dark;
+    --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece4; --ink:#1c2420; --muted:#4c5a52;
+    --accent:#1d5c3a; --accent-ink:#ffffff; --line:#d8d2c4; --warn:#8a4b12; --warn-bg:#fdf0dd;
+    --bad:#8f2432; --bad-bg:#fbe7e9; --ok:#1d5c3a; --ok-bg:#e3efe6; --mid:#6b5410; --mid-bg:#f7ecc8;
+    --hero-bg:#173d28; --hero-ink:#f2f5ef; --hero-muted:#c9d8cc;
+    --table-head:#e9e4d6;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#121613; --surface:#1b201c; --surface2:#232924; --ink:#eef1ec; --muted:#b3beb4;
+      --accent:#7cc79b; --accent-ink:#0e2417; --line:#39423a; --warn:#f0b26b; --warn-bg:#3a2a16;
+      --bad:#f0929d; --bad-bg:#3d1d22; --ok:#8fd3a8; --ok-bg:#1e3325; --mid:#e8cf7a; --mid-bg:#38300f;
+      --hero-bg:#0e2a1a; --hero-ink:#f2f5ef; --hero-muted:#b9cbbc;
+      --table-head:#2a312b;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.65;font-size:17px}
+  h1,h2,h3{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;line-height:1.2;font-weight:700}
+  a{color:var(--accent)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 18px 64px}
+  .hero{background:var(--hero-bg);color:var(--hero-ink);padding:44px 0 36px;margin-bottom:28px}
+  .hero .wrap{padding-bottom:0}
+  .hero h1{font-size:clamp(1.9rem,5.5vw,3rem);margin:0 0 14px}
+  .hero p{color:var(--hero-muted);max-width:44em;margin:0 0 10px;font-size:1.05rem}
+  .hero p strong{color:var(--hero-ink)}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .meta span{border:1px solid var(--hero-muted);border-radius:999px;padding:4px 12px;font-size:.82rem;color:var(--hero-ink)}
+  section{margin:40px 0}
+  h2{font-size:1.65rem;margin:0 0 6px;padding-top:10px;border-top:3px solid var(--accent);padding-top:16px}
+  h2 .kicker{display:block;font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+  h3{font-size:1.18rem;margin:26px 0 6px}
+  p{margin:10px 0}
+  .lede{font-size:1.08rem}
+  .muted{color:var(--muted)}
+  .small{font-size:.88rem}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:16px 0}
+  .callout{background:var(--warn-bg);border:1px solid var(--warn);border-radius:10px;padding:16px 20px;margin:16px 0;color:var(--ink)}
+  .callout strong{color:var(--warn)}
+  ul,ol{padding-left:1.35em}
+  li{margin:7px 0}
+  .videos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+  @media (max-width:640px){.videos{grid-template-columns:1fr}}
+  figure{margin:0}
+  video{width:100%;border-radius:10px;background:#000;display:block;aspect-ratio:9/16;max-height:520px;object-fit:contain}
+  figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
+  figure img{width:100%;border-radius:10px;display:block}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}
+  table{border-collapse:collapse;width:100%;font-size:.93rem;background:var(--surface)}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--table-head);font-weight:700}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .verdict{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:3px 10px;margin-bottom:8px}
+  .v-refute{background:var(--bad-bg);color:var(--bad)}
+  .v-correct{background:var(--mid-bg);color:var(--mid)}
+  .v-half{background:var(--mid-bg);color:var(--mid)}
+  .v-ok{background:var(--ok-bg);color:var(--ok)}
+  .claim{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:16px 0}
+  .claim blockquote{margin:8px 0 12px;padding:10px 14px;border-left:4px solid var(--line);background:var(--surface2);font-style:italic;border-radius:0 8px 8px 0}
+  .tag{display:inline-block;font-size:.75rem;font-weight:700;border-radius:5px;padding:2px 8px;background:var(--surface2);border:1px solid var(--line);color:var(--ink);white-space:nowrap}
+  .tag-m{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+  .tag-c{background:var(--mid-bg);color:var(--mid);border-color:var(--mid)}
+  .tag-a{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+  .diagram{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;margin:18px 0}
+  .diagram svg{width:100%;height:auto;display:block}
+  .sources{font-size:.9rem}
+  .sources li{margin:9px 0;word-break:break-word}
+  .takeaways li{margin:11px 0}
+  footer{border-top:1px solid var(--line);margin-top:48px;padding-top:18px;color:var(--muted);font-size:.88rem}
+  .toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:20px 0}
+  .toc ol{margin:6px 0;padding-left:1.4em}
+  .toc li{margin:4px 0}
+  /* Phone: tables become stacked cards — no sideways scrolling */
+  @media (max-width:640px){
+    .table-scroll{overflow-x:visible}
+    table, tbody, tr, td{display:block;width:100%}
+    table{background:transparent}
+    table tr:first-child{display:none}
+    tbody tr{border:1px solid var(--line);border-radius:8px;margin-bottom:12px;background:var(--surface);overflow:hidden}
+    td{border:none;border-bottom:1px solid var(--line);padding:9px 12px}
+    td:last-child{border-bottom:none}
+    td::before{content:attr(data-label);display:block;font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+    td.num{text-align:left;white-space:normal}
+  }
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <header class="site-top"><a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a><nav class="site-nav" aria-label="Sections"><a href="https://protennis-player.github.io/index.html">Home</a><a class="active" href="../index.html#tennis-research">Tennis Research</a><a href="../index.html#stroke-guides">Stroke Guides</a><a href="../blog/index.html">Blog (107)</a><a href="https://rss.com/podcasts/the-power-of-now/" target="_blank" rel="noopener">Podcast</a><a href="https://tenniskb.github.io/" target="_blank" rel="noopener">Tennis Unified Library</a><a href="https://tenniskb.github.io/books/" target="_blank" rel="noopener">Books</a></nav></header>
+<header class="site-top">
+<a class="site-brand" href="https://tenniskb.github.io/"><img src="../assets/tfl_logo.png" alt="Tennis Unified Library logo"><span>Tennis Unified</span></a>
+<nav class="site-nav" aria-label="Primary">
+<a href="../index.html">Tennis Research</a>
+<a href="index.html" class="active">Research Index</a>
+<a href="../index.html#stroke-guides">Stroke Guides</a>
+<a href="taichi-volley.html">Taichi Volley</a>
+<a href="manus-artifacts.html">Archive</a>
+</nav>
+<div class="site-right">Tennis Unified Library</div>
+</header>
+<nav class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Biomechanical Analysis of Tennis Stances: Open, Parallel &amp; Closed</nav>
 
-  <main class="wrap">
-    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Biomechanical Analysis of Tennis Stances: Open, Parallel &amp; Closed</div>
-
-    <header class="post-head">
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow">Research Synthesis · Stance &amp; Base</div>
-          <h1>Biomechanical Analysis of Tennis Stances: Open, Parallel &amp; Closed</h1>
-          <p class="muted">Biomechanics &amp; Motor Control · Synthesized from Manus Research Corpus</p>
-        </div>
-        <img class="site-logo" src="../assets/tfl_logo.png" alt="TFL Tennis Future Lab logo">
-      </div>
-    </header>
-
-    <div class="pdf-bar">
-      <div class="pdf-bar__info"><strong>Full Research Paper (PDF):</strong> Download the complete source report (1.20 MB)</div>
-      <a class="pdf-btn" href="../pdfs/tennis-stances-biomechanics.pdf" download>Download PDF ↓</a>
+<header class="hero">
+  <div class="wrap">
+    <h1>Tennis Stances: Open, Semi-Open &amp; Square — What the Biomechanics Actually Shows</h1>
+    <p>The old version of this page taught three stances — “Pizza”, “Parallel”, and “V” — that <strong>do not exist in the tennis biomechanics literature</strong>. This replacement audits every one of its claims against peer-reviewed research, rebuilds the taxonomy on the real continuum — <strong>closed → square/neutral → semi-open → open</strong> — and reports what is actually measured: racket and ball speed, ground reaction forces, joint torques, and how often elite players really use each stance.</p>
+    <p>The short version: open stance does not make the racket faster. It preserves speed when there is no time to step in — and the stretched, defensive version of it is the highest hip and knee load in the stance family.</p>
+    <div class="meta">
+      <span>Deep research · sources read 28 Nov 2026</span>
+      <span>For club players 3.0–5.0, juniors &amp; coaches</span>
+      <span>Every figure carries its study population</span>
     </div>
+  </div>
+</header>
 
-    <article class="research-article">
-      <p class="lead">Stance geometry dictates how ground reaction forces enter the body. Comparing the wide open (Pizza), Parallel (neutral 90°), and narrow V stances reveals distinct trade-offs between rotational torque, linear transfer, and recovery speed.</p>
+<div class="wrap">
 
-      <h2>1. Three Stance Configurations</h2>
-      <div class="phase-grid">
-        <div class="phase-card"><h3>Wide Open (Pizza) Stance</h3><p>Feet wider than shoulders with toes angled slightly inward creates a deep base for absorbing wide pace and loading outside-hip rotational torque.</p></div>
-        <div class="phase-card"><h3>Parallel (Neutral) Stance</h3><p>Shoulder-width feet pointing forward optimize balanced weight transfer and rapid linear recovery.</p></div>
-        <div class="phase-card"><h3>V Stance</h3><p>Narrower base with toes angled outward prioritizes quick directional pivots and vertical adjustment.</p></div>
-      </div>
-      <h2>2. Neurological Selection</h2>
-      <div class="phase-grid">
-        <div class="phase-card"><h3>Tactical Intent to Setpoint</h3><p>Cortical tactical intent selects the stance based on incoming ball speed and depth, while cerebellar feedback tunes knee flexion.</p></div>
-      </div>
+<nav class="toc" aria-label="Contents">
+  <strong>Contents</strong>
+  <ol>
+    <li><a href="#video">Watch first: the Alcaraz rally</a></li>
+    <li><a href="#takeaways">Executive takeaways</a></li>
+    <li><a href="#continuum">The real stance continuum</a></li>
+    <li><a href="#audit">Claim audit: the old page, checked</a></li>
+    <li><a href="#speed">Speed by stance</a></li>
+    <li><a href="#forces">Forces &amp; torques</a></li>
+    <li><a href="#frequency">How often pros actually use each stance</a></li>
+    <li><a href="#backhand">Backhand stances &amp; the return</a></li>
+    <li><a href="#club">Club-player guidance &amp; drills</a></li>
+    <li><a href="#limits">Frame-reading limits</a></li>
+    <li><a href="#unverified">Could not verify</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+</nav>
 
-      <h2>Extracted Biomechanical Figures</h2>
-      <div class="figure-grid">
-        <figure class="figure-card"><img src="../media/manus/tennis-stances-biomechanics/fig-01.png" alt="Biomechanical Analysis of Tennis Stances: Open, Parallel &amp; Closed diagram 1" loading="lazy"><figcaption>Figure 1: Extracted biomechanical analysis visual from the Biomechanical Analysis of Tennis Stances: Open, Parallel &amp; Closed study.</figcaption></figure>
-        <figure class="figure-card"><img src="../media/manus/tennis-stances-biomechanics/fig-02.png" alt="Biomechanical Analysis of Tennis Stances: Open, Parallel &amp; Closed diagram 2" loading="lazy"><figcaption>Figure 2: Extracted biomechanical analysis visual from the Biomechanical Analysis of Tennis Stances: Open, Parallel &amp; Closed study.</figcaption></figure>
-        <figure class="figure-card"><img src="../media/manus/tennis-stances-biomechanics/fig-03.png" alt="Biomechanical Analysis of Tennis Stances: Open, Parallel &amp; Closed diagram 3" loading="lazy"><figcaption>Figure 3: Extracted biomechanical analysis visual from the Biomechanical Analysis of Tennis Stances: Open, Parallel &amp; Closed study.</figcaption></figure>
-        <figure class="figure-card"><img src="../media/manus/tennis-stances-biomechanics/fig-04.png" alt="Biomechanical Analysis of Tennis Stances: Open, Parallel &amp; Closed diagram 4" loading="lazy"><figcaption>Figure 4: Extracted biomechanical analysis visual from the Biomechanical Analysis of Tennis Stances: Open, Parallel &amp; Closed study.</figcaption></figure>
-      </div>
+<section id="video">
+  <h2><span class="kicker">Watch first</span>The rally: one player, several stances</h2>
+  <p class="lede">This Tennis Channel reel from the ATP Finals — Carlos Alcaraz rallying indoors — shows the stance continuum in live play: open, semi-open and airborne forehands within a single rally, chosen by where the ball takes him, not by a menu. It is the same reel analysed on the companion <a href="alcaraz-footwork-research.html">Alcaraz footwork research page</a>.</p>
+  <div class="videos">
+    <figure>
+      <video controls preload="metadata" playsinline src="../media/tennis-stances-research/reel.mp4"></video>
+      <figcaption>Full speed (28 s). Source: Tennis Channel reel via Facebook — <a href="https://www.facebook.com/reel/1087874634298510">facebook.com/reel/1087874634298510</a>.</figcaption>
+    </figure>
+    <figure>
+      <video controls preload="metadata" playsinline src="../media/tennis-stances-research/slowmo.mp4"></video>
+      <figcaption>0.5× slow motion. Watch the feet at contact: alignment to the net changes shot by shot — that alignment, not stance width, is what defines each stance.</figcaption>
+    </figure>
+  </div>
+  <figure>
+    <img src="../media/tennis-stances-research/contact-sheet.jpg" alt="Contact sheet of frames from the Alcaraz ATP Finals rally reel, showing varied forehand stances" loading="lazy" />
+    <figcaption>Contact sheet from the reel.</figcaption>
+  </figure>
+  <div class="callout">
+    <strong>Read the video honestly:</strong> this is an edited highlight at broadcast frame rate. Stance widths, joint angles, ground reaction forces and stance frequencies <em>cannot</em> be measured from these frames. The reel is a visual anchor only — every biomechanics claim on this page comes from the peer-reviewed research below, not from frame reading.
+  </div>
+</section>
 
-      <div class="research-callout">
-        <strong>Coaching &amp; Practice Takeaway:</strong> Match your stance to incoming ball time: use wide open stances to absorb wide pace and recover fast, and neutral/closed stances when stepping into short balls.
-      </div>
-    </article>
+<section id="takeaways">
+  <h2><span class="kicker">Summary</span>Executive takeaways</h2>
+  <ol class="takeaways">
+    <li><strong>Open stance does not make the racket faster.</strong> Racket-head speed is statistically indistinguishable between open and square in two lab studies, and slightly higher in square in the others: pros 22.3 vs 21.2&nbsp;m/s (Bahamonde &amp; Knudson 2003); ball speed square higher by a median 6&nbsp;km/h on lateral running forehands and 4&nbsp;km/h on diagonal-inside running forehands (Caprioli et al. 2025, n=42). Open stance’s value is <em>time and court position</em>, not speed.</li>
+    <li><strong>The stances make speed differently.</strong> Square does more shoulder-force work toward the target (0.38 vs 0.30&nbsp;J·kg⁻¹); open compensates with more torso rotation and upward/sideways shoulder work to reach the same racket speed (Kawamoto et al. 2019, n=13 advanced men). Square = forward weight transfer; open = rotational + upward drive off the outside leg.</li>
+    <li><strong>Injury loading splits by body region.</strong> Open does <em>not</em> load the shoulder, elbow or wrist more than square — peak shoulder internal-rotation and wrist-flexion torques are actually greater in square (Bahamonde &amp; Knudson 2003). The load flag is lower-body and specific: the <em>defensive</em> open stance after a lateral run produces the largest lateral (21.1&nbsp;N·kg⁻¹) and vertical (32.9&nbsp;N·kg⁻¹) ground reaction forces measured (Martin et al., n=8 advanced men).</li>
+    <li><strong>Elites hit most forehands open or semi-open — but step in when they have time.</strong> Open forehands: 83.6% overall in a 2,479-shot notation study of 20 pros, falling to 65.4% in favourable situations. The strongest measured predictors of stance choice are the player’s court position (weight 0.53) and the incoming ball’s landing zone (0.29) — stance is mostly <em>forced by the situation</em>, not freely chosen (Zhou &amp; Liu 2024, 3,850 Australian Open shots).</li>
+    <li><strong>“Open recovers faster” has never been timed.</strong> No study measures recovery time or steps back to ready position by stance. It is coaching lore with a plausible mechanism — label it a hypothesis, not a finding. The same is true of return-of-serve stance biomechanics: no stance-comparison study exists.</li>
+    <li><strong>“Pizza”, “Parallel” and “V” stances do not exist in tennis.</strong> “Pizza stance” is a skiing/skating term; tennis “V” is a movement path, not a foot position; “parallel” is used inconsistently even by coaches. The literature taxonomy is a continuum defined by foot/hip alignment to the net.</li>
+    <li><strong>All the lab data come from advanced and elite players.</strong> The closest population to club level is the intermediate group in Bahamonde &amp; Knudson (2003). Everything in the club-player section below is extrapolation from that data plus coaching practice, and is labelled as such.</li>
+  </ol>
+</section>
 
-    <aside class="related-links" aria-label="Related research">
-      <strong>Related studies</strong>
-      <a href="tennis-movement-neurology.html">Tennis Movement Neurology →</a>
-      <a href="../posts/03_forehand_top5.html">Guide #03: 5 Elite Forehands →</a>
-    </aside>
+<section id="continuum">
+  <h2><span class="kicker">Taxonomy</span>The real stance continuum</h2>
+  <p>Peer-reviewed sources define stance by <strong>foot and hip alignment relative to the net</strong> — not by stance width, and not by toe angle. Definitions agree across Reid, Elliott &amp; Crespo (2013), Martin et al. (2020), Lambrich &amp; Muehlbauer (2024) and Caprioli et al. (2025). For a right-handed forehand, viewed from above with the net at the top:</p>
 
-    <nav class="post-nav" aria-label="Research navigation">
-      <a href="split-step-neurology.html">← The Elite Split Step: Biomechanics, SSC &amp; …</a>
-      <a href="index.html">All Research</a>
-      <a href="contact-point-architecture.html">Contact Point Architecture: A Neurological… →</a>
-    </nav>
+  <div class="diagram" role="img" aria-label="Diagram of four forehand stances viewed from above, relative to the baseline: closed, square or neutral, semi-open, and open">
+    <svg viewBox="0 0 920 300" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+      <!-- net / baseline guides -->
+      <line x1="20" y1="42" x2="900" y2="42" stroke="var(--accent)" stroke-width="3"/>
+      <text x="20" y="30" font-size="14" fill="var(--ink)" font-weight="700">NET →</text>
+      <line x1="20" y1="258" x2="900" y2="258" stroke="var(--muted)" stroke-width="2" stroke-dasharray="7 6"/>
+      <text x="20" y="282" font-size="13" fill="var(--muted)">Baseline (player’s side below)</text>
+      <!-- CLOSED -->
+      <g>
+        <ellipse cx="105" cy="120" rx="13" ry="30" fill="var(--accent)" transform="rotate(78 105 120)"/>
+        <ellipse cx="150" cy="185" rx="13" ry="30" fill="var(--muted)" transform="rotate(78 150 185)"/>
+        <text x="115" y="240" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="middle">Closed</text>
+      </g>
+      <!-- SQUARE -->
+      <g>
+        <ellipse cx="330" cy="120" rx="13" ry="30" fill="var(--accent)" transform="rotate(90 330 120)"/>
+        <ellipse cx="330" cy="195" rx="13" ry="30" fill="var(--muted)" transform="rotate(90 330 195)"/>
+        <text x="330" y="240" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="middle">Square / Neutral</text>
+      </g>
+      <!-- SEMI-OPEN -->
+      <g>
+        <ellipse cx="545" cy="128" rx="13" ry="30" fill="var(--accent)" transform="rotate(45 545 128)"/>
+        <ellipse cx="585" cy="192" rx="13" ry="30" fill="var(--muted)" transform="rotate(45 585 192)"/>
+        <text x="560" y="240" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="middle">Semi-open (~45°)</text>
+      </g>
+      <!-- OPEN -->
+      <g>
+        <ellipse cx="755" cy="150" rx="13" ry="30" fill="var(--accent)"/>
+        <ellipse cx="835" cy="150" rx="13" ry="30" fill="var(--muted)"/>
+        <text x="795" y="240" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="middle">Open</text>
+      </g>
+      <text x="795" y="105" font-size="12.5" fill="var(--muted)" text-anchor="middle">feet parallel to baseline</text>
+      <text x="330" y="82" font-size="12.5" fill="var(--muted)" text-anchor="middle">side-on, front foot stepped in</text>
+    </svg>
+    <p class="small muted" style="margin:8px 0 0">Schematic only — foot placement relative to the baseline for a right-handed forehand. Coloured foot = hitting-side (right) foot. No study measures an “ideal” stance width or toe angle; alignment is the variable the literature defines.</p>
+  </div>
 
-    <footer class="tu-footer">
-      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
-      <div class="tu-footer__meta">Tennis Unified Library · Tennis Future Lab · <a href="index.html">Research Index</a></div>
-    </footer>
-  </main>
+  <div class="table-scroll">
+  <table>
+    <tr><th>Stance</th><th>Definition (literature)</th><th>How speed is produced</th></tr>
+    <tr><td><strong>Closed</strong></td><td>Beyond square: front foot crosses toward/past the hitting line; hips turned furthest from the net. Rare on the forehand; common on the backhand.</td><td>Longest rotation path; pelvis rotation driven mainly by the dominant-hip extension moment (Iino &amp; Kojima 2001, n=10, closed stance).</td></tr>
+    <tr><td><strong>Square / Neutral</strong></td><td>Feet and hips <em>perpendicular</em> to the net, side-on; front foot stepped toward the ball, toes toward the side fence.</td><td>Forward weight transfer: torso centre-of-mass and shoulder centre move faster toward the target (Kawamoto 2019).</td></tr>
+    <tr><td><strong>Semi-open</strong></td><td>Any alignment between square and open (~45° stagger). Defined everywhere, measured almost nowhere — no GRF or torque data exist for it.</td><td>Not directly measured. Single 2026 study (Liu et al., n=25) describes trunk-first peak timing; ball-speed links untested.</td></tr>
+    <tr><td><strong>Open</strong></td><td>Feet and hips roughly parallel to the baseline, facing the net; load the outside (dominant) leg and rotate.</td><td>Rotational + upward drive: dominant-foot vertical force larger than square (Lambrich 2024, elite women); more upward/sideways shoulder work (Kawamoto 2019).</td></tr>
+  </table>
+  </div>
+  <p><strong>Two geometry corrections to the old page.</strong> First, “feet pointing forward toward the net” is the <em>open</em> stance (and the ready position) — neutral/square is side-on. In the literature, “parallel” describes feet parallel <em>to the baseline</em>, which is also open. Second, “feet wider than shoulders” describes the <strong>ready position</strong> — the between-shots posture the split step launches from — not any hitting stance. Stance width and toe angle have never been manipulated in a retrieved study, so no claim about them can be evidence-based.</p>
+</section>
+
+<section id="audit">
+  <h2><span class="kicker">Claim audit</span>The old page, claim by claim</h2>
+  <p>The previous version of this page (a synthesis, not research) made five claims. Here is what checking them against the literature found.</p>
+
+  <div class="claim">
+    <span class="verdict v-refute">Refuted</span>
+    <h3>(a) The “Wide Open (Pizza) Stance”</h3>
+    <blockquote>“Feet wider than shoulders with toes angled slightly inward creates a deep base for absorbing wide pace and loading outside-hip rotational torque.”</blockquote>
+    <p>There is no “pizza stance” in tennis: a dedicated search returned zero tennis sources. The term belongs to skiing (snowplow: toes in, heels out) and to skating instruction (heels together, toes out — the <em>opposite</em> toe direction), plus karate’s musubi-dachi. “Feet wider than shoulders” is the ready position, not a hitting stance; no study varies stance width or toe angle and measures “absorption”; and the nearest data point runs the other way — the stretched defensive open forehand shows the <em>highest</em> ground reaction forces and joint loads, not a cushioned absorption strategy (Martin et al.: lateral GRF 21.1 vs 12.0&nbsp;N·kg⁻¹ attacking neutral).</p>
+    <p>The one supportable kernel: in open stance the outside leg is the main force producer (larger dominant-foot vertical forces than square in elite women, Lambrich 2024), and hip external-rotation torque is highest in defensive open stance (2.1 vs 1.1&nbsp;N·m·kg⁻¹ neutral) — but the authors present that as a <em>load/risk</em> finding, not a benefit to chase.</p>
+    <p><strong>Replacement wording:</strong> “Open stance (feet roughly parallel to the baseline, facing the net): load the outside leg and rotate; use it when the ball is wide, high, or fast and there is no time to step through. It does not add racket speed — it preserves it under time pressure — and repeated stretched defensive forehands are the highest hip/knee load in the stance family.”</p>
+  </div>
+
+  <div class="claim">
+    <span class="verdict v-correct">Corrected</span>
+    <h3>(b) The “Parallel (Neutral) Stance”</h3>
+    <blockquote>“Shoulder-width feet pointing forward optimize balanced weight transfer and rapid linear recovery.”</blockquote>
+    <p><strong>The geometry is wrong.</strong> Feet pointing forward with hips facing the net is the open stance / ready position. Neutral/square is side-on: feet and hips perpendicular to the net, front foot stepped in, toes toward the side fence (Reid et al. 2013; Martin et al. 2020; Caprioli et al. 2025; Lambrich &amp; Muehlbauer 2024). The label “Parallel” guarantees confusion and is dropped.</p>
+    <p>The weight-transfer half is supportable in substance: square stance moves the torso centre of mass and shoulder centre faster toward the target and does more hitting-direction shoulder work; plantar-pressure data show speed-dependent force shifting between feet in square but not open (Kawamoto 2019; Lambrich 2024). But “optimize” overclaims — square produces only ~1&nbsp;m/s / ~4–6&nbsp;km/h more speed, not a different class of shot.</p>
+    <p>The recovery half is <strong>unmeasured and probably backwards</strong>: no timed recovery study exists, and Caprioli et al. attribute square stance’s slightly higher heart rate in lateral drills (+2&nbsp;bpm max HR) to needing an <em>additional step</em> to recover, because the player finishes side-on while the open-stance player is already frontal. Square’s recovery virtue, if any, is <em>forward</em> recovery — continuing toward the net on approach shots.</p>
+  </div>
+
+  <div class="claim">
+    <span class="verdict v-refute">Refuted</span>
+    <h3>(c) The “V Stance”</h3>
+    <blockquote>“Narrower base with toes angled outward prioritizes quick directional pivots and vertical adjustment.”</blockquote>
+    <p>No such stance exists in tennis biomechanics. A toes-out “V” is karate (musubi-dachi) and beginner skating terminology. In tennis, “V” refers to <em>V footwork</em> — a movement pattern in which the player moves diagonally forward to cut off angles — discussed in coaching forums, never as a foot-orientation stance in any peer-reviewed source. No study manipulates base width or toe-out angle and measures pivot speed or “vertical adjustment”. The real middle category the page wanted is the <strong>semi-open stance</strong> — a ~45° alignment stagger, not toe splay. Teaching a toes-out narrow base as a pivot strategy risks an unstable contact position with nothing supporting it.</p>
+  </div>
+
+  <div class="claim">
+    <span class="verdict v-refute">Refuted as a tennis finding</span>
+    <h3>(d) “Cortical intent selects the stance; cerebellar feedback tunes knee flexion”</h3>
+    <blockquote>“Cortical tactical intent selects the stance based on incoming ball speed and depth, while cerebellar feedback tunes knee flexion.”</blockquote>
+    <p>No tennis study maps cortical activity to stance selection, or cerebellar feedback to knee-flexion tuning during groundstrokes. What exists is general motor neuroscience — the cerebellum computing sensory prediction errors during motor learning, reviews assigning action selection to the basal ganglia and execution to motor cortex — none of it tennis-specific, stance-specific, or knee-specific.</p>
+    <p>What <em>is</em> measured contradicts the framing in an instructive way: in match notation, stance is predicted overwhelmingly by <strong>where the player is standing (weight 0.53) and where the incoming ball lands (0.29)</strong> (Zhou &amp; Liu 2024, 3,850 shots), and open share drops from 83.6% to 65.4% when the player is on top of the rally. That is constraint-driven selection — time, position and ball location leave one stance feasible. Knee flexion during the forehand is documented kinematically (peak knee flexion angle +27% and knee-extension angular velocity +56% from slow to fast forehands, Seeley 2011), but no source attributes its online tuning to cerebellar feedback.</p>
+    <p><strong>Honest replacement:</strong> “Stance choice is mostly forced by court position and time; skilled players automate it through practice.”</p>
+  </div>
+
+  <div class="claim">
+    <span class="verdict v-half">Half supportable</span>
+    <h3>(e) The old takeaway</h3>
+    <blockquote>“Match your stance to incoming ball time: use wide open stances to absorb wide pace and recover fast, and neutral/closed stances when stepping into short balls.”</blockquote>
+    <p><strong>“Match stance to time available” — keep.</strong> Consistent with everything measured: open share rises under defensive, time-pressured conditions and falls when the player is favoured. But define “time” by ball position plus player position — the measured predictors.</p>
+    <p><strong>“Absorb wide pace” — replace</strong> with “reach and still swing fully”. Open stance preserves racket speed without a step-through (Kawamoto 2019); it does not cushion pace, and the stretched version is the highest-load forehand measured. Drop “wide” as a width instruction — width was never the variable; alignment was.</p>
+    <p><strong>“Recover fast” — downgrade to hypothesis.</strong> No timed recovery data exist. The mechanism is plausible (finishes facing the net; square needs an extra reorientation step) — label it coaches’ reasoning, not a finding.</p>
+    <p><strong>“Neutral/closed on short balls” — keep with a scope note.</strong> For the forehand, the stepping-in stance is square/neutral; closed is rarely taught on the forehand and restricts hip rotation. Closed belongs mainly to the backhand (see below).</p>
+  </div>
+</section>
+
+<section id="speed">
+  <h2><span class="kicker">Question 1</span>Speed by stance</h2>
+  <p class="lede">The headline disagreement in the literature is smaller than it looks: <strong>square ≥ open, gap 0–6&nbsp;km/h — and open is never faster in any retrieved study.</strong> Studies differ in outcome (racket vs ball speed), population and feed conditions, which explains most of the spread.</p>
+
+  <h3>Forehand racket speed (lab)</h3>
+  <div class="table-scroll">
+  <table>
+    <tr><th>Study</th><th>Population</th><th class="num">Open</th><th class="num">Square</th><th>Verdict</th></tr>
+    <tr><td>Bahamonde &amp; Knudson 2003</td><td>7 teaching pros</td><td class="num">21.2 m/s</td><td class="num">22.3 m/s</td><td>Square higher by 1.1 m/s (significance of the velocity gap not stated in abstract)</td></tr>
+    <tr><td>Bahamonde &amp; Knudson 2003</td><td>8 intermediates</td><td class="num">15.8 m/s</td><td class="num">16.4 m/s</td><td>Square higher by 0.6 m/s</td></tr>
+    <tr><td>Knudson &amp; Bahamonde 1999</td><td>11 players (6 pros, 5 intermediates)</td><td class="num" colspan="2">—</td><td><strong>No significant stance effect</strong> on racket resultant velocity at impact</td></tr>
+    <tr><td>Kawamoto et al. 2019</td><td>13 advanced men (ITN 2–4), maximum effort</td><td class="num" colspan="2">Similar</td><td><strong>No significant difference</strong> in racket velocity; mechanism differs (below)</td></tr>
+    <tr><td>Kawamoto et al. 2024</td><td>Same 13 men, square ± forward cross-over step</td><td class="num">—</td><td class="num">+4.3%</td><td>Cross-over step adds a little racket speed; most added energy is absorbed by lower-limb braking</td></tr>
+  </table>
+  </div>
+
+  <h3>Forehand ball speed</h3>
+  <div class="table-scroll">
+  <table>
+    <tr><th>Study</th><th>Population &amp; task</th><th>Result</th></tr>
+    <tr><td>Caprioli et al. 2025</td><td>42 competitive players (17 F / 25 M, ages 13–58), 3,280 running-forehand shots</td><td>Square &gt; open: lateral median <strong>122 vs 116 km/h</strong> (Δ6, p&lt;.001); diagonal-inside <strong>118 vs 114 km/h</strong> (Δ4, p&lt;.001). Accuracy: no significant difference. Max heart rate +2 bpm for square in lateral drills only.</td></tr>
+    <tr><td>Lambrich &amp; Muehlbauer 2024</td><td>15 elite women (ITN ≤2), longline topspin</td><td>v<sub>max</sub>: square <strong>137.1 ± 9.3</strong> vs open <strong>132.8 ± 7.2 km/h</strong> (descriptive; the study was powered for plantar pressure, not speed)</td></tr>
+    <tr><td>Cabral, via scoping review</td><td>5 men, ATP top-100, forehand + backhand</td><td>Post-impact ball speed significantly <strong>lower open vs closed</strong> for both strokes. No values in the review table; original not retrieved — directional only.</td></tr>
+  </table>
+  </div>
+
+  <h3>How the same speed is made two different ways (Kawamoto 2019)</h3>
+  <p>Open stance lacks weight shift toward the hitting direction, so the shoulder centre moves slower that way and does less work in the hitting direction — <strong>0.30 vs 0.38&nbsp;J·kg⁻¹</strong> (p=.005). Compensation: the torso rotates more toward the target with more upward acceleration, doing more sideways work (<strong>0.07 vs 0.05</strong>, p=.046) and upward work (<strong>0.08 vs 0.04&nbsp;J·kg⁻¹</strong>, p=.002). Net result: the same racket speed. Peak torso centre-of-mass velocity in the hitting direction is lower in open; pelvis-rotation-to-impact duration is shorter.</p>
+  <p>Lambrich &amp; Muehlbauer’s plantar-pressure data agree: as target ball speed rose, mean force shifted between feet <em>only in square</em> (dominant up, non-dominant down); in open the distribution stayed fixed. Their synthesis: square generates power by forward leg drive, open by upward drive — with the dominant leg the force producer and the non-dominant leg the stabiliser in both stances.</p>
+  <div class="card">
+    <strong>“Linear vs rotational” is a false binary.</strong> Iino &amp; Kojima found the pelvis first translates forward, then rotates — in <em>both</em> stances — and linear impulse correlates strongly with angular impulse (square r=0.873; open r=0.923). In closed stance (2001, n=10), rotation from backswing to impact spans 60.3° at the pelvis and 97.6° at the shoulders. Even the open stance needs forward linear impulse to rotate well; the stances differ in proportion and direction, not in kind.
+  </div>
+  <p><strong>Reading for club players:</strong> expect square/neutral to be equal or a few km/h faster when you have time to set it; expect open to cost you nothing measurable in swing speed when you don’t. Anyone claiming open stance is “more powerful” — or square “much more powerful” — is beyond the data.</p>
+</section>
+
+<section id="forces">
+  <h2><span class="kicker">Question 2</span>Forces &amp; torques: where the load actually is</h2>
+
+  <h3>Ground reaction forces</h3>
+  <div class="table-scroll">
+  <table>
+    <tr><th>Martin et al. 2020 (n=8 advanced men, force plate)</th><th class="num">Attacking neutral</th><th class="num">Attacking open</th><th class="num">Defensive open</th></tr>
+    <tr><td>Lateral GRF peak (N·kg⁻¹)</td><td class="num">12.0 ± 3.7</td><td class="num">15.8 ± 3.9</td><td class="num"><strong>21.1 ± 2.8</strong></td></tr>
+    <tr><td>Vertical GRF peak (N·kg⁻¹)</td><td class="num">25.4 ± 4.5</td><td class="num">28.4 ± 5.6</td><td class="num"><strong>32.9 ± 7.1</strong></td></tr>
+    <tr><td>Anterior GRF peak (N·kg⁻¹)</td><td class="num">7.1</td><td class="num">7.0</td><td class="num">5.8</td></tr>
+  </table>
+  </div>
+  <p class="small muted">Lateral forces differ significantly between all three conditions; vertical: defensive &gt; neutral (p=.011); anterior: not significant. <strong>Confound, disclosed:</strong> the defensive trials used a lateral run and a pocket-height ball, the attacking trials a forward run and a shoulder-height ball — so “stance” and “situation” are bundled in this study. Read it as “the stretched defensive forehand situation loads most”, not “open stance alone loads most”.</p>
+  <p><strong>Elite women, insoles (Lambrich &amp; Muehlbauer 2024, n=15):</strong> dominant-foot maximal vertical force is larger in open than square at 80, 100 and maximal target speeds (at v<sub>max</sub>: 1.10 ± 0.40 vs 0.99 ± 0.33&nbsp;N·kg⁻¹, d=0.28); mean force larger in open at 80–100&nbsp;km/h (d=0.41–0.51). The non-dominant foot shows no stance difference, and the force-time integral shows no stance×foot interaction — peak load is higher in open; cumulative load is not clearly so.</p>
+  <p><strong>Force in general (no stance split):</strong> peak anterior-posterior (forward) rear-leg force alone explains 26% of forehand ball-speed variance; all three force components together explain 37% (Shimokawa et al., n=9). Note the correction: a companion page previously attributed this R²=0.26 figure to “Seeley 2011” — it is Shimokawa et al. (2020/2022). Seeley 2011 is a kinematics study with no ground reaction forces and no stance comparison. The honest use of the figure: driving forward through the rear leg matters for speed in general — never as a stance claim.</p>
+
+  <h3>Hip torques: the defensive open stance stands apart</h3>
+  <div class="table-scroll">
+  <table>
+    <tr><th>Hip torque (N·m·kg⁻¹), Martin et al. n=8</th><th class="num">Attacking neutral</th><th class="num">Attacking open</th><th class="num">Defensive open</th></tr>
+    <tr><td>Extension</td><td class="num">1.3</td><td class="num">1.1</td><td class="num"><strong>1.8</strong></td></tr>
+    <tr><td>Abduction</td><td class="num">1.4</td><td class="num">1.3</td><td class="num"><strong>3.6</strong></td></tr>
+    <tr><td>External rotation</td><td class="num">1.1</td><td class="num">1.0</td><td class="num"><strong>2.1</strong></td></tr>
+  </table>
+  </div>
+  <p>Defensive open exceeds both attacking stances on all three (p≤.016), and hip forces follow the same pattern (anterior 5.1 vs 2.7/2.5; medial 4.6 vs 2.3/1.6&nbsp;N·kg⁻¹). Attacking open vs attacking neutral differ on almost nothing — only distractive hip force (3.3 vs 2.6, p=.048). The defensive open forehand also combines extreme hip flexion (68°) + abduction (34°) + external rotation (24°) — a posture resembling the clinical FABER impingement test position. A companion knee study (same group, n=8) finds the defensive open stance increases knee flexion/abduction angles, range of motion, and compressive, distractive and medial forces plus abduction and external-rotation torques versus attacking stances — directional findings from the abstract; the full torque tables were not retrieved.</p>
+
+  <h3>The upper limb: the old assumption is backwards</h3>
+  <p>Bahamonde &amp; Knudson (2003, n=15) rank torques in both stances the same way — shoulder horizontal adduction &gt; elbow varus &gt; shoulder internal rotation. The <em>only</em> significant stance differences: peak shoulder internal-rotation torque and peak wrist-flexion torque are <strong>greater in square</strong>. The authors explicitly reject the idea that open stance loads the upper limb more. Trunk muscle activation also does not differ by stance (rectus abdominis / external oblique / erector spinae EMG, n=14 collegiate players).</p>
+
+  <div class="callout">
+    <strong>Injury implications, at the strength the evidence allows:</strong> no prospective study links stance to injury incidence — all loading data are acute lab measurements, and the USTA’s older position (“no studies statistically link open stance to hip injury rates”) remains technically true. The defensible concern is <em>dose</em>: repeated stretched defensive forehands, in a sport where hip/groin problems affect 8–27% of players. The study authors’ own translation: players with hip pain should favour neutral stance and a more aggressive court position to reduce defensive-open volume, with hip strength and flexibility work alongside. Do not teach players to avoid open stance wholesale — attacking open loads are unremarkable, and open stance is how wide balls get hit at all.
+  </div>
+</section>
+
+<section id="frequency">
+  <h2><span class="kicker">Question 5</span>How often pros actually use each stance</h2>
+  <div class="table-scroll">
+  <table>
+    <tr><th>Source</th><th>Sample</th><th>Finding</th></tr>
+    <tr><td>Video-notation study*</td><td>2,479 forehands, 20 professionals (men + women)</td><td>Open forehands <strong>83.6%</strong> overall; <strong>65.4%</strong> in favourable situations; fewer open cross-courts when favoured. Backhand not reported.</td></tr>
+    <tr><td>Zhou &amp; Liu 2024</td><td>3,850 successful shots, Australian Open, male pros</td><td>Open + semi-open most common on the forehand; <strong>closed prevalent on the two-handed backhand</strong>. Predictors of stance choice: player court position (0.53), incoming-ball landing zone (0.29).</td></tr>
+    <tr><td>Lambrich 2024, citing earlier work</td><td>Secondary citation</td><td>Open described as “predominantly used (60–70%)” on the forehand.</td></tr>
+  </table>
+  </div>
+  <p class="small muted">*Full citation for the 2,479-shot study could not be confirmed (abstract excerpt retrieved via ResearchGate) — its figures are used with that flag. A widely repeated “~90% open” figure (Schonborn 1999) is flagged by Reid et al. as unclearly sourced and is not presented here as data. The “99% open” claim circulating on social media is contradicted by every notation dataset retrieved.</p>
+
+  <h3>One set, two players, two surfaces (Reid et al. 2013, Table 1)</h3>
+  <p>Federer vs Falla, one set on clay and one on grass. Open includes semi-open. Treat this as a case study of two players — not tour averages.</p>
+  <div class="table-scroll">
+  <table>
+    <tr><th>Forehand %</th><th>Surface</th><th class="num">Open</th><th class="num">Square</th><th class="num">Closed</th></tr>
+    <tr><td>Federer</td><td>Clay</td><td class="num">77</td><td class="num">13</td><td class="num">10</td></tr>
+    <tr><td>Federer</td><td>Grass</td><td class="num">72</td><td class="num">19</td><td class="num">9</td></tr>
+    <tr><td>Falla</td><td>Clay</td><td class="num">72</td><td class="num">12</td><td class="num">18</td></tr>
+    <tr><td>Falla</td><td>Grass</td><td class="num">34</td><td class="num">41</td><td class="num">25</td></tr>
+  </table>
+  </div>
+  <div class="table-scroll">
+  <table>
+    <tr><th>Backhand %</th><th>Surface</th><th class="num">Open</th><th class="num">Square</th><th class="num">Closed</th></tr>
+    <tr><td>Federer (one-handed)</td><td>Clay</td><td class="num">6</td><td class="num">22</td><td class="num">72</td></tr>
+    <tr><td>Federer (one-handed)</td><td>Grass</td><td class="num">6</td><td class="num">26</td><td class="num">68</td></tr>
+    <tr><td>Falla (two-handed)</td><td>Clay</td><td class="num">36</td><td class="num">43</td><td class="num">21</td></tr>
+    <tr><td>Falla (two-handed)</td><td>Grass</td><td class="num">10</td><td class="num">48</td><td class="num">42</td></tr>
+  </table>
+  </div>
+  <p>Two signals worth teaching: the forehand-open / backhand-closed split holds for both players, and Falla’s forehand shifts dramatically on grass (open 72% → 34%) — a surface/time effect in a single player, not a rule. Splits by rally phase, approach shot or passing shot were not reported in any retrieved notation study, and no public Hawk-Eye stance dataset exists — the Match Charting Project does not code stance. Any chart showing stance percentages by shot type beyond this table would be invented.</p>
+
+  <h3>Recovery: the honest negative result</h3>
+  <p><strong>Measured recovery times or steps by stance: none found.</strong> The nearest evidence is indirect: Caprioli et al. note the open-stance player finishes facing the net while the square-stance player “usually” needs an additional step — consistent with square’s +2&nbsp;bpm heart-rate cost in lateral drills, but it is the authors’ inference, not a timing. One motor-control study (Wang et al. 2026, n=14 advanced men) finds higher pelvis-thigh coordination variability in open stance during lateral recovery push-off (d=0.78 vs semi-open) — a description of <em>how</em> players organise the push-off, not who gets back first. Context matters more: roughly 70% of elite groundstrokes involve covering 3–4&nbsp;m (Reid 2013), so recovery distance usually dwarfs any stance-step difference. Shot selection when stretched — high, deep, middle — buys more time than stance choice.</p>
+</section>
+
+<section id="backhand">
+  <h2><span class="kicker">Question 6</span>Backhand stances &amp; the return of serve</h2>
+  <p><strong>Prevalence.</strong> Closed is the prevalent two-handed-backhand stance in Australian Open notation (Zhou &amp; Liu 2024). The Federer/Falla sets above show closed backhands at 68–72% for Federer (one-handed) vs 21–42% for Falla (two-handed) — “prevalent” varies hugely by player.</p>
+  <p><strong>Mechanics (Wang et al. 2010, n=12, two-handed backhand).</strong> Square stance draws a larger backward <em>linear</em> momentum contribution from trunk + upper arm; open stance draws a larger shoulder external-rotation <em>angular</em> momentum contribution (p=.047) — the same linear/angular trade-off as the forehand, mirrored. Advanced players minimise trunk linear movement and rely on rotation in both stances; intermediates waste linear trunk motion. Cabral’s n=5 data (via review, directional only) point the same way as the forehand: closed &gt; open for backhand ball speed.</p>
+  <p><strong>One-handed vs two-handed.</strong> The one-hander is hit in front of the body off the front side, which makes open stance mechanically awkward except when stretched; two-handers can rotate like a non-dominant-side forehand and use open stance on wide or fast balls. No retrieved study measures one-handed open vs closed speed or load — the teaching defaults (one-handers: square/closed, open only as emergency; two-handers: closed/square with time, open when wide or rushed) are coaching consensus with partial lab support, and are labelled that way below.</p>
+  <div class="callout">
+    <strong>Return of serve: there is no stance science to cite.</strong> No biomechanics study compares return stances. Retrieved return research covers split-step timing and step kinematics in three senior-tour players — whose preparation foot angles (12.1° / 2.2° / 45.6°) show there is no single “return stance” even among elites. Semi-open/open with a compact swing, stepping in on second serves, is coaching practice. Teach it as practice — with no invented percentages.
+  </div>
+</section>
+
+<section id="club">
+  <h2><span class="kicker">Question 7</span>Club-player guidance, drills &amp; what not to copy</h2>
+  <p>Labels: <span class="tag tag-m">Measured</span> = lab/notation data above &nbsp; <span class="tag tag-c">Coaching</span> = convergent coach practice, unmeasured &nbsp; <span class="tag tag-a">Avoid</span> = contradicted or load-flagged. Remember: every lab population is advanced/elite, so even “Measured” rows are extrapolations to 3.0–5.0 play.</p>
+  <div class="table-scroll">
+  <table>
+    <tr><th>Situation</th><th>Guidance</th><th>Label</th></tr>
+    <tr><td>Wide / fast / high ball, little time</td><td>Open or semi-open; load the outside leg, full shoulder turn, rotate. Stretched? Aim high, deep, middle.</td><td><span class="tag tag-m">Measured</span> speed preserved (Kawamoto) · <span class="tag tag-c">Coaching</span> shot choice</td></tr>
+    <tr><td>Neutral rally ball, time to set</td><td>Semi-open as the default; square when stepping in.</td><td><span class="tag tag-m">Measured</span> square +0–6 km/h · <span class="tag tag-c">Coaching</span> semi-open default</td></tr>
+    <tr><td>Short / low ball, approach</td><td>Square/neutral, stepping through; closed only on the backhand.</td><td><span class="tag tag-m">Measured</span> +4 km/h diagonal-inside square · <span class="tag tag-c">Coaching</span> approach footwork</td></tr>
+    <tr><td>Defensive, behind baseline, on the stretch</td><td>Open — it is the only option — but expect the highest hip/knee load; prioritise height and depth over pace, and recover immediately.</td><td><span class="tag tag-m">Measured</span> load (Martin) · <span class="tag tag-c">Coaching</span> tactics</td></tr>
+    <tr><td>Return of serve</td><td>Semi-open/open, compact swing; step in on second serves.</td><td><span class="tag tag-c">Coaching</span> only — no stance study exists</td></tr>
+    <tr><td>Two-handed backhand</td><td>Closed/square with time; open when wide or rushed.</td><td><span class="tag tag-m">Measured</span> closed prevalent; momentum shift (Wang)</td></tr>
+    <tr><td>One-handed backhand</td><td>Square/closed default; open only as an emergency.</td><td><span class="tag tag-c">Coaching</span> + directional lab support</td></tr>
+  </table>
+  </div>
+
+  <h3>Five drills, each tied to a finding</h3>
+  <ol>
+    <li><strong>Same-feed, two stances.</strong> 10 forehands semi-open, 10 square from identical feeds; score depth or use a radar. Teaches the measured truth that speed barely changes — stance choice is about time and position. (Caprioli/Kawamoto logic; format is coaching.)</li>
+    <li><strong>Lateral-run stance call.</strong> Coach feeds wide; the player must call “square” or “open” before the bounce, based on whether the step-through is reachable. Trains position-based selection — the measured predictors (Zhou &amp; Liu) — instead of habit.</li>
+    <li><strong>Defensive-open dose control.</strong> Cap wide-ball defensive reps and mix them with neutral-stance attacking reps; pair with hip mobility/strength work (abduction and external-rotation strength, FABER-range mobility). (Martin et al.’s clinical relevance.)</li>
+    <li><strong>Rear-leg drive cue.</strong> “Push the court away behind you” on square/semi-open forehands — anterior-posterior rear-leg force is the single best GRF predictor of ball speed (Shimokawa, R²=0.26). Do not cue a vertical jump.</li>
+    <li><strong>Recovery-first wide ball.</strong> A stretched forehand must land beyond the service line, middle third; score the recovery split-step, not the winner. (Time-buying logic.)</li>
+  </ol>
+
+  <h3>What not to copy</h3>
+  <ul>
+    <li><span class="tag tag-a">Avoid</span> <strong>Habitual maximal open stance on every ball.</strong> It forfeits the small square speed edge, removes forward momentum on short balls, and — when it drifts into stretched defensive positions — maximises hip/knee load. Pros hit open on roughly 65–84% of forehands, not 100%.</li>
+    <li><span class="tag tag-a">Avoid</span> <strong>Deliberate airborne / jumping forehands.</strong> No peer-reviewed support exists. Coaching consensus: leaving the ground is a <em>consequence</em> of leg drive and rotation on high balls, never a jump-then-swing. Teaching club players to jump destroys contact-point control. (Coaching/forum sources only — flagged as such.)</li>
+    <li><span class="tag tag-a">Avoid</span> <strong>Stance-width extremes and toe-angle tricks.</strong> No evidence behind any of them; width belongs to the ready position and toe splay to other sports.</li>
+    <li><span class="tag tag-a">Avoid</span> <strong>Forcing square/closed on full-stretch balls.</strong> Caprioli’s +6&nbsp;km/h square finding came from reachable drill feeds. On a true stretch ball, a forced step-through means late, jammed contact. Reach first, stance second.</li>
+    <li><span class="tag tag-a">Avoid</span> <strong>Copying defensive-open volume without hip preparation</strong> — juniors especially: 62% of young elite players already show at-risk hip morphology (Cotorro, via Martin et al.). Build hip strength and mobility before building wide-ball volume.</li>
+  </ul>
+</section>
+
+<section id="limits">
+  <h2><span class="kicker">Honesty</span>Frame-reading limits</h2>
+  <ul>
+    <li>The reel at the top of this page is an edited highlight at broadcast frame rate. Stance widths, joint angles, forces and stance frequencies cannot be measured from it; it anchors the eye, nothing more.</li>
+    <li>Stance is a continuum. Broadcast angles make semi-open vs open genuinely hard to separate on many shots — one reason notation studies group them.</li>
+    <li>Lab studies use fed balls and force plates; match notation uses human coders. Neither is Hawk-Eye: no public tracking dataset codes stance at all.</li>
+    <li>Martin et al.’s defensive-open condition bundles stance with a lateral run and a low ball. Its load findings describe that <em>situation</em>, and this page reports them that way.</li>
+    <li>Every laboratory population here is advanced, elite, or — at the closest — intermediate teaching-pro samples. Nothing was measured on 3.0–5.0 club players.</li>
+  </ul>
+</section>
+
+<section id="unverified">
+  <h2><span class="kicker">Open questions</span>Could not verify</h2>
+  <ul>
+    <li><strong>Timed recovery by stance</strong> (seconds or steps to ready position): no study found despite targeted search. All “recovers faster” claims remain hypotheses.</li>
+    <li><strong>Return-of-serve stance frequencies or biomechanics:</strong> no stance-coded return data found, in notation or in the lab.</li>
+    <li><strong>Backhand ball/racket speed by stance, with numbers:</strong> only the directional Cabral result (n=5, via review); no values retrieved.</li>
+    <li><strong>One-handed backhand open vs closed kinetics:</strong> no study retrieved.</li>
+    <li><strong>Semi-open stance biomechanics:</strong> defined everywhere, measured almost nowhere (one 2026 abstract; ball-speed link untested). No GRF or torque data.</li>
+    <li><strong>Stance width / toe-angle effects:</strong> never manipulated in the retrieved literature. The old page’s width and toe claims are unverifiable in principle from current evidence.</li>
+    <li><strong>Approach-shot, passing-shot and rally-phase stance splits:</strong> retrieved notation reports forehand overall plus the balance-of-power split only.</li>
+    <li><strong>Full citation for the 2,479-shot notation study:</strong> authors, journal and year not confirmed; its numbers are flagged wherever used.</li>
+    <li><strong>Knee torque/force values (Martin companion study):</strong> abstract is directional only; tables not retrieved.</li>
+    <li><strong>Club-level (3.0–5.0) stance data:</strong> none exists in the retrieved literature; transfer is extrapolation.</li>
+    <li><strong>Airborne forehand biomechanics:</strong> no peer-reviewed study found; coaching/forum consensus only.</li>
+    <li><strong>Hawk-Eye stance data:</strong> none public; the Match Charting Project does not code stance.</li>
+  </ul>
+</section>
+
+<section id="sources">
+  <h2><span class="kicker">References</span>Sources</h2>
+  <p class="muted">All sources read 28 Nov 2026 for the underlying deep-research report. “Full text” = read in full on PMC/PDF; “abstract” = abstract or excerpt only — figures from those sources are reported at that strength in the text.</p>
+  <h3>Peer-reviewed — full text read</h3>
+  <ol class="sources">
+    <li>Caprioli et al. 2025, <em>Journal of Functional Morphology and Kinesiology</em> — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12194768/">pmc.ncbi.nlm.nih.gov/articles/PMC12194768</a></li>
+    <li>Lambrich &amp; Muehlbauer 2024, <em>BMC Sports Science, Medicine and Rehabilitation</em> — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11163741/">pmc.ncbi.nlm.nih.gov/articles/PMC11163741</a></li>
+    <li>Lambrich &amp; Muehlbauer 2023, <em>PLoS ONE</em> scoping review — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10434869/">pmc.ncbi.nlm.nih.gov/articles/PMC10434869</a></li>
+    <li>Martin et al. 2020, <em>Orthopaedic Journal of Sports Medicine</em> (hip) — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7734511/">pmc.ncbi.nlm.nih.gov/articles/PMC7734511</a></li>
+    <li>Kawamoto et al. 2024, <em>Journal of Human Kinetics</em> (cross-over step) — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11571468/">pmc.ncbi.nlm.nih.gov/articles/PMC11571468</a></li>
+    <li>Reid, Elliott &amp; Crespo 2013, <em>Journal of Sports Sciences / JSSM</em> forehand mechanics review — <a href="http://miguelcrespo.net/wp-content/uploads/2020/01/2013-Reid-Elliott-Crespo-Mechanics-forehand-JSSM-.pdf">miguelcrespo.net PDF</a></li>
+  </ol>
+  <h3>Peer-reviewed — abstract / excerpt read</h3>
+  <ol class="sources" start="7">
+    <li>Bahamonde &amp; Knudson 2003, <em>Journal of Science and Medicine in Sport</em> — <a href="https://www.sciencedirect.com/science/article/pii/S1440244003800129">sciencedirect.com/science/article/pii/S1440244003800129</a></li>
+    <li>Kawamoto et al. 2019, <em>European Journal of Sport Science</em> — <a href="https://pubmed.ncbi.nlm.nih.gov/30551731/">pubmed.ncbi.nlm.nih.gov/30551731</a></li>
+    <li>Seeley et al. 2011, <em>Sports Biomechanics</em> — <a href="https://pubmed.ncbi.nlm.nih.gov/22303791/">pubmed.ncbi.nlm.nih.gov/22303791</a></li>
+    <li>Shimokawa, Nelson &amp; Zois 2020/2022, <em>Sports Biomechanics</em> — <a href="https://www.researchgate.net/publication/339079200_Does_ground-reaction_force_influence_post-impact_ball_speed_in_the_tennis_forehand_groundstroke">researchgate.net/publication/339079200</a></li>
+    <li>Martin et al., knee companion study — <a href="https://pubmed.ncbi.nlm.nih.gov/33283656/">pubmed.ncbi.nlm.nih.gov/33283656</a></li>
+    <li>Zhou &amp; Liu 2024, <em>International Journal of Performance Analysis in Sport</em> — <a href="https://ideas.repec.org/a/taf/rpanxx/v24y2024i5p403-415.html">ideas.repec.org/a/taf/rpanxx/v24y2024i5p403-415</a></li>
+    <li>Wang et al. 2010, <em>Journal of Science and Medicine in Sport</em> (two-handed backhand momentum) — <a href="https://researchoutput.ncku.edu.tw/en/publications/comparison-of-segmental-linear-and-angular-momentum-transfers-in-/">researchoutput.ncku.edu.tw</a></li>
+    <li>Wang et al. 2016, <em>Journal of Sports Science and Medicine</em> (two-handed backhand impact force) — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4879444/">pmc.ncbi.nlm.nih.gov/articles/PMC4879444</a></li>
+    <li>Iino &amp; Kojima 2001, <em>Journal of Human Movement Studies</em> — <a href="https://www.researchgate.net/publication/292288536_Torque_acting_on_the_pelvis_about_its_superior-inferior_axis_through_the_hip_joints_during_a_tennis_forehand_stroke">researchgate.net/publication/292288536</a></li>
+    <li>Iino &amp; Kojima 2006, ISBS proceedings (linear/angular impulse) — <a href="https://ojs.ub.uni-konstanz.de/cpa/article/download/111/74">ojs.ub.uni-konstanz.de/cpa/article/download/111/74</a></li>
+    <li>Liu et al. 2026, <em>Sports Biomechanics</em> (trunk–pelvis) — <a href="https://www.tandfonline.com/doi/full/10.1080/14763141.2026.2759826">tandfonline.com/doi/full/10.1080/14763141.2026.2759826</a></li>
+    <li>Wang et al. 2026, <em>Acta of Bioengineering and Biomechanics</em> (recovery coordination) — <a href="https://pubmed.ncbi.nlm.nih.gov/42870436/">pubmed.ncbi.nlm.nih.gov/42870436</a></li>
+    <li>Stance-context notation study, 2,479 forehands (excerpt; full citation unconfirmed) — <a href="https://www.researchgate.net/publication/236650014_Trunk_and_racket_kinematics_at_impact_in_the_open_and_square_stance_tennis_forehand">researchgate.net/publication/236650014</a></li>
+    <li>Return step kinematics, ISBS proceedings — <a href="https://ojs.ub.uni-konstanz.de/cpa/article/view/5588">ojs.ub.uni-konstanz.de/cpa/article/view/5588</a></li>
+  </ol>
+  <h3>Coaching / reference (labelled as such in the text)</h3>
+  <ol class="sources" start="21">
+    <li>Feel Tennis — open vs neutral forehand — <a href="https://www.feeltennis.net/open-vs-neutral-forehand/">feeltennis.net/open-vs-neutral-forehand</a></li>
+    <li>MyTennis — the wide forehand on the run (notes the absence of timed recovery studies) — <a href="https://mytennis.uk/tactics/forehand/running-forehand/">mytennis.uk/tactics/forehand/running-forehand</a></li>
+    <li>TennisOne — open/closed backhands — <a href="https://tennisone.tennisplayer.net/club/lessons/smith/open_bh/open.php">tennisone.tennisplayer.net</a></li>
+    <li>SwingVantage — ready position glossary — <a href="https://swingvantage.com/glossary/tennis/ready-position">swingvantage.com/glossary/tennis/ready-position</a></li>
+    <li>V footwork discussion (terminology check) — <a href="http://tt.tennis-warehouse.com/index.php?threads/the-v-footwork-how-to-get-it-through-my-thick-head.242832/">tt.tennis-warehouse.com</a></li>
+    <li>“Pizza” stance terminology (skating) — <a href="https://movino.com/en-at/blogs/news/rollerblading-course-first-steps-the-french-fries-and-pizza-positions">movino.com</a></li>
+    <li>McGill University — cerebellar prediction-error summary — <a href="https://www.mcgill.ca/channels/node/111517">mcgill.ca/channels/node/111517</a></li>
+  </ol>
+  <p class="small muted">Video: Tennis Channel reel, ATP Finals — <a href="https://www.facebook.com/reel/1087874634298510">facebook.com/reel/1087874634298510</a>. Companion page: <a href="alcaraz-footwork-research.html">Alcaraz footwork research</a>.</p>
+</section>
+
+<footer>
+  <p>Deep-research replacement for the previous tennis-stances page. Every figure is traceable to the sources above with its study population; unmeasured claims are labelled as coaching practice or hypothesis, and open questions are listed rather than filled in.</p>
+</footer>
+
+</div>
+<script>
+  // Label every table cell with its column header so the phone layout
+  // (stacked cards) can show which column each value belongs to.
+  (function () {
+    var tables = document.querySelectorAll('table');
+    for (var t = 0; t < tables.length; t++) {
+      var rows = tables[t].rows;
+      if (!rows.length) continue;
+      var heads = [];
+      var first = rows[0];
+      for (var i = 0; i < first.cells.length; i++) {
+        heads.push(first.cells[i].textContent.replace(/\s+/g, ' ').trim());
+      }
+      for (var r = 1; r < rows.length; r++) {
+        var row = rows[r];
+        for (var c = 0; c < row.cells.length; c++) {
+          var cell = row.cells[c];
+          var label = heads[cell.cellIndex] || heads[heads.length - 1] || '';
+          cell.setAttribute('data-label', label);
+        }
+      }
+    }
+  })();
+</script>
+<nav class="post-nav"><a href="split-step-neurology.html">← The Elite Split Step</a><a href="index.html">All Research</a><a href="feedforward-feedback-control.html">Feedforward &amp; Feedback Control Systems →</a></nav>
+<footer class="tu-footer">
+<p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
+<p class="meta">Tennis Unified Library · Tennis Future Lab · Research Index</p>
+</footer>
 </body>
 </html>
