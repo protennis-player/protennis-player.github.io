@@ -1,91 +1,521 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Feedforward &amp; Feedback Control Systems in Tennis Biomechanics — Tennis Unified Library</title>
-  <meta name="description" content="How the Central Nervous System blends predictive feedforward commands with real-time sensorimotor feedback across four hierarchical control layers.">
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="canonical" href="https://protennis-player.github.io/research/feedforward-feedback-control.html">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Feedforward &amp; Feedback Control Systems in Tennis Biomechanics — Tennis Unified Library">
-  <meta property="og:description" content="How the Central Nervous System blends predictive feedforward commands with real-time sensorimotor feedback across four hierarchical control layers.">
-  <meta property="og:url" content="https://protennis-player.github.io/research/feedforward-feedback-control.html">
-  <meta property="og:site_name" content="Tennis Unified Library">
-  <meta property="og:image" content="https://protennis-player.github.io/media/manus/feedforward-feedback-control/fig-01.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Feedforward &amp; Feedback Control Systems in Tennis Biomechanics — Tennis Unified Library">
-  <meta name="twitter:description" content="How the Central Nervous System blends predictive feedforward commands with real-time sensorimotor feedback across four hierarchical control layers.">
-  <meta name="twitter:image" content="https://protennis-player.github.io/media/manus/feedforward-feedback-control/fig-01.png">
-</head>
-<body>
-  <header class="site-top"><a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a><nav class="site-nav" aria-label="Sections"><a href="https://protennis-player.github.io/index.html">Home</a><a class="active" href="../index.html#tennis-research">Tennis Research</a><a href="../index.html#stroke-guides">Stroke Guides</a><a href="../blog/index.html">Blog (107)</a><a href="https://rss.com/podcasts/the-power-of-now/" target="_blank" rel="noopener">Podcast</a><a href="https://tenniskb.github.io/" target="_blank" rel="noopener">Tennis Unified Library</a><a href="https://tenniskb.github.io/books/" target="_blank" rel="noopener">Books</a></nav></header>
+  <head>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="canonical" href="https://protennis-player.github.io/research/feedforward-feedback-control.html">
+<style>
+.breadcrumb,.breadcrumb a,.tu-footer,.tu-footer p,.tu-footer a{color:#54656f}
+h1{color:#14201a}
+@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a,.tu-footer,.tu-footer p,.tu-footer a{color:#a7b7c2}h1{color:#edf4f7}}
+</style>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Feedforward &amp; Feedback Control in Tennis — Deep Research</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f7f4;
+        --surface: #ffffff;
+        --surface-2: #eef1ea;
+        --ink: #1c2419;
+        --ink-soft: #45503f;
+        --line: #d5dbcd;
+        --accent: #2e6b34;
+        --accent-ink: #ffffff;
+        --amber: #9a6206;
+        --amber-bg: #faf0da;
+        --red: #9c2b1e;
+        --red-bg: #fbeae6;
+        --green-bg: #e6f0e2;
+        --mono: "IBM Plex Mono", ui-monospace, monospace;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #12160f;
+          --surface: #1b2117;
+          --surface-2: #232b1e;
+          --ink: #eef2e6;
+          --ink-soft: #b9c4ac;
+          --line: #39432f;
+          --accent: #7fc487;
+          --accent-ink: #10160e;
+          --amber: #e8b45a;
+          --amber-bg: #33290f;
+          --red: #f0927f;
+          --red-bg: #38201a;
+          --green-bg: #22331f;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Source Serif 4", Georgia, serif;
+        font-size: 1.06rem;
+        line-height: 1.62;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px 72px; }
+      h1, h2, h3, .sans { font-family: "Archivo", system-ui, sans-serif; }
+      h1 { font-size: clamp(1.9rem, 5.4vw, 3rem); line-height: 1.08; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 14px; }
+      h2 { font-size: clamp(1.35rem, 3.4vw, 1.8rem); font-weight: 700; line-height: 1.2; margin: 0 0 12px; }
+      h3 { font-size: 1.08rem; font-weight: 700; margin: 0 0 6px; }
+      p { margin: 0 0 14px; }
+      a { color: var(--accent); text-underline-offset: 3px; }
+      .kicker {
+        font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.14em;
+        text-transform: uppercase; color: var(--accent); margin: 0 0 10px;
+      }
+      header.hero { padding: 44px 0 8px; }
+      .lede { font-size: 1.18rem; color: var(--ink-soft); max-width: 46em; }
+      .meta-line { font-family: var(--mono); font-size: 0.82rem; color: var(--ink-soft); margin-top: 16px; }
+      section { margin-top: 52px; }
+      .sec-head { border-top: 3px solid var(--accent); padding-top: 18px; margin-bottom: 6px; }
+      .sec-num { font-family: var(--mono); font-size: 0.8rem; color: var(--accent); letter-spacing: 0.12em; }
 
-  <main class="wrap">
-    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Feedforward &amp; Feedback Control Systems in Tennis Biomechanics</div>
+      /* Videos */
+      .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+      @media (max-width: 640px) { .video-grid { grid-template-columns: 1fr; } }
+      figure.vid { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+      figure.vid video { width: 100%; display: block; aspect-ratio: 9 / 16; max-height: 560px; background: #000; object-fit: contain; }
+      figcaption { padding: 12px 14px; font-size: 0.92rem; color: var(--ink-soft); }
+      figcaption strong { color: var(--ink); font-family: "Archivo", sans-serif; font-size: 0.95rem; }
+      .limits {
+        margin-top: 16px; background: var(--amber-bg); border: 1px solid var(--line);
+        border-radius: 10px; padding: 14px 16px; font-size: 0.97rem;
+      }
+      .limits strong { font-family: "Archivo", sans-serif; color: var(--amber); }
 
-    <header class="post-head">
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow">Research Synthesis · Motor Control Theory</div>
-          <h1>Feedforward &amp; Feedback Control Systems in Tennis Biomechanics</h1>
-          <p class="muted">Biomechanics &amp; Motor Control · Synthesized from Manus Research Corpus</p>
+      /* Takeaways */
+      .takeaways { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 12px; }
+      .takeaways li {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 14px 16px 14px 52px; position: relative;
+      }
+      .takeaways .n {
+        position: absolute; left: 14px; top: 13px; font-family: var(--mono);
+        font-weight: 600; color: var(--accent); font-size: 1.05rem;
+      }
+      .takeaways strong { font-family: "Archivo", sans-serif; }
+
+      /* Verdict chips */
+      .chip {
+        display: inline-block; font-family: var(--mono); font-size: 0.72rem; font-weight: 600;
+        letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px;
+        vertical-align: 2px; margin-left: 8px; white-space: nowrap;
+      }
+      .chip.ok { background: var(--green-bg); color: var(--accent); }
+      .chip.mid { background: var(--amber-bg); color: var(--amber); }
+      .chip.no { background: var(--red-bg); color: var(--red); }
+      h3 .chip, h3 .tag { white-space: normal; }
+
+      .claim {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 18px; margin-top: 14px;
+      }
+      .claim .old {
+        font-style: italic; color: var(--ink-soft); border-left: 3px solid var(--line);
+        padding-left: 12px; margin: 0 0 12px;
+      }
+      .claim p:last-child { margin-bottom: 0; }
+      .rewrite {
+        background: var(--surface-2); border-radius: 8px; padding: 12px 14px; margin-top: 12px; font-size: 0.98rem;
+      }
+      .rewrite strong { font-family: "Archivo", sans-serif; font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 4px; }
+
+      /* Tables — stack on phones */
+      .tbl { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.98rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+      .tbl th, .tbl td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      .tbl th { font-family: "Archivo", sans-serif; font-size: 0.82rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-soft); background: var(--surface-2); }
+      .tbl tr:last-child td { border-bottom: none; }
+      .tbl td.num { font-family: var(--mono); font-weight: 600; white-space: nowrap; }
+      @media (max-width: 620px) {
+        .tbl, .tbl tbody, .tbl tr, .tbl td { display: block; width: 100%; }
+        .tbl thead { display: none; }
+        .tbl tr { border-bottom: 2px solid var(--line); padding: 6px 0; }
+        .tbl td { border-bottom: none; padding: 4px 14px; }
+        .tbl td.num { white-space: normal; }
+        .tbl td::before {
+          content: attr(data-l); display: block; font-family: "Archivo", sans-serif;
+          font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft);
+        }
+      }
+      .note { font-size: 0.92rem; color: var(--ink-soft); }
+      .tag { font-family: var(--mono); font-size: 0.74rem; padding: 2px 7px; border-radius: 5px; background: var(--surface-2); color: var(--ink-soft); white-space: nowrap; }
+
+      /* Timeline */
+      .timeline { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+      .tl-row { display: grid; grid-template-columns: 118px 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--line); align-items: baseline; }
+      .tl-row:last-child { border-bottom: none; }
+      .tl-t { font-family: var(--mono); font-weight: 600; color: var(--accent); font-size: 0.98rem; white-space: nowrap; }
+      .tl-row p { margin: 0; font-size: 0.98rem; }
+      @media (max-width: 520px) { .tl-row { grid-template-columns: 92px 1fr; } }
+
+      /* Stat band */
+      .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 16px; }
+      .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+      .stat .big { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 1.55rem; color: var(--accent); line-height: 1.1; }
+      .stat .lbl { font-size: 0.88rem; color: var(--ink-soft); margin-top: 4px; }
+
+      ul.tight { margin: 8px 0 14px; padding-left: 1.25em; }
+      ul.tight li { margin-bottom: 8px; }
+      .drill { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-top: 12px; }
+      .drill p:last-child { margin-bottom: 0; }
+      .dont { border-color: var(--red); }
+      .callout { background: var(--green-bg); border-radius: 10px; padding: 16px 18px; margin-top: 14px; }
+      .callout p:last-child { margin-bottom: 0; }
+      .sources { font-size: 0.94rem; }
+      .sources li { margin-bottom: 9px; overflow-wrap: anywhere; }
+      footer { margin-top: 60px; border-top: 1px solid var(--line); padding-top: 18px; font-size: 0.9rem; color: var(--ink-soft); }
+      .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+      .toc a {
+        font-family: "Archivo", sans-serif; font-size: 0.85rem; font-weight: 600;
+        text-decoration: none; background: var(--surface); border: 1px solid var(--line);
+        color: var(--ink); border-radius: 999px; padding: 8px 14px; min-height: 36px;
+        display: inline-flex; align-items: center;
+      }
+    </style>
+  </head>
+  <body>
+<header class="site-top">
+<a class="site-brand" href="https://tenniskb.github.io/"><img src="../assets/tfl_logo.png" alt="Tennis Unified Library logo"><span>Tennis Unified</span></a>
+<nav class="site-nav" aria-label="Primary">
+<a href="../index.html">Tennis Research</a>
+<a href="index.html" class="active">Research Index</a>
+<a href="../index.html#stroke-guides">Stroke Guides</a>
+<a href="taichi-volley.html">Taichi Volley</a>
+<a href="manus-artifacts.html">Archive</a>
+</nav>
+<div class="site-right">Tennis Unified Library</div>
+</header>
+<nav class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Feedforward &amp; Feedback Control Systems in Tennis Biomechanics</nav>
+    <div class="wrap">
+
+      <header class="hero">
+        <p class="kicker">Deep Research · Motor Control</p>
+        <h1>Feedforward &amp; Feedback Control in Tennis: What Is Actually Measured</h1>
+        <p class="lede">The standard story says elite players predict the ball and pre-program their swings. The measured record says something more interesting: experts mostly <em>wait</em> — they prepare neutrally, split at the opponent's contact, and commit on early ball flight, later and faster than everyone else. This page audits the old claims claim by claim, separates tennis measurements from borrowed laboratory theory, and keeps only what the evidence carries.</p>
+        <p class="meta-line">Evidence verified 28 November 2026 · Population or evidence base labelled with each figure · Club translation for 3.0–5.0 NTRP</p>
+        <nav class="toc" aria-label="Contents">
+          <a href="#video">Video</a>
+          <a href="#takeaways">Takeaways</a>
+          <a href="#audit">Claim audit</a>
+          <a href="#budgets">Time budgets</a>
+          <a href="#timeline">Response timeline</a>
+          <a href="#anticipation">Anticipation</a>
+          <a href="#cues">Cue pickup</a>
+          <a href="#feedback">Feedback limits</a>
+          <a href="#training">Perceptual training</a>
+          <a href="#drills">Drills</a>
+          <a href="#limits">Limits</a>
+          <a href="#sources">Sources</a>
+        </nav>
+      </header>
+
+      <!-- 1. VIDEO FIRST -->
+      <section id="video">
+        <div class="sec-head"><span class="sec-num">01</span><h2>Watch first: reading, waiting, adjusting</h2></div>
+        <p>Carlos Alcaraz vs Frances Tiafoe, Nitto ATP Finals, Turin — the same rally compilation used in the companion <a href="https://protennis-player.github.io/research/alcaraz-pattern-play-research.html">Alcaraz pattern-play research</a>. Watch how rarely Alcaraz commits to a side before Tiafoe's contact, and how much of the work happens in the first step and the spacing steps <em>after</em> it. That is the pattern the measurements below describe.</p>
+        <div class="video-grid">
+          <figure class="vid">
+            <video controls preload="metadata" poster="../media/feedforward-feedback-control-research/contact_sheet.jpg" playsinline src="../media/feedforward-feedback-control-research/pattern_reel.mp4"></video>
+            <figcaption><strong>Full speed — 46 s.</strong> Source: Facebook reel (Baseline Highlights repost of Tennis TV / ATP material), Alcaraz vs Tiafoe, ATP Finals.</figcaption>
+          </figure>
+          <figure class="vid">
+            <video controls preload="metadata" poster="../media/feedforward-feedback-control-research/contact_sheet.jpg" playsinline src="../media/feedforward-feedback-control-research/pattern_slowmotion_0.5x.mp4"></video>
+            <figcaption><strong>0.5× slow motion.</strong> Use it to watch split-step timing against opponent contact and the adjustment steps after the first move.</figcaption>
+          </figure>
         </div>
-        <img class="site-logo" src="../assets/tfl_logo.png" alt="TFL Tennis Future Lab logo">
-      </div>
-    </header>
+        <div class="limits">
+          <strong>What this video cannot show:</strong> it is an edited highlight at broadcast frame rate. Cue-pickup timing, neural delays, and correction latencies <em>cannot</em> be measured from these frames. Treat the reel as a visual anchor only — every motor-control claim on this page comes from the peer-reviewed research cited below, not from frame reading.
+        </div>
+      </section>
 
-    <div class="pdf-bar">
-      <div class="pdf-bar__info"><strong>Full Research Paper (PDF):</strong> Download the complete source report (19.40 MB)</div>
-      <a class="pdf-btn" href="../pdfs/feedforward-feedback-control.pdf" download>Download PDF ↓</a>
+      <!-- 2. TAKEAWAYS -->
+      <section id="takeaways">
+        <div class="sec-head"><span class="sec-num">02</span><h2>Executive takeaways</h2></div>
+        <ol class="takeaways">
+          <li><span class="n">1</span><strong>Elite tennis is mostly reactive, not anticipatory — by design.</strong> Overt anticipatory moves (moving before the opponent's stroke) occurred in only 6.14–13.42% of professional match situations, almost only when the opponent already held a large tactical advantage — and they were <em>less</em> accurate than reacting (Triolet 2013). A 40-year review found no evidence experts move laterally before first-serve contact under match-like conditions (Avilés 2019).</li>
+          <li><span class="n">2</span><strong>"Pure reaction is too slow" is true only at the extremes.</strong> Experts return fast serves by reacting to early flight: lateral trunk onset at 177 ms, return contact at 692 ms, with no directional errors after neutral split-steps (Navia 2022). At club serve speeds, flight times are roughly double tour values and reaction is plainly sufficient for most baseline exchanges.</li>
+          <li><span class="n">3</span><strong>Feedforward in tennis means preparation and priors, not pre-programmed swings.</strong> What is measured: split-step timing scaled to opponent contact, and a covert weight-shift bias toward the probable side before the serve when probabilities are strong (80:20). Pre-programmed muscle synergies, feedback gains, and impedance settings have never been measured in tennis.</li>
+          <li><span class="n">4</span><strong>Feedback corrections are real but narrow.</strong> In laboratory reaching, a visual correction reaches muscle in ~100 ms. Mapped onto tennis flight times, that permits roughly one early adjustment of foot placement or racket orientation on a groundstroke — and little or none on a fast serve or close volley. It cannot re-plan a launched swing.</li>
+          <li><span class="n">5</span><strong>The "four-layer CNS" diagram is not neuroscience.</strong> Cortex–basal-ganglia and cortex–cerebellum <em>loops</em> for sequence learning are recognised; spinal central pattern generators govern rhythmic locomotion, not discrete strokes. The layered stack is a coaching analogy and is labelled as such wherever it appears below.</li>
+          <li><span class="n">6</span><strong>Perceptual training improves anticipation tests; match transfer is thin.</strong> Meta-analysis: large effect on anticipation tests (d = 1.21), field tests d = 0.85 — but outcomes were test scores, not match results (Müller 2024). A 2026 tennis evidence map found only 3 of 24 study units reaching match-linked outcomes, 2 of them exploratory (Zhao &amp; Jiang 2026).</li>
+          <li><span class="n">7</span><strong>The trainable edge is a faster first step, not an earlier guess.</strong> Stronger, stiffer legs let world-class players commit <em>later</em> with equal or better returns (Mecheri 2019). Leg power buys decision time — the opposite of "move earlier."</li>
+        </ol>
+      </section>
+
+      <!-- 3. CLAIM AUDIT -->
+      <section id="audit">
+        <div class="sec-head"><span class="sec-num">03</span><h2>Claim audit: the old page, checked</h2></div>
+        <p>The previous version of this page presented six claims as established motor-control fact. Each is audited below against the primary literature. Verdicts: <span class="tag">Correct</span> = core idea holds, wording misleads · <span class="tag">Part-refuted</span> = part supported, part contradicted · <span class="tag">Refuted</span> = unsupported or contradicted as stated.</p>
+
+        <article class="claim">
+          <h3>(a) Reaction speed <span class="chip mid">Correct — overgeneralised</span></h3>
+          <p class="old">"At tour ball speeds, pure reaction is too slow."</p>
+          <p>True only in bounded cases. Against a 200 km/h serve, under 600 ms is available (cited in Mecheri 2019); flat fast serves allow ~700 ms (cited in Navia 2022). But experts demonstrably <em>do</em> return those serves reactively — trunk onset at 177 ms, return contact at 692 ms, fewer than 5% wrong-foot responses (Mecheri 2019). If pure reaction were simply too slow, those numbers could not exist. At club speeds the claim inverts: preparation and positioning, not reaction, are the limiters.</p>
+          <div class="rewrite"><strong>Replacement wording</strong>Against a fast first serve or a close volley, waiting to <em>start</em> until you have fully read the ball leaves too little time — so players prepare (split-step, ready posture) before contact and commit on early flight. In most baseline rallies, and at club speeds, reacting to early flight is fast enough; guessing early usually costs accuracy.</div>
+        </article>
+
+        <article class="claim">
+          <h3>(b) Feedforward launches, feedback refines <span class="chip mid">Correct — half borrowed theory</span></h3>
+          <p class="old">"Predictive feedforward control launches the swing, while rapid sensorimotor feedback refines balance and contact."</p>
+          <p>The tennis-measured part is the preparation: heel lifts from −253 ms, split-step take-off at +5 ms relative to server contact (Navia 2022), and pre-serve weight-shift priors (Beck XR study). The "predictive command launches the swing, feedback refines it" part is the standard internal-model account of <em>laboratory reaching</em> (Franklin 2016; Berret 2024). No tennis study has measured a feedforward swing command, a feedback gain, or a mid-swing correction. Once launched, the forward swing lasts ~160–170 ms (Carboch 2014) — largely ballistic at these timescales. Ball contact itself lasts milliseconds; feedback cannot "refine contact."</p>
+          <div class="rewrite"><strong>Replacement wording</strong>Players prepare before contact (split-step, posture, weight bias toward likely directions) and launch the stroke on early ball-flight information. Fast sensorimotor loops — measured in laboratory reaching at ~50–100 ms, not yet measured during tennis strokes — likely allow small adjustments to steps and racket angle early in the movement, but there is no time to re-plan a swing that has already started.</div>
+        </article>
+
+        <article class="claim">
+          <h3>(c) Cue pre-programming <span class="chip mid">Part-refuted</span></h3>
+          <p class="old">"Uses early opponent cues (racquet prep, toss, hip turn) to pre-program muscle synergies and posture before the ball crosses the net."</p>
+          <p>The cues are partly real: the ball toss and the arm/racquet region underpin serve-direction judgements (Jackson &amp; Mogan 2007), and experts judge groundstroke direction above chance by −120 ms before contact in video tasks (Rowe 2009). But "hip turn" was <em>not</em> verified as a primary cue — torso information was "somewhat suggestive but not compelling" in masking work. And "pre-program muscle synergies" has never been measured in tennis; synergy language comes from spinal motor-primitive research in animals. The decisive directional commitment happens <em>after</em> contact (177 ms), not before the ball crosses the net.</p>
+          <div class="rewrite"><strong>Replacement wording</strong>Skilled players pick up advance information — most reliably the toss and the server's arm/racquet, plus court position and opponent tendencies — mainly to time their split-step and bias their weight toward the more likely side. They usually do not commit to a direction before contact; the side is selected on early ball flight.</div>
+        </article>
+
+        <article class="claim">
+          <h3>(d) In-flight sensory adjustments <span class="chip no">Refuted as stated</span></h3>
+          <p class="old">"Proprioceptive, visual, and vestibular signals adjust spacing, wrist firmness, and recovery steps during late ball flight."</p>
+          <p>No tennis study located measures proprioceptive, vestibular, or wrist-impedance adjustments during ball flight. Wrist "firmness" maps to impedance/co-contraction theory from a single-joint wrist-pointing task (Berret 2024) — not a volley or groundstroke. "Late ball flight" is also the wrong window: with a ~100 ms visuomotor correction latency plus electromechanical delay, a correction triggered in the last ~150 ms cannot affect contact. The plausible window is early-to-mid flight, and recovery steps happen after contact — a different control problem.</p>
+          <div class="rewrite"><strong>Replacement wording</strong>During early ball flight, vision of the trajectory guides the first step and spacing adjustments. How proprioceptive and vestibular signals contribute during a tennis stroke, and whether players tune wrist stiffness in flight, has not been measured in tennis; those ideas come from general motor-control research.</div>
+        </article>
+
+        <article class="claim">
+          <h3>(e) The four-layer CNS <span class="chip no">Refuted — not a recognised framework</span></h3>
+          <p class="old">"Four-layer CNS architecture: Cortex → Basal Ganglia/Cerebellum → CPGs → Sensors — conscious tactical intent delegates timing and coordination to subcortical circuits, freeing attention for the next ball."</p>
+          <p>No neuroscience source presents this four-layer stack as an architecture for discrete skills. Recognised: parallel cortex–basal-ganglia and cortex–cerebellum <em>loops</em> in motor sequence learning (Hikosaka 2002) — from finger-sequence and imaging work, not tennis. Spinal central pattern generators (CPGs) generate <em>rhythmic</em> patterns — walking, swimming, breathing (Goulding 2009). A forehand is discrete and non-rhythmic; no evidence shows a CPG triggering or timing one. "Freeing attention" is a coaching metaphor about automaticity, not a measurement.</p>
+          <div class="rewrite"><strong>If a hierarchy graphic is used at all</strong>Label it explicitly: "Coaching analogy — not a map of brain structures. Neuroscience describes interacting cortical–basal-ganglia and cortical–cerebellar loops for learned sequences, and spinal pattern generators for rhythmic locomotion such as running; neither has been measured during a tennis stroke."</div>
+        </article>
+
+        <article class="claim">
+          <h3>(f) The old takeaway <span class="chip mid">Correct — causal chain unproven</span></h3>
+          <p class="old">"Train perception and early unit turn together: better feedforward reading reduces late-swing panic and preserves relaxed stroke mechanics."</p>
+          <p>Training perception with early preparation is defensible practice, and "early" preparation is what experts do — timed to opponent contact, not early commitment to a side. But "reduces late-swing panic" and "preserves relaxed stroke mechanics" were never measured as outcomes in any study located. One caution runs the other way: explicit cue instruction was <em>less</em> robust under anxiety than guided discovery in a tennis study (Smeeton 2005).</p>
+          <div class="rewrite"><strong>Replacement wording</strong>Train perception and preparation together: practise reading the opponent and the early flight <em>while</em> splitting and turning on time, in live, representative rallies. Expect better first steps and earlier decisions on test-like tasks; whether that changes match results or stroke relaxation is not yet established — measure it in scored play, not by feel.</div>
+        </article>
+      </section>
+
+      <!-- 4. TIME BUDGETS -->
+      <section id="budgets">
+        <div class="sec-head"><span class="sec-num">04</span><h2>Time budgets: how long do you actually have?</h2></div>
+        <p>Serve delivery times (Kleinöder 2001, via Carboch 2014). Note that delivery-time definitions — to bounce vs to returner contact — vary between sources, which explains part of the spread.</p>
+        <table class="tbl">
+          <thead><tr><th>Serve</th><th>Clay</th><th>Carpet</th><th>Source</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Serve">First serve</td><td class="num" data-l="Clay">913 ms</td><td class="num" data-l="Carpet">720 ms</td><td data-l="Source">Kleinöder 2001 via Carboch 2014 — tour-level serves, by surface</td></tr>
+            <tr><td data-l="Serve">Second serve</td><td class="num" data-l="Clay">1158 ms</td><td class="num" data-l="Carpet">868 ms</td><td data-l="Source">Kleinöder 2001 via Carboch 2014 — tour-level serves, by surface</td></tr>
+            <tr><td data-l="Serve">Flat fast serve, contact → other side</td><td class="num" data-l="Clay">~700 ms</td><td class="num" data-l="Carpet">—</td><td data-l="Source">Vaverka 2003, cited in Navia 2022 — tour-level fast serves</td></tr>
+            <tr><td data-l="Serve">Against a 200 km/h serve</td><td class="num" data-l="Clay">&lt;600 ms</td><td class="num" data-l="Carpet">—</td><td data-l="Source">Abernethy &amp; Wollstein 1989, cited in Mecheri 2019 — tour-speed serves</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Overall delivery range across serve types and surfaces: 0.5–1.2 s (Dunlop 2000, via Carboch 2014). International serve speeds (Pluim 2023 meta-analysis): men first serve 182 km/h, second 149 km/h; women first 156 km/h, second 134 km/h. The timing studies used slower serves by design (means 154–177 km/h), so extrapolating their timings to 210+ km/h serves needs caution.</p>
+
+        <h3 style="margin-top:26px;">Volleys: where reaction really is tight</h3>
+        <p>College players (n = 30, USTA &gt; 2.5) facing balls at 25.05 m/s (~90 km/h) and 17.56 m/s (~63 km/h) showed total reaction times of roughly <strong>195–263 ms</strong> across conditions — premotor time ~151–205 ms, motor time ~40–52 ms (JSSM volley study). At 25 m/s a ball covers 6 m in 240 ms: a close volley can arrive <em>inside</em> the reaction window. That is why net players rely on positioning and a pre-set racket, not a reactive swing.</p>
+
+        <h3 style="margin-top:26px;">Club speeds — vendor data, low certainty</h3>
+        <p>SwingVision session-weighted averages (self-listed NTRP, &gt;250,000 sessions, no per-level sample sizes published — treat as indicative only): first-serve speed 3.0 ≈ 59.5 mph, 3.5 ≈ 62.5, 4.0 ≈ 66.2, 4.5 ≈ 73.6, 5.0 ≈ 74.8 mph; forehands 43.6–48.2 mph across 3.0–5.0. If even approximately right, club first serves arrive with roughly 1.5–2× the flight time of tour first serves. For this page's audience, "pure reaction is too slow" is generally false at the baseline; the binding constraints are split-step timing, first-step speed, and spacing.</p>
+        <div class="callout"><p><strong>One-line answer:</strong> reaction to early flight is sufficient for most baseline tennis at all levels — experts prove it with a 177 ms commitment. It is insufficient when the required movement is large and the flight is short: fast wide first serves, close volleys and smashes, defensive scrambles. Those are exactly the situations where measured anticipation appears — at an accuracy cost.</p></div>
+      </section>
+
+      <!-- 5. TIMELINE -->
+      <section id="timeline">
+        <div class="sec-head"><span class="sec-num">05</span><h2>The measured response timeline</h2></div>
+        <p>What an expert return actually looks like, millisecond by millisecond, relative to server contact (t = 0). Data: Navia 2022 (n = 12, ITN 1–2, 300 Hz, hard court) and Mecheri 2019 (n = 22, world-class). See also the companion <a href="https://protennis-player.github.io/research/split-step-neurology.html">split-step research</a>.</p>
+        <div class="timeline">
+          <div class="tl-row"><span class="tl-t">−253 ms</span><p>Heel lifts begin — the split-step is already being prepared before the serve is hit (Navia).</p></div>
+          <div class="tl-row"><span class="tl-t">−228 ms</span><p>Split-step impulse starts (Navia).</p></div>
+          <div class="tl-row"><span class="tl-t">+5 / +9 ms</span><p>Last foot leaves the ground — take-off essentially <em>at</em> server contact (Navia +5 ms; Mecheri +9 ms). Not before it.</p></div>
+          <div class="tl-row"><span class="tl-t">131 ms</span><p>First foot lands (Navia; second foot 156 ms; Mecheri landing 152 ms). The player lands <em>into</em> early ball-flight information.</p></div>
+          <div class="tl-row"><span class="tl-t">177 ms</span><p>Trunk starts moving toward the ball — the lateral commitment (Navia). Initial racket movement at 187 ms (Mecheri).</p></div>
+          <div class="tl-row"><span class="tl-t">266–311 ms</span><p>Initial foot movement: seniors 266 ms vs juniors 311 ms (Mecheri) — same split timing, juniors more variable.</p></div>
+          <div class="tl-row"><span class="tl-t">692 ms</span><p>Return contact (Navia). Reported mean movement time from trunk onset to contact: 519 ms (a mean of its own measure — event means need not subtract exactly).</p></div>
+        </div>
+        <p class="note" style="margin-top:12px;">Two details matter. Serve <em>speed</em> did not significantly change preparatory timings or trunk onset — corner placement and later trunk onset predicted poorer returns. And players who landed contralateral-foot-first (60% of trials) committed earlier: 170 vs 190 ms trunk onset. The landing is part of the control system, not just a hop.</p>
+      </section>
+
+      <!-- 6. ANTICIPATION -->
+      <section id="anticipation">
+        <div class="sec-head"><span class="sec-num">06</span><h2>Anticipation, done honestly</h2></div>
+        <div class="stats">
+          <div class="stat"><div class="big">6–13%</div><div class="lbl">of pro match situations show overt anticipatory movement (Triolet 2013: 6.14–13.42%)</div></div>
+          <div class="stat"><div class="big">0</div><div class="lbl">evidence of pre-contact lateral moves on first-serve returns in high-representativeness studies (Avilés 2019)</div></div>
+          <div class="stat"><div class="big">12 / 36</div><div class="lbl">wrong-direction moves after directional split-steps — vs 2 / 313 after neutral splits (Navia 2022)</div></div>
+          <div class="stat"><div class="big">−100 ms</div><div class="lbl">covert weight-shift bias already present before the serve under 80:20 priors (Beck XR study)</div></div>
+        </div>
+        <p style="margin-top:18px;"><strong>Triolet 2013</strong> (professional match coding): anticipation appeared almost exclusively in unfavourable situations, and the reaction/anticipation transition sits at 140–160 ms after contact — beyond it, directional accuracy is 100%. Very early responses (&gt;120 ms before contact) regain accuracy, attributed to context-specific information, not ball reading.</p>
+        <p><strong>Avilés 2019</strong> (systematic review, 62 studies): 87% were medium-low representativeness; in the 8 high-representativeness studies there was no evidence of pre-contact lateral movement on first-serve returns. Elite servers can also change direction with very slight kinematic differences — the ecological reason waiting beats guessing.</p>
+        <p><strong>Navia 2022 refines the picture:</strong> directional (pre-contact lateral) split-steps did occur in 10.2% of trials — and they were a bad trade. Wrong-direction movement in 12 of 36 directional cases vs 2 of 313 neutral, with <em>no</em> trunk-onset time benefit (182 vs 176 ms, not significant).</p>
+        <p><strong>Beck et al. (XR study)</strong> shows where anticipation actually lives: with an 80:20 serve-location bias, experienced players (n = 14) showed a covert weight-shift bias toward the probable side already 100 ms before the serve, continuously updated by incoming evidence. Correct-direction rate rose to 79.1% on congruent trials but fell to 36.8% on incongruent ones. Anticipation in experts is a graded postural bias plus priors — not an overt early step. Caveat: XR serve timing is slower than tour serves; do not transfer the absolute times.</p>
+        <div class="callout"><p><strong>Keep three meanings separate:</strong> (1) <em>judgement</em> anticipation — predicting direction in a video task; (2) <em>postural</em> anticipation — weight bias, split timing, priors; (3) <em>overt</em> anticipatory movement — stepping before contact. The evidence is strong for (1) and (2), weak-to-negative for (3) on first serves. Coaching that cites judgement studies as if they measured match movement is mixing categories.</p></div>
+      </section>
+
+      <!-- 7. CUE PICKUP -->
+      <section id="cues">
+        <div class="sec-head"><span class="sec-num">07</span><h2>Cue pickup: what experts actually read</h2></div>
+        <p>These are laboratory <em>judgement</em> results — what players can predict from video or occlusion tasks — not measurements of match movement.</p>
+        <ul class="tight">
+          <li><strong>Serve:</strong> experts judge direction above chance when video stops 42 ms before contact (Jones &amp; Miles 1978), and with only the 0.3 s window immediately before contact (Farrow 2005). Spatial occlusion points to the <strong>ball toss and arm/racquet region</strong> as the carriers of serve-direction judgements; experts are impaired most by arm/racquet removal (Jackson &amp; Mogan 2007).</li>
+          <li><strong>Groundstrokes:</strong> experts judge direction above chance by −120 ms pre-contact, improving at −80 and −40 ms (Rowe 2009). Racquet + forearm relative motion informs stroke <em>type</em> (groundstroke vs lob) more than direction (Shim 2006). Stochastic-masking work finds usable information mainly <em>immediately before contact</em>; the torso contribution was not compelling — which is why "hip turn" does not belong on the established-cue list.</li>
+          <li><strong>In situ:</strong> with shutter goggles on court, experts discriminated lobs and passing shots above chance with vision blocked at contact — but collegiate players did <em>not</em> move before contact against live groundstrokes. Responses were earlier against a live opponent than a cloaked ball machine: advance information speeds <em>synchronisation</em>, not just prediction.</li>
+          <li><strong>Context:</strong> experts exploit situational probabilities — score, court position, opponent tendencies — that novices use less. The flip side: experts are <em>more</em> susceptible to deception in some paradigms. Anticipation cuts both ways.</li>
+        </ul>
+      </section>
+
+      <!-- 8. FEEDBACK -->
+      <section id="feedback">
+        <div class="sec-head"><span class="sec-num">08</span><h2>What feedback can — and cannot — do</h2></div>
+        <p>First, a correction the old page needed: the often-quoted "~50 ms visuomotor delay" is the long-latency <em>conduction</em> delay only. The numbers, with their definitions (general reaching research — not tennis):</p>
+        <table class="tbl">
+          <thead><tr><th>Quantity</th><th>Value</th><th>Definition · Population</th></tr></thead>
+          <tbody>
+            <tr><td data-l="Quantity">Short-latency stretch response</td><td class="num" data-l="Value">~20–50 ms</td><td data-l="Definition">Spinal conduction delay (Crevecoeur &amp; Scott 2014) · laboratory reaching/perturbation participants — not tennis players</td></tr>
+            <tr><td data-l="Quantity">Long-latency response</td><td class="num" data-l="Value">~50–100 ms</td><td data-l="Definition">Transcortical sensorimotor loop (Crevecoeur &amp; Scott 2014) · laboratory participants — not tennis players</td></tr>
+            <tr><td data-l="Quantity">Visual correction → muscle activity</td><td class="num" data-l="Value">~100 ms</td><td data-l="Definition">Target/hand shift to EMG response (Franklin 2016) · laboratory reaching participants — not tennis players</td></tr>
+            <tr><td data-l="Quantity">Initiating a new movement</td><td class="num" data-l="Value">~150 ms</td><td data-l="Definition">Visual signal to muscle activity (Franklin 2016) · laboratory reaching participants — not tennis players</td></tr>
+            <tr><td data-l="Quantity">Recomputing feedback gains</td><td class="num" data-l="Value">~160 ms</td><td data-l="Definition">Task-appropriate component for complex errors (Franklin 2016) · laboratory reaching participants — not tennis players</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:16px;"><strong>What this permits in tennis</strong> (inference from the latencies, labelled as such): on a groundstroke with 600–900 ms of flight — club rallies often longer — one ~100 ms-class correction to step placement or racket angle is temporally plausible <em>early</em> in the movement. On a fast first serve (trunk onset 177 ms + 519 ms movement time), there is essentially no window for a second, feedback-driven re-plan. At the net, the "correction" is a pre-set racket and a short block.</p>
+        <p><strong>What it cannot do:</strong> reverse swing direction, change grip, fix a large spacing error, or change the tactical target after the forward swing has launched (~160 ms duration — shorter than one correction latency).</p>
+        <h3 style="margin-top:22px;">Internal models and impedance: theory, not tennis fact</h3>
+        <p>The leading general theory holds that the nervous system runs internal (forward) models that predict the sensory consequences of a motor command, compensating for delays, and that feedforward commands can set muscle impedance — co-contraction rising with environmental uncertainty, confirmed in a single-joint wrist-pointing task (Berret 2024). Rapid corrections can even incorporate newly learned object dynamics within 105–180 ms in reaching and grasping (Diamond 2015). None of this has been tested in tennis: no study located measured EMG co-contraction, joint impedance, feedback gains, or forward-model prediction errors during a stroke. The Beck XR results are <em>consistent with</em> Bayesian integration of priors and sensory evidence — consistency is not validation. Any sentence of the form "the player pre-sets wrist impedance to…" is speculation and should be read that way.</p>
+        <p><strong>And the neural gap is total:</strong> within this search, no EEG, fNIRS, fMRI, or EMG-gain measurement during an actual tennis stroke exists — only motor <em>imagery</em> of tennis and table-tennis neuroimaging were found. Every brain-level claim about real strokes is, at present, extrapolation.</p>
+      </section>
+
+      <!-- 9. TRAINING -->
+      <section id="training">
+        <div class="sec-head"><span class="sec-num">09</span><h2>Perceptual training: tests improve, matches unproven</h2></div>
+        <div class="stats">
+          <div class="stat"><div class="big">d = 1.21</div><div class="lbl">effect on anticipation tests, 12-study meta-analysis (Müller 2024)</div></div>
+          <div class="stat"><div class="big">d = 0.85</div><div class="lbl">field-test effect — not significantly different from video tests, but still test scores, not match results</div></div>
+          <div class="stat"><div class="big">3 / 24</div><div class="lbl">tennis study units reaching match-linked outcomes (Zhao &amp; Jiang 2026); 2 of the 3 exploratory</div></div>
+          <div class="stat"><div class="big">32 days</div><div class="lbl">implicit video-training gains in juniors had dissipated without practice (Farrow &amp; Abernethy 2002)</div></div>
+        </div>
+        <ul class="tight" style="margin-top:18px;">
+          <li><strong>Near transfer is real.</strong> Representative, perception–action-coupled practice improves anticipation judgements and decision times in field tests. Sequential (rally-context) practice produced faster field decision times than random-order practice (Broadbent 2017, n = 21 intermediates).</li>
+          <li><strong>Far transfer is unproven.</strong> Zhao &amp; Jiang's tennis evidence map (24 units, 766 participants): 7 lab-only, 14 near transfer, 3 match-linked. Features associated with better transfer: representative information, perception–action coupling, variability of opponents and contexts, active feedback, delayed retention tests without feedback.</li>
+          <li><strong>Opponent-specific beats generic.</strong> Only training against the <em>same</em> opponent improved professionals' accuracy (Triolet &amp; Benguigui 2025, n = 39) — narrow, opponent-specific learning.</li>
+          <li><strong>How you teach it matters.</strong> Guided discovery beat explicit cue instruction under anxiety (Smeeton 2005). Long verbal cue lists are fragile exactly when pressure rises.</li>
+          <li><strong>Generic brain training has no supporting evidence</strong> for far transfer to sport performance (Fransen 2024) — strobes, neurofeedback, and executive-function games included.</li>
+          <li><strong>Ball machines change the task.</strong> Against a machine, returners initiated earlier (0.37 vs 0.42 s) with a longer backswing (0.56 vs 0.51 s) than against a real server (Carboch 2014) — disrupted timing, not improved readiness, because there is no advance information to read.</li>
+        </ul>
+      </section>
+
+      <!-- 10. DRILLS -->
+      <section id="drills">
+        <div class="sec-head"><span class="sec-num">10</span><h2>Club-player drills — evidence-labelled</h2></div>
+        <p>Labels: <span class="tag">Tennis-measured</span> direct tennis data · <span class="tag">General</span> motor-control literature · <span class="tag">Coaching inference</span> reasonable but untested in tennis.</p>
+
+        <div class="drill"><h3>1. Split on contact, land into information <span class="tag">Tennis-measured</span></h3>
+        <p>Experts take off at ~0 ms and land 131–156 ms after opponent contact, committing at ~177 ms. Club version: "Hop on their swing, land as they hit, push on what you see." Train the <em>timing</em>, not a guessed direction. Check it: film from behind and compare the opponent-contact frame with your landing frame.</p></div>
+
+        <div class="drill"><h3>2. Bias, don't guess <span class="tag">Tennis-measured</span></h3>
+        <p>Directional pre-contact steps on first serves raised wrong-direction rates from 2/313 to 12/36 with no time benefit (Navia). What experts do instead is a covert lean toward a <em>known</em> tendency (Beck XR). Rule: bias only with a real tendency — chart 20+ serves first — and keep the split itself neutral.</p></div>
+
+        <div class="drill"><h3>3. Call it at the bounce <span class="tag">Tennis-measured cues · drill form is coaching inference</span></h3>
+        <p>Toss and arm/racquet carry serve anticipation (Jackson &amp; Mogan). In return games, the returner calls "wide / T / body" <em>at the bounce</em>, never before contact. This trains early-flight reading without rewarding guessing.</p></div>
+
+        <div class="drill"><h3>4. Perception inside live rallies <span class="tag">Tennis-measured, near transfer</span></h3>
+        <p>Representative practice with varied opponents, real movement responses, and delayed no-feedback tests is the profile associated with transfer (Zhao &amp; Jiang; Broadbent). Prefer guided discovery — "what did you see?" — over long explicit cue lists, especially for juniors under pressure (Smeeton). Mix ball machines with live servers so advance information exists.</p></div>
+
+        <div class="drill"><h3>5. Make the first step fast so you can afford to wait <span class="tag">Tennis-measured</span></h3>
+        <p>Stiffer, more powerful legs predicted <em>later</em> lateral commitment with equal or better returns in world-class players (Mecheri, r² = 0.54). Leg strength and reactivity work buys decision time. This is the opposite of "move earlier."</p></div>
+
+        <div class="drill"><h3>6. Opponent-specific preparation <span class="tag">Tennis-measured, experts</span></h3>
+        <p>Same-opponent video training improved professionals' accuracy where varied-opponent training did not (Triolet 2025). Club version: before a league match, watch 10 minutes of the opponent's serve patterns and chart tendencies — and expect a narrow, opponent-specific benefit.</p></div>
+
+        <h3 style="margin-top:28px;">Do not copy</h3>
+        <div class="drill dont"><h3>Guessing direction early as a default</h3><p>Rare (6–13%), inaccurate, and reserved by pros for desperate defensive situations (Triolet; Avilés; Navia). Teaching juniors to "read and go early" as the norm trains the exact error pros avoid.</p></div>
+        <div class="drill dont"><h3>Over-anticipating against disguise</h3><p>Elite servers change direction with minimal kinematic difference (Avilés), and experts are more deceivable in some paradigms. Against a good disguiser, weight early flight <em>more</em> and priors <em>less</em>.</p></div>
+        <div class="drill dont"><h3>Freezing after the split-step</h3><p>The return is decided by the spacing steps after the first commitment — contralateral landing led to earlier trunk onset (Navia). Drills that only train the split, or only the guess, remove the adjustment phase where club points are actually won and lost. <span class="tag">Coaching inference</span></p></div>
+        <div class="drill dont"><h3>Generic brain/vision training for match transfer</h3><p>No supporting evidence for far transfer of general perceptual/cognitive tools (Fransen 2024). If you use occlusion video, keep it tennis-specific, couple it to a movement response, and test it in scored play.</p></div>
+        <div class="drill dont"><h3>Cueing "pre-program your synergies" or "engage your CPGs"</h3><p>There is no such measured mechanism to cue. Cue observable behaviour instead: split timing, ready posture, first-step direction, spacing.</p></div>
+
+        <p class="note" style="margin-top:16px;"><strong>Juniors note:</strong> almost all timing data come from adult experts. World-class juniors showed the same split timing as seniors but more variable (Mecheri). For juniors, prioritise split-timing consistency and live-reading games over anticipation guessing; implicit and guided approaches retained better under pressure in the studies located.</p>
+      </section>
+
+      <!-- 11. LIMITS -->
+      <section id="limits">
+        <div class="sec-head"><span class="sec-num">11</span><h2>Frame-reading limits</h2></div>
+        <ul class="tight">
+          <li>The videos on this page are an edited highlight at broadcast frame rate. Split-step timing, cue pickup, and correction latencies cannot be extracted from them — slow motion shows <em>sequence</em>, not neural timing.</li>
+          <li>Broadcast angles hide weight shift. The Beck XR finding (covert bias at −100 ms) is precisely the kind of anticipation a camera cannot see; its absence in a clip is not evidence of absence.</li>
+          <li>Highlight selection is biased toward spectacular defence and early-looking moves — the 6–13% situations, not the 87–94% reactive majority. Do not estimate frequencies from highlights.</li>
+          <li>All timing numbers here come from instrumented studies (100–300 Hz motion capture, force data, XR tracking) on named populations. Where a number's population is not stated next to it, it should not be quoted.</li>
+        </ul>
+      </section>
+
+      <!-- 12. COULD NOT VERIFY -->
+      <section id="unverified">
+        <div class="sec-head"><span class="sec-num">12</span><h2>Could not verify</h2></div>
+        <ul class="tight">
+          <li><strong>Baseline-to-baseline groundstroke flight times</strong> at tour or club level from a peer-reviewed source. Coaching estimates (~700 ms for a 60 mph groundstroke; ~200–300 ms at the net) circulate widely but were not verified to peer-reviewed standard, so they are not published here as facts.</li>
+          <li><strong>Any neural measurement during actual tennis strokes</strong> — EEG/fNIRS/fMRI/EMG-derived gains, impedance, or synergies. Searches returned motor imagery of tennis and table-tennis neuroimaging only. This supports "no neural measurement exists" within the searched literature; absence in this search is not proof of absence everywhere.</li>
+          <li><strong>"Hip turn" as an established anticipation cue</strong> — toss and arm/racquet verified; torso information suggestive only.</li>
+          <li><strong>Vestibular/proprioceptive contributions and wrist-stiffness tuning during ball flight</strong> — no tennis measurements located.</li>
+          <li><strong>Club-level (3.0–5.0) split-step timings, trunk-onset times, or anticipation frequencies</strong> — every timing study located used experts, world-class juniors/seniors, collegiate, or national-level players. Club speeds rest on vendor (SwingVision) data with unpublished per-level samples.</li>
+          <li><strong>Whether perception training changes stroke mechanics, relaxation, or match win rates in tennis</strong> — no study located measured those outcomes.</li>
+          <li><strong>Exact effect sizes for some classic trials</strong> (Williams 2002; Smeeton 2005; Broadbent field transfer) beyond direction and significance; Müller 2024's pooled d values were read via the abstract plus secondary summaries.</li>
+        </ul>
+      </section>
+
+      <!-- 13. SOURCES -->
+      <section id="sources">
+        <div class="sec-head"><span class="sec-num">13</span><h2>Sources</h2></div>
+        <h3>Tennis — anticipation, timing, returns</h3>
+        <ul class="sources">
+          <li>Triolet et al. 2013, <em>Journal of Sports Sciences</em> — <a href="https://pubmed.ncbi.nlm.nih.gov/23362917/">pubmed.ncbi.nlm.nih.gov/23362917</a></li>
+          <li>Avilés et al. 2019, <em>Psychology of Sport and Exercise</em> — <a href="http://zenodo.org/records/14650906/files/Avile%CC%81s,%20Navia,%20Ruiz%20&%20Marti%CC%81nez%20de%20Quel%20(2019).pdf?download=1">zenodo.org record 14650906 (PDF)</a></li>
+          <li>Mecheri et al. 2019, <em>Journal of Sports Sciences</em> (accepted manuscript) — <a href="https://pure.port.ac.uk/ws/portalfiles/portal/13666713/Mecheri_et_al._Accepted.pdf">pure.port.ac.uk (PDF)</a></li>
+          <li>Navia et al. 2021/2022, <em>Journal of Sports Sciences</em> (accepted manuscript) — <a href="https://pure.port.ac.uk/ws/portalfiles/portal/42805036/Navia_et_al._2021.pdf">pure.port.ac.uk (PDF)</a></li>
+          <li>Beck, Hossner &amp; Zahno, <em>Experimental Brain Research</em> (XR priors / weight shift) — <a href="https://link.springer.com/article/10.1007/s00221-026-07288-9">link.springer.com/article/10.1007/s00221-026-07288-9</a></li>
+          <li>Carboch et al. 2014, <em>Journal of Sports Science &amp; Medicine</em> (ball machine vs server) — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3990883/">pmc.ncbi.nlm.nih.gov/articles/PMC3990883</a></li>
+          <li>Frontiers in Psychology 2019, information accrual / "bubbles" (groundstrokes) — <a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2019.01969/full">frontiersin.org/articles/10.3389/fpsyg.2019.01969</a></li>
+          <li>Triolet &amp; Benguigui 2025, <em>Frontiers in Psychology</em> (same-opponent training) — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11747770/">pmc.ncbi.nlm.nih.gov/articles/PMC11747770</a></li>
+          <li>Broadbent et al. 2017, <em>PLoS ONE</em> (sequential practice) — <a href="https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0174311">journals.plos.org/plosone</a></li>
+          <li>Jackson &amp; Mogan 2007 (accepted manuscript, spatial occlusion) — <a href="https://81893c10-553f-4bd1-ad17-4f2eb2377097.filesusr.com/ugd/73be6e_b8adaabb874b4f71b3668f0b64b2e654.pdf">filesusr.com (PDF)</a></li>
+          <li>Volley reaction time study, <em>Journal of Sports Science &amp; Medicine</em> — <a href="https://jssm.org/jssm-09-56.xml">jssm.org/jssm-09-56</a></li>
+          <li>Pluim et al. 2023, <em>Sports Medicine</em> (serve speeds meta-analysis) — <a href="https://pubmed.ncbi.nlm.nih.gov/36752978/">pubmed.ncbi.nlm.nih.gov/36752978</a></li>
+        </ul>
+        <h3 style="margin-top:22px;">General motor control / neuroscience</h3>
+        <ul class="sources">
+          <li>Franklin 2016, <em>Motor Control</em> — <a href="https://www.hs.mh.tum.de/fileadmin/w00bbr/nd/pdf/FranklinMC2016.pdf">hs.mh.tum.de (PDF)</a></li>
+          <li>Crevecoeur &amp; Scott 2014, <em>PLoS Computational Biology</em> — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4191878/">pmc.ncbi.nlm.nih.gov/articles/PMC4191878</a></li>
+          <li>Berret et al. 2024, <em>PLoS Computational Biology</em> (co-contraction / impedance) — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11616891/">pmc.ncbi.nlm.nih.gov/articles/PMC11616891</a></li>
+          <li>Goulding 2009, <em>Nature Reviews Neuroscience</em> (locomotor CPGs) — <a href="https://pmc.ncbi.nlm.nih.gov:443/articles/PMC2847453/">pmc.ncbi.nlm.nih.gov/articles/PMC2847453</a></li>
+          <li>Jueptner &amp; Weiller 1998 (basal ganglia vs cerebellum) — <a href="https://pubmed.ncbi.nlm.nih.gov/9712006/">pubmed.ncbi.nlm.nih.gov/9712006</a></li>
+          <li>Hikosaka et al. 2002, <em>Current Opinion in Neurobiology</em> (cortical–subcortical loops) — <a href="https://www.sciencedirect.com/science/article/abs/pii/S0959438802003070">sciencedirect.com</a></li>
+        </ul>
+        <h3 style="margin-top:22px;">Perceptual training / transfer</h3>
+        <ul class="sources">
+          <li>Müller et al. 2024, <em>Sports Medicine</em> (meta-analysis) — <a href="https://pubmed.ncbi.nlm.nih.gov/39102157/">pubmed.ncbi.nlm.nih.gov/39102157</a></li>
+          <li>Zhao &amp; Jiang 2026, <em>Studies in China Sport and Exercise</em> (tennis evidence map) — <a href="https://www.sciscanpub.com/index/journals/ainfo/scse/9740.html">sciscanpub.com/index/journals/ainfo/scse/9740</a></li>
+          <li>Fransen 2024, <em>Sports Medicine</em> (far-transfer critique) — <a href="http://pmc.ncbi.nlm.nih.gov/articles/PMC11560981/">pmc.ncbi.nlm.nih.gov/articles/PMC11560981</a></li>
+          <li>Williams et al. 2002, <em>Journal of Experimental Psychology: Applied</em> — <a href="https://psycnet.apa.org/record/2003-04288-007">psycnet.apa.org/record/2003-04288-007</a></li>
+        </ul>
+        <h3 style="margin-top:22px;">Club-level speeds (vendor — low certainty)</h3>
+        <ul class="sources">
+          <li>SwingVision NTRP ladder — <a href="https://blog.swing.vision/2026/09/01/the-real-data-behind-every-ntrp-level/">blog.swing.vision — the real data behind every NTRP level</a></li>
+        </ul>
+        <p class="note">Related research on this site: <a href="https://protennis-player.github.io/research/alcaraz-pattern-play-research.html">Alcaraz pattern play</a> · <a href="https://protennis-player.github.io/research/split-step-neurology.html">The elite split step</a></p>
+      </section>
+
+      <footer>
+        <p>Deep-research replacement for the previous feedforward/feedback synthesis page. Every number is traced to the sources above with its population; borrowed mechanisms (internal models, impedance, CPGs) are labelled as general theory, not tennis measurement. Evidence verified 28 November 2026.</p>
+      </footer>
+
     </div>
-
-    <article class="research-article">
-      <p class="lead">At tour ball speeds, pure reaction is too slow. The Central Nervous System orchestrates tennis strokes through a composite system: predictive feedforward control launches the swing, while rapid sensorimotor feedback refines balance and contact.</p>
-
-      <h2>1. Feedforward vs. Feedback Control</h2>
-      <div class="phase-grid">
-        <div class="phase-card"><h3>Feedforward (Anticipation &amp; Prediction)</h3><p>Uses early opponent cues (racquet prep, toss, hip turn) to pre-program muscle synergies and posture before the ball crosses the net.</p></div>
-        <div class="phase-card"><h3>Feedback (Real-Time Correction)</h3><p>Proprioceptive, visual, and vestibular signals adjust spacing, wrist firmness, and recovery steps during late ball flight.</p></div>
-      </div>
-      <h2>2. Four-Layer CNS Architecture</h2>
-      <div class="phase-grid">
-        <div class="phase-card"><h3>Cortex → Basal Ganglia/Cerebellum → CPGs → Sensors</h3><p>Conscious tactical intent delegates timing and coordination to subcortical circuits, freeing attention for the next ball.</p></div>
-      </div>
-
-      <h2>Extracted Biomechanical Figures</h2>
-      <div class="figure-grid">
-        <figure class="figure-card"><img src="../media/manus/feedforward-feedback-control/fig-01.png" alt="Feedforward &amp; Feedback Control Systems in Tennis Biomechanics diagram 1" loading="lazy"><figcaption>Figure 1: Extracted biomechanical analysis visual from the Feedforward &amp; Feedback Control Systems in Tennis Biomechanics study.</figcaption></figure>
-        <figure class="figure-card"><img src="../media/manus/feedforward-feedback-control/fig-02.png" alt="Feedforward &amp; Feedback Control Systems in Tennis Biomechanics diagram 2" loading="lazy"><figcaption>Figure 2: Extracted biomechanical analysis visual from the Feedforward &amp; Feedback Control Systems in Tennis Biomechanics study.</figcaption></figure>
-        <figure class="figure-card"><img src="../media/manus/feedforward-feedback-control/fig-03.png" alt="Feedforward &amp; Feedback Control Systems in Tennis Biomechanics diagram 3" loading="lazy"><figcaption>Figure 3: Extracted biomechanical analysis visual from the Feedforward &amp; Feedback Control Systems in Tennis Biomechanics study.</figcaption></figure>
-        <figure class="figure-card"><img src="../media/manus/feedforward-feedback-control/fig-04.png" alt="Feedforward &amp; Feedback Control Systems in Tennis Biomechanics diagram 4" loading="lazy"><figcaption>Figure 4: Extracted biomechanical analysis visual from the Feedforward &amp; Feedback Control Systems in Tennis Biomechanics study.</figcaption></figure>
-      </div>
-
-      <div class="research-callout">
-        <strong>Coaching &amp; Practice Takeaway:</strong> Train perception and early unit turn together: better feedforward reading reduces late-swing panic and preserves relaxed stroke mechanics.
-      </div>
-    </article>
-
-    <aside class="related-links" aria-label="Related research">
-      <strong>Related studies</strong>
-      <a href="split-step-neurology.html">The Elite Split Step →</a>
-      <a href="tiebreak-pressure.html">Tie-Break Pressure Management →</a>
-    </aside>
-
-    <nav class="post-nav" aria-label="Research navigation">
-      <a href="wave-generation-control.html">← Wave Generation &amp; Neurological Control: Yi…</a>
-      <a href="index.html">All Research</a>
-      <a href="momentum-control-theory.html">Momentum &amp; Angular Impulse in Tennis: The … →</a>
-    </nav>
-
-    <footer class="tu-footer">
-      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
-      <div class="tu-footer__meta">Tennis Unified Library · Tennis Future Lab · <a href="index.html">Research Index</a></div>
-    </footer>
-  </main>
+  <nav class="post-nav"><a href="tennis-stances-biomechanics.html">← Biomechanical Analysis of Tennis Stances</a><a href="index.html">All Research</a><a href="momentum-control-theory.html">Momentum &amp; Angular Impulse →</a></nav>
+<footer class="tu-footer">
+<p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
+<p class="meta">Tennis Unified Library · Tennis Future Lab · Research Index</p>
+</footer>
 </body>
 </html>
