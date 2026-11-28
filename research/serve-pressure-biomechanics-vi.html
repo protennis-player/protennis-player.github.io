@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+<link rel="stylesheet" href="../styles.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Cú giao bóng dưới áp lực: Điều gì thay đổi, điều gì nên giữ ổn định</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #fbfbfa;
+        --surface: #ffffff;
+        --surface-2: #f1f3f0;
+        --ink: #182420;
+        --ink-soft: #43524b;
+        --ink-faint: #6b7a72;
+        --line: #dde3dd;
+        --clay: #b04a24;
+        --clay-soft: #f7e8e1;
+        --court: #1d5c43;
+        --court-soft: #e2efe8;
+        --amber: #8a6414;
+        --amber-soft: #f6eed3;
+        --red: #a02c22;
+        --red-soft: #f9e7e4;
+        --radius: 14px;
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1412;
+          --surface: #171e1a;
+          --surface-2: #1e2721;
+          --ink: #e9edea;
+          --ink-soft: #b7c2ba;
+          --ink-faint: #8b9a90;
+          --line: #2c3831;
+          --clay: #e07f52;
+          --clay-soft: #33231c;
+          --court: #6fc79e;
+          --court-soft: #1c2f26;
+          --amber: #e3bc55;
+          --amber-soft: #322b18;
+          --red: #ef9a8f;
+          --red-soft: #35201d;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16.5px;
+        line-height: 1.62;
+      }
+      button, [role="button"], select, summary, a.btn, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px 72px; }
+      h1, h2, h3 { font-family: "Newsreader", Georgia, serif; line-height: 1.15; margin: 0; }
+      h2 { font-size: clamp(1.55rem, 3.4vw, 2.05rem); font-weight: 600; margin-bottom: 10px; }
+      h3 { font-size: 1.22rem; font-weight: 600; }
+      p { margin: 0 0 14px; }
+      section { margin-top: 56px; }
+      .section-intro { color: var(--ink-soft); max-width: 46em; }
+      a { color: var(--court); }
+      .num { font-variant-numeric: tabular-nums; }
+
+      /* ---------- header ---------- */
+      header.hero { padding: 44px 0 8px; }
+      .kicker {
+        font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em;
+        text-transform: uppercase; color: var(--clay); margin-bottom: 14px;
+      }
+      h1 { font-size: clamp(2rem, 5.6vw, 3.1rem); font-weight: 600; max-width: 19em; }
+      .standfirst { font-size: 1.13rem; color: var(--ink-soft); max-width: 44em; margin-top: 16px; }
+      .hero-meta {
+        display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 20px;
+        font-size: 0.9rem; color: var(--ink-faint);
+        border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+        padding: 12px 0;
+      }
+      .hero-meta strong { color: var(--ink-soft); font-weight: 600; }
+      nav.toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+      nav.toc a {
+        display: inline-flex; align-items: center; min-height: 2.25rem;
+        padding: 4px 14px; border: 1px solid var(--line); border-radius: 999px;
+        color: var(--ink-soft); text-decoration: none; font-size: 0.9rem; font-weight: 500;
+        background: var(--surface);
+      }
+      nav.toc a:hover { border-color: var(--court); color: var(--court); }
+
+      /* ---------- evidence labels ---------- */
+      .tag {
+        display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em;
+        text-transform: uppercase; padding: 2px 9px; border-radius: 999px; vertical-align: middle;
+        white-space: nowrap;
+      }
+      .tag-peer { background: var(--court-soft); color: var(--court); }
+      .tag-match { background: var(--clay-soft); color: var(--clay); }
+      .tag-coach { background: var(--amber-soft); color: var(--amber); }
+      .tag-unval { background: var(--red-soft); color: var(--red); }
+      .tag-note { background: var(--surface-2); color: var(--ink-soft); }
+
+      /* ---------- video ---------- */
+      .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 8px; }
+      @media (max-width: 720px) { .video-grid { grid-template-columns: 1fr; } }
+      .video-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+      .video-frame {
+        aspect-ratio: 9 / 16; max-height: 560px; margin: 0 auto;
+        background: #000; border-radius: 10px; overflow: hidden;
+      }
+      .video-frame video { width: 100%; height: 100%; object-fit: contain; display: block; }
+      .video-card h3 { margin: 14px 0 4px; }
+      .video-card p { color: var(--ink-soft); font-size: 0.94rem; margin-bottom: 10px; }
+      .dl-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      a.btn {
+        display: inline-flex; align-items: center; padding: 6px 16px; border-radius: 8px;
+        background: var(--court); color: #10160f; text-decoration: none; font-weight: 600; font-size: 0.92rem;
+      }
+      @media (prefers-color-scheme: dark) { a.btn { color: #0d1512; background: var(--court); } }
+      a.btn-ghost { background: transparent; color: var(--court); border: 1px solid var(--court); }
+      figure.sheet { margin: 22px 0 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+      figure.sheet img { width: 100%; height: auto; display: block; border-radius: 8px; }
+      figcaption { color: var(--ink-soft); font-size: 0.92rem; margin-top: 12px; }
+      .limit-box {
+        margin-top: 22px; border: 1px solid var(--amber); background: var(--amber-soft);
+        border-radius: var(--radius); padding: 18px 20px;
+      }
+      .limit-box h3 { margin-bottom: 8px; }
+      .limit-box ul { margin: 0; padding-left: 20px; }
+      .limit-box li { margin-bottom: 6px; }
+
+      /* ---------- takeaways ---------- */
+      ol.takeaways { list-style: none; margin: 18px 0 0; padding: 0; counter-reset: tk; display: grid; gap: 14px; }
+      ol.takeaways li {
+        counter-increment: tk; background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 18px 20px 8px 64px; position: relative;
+      }
+      ol.takeaways li::before {
+        content: counter(tk); position: absolute; left: 18px; top: 16px;
+        font-family: "Newsreader", Georgia, serif; font-size: 1.7rem; font-weight: 700; color: var(--clay);
+      }
+      ol.takeaways strong.lead { display: block; font-size: 1.04rem; margin-bottom: 4px; }
+      ol.takeaways p { color: var(--ink-soft); font-size: 0.97rem; }
+
+      /* ---------- phase tabs ---------- */
+      .phase-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; }
+      .phase-tabs button {
+        font: inherit; font-weight: 600; font-size: 0.95rem; cursor: pointer;
+        padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line);
+        background: var(--surface); color: var(--ink-soft);
+      }
+      .phase-tabs button[aria-selected="true"] { background: var(--court); border-color: var(--court); color: #10160f; }
+      @media (prefers-color-scheme: dark) { .phase-tabs button[aria-selected="true"] { color: #0d1512; } }
+      .phase-panel {
+        margin-top: 16px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 22px;
+      }
+      .phase-panel h3 { margin-bottom: 6px; }
+      .phase-panel .phase-sub { color: var(--ink-faint); font-size: 0.92rem; margin-bottom: 16px; }
+      .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      @media (max-width: 720px) { .vs-grid { grid-template-columns: 1fr; } }
+      .vs-col { border-radius: 10px; padding: 16px 18px 6px; }
+      .vs-changes { background: var(--red-soft); }
+      .vs-stable { background: var(--court-soft); }
+      .vs-col h4 {
+        margin: 0 0 10px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;
+      }
+      .vs-changes h4 { color: var(--red); }
+      .vs-stable h4 { color: var(--court); }
+      .vs-col ul { margin: 0; padding-left: 18px; }
+      .vs-col li { margin-bottom: 10px; font-size: 0.96rem; }
+      .vs-col .tag { margin-left: 4px; }
+
+      /* ---------- tables & charts ---------- */
+      .table-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin-top: 20px; }
+      .table-card h3 { margin-bottom: 4px; }
+      .table-card .tbl-sub { color: var(--ink-soft); font-size: 0.93rem; margin-bottom: 14px; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+      th, td { text-align: left; padding: 10px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+      thead th { border-top: none; font-size: 0.78rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-faint); }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .chart-wrap { margin-top: 8px; }
+      .chart-wrap svg { width: 100%; height: auto; display: block; }
+      .chart-cap { color: var(--ink-faint); font-size: 0.88rem; margin-top: 8px; }
+      @media (max-width: 640px) {
+        table, thead, tbody, tr, th, td { display: block; }
+        thead { position: absolute; left: -9999px; }
+        tr { border-top: 1px solid var(--line); padding: 8px 0; }
+        tr:first-child { border-top: none; }
+        td { border-top: none; padding: 4px 12px; }
+        td.num { text-align: left; white-space: normal; }
+        td::before {
+          content: attr(data-label); display: block; font-size: 0.72rem; font-weight: 700;
+          letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 2px;
+        }
+        td.rowhead { font-weight: 700; }
+        td.rowhead::before { content: none; }
+      }
+
+      /* ---------- corrections / mechanisms / drills ---------- */
+      .corr-list { display: grid; gap: 14px; margin-top: 18px; }
+      .corr {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px 6px;
+      }
+      .corr .was { color: var(--red); font-weight: 600; }
+      .corr .now { color: var(--court); font-weight: 600; }
+      .mech-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
+      @media (max-width: 860px) { .mech-grid { grid-template-columns: 1fr; } }
+      .mech { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px 8px; }
+      .mech h3 { margin-bottom: 8px; }
+      .mech p { color: var(--ink-soft); font-size: 0.95rem; }
+      .mech .fix { color: var(--ink); }
+      .drill-list { display: grid; gap: 14px; margin-top: 18px; }
+      .drill { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px 8px; }
+      .drill-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline; margin-bottom: 6px; }
+      .drill-head h3 { flex: 1 1 auto; }
+      .drill p { color: var(--ink-soft); font-size: 0.96rem; }
+      .drill p strong { color: var(--ink); }
+      .plain-list { margin: 14px 0 0; padding-left: 22px; }
+      .plain-list li { margin-bottom: 9px; }
+      .sources-list { margin: 14px 0 0; padding-left: 22px; }
+      .sources-list li { margin-bottom: 10px; overflow-wrap: anywhere; }
+      .sources-list .src-note { color: var(--ink-faint); font-size: 0.9rem; }
+      footer.page-foot {
+        margin-top: 64px; border-top: 1px solid var(--line); padding-top: 18px;
+        color: var(--ink-faint); font-size: 0.9rem;
+      }
+    </style>
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  
+  <link rel="canonical" href="https://protennis-player.github.io/research/serve-pressure-biomechanics-vi.html">
+  <link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/serve-pressure-biomechanics.html">
+  <link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/serve-pressure-biomechanics-vi.html">
+  <link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/serve-pressure-biomechanics.html">
+
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1{color:#14201a}}</style>
+</head>
+  <body>
+  <header class="site-top">
+    <a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a>
+    <nav class="site-nav" aria-label="Các mục">
+      <a href="../index-vi.html">Nghiên cứu quần vợt</a>
+      <a class="active" href="index-vi.html">Mục lục nghiên cứu</a>
+      <a href="../index-vi.html#stroke-guides">Hướng dẫn cú đánh</a>
+      <a href="taichi-volley-vi.html">Volley Thái Cực</a>
+      <span class="lang-toggle"><a href="serve-pressure-biomechanics.html">EN</a> | <a href="serve-pressure-biomechanics-vi.html" aria-current="page">VI</a></span>
+          </nav>
+    <div class="site-right">Tennis Unified Library</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index-vi.html">Nghiên cứu quần vợt</a> / <a href="index-vi.html">Mục lục nghiên cứu</a> / Cú giao bóng dưới áp lực: Điều gì thay đổi, điều gì nên giữ ổn định</div>
+  </div>
+
+    <div class="wrap">
+
+      <header class="hero">
+        <div class="kicker">Nghiên cứu chuyên sâu · Cơ sinh học &amp; Tâm lý học cú giao bóng</div>
+        <h1>Cú giao bóng dưới áp lực: Điều gì thay đổi, điều gì nên giữ ổn định</h1>
+        <p class="standfirst">
+          Điều gì thực sự xảy ra với cú giao bóng ở điểm bẻ giao bóng (break point), trong loạt tie-break, ở điểm thắng trận (match point) — đã đối chiếu
+          với tài liệu đã bình duyệt và dữ liệu trận đấu theo từng điểm, với mọi con số đều có nguồn và
+          mọi nhận định huấn luyện đều được gắn nhãn. Phiên bản ngắn: độ chính xác chao đảo, tốc độ thì không, và các tay vợt chuyên nghiệp
+          bảo vệ cú giao bóng hai thay vì rượt đuổi nó.
+        </p>
+        <div class="hero-meta">
+          <span><strong>Đối tượng:</strong> tay vợt câu lạc bộ 3.0–5.0 NTRP, tay vợt trẻ, huấn luyện viên</span>
+          <span><strong>Bằng chứng đã kiểm tra:</strong> 28 Nov 2026</span>
+          <span><strong>Video:</strong> Lorenzo Musetti, Mutua Madrid Open (reel Tennis TV)</span>
+        </div>
+        <nav class="toc" aria-label="Trên trang này">
+          <a href="#watch">Xem cú giao bóng</a>
+          <a href="#takeaways">Điểm rút ra</a>
+          <a href="#phases">Từng giai đoạn</a>
+          <a href="#numbers">Các con số</a>
+          <a href="#corrections">Đính chính</a>
+          <a href="#mechanisms">Vì sao tay vợt đánh hỏng</a>
+          <a href="#drills">Bài tập cho tay vợt câu lạc bộ</a>
+          <a href="#limits">Giới hạn đọc khung hình</a>
+          <a href="#unverified">Chưa thể xác minh</a>
+          <a href="#sources">Nguồn</a>
+        </nav>
+      </header>
+
+      <!-- ================= WATCH ================= -->
+      <section id="watch">
+        <h2>Xem trước: thói quen trước giao bóng của Musetti, không phải bảng tỉ số của anh</h2>
+        <p class="section-intro">
+          Reel Tennis TV này từ Mutua Madrid Open cho thấy Lorenzo Musetti giao bóng trên sân đất nện đỏ — một
+          thói quen trước giao bóng không vội vã, một động tác gọn gàng có thể lặp lại, và bước đi trở lại thong thả, điềm tĩnh giữa các cú giao bóng.
+          Chủ đề trên màn hình của đài truyền hình đúng nghĩa là “AURA”: sự điềm tĩnh. Hãy dùng nó làm điểm neo thị giác cho
+          một thói quen ổn định <em>trông</em> như thế nào. Điều nó không thể làm là chứng minh bất cứ điều gì về áp lực —
+          hãy đọc hộp giới hạn dưới các video trước khi rút ra kết luận.
+        </p>
+
+        <div class="video-grid">
+          <div class="video-card">
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" src="../media/serve-under-pressure-research/serve_reel.mp4"></video>
+            </div>
+            <h3>Reel gốc · 14 s</h3>
+            <p>Điểm nhấn Tennis TV, Mutua Madrid Open. Con số 212&nbsp;km/h trên màn hình là đồ họa của đài truyền hình cho một cú giao bóng, không phải một bộ dữ liệu đã đo.</p>
+            <div class="dl-row">
+              <a class="btn" href="../media/serve-under-pressure-research/serve_reel.mp4" download>Tải bản gốc</a>
+              <a class="btn btn-ghost" href="https://www.facebook.com/reel/1672853001000811/" target="_blank" rel="noopener">Reel nguồn</a>
+            </div>
+          </div>
+          <div class="video-card">
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" src="../media/serve-under-pressure-research/serve_slowmotion.mp4"></video>
+            </div>
+            <h3>Chuyển động chậm · 0.5× · 28 s</h3>
+            <p>Cùng đoạn clip ở tốc độ một nửa. Hãy quan sát tư thế chuẩn bị, nhịp bước đều đặn trở lại vạch giao bóng, và mức độ thay đổi ít ỏi giữa các cú giao bóng.</p>
+            <div class="dl-row">
+              <a class="btn" href="../media/serve-under-pressure-research/serve_slowmotion.mp4" download>Tải bản chuyển động chậm</a>
+            </div>
+          </div>
+        </div>
+
+        <figure class="sheet">
+          <img src="../media/serve-under-pressure-research/contact_sheet.jpg" alt="Bảng khung hình gồm 28 khung từ reel giao bóng của Musetti, cho thấy thói quen trước giao bóng, cú tung bóng, điểm tiếp xúc và thu hồi vị trí trên sân đất nện Madrid" width="900" height="960" />
+          <figcaption>
+            Bảng khung hình — 28 khung ở 2 fps. Quan sát được, không suy diễn: bóng được nảy trên mặt lưới trước khi
+            giao bóng, bước đi đều nhịp tới vạch, vai thả lỏng và cánh tay cầm vợt lỏng lẻo giữa các cú giao bóng,
+            cùng một tư thế chuẩn bị mỗi lần, đáp xuống cân bằng trong vạch cuối sân, và thu hồi vị trí ngay lập tức
+            về tư thế sẵn sàng. Tay vợt được nhận diện từ các khung hình (trang phục ASICS, ống tay trắng ở cánh tay trái,
+            tóc búi); chú thích của reel không nêu tên anh.
+          </figcaption>
+        </figure>
+
+        <div class="limit-box">
+          <h3>Reel này có thể và không thể cho thấy điều gì</h3>
+          <ul>
+            <li><strong>Đây là một đoạn điểm nhấn đã biên tập, không phải một chuỗi áp lực.</strong> Trạng thái tỉ số và tầm quan trọng của các điểm không được hiển thị, vì vậy không điều gì ở đây chứng minh cơ chế của Musetti trụ vững dưới áp lực. Reel chỉ neo chủ đề thói quen-và-sự điềm tĩnh — nó không phải bằng chứng về áp lực.</li>
+            <li><strong>212 km/h là đồ họa phát sóng</strong> cho một cú giao bóng duy nhất, không phải một phép đo độc lập và không phải một bộ dữ liệu.</li>
+            <li><strong>Không có con số chính xác theo khung hình</strong> — không thể suy ra chiều cao tung bóng, góc khớp, hay thời gian từ hình ảnh phát sóng 25 fps.</li>
+            <li>Mọi nhận định về áp lực trên trang này đều đến từ các nghiên cứu và dữ liệu trận đấu dưới đây, không bao giờ từ video này.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= TAKEAWAYS ================= -->
+      <section id="takeaways">
+        <h2>Điểm rút ra chính</h2>
+        <ol class="takeaways">
+          <li>
+            <strong class="lead">Độ chính xác là nạn nhân đáng tin cậy của áp lực. Tốc độ thì không.</strong>
+            <p>Trong phép kiểm tra phòng thí nghiệm sạch nhất, các cú giao bóng của nhóm đối chứng rơi xa mục tiêu hơn khoảng 7&nbsp;cm dưới áp lực (27.10 → 34.39&nbsp;cm). Trong một nghiên cứu lặp lại về giao bóng hai năm 2024, tốc độ bóng và tốc độ vợt <em>tăng</em> dưới áp lực và tổng điểm không giảm. Không có cơ sở đã bình duyệt nào cho “tốc độ giao bóng giảm X km/h ở điểm bẻ giao bóng.” <span class="tag tag-peer">Đã bình duyệt</span></p>
+          </li>
+          <li>
+            <strong class="lead">Các tay vợt chuyên nghiệp lỗi kép ít hơn, không phải nhiều hơn, ở những điểm lớn nhất.</strong>
+            <p>Dữ liệu theo từng điểm từ các giải Grand Slam 2012 cho thấy tỉ lệ lỗi kép, đã điều chỉnh theo chất lượng người giao bóng, thấp hơn trung bình 19.1% ở điểm bẻ giao bóng và thấp hơn 45.2% khi đối mặt điểm thắng set — nhất quán với việc người giao bóng chọn cú giao bóng hai an toàn hơn. <span class="tag tag-match">Dữ liệu trận đấu · chưa bình duyệt</span></p>
+          </li>
+          <li>
+            <strong class="lead">“Đừng lỗi kép” là chỉ dẫn tệ nhất bạn có thể đưa cho một người giao bóng đang lo lắng.</strong>
+            <p>Các tay vợt giàu kinh nghiệm được bảo tránh lưới và vùng ngoài sân đã giao bóng vào đó thường xuyên hơn đáng kể khi lo lắng — 4.46 → 5.37 lỗi trớ trêu trên mỗi 20 cú giao bóng — mà không có sự sụp đổ chung về độ chính xác. Thay vào đó, hãy nêu một mục tiêu tích cực. <span class="tag tag-peer">Đã bình duyệt</span></p>
+          </li>
+          <li>
+            <strong class="lead">Thói quen trước giao bóng giúp ích tính trung bình — nhưng không thói quen cụ thể nào thắng.</strong>
+            <p>Một phân tích tổng hợp gồm 112 kích thước hiệu ứng đã tìm thấy lợi ích từ vừa đến lớn của thói quen trước khi thi đấu dưới áp lực (g&nbsp;=&nbsp;0.70), mà không có ưu thế nào cho thói quen phức tạp so với thói quen đơn giản. Số lần nảy bóng, tỉ lệ thở, và thời lượng Mắt Tĩnh cho cú giao bóng vẫn là những đơn thuốc chưa được kiểm chứng. <span class="tag tag-peer">Đã bình duyệt</span></p>
+          </li>
+          <li>
+            <strong class="lead">Trong quần vợt, lo lắng làm tổn hại độ chính xác qua sự phân tâm — không phải qua kiểm soát vận động có ý thức.</strong>
+            <p>Phép kiểm tra trực tiếp duy nhất trên các tay vợt giao bóng bán chuyên nghiệp đã tìm thấy mối liên hệ lo lắng–độ chính xác được trung gian hoàn toàn bởi sự phân tâm tự báo cáo, không phải tập trung vào kỹ năng. Điều đó bất đồng với lý thuyết tái đầu tư cổ điển, và nó thay đổi điều huấn luyện viên nên gợi ý ở điểm thắng trận. <span class="tag tag-peer">Đã bình duyệt</span></p>
+          </li>
+          <li>
+            <strong class="lead">Một nghiên cứu được trích dẫn rộng rãi về chủ đề này hoàn toàn không nói về áp lực.</strong>
+            <p>Brito et al. (2024) đã so sánh người giao bóng nhanh hơn với chậm hơn bằng cảm biến quán tính. Nghiên cứu không bao giờ thao tác áp lực, vì vậy nó không thể hỗ trợ bất kỳ nhận định nào rằng áp lực thay đổi cơ chế gối, thân người, hay cổ tay. Xem mục đính chính. <span class="tag tag-peer">Đã bình duyệt</span></p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ================= PHASES ================= -->
+      <section id="phases">
+        <h2>Từng giai đoạn: áp lực thay đổi điều gì so với điều gì nên giữ ổn định</h2>
+        <p class="section-intro">
+          Hãy đi qua cú giao bóng trong năm giai đoạn. Cột trái chỉ chứa những gì các nghiên cứu hoặc dữ liệu trận đấu thực sự
+          cho thấy thay đổi dưới áp lực hoặc lo lắng; cột phải chứa những gì bằng chứng nói nên bảo vệ.
+          Ở nơi không tồn tại nghiên cứu áp lực, bảng sẽ nói rõ — một hiệu ứng chưa được đo không phải là một hiệu ứng đã được chứng minh.
+        </p>
+
+        <div class="phase-tabs" role="tablist" aria-label="Các giai đoạn giao bóng">
+          <button role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1" data-phase="1">1 · Thói quen &amp; chuẩn bị</button>
+          <button role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" data-phase="2" tabindex="-1">2 · Tung bóng</button>
+          <button role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" data-phase="3" tabindex="-1">3 · Nạp lực</button>
+          <button role="tab" id="tab-4" aria-selected="false" aria-controls="panel-4" data-phase="4" tabindex="-1">4 · Tăng tốc &amp; tiếp xúc</button>
+          <button role="tab" id="tab-5" aria-selected="false" aria-controls="panel-5" data-phase="5" tabindex="-1">5 · Thu hồi vị trí &amp; điểm tiếp theo</button>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+          <h3>Thói quen &amp; chuẩn bị — 25 giây trước động tác</h3>
+          <p class="phase-sub">Nảy bóng, hơi thở, chọn mục tiêu, tư thế chuẩn bị. Đây là giai đoạn reel của Musetti cho thấy rõ nhất: cùng bước đi, cùng tư thế chuẩn bị, mỗi lần.</p>
+          <div class="vs-grid">
+            <div class="vs-col vs-changes">
+              <h4>Áp lực thay đổi điều gì</h4>
+              <ul>
+                <li>Bản thân lo lắng tăng mạnh và đo được. Trong giao thức áp lực của Beckmann, lo lắng nhận thức tăng gần gấp đôi ở cả hai nhóm (ví dụ nhóm tay trái 7.00 → 11.80 trên WAI-S). <span class="tag tag-peer">Đã bình duyệt</span></li>
+                <li>Sự chú ý bị kéo về phía tỉ số, đối thủ, và hậu quả — ở các tay vợt giao bóng bán chuyên nghiệp, sự phân tâm, không phải việc giám sát cơ chế, là thứ đi cùng độ chính xác tệ hơn. <span class="tag tag-peer">Đã bình duyệt</span></li>
+                <li>Tay vợt bắt đầu nêu tên lỗi cần tránh (“chỉ đừng lỗi kép”) — điều này mồi đúng lỗi đó (xem Giai đoạn 4). <span class="tag tag-peer">Đã bình duyệt</span></li>
+              </ul>
+            </div>
+            <div class="vs-col vs-stable">
+              <h4>Điều gì nên giữ ổn định</h4>
+              <ul>
+                <li>Cùng một chuỗi ngắn, theo cùng thứ tự, mỗi điểm. Thói quen trước khi thi đấu cho thấy lợi ích từ vừa đến lớn dưới áp lực (g = 0.70, 95% CI [0.24, 1.16]); loại thói quen và độ phức tạp không quan trọng. <span class="tag tag-peer">Đã bình duyệt</span></li>
+                <li>Một mục tiêu tích cực, được chọn trước cú tung bóng (“rộng về phía cú trái tay”, “vào người, sâu”). <span class="tag tag-peer">Đã bình duyệt</span></li>
+                <li>Giữ nó trong giới hạn đồng hồ: nam đỉnh cao trung bình 21.6 s giữa các điểm tại US Open 2018 (2,135 điểm) — một trung bình của hệ thống giải cho bối cảnh nhịp độ, không phải một đối chiếu áp lực. <span class="tag tag-note">Bối cảnh</span></li>
+                <li>Khoảng trống trung thực: <em>không có</em> bằng chứng nào về cú giao bóng quần vợt cho thấy áp lực kéo dài hay rút ngắn thói quen tự nhiên của một tay vợt. Bất kỳ ai trích dẫn một con số như vậy đều đang đoán. <span class="tag tag-unval">Chưa được đo</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+          <h3>Tung bóng — giai đoạn nghiên cứu áp lực chưa đo</h3>
+          <p class="phase-sub">Truyền thuyết huấn luyện nói cú tung bóng sụp đổ đầu tiên dưới áp lực. Tài liệu, được kiểm tra cẩn thận, không nói vậy — vì chưa ai thực hiện nghiên cứu đó.</p>
+          <div class="vs-grid">
+            <div class="vs-col vs-changes">
+              <h4>Áp lực thay đổi điều gì</h4>
+              <ul>
+                <li>Không tìm thấy nghiên cứu áp lực trực tiếp nào về tính biến thiên của cú tung bóng. Không có độ lệch chuẩn tung bóng lo lắng-so-với-bình tĩnh nào trong quần vợt để trích dẫn. <span class="tag tag-unval">Chưa được đo</span></li>
+                <li>Chỉ khoa học tung bóng nền (thư giãn): ở 8 tay vợt nữ chuyên nghiệp, chiều cao tiếp xúc là biến tung bóng nhất quán nhất, và tính biến thiên ngang / trước-sau nhỏ hơn ở đỉnh cú tung bóng so với lúc tiếp xúc. <span class="tag tag-peer">Đã bình duyệt</span></li>
+              </ul>
+            </div>
+            <div class="vs-col vs-stable">
+              <h4>Điều gì nên giữ ổn định</h4>
+              <ul>
+                <li>Chiều cao tiếp xúc. Trong nghiên cứu phòng thí nghiệm duy nhất đã đo nó dưới áp lực, chiều cao tiếp xúc giữ ở ~2.46–2.51 m — không đổi. <span class="tag tag-peer">Đã bình duyệt</span></li>
+                <li>Hãy đánh giá cú tung bóng theo việc bạn có thể đánh điểm tiếp xúc bình thường của mình hay không, không phải theo một tiêu chuẩn điểm giống hệt — nghiên cứu nền nói yêu cầu đó quá khắt khe ngay cả với các tay vợt chuyên nghiệp. <span class="tag tag-coach">Đồng thuận huấn luyện</span></li>
+                <li>Hãy luyện cú tung bóng <em>cùng với</em> cú vung vợt, không phải như một nghi thức tách biệt; trong trận đấu, hãy đánh hầu hết các cú tung bóng trừ khi một cú thực sự không thể đánh được. <span class="tag tag-coach">Đồng thuận huấn luyện</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+          <h3>Nạp lực — gối, cuộn người, và những con số không nói về áp lực</h3>
+          <p class="phase-sub">Đây là nơi phiên bản cũ của trang này đã sai: nó dùng một nghiên cứu nhanh-hơn-so-với-chậm-hơn như thể đó là một nghiên cứu áp lực. Việc đính chính quan trọng, vì vậy các con số thật được hiển thị — được gắn nhãn đúng bản chất của chúng.</p>
+          <div class="vs-grid">
+            <div class="vs-col vs-changes">
+              <h4>Áp lực thay đổi điều gì</h4>
+              <ul>
+                <li>Không thể xác minh nghiên cứu quần vợt nào có góc khớp áp lực-so-với-bình tĩnh chính xác (độ gập gối, độ xoay thân người). Động học biên độ giảm dưới áp lực đến từ gạt bóng golf — một chuyển động khác, không phải dữ liệu giao bóng. <span class="tag tag-unval">Chưa được đo</span></li>
+                <li>Điều <em>thực sự</em> phân biệt người giao bóng nhanh hơn với chậm hơn (giao bóng thư giãn, 18 nam thi đấu, cảm biến quán tính Xsens): vận tốc góc dọc của cổ tay 427.0 so với 308.3 °/s và vận tốc góc ngang của lồng ngực 162.4 so với 81.1 °/s, cả hai đều cao hơn ở nhóm nhanh hơn. Người giao bóng chậm hơn cho thấy vận tốc góc hông sau <em>cao hơn</em> — được các tác giả đọc là truyền chuỗi động lực kém hiệu quả hơn. <span class="tag tag-note">Không phải nghiên cứu áp lực</span></li>
+              </ul>
+            </div>
+            <div class="vs-col vs-stable">
+              <h4>Điều gì nên giữ ổn định</h4>
+              <ul>
+                <li>Các tư thế đã nạp lực của bạn từ luyện tập. “Gập gối nhiều hơn / xoay thân người nhiều hơn” chưa được kiểm chứng <em>như một cách sửa chữa áp lực</em> — những góc đó mô tả khác biệt tốc độ giữa các tay vợt, không phải thay đổi trong một tay vợt dưới áp lực. <span class="tag tag-unval">Chưa kiểm chứng như cách sửa áp lực</span></li>
+                <li>Công việc kỹ thuật thuộc về các khối luyện tập. Ở các điểm áp lực, bằng chứng hỗ trợ gợi ý mục tiêu và thói quen, không phải danh sách kiểm tra cơ học. <span class="tag tag-peer">Đã bình duyệt</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden>
+          <h3>Tăng tốc &amp; tiếp xúc — nơi bằng chứng mạnh nhất</h3>
+          <p class="phase-sub">Ba nghiên cứu phòng thí nghiệm đã đo những gì thực sự rời khỏi vợt dưới áp lực. Kết quả của chúng chỉ cùng một hướng: vị trí đặt bóng chịu thiệt, tốc độ thì không.</p>
+          <div class="vs-grid">
+            <div class="vs-col vs-changes">
+              <h4>Áp lực thay đổi điều gì</h4>
+              <ul>
+                <li>Độ chính xác: người giao bóng đối chứng đi từ 27.10 cm đến 34.39 cm khoảng cách trung bình tới mục tiêu — tệ hơn khoảng 7.3 cm (≈27%) — trong khi nhóm bóp tay trái giữ đúng ở 29.74 cm. <span class="tag tag-peer">Đã bình duyệt</span></li>
+                <li>Cụ thể lỗi bị tránh: lỗi trớ trêu (lưới / ngoài sân, các vùng tay vợt được bảo tránh) tăng từ 4.46 đến 5.37 trên mỗi 20 cú giao bóng dưới lo lắng cao; số lần trúng mục tiêu hầu như không đổi (10.34 → 9.90, không có ý nghĩa). <span class="tag tag-peer">Đã bình duyệt</span></li>
+                <li>Sự tự tin giảm cùng lo lắng: trong cùng nghiên cứu, tự tin giảm 7.43 → 4.25 trong khi lo lắng nhận thức tăng 5.00 → 7.87. <span class="tag tag-peer">Đã bình duyệt</span></li>
+              </ul>
+            </div>
+            <div class="vs-col vs-stable">
+              <h4>Điều gì nên giữ ổn định</h4>
+              <ul>
+                <li>Tốc độ bóng: trong nghiên cứu giao bóng hai năm 2024 nó <em>tăng</em> dưới áp lực, ~112 → ~116 km/h ở cả hai nhóm (F = 33.49, p &lt; .001). Tốc độ vợt cũng tăng (F = 6.76, p = .013). Tổng điểm không thay đổi. <span class="tag tag-peer">Đã bình duyệt</span></li>
+                <li>Tính biến thiên điểm rơi: không đổi dưới áp lực (tính biến thiên điểm rơi của bóng ~1.05–1.17 m, tất cả đều không có ý nghĩa). <span class="tag tag-peer">Đã bình duyệt</span></li>
+                <li>Ở nơi tốc độ thực sự giảm, nguyên nhân trong tài liệu là mệt mỏi, không phải căng thẳng: 141.7 → 134.9 km/h qua một trận mô phỏng kéo dài; tại Wimbledon, tốc độ giao bóng một set 1 so với set 5 là 177.0 so với 176.1 km/h — không giảm có ý nghĩa. <span class="tag tag-peer">Đã bình duyệt</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-5" aria-labelledby="tab-5" hidden>
+          <h3>Thu hồi vị trí &amp; điểm tiếp theo — các tay vợt chuyên nghiệp thực sự làm khác điều gì</h3>
+          <p class="phase-sub">Hành vi áp lực rõ ràng nhất trong các trận đấu thật hoàn toàn không mang tính cơ học. Đó là một quyết định lựa chọn, được đưa ra giữa các điểm: chấp nhận bao nhiêu rủi ro với cú giao bóng hai.</p>
+          <div class="vs-grid">
+            <div class="vs-col vs-changes">
+              <h4>Áp lực thay đổi điều gì</h4>
+              <ul>
+                <li>Lựa chọn rủi ro giao bóng hai. Tỉ lệ lỗi kép đã điều chỉnh giảm khi các điểm trở nên lớn hơn: −19.1% ở điểm bẻ giao bóng, −22.2% ở điểm thắng set cho người giao bóng, −45.2% khi đối mặt điểm thắng set (dữ liệu theo từng điểm Grand Slam 2012). Cách diễn giải của nhà phân tích — người giao bóng đánh cú giao bóng hai bảo thủ hơn — phù hợp với sự suy giảm yếu của điểm thắng bằng giao bóng hai khi tính biến động tăng (r = −0.282). <span class="tag tag-match">Dữ liệu trận đấu · chưa bình duyệt</span></li>
+                <li>Ở cấp độ game, nam thi đấu kém hơn trong các game mức cược cao so với mức cược thấp qua các giải Grand Slam 2010 (set đầu tiên; 4,153 game của nam); sự suy giảm của nữ hỗn hợp và khoảng một nửa. Điều đó pha trộn giao bóng, đỡ giao bóng và đường bóng — nó không phải một thống kê giao bóng. <span class="tag tag-peer">Đã bình duyệt</span></li>
+              </ul>
+            </div>
+            <div class="vs-col vs-stable">
+              <h4>Điều gì nên giữ ổn định</h4>
+              <ul>
+                <li>Thói quen khởi động lại giống hệt sau một lỗi giao bóng, một lỗi kép, hay một cú giao bóng ăn điểm trực tiếp. Tính nhất quán của thói quen — không phải nội dung thói quen — là thành phần được hỗ trợ. <span class="tag tag-peer">Đã bình duyệt</span></li>
+                <li>Một từ gợi ý, được luyện trong tập luyện. Tự thoại chỉ dẫn thắng tự thoại động viên cho các nhiệm vụ vận động tinh (kích thước hiệu ứng phân tích tổng hợp 0.48 qua 32 nghiên cứu) — nhưng hãy giữ nó ở một gợi ý. <span class="tag tag-peer">Đã bình duyệt · liên môn thể thao</span></li>
+                <li>Bản dịch ở cấp câu lạc bộ của dữ liệu chuyên nghiệp: khi bị dẫn điểm bẻ giao bóng, hãy thêm biên an toàn (độ xoáy, kích thước mục tiêu) cho cú giao bóng hai thay vì rượt đuổi tốc độ giao bóng một. <span class="tag tag-match">Dữ liệu trận đấu</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= NUMBERS ================= -->
+      <section id="numbers">
+        <h2>Các con số, cùng nguồn của chúng</h2>
+        <p class="section-intro">
+          Mọi con số dưới đây đã được đối chiếu với ấn phẩm gốc hoặc bộ dữ liệu vào ngày 28 Nov 2026.
+          Các quần thể được nêu rõ vì một kết quả ở tay vợt trẻ đỉnh cao không tự động là một kết quả ở người lớn câu lạc bộ.
+        </p>
+
+        <div class="table-card">
+          <h3>Độ chính xác giao bóng dưới áp lực — và động tác bóp tay trái</h3>
+          <p class="tbl-sub">Beckmann, Fimpel &amp; Wergin (2021), <em>PLoS ONE</em>. N = 20 nam trẻ thuận tay phải có kỹ năng cao, 17–18 tuổi, chia thành hai nhóm 10. Tám cú giao bóng vào một mục tiêu tại chữ T, trước và dưới một giao thức áp lực (thi đấu đồng đội, công bố khoảng cách, giải thưởng, 28 khán giả, máy quay). Khoảng cách tuyệt đối trung bình từ mục tiêu tới dấu bóng, chỉ các cú giao bóng hợp lệ. Trước mỗi cú giao bóng áp lực, nhóm tay trái bóp động một quả bóng quần vợt bằng tay trái trong 10–15 s; nhóm đối chứng bóp cán vợt bằng tay phải. <span class="tag tag-peer">Đã bình duyệt · đã xác minh toàn văn</span></p>
+          <div class="chart-wrap">
+            <svg viewBox="0 0 640 300" role="img" aria-label="Biểu đồ cột: độ chính xác của nhóm bóp tay trái không đổi ở 29.74 centimet trước và dưới áp lực; nhóm đối chứng tay phải tệ hơn từ 27.10 đến 34.39 centimet.">
+              <line x1="70" y1="252" x2="610" y2="252" stroke="var(--line)" stroke-width="1.5"/>
+              <!-- scale: 40cm -> 200px, baseline y=252, 5px per cm -->
+              <rect x="120" y="103.3" width="70" height="148.7" fill="var(--court)" opacity="0.45"/>
+              <rect x="205" y="103.3" width="70" height="148.7" fill="var(--court)"/>
+              <rect x="370" y="116.5" width="70" height="135.5" fill="var(--clay)" opacity="0.45"/>
+              <rect x="455" y="80.05" width="70" height="171.95" fill="var(--clay)"/>
+              <text x="155" y="92" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">29.74</text>
+              <text x="240" y="92" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">29.74</text>
+              <text x="405" y="105" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">27.10</text>
+              <text x="490" y="69" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">34.39</text>
+              <text x="155" y="272" text-anchor="middle" font-size="13" fill="var(--ink-soft)">Không áp lực</text>
+              <text x="240" y="272" text-anchor="middle" font-size="13" fill="var(--ink-soft)">Áp lực</text>
+              <text x="405" y="272" text-anchor="middle" font-size="13" fill="var(--ink-soft)">Không áp lực</text>
+              <text x="490" y="272" text-anchor="middle" font-size="13" fill="var(--ink-soft)">Áp lực</text>
+              <text x="197" y="294" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">Bóp tay trái (n = 10)</text>
+              <text x="447" y="294" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">Đối chứng tay phải (n = 10)</text>
+              <text x="70" y="30" font-size="13" fill="var(--ink-faint)">Khoảng cách trung bình tới mục tiêu (cm)</text>
+            </svg>
+          </div>
+          <p class="chart-cap">Thấp hơn là chính xác hơn. Tương tác Nhóm × Giai đoạn F(1,18) = 11.88, p = .003, ηp² = .40. Giới hạn: mẫu nhỏ, chỉ tay vợt trẻ, chỉ giao bóng giữa sân, loại trừ lỗi giao bóng — vì vậy nghiên cứu này không nói gì về tỉ lệ giao bóng một hay lỗi kép. Một nỗ lực lặp lại năm 2024 về giao bóng hai (Mizuno &amp; Masaki, n = 40 tay vợt đại học, bóp xốp 20 s) đã tìm thấy không nhóm nào suy giảm — nghẹt thở thi đấu không được gây ra — mặc dù nhóm bóp đã tăng số lần trúng điểm tối đa (0.60 → 1.25, p = .021).</p>
+        </div>
+
+        <div class="table-card">
+          <h3>Các nghiên cứu phòng thí nghiệm đã đo điều gì</h3>
+          <p class="tbl-sub">Ba thí nghiệm áp lực đã bình duyệt về cú giao bóng, đặt cạnh nhau. Hãy lưu ý “áp lực” của mỗi giao thức thực sự là gì — không giao thức nào là một trận đấu thật. <span class="tag tag-peer">Đã bình duyệt</span></p>
+          <table>
+            <thead>
+              <tr><th>Nghiên cứu &amp; mẫu</th><th>Giao thức áp lực</th><th>Kết quả chính</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="rowhead">Beckmann et al. (2021) — 20 nam trẻ đỉnh cao, 17–18</td>
+                <td data-label="Giao thức">Thi đấu đồng đội, công bố điểm số, giải thưởng, 28 khán giả, máy quay</td>
+                <td data-label="Kết quả">Độ chính xác: nhóm bóp ổn định 29.74 → 29.74 cm; đối chứng 27.10 → 34.39 cm</td>
+              </tr>
+              <tr>
+                <td class="rowhead">Gorgulu (2019) — 32 tay vợt giàu kinh nghiệm (20 nam, 12 nữ; ~8.4 năm kinh nghiệm)</td>
+                <td data-label="Giao thức">Định khung thi đấu, giải thưởng vợt (~$150), nhấn mạnh đánh giá qua video</td>
+                <td data-label="Kết quả">Lỗi trớ trêu 4.46 → 5.37 trên mỗi 20 cú giao bóng (p &lt; .001); số lần trúng mục tiêu 10.34 → 9.90 (ns)</td>
+              </tr>
+              <tr>
+                <td class="rowhead">Mizuno &amp; Masaki (2024) — 40 tay vợt đại học có kỹ năng, giao bóng hai</td>
+                <td data-label="Giao thức">Mất tiền (lên tới ¥3,000), huấn luyện viên đánh giá, kết quả công bố cho câu lạc bộ</td>
+                <td data-label="Kết quả">Tốc độ bóng tăng ~112 → ~116 km/h ở cả hai nhóm; điểm số không đổi; lo lắng nhận thức không tăng (p = .120) — các tác giả nêu việc gây nghẹt thở thi đấu đã thất bại</td>
+              </tr>
+              <tr>
+                <td class="rowhead">Englert &amp; Oudejans (2014) — giao bóng hai bán chuyên nghiệp (lo lắng n = 25, trung lập n = 28)</td>
+                <td data-label="Giao thức">Điều kiện lo lắng so với trung lập giữa các đối tượng</td>
+                <td data-label="Kết quả">Lo lắng liên quan tiêu cực tới độ chính xác; mối quan hệ được trung gian hoàn toàn bởi sự phân tâm, không phải tập trung vào kỹ năng</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-card">
+          <h3>Lỗi kép theo tỉ số — những điểm lớn nhất là an toàn nhất</h3>
+          <p class="tbl-sub">Phân tích theo từng điểm của Tennis Abstract về các vòng chính Grand Slam 2012 (Sackmann, 2013). Tỉ lệ được điều chỉnh theo tỉ lệ lỗi kép kỳ vọng theo mùa của mỗi người giao bóng, vì vậy +/− là tương đối so với trung bình của chính tay vợt đó. Tỉ lệ thô kể cùng một câu chuyện: 3.0% số điểm ở chín tỉ số ít biến động nhất so với 2.7% ở chín tỉ số biến động nhất. <span class="tag tag-match">Dữ liệu trận đấu · chưa bình duyệt, bộ dữ liệu minh bạch</span></p>
+          <div class="chart-wrap">
+            <svg viewBox="0 0 640 330" role="img" aria-label="Biểu đồ cột phân kỳ của tỉ lệ lỗi kép đã điều chỉnh theo tỉ số: 30-0 cộng 26.7 phần trăm; điểm bẻ giao bóng trừ 19.1 phần trăm; điểm thắng set cho người giao bóng trừ 22.2 phần trăm; 30-40 trừ 28.6 phần trăm; đối mặt điểm thắng set trừ 45.2 phần trăm.">
+              <line x1="350" y1="16" x2="350" y2="300" stroke="var(--ink-faint)" stroke-width="1.5"/>
+              <!-- scale: 5.2 px per percent; zero at x=350 -->
+              <rect x="350" y="30" width="138.84" height="34" fill="var(--clay)"/>
+              <rect x="250.68" y="84" width="99.32" height="34" fill="var(--court)"/>
+              <rect x="234.56" y="138" width="115.44" height="34" fill="var(--court)"/>
+              <rect x="201.28" y="192" width="148.72" height="34" fill="var(--court)"/>
+              <rect x="114.96" y="246" width="235.04" height="34" fill="var(--court)"/>
+              <text x="496" y="52" font-size="15" font-weight="700" fill="var(--ink)">+26.7%</text>
+              <text x="243" y="106" text-anchor="end" font-size="15" font-weight="700" fill="var(--ink)">−19.1%</text>
+              <text x="227" y="160" text-anchor="end" font-size="15" font-weight="700" fill="var(--ink)">−22.2%</text>
+              <text x="194" y="214" text-anchor="end" font-size="15" font-weight="700" fill="var(--ink)">−28.6%</text>
+              <text x="108" y="268" text-anchor="end" font-size="15" font-weight="700" fill="var(--ink)">−45.2%</text>
+              <text x="350" y="52" dx="-8" text-anchor="end" font-size="13.5" fill="var(--ink)">30–0 (người giao bóng đang thong thả)</text>
+              <text x="350" y="106" dx="8" font-size="13.5" fill="var(--ink)">Điểm bẻ giao bóng</text>
+              <text x="350" y="160" dx="8" font-size="13.5" fill="var(--ink)">Điểm thắng set (người giao bóng)</text>
+              <text x="350" y="214" dx="8" font-size="13.5" fill="var(--ink)">30–40</text>
+              <text x="350" y="268" dx="8" font-size="13.5" fill="var(--ink)">Đối mặt điểm thắng set</text>
+              <text x="350" y="322" text-anchor="middle" font-size="13" fill="var(--ink-faint)">Tỉ lệ lỗi kép đã điều chỉnh so với trung bình của chính người giao bóng</text>
+            </svg>
+          </div>
+          <p class="chart-cap">Cũng từ cùng bộ dữ liệu: điểm thắng trận 4 lỗi kép trong 296 điểm (1.4%); đối mặt điểm thắng trận 4 trong 191 (2.2%). Tỉ lệ lỗi kép thô theo tỉ số: 40–0 = 3.0%, 30–0 = 4.2%, ad-out = 2.8%. Cách đọc “giao bóng hai an toàn hơn” là cách diễn giải của nhà phân tích, được hỗ trợ bởi sự suy giảm yếu của điểm thắng bằng giao bóng hai khi tính biến động tăng (r = −0.282) — một cơ chế khả thi, không phải một cơ chế đã được chứng minh.</p>
+        </div>
+
+        <div class="table-card">
+          <h3>Người giao bóng nhanh hơn so với chậm hơn — tương quan tốc độ, không phải hiệu ứng áp lực</h3>
+          <p class="tbl-sub">Brito et al. (2024), <em>Bioengineering</em>. N = 18 tay vợt nam thi đấu (17.8 ± 2.6 năm), hệ thống Xsens với 17 đơn vị quán tính ở 100 Hz, sân cỏ ngoài trời. Chia tại tốc độ giao bóng trung bình của mẫu 139.4 ± 15.7 km/h: Nhóm A (nhanh hơn) 155.0 ± 9.4 km/h, Nhóm B (chậm hơn) 129.5 ± 10.6 km/h. Các giá trị dưới đây là cực đại giai đoạn lên vợt đã xác minh từ bảng. <span class="tag tag-note">Không phải nghiên cứu áp lực</span></p>
+          <table>
+            <thead>
+              <tr><th>Biến số</th><th class="num">Nhanh hơn (A)</th><th class="num">Chậm hơn (B)</th><th>Cách đọc</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="rowhead">Vận tốc góc dọc của cổ tay</td>
+                <td class="num" data-label="Nhanh hơn (A)">427.0 ± 99.8 °/s</td>
+                <td class="num" data-label="Chậm hơn (B)">308.3 ± 111.7 °/s</td>
+                <td data-label="Cách đọc">Người giao bóng nhanh hơn cao hơn (p = .03, d = 1.05)</td>
+              </tr>
+              <tr>
+                <td class="rowhead">Vận tốc góc ngang của lồng ngực</td>
+                <td class="num" data-label="Nhanh hơn (A)">162.4 ± 81.7 °/s</td>
+                <td class="num" data-label="Chậm hơn (B)">81.1 ± 49.7 °/s</td>
+                <td data-label="Cách đọc">Người giao bóng nhanh hơn cao hơn (p = .01, d = 1.27)</td>
+              </tr>
+              <tr>
+                <td class="rowhead">Vận tốc góc dọc của hông sau</td>
+                <td class="num" data-label="Nhanh hơn (A)">193.5 ± 43.8 °/s</td>
+                <td class="num" data-label="Chậm hơn (B)">240.8 ± 99.8 °/s</td>
+                <td data-label="Cách đọc">Người giao bóng chậm hơn cao hơn — các tác giả đọc điều này là truyền chuỗi động lực kém hiệu quả hơn</td>
+              </tr>
+              <tr>
+                <td class="rowhead">Vận tốc góc ngang của hông sau</td>
+                <td class="num" data-label="Nhanh hơn (A)">205.4 ± 9.7 °/s</td>
+                <td class="num" data-label="Chậm hơn (B)">227.8 ± 77.0 °/s</td>
+                <td data-label="Cách đọc">Người giao bóng chậm hơn cao hơn</td>
+              </tr>
+              <tr>
+                <td class="rowhead">Độ gập gối sau lúc tiếp xúc</td>
+                <td class="num" data-label="Nhanh hơn (A)">—</td>
+                <td class="num" data-label="Chậm hơn (B)">Cao hơn ở B</td>
+                <td data-label="Cách đọc">Khác biệt nhóm p = .04, d = 1.04; chiều cao khối tâm cuối giai đoạn lên vợt cao hơn ở A (p = .04, d = −0.89)</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="chart-cap">Điều này hỗ trợ: trong số tay vợt trẻ thi đấu và người trẻ trưởng thành, tốc độ giao bóng cao hơn liên quan tới vận tốc góc cổ tay và lồng ngực cao hơn và các góc hông/gối khác nhau lúc tiếp xúc. Điều nó không thể hỗ trợ: bất kỳ nhận định nào rằng áp lực <em>gây ra</em> những góc hay vận tốc đó thay đổi. Thận trọng: tóm tắt của bài báo sao chép một số giá trị qua các biến số; các con số trên đến từ các bảng của nó.</p>
+        </div>
+
+        <div class="table-card">
+          <h3>Thói quen, tập trung, hơi thở, ánh nhìn — bằng chứng can thiệp</h3>
+          <p class="tbl-sub">Kích thước hiệu ứng tổng hợp, cùng các cảnh báo phạm vi quyết định mỗi hiệu ứng đi xa tới đâu tới một cú giao bóng câu lạc bộ. <span class="tag tag-peer">Đã bình duyệt</span></p>
+          <table>
+            <thead>
+              <tr><th>Can thiệp</th><th>Hiệu ứng</th><th>Cảnh báo phạm vi</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="rowhead">Thói quen trước khi thi đấu (phân tích tổng hợp, 112 kích thước hiệu ứng, 61 mẫu, 15 môn thể thao)</td>
+                <td data-label="Hiệu ứng">Dưới áp lực g = 0.70 [0.24, 1.16]; áp lực thấp g = 0.64; thay đổi trước–sau 0.31 [0.18, 0.44]</td>
+                <td data-label="Phạm vi">Không có ưu thế theo loại thói quen, tuổi, giới tính, hay kỹ năng. Tập con áp lực phần lớn dựa trên áp lực phòng thí nghiệm; khoảng tin cậy rộng = thiếu chính xác.</td>
+              </tr>
+              <tr>
+                <td class="rowhead">Tự thoại chỉ dẫn (phân tích tổng hợp, 32 nghiên cứu, 62 kích thước hiệu ứng)</td>
+                <td data-label="Hiệu ứng">Kích thước hiệu ứng tổng thể 0.48; chỉ dẫn &gt; động viên cho các nhiệm vụ vận động tinh</td>
+                <td data-label="Phạm vi">Liên môn thể thao, không đặc thù cho giao bóng-dưới-áp-lực. Hỗ trợ một từ gợi ý ngắn, không phải một danh sách kiểm tra.</td>
+              </tr>
+              <tr>
+                <td class="rowhead">Mắt Tĩnh (phân tích tổng hợp, Lebeau et al. 2016)</td>
+                <td data-label="Hiệu ứng">Chuyên gia so với người mới d = 1.04; lượt thử thành công so với không thành công d = 0.58; các nghiên cứu luyện tập: thời lượng Mắt Tĩnh d = 1.53, hiệu suất d = 0.84</td>
+                <td data-label="Phạm vi">Bị chi phối bởi các nhiệm vụ ngắm (gạt bóng golf, bắn súng, ném phạt). Bằng chứng Mắt Tĩnh trong quần vợt mạnh nhất cho đỡ giao bóng và cú volley, không phải cú giao bóng. “100 ms” thường được trích dẫn là một tiêu chí mã hóa cố định tối thiểu, không phải một mục tiêu.</td>
+              </tr>
+              <tr>
+                <td class="rowhead">Tập trung bên ngoài so với bên trong (Wulf et al. 2002)</td>
+                <td data-label="Hiệu ứng">Phản hồi tập trung bên ngoài thắng tập trung bên trong về độ chính xác trong luyện tập và duy trì, ở cả hai cấp độ chuyên môn (N = 48)</td>
+                <td data-label="Phạm vi">Đây là các tay vợt <em>bóng chuyền</em> đánh giao bóng “quần vợt” của bóng chuyền — thường bị trích dẫn sai thành bằng chứng quần vợt. Nhất quán về hướng với công việc hình dung trong quần vợt, nhưng hãy gắn nhãn việc chuyển giao.</td>
+              </tr>
+              <tr>
+                <td class="rowhead">Thở cơ hoành (Moffat &amp; McCarthy 2023)</td>
+                <td data-label="Hiệu ứng">Tỉ lệ giao bóng một % 55.22 ± 4.12 → 59.13 ± 3.40 (+3.91 điểm), F(2,44) = 13.61, p &lt; .001</td>
+                <td data-label="Phạm vi">Thiết kế trường hợp đơn lẻ, n = 4 tay vợt trẻ cấp hạt (tuổi trung bình 14.9), không có đối chứng song song. Đầy hứa hẹn, chưa được chứng minh cho người lớn câu lạc bộ.</td>
+              </tr>
+              <tr>
+                <td class="rowhead">Hình dung vận động + hơi thở (2025)</td>
+                <td data-label="Hiệu ứng">Hình dung đơn thuần cải thiện độ chính xác/thành công; hơi thở (hít vào khi tung bóng, thở ra mạnh khi đánh) tăng tốc độ; điều kiện kết hợp tốt nhất tổng thể</td>
+                <td data-label="Phạm vi">N = 20 nam có kỹ năng, không ngẫu nhiên hóa, <em>không thao tác áp lực</em>. Các tỉ lệ thở cụ thể (4-vào/6-ra, thở hộp) vẫn chưa được kiểm tra trong các thử nghiệm giao bóng.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= CORRECTIONS ================= -->
+      <section id="corrections">
+        <h2>Đính chính cho phiên bản trước của trang này</h2>
+        <p class="section-intro">
+          Trang trước đó có một khung hợp lý — đúng ba nghiên cứu — nhưng không có con số và hai
+          nhận định bằng chứng không hỗ trợ. Nghiên cứu chuyên sâu đã xác minh mỗi trích dẫn với ấn phẩm gốc.
+          Đây là điều đã thay đổi, và vì sao.
+        </p>
+        <div class="corr-list">
+          <div class="corr">
+            <p><span class="was">Trước:</span> Brito et al. (2024) được trích dẫn cùng các nghiên cứu áp lực, ngụ ý các con số gối, thân người và cổ tay của nó mô tả điều áp lực làm với một cú giao bóng.</p>
+            <p><span class="now">Đã đính chính:</span> Brito et al. là một so sánh bằng cảm biến quán tính về người giao bóng nhanh hơn so với chậm hơn trong giao bóng thư giãn. Nó hoàn toàn không thao tác áp lực. Các con số của nó giờ chỉ xuất hiện như tương quan tốc độ, được gắn nhãn rõ ràng “không phải nghiên cứu áp lực,” và được trích từ các bảng của bài báo — tóm tắt của nó sao chép giá trị qua các biến số và không đáng tin cậy để trích dẫn.</p>
+          </div>
+          <div class="corr">
+            <p><span class="was">Trước:</span> Nhận định dân gian rằng tỉ lệ giao bóng một giảm ở điểm bẻ giao bóng, được nêu như sự thật đã xác lập.</p>
+            <p><span class="now">Đã đính chính:</span> Không thể tìm thấy nguồn đã bình duyệt nào có con số giao bóng một đặc thù theo điểm, cho ATP hay WTA. Nhận định được chuyển tới “Chưa thể xác minh.” Điều dữ liệu theo từng điểm tốt nhất thực sự cho thấy chạy ngược chiều đối với lỗi kép: các tay vợt chuyên nghiệp lỗi <em>ít hơn</em> ở những điểm lớn nhất.</p>
+          </div>
+          <div class="corr">
+            <p><span class="was">Trước:</span> Tốc độ giao bóng được coi là một nạn nhân của áp lực.</p>
+            <p><span class="now">Đã đính chính:</span> Nghiên cứu duy nhất đã đo tốc độ dưới áp lực đã tìm thấy nó tăng (~112 → ~116 km/h), với tốc độ vợt và chiều cao tiếp xúc được bảo toàn. Sự giảm tốc độ được ghi nhận trong tài liệu là hiệu ứng mệt mỏi qua các trận đấu dài hoặc trận mô phỏng, không phải hiệu ứng lo lắng.</p>
+          </div>
+          <div class="corr">
+            <p><span class="was">Trước:</span> Các phát hiện nghẹt thở thi đấu ở cấp độ game (Cohen-Zada et al. 2017) có thể đọc thành thống kê giao bóng.</p>
+            <p><span class="now">Đã đính chính:</span> Kết quả của nghiên cứu đó là giữ hay thua <em>game</em> — giao bóng, đỡ giao bóng và đường bóng pha trộn — qua các set đầu tiên của Grand Slam 2010 (4,127 game của nữ và 4,153 game của nam). Nó không thể được trích dẫn như một hiệu ứng giao bóng một hay tốc độ giao bóng, và trang này không còn làm vậy.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MECHANISMS ================= -->
+      <section id="mechanisms">
+        <h2>Vì sao tay vợt đánh hỏng: ba cơ chế, không có người thắng duy nhất</h2>
+        <p class="section-intro">
+          Tâm lý học thể thao đưa ra ba lời giải thích cạnh tranh cho cú đánh hỏng dưới áp lực. Dữ liệu quần vợt không
+          trao vương miện cho một trong số chúng — và can thiệp đúng phụ thuộc vào cơ chế nào đang xảy ra, vì vậy việc gắn nhãn
+          mọi cú đánh hỏng là “tái đầu tư” phóng đại bằng chứng.
+        </p>
+        <div class="mech-grid">
+          <div class="mech">
+            <h3>Phân tâm</h3>
+            <p>Lo lắng tiêu thụ trí nhớ làm việc bằng sự lo âu — tỉ số, đối thủ, lỗi kép gần nhất — kéo sự chú ý khỏi các gợi ý liên quan tới nhiệm vụ. Kết quả đặc thù quần vợt mạnh nhất hỗ trợ cơ chế này: ở các tay vợt giao bóng bán chuyên nghiệp, mối liên hệ lo lắng–độ chính xác được trung gian hoàn toàn bởi sự phân tâm tự báo cáo, không phải bởi tập trung vào kỹ năng (Englert &amp; Oudejans 2014).</p>
+            <p class="fix"><strong>Cách sửa nó ngụ ý:</strong> một thói quen neo lại sự chú ý, và một mục tiêu bên ngoài.</p>
+          </div>
+          <div class="mech">
+            <h3>Tập trung vào kỹ năng / tái đầu tư</h3>
+            <p>Áp lực thúc đẩy kiểm soát có ý thức, dựa trên quy tắc của một chuyển động đã tự động hóa — “tê liệt vì phân tích” (Masters &amp; Maxwell 2008). Hỗ trợ từ quần vợt phần lớn mang tính tương quan: ở 160 tay vợt đại học, ý thức về chuyển động và hiệu quả bản thân thấp dự đoán nghẹt thở thi đấu <em>cảm nhận được</em> trên bảng câu hỏi, mà không đo động học giao bóng nào (Iwatsuki et al. 2018). Các thí nghiệm giám sát tường minh cổ điển đã dùng gạt bóng golf và rê bóng đá, không phải giao bóng.</p>
+            <p class="fix"><strong>Cách sửa nó ngụ ý:</strong> ít cơ chế hơn, một gợi ý bên ngoài — lý do đằng sau động tác bóp tay trái, mà cơ chế đề xuất của nó (chuyển bán cầu so với “đặt lại” vỏ não) chính các tác giả của nó vẫn tranh luận.</p>
+          </div>
+          <div class="mech">
+            <h3>Quá trình trớ trêu</h3>
+            <p>Cố gắng <em>không</em> làm điều gì đó mồi một bộ giám sát tinh thần cho đúng lỗi đó; dưới lo lắng, bộ giám sát thắng (Wegner 1994). Gorgulu (2019) là minh chứng giao bóng trực tiếp: vùng bị tránh bị đánh trúng nhiều hơn, mà không có sự sụp đổ độ chính xác chung. Một tổng quan hệ thống 25 năm (24 nghiên cứu) đã tìm thấy hầu hết kết quả ủng hộ nhưng đã gắn cờ các mẫu nhỏ và tác nhân gây căng thẳng trong phòng thí nghiệm.</p>
+            <p class="fix"><strong>Cách sửa nó ngụ ý:</strong> thay mọi chỉ dẫn tiêu cực bằng một mục tiêu tích cực. Đừng bao giờ huấn luyện bằng “đừng.”</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= DRILLS ================= -->
+      <section id="drills">
+        <h2>Bài tập cho tay vợt câu lạc bộ, được gắn nhãn theo bằng chứng</h2>
+        <p class="section-intro">
+          Cho tay vợt 3.0–5.0. Mỗi bài tập mang cùng nhãn bằng chứng như nghiên cứu đằng sau nó —
+          kể cả những bài là thiết kế luyện tập hợp lý thay vì liệu pháp đã được chứng minh.
+        </p>
+        <div class="drill-list">
+          <div class="drill">
+            <div class="drill-head"><h3>1 · Khối thói quen giống hệt</h3><span class="tag tag-peer">Được hỗ trợ</span></div>
+            <p><strong>Cách làm:</strong> 20 cú giao bóng. Trước mỗi cú, chạy đúng cùng một chuỗi — cùng số lần nảy bóng, một hơi thở ra chậm, mục tiêu được nêu thành tiếng, rồi tung bóng. Ghi điểm hai thứ: giao bóng vào sân, và thói quen hoàn thành không biến thiên. Dùng chuỗi giống hệt trong trận đấu.</p>
+            <p><strong>Vì sao:</strong> Thói quen trước khi thi đấu dưới áp lực, g = 0.70 qua 112 kích thước hiệu ứng; loại thói quen và độ phức tạp không quan trọng. Tính nhất quán, không phải nội dung, là thành phần được hỗ trợ.</p>
+          </div>
+          <div class="drill">
+            <div class="drill-head"><h3>2 · Giao bóng mục tiêu tích cực — cấm từ “đừng”</h3><span class="tag tag-peer">Được hỗ trợ</span></div>
+            <p><strong>Cách làm:</strong> Gọi một mục tiêu trước mỗi cú giao bóng (“rộng về phía cú trái tay”, “vào người, sâu”, “chữ T, ở hông”). Chỉ tính điểm cho vùng đã gọi. Nếu một cú giao bóng hỏng, lời gọi tiếp theo vẫn là một mục tiêu — không bao giờ là một sự tránh né (“không phải lưới”).</p>
+            <p><strong>Vì sao:</strong> Dưới lo lắng, tay vợt giao bóng vào vùng bị tránh nhiều hơn đáng kể (4.46 → 5.37 trong 20) trong khi số lần trúng mục tiêu giữ nguyên. Chỉ dẫn bên ngoài, dựa trên mục tiêu là lựa chọn thay thế nhất quán với bằng chứng.</p>
+          </div>
+          <div class="drill">
+            <div class="drill-head"><h3>3 · Các set mô phỏng điểm bẻ giao bóng</h3><span class="tag tag-coach">Khả thi / ngoại suy</span></div>
+            <p><strong>Cách làm:</strong> Giao bóng các game bắt đầu ở 30–40. Một lỗi kép thua game ngay tại chỗ; giữ được game thắng khối tập. Giữ thói quen và lời gọi mục tiêu giống hệt Bài tập 1. Ghi lại tỉ lệ giao bóng một % và lỗi kép của bạn ở đây so với các khối không có mức cược của bạn — khoảng cách của chính bạn là con số quan trọng.</p>
+            <p><strong>Vì sao:</strong> Logic luyện tập áp lực cộng các hiệu ứng thói quen-dưới-áp-lực. Không có thử nghiệm ngẫu nhiên có đối chứng nào trong quần vợt với đúng giao thức này được xác minh, vì vậy hãy coi nó là thiết kế luyện tập, giữ hậu quả ở mức kiểm soát được, và theo dõi dữ liệu của chính bạn.</p>
+          </div>
+          <div class="drill">
+            <div class="drill-head"><h3>4 · Cú giao bóng hai có biên an toàn</h3><span class="tag tag-match">Được dữ liệu trận đấu hỗ trợ</span></div>
+            <p><strong>Cách làm:</strong> Trong các game mô phỏng, khi bị dẫn điểm bẻ giao bóng, cú giao bóng hai nhận thêm độ xoáy và một mục tiêu lớn hơn — ngắm trọn một quả bóng bên trong các đường biên, không phải vào chúng. Theo dõi lỗi kép theo tỉ số trong các trận đấu thật trong một tháng trước khi thay đổi bất kỳ kỹ thuật nào.</p>
+            <p><strong>Vì sao:</strong> Người giao bóng Grand Slam lỗi kép ít hơn 19.1% so với trung bình của chính họ ở điểm bẻ giao bóng và ít hơn 45.2% khi đối mặt điểm thắng set — họ bảo vệ cú giao bóng hai, với cái giá là ít điểm thắng bằng giao bóng hai hơn một chút. Đối với tay vợt câu lạc bộ mà cú giao bóng hai đã có thể bị tấn công, điều chỉnh là biên an toàn, không phải tốc độ.</p>
+          </div>
+          <div class="drill">
+            <div class="drill-head"><h3>5 · Bổ sung bóp tay trái (người thuận tay phải)</h3><span class="tag tag-peer">Được hỗ trợ · hẹp</span></div>
+            <p><strong>Cách làm:</strong> Bên trong thói quen của bạn, bóp động một quả bóng trong tay trái (tay không cầm vợt) của bạn trong 10–15 s, rồi giao bóng trong vài giây. Hãy thử nó trong hai tuần luyện tập trước khi đánh giá nó.</p>
+            <p><strong>Vì sao:</strong> Độ chính xác giữ đúng (29.74 → 29.74 cm) ở tay vợt trẻ đỉnh cao trong khi nhóm đối chứng tệ hơn; một nghiên cứu lặp lại ở đại học đã tìm thấy nhiều lần trúng điểm tối đa hơn nhưng không gây ra nghẹt thở thi đấu nào để ngăn chặn. Chỉ người thuận tay phải — chưa được kiểm tra ở người thuận tay trái, người lớn câu lạc bộ, và các trận đấu thật.</p>
+          </div>
+          <div class="drill">
+            <div class="drill-head"><h3>6 · Một từ gợi ý, được luyện trong tập luyện</h3><span class="tag tag-peer">Được hỗ trợ · liên môn thể thao</span></div>
+            <p><strong>Cách làm:</strong> Chọn một gợi ý chỉ dẫn ngắn duy nhất (“lên và xuyên qua”, “rộng”) và dùng nó — chỉ nó — trong luyện tập trong một tháng trước khi nó giành được một vị trí trong trận đấu. Danh sách kiểm tra cơ học nhiều bước ở điểm thắng trận chưa được kiểm tra và lấn át mục tiêu.</p>
+            <p><strong>Vì sao:</strong> Phân tích tổng hợp tự thoại: kích thước hiệu ứng 0.48, chỉ dẫn thắng động viên cho các nhiệm vụ vận động tinh, và hiệu ứng lớn hơn khi tự thoại được luyện tập.</p>
+          </div>
+          <div class="drill">
+            <div class="drill-head"><h3>Không phải bài tập — các gợi ý phổ biến không có bằng chứng đằng sau</h3><span class="tag tag-unval">Chưa kiểm chứng</span></div>
+            <p>Một số lần nảy bóng chính xác (“đúng năm lần”) được bán như một chất tăng cường hiệu suất; các tỉ lệ thở cụ thể (4-vào/6-ra, thở hộp); ngưỡng HRV hay sản phẩm “chữa nghẹt thở thi đấu”; “gập gối nhiều hơn / xoay thân người nhiều hơn” được đưa ra <em>trong</em> các điểm áp lực; và bài tập tung bóng đòi hỏi một điểm tung bóng giống hệt. Vô hại nếu nhất quán và trong 25 giây — nhưng không bài nào có một thử nghiệm liều–đáp ứng đã xác minh đằng sau nó.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= LIMITS ================= -->
+      <section id="limits">
+        <h2>Giới hạn đọc khung hình</h2>
+        <p class="section-intro">Điều gì có thể được đọc một cách trung thực từ reel ở đầu trang này, và điều gì không thể.</p>
+        <ul class="plain-list">
+          <li><strong>Điểm nhấn đã biên tập, không phải một chuỗi áp lực.</strong> Trạng thái tỉ số và tầm quan trọng của điểm không được hiển thị. Reel chỉ hỗ trợ các quan sát định tính về thói quen và phong thái; nó không phải bằng chứng về giao bóng dưới áp lực.</li>
+          <li><strong>Con số 212 km/h là đồ họa của đài truyền hình</strong> cho một cú giao bóng — không phải dữ liệu radar thu thập để phân tích, và không phải một mẫu giao bóng của Musetti.</li>
+          <li><strong>Hình ảnh phát sóng 25 fps</strong> không thể cho ra chiều cao tung bóng, góc khớp, căn thời điểm tiếp xúc, hay thời lượng thói quen chính xác theo khung hình. Không điều gì trên trang này suy ra một con số từ video.</li>
+          <li><strong>Nhận diện tay vợt là từ các khung hình</strong> (trang phục, ống tay, tóc), không phải từ một chú thích. Các quan sát được liệt kê dưới bảng khung hình là những gì các khung hình cho thấy, không phải suy diễn về trạng thái bên trong của Musetti.</li>
+          <li><strong>Các nghiên cứu phòng thí nghiệm có giới hạn riêng của chúng:</strong> khán giả, giải thưởng và máy quay làm tăng điểm lo lắng, nhưng không có bảng tỉ số, không có người đỡ giao bóng, không mệt mỏi, và không hậu quả nào ngoài các giải thưởng nhỏ. Giao thức của Mizuno thậm chí không làm tăng lo lắng nhận thức. Hãy đọc mọi con số phòng thí nghiệm qua bộ lọc đó trước khi áp dụng nó vào một set thứ ba.</li>
+        </ul>
+      </section>
+
+      <!-- ================= COULD NOT VERIFY ================= -->
+      <section id="unverified">
+        <h2>Chưa thể xác minh</h2>
+        <p class="section-intro">
+          Các nhận định phổ biến đã được tìm kiếm và không thể tìm nguồn. Chúng được liệt kê để chúng ngừng
+          lan truyền — không nhận định nào trong số chúng nên xuất hiện ở bất cứ đâu như một sự thật về giao bóng dưới áp lực.
+        </p>
+        <ul class="plain-list">
+          <li>“Tỉ lệ giao bóng một % giảm X% ở điểm bẻ giao bóng / trong loạt tie-break” (ATP hay WTA) — không tồn tại con số đã bình duyệt đặc thù theo điểm nào đã xác minh.</li>
+          <li>“Tốc độ giao bóng giảm Y km/h dưới áp lực / ở điểm thắng trận” — dữ liệu phòng thí nghiệm cho thấy tốc độ được bảo toàn hoặc tăng; các phân tách tốc độ theo tỉ số trong trận đấu không được công bố dưới dạng có thể xác minh.</li>
+          <li>“Tính biến thiên tung bóng tăng Z cm dưới áp lực” — không tìm thấy nghiên cứu tung bóng lo lắng-so-với-bình tĩnh nào trong quần vợt.</li>
+          <li>“Độ gập gối / độ xoay thân người / tốc độ đầu vợt giảm [một lượng cụ thể] ở điểm bẻ giao bóng” — không nghiên cứu động học áp lực quần vợt nào báo cáo những con số đó; Brito et al. không phải một nghiên cứu áp lực.</li>
+          <li>“Thói quen kéo dài hay rút ngắn N giây dưới áp lực” — không đối chiếu áp lực về thời lượng thói quen giao bóng quần vợt nào được xác minh. (Chỉ bối cảnh: nam đỉnh cao trung bình 21.6 s giữa các điểm tại US Open 2018.)</li>
+          <li>“X lần nảy bóng / một thói quen Y giây / một Mắt Tĩnh Z ms là tối ưu cho giao bóng” — không tồn tại thử nghiệm liều–đáp ứng nào cho bất kỳ điều nào trong số chúng.</li>
+          <li>“Tỉ lệ thở [4–6, thở hộp, v.v.] cải thiện tỉ lệ giao bóng một % thêm N%” — kết quả thở đặc thù cho giao bóng duy nhất là một nghiên cứu trường hợp đơn lẻ ở tay vợt trẻ n = 4 (+3.91 điểm); các tỉ lệ chưa được kiểm tra.</li>
+          <li>“Thói quen nhất quán tăng thành công giao bóng một thêm 4–11%” (một trích dẫn mạng xã hội đang lan truyền) — không thể truy vết nguồn nào; phân tích tổng hợp thói quen báo cáo hiệu ứng chuẩn hóa, không phải điểm phần trăm giao bóng.</li>
+          <li>Ngưỡng HRV dự đoán lỗi kép, các nhận định thở “ít lỗi hơn 27%”, và các thống kê thương mại tương tự — không có nguồn quần vợt đã bình duyệt.</li>
+          <li>Tỉ lệ phần trăm giao bóng một trong tie-break chính xác từ Wang et al. (2024; 535 loạt tie-break, 6,380 điểm, US Open 2016–2021) — tóm tắt xác nhận người thắng thi đấu tốt hơn người thua về giao bóng một, độ rộng giao bóng và tiếp cận lưới, nhưng không mang con số nào có thể trích dẫn, vì vậy không con số nào được trích dẫn ở đây.</li>
+        </ul>
+      </section>
+
+      <!-- ================= SOURCES ================= -->
+      <section id="sources">
+        <h2>Nguồn</h2>
+        <p class="section-intro">Mọi liên kết đã được kiểm tra trực tiếp vào ngày 28 Nov 2026. “Đã xác minh toàn văn” nghĩa là toàn bộ bài báo đã được đọc, bao gồm các bảng của nó; “tóm tắt / chỉ mục” nghĩa là nhận định dựa trên tóm tắt hoặc bản tóm lược đã lập chỉ mục, và trang dè dặt tương ứng.</p>
+        <h3 style="margin-top:22px;">Đã xác minh toàn văn</h3>
+        <ul class="sources-list">
+          <li>Beckmann, J., Fimpel, L., &amp; Wergin, V. V. (2021). Preventing a loss of accuracy of the tennis serve under pressure. <em>PLoS ONE</em>, 16(7), e0255060. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8312934/" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov/articles/PMC8312934</a></li>
+          <li>Gorgulu, R. (2019). Ironic or overcompensation effects of motor behaviour: An examination of a tennis serving task under pressure. <em>Behavioral Sciences</em>, 9(2), 21. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6406542/" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov/articles/PMC6406542</a></li>
+          <li>Brito, A. V., et al. (2024). The influence of kinematics on tennis serve speed: An in-depth analysis using Xsens MVN Biomech Link Technology. <em>Bioengineering</em>, 11(10), 971. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11504545/" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov/articles/PMC11504545</a> <span class="src-note">— không phải nghiên cứu áp lực; đã dùng giá trị từ bảng.</span></li>
+          <li>Mizuno &amp; Masaki (2024). Left-hand contraction and second-serve performance under pressure. <em>Frontiers in Psychology</em>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11157960/" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov/articles/PMC11157960</a></li>
+          <li>Sackmann, J. (2013). Avoiding double faults when it matters. <em>Tennis Abstract</em> (chưa bình duyệt; dữ liệu theo từng điểm Grand Slam 2012). <a href="https://www.tennisabstract.com/blog/2013/04/24/avoiding-double-faults-when-it-matters/" target="_blank" rel="noopener">tennisabstract.com/blog/2013/04/24/avoiding-double-faults-when-it-matters</a></li>
+        </ul>
+        <h3 style="margin-top:22px;">Mức tóm tắt / chỉ mục</h3>
+        <ul class="sources-list">
+          <li>Englert, C., &amp; Oudejans, R. R. D. (2014). Is choking under pressure in front of one's home crowd caused by distraction or skill focus? (semi-professional tennis serves). <a href="https://psycnet.apa.org/record/2014-39120-012" target="_blank" rel="noopener">psycnet.apa.org/record/2014-39120-012</a></li>
+          <li>Cohen-Zada, D., et al. (2017). Choking under pressure in front of a home crowd (game-level, 2010 Grand Slams). <em>Journal of Economic Psychology</em>. <a href="https://epflicht.ulb.uni-bonn.de/download/pdf/312473" target="_blank" rel="noopener">epflicht.ulb.uni-bonn.de/download/pdf/312473</a> · tóm tắt: <a href="https://hbr.org/2017/11/women-respond-better-than-men-to-competitive-pressure" target="_blank" rel="noopener">hbr.org/2017/11/women-respond-better-than-men-to-competitive-pressure</a></li>
+          <li>Rupprecht, Tran &amp; Gröpel. Pre-performance routines meta-analysis (112 effect sizes). <a href="https://uscholar.univie.ac.at/detail/o:1536713" target="_blank" rel="noopener">uscholar.univie.ac.at/detail/o:1536713</a></li>
+          <li>Lebeau, J.-C., et al. (2016). Quiet eye meta-analysis. <a href="https://pubmed.ncbi.nlm.nih.gov:443/27633956/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov/27633956</a></li>
+          <li>Wulf, G., et al. (2002). External-focus feedback in the volleyball “tennis” serve. <a href="https://pubmed.ncbi.nlm.nih.gov/12057890/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov/12057890</a></li>
+          <li>Iwatsuki, T., et al. (2018). Reinvestment and perceived choking in collegiate tennis players. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6341961/" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov/articles/PMC6341961</a></li>
+          <li>Whiteside, D., Giblin, G., &amp; Reid, M. (2014). Ball-toss consistency in professional female servers. <a href="https://ojs.ub.uni-konstanz.de/cpa/article/view/6097" target="_blank" rel="noopener">ojs.ub.uni-konstanz.de/cpa/article/view/6097</a></li>
+          <li>Moffat &amp; McCarthy (2023). Diaphragmatic breathing and first-serve percentage, single-case study. <a href="https://fileserver-az.core.ac.uk/download/567555734.pdf" target="_blank" rel="noopener">fileserver-az.core.ac.uk/download/567555734.pdf</a></li>
+          <li>Motor imagery + breathing and serve performance (2025). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12634397/" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov/articles/PMC12634397</a></li>
+        </ul>
+        <h3 style="margin-top:22px;">Video</h3>
+        <ul class="sources-list">
+          <li>Reel Tennis TV, Lorenzo Musetti giao bóng tại Mutua Madrid Open (đăng ngày 27 Nov 2026). <a href="https://www.facebook.com/reel/1672853001000811/" target="_blank" rel="noopener">facebook.com/reel/1672853001000811</a> <span class="src-note">— chỉ là điểm neo thị giác về sự điềm tĩnh/thói quen; không phải bằng chứng áp lực.</span></li>
+        </ul>
+      </section>
+
+      <footer class="page-foot">
+        Tái dựng nghiên cứu chuyên sâu, 28 Nov 2026. Mọi con số trên trang này truy vết tới các nguồn trên;
+        các nhận định không thể tìm nguồn được liệt kê dưới “Chưa thể xác minh” thay vì được lặp lại.
+        Bối cảnh trung bình hệ thống giải (giao bóng một vào sân ≈ 60–63%; điểm thắng bằng giao bóng một ATP ≈ 72–74% / WTA ≈ 64–67%)
+        đến từ các bản tóm tắt tổng hợp thống kê hệ thống giải và không đặc thù theo điểm — nó mô tả các điểm thông thường,
+        không phải điểm bẻ giao bóng.
+      </footer>
+
+    </div>
+
+    <script>
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.phase-tabs [role="tab"]'));
+        function select(tab, focus) {
+          tabs.forEach(function (t) {
+            var on = t === tab;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            t.tabIndex = on ? 0 : -1;
+            document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+          });
+          if (focus) tab.focus();
+        }
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener('click', function () { select(tab, false); });
+          tab.addEventListener('keydown', function (e) {
+            var j = null;
+            if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+            else if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+            else if (e.key === 'Home') j = 0;
+            else if (e.key === 'End') j = tabs.length - 1;
+            if (j !== null) { e.preventDefault(); select(tabs[j], true); }
+          });
+        });
+      })();
+    </script>
+  
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Điều hướng nghiên cứu">
+      <a href="index-vi.html">← Mục lục nghiên cứu</a>
+      <a href="index-vi.html">Tất cả nghiên cứu</a>
+      <a href="elite-serve-biomechanics-vi.html">Cơ sinh học cú giao bóng đỉnh cao →</a>
+    </nav>
+
+    <footer class="tu-footer">
+      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Unified Library · Tennis Future Lab · <a href="index-vi.html">Mục lục nghiên cứu</a></div>
+    </footer>
+  </div>
+</body>
+</html>
