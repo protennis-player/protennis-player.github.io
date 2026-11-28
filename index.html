@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
   <link rel="canonical" href="https://protennis-player.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Tennis Unified Library — Biomechanics &amp; Technical Stroke Research">
@@ -314,6 +314,11 @@
         }
       }
       window.addEventListener('hashchange', syncHashNav);
+      document.querySelectorAll('.site-nav a[href*="#"]').forEach(function (a) {
+        a.addEventListener('click', function () {
+          setTimeout(syncHashNav, 0);
+        });
+      });
       syncHashNav();
     })();
   </script>
