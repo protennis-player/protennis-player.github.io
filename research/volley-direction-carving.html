@@ -1,92 +1,649 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Modern Volley Control: Direction Change, Carving &amp; Underspin Management — Tennis Unified Library</title>
-  <meta name="description" content="Control-system analysis of the tennis volley: loose grip sensitivity, thumb-index fine-tuning, carving mechanics, and underspin management.">
+  <head>
+<link rel="stylesheet" href="../styles.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Modern Volley Control Research: Direction Change, Carving &amp; Underspin</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+
+      :root {
+        --bg: #f5f2ea;
+        --surface: #fffdf6;
+        --surface-2: #efe9db;
+        --ink: #1d2420;
+        --muted: #55604f;
+        --faint: #6d7663;
+        --line: #d9d2bf;
+        --accent: #17573a;
+        --accent-ink: #ffffff;
+        --accent-soft: #e3efe4;
+        --link: #17573a;
+        --chip-refuted-bg: #fbe9e5; --chip-refuted-ink: #8f1d14; --chip-refuted-line: #d8a49e;
+        --chip-caution-bg: #fdf3da; --chip-caution-ink: #75500a; --chip-caution-line: #dec488;
+        --chip-part-bg: #e6efe4; --chip-part-ink: #2c5b3a; --chip-part-line: #a9c6ae;
+        --chip-meta-bg: #ece9e0; --chip-meta-ink: #4c4a40; --chip-meta-line: #c6c0ae;
+        --bar: #17573a;
+        --bar-alt: #b07a2e;
+        --marker: #b3352b;
+        --shadow: 0 1px 3px rgba(40, 45, 30, .10), 0 8px 24px rgba(40, 45, 30, .06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #12150f;
+          --surface: #1c211a;
+          --surface-2: #252b21;
+          --ink: #ecefe4;
+          --muted: #aeb8a2;
+          --faint: #8b957f;
+          --line: #3a4132;
+          --accent: #8fd0a8;
+          --accent-ink: #10231a;
+          --accent-soft: #223528;
+          --link: #9fd8b4;
+          --chip-refuted-bg: #3d1712; --chip-refuted-ink: #ffb4a6; --chip-refuted-line: #7a352b;
+          --chip-caution-bg: #332a10; --chip-caution-ink: #f2cf7e; --chip-caution-line: #6e5c24;
+          --chip-part-bg: #1d2f22; --chip-part-ink: #a5d6b2; --chip-part-line: #3c5a44;
+          --chip-meta-bg: #2a2a24; --chip-meta-ink: #cfccc0; --chip-meta-line: #55534a;
+          --bar: #57a773;
+          --bar-alt: #d19a3f;
+          --marker: #ff8a7a;
+          --shadow: 0 1px 3px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 17px;
+        line-height: 1.62;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px 72px; }
+      a { color: var(--link); }
+      a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+      header.hero { padding: 44px 0 8px; }
+      .kicker {
+        font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
+        color: var(--accent); font-weight: 700; margin: 0 0 12px;
+      }
+      h1 {
+        font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+        font-size: clamp(30px, 6vw, 46px); line-height: 1.12; margin: 0 0 16px; font-weight: 700;
+      }
+      .lede { font-size: 19px; color: var(--ink); margin: 0 0 14px; max-width: 46em; }
+      .meta { color: var(--muted); font-size: 14.5px; margin: 0; }
+      .meta strong { color: var(--ink); }
+
+      section { margin-top: 52px; }
+      h2 {
+        font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+        font-size: clamp(24px, 4.5vw, 31px); line-height: 1.2; margin: 0 0 6px;
+      }
+      h2 + .sub { color: var(--muted); margin: 0 0 20px; font-size: 16px; }
+      h3 { font-size: 19px; margin: 26px 0 8px; line-height: 1.3; }
+      p { margin: 0 0 14px; }
+      ul, ol { margin: 0 0 14px; padding-left: 22px; }
+      li { margin-bottom: 8px; }
+      .small { font-size: 14.5px; color: var(--muted); }
+      .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+      /* Videos */
+      .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 20px 0 14px; }
+      @media (max-width: 620px) { .video-grid { grid-template-columns: 1fr; } }
+      figure.vid { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); }
+      figure.vid video { display: block; width: 100%; aspect-ratio: 9 / 16; max-height: 560px; background: #000; object-fit: contain; }
+      figure.vid figcaption { padding: 12px 16px 14px; font-size: 15px; }
+      figure.vid figcaption strong { display: block; font-size: 16px; margin-bottom: 2px; }
+      figure.vid figcaption span { color: var(--muted); }
+      .limits-box {
+        background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px;
+        padding: 16px 18px; font-size: 15.5px;
+      }
+      .limits-box strong { color: var(--ink); }
+      .limits-box p { margin: 0; }
+      figure.sheet { margin: 18px 0 0; }
+      figure.sheet img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--line); }
+      figure.sheet figcaption { font-size: 14.5px; color: var(--muted); margin-top: 8px; }
+
+      /* Takeaways */
+      ol.takeaways { list-style: none; padding: 0; counter-reset: tk; }
+      ol.takeaways li {
+        counter-increment: tk; position: relative; padding: 16px 18px 16px 58px; margin-bottom: 12px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow);
+      }
+      ol.takeaways li::before {
+        content: counter(tk); position: absolute; left: 16px; top: 14px;
+        width: 30px; height: 30px; border-radius: 50%;
+        background: var(--accent); color: var(--accent-ink);
+        font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center;
+      }
+      ol.takeaways strong { display: block; margin-bottom: 3px; font-size: 17.5px; }
+
+      /* Claim audit */
+      .claim {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow);
+      }
+      .claim blockquote {
+        margin: 0 0 12px; padding: 0 0 0 14px; border-left: 3px solid var(--line);
+        font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+        font-size: 18.5px; line-height: 1.45; font-style: italic;
+      }
+      .claim blockquote .cl { font-style: normal; font-weight: 700; font-family: inherit; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+      .chip {
+        font-size: 13px; font-weight: 700; letter-spacing: .02em;
+        padding: 4px 10px; border-radius: 999px; border: 1px solid;
+      }
+      .chip.refuted { background: var(--chip-refuted-bg); color: var(--chip-refuted-ink); border-color: var(--chip-refuted-line); }
+      .chip.caution { background: var(--chip-caution-bg); color: var(--chip-caution-ink); border-color: var(--chip-caution-line); }
+      .chip.part { background: var(--chip-part-bg); color: var(--chip-part-ink); border-color: var(--chip-part-line); }
+      .chip.meta { background: var(--chip-meta-bg); color: var(--chip-meta-ink); border-color: var(--chip-meta-line); }
+      .claim p:last-child { margin-bottom: 0; }
+      .replacement {
+        background: var(--accent-soft); border-radius: 8px; padding: 12px 14px; margin-top: 12px; font-size: 16px;
+      }
+      .replacement strong { display: block; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px; color: var(--accent); }
+      .replacement p { margin: 0; }
+
+      /* Tabs */
+      .tabbar { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 0; }
+      .tabbar button {
+        appearance: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        font: inherit; font-weight: 600; font-size: 16px; padding: 10px 18px; border-radius: 999px; cursor: pointer;
+        min-height: 44px;
+      }
+      .tabbar button[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+      .tabpanel {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 24px; margin-top: 16px; box-shadow: var(--shadow);
+      }
+      .tabpanel h3:first-child { margin-top: 0; }
+      .tag {
+        display: inline-block; font-size: 12.5px; font-weight: 700; letter-spacing: .04em;
+        padding: 2px 8px; border-radius: 5px; vertical-align: 2px; margin-right: 6px;
+        background: var(--accent-soft); color: var(--accent); border: 1px solid var(--line);
+      }
+      .tag.warn { background: var(--chip-caution-bg); color: var(--chip-caution-ink); border-color: var(--chip-caution-line); }
+
+      /* Flight-time chart */
+      .chart { margin: 22px 0 8px; }
+      .chart-title { font-weight: 700; font-size: 16.5px; margin: 0 0 4px; }
+      .chart-note { font-size: 14px; color: var(--muted); margin: 0 0 16px; }
+      .chart-plot { position: relative; padding-top: 26px; }
+      .marker {
+        position: absolute; top: 22px; bottom: 0; width: 0; border-left: 2px dashed var(--marker); z-index: 2;
+      }
+      .marker span {
+        position: absolute; top: -24px; left: 0; transform: translateX(-50%);
+        font-size: 12.5px; font-weight: 700; color: var(--marker); white-space: nowrap;
+      }
+      .bar-row { margin-bottom: 14px; position: relative; z-index: 1; }
+      .bar-row .bar-label { font-size: 15px; margin-bottom: 4px; }
+      .bar-row .bar-label b { font-variant-numeric: tabular-nums; }
+      .bar-track { background: var(--surface-2); border-radius: 5px; height: 22px; }
+      .bar-fill { height: 100%; border-radius: 5px; background: var(--bar); }
+      .bar-fill.alt { background: var(--bar-alt); }
+      .axis { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--faint); border-top: 1px solid var(--line); padding-top: 5px; font-variant-numeric: tabular-nums; }
+
+      /* Data table (stacks on mobile) */
+      table.data { width: 100%; border-collapse: collapse; margin: 16px 0 20px; font-size: 15.5px; }
+      table.data th, table.data td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      table.data th { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+      table.data td.n, table.data th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      @media (max-width: 560px) {
+        table.data thead { display: none; }
+        table.data, table.data tbody, table.data tr, table.data td { display: block; width: 100%; }
+        table.data tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
+        table.data td { border: none; padding: 2px 0; }
+        table.data td.n { text-align: left; }
+      }
+
+      /* Drills */
+      .drill { border-top: 1px solid var(--line); padding: 16px 0 4px; }
+      .drill:first-of-type { border-top: none; padding-top: 4px; }
+      .drill h4 { margin: 0 0 6px; font-size: 17px; }
+      .dont { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; box-shadow: var(--shadow); }
+      .dont h3 { margin-top: 0; }
+      .dont li strong { color: var(--chip-refuted-ink); }
+
+      .metaphor-box {
+        border: 1.5px dashed var(--chip-meta-line); background: var(--chip-meta-bg);
+        border-radius: 10px; padding: 18px 20px; margin: 18px 0;
+      }
+      .metaphor-box .mb-title { font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--chip-meta-ink); margin: 0 0 8px; }
+      .metaphor-box p:last-child { margin-bottom: 0; }
+
+      .verify-list li { margin-bottom: 6px; }
+      .sources { font-size: 15.5px; }
+      .sources li { margin-bottom: 10px; word-break: break-word; }
+      .sources .kind { color: var(--muted); }
+      footer { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 18px; color: var(--muted); font-size: 14.5px; }
+    </style>
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="canonical" href="https://protennis-player.github.io/research/volley-direction-carving.html">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Modern Volley Control: Direction Change, Carving &amp; Underspin Management — Tennis Unified Library">
-  <meta property="og:description" content="Control-system analysis of the tennis volley: loose grip sensitivity, thumb-index fine-tuning, carving mechanics, and underspin management.">
-  <meta property="og:url" content="https://protennis-player.github.io/research/volley-direction-carving.html">
-  <meta property="og:site_name" content="Tennis Unified Library">
-  <meta property="og:image" content="https://protennis-player.github.io/media/manus/volley-direction-carving/fig-01.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Modern Volley Control: Direction Change, Carving &amp; Underspin Management — Tennis Unified Library">
-  <meta name="twitter:description" content="Control-system analysis of the tennis volley: loose grip sensitivity, thumb-index fine-tuning, carving mechanics, and underspin management.">
-  <meta name="twitter:image" content="https://protennis-player.github.io/media/manus/volley-direction-carving/fig-01.png">
+<link rel="canonical" href="https://protennis-player.github.io/research/volley-direction-carving.html">
 </head>
-<body>
-  <header class="site-top"><a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a><nav class="site-nav" aria-label="Sections"><a href="https://protennis-player.github.io/index.html">Home</a><a class="active" href="../index.html#tennis-research">Tennis Research</a><a href="../index.html#stroke-guides">Stroke Guides</a><a href="../blog/index.html">Blog (107)</a><a href="https://rss.com/podcasts/the-power-of-now/" target="_blank" rel="noopener">Podcast</a><a href="https://tenniskb.github.io/" target="_blank" rel="noopener">Tennis Unified Library</a><a href="https://tenniskb.github.io/books/" target="_blank" rel="noopener">Books</a></nav></header>
+  <body>
+<header class="site-top">
+  <a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a>
+  <nav class="site-nav" aria-label="Sections">
+    <a href="../index.html">Tennis Research</a>
+    <a href="index.html" class="active">Research Index</a>
+    <a href="../index.html#stroke-guides">Stroke Guides</a>
+    <a href="taichi-volley.html">Taichi Volley</a>
+    <a href="manus-artifacts.html">Archive</a>
+  </nav>
+  <div class="site-right">Tennis Unified Library</div>
+</header>
+<div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Modern Volley Control: Direction Change, Carving &amp; Underspin Management</div>
 
-  <main class="wrap">
-    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Modern Volley Control: Direction Change, Carving &amp; Underspin Management</div>
+    <main class="wrap">
 
-    <header class="post-head">
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow">Research Synthesis · Net Play &amp; Control Theory</div>
-          <h1>Modern Volley Control: Direction Change, Carving &amp; Underspin Management</h1>
-          <p class="muted">Biomechanics &amp; Motor Control · Synthesized from Manus Research Corpus</p>
+      <header class="hero">
+        <p class="kicker">Deep Research · Net Play</p>
+        <h1>Modern Volley Control: Direction Change, Carving &amp; Underspin</h1>
+        <p class="lede">What actually controls a volley — where the ball goes, how much underspin it carries, and how pace is absorbed — audited against the peer-reviewed biomechanics literature. Several popular claims about “carving,” palm-gap grips, and thumb-and-index steering do not survive the evidence. This page says which ones, and what to teach instead.</p>
+        <p class="meta">Deep-research replacement for the earlier volley-direction page. All web sources read <strong>28 November 2026</strong>. Every number below is labelled: <strong>measured</strong> (peer-reviewed), <strong>calculation</strong>, <strong>coaching</strong>, or <strong>unofficial</strong> charting. Companion piece: the <a href="https://protennis-player.github.io/research/taichi-volley.html">Taichi volley research page</a>, which covers the ~90° forearm–racket frame and soft-hands mechanics this audit builds on.</p>
+      </header>
+
+      <section aria-labelledby="film-h">
+        <h2 id="film-h">The film first</h2>
+        <p class="sub">One point, watched two ways. Everything after this section is evidence, not impression.</p>
+        <div class="video-grid">
+          <figure class="vid">
+            <video controls playsinline preload="metadata" src="../media/modern-volley-control-research/volley_reel.mp4"></video>
+            <figcaption>
+              <strong>Original speed</strong>
+              <span>Carlos Alcaraz, stretched low at the net, absorbs a hard passing attempt from Casper Ruud and redirects it short and angled so the ball dies — Rolex Paris Masters. Posted by Tennis TV, 7 November 2026.</span>
+            </figcaption>
+          </figure>
+          <figure class="vid">
+            <video controls playsinline preload="metadata" src="../media/modern-volley-control-research/volley_slowmotion_0.5x.mp4"></video>
+            <figcaption>
+              <strong>0.5× slow motion</strong>
+              <span>Same point at half speed. Watch what the frames can honestly show: contact well in front, minimal backswing, full-body extension, face open on a very low ball.</span>
+            </figcaption>
+          </figure>
         </div>
-        <img class="site-logo" src="../assets/tfl_logo.png" alt="TFL Tennis Future Lab logo">
-      </div>
-    </header>
+        <div class="limits-box">
+          <p><strong>What this reel cannot tell you:</strong> it is a single point with replays at 30 fps. Face angle, grip force, spin rate, and ball speed <strong>cannot be measured</strong> from these frames. The reel is a visual anchor only — every claim on this page comes from the research cited below, not from reading the video.</p>
+        </div>
+        <figure class="sheet">
+          <img src="../media/modern-volley-control-research/contact_sheet.jpg" alt="Contact sheet of frames from the Alcaraz low drop volley reel, showing the approach, the stretched contact in front of the body, and the ball dying short on the other side of the net" />
+          <figcaption>Contact sheet from the same reel (frames at 2 fps). Useful for contact position and body shape; useless for angles, forces, or spin — see “Frame-reading limits” below.</figcaption>
+        </figure>
+      </section>
 
-    <div class="pdf-bar">
-      <div class="pdf-bar__info"><strong>Full Research Paper (PDF):</strong> Download the complete source report (1.51 MB)</div>
-      <a class="pdf-btn" href="../pdfs/volley-direction-carving.pdf" download>Download PDF ↓</a>
-    </div>
+      <section aria-labelledby="takeaways-h">
+        <h2 id="takeaways-h">Executive takeaways</h2>
+        <p class="sub">The short version, with the evidence standard applied throughout this page.</p>
+        <ol class="takeaways">
+          <li>
+            <strong>Direction is set before contact — by where you stand and where the face points.</strong>
+            Ball–racket dwell is only ~3–5 ms, and grip force cannot change rebound speed inside that window (Liu 1983; Grabiner et al. 1983). Elite redirection is an early unit turn, a diagonal step into the ball, and a face pre-oriented to the target while the forearm–racket ~90° shape is held. Wrist-angling to “negate deflection” is identified in coaching literature as the most common direction-change error.
+          </li>
+          <li>
+            <strong>Underspin on the volley is real — but no peer-reviewed volley spin rate exists.</strong>
+            No study located reports volley spin in rpm. Groundstroke slice averages of roughly 2,100–3,300 rpm (Yandell 1997) describe groundstrokes and must not be copied onto volleys. What is measured: a standard volley returns ~100% of incoming ball speed; a drop volley returns ~40% (Furuya et al. 2021).
+          </li>
+          <li>
+            <strong>“Carving” has no measured swing-path angle behind it.</strong>
+            Peer-reviewed work describes the standard volley only as forward and slightly down, with the racket moving down mainly <em>after</em> impact in advanced players (Elliott et al. 1988; Furuya et al. 2021). No high-to-low path in degrees, and no carved-vs-blocked kinematic comparison, exists. The U/J shape seen in slow-motion coaching video is a feel cue at best — and a chopping error waiting to happen if taught literally.
+          </li>
+          <li>
+            <strong>Time at the net forbids reactive correction.</strong>
+            Measured reaction time to first racket movement is ~205–226 ms, plus 381–803 ms of stroke time (Chow et al. 1999). A 90 mph passing shot reaches a volleyer closed to 2 m from the net in ~350 ms ignoring drag — and a net-to-net doubles exchange allows ~125 ms. Control has to be feedforward: split-step timing, positioning, pre-set face, preset stiffness.
+          </li>
+          <li>
+            <strong>Touch is preset stiffness plus racket speed — never a last-instant loosening.</strong>
+            EMG shows forearm activity rising gradually toward impact in both standard and drop volleys, and never suddenly dropping (Furuya et al. 2021). The drop volley is quieter overall and lets the racket flip back after impact; it does not relax at impact.
+          </li>
+          <li>
+            <strong>The industrial-control framing is metaphor, with one genuine bridge.</strong>
+            Neuroscience supports feedforward commands, internal models, and impedance regulation via co-contraction for fast interceptive actions in general (Milner &amp; Franklin 2005; Crevecoeur &amp; Scott 2014; Maeda et al. 2018). It does not support a literal Plant/DCS/PLC/PID loop for the volley, and no tennis-specific PID study exists.
+          </li>
+        </ol>
+      </section>
 
-    <article class="research-article">
-      <p class="lead">Using an industrial control-system lens (Plant, DCS/PLC, PID error correction, and disturbance rejection), this study frames the volley as a high-sensitivity redirection instrument rather than a swing.</p>
+      <section aria-labelledby="audit-h">
+        <h2 id="audit-h">Claim audit: the old page, claim by claim</h2>
+        <p class="sub">The page this research replaces made six claims, framed in industrial control-system language. Here is what the evidence does to each one.</p>
 
-      <h2>1. The Plant &amp; Actuators</h2>
-      <div class="phase-grid">
-        <div class="phase-card"><h3>Loose Grip with Palm Gap</h3><p>A relaxed grip with a subtle palm gap and stable, non-rigid wrist turns the racquet into a sensitive sensor rather than a stiff club.</p></div>
-        <div class="phase-card"><h3>Thumb &amp; Index Micro-Adjustment</h3><p>Fine-tuning of the racquet face angle comes from the thumb and index finger, while larger shoulder muscles simply position the frame.</p></div>
-      </div>
-      <h2>2. Carving &amp; Underspin Management</h2>
-      <div class="phase-grid">
-        <div class="phase-card"><h3>Controlled Backspin</h3><p>Carving through the ball with a slight high-to-low diagonal path stabilizes trajectory without chopping downward into the net.</p></div>
-        <div class="phase-card"><h3>Disturbance Rejection</h3><p>Low center of gravity and forward body mass absorb 90+ mph passing shots while keeping the contact point out in front.</p></div>
-      </div>
+        <article class="claim">
+          <blockquote><span class="cl">(a)</span> “A relaxed grip with a subtle palm gap and stable, non-rigid wrist turns the racquet into a sensitive sensor rather than a stiff club.”</blockquote>
+          <div class="chips">
+            <span class="chip part">Partly supported as feel</span>
+            <span class="chip refuted">Refuted as mechanism</span>
+            <span class="chip caution">Palm gap: unverified — do not teach</span>
+          </div>
+          <p><strong>Relaxed-then-firm timing:</strong> supported as a description. Forearm activity rises shortly before impact, and skilled players do not tighten grip or wrist until pre-impact (Chow et al. 1999). “Stay loose while moving, firm just before contact” matches what players do.</p>
+          <p><strong>“Sensitive sensor” controlling the rebound:</strong> refuted if meant literally. Liu (1983) showed rebound velocity is practically independent of grip firmness (clamped vs free-standing), and Grabiner et al. (1983) found no significant difference in post-impact ball velocity between zero and maximal grip on off-centre impacts at 10.62 m/s. A looser grip does not “absorb” pace during the 3–5 ms dwell; drop-volley absorption comes from lower pre-impact racket speed and post-impact flip-back (Furuya et al. 2021). Grip changes post-impact racket control and vibration transfer, not outgoing ball speed.</p>
+          <p><strong>“Non-rigid” wrist:</strong> needs correcting. The wrist is stabilised, not loose — the forearm–racket angle is held at ~90° from backswing to impact in skilled and less-skilled players alike (MDPI 2026: forehand volley 91.2° → 90.9° skilled; backhand volley 89.6° → 91.9°; a J-STAGE forehand-volley study measured 97.9° ± 9.9° to 108.5° ± 12.2°, maintained). Even the drop volley keeps wrist lock and grip to some extent to direct the ball over the net.</p>
+          <p><strong>Palm gap:</strong> no peer-reviewed palm-gap study exists. The only sources are forum anecdotes (Talk Tennis) and one coaching mention — none measured face control, ball speed, or accuracy. The “sensor vs club” line survives only as an explicitly labelled metaphor for vibration feel, not physics.</p>
+          <div class="replacement">
+            <strong>Corrected wording</strong>
+            <p>“Firm but not death-gripped; stiffness preset before contact.”</p>
+          </div>
+        </article>
 
-      <h2>Extracted Biomechanical Figures</h2>
-      <div class="figure-grid">
-        <figure class="figure-card"><img src="../media/manus/volley-direction-carving/fig-01.png" alt="Modern Volley Control: Direction Change, Carving &amp; Underspin Management diagram 1" loading="lazy"><figcaption>Figure 1: Extracted biomechanical analysis visual from the Modern Volley Control: Direction Change, Carving &amp; Underspin Management study.</figcaption></figure>
-        <figure class="figure-card"><img src="../media/manus/volley-direction-carving/fig-02.png" alt="Modern Volley Control: Direction Change, Carving &amp; Underspin Management diagram 2" loading="lazy"><figcaption>Figure 2: Extracted biomechanical analysis visual from the Modern Volley Control: Direction Change, Carving &amp; Underspin Management study.</figcaption></figure>
-        <figure class="figure-card"><img src="../media/manus/volley-direction-carving/fig-03.png" alt="Modern Volley Control: Direction Change, Carving &amp; Underspin Management diagram 3" loading="lazy"><figcaption>Figure 3: Extracted biomechanical analysis visual from the Modern Volley Control: Direction Change, Carving &amp; Underspin Management study.</figcaption></figure>
-        <figure class="figure-card"><img src="../media/manus/volley-direction-carving/fig-04.png" alt="Modern Volley Control: Direction Change, Carving &amp; Underspin Management diagram 4" loading="lazy"><figcaption>Figure 4: Extracted biomechanical analysis visual from the Modern Volley Control: Direction Change, Carving &amp; Underspin Management study.</figcaption></figure>
-      </div>
+        <article class="claim">
+          <blockquote><span class="cl">(b)</span> “Fine-tuning of the racquet face angle comes from the thumb and index finger, while larger shoulder muscles simply position the frame.”</blockquote>
+          <div class="chips">
+            <span class="chip refuted">Refuted as written</span>
+          </div>
+          <p><strong>Finger pressure contradicts thumb/index dominance.</strong> Takahashi et al. (2000) measured the highest finger pressure at the tip of the thumb <em>and the little finger</em>, and at the roots of the middle and ring fingers, during stroke and volley swings. The index finger is not a peak-pressure site at all.</p>
+          <p><strong>Face orientation is a whole-arm outcome.</strong> Elliott et al. (1988) found the upper limb and racket tend to move as a single unit, with movement at shoulder, elbow, and wrist. Furuya et al. (2021) measured side-specific forearm stabilisers doing the work at impact — flexor carpi radialis dominant on the forehand standard volley, with co-contraction near 300%; extensor carpi radialis dominant on the backhand — plus a triceps-dominant elbow-extension push. That is wrist stabilisation against impact, not finger steering.</p>
+          <p><strong>The shoulder and trunk do far more than “simply position.”</strong> Experts show significantly larger upper-trunk rotation than unskilled players in both takeback and forward swing (p &lt; 0.05), and finish the takeback at −47.2° ± 15.0° versus −66.8° ± 10.0° for the unskilled (J-STAGE). On the backhand volley, players hold shoulder position (~−50°) specifically to limit face variability (MDPI 2026). Shoulder muscles set timing, compactness, and face stability.</p>
+          <p>The thumb/index anecdotes in coaching forums actually describe rolling the handle slightly toward a semi-Continental shade and squeezing the <em>last three fingers</em> — unmeasured, and about grip shade and squeeze timing, not redirection angle.</p>
+          <div class="replacement">
+            <strong>Corrected teaching</strong>
+            <p>Face angle is set by Continental grip + unit turn + the ~90° forearm–racket shape held as a unit. Fingers maintain grip and preset stiffness. Do not cue thumb/index steering.</p>
+          </div>
+        </article>
 
-      <div class="research-callout">
-        <strong>Coaching &amp; Practice Takeaway:</strong> Keep the wrist firm but the fingers sensitive; position the frame with your legs and torso, and let the thumb/index finger set the redirection angle.
-      </div>
-    </article>
+        <article class="claim">
+          <blockquote><span class="cl">(c)</span> “Carving through the ball with a slight high-to-low diagonal path stabilizes trajectory without chopping downward into the net.”</blockquote>
+          <div class="chips">
+            <span class="chip caution">Unverified as measured kinematics</span>
+            <span class="chip meta">Coaching metaphor only</span>
+          </div>
+          <p><strong>What is measured:</strong> Furuya et al. (2021) describe the standard volley racket as moving forward and slightly down, with forward motion damped at impact and downward motion mainly <em>after</em> impact; the vertical trajectories of standard and drop volleys were similar, differing significantly only ~20–30 ms after impact on the forehand. The ITF summary of Elliott et al. (1988) likewise reports advanced players moving the racket forward and downward after impact. Neither study reports a high-to-low swing-path angle in degrees, a diagonal path, or any trajectory-stability outcome.</p>
+          <p><strong>What is coaching observation:</strong> Essential Tennis (2025) describes pro volleys in slow motion as starting above contact and travelling down — a U-shape on the forehand, a straighter gentle J on the backhand — producing backspin and margin. That is video observation without measurement, and it sits in tension with Furuya’s measured standard volley: a forward push returning ~100% of ball speed.</p>
+          <p><strong>“Stabilizes trajectory” is not established.</strong> No study has compared carved vs blocked volleys for dispersion, net clearance, or depth. Underspin lift opposes gravity and extends flight — which can help a low volley clear the net and carry, but can equally float a high volley long. Any stability more plausibly comes from an open face preset plus forward racket motion through contact, not from carving itself. And “carve / high-to-low” easily degrades into chopping down or scooping under — errors coaching sources themselves warn about.</p>
+          <div class="replacement">
+            <strong>Recommended replacement cue</strong>
+            <p>“Short forward push through contact, face slightly open, finish in front; let underspin be a by-product.” If the word “carve” is kept anywhere, it is labelled coaching metaphor with no measured degrees.</p>
+          </div>
+        </article>
 
-    <aside class="related-links" aria-label="Related research">
-      <strong>Related studies</strong>
-      <a href="taichi-volley.html">Taichi Principles in the Volley →</a>
-      <a href="../posts/07_volley_net_play.html">Guide #07: Pro Net Mechanics →</a>
-    </aside>
+        <article class="claim">
+          <blockquote><span class="cl">(d)</span> “Low center of gravity and forward body mass absorb 90+ mph passing shots while keeping the contact point out in front.”</blockquote>
+          <div class="chips">
+            <span class="chip part">Partly supported</span>
+            <span class="chip caution">“Absorb 90+ mph” overstated</span>
+          </div>
+          <p><strong>In-front contact:</strong> supported. Kinematics show contact in front of the body — dominant side on the forehand volley, non-dominant side on the backhand — with a compact backswing (MDPI 2026; Elliott et al. 1988). Chao et al. (2008) measured contact heights of 106.8–122.5 cm, with no significant difference across lateral locations. No peer-reviewed contact distance in centimetres in front of the sternum was found, so none is quoted here.</p>
+          <p><strong>Forward mass:</strong> coaching consistently cues stepping forward and diagonally into the ball so body weight moves through a short stroke, with power coming from transfer plus incoming pace. But no study quantified “absorption” of a 90 mph shot by centre-of-gravity height. Ball speed is not soaked up by body mass — it is redirected by face orientation and racket velocity at contact. What forward momentum actually does is keep the racket moving forward so the ball cannot push the face back off-line, and keep contact in front so the face can be presented squarely.</p>
+          <p><strong>The 90 mph context:</strong> ATP Top-10 averages are a 75 mph forehand and a 68 mph backhand (Infosys ATP Beyond The Numbers, TDI data, October 2024). A 90+ mph passing shot is a well-above-average winner attempt, not a rally ball — and at that speed the binding problem is time (~350 ms from baseline to a closed-in volleyer; see the Time tab below), not mass.</p>
+          <p><strong>Low centre of gravity:</strong> a wide, knees-bent split-step is standard coaching for an explosive first step and low-ball pickup. No volley study measured centre-of-mass height against success on fast balls. Keep it as an athletic-position cue, not a quantified shock absorber.</p>
+          <div class="replacement">
+            <strong>Corrected teaching</strong>
+            <p>“Split-step low and wide, step diagonally forward to meet the ball in front; your forward step keeps the face stable — it does not soak up 90 mph like a cushion.”</p>
+          </div>
+        </article>
 
-    <nav class="post-nav" aria-label="Research navigation">
-      <a href="one-handed-backhand-elite.html">← Elite One-Handed Backhand: Dimitrov, Wawri…</a>
-      <a href="index.html">All Research</a>
-      <a href="split-step-neurology.html">The Elite Split Step: Biomechanics, SSC &amp; … →</a>
-    </nav>
+        <article class="claim">
+          <blockquote><span class="cl">(e)</span> Takeaway: “Keep the wrist firm but the fingers sensitive; position the frame with your legs and torso, and let the thumb/index finger set the redirection angle.”</blockquote>
+          <div class="chips">
+            <span class="chip refuted">Do not publish as written</span>
+            <span class="chip part">First two clauses fixable</span>
+          </div>
+          <p>“Wrist firm” is supportable if defined as the ~90° forearm–racket shape held, with flexor/extensor stabilisers bracing against impact. “Position the frame with legs and torso” is supportable: unit turn, trunk rotation, and the diagonal step decide where contact happens and whether the face can be presented stably. “Fingers sensitive” is misleading — fingers preset grip force and stiffness <em>before</em> contact; they cannot sense-and-correct during a 3–5 ms dwell, and grip firmness does not change rebound velocity anyway. And the final clause — thumb/index setting the redirection angle — is refuted by the finger-pressure data in claim (b). Cueing it invites exactly the wrist flicking that breaks face stability.</p>
+          <div class="replacement">
+            <strong>Replacement takeaway</strong>
+            <p>“Hold the ~90° forearm–racket shape with a firm wrist; move your feet and turn as a unit to meet the ball in front; point the face where you want the ball to go before contact and push through — do not steer with fingers or wrist during contact.”</p>
+          </div>
+        </article>
 
-    <footer class="tu-footer">
-      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
-      <div class="tu-footer__meta">Tennis Unified Library · Tennis Future Lab · <a href="index.html">Research Index</a></div>
-    </footer>
-  </main>
+        <article class="claim">
+          <blockquote><span class="cl">(f)</span> Framing: the volley as an industrial control system — Plant, DCS/PLC, PID error correction, disturbance rejection.</blockquote>
+          <div class="chips">
+            <span class="chip meta">Pure metaphor</span>
+          </div>
+          <p>Neuroscience supports feedforward commands, internal models, and impedance regulation via co-contraction for fast interceptive actions <em>in general</em> — Milner &amp; Franklin (2005) showed the nervous system adding feedforward co-contraction by the second trial of a novel force field, halving hand-path error; Crevecoeur &amp; Scott (2014) argue ~50 ms feedback delays plus short-range stiffness alone cannot explain very fast corrections, and a state-estimation (model-based) controller fits better; Maeda et al. (2018) showed feedforward learning transferring to long-latency (~50 ms) feedback responses. All of that is arm-reaching and perturbation research, not volleys.</p>
+          <p>A literal PID loop does not transfer: a volley has no continuous error signal to integrate during a 3–5 ms dwell inside a ~200 ms reaction window, so correction during contact is physically impossible. “Disturbance rejection” in engineering means continuous measurement and actuation; the volleyer instead presets impedance and trajectory <em>before</em> the disturbance arrives. What the metaphor gestures at — anticipatory stiffening, prediction from opponent cues, trial-to-trial updating — is real, but it maps to feedforward control and state estimation, not DCS/PLC architecture. The full honest version is in the motor-control section below.</p>
+        </article>
+      </section>
+
+      <section aria-labelledby="deep-h">
+        <h2 id="deep-h">The three problems, in depth</h2>
+        <p class="sub">Direction, underspin, and time — switch tabs. Evidence labels are on every claim: measured, coaching, calculation, or unofficial.</p>
+
+        <div class="tabbar" role="tablist" aria-label="Volley control topics">
+          <button role="tab" id="tab-direction" aria-controls="panel-direction" aria-selected="true">Direction change</button>
+          <button role="tab" id="tab-underspin" aria-controls="panel-underspin" aria-selected="false" tabindex="-1">Underspin &amp; the drop volley</button>
+          <button role="tab" id="tab-time" aria-controls="panel-time" aria-selected="false" tabindex="-1">The time problem</button>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="panel-direction" aria-labelledby="tab-direction">
+          <h3>Face at impact decides direction; feet decide whether you can present that face</h3>
+          <p><span class="tag">Coaching consensus</span>The main determinant of ball direction is racket angle at impact. The feel differs by target: hit the outside of the ball for crosscourt, the back of the ball for straight (Tennis Canada / AceCoach direction-control material; Feel Tennis). No peer-reviewed face-angle degrees for crosscourt vs down-the-line volleys exist — consistent with the companion Taichi volley page’s finding — so no degrees are quoted here.</p>
+          <p><span class="tag">Coaching — key correction</span>To change a crosscourt ball down the line, do <strong>not</strong> negate the deflection by angling the wrist — Feel Tennis identifies that as the most common mistake. Instead, hit decisively forward and move diagonally into the ball: <em>angle yourself, not just the racket.</em> Small racket-position adjustments for crosscourt vs line happen inside a compact ~45° sideways turn with forward weight transfer (The Tennis Tribe volley guide).</p>
+          <h3>What the body is doing, by side</h3>
+          <p><span class="tag">Measured</span>Forehand-volley contact is in front on the dominant side with larger trunk rotation; backhand-volley contact is on the non-dominant side with limited rotation and a deliberately held shoulder position to reduce face variability (MDPI 2026). Experts take the racket back less than unskilled players on the forehand volley (−47.2° vs −66.8°, J-STAGE), keeping contact in front. Backswing length and racket-behind-shoulder position differ between service-line and net volleys and between sides (Elliott et al. 1988) — position dictates how much turn is possible. On balls hit at the body, Chao et al. (2008) measured a 55% forehand / 45% backhand split, with different step patterns by side.</p>
+          <h3>Positioning: the bisector, honestly labelled</h3>
+          <p><span class="tag">Measured — baseline only</span>Benguigui et al. (2024, <em>Scientific Reports</em>) tested Cochet’s 1933 theory of angles on 5,679 Hawk-Eye shots from 23 top-100 men and found experts position on the bisector of the opponent’s possible trajectories — a geometric strategy that beats mean/median probabilistic strategies, executed more precisely with experience.</p>
+          <p><span class="tag warn">Limitation — read this</span>That dataset was restricted to back-court rallies with both players behind the service boxes and the ball struck after a bounce. <strong>Volleys and net positions were explicitly excluded</strong>, because repositioning is so limited there. So the bisector is evidence-based for baseline recovery, and only a reasonable <em>coaching extension</em> at the net: stand on the bisector of the passer’s two extreme options, shift as the passer moves, and close in to shrink the funnel. Tactical coaching illustrates the closing effect — a 6-ft player covering 7 ft per side leaves roughly 503 sq ft uncovered standing 2 ft inside the service line, versus ~293 sq ft closed to ~3 ft from the net (Tactical Tennis). That is an illustration, not a measurement.</p>
+          <h3>And the win rates you may have seen quoted</h3>
+          <p><span class="tag warn">Unofficial — do not cite as direction data</span>No peer-reviewed crosscourt-vs-line volley success rate exists. Official 2012 US Open tournament statistics (via secondary reporting) had men winning 66% of net-approach points and 68.7% of serve-and-volley points; open Match Charting Project analyses show the net advantage largely reflects <em>which</em> balls players choose to approach on, not volley direction; recreational charting of ~1,000 matches (Next Level Stats) found a typical recreational volley winning ~51% of points vs ~47% for a baseline groundstroke. None of these isolate volley direction with incoming-ball quality controlled, so none are presented here as direction-change success rates.</p>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="panel-underspin" aria-labelledby="tab-underspin" hidden>
+          <h3>The drop volley, measured: ~40% of incoming speed, and no relaxation at impact</h3>
+          <p><span class="tag">Measured</span>Furuya et al. (2021, <em>PLOS ONE</em>; 11 male college players, EMG plus 1,000 fps impact video) measured returned ball speed as a percentage of incoming speed. The standard volley returns essentially all of it — forehand 104% ± 9%, backhand 101% ± 10%. The drop volley returns forehand 39% ± 4% and backhand 40% ± 3% (p &lt; 0.001). The drop volley gets there by arriving slower and letting the racket flip back after impact — vertical racket trajectories of the two volleys are similar, and the difference is forward displacement and post-impact flip-back, not a carved diagonal path.</p>
+          <p><span class="tag">Measured</span>The EMG result kills a coaching myth: forearm activity in the drop volley is lower than in the standard volley just before and after impact, <strong>but it rises gradually toward impact in every muscle and every condition — sudden deactivation never occurs.</strong> Forearm co-contraction sits near 100% (balanced flexor/extensor) in the drop volley; in the standard forehand volley it rises toward ~300% (flexor-dominant), while the standard backhand stays under 100% (extensor-dominant). Triceps dominates biceps in standard volleys — an elbow-extension push. Touch is a quieter preset, not a release.</p>
+          <p><span class="tag">Measured</span>Grip firmness does not set rebound speed: rebound velocity is practically independent of grip firmness (Liu 1983), and zero vs maximal grip produced no significant difference in post-impact ball velocity on off-centre impacts (Grabiner et al. 1983). One disagreement to keep visible: Hatze (1976) modelled a tight grip increasing impulse and vibrational shock, and off-centre forehand work suggests a firm grip may reduce flight-time and angle deviation — so grip may matter for <em>accuracy and vibration</em> on off-centre hits even though it does not change <em>speed</em>. The drop volley’s speed reduction is explained by racket speed plus flip-back, not by a loose hand.</p>
+          <h3>Underspin physics — and the rpm that does not exist</h3>
+          <p><span class="tag warn">No volley rpm exists</span><strong>No peer-reviewed volley spin rate in rpm was found.</strong> Yandell’s 1997 US Open high-speed study filmed 700+ shots including volleys, but the accessible published tables report groundstrokes and serves only. For context only — groundstrokes, <em>not</em> volleys: men’s underspin backhands averaged 2,127–3,244 rpm across 10 players (Courier 3,244 rpm; Chang 2,813 rpm) against topspin backhands of 1,250–2,382 rpm; Novotna’s underspin backhand reached 3,375 rpm; ATP TDI Top-10 forehand spin averages 2,708 rpm. Any page that states a volley rpm is inventing it.</p>
+          <p><span class="tag">Physics — general</span>Backspin produces upward Magnus lift opposing gravity (Brody; standard aerodynamics), so an underspun ball floats longer and carries deeper for the same launch, then — at a shallow bounce angle — skids and stays low; at a steep angle it can sit up. Topspin does the opposite. For the volleyer: light underspin helps a low volley clear the net and still drop in, and keeps the bounce low for the passer; excess float on a high volley risks sailing long. No volley-specific lift coefficient or depth delta was found.</p>
+          <h3>Punch, block, drop — what is actually distinguished</h3>
+          <p><span class="tag">Coaching taxonomy</span>Coaching distinguishes the punch (short forward push, slightly open face, light underspin as a by-product), the block (minimal movement, face preset against pace), the drop (absorb, flip-back), and the swinging volley (a full groundstroke swing — advanced and situational). <span class="tag">Measured</span>Peer-reviewed mechanics exist only for standard vs drop (Furuya et al. 2021, above). No peer-reviewed face-angle or swing-path degrees distinguish a “slice volley” from a “punch volley.” The coaching consensus is that underspin on most volleys is a by-product of Continental grip + slightly open face + short forward motion — not an intentionally carved slice — except on drop volleys and low balls, where a more open face is needed to lift.</p>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="panel-time" aria-labelledby="tab-time" hidden>
+          <h3>Why the volley is anticipatory, not reactive</h3>
+          <p><span class="tag">Measured</span>Chow et al. (1999) measured reaction time — ball release to first racket movement — at <strong>226 ms on the forehand and 205 ms on the backhand</strong> (backhand significantly shorter), with stroke time from first movement to impact of <strong>381 ms against fast balls up to 803 ms against slow balls</strong>. Forearm activity scales with incoming ball speed and rises shortly before impact: tighten late, hold through impact.</p>
+          <p><span class="tag warn">Disagreement — flagged</span>Andrew et al. (2003), testing novice-to-intermediate players, found the opposite ordering — forehand shorter than backhand by 14 ms — and overall times 10–30 ms shorter than Chow’s, attributed to skill level and ball speeds (16.5–26.3 m/s). A separate ball-velocity/illumination study reports reaction times of ~195–263 ms across conditions. Teach “~200–230 ms to start moving” as a range, not a fixed forehand/backhand law.</p>
+
+          <div class="chart" role="img" aria-label="Bar chart of calculated flight times for a 90 mph passing shot: 455 milliseconds from baseline to a volleyer at the service line, about 400 milliseconds with drag to a volleyer closed 2 metres from the net, 346 milliseconds ignoring drag, and 124 milliseconds in a net-to-net doubles exchange. Dashed markers show measured reaction times of 205 milliseconds backhand and 226 milliseconds forehand.">
+            <p class="chart-title">Flight time of a 90 mph (40.2 m/s) passing shot vs your reaction time</p>
+            <p class="chart-note">Calculations from ITF court dimensions (baseline–net 39 ft / 11.89 m; service line–net 21 ft / 6.40 m). Dashed lines: measured time just to <em>start</em> moving (Chow et al. 1999) — the stroke itself needs a further 381–803 ms.</p>
+            <div class="chart-plot">
+              <div class="marker" style="left:41%"><span>BH reaction 205 ms</span></div>
+              <div class="marker" style="left:45.2%"><span style="transform:translateX(-8%)">FH reaction 226 ms</span></div>
+              <div class="bar-row">
+                <div class="bar-label">Passer at baseline → volleyer at service line (18.3 m), ignoring drag — <b>455 ms</b></div>
+                <div class="bar-track"><div class="bar-fill" style="width:91%"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-label">Passer at baseline → volleyer closed 2 m from net (13.9 m), with drag (~35 m/s average) — <b>≈400 ms</b></div>
+                <div class="bar-track"><div class="bar-fill" style="width:80%"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-label">Same 13.9 m, ignoring drag — <b>346 ms</b></div>
+                <div class="bar-track"><div class="bar-fill alt" style="width:69.2%"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-label">Doubles net-to-net exchange (~5 m), ignoring drag — <b>124 ms</b></div>
+                <div class="bar-track"><div class="bar-fill alt" style="width:24.8%"></div></div>
+              </div>
+              <div class="axis"><span>0 ms</span><span>125</span><span>250</span><span>375</span><span>500 ms</span></div>
+            </div>
+          </div>
+
+          <p>Even with drag doing you a favour, the total time available against a true 90 mph pass is comparable to reaction time plus stroke time — and in a close doubles exchange it is <em>less than reaction time alone</em>. At ATP average speeds (forehand 75 mph = 33.5 m/s; backhand 68 mph = 30.4 m/s) the same flights take roughly 15–25% longer, which is why most club volleys feel manageable and genuine 90 mph passes do not. The conclusion is structural: against pace, the volley must be organised before the opponent hits — split-step timing, bisector-based positioning, pre-set face, and stiffness preset scaled to expected pace.</p>
+          <h3>Contact point, as measured</h3>
+          <p><span class="tag">Measured</span>Chao et al. (2008) measured contact heights of 106.8–122.5 cm across lateral locations (no significant difference), with ball velocity at impact of 14.63–18.95 m/s in their skilled sample. Elliott et al. used 15.7 m/s pre-impact balls. No peer-reviewed “centimetres in front of the body” contact distance exists — “in front of the sternum / in front of the front foot” remains a coaching cue, not a measurement.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="motor-h">
+        <h2 id="motor-h">Motor control, stated honestly</h2>
+        <p class="sub">The old page framed the volley as an industrial control system. Here is what motor-control science actually supports — labelled general, not tennis-specific, because no study has measured any of this during a volley.</p>
+        <p><strong>Feedforward first.</strong> Fast interceptive actions rely primarily on feedforward commands — predicted trajectory, preset stiffness — because sensory feedback delays (~50 ms for long-latency reflexes, longer for voluntary correction) exceed the useful correction window at the net.</p>
+        <p><strong>Impedance regulation is real.</strong> The nervous system raises arm viscoelastic stiffness by co-contraction in anticipation of a disturbance, then reduces it as internal models improve (Milner &amp; Franklin 2005: feedforward co-contraction added by the second trial in a novel force field, halving hand-path error). In volley terms: preset grip and wrist stiffness scaled to expected pace, chosen before contact — Chow’s finding that forearm activity scales with ball speed is consistent with this. White et al. (2011) found grip-force peaks ~65 ms <em>after</em> peak load in a tapping task and pre-programmed — general motor control, not tennis, but the same feedforward signature.</p>
+        <p><strong>Internal models explain the fast corrections that do happen.</strong> State-estimation (model-based) control fits very fast corrections better than pure stiffness or pure PID feedback (Crevecoeur &amp; Scott 2014), and feedforward learning transfers to long-latency feedback responses, suggesting a shared internal model (Maeda et al. 2018). In volley terms, the “model” is reading opponent cues, bisector positioning, and split-step timing — all of which happen before the ball is struck.</p>
+        <div class="metaphor-box">
+          <p class="mb-title">Metaphor only — if the industrial framing is kept at all</p>
+          <p>Plant / DCS / PLC / PID is a metaphor for the volley, not a mechanism. Translated honestly: “setpoint” = the face orientation and stiffness you preset before the opponent hits; “disturbance rejection” = impedance preset by co-contraction, not continuous correction; “error correction” = learning between points and between shots, never during the 3–5 ms of contact. No PID loop operates during contact, and no tennis-specific PID, impedance (N·m/rad), or feedforward-gain values exist in the literature.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="drills-h">
+        <h2 id="drills-h">Club-player drills</h2>
+        <p class="sub">For 3.0–5.0 players, juniors, and coaches. Each drill carries its evidence label — most net drills are coaching consensus, and the page says so rather than dressing them up.</p>
+
+        <h3>Direction change</h3>
+        <div class="drill">
+          <h4>Call-and-send <span class="tag">Coaching — Tennis Canada / AceCoach</span></h4>
+          <p>A feeder sends medium balls; the volleyer pre-calls crosscourt, line, or inside-out, then progresses to random feeds with no call. Play out the point, first to 7. The volley version starts just behind the service line (first-volley position). It trains the face preset plus the diagonal step — the two things that actually change direction — instead of the wrist flick.</p>
+        </div>
+        <div class="drill">
+          <h4>Line-and-cross rally <span class="tag">Coaching — Sportplan</span></h4>
+          <p>Groups of four: one end always plays crosscourt, the other always down the line; switch roles on the coach’s call. Compete for the longest rally or fewest errors. Trains holding a face orientation while moving.</p>
+        </div>
+        <div class="drill">
+          <h4>Target scoring <span class="tag">Coaching — Active.com</span></h4>
+          <p>Cones divide the service boxes into zones. Ten fed forehand volleys crosscourt, then ten down the line, scored 3/2/1 by zone. The lesson it teaches: small face changes make big direction changes — with the feet moving diagonally. Cue for all three: <em>“Angle yourself”</em> — step diagonally forward toward the target line, point the face at the target before contact, push through.</p>
+        </div>
+
+        <h3>Underspin control</h3>
+        <div class="drill">
+          <h4>Two preset speeds <span class="tag">Measured basis — Furuya et al. 2021</span></h4>
+          <p>Practise the standard-vs-drop contrast as two presets chosen before the feed: a firm push that returns pace deep, versus a quiet racket that allows post-impact flip-back and drops the ball short — without trying to “relax at impact,” which the EMG data refute. Start with soft feeds; in the study, the drop volley was used by players who already played it confidently in matches, so treat it as advanced.</p>
+        </div>
+        <div class="drill">
+          <h4>Moving-closer consistency rally <span class="tag">Coaching — Sportplan</span></h4>
+          <p>Crosscourt volley rally starting at the service line; step in toward the net after each shot, then back out. Control over power, no backswing, light backspin accepted as a by-product for direction. Keep the face slightly open; do not carve under the ball. Cue: <em>“Open face lifts low balls; forward push controls depth.”</em> Underspin is a by-product — do not chase spin.</p>
+        </div>
+
+        <h3>Absorbing pace</h3>
+        <div class="drill">
+          <h4>Block against pace <span class="tag">Measured basis — Chow 1999; Furuya 2021</span></h4>
+          <p>Against fast balls, reduce the racket’s forward speed and preset stiffness appropriate to the pace (forearm activity scales with ball speed; the drop volley is simply less forward motion). The block volley is a face preset with minimal push and contact in front.</p>
+        </div>
+        <div class="drill">
+          <h4>Close-volley reflex progression <span class="tag">Coaching — standard progression, no peer-reviewed dosage</span></h4>
+          <p>A partner at the service line feeds firm balls at a volleyer 2–3 m from the net. The volleyer split-steps and blocks to a large target (deep middle) — no backswing, no wrist flick. Raise the pace only when the face stays stable. Cue: <em>“Meet it in front, let the ball do the work, finish in front.”</em></p>
+        </div>
+
+        <div class="dont">
+          <h3>What not to copy</h3>
+          <ul>
+            <li><strong>Chopping down / carving under the ball.</strong> Closes the face into the net or scoops the ball up into a pop-up, and has no measured benefit. Replace with the short forward push.</li>
+            <li><strong>Wrist-flicking for angle.</strong> Identified as the most common direction-change mistake; it breaks the ~90° shape and face stability. Angle with feet and trunk.</li>
+            <li><strong>Palm-gap grip experiments.</strong> An unmeasured forum anecdote; it risks a loose face against pace and an inconsistent grip shade. Keep heel pad and index knuckle on bevel 2 (Continental), fingers wrapped, grip firm just before contact.</li>
+            <li><strong>Thumb/index steering.</strong> Refuted by finger-pressure measurement — peaks are thumb tip and little finger. Do not cue it.</li>
+            <li><strong>Switching grips between sides.</strong> There is no time at the net; Continental on both sides is unanimous coaching and consistent with the reaction-time data.</li>
+            <li><strong>Sudden loosening at impact for touch.</strong> Directly refuted by EMG: activity rises gradually and never drops. Teach a quieter preset and a slower racket instead.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="limits-h">
+        <h2 id="limits-h">Frame-reading limits</h2>
+        <p class="sub">What slow-motion video of one point can and cannot support — the same standard applied to the reel at the top of this page.</p>
+        <ul>
+          <li><strong>One point is an anecdote.</strong> The Alcaraz reel shows a single low drop volley with broadcast replays. It can anchor what the stroke looks like; it cannot establish what Alcaraz — or anyone — does in general.</li>
+          <li><strong>30 fps cannot resolve contact.</strong> Ball–racket dwell is ~3–5 ms; at 30 fps a frame spans ~33 ms, so contact itself falls between frames. Face angle at impact, swing-path direction through contact, and any “carving” motion are not measurable from this footage.</li>
+          <li><strong>No forces, no spin, no speeds.</strong> Grip force, muscle activity, spin rate, and ball velocity require instrumented measurement (EMG, force sensors, high-speed cameras at 1,000 fps, Hawk-Eye). None can be read off broadcast frames, and none are claimed from them here.</li>
+          <li><strong>Broadcast angles distort.</strong> A single camera view compresses depth and rotates apparent angles; a face that “looks open by X degrees” on screen is not a measurement.</li>
+          <li><strong>Selection bias.</strong> Highlight reels show the volley that worked. They say nothing about success rates — which is why this page’s rates come from labelled charting and studies, not from highlights.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="verify-h">
+        <h2 id="verify-h">Could not verify</h2>
+        <p class="sub">Asked, searched, and not found in the literature. These stay open rather than being filled with plausible numbers.</p>
+        <ul class="verify-list">
+          <li>Any peer-reviewed volley spin rate in rpm — forehand or backhand, punch, slice, or drop. (Yandell filmed volleys in 1997; no volley table was located in accessible sources.)</li>
+          <li>Peer-reviewed volley face-angle degrees for crosscourt vs down-the-line, slice vs punch, or low vs high balls.</li>
+          <li>Swing-path inclination in degrees for any volley type, and any kinematic “carved vs blocked” distinction.</li>
+          <li>Contact distance in front of the body (cm) from peer-reviewed volley studies.</li>
+          <li>Any quantification of centre-of-mass height “absorbing” a given ball speed.</li>
+          <li>Any measurement of a palm-gap grip’s effect on accuracy, ball speed, or face stability.</li>
+          <li>Independent thumb/index face-angle control (no measurement found; the available finger-pressure data contradict it).</li>
+          <li>Tennis-specific PID/DCS/PLC parameters, impedance values (N·m/rad), or feedforward gains during volleys.</li>
+          <li>Crosscourt-volley vs down-the-line-volley success rates controlling for incoming ball quality.</li>
+          <li>The often-quoted “grip force increases ~50 ms before impact” as a primary volley measurement — only secondary forum recollection of forehand research was located.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="sources-h">
+        <h2 id="sources-h">Sources</h2>
+        <p class="sub">Peer-reviewed and primary sources carry the numbers; coaching sources are labelled coaching. All read 28 November 2026.</p>
+        <h3>Peer-reviewed / primary</h3>
+        <ul class="sources">
+          <li>Furuya et al. 2021, <em>PLOS ONE</em> — standard ~100% vs drop ~40% return speed; EMG gradual increase, never sudden relaxation; racket flip-back. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8439447/">pmc.ncbi.nlm.nih.gov/articles/PMC8439447</a> <span class="kind">(verified live in the research window)</span></li>
+          <li>MDPI 2026, volley kinematics — racket–forearm ~90° maintained; shoulder and pelvis patterns. <a href="https://www.mdpi.com/2411-5142/11/2/203">mdpi.com/2411-5142/11/2/203</a></li>
+          <li>J-STAGE, forehand volley kinematics — racket–forearm 97.9–108.5°; expert trunk rotation; takeback −47.2° vs −66.8°. <a href="https://www.jstage.jst.go.jp/article/tennis/29/0/29_1/_article/-char/en">jstage.jst.go.jp/article/tennis/29/0/29_1</a></li>
+          <li>Chao et al. 2008, ISBS (includes Chow et al. 1999 summaries) — reaction and stroke times; contact height 106.8–122.5 cm; ball velocity at impact 14.63–18.95 m/s. <a href="https://ojs.ub.uni-konstanz.de/cpa/article/download/1922/1790">ojs.ub.uni-konstanz.de/cpa/article/download/1922/1790</a></li>
+          <li>Liu 1983 — rebound velocity practically independent of grip firmness. <a href="https://pubmed.ncbi.nlm.nih.gov/6645867/">pubmed.ncbi.nlm.nih.gov/6645867</a></li>
+          <li>Grabiner et al. 1983 — zero vs maximal grip: no difference in post-impact velocity. <a href="https://pubmed.ncbi.nlm.nih.gov/6656566/">pubmed.ncbi.nlm.nih.gov/6656566</a></li>
+          <li>Takahashi et al. 2000 — finger pressure peaks at thumb tip and little finger. <a href="https://cir.nii.ac.jp/crid/1390282681047462656?lang=en">cir.nii.ac.jp/crid/1390282681047462656</a></li>
+          <li>Benguigui et al. 2024, <em>Scientific Reports</em> — Cochet bisector supported for baseline rallies (5,679 Hawk-Eye shots); volleys excluded. <a href="https://pure.cardiffmet.ac.uk/ws/portalfiles/portal/5493779/41598_2024_Article_53136.pdf">pure.cardiffmet.ac.uk (PDF)</a></li>
+          <li>Milner &amp; Franklin 2005 — feedforward co-contraction and impedance; ~50% error reduction (general reaching). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1474192/">pmc.ncbi.nlm.nih.gov/articles/PMC1474192</a></li>
+          <li>Crevecoeur &amp; Scott 2014 — ~50 ms feedback delays; state-estimation control (general). <a href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003869">journals.plos.org/ploscompbiol</a></li>
+          <li>Maeda et al. 2018 — feedforward learning transfers to long-latency feedback responses (general). <a href="https://www.jneurosci.org/node/637362.full.print">jneurosci.org/node/637362</a></li>
+          <li>White et al. 2011 — grip-force peak ~65 ms after peak load, pre-programmed (general grip-impedance study). <a href="https://pubmed.ncbi.nlm.nih.gov/21640167/">pubmed.ncbi.nlm.nih.gov/21640167</a></li>
+          <li>Knudson grip-force work (forehand, not volley) — pre-impact grip consistent; post-impact peak force 4–309 N. <a href="https://cir.nii.ac.jp/crid/1361418520290330752">cir.nii.ac.jp/crid/1361418520290330752</a></li>
+        </ul>
+        <h3>Official / analyst data</h3>
+        <ul class="sources">
+          <li>ATP Infosys Beyond The Numbers (TDI) — Top-10 averages: forehand 75 mph, backhand 68 mph; forehand spin 2,708 rpm (groundstrokes). <a href="https://www.atptour.com/en/news/dimitrov-infosys-atp-beyond-the-numbers-october-2024/">atptour.com</a></li>
+          <li>ITF court dimensions via Sport Rules summary — 78 ft total; 39 ft baseline–net; 21 ft service line–net. <a href="https://sportrules.org/tennis/tennis-court-dimensions-and-markings/">sportrules.org</a></li>
+          <li>Yandell spin study via forum repost — groundstroke slice/topspin rpm only; no volley table. <a href="https://tt.tennis-warehouse.com/index.php?threads/myth-of-heavy-shot-explained-part-3.77907/">tt.tennis-warehouse.com</a></li>
+          <li>Brody, ball-flight “windows” — backspin Magnus lift and flight behaviour (general physics). <a href="https://tennisone.tennisplayer.net/club/lessons/brody/windows/accept.php">tennisone.tennisplayer.net</a></li>
+        </ul>
+        <h3>Coaching (labelled coaching, not measurement)</h3>
+        <ul class="sources">
+          <li>Essential Tennis, volley guide — high-to-low U/J slow-motion observation. <a href="https://www.essentialtennis.com/mastering-tennis-volley-complete-guide/">essentialtennis.com</a></li>
+          <li>Feel Tennis — change direction by moving diagonally, not wrist angle. <a href="https://www.feeltennis.net/cross-court-down-the-line/">feeltennis.net</a></li>
+          <li>AceCoach / Tennis Canada, Direction Control — face determines direction; call-and-send drills. <a href="https://acecoach.com/wp-content/uploads/2022/02/DirectionControl.pdf">acecoach.com (PDF)</a></li>
+          <li>Crespo, ITF biomechanics summary (Elliott et al. 1988) — advanced players move the racket forward and downward after impact. <a href="http://miguelcrespo.net/wp-content/uploads/2020/01/1998-Crespo-What-research-ITF-CSSR-17.pdf">miguelcrespo.net (PDF)</a></li>
+          <li>Reel: Tennis TV, Facebook, 7 November 2026 — Alcaraz low drop volley, Rolex Paris Masters. <a href="https://www.facebook.com/reel/988079243776455/">facebook.com/reel/988079243776455</a></li>
+        </ul>
+      </section>
+
+      <footer>
+        <p>Deep-research page built to replace the earlier volley-direction article. Companion research: <a href="https://protennis-player.github.io/research/taichi-volley.html">Taichi volley — the ~90° frame and soft hands, measured</a>. Where this page and a coaching slogan disagree, the labelled evidence wins; where the evidence runs out, the page says so.</p>
+      </footer>
+
+    </main>
+
+    <script>
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+        function select(tab, focus) {
+          tabs.forEach(function (t) {
+            var panel = document.getElementById(t.getAttribute('aria-controls'));
+            var on = t === tab;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            t.tabIndex = on ? 0 : -1;
+            if (panel) panel.hidden = !on;
+          });
+          if (focus) tab.focus();
+        }
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener('click', function () { select(tab, false); });
+          tab.addEventListener('keydown', function (e) {
+            var j = null;
+            if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+            else if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+            else if (e.key === 'Home') j = 0;
+            else if (e.key === 'End') j = tabs.length - 1;
+            if (j !== null) { e.preventDefault(); select(tabs[j], true); }
+          });
+        });
+      })();
+    </script>
+  <nav class="post-nav">
+  <a href="index.html">&larr; Research Index</a>
+  <a href="index.html">All Research</a>
+  <a href="split-step-neurology.html">The Elite Split Step &rarr;</a>
+</nav>
+<footer class="tu-footer">
+  <p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
+  <p class="meta">Tennis Unified Library · Tennis Future Lab · Research Index</p>
+</footer>
 </body>
 </html>
