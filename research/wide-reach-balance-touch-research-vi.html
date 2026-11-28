@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="canonical" href="https://protennis-player.github.io/research/wide-reach-balance-touch-research-vi.html">
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/wide-reach-balance-touch-research.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/wide-reach-balance-touch-research-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/wide-reach-balance-touch-research.html">
+<style>
+.breadcrumb,.breadcrumb a,.tu-footer,.tu-footer p,.tu-footer a{color:#54656f}
+h1{color:#14201a}
+@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a,.tu-footer,.tu-footer p,.tu-footer a{color:#a7b7c2}h1{color:#edf4f7}}
+</style>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Nghiên cứu tầm với rộng, thăng bằng &amp; cảm giác bóng</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --bg: #f4f6f8;
+        --surface: #ffffff;
+        --surface-2: #eef2f5;
+        --ink: #16222e;
+        --ink-soft: #3d4f60;
+        --muted: #5d7183;
+        --line: #d3dde4;
+        --accent: #0f5f9e;
+        --accent-ink: #ffffff;
+        --accent-soft: #e3eef7;
+        --warn-bg: #fdf3e2;
+        --warn-line: #e3b45c;
+        --warn-ink: #6d4c08;
+        --bad-bg: #fbeae7;
+        --bad-line: #d98a7d;
+        --bad-ink: #7c2d1e;
+        --good-bg: #e7f3ea;
+        --good-line: #7fb08c;
+        --good-ink: #1e5c33;
+        --bar-a: #0f5f9e;
+        --bar-b: #9db8cc;
+        --shadow: 0 1px 3px rgba(18, 34, 48, .08);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d141b;
+          --surface: #16212c;
+          --surface-2: #1c2a38;
+          --ink: #e9f0f6;
+          --ink-soft: #c3d2de;
+          --muted: #93a7b8;
+          --line: #2c3f50;
+          --accent: #5aa9e6;
+          --accent-ink: #0b1520;
+          --accent-soft: #1d3448;
+          --warn-bg: #3a2f16;
+          --warn-line: #a07c2e;
+          --warn-ink: #f0d48a;
+          --bad-bg: #3d211c;
+          --bad-line: #a05a4c;
+          --bad-ink: #f2b3a6;
+          --good-bg: #1d3524;
+          --good-line: #4f7d5e;
+          --good-ink: #a5dcb6;
+          --bar-a: #5aa9e6;
+          --bar-b: #54707f;
+          --shadow: 0 1px 3px rgba(0, 0, 0, .4);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 17px;
+        line-height: 1.62;
+      }
+      .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px 72px; }
+
+      header.hero { padding: 40px 0 8px; }
+      .kicker {
+        font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+        color: var(--accent); margin: 0 0 12px;
+      }
+      h1 {
+        font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+        font-size: clamp(30px, 6vw, 46px); line-height: 1.14; font-weight: 700;
+        margin: 0 0 14px; color: var(--ink);
+      }
+      .lede { font-size: 19px; color: var(--ink-soft); margin: 0 0 16px; max-width: 46em; }
+      .meta-line { font-size: 14px; color: var(--muted); margin: 0; }
+      .meta-line strong { color: var(--ink-soft); }
+
+      h2 {
+        font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+        font-size: clamp(23px, 4.5vw, 30px); line-height: 1.25; font-weight: 700;
+        margin: 52px 0 6px; color: var(--ink);
+      }
+      h2 .sec-num { color: var(--accent); font-size: .72em; margin-right: .35em; }
+      h3 { font-size: 18px; margin: 30px 0 6px; color: var(--ink); }
+      p { margin: 10px 0; }
+      .section-intro { color: var(--ink-soft); margin-top: 4px; }
+      a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+      ul, ol { padding-left: 1.35em; }
+      li { margin: 7px 0; }
+      small { font-size: 14px; }
+
+      .card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 20px 22px; box-shadow: var(--shadow); margin: 18px 0;
+      }
+      .callout {
+        border: 1px solid var(--warn-line); background: var(--warn-bg); color: var(--ink);
+        border-radius: 10px; padding: 16px 20px; margin: 18px 0;
+      }
+      .callout p { margin: 6px 0; }
+      .callout .callout-title { font-weight: 700; color: var(--warn-ink); margin-top: 0; }
+      .note-box {
+        border: 1px solid var(--line); background: var(--surface-2);
+        border-radius: 10px; padding: 16px 20px; margin: 18px 0;
+      }
+      .note-box p { margin: 6px 0; }
+
+      .tag {
+        display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .04em;
+        padding: 2px 9px; border-radius: 999px; vertical-align: baseline; white-space: nowrap;
+        border: 1px solid transparent;
+      }
+      .tag-measured { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+      @media (prefers-color-scheme: dark) { .tag-measured { color: #a9d2f5; } }
+      .tag-cue { background: var(--good-bg); color: var(--good-ink); border-color: var(--good-line); }
+      .tag-avoid { background: var(--bad-bg); color: var(--bad-ink); border-color: var(--bad-line); }
+      .tag-open { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-line); }
+
+      /* Videos */
+      .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0 6px; }
+      @media (max-width: 620px) { .video-grid { grid-template-columns: 1fr; } }
+      figure.video { margin: 0; }
+      figure.video video {
+        width: 100%; aspect-ratio: 9 / 16; max-height: 560px; object-fit: contain;
+        background: #000; border-radius: 10px; display: block;
+      }
+      figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+      figcaption strong { color: var(--ink-soft); }
+      figure.sheet { margin: 22px 0 6px; }
+      figure.sheet img { width: 100%; height: auto; border-radius: 10px; display: block; border: 1px solid var(--line); }
+
+      /* Takeaways */
+      ol.takeaways { list-style: none; padding: 0; margin: 18px 0; counter-reset: tk; }
+      ol.takeaways li {
+        counter-increment: tk; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 10px; padding: 16px 20px 16px 58px; margin: 12px 0; position: relative;
+        box-shadow: var(--shadow);
+      }
+      ol.takeaways li::before {
+        content: counter(tk); position: absolute; left: 18px; top: 15px;
+        font-family: "Iowan Old Style", Palatino, Georgia, serif; font-weight: 700; font-size: 22px; color: var(--accent);
+      }
+      ol.takeaways strong { color: var(--ink); }
+
+      /* Tables */
+      .table-scroll { margin: 16px 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+      table { border-collapse: collapse; width: 100%; font-size: 15px; }
+      caption { text-align: left; font-weight: 700; padding: 12px 14px 4px; color: var(--ink); font-size: 15px; }
+      th, td { padding: 9px 14px; text-align: left; vertical-align: top; }
+      thead th { border-bottom: 2px solid var(--line); color: var(--ink-soft); font-size: 13px; text-transform: uppercase; letter-spacing: .05em; }
+      tbody tr + tr td, tbody tr + tr th { border-top: 1px solid var(--line); }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+      @media (max-width: 560px) {
+        table { font-size: 14px; }
+        th, td { padding: 8px 10px; }
+      }
+      .src { font-size: 13px; color: var(--muted); }
+
+      /* Bar charts */
+      .chart { margin: 18px 0; }
+      .chart figcaption { margin-top: 6px; }
+      .chart-group { font-weight: 700; margin: 14px 0 2px; }
+      .bar-row { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+      .bar-name { flex: 0 0 52px; font-size: 14px; color: var(--ink-soft); }
+      .bar-track { flex: 1 1 auto; background: var(--surface-2); border-radius: 4px; height: 20px; min-width: 0; }
+      .bar-fill { height: 100%; border-radius: 4px; }
+      .bar-fill.open { background: var(--bar-b); }
+      .bar-fill.square { background: var(--bar-a); }
+      .bar-val { flex: 0 0 auto; font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
+
+      /* Drills */
+      .drill { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 22px; margin: 14px 0; box-shadow: var(--shadow); }
+      .drill h3 { margin-top: 0; font-size: 17px; }
+      .drill p { margin: 6px 0; }
+      .avoid-list li { margin: 10px 0; }
+
+      .sources { font-size: 15px; }
+      .sources li { margin: 10px 0; overflow-wrap: anywhere; }
+      footer { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 18px; font-size: 14px; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+<header class="site-top">
+<a class="site-brand" href="https://tenniskb.github.io/"><img src="../assets/tfl_logo.png" alt="Logo Thư Viện Tennis Unified"><span>Tennis Unified</span></a>
+<nav class="site-nav" aria-label="Điều hướng chính">
+<a href="../index-vi.html">Nghiên cứu quần vợt</a>
+<a href="index-vi.html" class="active">Mục lục nghiên cứu</a>
+<a href="../index-vi.html#stroke-guides">Hướng dẫn cú đánh</a>
+<a href="taichi-volley-vi.html">Volley Thái Cực</a>
+<span class="lang-toggle"><a href="wide-reach-balance-touch-research.html">EN</a> | <a href="wide-reach-balance-touch-research-vi.html" aria-current="page">VI</a></span>
+</nav>
+<div class="site-right">Tennis Unified Library</div>
+</header>
+<nav class="breadcrumb"><a href="../index-vi.html">Nghiên cứu quần vợt</a> / <a href="index-vi.html">Mục lục nghiên cứu</a> / Tầm với cực rộng: Thăng bằng khi di chuyển &amp; cảm giác bóng ở độ duỗi tối đa</nav>
+    <main class="wrap">
+
+      <header class="hero">
+        <p class="kicker">Nghiên cứu chuyên sâu · Cơ sinh học quần vợt</p>
+        <h1>Tầm với cực rộng: Thăng bằng khi di chuyển &amp; cảm giác bóng ở độ duỗi tối đa</h1>
+        <p class="lede">Bằng chứng đo lường thực sự nói gì về các cú đánh trong đoạn reel dưới đây — đánh bóng khi đang chạy, hãm đà trên một chân mà không sụp đổ, và tạo cảm giác bóng khi chuỗi động lực đã bị phá vỡ. Phòng thủ ở tầm rộng hóa ra là ba vấn đề khác nhau, và chúng có ba đáp án khác nhau.</p>
+        <p class="meta-line"><strong>Nghiên cứu ngày 28 tháng mười một năm 2026</strong> · Dành cho tay vợt câu lạc bộ 3.0–5.0 NTRP, tay vợt trẻ và huấn luyện viên · Dữ liệu đo lường (cơ sinh học bình duyệt, theo dõi Hawk-Eye, ATP / TennisViz / TDI) được ghi nhãn kèm quần thể nghiên cứu trong suốt bài và tách riêng khỏi các gợi ý huấn luyện. Nơi nào không tồn tại con số đo lường, trang này nói rõ điều đó thay vì bịa ra một con số.</p>
+      </header>
+
+      <h2><span class="sec-num">1</span>Đoạn reel</h2>
+      <p class="section-intro">Đoạn highlight của Tennis TV về Carlos Alcaraz tại Nitto ATP Finals ở Torino (sân cứng trong nhà), đăng ngày 18 tháng mười một năm 2026 với chú thích “Carlos Alcaraz in Flow State.” Hãy xem trước — rồi đọc xem có thể và không thể kết luận điều gì từ đó.</p>
+
+      <div class="video-grid">
+        <figure class="video">
+          <video controls playsinline preload="metadata" src="../media/wide-reach-balance-touch-research/reach_reel.mp4"></video>
+          <figcaption><strong>Reel gốc (28 s).</strong> Alcaraz duỗi rộng vượt qua đường biên đánh đôi ở phía cú thuận tay, chân ngoài chịu tải; đối thủ của anh lao người thấp ở lưới ở độ duỗi tối đa; Alcaraz lao về phía trước đón một quả bóng ngắn để thực hiện cú đánh cảm giác. Nguồn: <a href="https://www.facebook.com/reel/1901568057679856">Tennis TV on Facebook</a>.</figcaption>
+        </figure>
+        <figure class="video">
+          <video controls playsinline preload="metadata" src="../media/wide-reach-balance-touch-research/reach_slowmotion_0.5x.mp4"></video>
+          <figcaption><strong>Quay chậm 0.5×.</strong> Cùng đoạn clip ở tốc độ một nửa — hữu ích để quan sát cú đặt chân ngoài và bước thu hồi vị trí, không dùng để đo lường bất cứ điều gì (xem các giới hạn bên dưới).</figcaption>
+        </figure>
+      </div>
+
+      <figure class="sheet">
+        <img src="../media/wide-reach-balance-touch-research/contact_sheet.jpg" alt="Bảng khung hình từ reel của Tennis TV: Alcaraz mặc quần short neon duỗi rộng ở cuối sân Torino, đối thủ của anh lao người thấp gần lưới ở độ duỗi tối đa, và Alcaraz di chuyển về phía trước đón một quả bóng ngắn." />
+        <figcaption><strong>Bảng khung hình.</strong> Các khung hình được lấy mẫu từ reel. Danh tính của đối thủ không được xác nhận từ các khung hình này và cố ý không được nêu tên.</figcaption>
+      </figure>
+
+      <div class="callout">
+        <p class="callout-title">Đoạn footage này không thể cho bạn biết điều gì</p>
+        <p>Đây là một đoạn highlight đã qua biên tập ở tốc độ khung hình phát sóng và góc quay rộng. Khoảng cách tầm với, góc khớp, dữ liệu thăng bằng / khối tâm, tốc độ vợt và chất lượng cảm giác bóng <strong>không thể đo được từ các khung hình này</strong>. Reel chỉ là một điểm neo trực quan — mọi khẳng định về cơ sinh học trên trang này đều đến từ nghiên cứu đã công bố được trích dẫn bên dưới, không phải từ video.</p>
+      </div>
+
+      <h2><span class="sec-num">2</span>Điểm chính yếu</h2>
+      <ol class="takeaways">
+        <li><strong>Tư thế đứng mở phòng thủ là cú thuận tay chịu tải cao nhất.</strong> Ở 8 nam tay vợt trình độ cao, nó tạo ra mô-men dạng hông đỉnh 3.6 Nm/kg và lực phản ứng mặt đất theo phương đứng 32.9 N/kg — cao nhất trong ba tư thế đứng được kiểm tra. Phòng thủ rộng tối đa theo thói quen là vấn đề quản lý tải trọng, không chỉ là vấn đề kỹ thuật.</li>
+        <li><strong>Tư thế vuông thắng tư thế mở về tốc độ bóng khi bạn đến kịp.</strong> Ở 42 tay vợt thi đấu đánh cú thuận tay khi chạy từ máy bắn bóng, tư thế vuông đạt +6 km/h (ngang) và +4 km/h (chéo-trong) so với tư thế mở; độ chính xác không khác biệt đáng kể. Điều này <em>không</em> chứng minh tư thế vuông tốt hơn ở độ duỗi tối đa trong trận đấu — các cú bắn bóng có cấu trúc và có thể với tới.</li>
+        <li><strong>Cảm giác bóng = giảm tốc độ bằng cách loại bỏ chuyển động vợt về phía trước.</strong> Cú volley bỏ nhỏ trả lại 39–40% tốc độ bóng đến so với ~101–104% ở cú volley tiêu chuẩn. Hoạt động cơ thấp hơn nhưng tăng <em>dần dần</em> về phía điểm chạm bóng — không có sự thả lỏng đột ngột lúc chạm bóng. Hãy huấn luyện “tay mềm, vợt tĩnh, để nó lật,” chứ không phải “thả lỏng lúc chạm bóng.”</li>
+        <li><strong>Nắm chặt hơn ≠ đánh mạnh hơn (về độ nảy).</strong> Cách cầm vợt kẹp chặt so với tự do không làm thay đổi vận tốc nảy trong mô hình của Liu (1983) hay các kiểm tra thả rơi của Grabiner et al. (1983). Cách cầm vợt quan trọng để kiểm soát vợt <em>sau</em> khi chạm bóng, đặc biệt khi lệch tâm — chính là tình huống bị duỗi rộng.</li>
+        <li><strong>Di chuyển trên sân cứng hiện đại dài hơn quan niệm huấn luyện cũ.</strong> Hawk-Eye tại Australian Open 2021–22: chu kỳ di chuyển trung bình 4.5 m (nam) / 4.2 m (nữ), 80% chu kỳ ≤6 m. Con số cũ “80% &lt;2.5 m” (Roetert 2003, sân đất nện, ghi chép bằng tay) không còn mô tả lối chơi Grand Slam sân cứng nữa.</li>
+        <li><strong>Phòng thủ có thể đánh cắp điểm ở cấp độ đỉnh cao — nhưng hiếm khi.</strong> Medvedev thắng 43% số điểm từ vị trí phòng thủ tại Rotterdam / Doha 2023 (TennisViz / TDI). ATP trình bày điều đó là ngoại lệ, không phải bình thường.</li>
+        <li><strong>Đối với tay vợt câu lạc bộ: mua thêm thời gian, đừng đuổi theo cú thắng điểm.</strong> Lối chơi bóng rộng được gắn nhãn bằng chứng là cú cắt hoặc cú lốp cao, sâu chéo sân, rồi thu hồi vị trí bằng bước chéo chân. Lao người, chịu tải tư thế mở ở cuối biên độ theo thói quen, và vẩy cổ tay tay thẳng ở độ duỗi tối đa không có dữ liệu hiệu suất hỗ trợ và có tín hiệu tải trọng rõ ràng chống lại chúng.</li>
+      </ol>
+
+      <h2><span class="sec-num">3</span>Đánh bóng khi đang chạy</h2>
+      <p class="section-intro">Kiểm tra trực tiếp tốt nhất về tư thế đứng và tốc độ bóng khi di chuyển là Caprioli et al. (2025): 42 tay vợt thi đấu (17 nữ, 25 nam, độ tuổi 13–58, cấp quốc gia / quốc tế) mỗi người đánh 80 cú thuận tay từ máy bắn bóng trong các tình huống chạy ngang và chạy chéo-trong, nhắm vào mục tiêu 2×2 m.</p>
+
+      <div class="table-scroll">
+        <table>
+          <caption>Tốc độ bóng cú thuận tay khi chạy theo tư thế đứng — trung vị, km/h <span class="src">(Caprioli et al. 2025, n=42)</span></caption>
+          <thead>
+            <tr><th>Tình huống</th><th class="num">Tư thế mở</th><th class="num">Tư thế vuông</th><th class="num">Chênh lệch</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Chạy ngang</td><td class="num">116</td><td class="num">122</td><td class="num">+6 km/h</td></tr>
+            <tr><td>Chạy chéo-trong</td><td class="num">114</td><td class="num">118</td><td class="num">+4 km/h</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Cả hai chênh lệch đều có ý nghĩa (p&lt;0.001, kích thước hiệu ứng lớn ~0.91–0.92). Quả bóng nhanh nhất ghi nhận trong nghiên cứu là 167 km/h (nam, chéo vuông, trong nhà). Độ chính xác — tỷ lệ trung vị bóng vào mục tiêu — <strong>không</strong> khác biệt đáng kể theo tư thế đứng (ngang mở 0.30 so với vuông 0.35; chéo mở 0.35 so với vuông 0.40; p&gt;0.05), dù độ tin cậy của độ chính xác qua các set gần bằng không (ICC 0.00–0.26), vì vậy kết quả null đó nên được đọc một cách thận trọng. Tay vợt có độ linh hoạt chuỗi sau tốt đánh nhanh hơn ~6 km/h và chính xác hơn ~7% so với tay vợt có độ linh hoạt thấp trong cùng nghiên cứu.</p>
+
+      <figure class="chart">
+        <p class="chart-group">Chạy ngang</p>
+        <div class="bar-row"><span class="bar-name">Mở</span><div class="bar-track"><div class="bar-fill open" style="width:89%"></div></div><span class="bar-val">116 km/h</span></div>
+        <div class="bar-row"><span class="bar-name">Vuông</span><div class="bar-track"><div class="bar-fill square" style="width:94%"></div></div><span class="bar-val">122 km/h</span></div>
+        <p class="chart-group">Chạy chéo-trong</p>
+        <div class="bar-row"><span class="bar-name">Mở</span><div class="bar-track"><div class="bar-fill open" style="width:88%"></div></div><span class="bar-val">114 km/h</span></div>
+        <div class="bar-row"><span class="bar-name">Vuông</span><div class="bar-track"><div class="bar-fill square" style="width:91%"></div></div><span class="bar-val">118 km/h</span></div>
+        <figcaption>Tốc độ bóng trung vị (độ dài thanh được chia tỷ lệ theo trục 130 km/h), Caprioli et al. (2025), n=42 tay vợt thi đấu, bóng từ máy bắn bóng.</figcaption>
+      </figure>
+
+      <div class="callout">
+        <p class="callout-title">Điều này không cho thấy gì</p>
+        <p>Đây là những cú bắn bóng có thể với tới, dự đoán được (~4–4.5 m di chuyển mỗi cú đánh, khoảng cách 6 giây) — không phải phòng thủ duỗi tối đa trong trận đấu trước quả bóng có góc của đối thủ. <strong>Tốc độ bóng mất đi bao nhiêu ở tầm với tối đa thực sự chưa từng được đo</strong>: không có con số bình duyệt nào cho tốc độ mất ở tầm với tối đa so với vị trí đã ổn định trong thi đấu. Đừng trích dẫn +6 / +4 km/h là “cái giá của việc bị duỗi rộng” — đó là cái giá của tư thế mở so với tư thế vuông <em>khi cả hai đều có thể đạt được</em>.</p>
+      </div>
+
+      <h3>Nơi các nguồn bất đồng: khẳng định về sức mạnh của tư thế mở</h3>
+      <p>Các giả thuyết huấn luyện cũ hơn (được trích dẫn trong phần giới thiệu của Caprioli) khẳng định tư thế mở cho nhiều sức mạnh và độ xoáy hơn, và thu hồi vị trí nhanh hơn vì tay vợt hướng mặt về lưới. Tốc độ bóng đo được của Caprioli mâu thuẫn với khẳng định về sức mạnh, và độ chính xác cùng thời gian thu hồi vị trí không được đo theo cách giải quyết được khẳng định về thu hồi. Dữ liệu tải trọng của Martin (phần tiếp theo) cho thấy tư thế mở — đặc biệt là tư thế mở phòng thủ — tốn kém hơn về thể chất. Cân bằng đo lường hiện tại: <strong>vuông = bóng nhanh hơn, tải trọng thấp hơn; mở = thứ bạn dùng khi thời gian và vị trí ngăn cản bước vào.</strong> Liệu tư thế mở có thu hồi vị trí nhanh hơn hay không vẫn <span class="tag tag-open">Chưa được đo</span></p>
+
+      <h2><span class="sec-num">4</span>Thăng bằng và hãm đà</h2>
+      <p class="section-intro">Hãm đà và chịu tải trên một chân mà không sụp đổ là vấn đề đầu tiên trong ba vấn đề phòng thủ rộng — và là vấn đề có các con số cứng nhất. Martin et al. (2020) đặt 8 nam tay vợt thuận tay phải trình độ cao lên bàn đo lực, đánh một quả bóng xốp cố định với nỗ lực tối đa sau một cú chạy, trong ba tư thế đứng: trung lập tấn công (ANS), mở tấn công (AOS), và mở phòng thủ (DOS — chạy ngang 4.8 m, bóng ở chiều cao túi quần).</p>
+
+      <div class="table-scroll">
+        <table>
+          <caption>Tải trọng đỉnh theo tư thế cú thuận tay <span class="src">(Martin et al. 2020, n=8 nam trình độ cao; bóng xốp — đây là các thước đo tải trọng, không phải tốc độ bóng hay độ chính xác)</span></caption>
+          <thead>
+            <tr><th>Thước đo</th><th class="num">Trung lập</th><th class="num">Mở</th><th class="num">Mở phòng thủ</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Lực phản ứng mặt đất theo phương đứng (N/kg)</td><td class="num">25.4 ± 4.5</td><td class="num">28.4 ± 5.6</td><td class="num"><strong>32.9 ± 7.1</strong></td></tr>
+            <tr><td>Lực phản ứng mặt đất theo phương ngang (N/kg)</td><td class="num">12.0 ± 3.7</td><td class="num">—</td><td class="num"><strong>21.1 ± 2.8</strong></td></tr>
+            <tr><td>Mô-men dạng hông (Nm/kg)</td><td class="num">1.4 ± 0.3</td><td class="num">1.3 ± 0.8</td><td class="num"><strong>3.6 ± 0.8</strong></td></tr>
+            <tr><td>Mô-men xoay ngoài hông (Nm/kg)</td><td class="num">—</td><td class="num">—</td><td class="num">2.1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Lực đứng đỉnh 32.9 N/kg của tư thế mở phòng thủ là ≈3.35× trọng lượng cơ thể qua một chân. Lực khớp hông cũng cao nhất ở tư thế đó (phía trước 5.1 ± 0.9, phía trong 4.6 ± 0.8, nén 22.0 ± 5.4 N/kg), và hông đạt độ gập 68 ± 8°, độ dạng 34 ± 7° và xoay ngoài 24 ± 14° — một tổ hợp mà các tác giả so sánh với tư thế chèn ép FABER lâm sàng. Nghiên cứu đồng hành về gối (Martin et al. 2021) báo cáo, ở mức tóm tắt, rằng tư thế mở phòng thủ cũng làm tăng góc gập / dạng gối tối đa, biên độ gập–duỗi, và lực gối nén, kéo giãn và phía trong đỉnh cùng mô-men dạng / xoay ngoài; các tác giả kết luận nó có khả năng rủi ro chấn thương gối cao hơn. Các bảng gối đầy đủ bị khóa trả phí, vì vậy không có giá trị gối chính xác nào được trích dẫn ở đây.</p>
+
+      <h3>Hãm đà bằng trượt: nhanh hơn — ở những tay vợt đã được xây dựng cho nó</h3>
+      <p><span class="tag tag-measured">Đã đo</span> Ji et al. (2025) kiểm tra 100 tay vợt đại học đỉnh cao (58 nam / 42 nữ, tuổi trung bình 21.4, trung bình 9.8 năm tập luyện) trong các nhiệm vụ đánh-rồi-thu hồi phía cú thuận tay trên sân cứng. Hãm đà bằng trượt so với hãm đà truyền thống cắt giảm thời gian di chuyển <strong>10% ở khoảng cách ngắn và 7% ở khoảng cách dài</strong> (p&lt;0.001). Ai có thể sử dụng kỹ thuật được dự đoán bởi số năm tập luyện, biên độ vận động dạng hông, tốc độ chạy nước rút 10 m, chỉ số sức mạnh phản ứng của chân hãm, lực phản ứng mặt đất của chân hãm, và thời gian thăng bằng thu hồi. Nghiên cứu chỉ đo <em>thời gian</em> — không đo chấn thương, không đo chất lượng cú đánh — và chỉ ở phía cú thuận tay.</p>
+
+      <h3>Trượt: bảo vệ hay nguy hiểm? Cả hai — tùy thuộc vào mặt sân</h3>
+      <ul>
+        <li><strong>Trên các mặt sân ma sát thấp, trượt có tác dụng bảo vệ.</strong> Trượt trải lực hãm qua thời gian dài hơn, hạ thấp lực đỉnh. Nigg &amp; Segesser (được tóm tắt bởi Blazevich, 2019) phát hiện chấn thương gây đau có khả năng cao hơn 5–8× trên các mặt sân ma sát cao (nhựa đường / một số sân tổng hợp) so với sân cát rời cho phép trượt, ở &gt;1,000 tay vợt. Starbuck et al. (2016, n=10, quay 180°) phát hiện độ gập gối ban đầu lớn hơn trên sân đất nện (32.5 ± 9.4°) so với acrylic (20.8 ± 11.2°) và tư thế thẳng đứng hơn — một thích nghi ổn định — với các mẫu áp lực nhất quán với trượt trên độ bám phần trước bàn chân. Một nghiên cứu ma sát sân đất nện tổng hợp liên quan (n=16) phát hiện ma sát thấp hơn → trượt dài hơn, độ gập gối đỉnh muộn hơn, và tốc độ tải thấp hơn. Đây là các nghiên cứu nhiệm vụ quay người, không phải nghiên cứu đánh bóng rộng; chuyển giao sang đánh bóng duỗi rộng là suy luận.</li>
+        <li><strong>Trượt cố ý trên sân cứng là một đề xuất khác.</strong> Trượt trên acrylic đòi hỏi lực cao ở góc độ đúng, với lực va chạm lên tới ~4× trọng lượng cơ thể trong các kiểm tra giàn thử (Inside Science / AIP 2023, báo cáo công trình giày–mặt sân ITF của Sheffield / Exeter). Các bác sĩ lâm sàng được trích dẫn ở đó cảnh báo tay vợt phong trào có nguy cơ bong gân cổ chân hoặc gãy xương khi thử trượt sân cứng mà không có sức mạnh và kỹ thuật đỉnh cao. Lợi ích thời gian 7–10% của Ji được đo ở tay vợt đại học đỉnh cao — nó không thiết lập tính an toàn cho tay vợt câu lạc bộ. Không tìm thấy nghiên cứu tiến cứu nào định lượng tỷ lệ chấn thương cho hãm đà bằng trượt sân cứng so với hãm đà bằng đặt chân.</li>
+      </ul>
+      <p><span class="tag tag-cue">Gợi ý huấn luyện — không phải dữ liệu COM đã đo</span> Không tìm thấy nghiên cứu nào báo cáo độ dịch chuyển khối tâm, biên độ ổn định, hoặc thời gian thu hồi vị trí tính bằng giây sau các cú đánh duỗi rộng, chia theo mặt sân. Các mô tả huấn luyện tiêu chuẩn — bước chéo chân để bao phủ khoảng cách, một bước “trọng lực” sau khi chạm bóng tư thế mở để ném COM trở lại về phía vị trí thu hồi, trượt <em>vào</em> cú đánh trên sân đất nện để còn ít trượt sau khi chạm bóng, đầu ở trên COM lúc chạm bóng — là các gợi ý. Hãy ghi nhãn chúng như vậy.</p>
+
+      <h2><span class="sec-num">5</span>Bao phủ sân: quả bóng rộng thực sự xa đến đâu</h2>
+      <p class="section-intro">Armstrong et al. (2024) phân tích theo dõi Hawk-Eye từ Australian Open 2021–22 — 155 tay vợt nam và 168 tay vợt nữ, 371 tệp trận đấu nam và 483 tệp trận đấu nữ với &gt;90% số điểm được theo dõi. Một “chu kỳ di chuyển” chạy từ cú đỡ giao bóng đến cú đánh cuối cùng của tay vợt trong điểm (giao bóng và cú đánh cuối cùng bị loại trừ).</p>
+
+      <div class="table-scroll">
+        <table>
+          <caption>Khoảng cách chu kỳ di chuyển, Australian Open 2021–22 <span class="src">(Armstrong et al. 2024, Hawk-Eye)</span></caption>
+          <thead>
+            <tr><th>Thước đo</th><th class="num">Nam</th><th class="num">Nữ</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Chu kỳ di chuyển trung bình</td><td class="num">4.5 m</td><td class="num">4.2 m</td></tr>
+            <tr><td>Chu kỳ ≤ 6 m</td><td class="num" colspan="2">80% (cả hai giới)</td></tr>
+            <tr><td>Chu kỳ &lt; 2.5 m</td><td class="num">~5%</td><td class="num">~7%</td></tr>
+            <tr><td>Chu kỳ 2.5–4.5 m</td><td class="num">~44%</td><td class="num">~49%</td></tr>
+            <tr><td>Chu kỳ &gt; 4.5 m</td><td class="num">51%</td><td class="num">44%</td></tr>
+            <tr><td>Khoảng cách trận đấu</td><td class="num">~2.4 km (best-of-5)</td><td class="num">~1.4 km (best-of-3)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Các game tiebreak đòi hỏi khoảng cách nhiều hơn +56–58% so với các game 1–12. Chênh lệch khoảng cách trận đấu giữa hai giới (809 ± 139 m) phần lớn do thể thức — nó biến mất khi chuẩn hóa theo mỗi cú đánh. Lưu ý những con số này là gì: khoảng cách <em>di chuyển</em> giữa các cú đánh, không phải tầm với. <strong>Không tìm thấy con số Hawk-Eye hay theo dõi nào cho tầm với tối đa</strong> — mét từ khối tâm đến điểm tiếp xúc ở độ duỗi tối đa, hay vị trí tiếp xúc rộng nhất so với đường biên dọc — trong các nguồn bình duyệt hoặc ATP / TDI. Bất kỳ khẳng định “tay vợt với tới X mét” nào trong truyền thông huấn luyện đều chưa được xác minh.</p>
+      <p><span class="tag tag-measured">Đã đo — phân tích tổng hợp</span> Pluim et al. (2023, <em>Sports Medicine</em>, 42 nghiên cứu): nam quốc tế bao phủ 9.6 m mỗi điểm [95% CI 7.6–12.2], 607 m mỗi set, 2,292 m mỗi trận best-of-5; nữ quốc tế 8.2 m mỗi điểm [4.4–15.2], 574 m mỗi set, 1,249 m mỗi trận. Thời lượng đường bóng 5.5 s (nam) / 6.4 s (nữ); 4.1 / 3.9 cú đánh mỗi đường bóng. Các khoảng tin cậy rộng — đặc biệt là khoảng cách mỗi điểm của nữ — vì vậy đừng quá chính xác hóa chúng.</p>
+
+      <h3>Phòng thủ đánh cắp điểm</h3>
+      <p><span class="tag tag-measured">Đã đo — theo dõi</span> “Steal Score” của TennisViz / TDI đếm số điểm thắng từ vị trí phòng thủ. Medvedev thắng <strong>43%</strong> số điểm như vậy tại Rotterdam và Doha 2023 (chuỗi thắng 9 trận), tăng từ 38% năm 2021 và 34% năm 2022; tại Dubai tuần đó tỷ lệ đánh cắp của anh là 34/77 = 44%. ATP trình bày điều này là ngoại lệ. Không tìm thấy Steal Score đã công bố tương đương cho Djokovic hay Alcaraz. Brad Gilbert, được ATP / TDI trích dẫn, đánh giá Medvedev “có lẽ thứ hai sau Djokovic là tay vợt giỏi nhất trên tour khi đang chạy” — ý kiến chuyên gia, không phải thước đo.</p>
+      <p>Chất lượng cú đánh tổng thể (TDI / TennisViz, thang 0–10 từ tốc độ, độ xoáy, độ sâu, độ rộng và tác động lên đối thủ; mùa giải 2024 đến tháng chín 2024) đặt Alcaraz ở 8.62 cú thuận tay, 8.24 cú trái tay và 7.78 đỡ giao bóng, sau Sinner (8.80 / 8.48 / 8.04) và quanh Djokovic (8.54 / 8.16 / 7.57); trung bình tour là 7.5 / 7.1 / 6.5. Đây là điểm chất lượng cú đánh <em>tổng thể</em> — không tìm thấy phân tách “chất lượng cú đánh khi bị kéo rộng” nào đã công bố.</p>
+
+      <h2><span class="sec-num">6</span>Cảm giác bóng ở độ duỗi tối đa</h2>
+      <p class="section-intro">Thí nghiệm cảm giác bóng sạch nhất trong tài liệu là cú volley bỏ nhỏ. Furuya et al. (2021) kiểm tra 11 nam tay vợt đại học (11.7 ± 2.2 năm kinh nghiệm) gần lưới trước máy bắn bóng, đo quỹ đạo đầu vợt ở 300 Hz và EMG cẳng tay / cánh tay.</p>
+
+      <div class="table-scroll">
+        <table>
+          <caption>Tốc độ bóng trả lại theo % tốc độ bóng đến <span class="src">(Furuya et al. 2021, n=11 male college players)</span></caption>
+          <thead>
+            <tr><th>Cú volley</th><th class="num">Cú thuận tay</th><th class="num">Cú trái tay</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Cú volley tiêu chuẩn</td><td class="num">104 ± 9%</td><td class="num">101 ± 10%</td></tr>
+            <tr><td>Cú volley bỏ nhỏ</td><td class="num"><strong>39 ± 4%</strong></td><td class="num"><strong>40 ± 3%</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Cơ chế nằm ở quỹ đạo vợt: cú volley tiêu chuẩn di chuyển <em>về phía trước</em> trước khi chạm bóng; cú volley bỏ nhỏ chỉ di chuyển về phía trước một chút và bị đẩy <em>về phía sau</em> sau khi chạm bóng — cú “lật.” Điều chỉnh cảm giác bóng gần như hoàn toàn là vận tốc vợt về phía trước (X); quỹ đạo đứng hầu như không khác. EMG kể nửa sau của câu chuyện: hoạt động cơ thấp hơn ở cú volley bỏ nhỏ, nhưng ở cả hai loại cú đánh nó <strong>tăng dần dần về phía điểm chạm bóng</strong>. Sự thả lỏng đột ngột lúc chạm bóng được giả thuyết đã <strong>không</strong> được ủng hộ. Đồng co cẳng tay ở cú volley bỏ nhỏ ở gần 100% (cơ gập / cơ duỗi cân bằng), so với ~300% ưu thế cơ gập lúc chạm bóng ở cú volley tiêu chuẩn phía cú thuận tay. Đọc thực tiễn: cảm giác bóng = ít vận tốc vợt về phía trước hơn + đủ độ cứng cách cầm vợt và cổ tay để kiểm soát hướng, để động lượng của bóng lật vợt trở lại.</p>
+
+      <div class="callout">
+        <p class="callout-title">“Thả lỏng lúc chạm bóng” bị mâu thuẫn — hai lần</p>
+        <p><strong>Thời điểm:</strong> EMG của Furuya cho thấy hoạt động tăng dần dần về phía điểm chạm bóng, không bao giờ giảm — không có sự buông lỏng vào khoảnh khắc cuối trong cú volley bỏ nhỏ đã đo. <strong>Cơ chế:</strong> Liu (1983) mô hình hóa va chạm bóng–vợt và kết luận vận tốc nảy chủ yếu là hàm của hệ số phục hồi bóng–dây và “thực tế độc lập” với độ chắc của cách cầm vợt (kẹp chặt so với đứng tự do). Grabiner et al. (1983) thả bóng từ 5.75 m (tốc độ va chạm 10.62 m/s) lên vợt dưới độ chắc cách cầm bằng không so với tối đa và không tìm thấy khác biệt đáng kể trong vận tốc sau va chạm, kể cả cú đánh lệch tâm — độ chắc cách cầm vợt quan trọng cho <em>kiểm soát vợt sau va chạm</em>, không phải tốc độ nảy. Một bài tổng quan sức mạnh cầm nắm năm 2026 tóm tắt cùng mẫu hình qua các nghiên cứu sau. <strong>Giới hạn phạm vi:</strong> tốc độ kiểm tra thả rơi (~38 km/h) thấp hơn nhiều so với tốc độ cú đánh nền trong trận đấu; đây là về vật lý va chạm, không phải về việc cách cầm lỏng có giúp bạn vung vợt đến đúng vị trí ở độ duỗi tối đa hay không. Câu huấn luyện đã hòa giải: giữ áp lực cầm vừa phải trong suốt, và giảm nhịp bằng chuyển động về phía trước của vợt — “ít về phía trước hơn, không lỏng lúc chạm bóng.”</p>
+      </div>
+
+      <h3>Cú bỏ nhỏ của Alcaraz — cảm giác tấn công, không phải phòng thủ duỗi rộng</h3>
+      <div class="callout">
+        <p class="callout-title">Đọc bối cảnh trước khi trích dẫn con số</p>
+        <p>Golden Set Analytics cho TDI (ATP, tháng hai 2023): cú bỏ nhỏ cú thuận tay của Alcaraz thắng <strong>67.7%</strong> số điểm, được đánh 2.83 lần mỗi trận, so với trung bình tour 51.5% ở 0.85 mỗi trận. Cú trái tay: Alcaraz 1.34 mỗi trận ở 52.1%; tour 1.05 ở 39.7%. Trên sân đất nện anh tăng lên 3.81 cú bỏ nhỏ cú thuận tay + 1.84 cú trái tay mỗi trận. <strong>Nhưng cơ chế là tấn công:</strong> quả bóng đường bóng trước đó trung bình 134 km/h (so với thông thường 113–115 của anh), đẩy đối thủ đến 14.5 m sau lưới (so với trung bình 12.9 m), và cú bỏ nhỏ sau đó buộc ~10.9 m bao phủ trong 2.1 s. Alcaraz đánh những cú này từ thế kiểm soát, thăng bằng, sau khi đẩy đối thủ lùi lại. <strong>Những con số này không phải bằng chứng cho cú bỏ nhỏ đánh khi bị duỗi rộng</strong> — nếu có gì, chúng cho thấy cú đánh cảm giác hoạt động khi <em>bạn</em> thăng bằng và đối thủ thì không.</p>
+      </div>
+      <p>Đối với cảm giác phòng thủ thực sự — tần suất, tốc độ, tốc độ xoáy hay tỷ lệ thắng điểm của cú cắt, cú lốp và cú squash khi bị kéo rộng — <strong>không tìm thấy tập dữ liệu đo lường nào</strong>; chỉ tồn tại các nguồn huấn luyện. Đồng thuận huấn luyện (được ghi nhãn là gợi ý, không phải dữ liệu): khi bị duỗi rộng, đánh cú cắt hoặc cú lốp cao, sâu chéo sân để tối đa hóa thời gian bay và chiều dài sân, rồi thu hồi vị trí. Cũng không tìm thấy dữ liệu góc mặt vợt đo lường ở độ duỗi tối đa; theo phép tương tự với quỹ đạo của Furuya (được đánh dấu là tương tự), mặt vợt được đặt trước khi chạm bóng và giữ với đồng co vừa phải — điều chỉnh cảm giác là vận tốc về phía trước, không phải cú vẩy mặt vợt vào mili-giây cuối.</p>
+
+      <h2><span class="sec-num">7</span>Cú thuận tay duỗi rộng so với cú trái tay duỗi rộng</h2>
+      <p><span class="tag tag-measured">Đã đo — tổng quan</span> Genevois et al. (2015) tổng quan 61 bài viết về cú trái tay một tay (1BH) và hai tay (2BH): vận tốc vợt ngang, vận tốc bóng sau va chạm và độ chính xác <strong>tương đương</strong> giữa hai loại ở tay vợt đỉnh cao / quốc gia — không nghiên cứu nào cho ra cú trái tay vượt trội rõ ràng. Điều khác biệt là phối hợp: 2BH dựa nhiều hơn vào độ xoay thân người (góc tách 29.4° so với 20.1°; vận tốc góc khung chậu ~538.5 ± 194.8 so với 280.7 ± 108.8 °/s trong các nghiên cứu được trích dẫn), 1BH dựa nhiều hơn vào xoay phân đoạn chi trên. Điểm tiếp xúc phía trước cơ thể (Reid &amp; Elliott 2002, nam đại học, 6× 1BH so với 12× 2BH, được báo cáo qua các tóm tắt thứ cấp của bài tổng quan — nghiên cứu đơn lẻ, n nhỏ): 0.59 m cho 1BH so với 0.40 m cho 2BH. Điểm chính huấn luyện của bài tổng quan: tay vợt 2BH nên học cú cắt một tay sớm, vì mẫu phối hợp khác nhau.</p>
+      <p><strong>Tầm với ở độ duỗi tối đa chưa được đo đối đầu trực tiếp.</strong> Không tìm thấy nghiên cứu nào đo khoảng cách tầm với tối đa cho 1BH so với 2BH, hay trả lời “phía nào chịu đựng tầm với tốt hơn” cho cú thuận tay so với cú trái tay. Khẳng định định hướng — thả tay không thuận (cú cắt / chặn một tay) mở rộng tầm với vì cánh tay thứ hai không còn níu vợt nữa, vì vậy tay vợt 2BH bị duỗi rộng thường thả tay trên để cắt, chặn hoặc lốp — nhất quán qua bình luận huấn luyện và cơ sinh học, nhưng nó là <span class="tag tag-cue">Suy luận + đồng thuận huấn luyện</span>, không phải đo lường trực tiếp. Một con số “~40 cm tầm với thêm” thường xuyên lặp lại lưu hành trong nội dung hoạt hình mạng xã hội mà không có đo lường được trích dẫn: <span class="tag tag-open">Chưa được xác minh — không sử dụng</span></p>
+      <p>Dữ liệu đo lường thực sự ủng hộ điều gì:</p>
+      <ul>
+        <li><strong>Phía cú thuận tay:</strong> tư thế mở phòng thủ là giải pháp rộng tải trọng cao đã được ghi nhận (Martin, §4). Cú thuận tay squash — mặt vợt mở, cổ tay ngửa ra sau, quất dưới / ngang qua bóng cho cú cắt + xoáy ngang, thả trôi sâu chéo sân — là giải pháp <em>huấn luyện</em> đã được ghi nhận khi ngay cả xoáy cuộn tư thế mở cũng không thể; không tìm thấy dữ liệu phòng thí nghiệm nào về tốc độ, độ xoáy hay thành công của nó.</li>
+        <li><strong>Phía cú trái tay:</strong> cú cắt một tay là giải pháp rộng đã được ghi nhận cho cả tay vợt 1BH và 2BH (điểm chính của Genevois). Dữ liệu đỡ giao bóng trên tour được tóm tắt trong các nguồn huấn luyện cho thấy tay vợt 1BH cắt nhiều cú đỡ giao bóng hơn hẳn tay vợt 2BH (ví dụ: 53.9% so với 20.5% trước giao bóng đầu tiên, phân tích ATP của Tennis Abstract như được tóm tắt bởi SoCal Adult Tennis) — báo cáo thứ cấp, không bình duyệt.</li>
+        <li><strong>Bóng cao ủng hộ 2BH</strong> (tay thứ hai chống đỡ vợt); <strong>bóng rộng, thấp ủng hộ tầm với cú cắt 1BH</strong>. Đồng thuận huấn luyện, nhất quán với — nhưng không được chứng minh bởi — các phát hiện phối hợp thân người so với cánh tay.</li>
+      </ul>
+
+      <h2><span class="sec-num">8</span>Chuyển giao cho tay vợt câu lạc bộ</h2>
+      <p class="section-intro">Bài tập và tiến trình cho tay vợt 3.0–5.0 NTRP, tay vợt trẻ và huấn luyện viên. Mỗi mục mang nhãn bằng chứng của nó: <span class="tag tag-measured">Đã đo</span> = được ủng hộ trực tiếp bởi các nghiên cứu trên · <span class="tag tag-cue">Gợi ý</span> = đồng thuận huấn luyện nhất quán với dữ liệu đo lường nhưng bản thân không được đo · <span class="tag tag-avoid">Tránh</span> = không có dữ liệu hỗ trợ cộng với tín hiệu tải trọng / rủi ro.</p>
+
+      <div class="drill">
+        <h3>1. Thang thu hồi bóng rộng <span class="tag tag-measured">Cơ sở đo lường: khoảng cách Hawk-Eye</span> <span class="tag tag-cue">Gợi ý: thiết kế bài tập</span></h3>
+        <p>Bắn bóng cú thuận tay và cú trái tay rộng đòi hỏi chu kỳ di chuyển 4–6 m (phân vị 80 hiện đại), đánh chéo sân sâu, thu hồi vị trí bằng bước chéo chân đến một cọc tiêu / vị trí phân giác, bước nhảy tách chân trước cú bắn tiếp theo. Tiến triển khoảng cách trước tốc độ. Lý do: luyện khoảng cách thực sự được chơi, không phải những bước lê 2.5 m.</p>
+      </div>
+      <div class="drill">
+        <h3>2. Vuông khi có thể, mở khi bắt buộc <span class="tag tag-measured">Đã đo: Caprioli +6 / +4 km/h; tải trọng Martin</span></h3>
+        <p>Bài tập hai cú bắn: quả bóng đầu tiên có thể với tới → tư thế vuông / trung lập, bước vào; quả bóng thứ hai rộng hơn → cho phép tư thế mở. Tính điểm tốc độ bóng và độ sâu, không phải cú thắng điểm. Dạy lựa chọn tư thế đứng theo thời gian sẵn có.</p>
+      </div>
+      <div class="drill">
+        <h3>3. Hãm đà và thăng bằng, không trượt <span class="tag tag-measured">Cơ sở đo lường: yếu tố dự đoán của Ji</span> <span class="tag tag-cue">Gợi ý</span></h3>
+        <p>Chạy nước rút 5 m ra rộng, đặt chân ngoài, giữ thăng bằng 2 s (dạng hông, gối theo dõi trên các ngón chân, đầu trên COM), vung vợt không bóng, thu hồi bằng bước chéo chân. Thêm bài tập sức mạnh phản ứng (đáp xuống và giữ một chân, nhảy và dính) trước bất kỳ bài tập trượt nào. Bản thân việc trượt sân cứng nằm trong danh sách không sao chép bên dưới đối với hầu hết tay vợt câu lạc bộ.</p>
+      </div>
+      <div class="drill">
+        <h3>4. Tiến trình cảm giác bóng: chặn vợt tĩnh → volley bỏ nhỏ → cắt / lốp duỗi rộng <span class="tag tag-measured">Đã đo: Furuya 40% so với ~100%</span> <span class="tag tag-cue">Gợi ý: tiến trình</span></h3>
+        <p>(a) Đồng đội bắn bóng ở lưới: vợt tĩnh, để bóng lật vợt trở lại, bóng chết ngay qua lưới. (b) Tương tự từ giữa sân: chặn mềm sâu vào giữa. (c) Bắn bóng rộng khi đang chạy: cắt / lốp mặt vợt mở cao chéo sân đến vùng mục tiêu sâu; điểm chỉ tính nếu bạn thu hồi về giữa trước cú đánh tiếp theo của đối thủ (dùng cú bắn thứ hai của huấn luyện viên làm đồng hồ). Gợi ý: “ít về phía trước hơn, không lỏng lúc chạm bóng” — giữ áp lực cầm vừa phải trong suốt (EMG của Furuya tăng dần dần; cách cầm sẽ không thay đổi độ nảy, nhưng nó giữ mặt vợt ổn định).</p>
+      </div>
+      <div class="drill">
+        <h3>5. Thực đơn bóng rộng cú trái tay <span class="tag tag-measured">Cơ sở đo lường: Genevois</span> <span class="tag tag-cue">Gợi ý</span></h3>
+        <p>Tay vợt 2BH: đánh mạnh khi đã ổn định; thả tay trên thành cú cắt / lốp một tay khi bị duỗi rộng — luyện việc thả tay một cách rõ ràng. Tay vợt 1BH: cắt sâu chéo sân làm cú trả lời rộng mặc định; chỉ đánh mạnh khi thăng bằng. Cả hai: lốp khi đối thủ áp sát lưới và bạn mất thăng bằng.</p>
+      </div>
+      <div class="drill">
+        <h3>6. Cú squash cú thuận tay — chỉ khẩn cấp <span class="tag tag-cue">Gợi ý</span></h3>
+        <p>Dạy sau bài tập 4: cú thuận tay duỗi tối đa, cách cầm vợt gần continental, mặt vợt mở, quất dưới / ngang qua, cao và sâu chéo sân. Quy tắc: nếu bạn có thể đã đặt chân ổn định, cú squash là lựa chọn sai.</p>
+      </div>
+
+      <h3>Không sao chép</h3>
+      <ul class="avoid-list">
+        <li><span class="tag tag-avoid">Tránh</span> <strong>Lao người đón bóng.</strong> Không có dữ liệu hiệu suất; nguy cơ chấn thương / ngã rõ ràng. Tay vợt đỉnh cao lao người (hiếm, thường trên sân cỏ hoặc đất nện) có kỹ năng đáp xuống đỉnh cao và hỗ trợ y tế. Tương đương câu lạc bộ: nhường quả bóng không thể với tới, bảo vệ điểm tiếp theo.</li>
+        <li><span class="tag tag-measured">Tải trọng đã đo</span> <strong>Chịu tải tư thế mở phòng thủ tối đa theo thói quen.</strong> Gập hông + dạng + xoay ngoài ở cuối biên độ lặp đi lặp lại dưới lực đứng 32.9 N/kg là mẫu hình tải trọng cao nhất đã đo. Nếu đau hông hoặc bẹn xuất hiện, ghi chú lâm sàng của Martin áp dụng: ưu tiên tư thế trung lập, đánh sớm, được đánh giá — đừng duỗi rộng hơn.</li>
+        <li><span class="tag tag-avoid">Tránh</span> <strong>Trượt sân cứng như một trò biểu diễn</strong> (đối với tay vợt 3.0–4.0 và tay vợt trẻ không có các điều kiện tiên quyết về sức mạnh). Lợi ích thời gian 7–10% của Ji được đo ở tay vợt đại học đỉnh cao với 9.8 năm tập luyện, sức mạnh phản ứng cao và độ linh hoạt hông. Cảnh báo của bác sĩ lâm sàng (bong gân cổ chân / gãy xương) cộng với lực giàn thử ~4× trọng lượng cơ thể lập luận chống lại việc dạy nó trước khi hãm đà bằng đặt chân, sức mạnh một chân và độ linh hoạt hông được thiết lập. Trên sân đất nện, trượt phù hợp với mặt sân — hãy học nó ở đó trước, lý tưởng nhất là với huấn luyện viên.</li>
+        <li><span class="tag tag-avoid">Tránh</span> <strong>Vẩy cổ tay tay thẳng ở độ duỗi tối đa để “tạo” nhịp.</strong> Không có lợi ích đo lường; cổ tay đã phải chống lại mô-men va chạm (Furuya). Ở tầm với tối đa, thêm chiều cao và độ sâu bằng góc mặt vợt và thời gian bay, không phải cú búng cổ tay.</li>
+        <li><span class="tag tag-measured">Không khớp đã đo</span> <strong>Tần suất cú bỏ nhỏ của Alcaraz.</strong> 67.7% của anh đến sau các quả bóng thiết lập 134 km/h đẩy đối thủ đến 14.5 m. Tay vợt câu lạc bộ sao chép <em>tần suất</em> (2.83 mỗi trận) mà không có thiết lập sẽ tái tạo kết quả trung bình tour (~51.5% ở mức tốt nhất) hoặc tệ hơn. Dùng cú bỏ nhỏ như một cú thay đổi nhịp từ thế thăng bằng, không phải như một cú cứu bóng duỗi rộng.</li>
+      </ul>
+
+      <h2><span class="sec-num">9</span>Giới hạn đọc khung hình</h2>
+      <div class="note-box">
+        <p>Reel ở §1 là một đoạn highlight đã qua biên tập: tốc độ khung hình phát sóng, góc rộng, cắt giữa các điểm. Từ những khung hình như thế này bạn có thể quan sát <em>rằng</em> một tay vợt bị duỗi rộng, chân nào chịu tải, và đại khái nơi chạm bóng xảy ra. Bạn không thể đo khoảng cách tầm với, góc khớp, vị trí hoặc vận tốc khối tâm, lực hãm, tốc độ đầu vợt, hay liệu một cú đánh cảm giác thành công vì kỹ thuật hay vì quả bóng đến. Phiên bản quay chậm không khắc phục điều này — đó là cùng các khung hình được phát chậm hơn, không phải tốc độ khung hình cao hơn. Mọi con số trên trang này do đó đến từ bàn đo lực, ghi hình chuyển động, EMG hoặc Hawk-Eye trong các nghiên cứu được trích dẫn, mà quần thể của chúng (8 nam trình độ cao; 42 tay vợt thi đấu; 11 tay vợt volley đại học; 100 tay vợt đại học đỉnh cao; theo dõi Grand Slam) được nêu ở bất cứ nơi nào con số của chúng xuất hiện. Không nghiên cứu nào trong số đó đo Alcaraz: <strong>không tìm thấy nghiên cứu cơ sinh học bình duyệt nào về riêng Carlos Alcaraz</strong> trong các tìm kiếm PubMed / PMC vào ngày 28 tháng mười một năm 2026. Các con số của anh ở đây là theo dõi trận đấu (Golden Set Analytics cho TDI, qua ATP), không phải cơ sinh học phòng thí nghiệm.</p>
+      </div>
+
+      <h2><span class="sec-num">10</span>Không thể xác minh</h2>
+      <p class="section-intro">Các câu hỏi mở mà nghiên cứu không thể trả lời. Những điều này được nêu rõ ràng thay vì lấp đầy.</p>
+      <ul>
+        <li><strong>Mất tốc độ bóng / độ chính xác ở tầm với tối đa thực sự</strong> (thi đấu, duỗi rộng so với ổn định): không tìm thấy con số bình duyệt hay theo dõi nào. Caprioli so sánh các tư thế đứng trên các cú bắn bóng có thể với tới; Martin đo tải trọng trước một quả bóng xốp.</li>
+        <li><strong>Khoảng cách tầm với tối đa</strong> (COM đến điểm tiếp xúc, hay điểm tiếp xúc rộng nhất so với đường biên dọc) cho tay vợt đỉnh cao: không tìm thấy con số Hawk-Eye / TDI nào.</li>
+        <li><strong>Thời gian thu hồi vị trí tính bằng giây sau các cú đánh duỗi rộng, sân cứng so với đất nện:</strong> không tìm thấy con số đo lường nào. Ji et al. dùng “thời gian thăng bằng thu hồi” làm yếu tố dự đoán mà không công bố thời gian thu hồi cú đánh duỗi rộng chuẩn mực.</li>
+        <li><strong>Tần suất, tốc độ, tốc độ xoáy hay % thắng điểm của cú cắt / lốp / squash phòng thủ khi bị kéo rộng:</strong> không tìm thấy tập dữ liệu nào; chỉ có nguồn huấn luyện.</li>
+        <li><strong>Độ dịch chuyển COM / biên độ ổn định trong phòng thủ rộng:</strong> Hawk-Eye theo dõi vị trí COM, nhưng không tìm thấy thước đo thăng bằng đã công bố nào cho đánh bóng duỗi rộng.</li>
+        <li><strong>Mô-men khớp vai / cổ tay ở độ duỗi tối đa:</strong> không tìm thấy dữ liệu đo lường nào.</li>
+        <li><strong>Bảng mô-men / lực gối số đầy đủ (Martin 2021):</strong> tóm tắt được xác minh qua PubMed; toàn văn bị khóa trả phí. Không có con số gối nào ngoài các phát hiện định hướng của tóm tắt được trích dẫn trên trang này.</li>
+        <li><strong>“~40 cm tầm với thêm” cho 1BH so với 2BH:</strong> xuất hiện trong nội dung mạng xã hội mà không có đo lường được trích dẫn; chưa được xác minh.</li>
+        <li><strong>Cơ sinh học bình duyệt riêng về Alcaraz:</strong> không tìm thấy trong các tìm kiếm PubMed / PMC (28 tháng mười một 2026). Đó là một kết quả tìm kiếm, không phải bằng chứng không tồn tại nghiên cứu như vậy ở bất cứ đâu (công trình không được lập chỉ mục hoặc đang in sẽ bị bỏ lỡ).</li>
+        <li><strong>% thắng vị trí phòng thủ của Djokovic / Alcaraz (Steal Score) với con số chính xác:</strong> 43% của Medvedev đã được công bố; không tìm thấy con số đánh cắp tương đương của Djokovic / Alcaraz trong các nguồn ATP / TDI đã truy xuất.</li>
+        <li><strong>Phân bố chu kỳ di chuyển sân đất nện hiện đại (Hawk-Eye):</strong> Armstrong chỉ là Australian Open sân cứng; dữ liệu đất nện của Roetert từ ghi chép bằng tay năm 2003.</li>
+      </ul>
+
+      <h2><span class="sec-num">11</span>Nguồn</h2>
+      <ol class="sources">
+        <li>Martin et al. (2020). Can the Open Stance Forehand Increase the Risk of Hip Injuries in Tennis Players? <em>Orthopaedic Journal of Sports Medicine</em>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7734511/">pmc.ncbi.nlm.nih.gov/articles/PMC7734511</a></li>
+        <li>Martin et al. (2021). Influence of the forehand stance on knee biomechanics. <em>Journal of Sports Sciences</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/33283656/">pubmed.ncbi.nlm.nih.gov/33283656</a></li>
+        <li>Caprioli et al. (2025). Three Reasons for Playing the Tennis Forehand in Square Stance. <em>Journal of Functional Morphology and Kinesiology</em>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12194768/">pmc.ncbi.nlm.nih.gov/articles/PMC12194768</a> · PubMed: <a href="https://pubmed.ncbi.nlm.nih.gov/40566465/">pubmed.ncbi.nlm.nih.gov/40566465</a></li>
+        <li>Furuya et al. (2021). Difference in racket head trajectory and muscle activity between the standard volley and the drop volley in tennis. <em>PLOS ONE</em>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8439447/">pmc.ncbi.nlm.nih.gov/articles/PMC8439447</a></li>
+        <li>Liu, Y.K. (1983). Mechanical analysis of racket and ball during impact. <em>Medicine &amp; Science in Sports &amp; Exercise</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/6645867/">pubmed.ncbi.nlm.nih.gov/6645867</a></li>
+        <li>Grabiner et al. (1983). Resultant tennis ball velocity as a function of off-center impact and grip firmness. <em>Medicine &amp; Science in Sports &amp; Exercise</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/6656566/">pubmed.ncbi.nlm.nih.gov/6656566</a></li>
+        <li>Golden Set Analytics for TDI (2023). Copy That! Carlos Alcaraz Sparks Player Surge In This Tactic… ATP Tour, 16 tháng hai 2023. <a href="https://www.atptour.com/en/news/forehand-drop-shot-success-alcaraz-2023">atptour.com/en/news/forehand-drop-shot-success-alcaraz-2023</a></li>
+        <li>ATP Tour (2023). Preview: Djokovic &amp; Medvedev Winning Streaks Collide In Dubai. <a href="https://www.atptour.com/en/news/djokovic-medvedev-dubai-2023-sf-preview/">atptour.com/en/news/djokovic-medvedev-dubai-2023-sf-preview</a></li>
+        <li>ATP Tour / TDI (2024). How Alcaraz is “pushing opponents to the limit” (Shot Quality). <a href="https://wwwx.atptour.com/en/news/alcaraz-2024-insights">wwwx.atptour.com/en/news/alcaraz-2024-insights</a></li>
+        <li>Armstrong et al. (2024). Navigating the Court: A Comparison of Distance Demands… <em>Journal of Sports Science and Medicine</em> (Hawk-Eye, Australian Open 2021–22). <a href="https://jssm.org/researchjssm-23-1.xml.xml">jssm.org/researchjssm-23-1</a></li>
+        <li>Pluim et al. (2023). Physical Demands of Tennis Across the Different Court Surfaces, Performance Levels and Sexes: A Systematic Review with Meta-analysis. <em>Sports Medicine</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/36752978/">pubmed.ncbi.nlm.nih.gov/36752978</a></li>
+        <li>Ji et al. (2025). Effectiveness of hard court slide braking technique and influencing factors in elite college tennis players. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12410543/">pmc.ncbi.nlm.nih.gov/articles/PMC12410543</a></li>
+        <li>Genevois et al. (2015). Performance Factors Related to the Different Tennis Backhand Groundstrokes: A Review. <em>Journal of Sports Science and Medicine</em>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4306773/">pmc.ncbi.nlm.nih.gov/articles/PMC4306773</a></li>
+        <li>Starbuck et al. (2016). The influence of tennis court surfaces on player perceptions and biomechanical response. <em>Journal of Sports Sciences</em> (accepted manuscript). <a href="https://eprints.whiterose.ac.uk/id/eprint/97527/3/Starbuck%2520et%2520al%25202016%2520-%2520Accepted%2520Manuscript%2520-%2520THE%2520INFLUENCE%2520OF%2520TENNIS%2520COURT%2520SURFACES%2520ON%2520PLAYER%2520PERCEPTIONS%2520AND%2520BIOMECHANICAL%2520RESPONSE.pdf">eprints.whiterose.ac.uk — bản thảo được chấp nhận (PDF)</a></li>
+        <li>Zhang et al. Evaluating tennis player performance based on different types of grip strength (review). <a href="http://pmc.ncbi.nlm.nih.gov/articles/PMC13088397/">pmc.ncbi.nlm.nih.gov/articles/PMC13088397</a></li>
+        <li>Blazevich (2019). All that slipping and sliding on tennis courts prevents injuries. <em>The Conversation</em> via MedicalXpress. <a href="https://medicalxpress.com/news/2019-01-tennis-courts-injuries-biomechanics-expert.html?loadCommentsForm=1">medicalxpress.com/news/2019-01-tennis-courts-injuries-biomechanics-expert</a></li>
+        <li>Inside Science / AIP (2023). Sliding On Tennis' Hard Courts Inspires Awe, Poses Risks. <a href="https://www.aip.org/inside-science/sliding-on-tennis-hard-courts-inspires-awe-poses-risks">aip.org/inside-science/sliding-on-tennis-hard-courts-inspires-awe-poses-risks</a></li>
+        <li>Bảng thuật ngữ SwingVantage — định nghĩa huấn luyện, chỉ dùng làm gợi ý được ghi nhãn: <a href="https://swingvantage.com/glossary/tennis/squash-shot">Squash Shot</a> · <a href="https://swingvantage.com/glossary/tennis/slice-lob">Slice Lob</a></li>
+        <li>Video: Tennis TV (Facebook), “Carlos Alcaraz in Flow State,” Nitto ATP Finals, Torino, đăng ngày 18 tháng mười một 2026. <a href="https://www.facebook.com/reel/1901568057679856">facebook.com/reel/1901568057679856</a></li>
+      </ol>
+
+      <footer>
+        <p>Nghiên cứu chuyên sâu được biên soạn ngày 28 tháng mười một năm 2026. Các giá trị đo lường được trích dẫn kèm quần thể nghiên cứu của chúng; các gợi ý huấn luyện được ghi nhãn là gợi ý. Các câu hỏi mở ở §10 còn mở vì các phép đo chưa tồn tại — không phải vì chúng bị bỏ qua.</p>
+      </footer>
+
+    </main>
+  <nav class="post-nav"><a href="alcaraz-footwork-research-vi.html">← Nghiên cứu bộ chân của Alcaraz</a><a href="index-vi.html">Tất cả nghiên cứu</a><a href="tennis-movement-neurology-vi.html">Cơ sinh học của chuyển động quần vợt →</a></nav>
+<footer class="tu-footer">
+<p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
+<p class="meta">Tennis Unified Library · Tennis Future Lab · Mục lục nghiên cứu</p>
+</footer>
+</body>
+</html>
