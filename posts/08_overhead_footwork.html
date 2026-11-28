@@ -1,112 +1,440 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Stop Backpedaling on Lobs: Pro Overhead Mechanics — Tennis Unified Library</title>
-  <meta name="description" content="How elite players handle lobs using instant sideways crossover turns, radar-arm tracking, scissor-kick weight transfer, and serve-like pronation.">
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="canonical" href="https://protennis-player.github.io/posts/08_overhead_footwork.html">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Stop Backpedaling on Lobs: Pro Overhead Mechanics — Tennis Unified Library">
-  <meta property="og:description" content="How elite players handle lobs using instant sideways crossover turns, radar-arm tracking, scissor-kick weight transfer, and serve-like pronation.">
-  <meta property="og:url" content="https://protennis-player.github.io/posts/08_overhead_footwork.html">
-  <meta property="og:site_name" content="Tennis Unified Library">
-  <meta property="og:image" content="https://protennis-player.github.io/media/court-geometry-view.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Stop Backpedaling on Lobs: Pro Overhead Mechanics — Tennis Unified Library">
-  <meta name="twitter:description" content="How elite players handle lobs using instant sideways crossover turns, radar-arm tracking, scissor-kick weight transfer, and serve-like pronation.">
-  <meta name="twitter:image" content="https://protennis-player.github.io/media/court-geometry-view.jpg">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="canonical" href="https://protennis-player.github.io/posts/08_overhead_footwork.html">
+<style>
+.breadcrumb{max-width:880px;margin:0 auto;padding:22px 20px 0}
+.breadcrumb,.breadcrumb a{color:#54656f}
+.hero p,.section-head p,.meta{color:#44503f}
+.eyebrow{color:#17573a}
+.site-top .site-brand,.site-top .brand{color:#d4ff14}
+.site-top .site-nav a.active{color:#d4ff14}
+.post-nav{max-width:880px;margin-left:auto;margin-right:auto;padding-left:20px;padding-right:20px}
+.tu-footer,.tu-footer p,.tu-footer a{color:#54656f}
+h1{color:#14201a}
+@media (prefers-color-scheme: dark){
+.breadcrumb,.breadcrumb a{color:#a7b7c2}
+.hero p,.section-head p,.meta{color:#c3ccb8}
+.eyebrow{color:#8fd0a8}
+.tu-footer,.tu-footer p,.tu-footer a{color:#a7b7c2}
+h1{color:#edf4f7}
+}
+</style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Guide 08 — Stop Backpedaling on Lobs: Pro Overhead Mechanics, Audited</title>
+<style>
+  :root{
+    --bg:#f7f5ef; --surface:#ffffff; --surface2:#efece2; --ink:#1c2420; --muted:#5a665e;
+    --line:#d8d3c4; --accent:#1f5c3d; --accent-ink:#ffffff; --warn:#8a5a12; --warn-bg:#fbf0d3;
+    --bad:#8f2d23; --bad-bg:#f9e3df; --good:#1f5c3d; --good-bg:#e2efe6; --mid:#6b5a10; --mid-bg:#f6efc9;
+    --chip:#e7e2d2; --link:#1f5c3d; --hero-bg:#1f3a2c; --hero-ink:#f4f1e6; --hero-muted:#c9d4c6;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#141816; --surface:#1e2421; --surface2:#262d29; --ink:#ece9df; --muted:#a9b3ab;
+      --line:#3a423c; --accent:#7cc79b; --accent-ink:#12241a; --warn:#e8c37a; --warn-bg:#3a2f16;
+      --bad:#f0a294; --bad-bg:#3d201b; --good:#8fd3a9; --good-bg:#1e3327; --mid:#e3d184; --mid-bg:#38330f;
+      --chip:#2c332e; --link:#8fd3a9; --hero-bg:#0e1f16; --hero-ink:#f4f1e6; --hero-muted:#b9c8ba;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;font-size:17px}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;color:var(--ink)}
+  a{color:var(--link);text-underline-offset:2px}
+  button,[role="button"],summary,select,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  .wrap{max-width:920px;margin:0 auto;padding:0 18px 64px}
+  .hero{background:var(--hero-bg);color:var(--hero-ink);padding:40px 18px 34px;margin-bottom:0}
+  .hero-in{max-width:920px;margin:0 auto}
+  .hero .kicker{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--hero-muted);margin:0 0 10px}
+  .hero h1{color:var(--hero-ink);font-size:2.15rem;margin:0 0 12px;max-width:22em}
+  .hero p{color:var(--hero-ink);max-width:44em;margin:0 0 10px}
+  .hero p.fine{color:var(--hero-muted);font-size:.92rem}
+  .hero a{color:var(--hero-ink)}
+  section{margin-top:38px}
+  h2{font-size:1.55rem;border-bottom:2px solid var(--accent);padding-bottom:6px;margin:0 0 14px}
+  h3{font-size:1.18rem;margin:22px 0 8px}
+  p{margin:0 0 12px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  .honest{background:var(--warn-bg);border:1px solid var(--warn);border-radius:10px;padding:16px 20px;margin:18px 0;color:var(--ink)}
+  .honest strong{color:var(--ink)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:680px){.grid2{grid-template-columns:1fr}.hero h1{font-size:1.7rem}}
+  video{width:100%;border-radius:8px;background:#000;display:block}
+  figure{margin:0}
+  figcaption{font-size:.88rem;color:var(--muted);margin-top:6px}
+  img.sheet{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block}
+  ul,ol{margin:0 0 12px;padding-left:22px}
+  li{margin-bottom:7px}
+  .tag{display:inline-block;background:var(--chip);color:var(--ink);border-radius:999px;padding:1px 10px;font-size:.78rem;font-weight:600;margin:0 4px 4px 0;vertical-align:middle}
+  .verdict{display:inline-block;border-radius:6px;padding:2px 10px;font-size:.8rem;font-weight:700;margin-bottom:6px}
+  .v-good{background:var(--good-bg);color:var(--good)}
+  .v-mid{background:var(--mid-bg);color:var(--mid)}
+  .v-bad{background:var(--bad-bg);color:var(--bad)}
+  .v-none{background:var(--chip);color:var(--ink)}
+  .claim{border-left:4px solid var(--line)}
+  .claim blockquote{margin:0 0 8px;font-style:italic;color:var(--muted)}
+  .tblwrap{border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+  table{border-collapse:collapse;width:100%;font-size:.94rem}
+  #sources a{overflow-wrap:anywhere}
+  @media (max-width:680px){
+    .tblwrap{border:none;background:transparent}
+    table,thead,tbody,tr,td{display:block;width:100%}
+    thead{display:none}
+    tr{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:12px;padding:6px 0}
+    td{border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}
+    td::before{content:attr(data-label);font-weight:700;color:var(--muted)}
+    td.num{text-align:right}
+    tr td:last-child{border-bottom:none}
+  }
+  th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--surface2);color:var(--ink);font-weight:700}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  tr:last-child td{border-bottom:none}
+  .src{font-size:.85rem;color:var(--muted)}
+  .player h3{margin-top:0}
+  .nodata{background:var(--surface2);border-radius:8px;padding:10px 14px;font-size:.94rem}
+  .donot li{margin-bottom:9px}
+  .toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin-top:22px}
+  .toc a{display:inline-block;padding:6px 4px;min-height:2.25rem}
+  .toc li{margin-bottom:2px}
+  footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;font-size:.9rem;color:var(--muted)}
+  .stat{font-size:1.5rem;font-weight:700;font-family:Georgia,serif;color:var(--ink)}
+  .statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+  .statbox{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+  .statbox p{margin:4px 0 0;font-size:.86rem;color:var(--muted)}
+</style>
 </head>
 <body>
-  <header class="site-top"><a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a><nav class="site-nav" aria-label="Sections"><a href="https://protennis-player.github.io/index.html">Home</a><a href="../index.html#tennis-research">Tennis Research</a><a class="active" href="../index.html#stroke-guides">Stroke Guides</a><a href="../blog/index.html">Blog (107)</a><a href="https://rss.com/podcasts/the-power-of-now/" target="_blank" rel="noopener">Podcast</a><a href="https://tenniskb.github.io/" target="_blank" rel="noopener">Tennis Unified Library</a><a href="https://tenniskb.github.io/books/" target="_blank" rel="noopener">Books</a></nav></header>
+<header class="site-top">
+<a class="site-brand" href="https://tenniskb.github.io/"><img src="../assets/tfl_logo.png" alt="Tennis Unified Library logo"><span>Tennis Unified</span></a>
+<nav class="site-nav" aria-label="Primary">
+<a href="../index.html">Tennis Research</a>
+<a href="../research/index.html">Research Index</a>
+<a href="../index.html#stroke-guides" class="active">Stroke Guides</a>
+<a href="../research/taichi-volley.html">Taichi Volley</a>
+</nav>
+<div class="site-right">Tennis Unified Library</div>
+</header>
+<nav class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="../index.html#stroke-guides">Stroke Guides</a> / #08 Stop Backpedaling on Lobs: Pro Overhead Mechanics</nav>
 
-  <main class="wrap">
-    <div class="breadcrumb"><a href="https://tenniskb.github.io/">Home</a> / <a href="../index.html">Tennis Research</a> / <a href="../index.html#stroke-guides">Stroke Guides</a> / Stop Backpedaling on Lobs: Pro Overhead Mechanics</div>
+<header class="hero">
+  <div class="hero-in">
+    <p class="kicker">Tennis Future Lab · Guide 08 · Deep-research edition</p>
+    <h1>Stop Backpedaling on Lobs: Pro Overhead Mechanics</h1>
+    <p>The overhead is the least-measured stroke in tennis. This guide rebuilds the old five-player overhead guide claim by claim against what was actually found on 28 November 2026 — and the honest headline is this: <strong>overhead-specific peer-reviewed biomechanics for lawn tennis essentially does not exist.</strong> What follows separates measured data from coaching description at every step, and labels which is which.</p>
+    <p class="fine">Players audited: Carlos Alcaraz · Jannik Sinner · Novak Djokovic · Roger Federer · Aryna Sabalenka. Audience: club players 3.0–5.0 NTRP, juniors, coaches. Companion pages: <a href="../research/alcaraz-wide-reach-research.html">Alcaraz wide-reach research</a> · <a href="../posts/01_serve_chain.html">Guide 01 — the serve chain</a>.</p>
+  </div>
+</header>
 
-    <header class="post-head">
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow">Biomechanics Guide #08 · Overhead &amp; Footwork</div>
-          <h1>Stop Backpedaling on Lobs: Pro Overhead Mechanics</h1>
-          <p class="muted">Overhead &amp; Lob Recovery · Carlos Alcaraz, Jannik Sinner, Novak Djokovic, Roger Federer, Aryna Sabalenka</p>
-        </div>
-        <img class="site-logo" src="../assets/tfl_logo.png" alt="TFL Tennis Future Lab logo">
-      </div>
-    </header>
+<div class="wrap">
 
-    <article class="article-body">
-      <p class="article-lead">When an opponent throws up a defensive lob, backpedaling facing the net destroys balance and depth perception. Elite players execute an instant sideways turn, scissor-kick transfer, and serve-like pronation whip.</p>
+<nav class="toc" aria-label="Contents">
+  <strong>On this page</strong>
+  <ol>
+    <li><a href="#video">Watch first — the reel and slow motion</a></li>
+    <li><a href="#takeaways">Executive takeaways</a></li>
+    <li><a href="#audit">Claim audit — the old guide, (a)–(h)</a></li>
+    <li><a href="#players">The five players, on evidence</a></li>
+    <li><a href="#evidence">What the evidence actually says</a></li>
+    <li><a href="#club">Club-player translation</a></li>
+    <li><a href="#limits">Frame-reading limits</a></li>
+    <li><a href="#unverified">Could not verify</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+</nav>
 
-      <div class="phase-grid">
-        <div class="phase-card"><h3>1. Carlos Alcaraz — Explosive Sideways Crossover &amp; Scissor-Kick Power</h3><p>The moment an opponent&#x27;s racquet face opens for a lob, Alcaraz pivots sideways and uses rapid crossover steps instead of backpedaling. On deep, high lobs, he plants his back leg, drives upward off the court, and executes a mid-air scissor kick—rotating his hips 180° in the air so he can smash winners even from behind the baseline.</p></div>
-        <div class="phase-card"><h3>2. Jannik Sinner — Early Racquet Preparation &amp; Long-Lever Extension</h3><p>Sinner eliminates wasted overhead windups by lifting his racquet straight into the trophy position as he moves back. He uses his non-dominant arm to track the ball like a sightline while keeping his spine tall—unleashing full shoulder internal rotation and forearm pronation at maximum reach.</p></div>
-        <div class="phase-card"><h3>3. Novak Djokovic — Defensive Lob Retrieval &amp; Reverse-Hip Recovery</h3><p>When stretched by a top-spin lob that clears his reach, Djokovic sprints diagonally backward in a sideways sprint, tracks the ball over his inside shoulder, and uses a deep knee-drop open-stance plant to whip a high defensive counter-lob or acute-angle pass—before pushing off his outside leg to recover immediately.</p></div>
-        <div class="phase-card"><h3>4. Roger Federer — Quiet Head &amp; Effortless Angle Placement</h3><p>Federer rarely tries to hit overheads through the court; instead, he prioritizes balance and acute angles. Notice how his non-hitting hand points directly at the descending ball until the final split-second, keeping his front shoulder elevated and his head still so he can carve crisp short-angle smashes out of reach.</p></div>
-        <div class="phase-card"><h3>5. Aryna Sabalenka — Aggressive Net-Closing &amp; High-Contact Acceleration</h3><p>Sabalenka attacks mid-court lobs by reading the opponent&#x27;s defensive grip early and taking small adjustment steps right up to the contact point. Rather than letting the ball drop into her strike zone, she meets it at its peak with a firm Continental grip and explosive forearm pronation.</p></div>
-      </div>
+<section id="video">
+  <h2>1 · Watch first</h2>
+  <p>Source: Tennis TV reel of Carlos Alcaraz at the Nitto ATP Finals (Facebook reel 1901568057679856) — the same footage used as the visual anchor on the <a href="../research/alcaraz-wide-reach-research.html">Alcaraz wide-reach research page</a>. It shows stretched defensive movement and recovery. Treat it as a visual anchor only: every overhead claim on this page comes from the research, not from these frames.</p>
+  <div class="grid2">
+    <figure>
+      <video controls preload="metadata" src="../media/guide-08-pro-overhead-mechanics-research/reach_reel.mp4" aria-label="Tennis TV reel, Alcaraz at the Nitto ATP Finals, full speed"></video>
+      <figcaption>Full-speed reel — Tennis TV, Alcaraz at the Nitto ATP Finals.</figcaption>
+    </figure>
+    <figure>
+      <video controls preload="metadata" src="../media/guide-08-pro-overhead-mechanics-research/reach_slowmotion_0.5x.mp4" aria-label="Same reel at half speed"></video>
+      <figcaption>0.5× slow motion — same reel. Watch the sideways turn and recovery, not invented angles.</figcaption>
+    </figure>
+  </div>
+  <figure style="margin-top:14px">
+    <img class="sheet" src="../media/guide-08-pro-overhead-mechanics-research/contact_sheet.jpg" alt="Contact sheet of still frames from the Tennis TV Alcaraz reel, showing stretched defensive movement and recovery positions" />
+    <figcaption>Contact sheet from the reel. <strong>Limits, stated plainly:</strong> this is an edited highlight at a wide angle. Crossover step counts, hip-rotation degrees, jump heights, and contact points <em>cannot</em> be measured from these frames.</figcaption>
+  </figure>
+</section>
 
-      <div class="callout-grid">
-        <div class="callout-box mistake">
-          <div class="callout-label">#1 Club Player Mistake</div>
-          <p>Backpedaling while facing the net with the racquet still down at waist height, forcing a cramped, off-balance overhead behind your head.</p>
-        </div>
-        <div class="callout-box cue">
-          <div class="callout-label">On-Court Feel Cue</div>
-          <p>Turn sideways immediately, point your non-dominant hand at the ball like a radar dish, and use small adjustment steps so the ball stays slightly in front of your hitting shoulder at impact.</p>
-        </div>
-        <div class="callout-box question">
-          <div class="callout-label">Self-Check Question</div>
-          <p>Which overhead situation gives you the most trouble—deep lobs that force you to scissor-kick backward, or high floating lobs where you have too much time to think?</p>
-        </div>
-      </div>
+<section id="takeaways">
+  <h2>2 · Executive takeaways</h2>
+  <ul>
+    <li><strong>The overhead is nearly unmeasured.</strong> The only overhead kinetics study located is soft-tennis (n=8), plus badminton-dominated reviews. Scissor-kick hip angles, jump heights, crossover frequencies, pointing efficacy, and contact coordinates are coaching description, not measurement.</li>
+    <li><strong>Serve numbers are real — for the serve only.</strong> Shoulder internal rotation (ISR) contributes 40% (Elliott 2006) to 54.2% (Elliott et al. 1995) of racket-head speed at impact; forearm pronation ~5%; elite serve contact ~149% of standing height. Quoting any of these as overhead percentages is refuted.</li>
+    <li><strong>The only systematic overhead outcome data is crowdsourced</strong> — the Match Charting Project (MCP) via Tennis Abstract (2017), not ATP/WTA/TennisViz primary tracking. Tour baselines: ATP 69% winners/forced and 81% points won per smash; WTA 63% / 75%.</li>
+    <li><strong>Federer is the only confirmed elite smash model of the five</strong> (73% winners/forced, 86% points won per smash, PPA +0.10). Djokovic is <em>below average</em> on the smash itself but above average at responding to lobs by other means — the old guide conflated the two.</li>
+    <li><strong>Three famous claims have no evidence base:</strong> the 180° mid-air hip rotation, the “#1 club mistake” ranking, and “explosive forearm pronation” as a power source.</li>
+    <li><strong>What is defensible for club players</strong> (coaching consensus, labelled as such): turn sideways early, racket up into an abbreviated trophy position while moving, crossover/shuffle steps to get <em>behind</em> the ball, contact high and slightly in front at full extension — and let very high, deep lobs bounce.</li>
+  </ul>
+</section>
 
-      <div class="tag-row">
-        <span class="tag-pill">#TennisBiomechanics</span>
-        <span class="tag-pill">#OverheadSmash</span>
-        <span class="tag-pill">#TennisFootwork</span>
-        <span class="tag-pill">#LobRecovery</span>
-        <span class="tag-pill">#TennisCoaching</span>
-      </div>
-    </article>
+<section id="audit">
+  <h2>3 · Claim audit — the old guide, (a)–(h)</h2>
+  <p>Each claim from the guide this page replaces, with its verdict and basis. “Coaching prescription” means coaches teach it consistently but no study measures it.</p>
 
-    <section class="media-shelf" aria-label="Biomechanics media resources">
-      <div class="media-card">
-        <div class="media-kicker">Conceptual biomechanics visual</div>
-        <h2>Overhead Tracking, Turn &amp; Recovery</h2>
-        <img class="media-visual" src="../media/08-overhead-footwork.svg" alt="Conceptual biomechanics diagram for overhead tracking, turn, and recovery">
-        <p>Movement relationship diagram illustrating key kinetic-chain timing and structural alignment.</p>
-      </div>
-      <div class="media-card">
-        <div class="media-kicker">Visual study + video reference</div>
-        <img class="media-photo" src="../media/court-geometry-view.jpg" alt="Tennis court geometry overhead court perspective">
-        <p class="media-credit">Court geometry and recovery angles for overhead placement and lob defense.</p>
-        <p>Explore slow-motion pro footage and coaching breakdowns for <strong>overhead tracking, turn, and recovery</strong>.</p>
-        <a class="media-video-link" href="https://www.youtube.com/results?search_query=tennis+overhead+footwork+technique" target="_blank" rel="noopener">Watch video breakdowns →</a>
-      </div>
-    </section>
+  <div class="card claim">
+    <span class="verdict v-mid">Partially supported — as coaching prescription only</span>
+    <h3>(a) Backpedaling, sideways turn, scissor transfer, “pronation whip”</h3>
+    <blockquote>“Backpedaling facing the net destroys balance and depth perception. Elite players execute an instant sideways turn, scissor-kick transfer, and serve-like pronation whip.”</blockquote>
+    <p>Sideways turn + crossover is universal coaching advice (Tennis.com; TennisOne). But no study measures balance or depth-perception error for backpedal-vs-turn overheads in tennis. And the “pronation whip” mislabels the mechanism: Elliott (2006, PMC) gives ISR 40% and pronation 5% of power-serve racket speed — pronation is “primarily responsible for racquet orientation.” <strong>Correction:</strong> say “serve-like ISR-driven swing (pronation orients the face),” and label the footwork coaching prescription.</p>
+  </div>
 
-    <aside class="related-links" aria-label="Related research">
-      <strong>Continue reading</strong>
-      <a href="../research/taichi-volley.html">Taichi Principles in the Tennis Volley →</a>
-      <a href="https://tenniskb.github.io/stroke-analysis/">Tennis Unified: Stroke Analysis →</a>
-      <a href="01_serve_chain.html">Guide #01: Serve Kinetic Chain →</a>
-    </aside>
+  <div class="card claim">
+    <span class="verdict v-none">Unverified / exaggerated</span>
+    <h3>(b) Alcaraz — crossover, scissor kick, “hips 180° in the air”</h3>
+    <blockquote>“Pivots sideways and uses rapid crossover steps instead of backpedaling… plants his back leg, drives upward off the court, and executes a mid-air scissor kick — rotating his hips 180° in the air so he can smash winners even from behind the baseline.”</blockquote>
+    <p>No Alcaraz step-frequency, hip-angle, or behind-baseline win-rate data exists in the sources found. The 180° figure appears nowhere in coaching or scientific sources; the scissor kick as described by Tennis.com/TennisOne is a forward/back leg exchange to counter backward momentum and land ready to recover — not a half-turn of the pelvis. Highlights show jumping overheads happen; they do not establish frequency or success rate. <strong>Remove the 180° and any implied rate.</strong></p>
+  </div>
 
-    <nav class="post-nav" aria-label="Guide navigation">
-      <a href="07_volley_net_play.html">← #07 Stop Swinging at Volleys: Pro Net Mechanics</a>
-      <a href="../index.html#stroke-guides">All 8 Guides</a>
-      <a href="../research/index.html">Explore Research Index →</a>
-    </nav>
+  <div class="card claim">
+    <span class="verdict v-mid">Plausible coaching description — unmeasured</span>
+    <h3>(c) Sinner — trophy lift, sightline arm, “full ISR and pronation”</h3>
+    <blockquote>“Lifting his racquet straight into the trophy position as he moves back… non-dominant arm to track the ball like a sightline while keeping his spine tall — unleashing full shoulder internal rotation and forearm pronation at maximum reach.”</blockquote>
+    <p>Trophy position, tall posture, and full reach match generic overhead coaching. No Sinner kinematics exist in public peer review. The “sightline” is the pointing cue restated — coaching language, not gaze data (see §6). And “full ISR <em>and</em> pronation” conflates them: ISR is the power contributor; pronation is ~5% and orients the face (Elliott 2006).</p>
+  </div>
 
-    <footer class="tu-footer">
-      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
-      <div class="tu-footer__meta">Tennis Unified Library · Tennis Future Lab · <a href="../research/index.html">Research Index</a></div>
-    </footer>
-  </main>
+  <div class="card claim">
+    <span class="verdict v-bad">Refuted / misattributed</span>
+    <h3>(d) Djokovic — the diagonal-sprint overhead model</h3>
+    <blockquote>“Sprints diagonally backward in a sideways sprint, tracks the ball over his inside shoulder, and uses a deep knee-drop open-stance plant to whip a high defensive counter-lob or acute-angle pass — before pushing off his outside leg to recover immediately.”</blockquote>
+    <p>MCP (≥90 smashes): Djokovic's smash winners/forced 66%, points won 80%, smash PPA/100 −0.02 (below average) — while his lob-<em>responding</em> PPA is +0.07 (above average at handling lobs by <em>any</em> shot). Press repeatedly describes the overhead as a relative weakness. No source supports the described overhead signature; the claim describes baseline defence, not overhead mechanics. <strong>Reframe:</strong> Djokovic is an elite lob-<em>responder</em> via defence, with a below-average smash.</p>
+  </div>
+
+  <div class="card claim">
+    <span class="verdict v-mid">Smash quality confirmed — pointing detail contradicted</span>
+    <h3>(e) Federer — “points at the ball until the final split-second”</h3>
+    <blockquote>“Non-hitting hand points directly at the descending ball until the final split-second, keeping his front shoulder elevated and his head still so he can carve crisp short-angle smashes out of reach.”</blockquote>
+    <p>MCP confirms the elite outcomes (73% / 7% / 86%, PPA +0.10). The habit detail is contradicted: coach video analysis of five Federer overheads (plus Nadal, Djokovic, Barty, Clijsters) finds the non-dominant hand <em>remains on the racket</em> through the unit turn and separates late, just before contact. “Front shoulder elevated / head still” and short-angle frequencies are unmeasured. Keep Federer as outcome-elite; delete or qualify the pointing detail.</p>
+  </div>
+
+  <div class="card claim">
+    <span class="verdict v-none">Unverified — with a counterexample</span>
+    <h3>(f) Sabalenka — grip reading, Continental, “explosive pronation”</h3>
+    <blockquote>“Reading the opponent's defensive grip early and taking small adjustment steps right up to the contact point… meets it at its peak with a firm Continental grip and explosive forearm pronation.”</blockquote>
+    <p>No Sabalenka overhead dataset was found. The Continental grip is the universal overhead standard, not a Sabalenka signature. “Explosive pronation” as a power source is refuted by serve data (5%). Counterexample: in the US Open final vs Anisimova, Sabalenka — while backpedalling — dumped a routine overhead into the net two points from the title (Sportsnet). Even the world No. 1 backpedals under pressure.</p>
+  </div>
+
+  <div class="card claim">
+    <span class="verdict v-mid">Real fault — “#1” ranking baseless</span>
+    <h3>(g) “#1 Club Player Mistake”</h3>
+    <blockquote>“Backpedaling while facing the net with the racquet still down at waist height, forcing a cramped, off-balance overhead behind your head.”</blockquote>
+    <p>No prevalence survey, error taxonomy, or peer-reviewed ranking of club overhead faults exists. TennisOne lists three co-equal observations (not in position; don't go up; awkward at contact) without ranking. Keep the fault description; delete “#1” or label it editorial opinion.</p>
+  </div>
+
+  <div class="card claim">
+    <span class="verdict v-mid">Coaching-consensus feel cue — not validated</span>
+    <h3>(h) The feel cue — “point like a radar dish”</h3>
+    <blockquote>“Turn sideways immediately, point your non-dominant hand at the ball like a radar dish, and use small adjustment steps so the ball stays slightly in front of your hitting shoulder at impact.”</blockquote>
+    <p>Turn + small steps + contact slightly in front is the consensus coaching cue (Tennis.com: contact “in front of your body and in line with your hitting shoulder,” full extension). But “point like a radar dish” has no eye-tracking validation for overheads, and at least two competing variants exist (late separation; lead with the elbow). Acceptable as a labelled feel cue — not as measured pro mechanics.</p>
+  </div>
+</section>
+
+<section id="players">
+  <h2>4 · The five players, on evidence</h2>
+  <p><span class="tag">Population: Match Charting Project, crowdsourced, via Tennis Abstract (2017)</span> <span class="tag">Federer &amp; Djokovic: ≥90 smashes / ≥99 opportunities</span></p>
+  <p>No public primary ATP/WTA/TennisViz/Infosys overhead splits were found for any of the five. The table below is the only systematic overhead outcome data that exists — and three of the five players have no line in it at all.</p>
+
+  <div class="statgrid">
+    <div class="statbox"><div class="stat">69% / 81%</div><p>ATP tour baseline — winners/forced per smash / points won per smash (MCP)</p></div>
+    <div class="statbox"><div class="stat">63% / 75%</div><p>WTA tour baseline — winners/forced per smash / points won per smash (MCP)</p></div>
+    <div class="statbox"><div class="stat">72% vs 35%</div><p>Share of lob opportunities that become smashes — ATP vs WTA (MCP)</p></div>
+    <div class="statbox"><div class="stat">&lt;1 per 50 pts</div><p>Smash frequency context — best MCP smash (Tsonga, PPA +0.17) adds ~1 point per 600 vs average</p></div>
+  </div>
+
+  <div class="tblwrap" role="region" aria-label="Match Charting Project overhead outcomes">
+    <table>
+      <thead><tr>
+        <th>Player</th><th class="num">Winners/forced per smash</th><th class="num">Errors per smash</th><th class="num">Points won per smash</th><th class="num">Smashes per opportunity</th><th class="num">Points won per opportunity</th><th class="num">Smash PPA /100</th>
+      </tr></thead>
+      <tbody>
+        <tr><td data-label="Player"><strong>Federer</strong></td><td class="num" data-label="Winners/forced">73%</td><td class="num" data-label="Errors">7%</td><td class="num" data-label="Points won / smash">86%</td><td class="num" data-label="Smashes / opportunity">84%</td><td class="num" data-label="Points won / opportunity">78%</td><td class="num" data-label="Smash PPA /100">+0.10</td></tr>
+        <tr><td data-label="Player"><strong>Djokovic</strong></td><td class="num" data-label="Winners/forced">66%</td><td class="num" data-label="Errors">9%</td><td class="num" data-label="Points won / smash">80%</td><td class="num" data-label="Smashes / opportunity">81%</td><td class="num" data-label="Points won / opportunity">75%</td><td class="num" data-label="Smash PPA /100">−0.02 (lob-response +0.07)</td></tr>
+        <tr><td data-label="Player"><strong>Alcaraz</strong></td><td data-label="Data">No data — post-dates the 2017 MCP analysis; no primary split found</td></tr>
+        <tr><td data-label="Player"><strong>Sinner</strong></td><td data-label="Data">No data — no MCP line; no primary split found</td></tr>
+        <tr><td data-label="Player"><strong>Sabalenka</strong></td><td data-label="Data">No data — absent from the MCP women's ≥80-smash list; only per-match counts</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src">Source: Tennis Abstract, “Measuring the Best Smashes in Tennis” (Match Charting Project, crowdsourced/secondary). PPA = points added per 100 smashes vs tour average.</p>
+
+  <div class="card player">
+    <h3>Roger Federer — the outcome model <span class="tag">Measured outcomes: MCP</span></h3>
+    <p>The numbers above are the strongest overhead evidence attached to any of the five: an 84% attempt rate on lob opportunities with elite success. What you may copy is the <em>decision</em> — take it in the air, aim at big targets — not the disputed pointing detail: video analysis shows his off-hand stays on the racket through the unit turn and separates late.</p>
+  </div>
+  <div class="card player">
+    <h3>Novak Djokovic — reframed: lob-responding defence, not a smash model <span class="tag">Measured outcomes: MCP</span></h3>
+    <p>His smash line (66% / 80%, PPA −0.02) sits below the tour average, while his lob-responding PPA (+0.07) is above it. The quantitative hint is that his non-smash responses — swinging volleys, forehands, counter-lobs, letting the ball bounce — are where the value is. His defensive-lob highlights are real, but no success rates, step patterns, or “inside shoulder / knee-drop plant” measurements exist.</p>
+  </div>
+  <div class="card player">
+    <h3>Carlos Alcaraz — no overhead data <span class="tag">Coaching description only</span></h3>
+    <p class="nodata">No MCP line, no primary tracking split, no step counts, no hip angles, no behind-baseline rates. Coaching clips frequently show crossover steps and a scissor-kick landing — that is the honest extent of it. The reel at the top of this page is a visual anchor for his stretched defensive movement and recovery, not overhead measurement.</p>
+  </div>
+  <div class="card player">
+    <h3>Jannik Sinner — no overhead data <span class="tag">Coaching description only</span></h3>
+    <p class="nodata">No Sinner kinematics, gaze, or contact-height measurements exist in public peer review. “Racket straight into trophy, tall spine, contact at maximum reach” matches generic overhead coaching (e.g., Tennis Nation: move the racket directly into the trophy pose — no loop). A jumping overhead at Monte Carlo (reported 2026-04-10) is a highlight, not a rate.</p>
+  </div>
+  <div class="card player">
+    <h3>Aryna Sabalenka — no overhead data <span class="tag">Coaching description only</span></h3>
+    <p class="nodata">No career overhead rates exist publicly. The most useful documented Sabalenka overhead moment for a club player is the counterexample: backpedalling into a netted overhead on break point in a US Open final. The lesson is footwork under pressure — not grip reading or pronation.</p>
+  </div>
+</section>
+
+<section id="evidence">
+  <h2>5 · What the evidence actually says</h2>
+
+  <h3>Serve biomechanics — verified, for the serve only</h3>
+  <ul>
+    <li><strong>ISR 40–54.2% of racket-head speed at impact:</strong> 40% in Elliott (2006, PMC review, Table 2 — which explicitly excludes leg drive) and 54.2% in Elliott et al. (1995; n=11, 200 Hz; racket head 31.0 m/s). The gap reflects different samples, methods, and velocity definitions — report it as a range.</li>
+    <li><strong>Pronation ~5%</strong> (Elliott 2006) — it orients the racket face; it is not a power source. Hand flexion contributes 30–31%.</li>
+    <li><strong>Serve contact ~149% of standing height:</strong> 149±5.6% in one elite sample; 149.2±2.7% elite vs 142.6±4.7% beginner in another. There is <em>no overhead equivalent</em> — do not relabel this as overhead contact.</li>
+    <li><strong>Legs + trunk 51–55%</strong> is a kinetic-energy-to-hand <em>model</em> value (51% of kinetic energy; 54–60% of total force in secondary citations) — not a racket-speed-at-impact percentage.</li>
+    <li><strong>Fleisig et al. (2003; Sydney 2000, n=20):</strong> peak ISR 2,420°/s (men) / 1,370°/s (women); ball speed 50.8 / 41.5 m/s; shoulder external rotation 172°; elbow flexion 104°; impact trunk tilt 48°, arm abduction 101°. Serve data.</li>
+  </ul>
+
+  <h3>Overhead-specific evidence — thin, and not lawn tennis</h3>
+  <ul>
+    <li><strong>Ida et al., soft-tennis smash (n=8 skilled males, 250 Hz):</strong> standing vs jumping smash racket velocity 34.0±3.1 vs 32.5±1.2 m/s (not significant); upper-limb joint angles not significantly different; jumping torque peaks later, elbow anterior force larger. <em>Population is soft-tennis — do not quote as lawn-tennis values.</em></li>
+    <li><strong>Racket-sports smash systematic review (2000–2024):</strong> 247 papers screened, 9 included — predominantly badminton. Tennis overhead kinematics/kinetics (jump vs standing, ISR/pronation contributions, contact heights) were not found in PMC/PubMed searches.</li>
+    <li><strong>How the overhead differs from the serve</strong> (coaching + physics, labelled): no toss to time; a descending ball; an abbreviated backswing direct to trophy; backward momentum and a gravity-only flight phase in the jump smash; contact often behind the service line vs serve contact inside the baseline. None of these differences has lawn-tennis percentage contributions measured.</li>
+  </ul>
+
+  <h3>Footwork and the scissor kick — coaching description only</h3>
+  <p>Measured step frequencies for elite lob recovery (crossover vs backpedal vs shuffle): <strong>none found</strong>. The nearest measured data is general elite rally movement (Meyers &amp; Hughes 2005, Wimbledon 2002, 10 sets): split step initial 66.59%, side steps 27.84–32.6%, strides 24.31–25.95% — <em>not</em> overhead-specific. The coaching sequence is consistent across sources: split → sideways turn → drop/balance step (dominant leg back) → crossover → shuffle to adjust → launch off the back/outside leg → airborne contact → land on the front/inside leg → recover forward. Measured scissor-kick hip rotation, jump heights, and landing forces: <strong>none found</strong>.</p>
+
+  <h3>Visual tracking — measured for returns and volleys, not overheads</h3>
+  <p>Quiet-eye research exists for the elite volley (Park 2005, n=8: hits vs misses show earlier quiet-eye onset and longer stabilisation) and serve receive (Lin et al. 2021) — not for overheads. Pointing is taught as a tracking/balance aid with <strong>no eye-tracking validation</strong> that it improves overhead tracking, timing, or success — and it is contested by the late-separation analysis and an elbow-lead variant.</p>
+
+  <h3>Contact point — coaching consensus, not measurement</h3>
+  <p>Coaches agree: high, full extension, slightly in front of the body and in line with the hitting shoulder, with the player a step <em>behind</em> the ball (Tennis.com; Scott Murphy; MyTennisExpert — the last gives coaching numbers of one foot to the forehand side and two to three feet in front). Measured overhead contact heights or positions relative to the body in peer review: <strong>none found</strong>.</p>
+
+  <h3>Let it bounce? — the physics of a high lob</h3>
+  <p>Modelled lobs landing 2 m inside the baseline, read at 2.7 m height (Cross &amp; Lindsey coefficients, 1,000 rpm topspin assumption; MyTennis model): a 5 m-peak lob descends at 24 km/h at 31°; a <strong>12 m-peak lob descends at 45 km/h at 66°</strong>, and the 0.5 m hittable zone is crossed in <strong>0.04 s</strong> (vs 0.08 s for the 5 m lob). Coaching rule (SoCal / Tennis.com): take it in the air when short and set; a controlled deeper overhead when deep but reachable; let it bounce when very high, very deep, or past you — then hit the bounce overhead like a serve. Elite measured bounce-vs-air choice rates: none found. Measured counter-lob and defensive-overhead success rates by position: none found; the tour-level aggregates are lob-responding points won 72% (ATP opportunities) and the lobbing player winning ~30% of lob points (MCP).</p>
+</section>
+
+<section id="club">
+  <h2>6 · Club-player translation</h2>
+  <h3>Which model suits which player</h3>
+  <ul>
+    <li><strong>Federer's outcome model</strong> — for net-comfortable 4.0–5.0 players and doubles players. Copy the decision (take it in the air, big targets), not the disputed pointing detail. <em>Evidence: MCP outcomes (secondary); technique detail contested.</em></li>
+    <li><strong>Djokovic's lob-responding model</strong> — for baseliners and players with shaky overheads. Let deep lobs bounce; use the swinging volley, forehand, or counter-lob; prioritise winning the opportunity (75% points won per opportunity) over forcing the smash. <em>Evidence: MCP lob-response &gt; smash pattern (secondary) + press reports.</em></li>
+    <li><strong>The Sinner/Alcaraz athletic jump model</strong> — only for advanced juniors and 5.0 athletes with coaching supervision. The scissor-kick landing is a balance/recovery skill for deep lobs, not a default. <em>Evidence: coaching description only; no rates.</em></li>
+    <li><strong>Sabalenka's “power model”</strong> — nothing overhead-specific to copy; her documented backpedal miss is the better lesson.</li>
+  </ul>
+
+  <h3>Drills — all coaching-sourced, labelled as such</h3>
+  <ol>
+    <li><strong>Catch drill.</strong> Move back and catch the lob with the extended non-dominant hand in front of the hitting shoulder (TennisOne; Scott Murphy). Trains positioning without swing timing.</li>
+    <li><strong>Racket-up shadow + trophy freeze.</strong> Turn, racket to ear/trophy, freeze — check the sideways coil before any ball is fed.</li>
+    <li><strong>Scissor progression.</strong> Start at net; coach feeds deep lobs. Drop step + crossover, launch off the back leg, land on the front leg, aim outer-third/deep with margin (TennisOne drill; Tennis.com margin cue). Progress only when the stationary overhead is reliable.</li>
+    <li><strong>Bounce-overhead progression.</strong> Very high feeds: track the ball, let it bounce, then a serve-like contact at full reach (MyTennis drill; USTA bounce-first option via SoCal).</li>
+    <li><strong>Target discipline.</strong> The farther back you are, the deeper and straighter the target — less angle (Tennis.com, “Smash Hits”).</li>
+  </ol>
+
+  <div class="honest">
+    <h3 style="margin-top:0">Do NOT copy</h3>
+    <ul class="donot">
+      <li><strong>180° mid-air rotation</strong> — unmeasured; balance and injury risk with no evidence behind it.</li>
+      <li><strong>Jumping from behind the baseline as a default</strong> — highlights only; frequency and success rate unmeasured even for pros.</li>
+      <li><strong>“Explosive pronation snap” as a power cue</strong> — pronation is ~5% and orients the face (serve data). Cue the ISR/throwing motion instead.</li>
+      <li><strong>Pointing until contact as a rigid rule</strong> — pros separate late; an elbow-lead variant exists. Pointing is an unvalidated feel cue, not a tracking technique.</li>
+      <li><strong>Max-effort smashes from deep</strong> — coaching consensus is margin and deep targets from deep positions.</li>
+      <li><strong>Backpedalling facing the net with the racket down</strong> — the one fault all coaching sources agree on. As <em>a</em> fault — not “#1.”</li>
+    </ul>
+  </div>
+</section>
+
+<section id="limits">
+  <h2>7 · Frame-reading limits</h2>
+  <ul>
+    <li>The reel is an <strong>edited highlight at a wide angle</strong>. Crossover step counts, hip-rotation degrees, jump heights, and contact points cannot be measured from these frames.</li>
+    <li>The footage shows stretched defensive movement and recovery (its original context is the Alcaraz wide-reach research), <strong>not</strong> a measured overhead sample. It is a visual anchor only.</li>
+    <li>Highlight existence never establishes frequency or success rate — for any player, on any shot.</li>
+    <li>Every number on this page traces to the research report's sources (below), each with its population label. Where the report found nothing, this page says so rather than filling the gap.</li>
+  </ul>
+</section>
+
+<section id="unverified">
+  <h2>8 · Could not verify</h2>
+  <ul>
+    <li>Any primary ATP/WTA/TennisViz/Infosys overhead winners/errors, speeds, contact heights, or step data for Alcaraz, Sinner, Djokovic, Federer, or Sabalenka — none publicly found.</li>
+    <li>Alcaraz, Sinner, and Sabalenka overhead success rates, lob frequencies faced/won, and behind-baseline rates — no dataset exists.</li>
+    <li>Overhead-specific ISR/pronation/hand-flexion percentages, joint angles, and kinetics in lawn tennis — only soft-tennis and badminton proxies.</li>
+    <li>Scissor-kick hip-rotation degrees, jump heights, landing forces, and success rates — no measurements.</li>
+    <li>Crossover vs backpedal vs shuffle frequencies, speeds, and distances in elite lob recovery — no study.</li>
+    <li>Gaze, quiet-eye, and head-stillness measurements during overheads; pointing efficacy — no study.</li>
+    <li>Measured overhead contact coordinates/heights relative to the body — no study (the serve's ~149% does not transfer).</li>
+    <li>Counter-lob and defensive-overhead success rates by court position; elite bounce-vs-air choice rates — no study.</li>
+    <li>Any prevalence ranking of club-player overhead errors (“#1 mistake”) — no survey.</li>
+    <li>Individual-player biomechanics for any of the five — none exists publicly; only tour tracking and outcomes.</li>
+    <li>Sabalenka “reads the defensive grip early” anticipation measurements; Djokovic's “inside shoulder / knee-drop plant” signature — no sources.</li>
+  </ul>
+  <h3>Disagreements kept visible</h3>
+  <ul>
+    <li><strong>ISR percentage:</strong> 40% (Elliott 2006) vs 54.2% (Elliott et al. 1995) — different samples and methods; reported here as a range.</li>
+    <li><strong>Leg contribution:</strong> “51–55% of energy to hand” vs Table 2 excluding leg drive vs ~12% direct in forum citations — these measure different things and must not be conflated.</li>
+    <li><strong>Pointing:</strong> MyTennisExpert presents Federer as a textbook pointer; Joel Myers' video analysis shows late separation for Federer, Nadal, and Djokovic. Both cannot be universal — the hand likely stays on the racket during movement and extends late, with timing varying by lob depth and time available.</li>
+    <li><strong>Djokovic's overhead reputation:</strong> press “worst ever” vs MCP 80% points won. 80% is below the 81% tour average and PPA-negative — but far from “misses 9 of 10.” Memorable big-point misses drive the reputation beyond the base rate.</li>
+    <li><strong>Pronation:</strong> coaching pages say “snap/pronate for power”; biomechanics says 5%, orientation. Coaching uses “pronation” loosely for the whole-arm ISR — this page uses ISR terminology.</li>
+  </ul>
+</section>
+
+<section id="sources">
+  <h2>9 · Sources</h2>
+  <h3>Verified live during research (28 Nov 2026)</h3>
+  <ul>
+    <li>Tennis Abstract / Match Charting Project — measuring the best smashes: <a href="https://www.tennisabstract.com/blog/2017/11/28/measuring-the-best-smashes-in-tennis/">tennisabstract.com/blog/2017/11/28/measuring-the-best-smashes-in-tennis</a></li>
+    <li>Elliott (2006), serve biomechanics review, PMC: <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2577481/">ncbi.nlm.nih.gov/pmc/articles/PMC2577481</a></li>
+    <li>Fleisig et al. (2003), serve kinematics, PubMed: <a href="https://pubmed.ncbi.nlm.nih.gov/14658245/">pubmed.ncbi.nlm.nih.gov/14658245</a></li>
+    <li>Ida et al., soft-tennis smash (ISBS): <a href="https://ojs.ub.uni-konstanz.de/cpa/article/view/3762">ojs.ub.uni-konstanz.de/cpa/article/view/3762</a></li>
+    <li>Tennis.com — how to hit a scissor-kick overhead: <a href="https://www.tennis.com/news/articles/how-to-hit-a-scissor-kick-overhead">tennis.com/news/articles/how-to-hit-a-scissor-kick-overhead</a></li>
+  </ul>
+  <h3>Indexed sources (search / cached, 28 Nov 2026)</h3>
+  <ul>
+    <li>Elliott et al. (1995), segment contributions: <a href="https://cir.nii.ac.jp/crid/1363951795398818816">cir.nii.ac.jp/crid/1363951795398818816</a></li>
+    <li>TennisOne — overhead keys (Downs): <a href="https://tennisone.tennisplayer.net/club/lessons/Downs/oh/improve.php">tennisone.tennisplayer.net/club/lessons/Downs/oh/improve.php</a></li>
+    <li>Tennis Nation — overhead smash / scissor kick: <a href="https://www.tennisnation.com/blog/technique/tennis-overhead-smash-scissor-kick/">tennisnation.com/blog/technique/tennis-overhead-smash-scissor-kick</a></li>
+    <li>Scott Murphy — overhead smash: <a href="https://www.scottmurphytennis.net/scott-shots/overhead-smash/">scottmurphytennis.net/scott-shots/overhead-smash</a></li>
+    <li>MyTennisExpert — overhead: <a href="https://mytennisexpert.com/techniques/strokes/overhead/">mytennisexpert.com/techniques/strokes/overhead</a></li>
+    <li>Tennis.com — Smash Hits: <a href="https://www.tennis.com/news/articles/smash-hits">tennis.com/news/articles/smash-hits</a></li>
+    <li>SoCal Adult Tennis — overhead (bounce decision): <a href="https://socaladulttennis.com/technique/overhead/">socaladulttennis.com/technique/overhead</a></li>
+    <li>MyTennis — let-it-bounce smash physics: <a href="https://mytennis.uk/tactics/smash-lob/let-it-bounce-smash/">mytennis.uk/tactics/smash-lob/let-it-bounce-smash</a></li>
+    <li>TennisServer — the non-dominant hand: <a href="https://www.tennisserver.com/turbo/turbo_16_02.shtml">tennisserver.com/turbo/turbo_16_02.shtml</a></li>
+    <li>Ten Things Tennis — functions of the non-dominant arm: <a href="https://tenthingstennis.com/2026/09/23/functions-of-the-non-dominant-arm-and-hand/">tenthingstennis.com/2026/09/23/functions-of-the-non-dominant-arm-and-hand</a></li>
+    <li>Joel Myers — late-separation overhead analysis (video): <a href="https://www.instagram.com/reel/DHwg1YmSamc/">instagram.com/reel/DHwg1YmSamc</a></li>
+    <li>Tennis.com — Djokovic overhead miss, Madrid 2018: <a href="https://www.tennis.com/news/articles/watch-djokovic-shows-overheads-can-be-tricky-for-anyone">tennis.com/news/articles/watch-djokovic-shows-overheads-can-be-tricky-for-anyone</a></li>
+    <li>Sportsnet — Sabalenka def. Anisimova, US Open final: <a href="https://www.sportsnet.ca/wta/article/sabalenka-defeats-anisimova-for-her-second-consecutive-us-open-title/?rand=395">sportsnet.ca/wta/article/sabalenka-defeats-anisimova-for-her-second-consecutive-us-open-title</a></li>
+    <li>Meyers &amp; Hughes — movement patterns in elite men's singles: <a href="https://pure.cardiffmet.ac.uk/en/publications/movement-patterns-in-elite-level-mens-singles-tennis/">pure.cardiffmet.ac.uk — movement patterns</a></li>
+    <li>Park (2005) — volley gaze / quiet eye: <a href="https://www.sports.re.kr/pyxis-api/1/digital-files/70712e4a-fbd0-43cf-a35d-f8c5ed2d8d19">sports.re.kr — Park volley gaze file</a></li>
+    <li>Lin et al. (2021) — serve-receive gaze: <a href="https://mdpi-res.com/d_attachment/applsci/applsci-11-08794/article_deploy/applsci-11-08794.pdf?version=1632299843">mdpi-res.com — Applied Sciences 11-08794</a></li>
+    <li>Dominating Tennis — Dustin Brown lob (MCP comparison): <a href="https://www.dominatingtennis.com/pros/dustin-brown/lob">dominatingtennis.com/pros/dustin-brown/lob</a></li>
+    <li>Serve contact-height figure (Reid/Deghaies via ResearchGate): <a href="https://www.researchgate.net/figure/Factors-influencing-the-height-of-ball-impact-d-the-height-of-ball-impact-d1_fig1_237000899">researchgate.net — ball-impact height figure</a></li>
+    <li>Video source — Tennis TV reel, Alcaraz at the Nitto ATP Finals: <a href="https://www.facebook.com/reel/1901568057679856">facebook.com/reel/1901568057679856</a></li>
+  </ul>
+  <p class="src">Research compiled 28 November 2026. MCP figures are crowdsourced (secondary), not primary ATP/WTA tracking. Soft-tennis and badminton findings are labelled as such wherever used. No number on this page appears without its source and population label in the research behind it.</p>
+</section>
+
+<footer>
+  <p>Guide 08 · Tennis Future Lab — deep-research edition replacing the previous overhead guide. Cross-links: <a href="../research/alcaraz-wide-reach-research.html">Alcaraz wide-reach research</a> · <a href="../posts/01_serve_chain.html">Guide 01 — serve chain</a>.</p>
+</footer>
+
+</div>
+<nav class="post-nav"><a href="07_volley_net_play.html">← #07 Stop Swinging at Volleys: Pro Net Mechanics</a><a href="../index.html#stroke-guides">All Stroke Guides</a><a href="../research/index.html">Explore Research Index →</a></nav>
+<footer class="tu-footer">
+<p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
+<p class="meta">Tennis Unified Library · Tennis Future Lab · Research Index</p>
+</footer>
 </body>
 </html>
