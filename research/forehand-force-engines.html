@@ -1,91 +1,403 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Forehand Force Engines: The Non-Dominant Arm, Counter-Rotation &amp; Timing — Tennis Unified Library</title>
-  <meta name="description" content="Biomechanical and neurological analysis of the non-dominant arm as a symmetric engine that drives coil, framing, sequencing, transfer, and braking in the modern forehand.">
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="canonical" href="https://protennis-player.github.io/research/forehand-force-engines.html">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Forehand Force Engines: The Non-Dominant Arm, Counter-Rotation &amp; Timing — Tennis Unified Library">
-  <meta property="og:description" content="Biomechanical and neurological analysis of the non-dominant arm as a symmetric engine that drives coil, framing, sequencing, transfer, and braking in the modern forehand.">
-  <meta property="og:url" content="https://protennis-player.github.io/research/forehand-force-engines.html">
-  <meta property="og:site_name" content="Tennis Unified Library">
-  <meta property="og:image" content="https://protennis-player.github.io/media/manus/forehand-force-engines/fig-01.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Forehand Force Engines: The Non-Dominant Arm, Counter-Rotation &amp; Timing — Tennis Unified Library">
-  <meta name="twitter:description" content="Biomechanical and neurological analysis of the non-dominant arm as a symmetric engine that drives coil, framing, sequencing, transfer, and braking in the modern forehand.">
-  <meta name="twitter:image" content="https://protennis-player.github.io/media/manus/forehand-force-engines/fig-01.png">
+<link rel="stylesheet" href="../styles.css">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Forehand Force Engines Research: The Non-Dominant Arm, Counter-Rotation &amp; Timing</title>
+<style>
+  button, [role="button"], select, summary { min-height: 2.25rem; }
+  * { box-sizing: border-box; }
+  :root{
+    --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece4; --ink:#1a1d21; --muted:#5a6068;
+    --line:#ddd8cc; --accent:#8a3b12; --accent2:#1f5c3a; --warn:#8a3b12; --good:#1f5c3a;
+    --badge-ref:#7a1f1f; --badge-ref-bg:#fbe9e9; --badge-corr:#7a5a00; --badge-corr-bg:#fdf3d0;
+    --badge-unv:#3d3d6b; --badge-unv-bg:#e8e8f5; --badge-part:#1f5c3a; --badge-part-bg:#e2f0e6;
+    --chart-bg:#ffffff; --chart-line:#ddd8cc;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#14161a; --surface:#1e2126; --surface2:#262a30; --ink:#ece9e2; --muted:#a8adb5;
+      --line:#3a3f46; --accent:#e8a06a; --accent2:#7ec99a; --warn:#e8a06a; --good:#7ec99a;
+      --badge-ref:#f0a0a0; --badge-ref-bg:#3d2222; --badge-corr:#e8d07a; --badge-corr-bg:#3d3517;
+      --badge-unv:#b0b0e8; --badge-unv-bg:#2a2a44; --badge-part:#7ec99a; --badge-part-bg:#1e3326;
+      --chart-bg:#1e2126; --chart-line:#3a3f46;
+    }
+  }
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Iowan Old Style',serif;line-height:1.65;font-size:17px}
+  .sans{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px 64px}
+  header.hero{padding:36px 0 8px}
+  .kicker{font-family:-apple-system,'Segoe UI',sans-serif;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 10px}
+  h1{font-size:2.15rem;line-height:1.15;margin:0 0 14px;font-weight:700}
+  h2{font-size:1.45rem;line-height:1.25;margin:44px 0 12px;border-bottom:2px solid var(--line);padding-bottom:8px}
+  h3{font-size:1.12rem;margin:26px 0 8px}
+  p{margin:0 0 14px}
+  .lede{font-size:1.08rem;color:var(--ink)}
+  .meta{font-family:-apple-system,'Segoe UI',sans-serif;font-size:.85rem;color:var(--muted)}
+  a{color:var(--accent)}
+  section{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px 22px 10px;margin:22px 0}
+  section.plain{background:transparent;border:none;padding:0}
+  .vidgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:640px){.vidgrid{grid-template-columns:1fr} h1{font-size:1.7rem}}
+  video{width:100%;border-radius:8px;background:#000;display:block}
+  .cap{font-family:-apple-system,'Segoe UI',sans-serif;font-size:.82rem;color:var(--muted);margin-top:6px}
+  img.sheet{width:100%;border-radius:8px;display:block}
+  ul,ol{margin:0 0 14px;padding-left:22px}
+  li{margin-bottom:8px}
+  .takeaways li{margin-bottom:12px}
+  .badge{display:inline-block;font-family:-apple-system,'Segoe UI',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;vertical-align:middle;margin-right:8px}
+  .b-ref{color:var(--badge-ref);background:var(--badge-ref-bg)}
+  .b-corr{color:var(--badge-corr);background:var(--badge-corr-bg)}
+  .b-unv{color:var(--badge-unv);background:var(--badge-unv-bg)}
+  .b-part{color:var(--badge-part);background:var(--badge-part-bg)}
+  .claim{border-top:1px solid var(--line);padding:16px 0 6px}
+  .claim:first-of-type{border-top:none}
+  .claim q{font-style:italic}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  .tabs button{font-family:-apple-system,'Segoe UI',sans-serif;font-size:.88rem;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);cursor:pointer;min-height:2.5rem}
+  .tabs button[aria-selected="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+  @media (prefers-color-scheme: dark){.tabs button[aria-selected="true"]{color:#14161a}}
+  .panel{display:none}
+  .panel.on{display:block}
+  .statrow{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 16px}
+  .stat{flex:1 1 150px;background:var(--surface2);border-radius:8px;padding:12px 14px}
+  .stat .n{font-size:1.5rem;font-weight:700;line-height:1.1}
+  .stat .l{font-family:-apple-system,'Segoe UI',sans-serif;font-size:.78rem;color:var(--muted)}
+  .tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 16px}
+  table{border-collapse:collapse;width:100%;font-size:.92rem}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:break-word}
+  @media(max-width:640px){ table{font-size:.84rem;table-layout:fixed;width:100%} th,td{padding:6px 7px;word-break:break-word} }
+  th{background:var(--surface2);font-family:-apple-system,'Segoe UI',sans-serif;font-size:.8rem}
+  .note{background:var(--surface2);border-radius:8px;padding:14px 16px;margin:0 0 16px;font-size:.95rem}
+  .warnbox{border:1px solid var(--accent);border-radius:8px;padding:14px 16px;margin:0 0 16px}
+  .srcs{font-size:.9rem}
+  .srcs li{margin-bottom:6px;word-break:break-word}
+  footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-family:-apple-system,'Segoe UI',sans-serif;font-size:.82rem;color:var(--muted)}
+  .chartbox{background:var(--chart-bg);border:1px solid var(--chart-line);border-radius:8px;padding:14px;margin:0 0 16px;overflow-x:auto}
+  svg text{font-family:-apple-system,'Segoe UI',sans-serif}
+</style>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="canonical" href="https://protennis-player.github.io/research/forehand-force-engines.html">
 </head>
 <body>
-  <header class="site-top"><a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a><nav class="site-nav" aria-label="Sections"><a href="https://protennis-player.github.io/index.html">Home</a><a class="active" href="../index.html#tennis-research">Tennis Research</a><a href="../index.html#stroke-guides">Stroke Guides</a><a href="../blog/index.html">Blog (107)</a><a href="https://rss.com/podcasts/the-power-of-now/" target="_blank" rel="noopener">Podcast</a><a href="https://tenniskb.github.io/" target="_blank" rel="noopener">Tennis Unified Library</a><a href="https://tenniskb.github.io/books/" target="_blank" rel="noopener">Books</a></nav></header>
+<header class="site-top">
+  <a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a>
+  <nav class="site-nav" aria-label="Sections">
+    <a href="../index.html">Tennis Research</a>
+    <a href="index.html" class="active">Research Index</a>
+    <a href="../index.html#stroke-guides">Stroke Guides</a>
+    <a href="taichi-volley.html">Taichi Volley</a>
+    <a href="manus-artifacts.html">Archive</a>
+  </nav>
+  <div class="site-right">Tennis Unified Library</div>
+</header>
+<div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Forehand Force Engines: The Non-Dominant Arm, Counter-Rotation &amp; Timing</div>
 
-  <main class="wrap">
-    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Forehand Force Engines: The Non-Dominant Arm, Counter-Rotation &amp; Timing</div>
+<div class="wrap">
 
-    <header class="post-head">
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow">Research Synthesis · Forehand Mechanics</div>
-          <h1>Forehand Force Engines: The Non-Dominant Arm, Counter-Rotation &amp; Timing</h1>
-          <p class="muted">Biomechanics &amp; Motor Control · Synthesized from Manus Research Corpus</p>
-        </div>
-        <img class="site-logo" src="../assets/tfl_logo.png" alt="TFL Tennis Future Lab logo">
-      </div>
-    </header>
+<header class="hero">
+  <p class="kicker">Deep Research · Forehand Biomechanics</p>
+  <h1>Forehand Force Engines: The Non-Dominant Arm, Counter-Rotation &amp; Timing</h1>
+  <p class="lede">What actually produces racket speed in the forehand — and what the free arm does and does not do. This page replaces an earlier synthesis whose claims about a “half-hidden engine” in the non-dominant arm are audited claim by claim below against the peer-reviewed biomechanics literature.</p>
+  <p class="meta">Research date: 28 November 2026 · Audience: club players 3.0–5.0 NTRP, juniors, coaches · Every figure carries its study and population. Elite male professionals are not club players.</p>
+</header>
 
-    <div class="pdf-bar">
-      <div class="pdf-bar__info"><strong>Full Research Paper (PDF):</strong> Download the complete source report (1.06 MB)</div>
-      <a class="pdf-btn" href="../pdfs/forehand-force-engines.pdf" download>Download PDF ↓</a>
+<section>
+  <h2 style="margin-top:0;border:none;padding:0">Watch first: the visual anchor</h2>
+  <p>Tennis Channel reel from the Nitto ATP Finals, Torino (posted 16 November 2025): Carlos Alcaraz hits a forehand winner indoors. Watch the left hand on the throat during the unit turn, the shoulder coil, contact in front, and the left arm folding across the body in the finish — then read what the laboratory evidence says those movements actually do.</p>
+  <div class="vidgrid">
+    <div>
+      <video controls preload="metadata" playsinline src="../media/forehand-force-engines-research/forehand_reel.mp4"></video>
+      <p class="cap">Original reel (24 s, ~30 fps). Source: Tennis Channel via Facebook — <a href="https://www.facebook.com/reel/2079037126245074/">facebook.com/reel/2079037126245074</a></p>
     </div>
+    <div>
+      <video controls preload="metadata" playsinline src="../media/forehand-force-engines-research/forehand_slowmotion_0.5x.mp4"></video>
+      <p class="cap">0.5× slow motion of the same reel.</p>
+    </div>
+  </div>
+  <img class="sheet" src="../media/forehand-force-engines-research/contact_sheet.jpg" alt="Contact sheet of frames from the Alcaraz forehand reel showing the unit turn, coil, contact and finish" />
+  <p class="cap">Contact sheet from the reel. Frames show the non-dominant hand on the throat during the unit turn and the left arm tucked across the body as the hitting arm accelerates.</p>
+  <div class="warnbox">
+    <p style="margin:0"><strong>Limits, stated plainly:</strong> this is an edited highlight with replays and close-ups at ~30 fps. Hip–shoulder separation angles, angular velocities, and non-dominant-arm timing <strong>cannot be measured</strong> from these frames. The commentary’s “near 110 mph” is an estimate, not data. The reel is a visual anchor only — every biomechanics claim on this page comes from the published research below.</p>
+  </div>
+</section>
 
-    <article class="research-article">
-      <p class="lead">Far from being a passive balance aid, the non-dominant arm functions as a &quot;half-hidden engine&quot; in the modern tennis forehand—orchestrating five critical tasks: coil, frame, sequence, transfer, and brake.</p>
+<section>
+  <h2 style="margin-top:0;border:none;padding:0">Executive takeaways</h2>
+  <ol class="takeaways">
+    <li><strong>The measured engines are legs → pelvis → trunk → shoulder, not the free arm.</strong> Elite peak pelvis rotation is ~541°/s and peak trunk rotation ~745°/s, with racket-head horizontal speed ~33 m/s (Landlinger et al. 2010, 6 ATP professionals). The non-dominant arm has <strong>no measured contribution to racket speed</strong> in any peer-reviewed forehand study found.</li>
+    <li><strong>Timing beats peak size.</strong> Elite and high-performance juniors reach similar peak velocities and similar maximum separation. What separates them is <em>when</em> peaks occur: elite pelvis and trunk peaks land ~18 ms later, closer to impact, so elite velocities <em>at impact</em> are far higher (pelvis 295 vs 168°/s; upper trunk 453 vs 292°/s).</li>
+    <li><strong>Separation is real but modest — and “more = faster” is unproven in tennis.</strong> Mature backswing separation is ~20–30°. Landlinger’s forward-swing maxima: elite −27.0°, high-performance juniors −33.0°. The juniors had <em>larger</em> separation and <em>slower</em> rackets.</li>
+    <li><strong>The “tuck as brake that transfers angular momentum” story is coaching metaphor, not measurement — and its physics sign is disputed.</strong> No study tracks the free arm through the forehand or quantifies momentum transfer from it. Pulling mass inward would, by moment-of-inertia logic, tend to <em>speed</em> torso rotation, not brake it.</li>
+    <li><strong>Stance is a trade-off, not a hierarchy.</strong> Square/neutral tends to produce equal or slightly higher speed in lab and running tests; open stance matches it in other studies via more torso rotation and upward work, and dominates wide/defensive balls. Upper-arm torques are <em>not</em> higher in open stance — the clear load concern is the <em>defensive</em> open stance at hip and knee.</li>
+    <li><strong>For club players: organise the turn, don’t manufacture extremes.</strong> Keep the non-dominant hand on the throat to organise the unit turn and spacing — consistent with ITF coaching texts and universal elite observation, though its causal effect size is unmeasured. Then let the free arm extend and fold naturally.</li>
+  </ol>
+</section>
 
-      <h2>1. Five Functions of the Non-Dominant Arm</h2>
-      <div class="phase-grid">
-        <div class="phase-card"><h3>Coil &amp; Structural Framing</h3><p>During the unit turn, the non-dominant hand guides the racquet across the body, loading thoracic rotation and establishing a connected chest-arm frame.</p></div>
-        <div class="phase-card"><h3>Sequencing &amp; Braking</h3><p>As the hips unwind, the non-dominant arm tucks/brakes against the torso, halting excessive chest over-rotation and transferring angular momentum into the hitting arm.</p></div>
-      </div>
-      <h2>2. Two Force Engines Compared</h2>
-      <div class="phase-grid">
-        <div class="phase-card"><h3>Rotational vs. Linear Coupling</h3><p>Comparing rotational hip-shoulder separation with linear weight transfer shows how elite players blend both engines depending on ball height and court position.</p></div>
-        <div class="phase-card"><h3>Proximal-to-Distal Timing</h3><p>Prematurely pulling the non-dominant arm open leaks rotational torque before the hitting shoulder reaches peak lag.</p></div>
-      </div>
+<section>
+  <h2 style="margin-top:0;border:none;padding:0">Claim audit: what the old page said, and what survives</h2>
+  <p>The previous version of this page made five claims about the non-dominant arm. Each is audited against the literature. Verdicts use the research report’s wording.</p>
 
-      <h2>Extracted Biomechanical Figures</h2>
-      <div class="figure-grid">
-        <figure class="figure-card"><img src="../media/manus/forehand-force-engines/fig-01.png" alt="Forehand Force Engines: The Non-Dominant Arm, Counter-Rotation &amp; Timing diagram 1" loading="lazy"><figcaption>Figure 1: Extracted biomechanical analysis visual from the Forehand Force Engines: The Non-Dominant Arm, Counter-Rotation &amp; Timing study.</figcaption></figure>
-        <figure class="figure-card"><img src="../media/manus/forehand-force-engines/fig-02.png" alt="Forehand Force Engines: The Non-Dominant Arm, Counter-Rotation &amp; Timing diagram 2" loading="lazy"><figcaption>Figure 2: Extracted biomechanical analysis visual from the Forehand Force Engines: The Non-Dominant Arm, Counter-Rotation &amp; Timing study.</figcaption></figure>
-        <figure class="figure-card"><img src="../media/manus/forehand-force-engines/fig-03.png" alt="Forehand Force Engines: The Non-Dominant Arm, Counter-Rotation &amp; Timing diagram 3" loading="lazy"><figcaption>Figure 3: Extracted biomechanical analysis visual from the Forehand Force Engines: The Non-Dominant Arm, Counter-Rotation &amp; Timing study.</figcaption></figure>
-      </div>
+  <div class="claim">
+    <p><span class="badge b-ref">Refuted as science</span><strong>(a)</strong> <q>Far from being a passive balance aid, the non-dominant arm functions as a ‘half-hidden engine’ … orchestrating five critical tasks: coil, frame, sequence, transfer, and brake.</q></p>
+    <p>No peer-reviewed paper defines, tests, or endorses a five-task model for the non-dominant arm. “Engine” implies energy generation for racket speed; the measured generators are pelvis/trunk axial rotation, shoulder horizontal flexion/adduction, shoulder internal rotation, and hand motion (Reid, Elliott &amp; Crespo 2013). The free arm appears in none of the contribution analyses. Two words have weaker coaching support — <em>coil</em> (the free hand assists take-back and shoulder turn) and balance/spacing — while <em>frame, sequence, transfer, brake</em> are unmeasured. The five-task model may appear only as an explicitly labelled coaching metaphor. Replacement wording: “Coaches use the free arm as an organiser for the turn and spacing. Whether it adds racket speed, sequences the chain, or brakes rotation has not been measured.”</p>
+  </div>
 
-      <div class="research-callout">
-        <strong>Coaching &amp; Practice Takeaway:</strong> Use the non-dominant hand to complete the unit turn and track the incoming ball, then tuck it smoothly near the ribs as a rotational brake through contact.
-      </div>
-    </article>
+  <div class="claim">
+    <p><span class="badge b-corr">Corrected</span><strong>(b)</strong> <q>During the unit turn, the non-dominant hand guides the racquet across the body, loading thoracic rotation and establishing a connected chest-arm frame.</q></p>
+    <p>Plausible as a coaching description; mechanism and anatomy overstated. Mature backswing positions (hips ~90°, shoulders ~110° from baseline; 20–30° separation) are measured, but no study isolates the hand’s causal role — players turn with the hand on the throat, yet no study compares turn magnitude with vs without hand guidance. Studies measure <em>trunk</em> and <em>pelvis</em>, not “thoracic rotation” specifically, and “connected chest-arm frame” has no biomechanical definition or measurement. Coaching sources describe a procedure: hand lightly on the throat through the early unit turn, then release and extend roughly parallel to the baseline.</p>
+  </div>
 
-    <aside class="related-links" aria-label="Related research">
-      <strong>Related studies</strong>
-      <a href="../posts/03_forehand_top5.html">Guide #03: 5 Elite Forehands →</a>
-      <a href="momentum-control-theory.html">Momentum &amp; Angular Impulse →</a>
-    </aside>
+  <div class="claim">
+    <p><span class="badge b-ref">Refuted as fact</span><strong>(c)</strong> <q>As the hips unwind, the non-dominant arm tucks/brakes against the torso, halting excessive chest over-rotation and transferring angular momentum into the hitting arm.</q></p>
+    <p>No forehand study measures free-arm tuck kinematics, chest over-rotation with/without a tuck, or angular-momentum transfer from free arm to hitting arm. Landlinger et al. note pelvis and trunk decelerate naturally, with no need to block segments — and shoulders are roughly parallel to the net at impact and keep rotating into the follow-through; rotation is not halted at contact. The physics also cuts the other way: tucking pulls arm mass closer to the rotation axis, reducing moment of inertia, which would tend to <em>increase</em> torso angular velocity (the ice-skater effect), not brake it. Folding of the free arm across the body is genuinely observed on video; “braking + transfer” as its proven function is not.</p>
+  </div>
 
-    <nav class="post-nav" aria-label="Research navigation">
-      <a href="elite-serve-biomechanics.html">← Elite Tennis Serve Biomechanics: Trophy Po…</a>
-      <a href="index.html">All Research</a>
-      <a href="one-handed-backhand-elite.html">Elite One-Handed Backhand: Dimitrov, Wawri… →</a>
-    </nav>
+  <div class="claim">
+    <p><span class="badge b-unv">Could not verify</span><strong>(d)</strong> <q>Prematurely pulling the non-dominant arm open leaks rotational torque before the hitting shoulder reaches peak lag.</q></p>
+    <p>No measured data. No study manipulates free-arm opening time and measures torque, lag, or racket speed, and “leaks rotational torque” has no operational definition in the literature. Adjacent measured facts — juniors peaking pelvis/trunk ~18 ms earlier with lower at-impact velocities; wrist extension peaking ~55 ms before impact — concern pelvis, trunk and wrist, <em>not</em> the free arm, and must not be misattributed to it. Coaches do warn against dropping or opening the free arm early; present that as coaching observation with unknown effect size.</p>
+  </div>
 
-    <footer class="tu-footer">
-      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
-      <div class="tu-footer__meta">Tennis Unified Library · Tennis Future Lab · <a href="index.html">Research Index</a></div>
-    </footer>
-  </main>
+  <div class="claim">
+    <p><span class="badge b-part">Partially supported</span><strong>(e)</strong> Coaching takeaway: <q>Use the non-dominant hand to complete the unit turn and track the incoming ball, then tuck it smoothly near the ribs as a rotational brake through contact.</q></p>
+    <p>Keep the first half, correct the second. Hand on throat to organise the unit turn, and extending/pointing the free hand to judge spacing and track the ball, matches the Elliott, Reid &amp; Crespo (2009) textbook description and coaching consensus — labelled “coaching/ITF-textbook, effect size unmeasured.” The second half becomes: “let the arm fold naturally as the trunk turns; do not force a tuck to brake rotation.” And add the missing priority: the measured performance lever is pelvis/trunk rotation <em>timing</em>, driven by rear-leg drive — not free-arm position.</p>
+  </div>
+</section>
+
+<section>
+  <h2 style="margin-top:0;border:none;padding:0">The measured engines: sequence and timing</h2>
+  <p>All figures below are from Landlinger et al. (2010a), 6 elite ATP professionals (best ranking ~347) vs 7 high-performance juniors (top-15 nationally, ~16 y), unless labelled otherwise. Tap a segment to explore the chain.</p>
+
+  <div class="tabs" role="tablist" aria-label="Kinetic chain segments">
+    <button role="tab" aria-selected="true" data-tab="t-legs">Rear-leg drive</button>
+    <button role="tab" aria-selected="false" data-tab="t-pelvis">Pelvis</button>
+    <button role="tab" aria-selected="false" data-tab="t-trunk">Trunk</button>
+    <button role="tab" aria-selected="false" data-tab="t-shoulder">Shoulder IR</button>
+    <button role="tab" aria-selected="false" data-tab="t-racket">Racket</button>
+  </div>
+
+  <div class="panel on" id="t-legs">
+    <h3>Rear-leg drive starts the chain</h3>
+    <p>Maximum rear-leg extension peaks at −69 ms relative to impact in elites — just before the pelvis and trunk angular-velocity peaks. Ground-reaction-force work (Shimokawa et al. 2020, n=9) finds peak anterior–posterior (forward) force is the single best GRF predictor of ball speed (R²=0.26; all three peak components R²=0.37): forward push matters, but most ball-speed variance lies in segment velocities and timing. As ball speed rises from slow to fast, joint angular <em>velocities</em> rise far more than joint <em>angles</em> — trunk rotation velocity +99% vs angle +28% (Seeley et al. 2011, 12 highly skilled males).</p>
+  </div>
+  <div class="panel" id="t-pelvis">
+    <h3>Pelvis: peak 540.5°/s at −75 ms</h3>
+    <div class="statrow">
+      <div class="stat"><div class="n">540.5°/s</div><div class="l">Elite peak pelvis angular velocity</div></div>
+      <div class="stat"><div class="n">−75 ms</div><div class="l">Peak timing relative to impact (elite)</div></div>
+      <div class="stat"><div class="n">295 vs 168°/s</div><div class="l">At impact: elite vs HP juniors (p&lt;0.01)</div></div>
+    </div>
+    <p>High-performance juniors peak at a similar 505.2°/s — but at −93 ms, ~18 ms earlier. By impact their pelvis velocity has decayed to 168°/s, while elites are still at 295°/s. Peak size does not separate the levels; peak timing does.</p>
+  </div>
+  <div class="panel" id="t-trunk">
+    <h3>Trunk: peak 745.0°/s at −57 ms</h3>
+    <div class="statrow">
+      <div class="stat"><div class="n">745.0°/s</div><div class="l">Elite peak trunk angular velocity</div></div>
+      <div class="stat"><div class="n">−57 ms</div><div class="l">Peak timing relative to impact (elite)</div></div>
+      <div class="stat"><div class="n">453 vs 292°/s</div><div class="l">Upper trunk at impact: elite vs HP juniors</div></div>
+    </div>
+    <p>Maximum separation occurs at −168 ms (elite), after maximum hip (−243 ms) and shoulder (−231 ms) alignments, because the hips start forward while the shoulders are still turning back — a sequence consistent with trunk prestretch. Trunk rotation also assists prestretching of the shoulder internal rotators (Reid et al. 2013). No study reports elastic energy stored or returned in joules; “stretch” here is a kinematic angle, not an energy measurement.</p>
+  </div>
+  <div class="panel" id="t-shoulder">
+    <h3>Shoulder internal rotation: peak 793.7°/s — timing disputed</h3>
+    <div class="statrow">
+      <div class="stat"><div class="n">793.7°/s</div><div class="l">Elite peak shoulder IR velocity (Landlinger)</div></div>
+      <div class="stat"><div class="n">+24 ms</div><div class="l">Landlinger peak timing: AFTER impact</div></div>
+      <div class="stat"><div class="n">~−10 ms</div><div class="l">Elliott/Takahashi/Marshall: peak BEFORE impact</div></div>
+    </div>
+    <p><strong>Report both models.</strong> In Landlinger’s Plug-In Gait model the IR peak falls +24 ms after impact (the authors themselves urge careful interpretation for shoulder IR), so the peak itself cannot add speed at impact — the velocity <em>at</em> impact is what matters. Earlier optical work (Elliott, Takahashi &amp; Marshall) placed the peak ~10 ms <em>before</em> impact (16.6 rad/s falling to 15.3 at impact). Both agree IR velocity is very high across the impact window. Never state “+24 ms” as universal.</p>
+  </div>
+  <div class="panel" id="t-racket">
+    <h3>Racket: 33.1 m/s elite vs 31.1 m/s juniors</h3>
+    <div class="statrow">
+      <div class="stat"><div class="n">33.1 m/s</div><div class="l">Elite racket-head horizontal speed</div></div>
+      <div class="stat"><div class="n">31.1 m/s</div><div class="l">HP juniors</div></div>
+      <div class="stat"><div class="n">~21–24 m/s</div><div class="l">Typical club-player range (Reid et al. 2013)</div></div>
+    </div>
+    <p>Racket-head horizontal speed peaks at −2 ms, essentially at impact. Linear velocities peak in strict proximal-to-distal order — hip → shoulder → elbow → wrist → racket — in all players. Forward swing duration is ~0.324 s (elite) / 0.326 s (HP). Maximum wrist extension (~88.7° elite) peaks at −55 ms, consistent with forearm prestretch and racket lag; racket rotation peaks at −146 ms, after separation.</p>
+  </div>
+
+  <h3>Separation (the “X-factor”)</h3>
+  <div class="tblwrap"><table>
+    <tr><th>Source</th><th>Population</th><th>Separation</th><th>Notes</th></tr>
+    <tr><td>Takahashi et al. 1996, via Reid et al. 2013</td><td>Mature forehand (review synthesis)</td><td><strong>20–30°</strong> at end of backswing</td><td>Hips ~90°, shoulders ~110° from baseline</td></tr>
+    <tr><td>Landlinger et al. 2010a</td><td>6 elite ATP vs 7 HP juniors; max during forward swing</td><td>Elite <strong>−27.0°</strong> (SD 8.9); HP <strong>−33.0°</strong> (9.8)</td><td>Negative = shoulders rotated more than hips. No group difference. Cross-court &gt; down-the-line in both groups</td></tr>
+    <tr><td>IMU study 2022 (Sensors)</td><td>6 elite males, attacking forehands</td><td>Cross-court 22.1 ± 4.6°; inside-out 20.9 ± 6.3°</td><td>Consistent with a 20–25° elite range</td></tr>
+  </table></div>
+  <p>Landlinger hypothesised greater separation in elites; it was <strong>not found</strong>. No tennis study establishes a dose–response from separation angle to racket or ball speed. Treat 20–30° as a <em>description</em> of mature backswings, not a target to maximise.</p>
+
+  <h3>Timing chart: elite peak velocities (Landlinger 2010a)</h3>
+  <div class="chartbox">
+    <svg viewBox="0 0 640 250" width="100%" role="img" aria-label="Bar chart of elite peak angular velocities: pelvis 540.5 degrees per second at minus 75 milliseconds, trunk 745 at minus 57, shoulder internal rotation 793.7 peaking after impact">
+      <line x1="150" y1="20" x2="150" y2="200" stroke="var(--line)"/>
+      <text x="145" y="45" text-anchor="end" font-size="13" fill="var(--ink)">Pelvis</text>
+      <rect x="150" y="30" width="272" height="22" fill="#8a7a5c"/>
+      <text x="430" y="46" font-size="13" fill="var(--ink)">540.5°/s · −75 ms</text>
+      <text x="145" y="95" text-anchor="end" font-size="13" fill="var(--ink)">Trunk</text>
+      <rect x="150" y="80" width="375" height="22" fill="#5c7a52"/>
+      <text x="533" y="96" font-size="13" fill="var(--ink)">745.0°/s · −57 ms</text>
+      <text x="145" y="145" text-anchor="end" font-size="13" fill="var(--ink)">Shoulder IR</text>
+      <rect x="150" y="130" width="400" height="22" fill="#7a4a2e"/>
+      <text x="150" y="170" font-size="12" fill="var(--muted)">793.7°/s · peak +24 ms after impact in this model (disputed — see tab)</text>
+      <text x="150" y="195" font-size="12" fill="var(--muted)">Timings are elite means relative to impact (0 ms). Peaks, not at-impact values.</text>
+      <text x="150" y="225" font-size="12" fill="var(--muted)">Racket-head horizontal speed peaks at −2 ms: 33.1 m/s elite · 31.1 m/s HP juniors</text>
+    </svg>
+  </div>
+  <p class="cap">Peak vs at-impact is the critical distinction: elites are not faster at their peaks — they are faster at impact because their peaks occur later.</p>
+</section>
+
+<section>
+  <h2 style="margin-top:0;border:none;padding:0">What contributes to racket speed? Two methods, two rankings</h2>
+  <p>Do not trust any single pie chart of “contributions.” The two main decompositions disagree on the ranking — most likely because of different sensors, velocity components, and tasks.</p>
+  <div class="tblwrap"><table>
+    <tr><th>Component</th><th>Elliott tradition — optical, slow feed (via Reid 2013)</th><th>IMU 2022 — elite attacking, AP component</th></tr>
+    <tr><td>Shoulder internal rotation</td><td><strong>~35%</strong> (review text; ~40% in Elliott/Takahashi/Marshall summary) — ranked 1st</td><td>15.6% cross-court / 14.2% inside-out</td></tr>
+    <tr><td>Shoulder horizontal flexion (± abduction)</td><td>~25%</td><td><strong>48.1% / 45.2%</strong> (flexion+abduction combined) — ranked 1st</td></tr>
+    <tr><td>Hand palmar/ulnar flexion</td><td>~25%</td><td>— (forearm extension 17.3% / 20.9% is the nearest listed component)</td></tr>
+    <tr><td>Shoulder forward (linear) speed</td><td>~10%</td><td>—</td></tr>
+    <tr><td>Elbow extension / pronation</td><td>Minor</td><td>Pronation slightly negative (−2%)</td></tr>
+  </table></div>
+  <p><strong>Qualitative consensus:</strong> pelvis/trunk rotation + shoulder horizontal flexion + shoulder internal rotation + hand motion dominate racket speed at impact; elbow extension and pronation are small <em>for speed</em> (pronation matters more for racket-face orientation and spin after impact). Reid et al. warn the percentages vary widely through the stroke and are often contextualised incorrectly by coaches. The non-dominant arm appears in <strong>neither</strong> analysis.</p>
+</section>
+
+<section>
+  <h2 style="margin-top:0;border:none;padding:0">Stance: rotational vs linear coupling</h2>
+  <p>Square/neutral = feet and hips side-on; open = feet and hips facing the net; semi-open between. Open-stance use in match play is cited at ~60–70% (plantar-pressure literature); an older ~90% claim (Schonborn 1999) has unclear sourcing. Treat both as approximate.</p>
+  <div class="tblwrap"><table>
+    <tr><th>Study</th><th>Finding</th></tr>
+    <tr><td>Bahamonde &amp; Knudson 2003 (7 teaching pros, 8 intermediates)</td><td>Racket speed at impact: square 22.3 vs open 21.2 m/s (pros); 16.4 vs 15.8 m/s (intermediates) — small square advantage</td></tr>
+    <tr><td>Knudson &amp; Bahamonde 1999</td><td>No significant stance effect on racket velocity, vertical racket path, or trunk angular velocity at impact</td></tr>
+    <tr><td>Kawamoto et al. 2019 (13 advanced males, max effort)</td><td>Racket-head speed <em>similar</em>, achieved differently: open does less shoulder work in the hitting direction (0.30 ± 0.11 vs 0.38 ± 0.16 J/kg, p=0.005) but more sideways (0.07 vs 0.05) and upward (0.08 vs 0.04 J/kg) work, with more torso rotation</td></tr>
+    <tr><td>Square-stance running study 2025 (n=42 competitive players)</td><td>Square ball speed median +6 km/h (lateral feeds) and +4 km/h (diagonal-inside) vs open, significant; accuracy and heart-rate differences not significant overall</td></tr>
+    <tr><td>Plantar study 2024 (15 elite females, longline topspin)</td><td>Descriptive vmax: square 137.1 ± 9.3 vs open 132.8 ± 7.1 km/h (not the primary tested contrast)</td></tr>
+  </table></div>
+  <h3>Joint loads — the supported concern is lower-limb, defensive, open</h3>
+  <ul>
+    <li><strong>Upper limb:</strong> peak shoulder internal-rotation and wrist-flexion torques are <em>greater in square</em> than open stance (Bahamonde &amp; Knudson 2003, p&lt;0.05). The data do not support “open stance overloads the arm.” Trunk muscle activation is broadly comparable between stances in collegiate players.</li>
+    <li><strong>Lower limb:</strong> the <em>defensive</em> open stance (lateral run, max effort; Martin et al., n=8 advanced) increases knee flexion/abduction angles and range, knee compressive and medial forces, and knee abduction/external-rotation torques vs attacking stances. The hip companion study finds increased hip forces and torques with more extreme positions — a posterior-superior impingement concern. Clinical advice in that literature: players with hip pain should prefer neutral stance and avoid habitual defensive-open max efforts.</li>
+    <li><strong>Spin:</strong> no direct open-vs-square spin-rate experiment was found. What is measured is racket trajectory at impact — flat ~20° above horizontal, topspin ~40°, topspin lob ~70° (Takahashi et al. 1996 via Reid). Do not claim a stance “creates more spin” as a measured result.</li>
+  </ul>
+  <p><strong>Club bottom line:</strong> learn square/neutral for balls you can step into, open/semi-open for wide, deep or rushed balls and for recovery — which is how the stances are actually used.</p>
+</section>
+
+<section>
+  <h2 style="margin-top:0;border:none;padding:0">The non-dominant arm: the honest evidence summary</h2>
+  <p><strong>Peer-reviewed evidence for the forehand free arm as a mechanical actor is thin to absent.</strong> Searches on 28 November 2026 found no forehand study that tracks non-dominant shoulder/elbow kinematics through the stroke, records free-arm EMG, experimentally varies free-arm action, or computes its angular-momentum or work contribution. The standard synthesis (Reid et al. 2013) has no free-arm biomechanics section. Even “balance aid” is unmeasured in forehand kinetics — no centre-of-mass analysis isolating the free arm was found; balance is a reasonable coaching interpretation of an extended arm, not a quantified result.</p>
+  <p><strong>What the coaching/textbook layer says (labelled as such):</strong> Elliott, Reid &amp; Crespo (2009), as summarised in coaching literature, describe the free arm helping take the racket back and assist shoulder/trunk rotation, then staying out in front at about hitting-arm height for balance. Modern coaching adds the procedure: throat cradle → release near midline/back shoulder → extend parallel to the baseline, palm down → point/track for spacing → fold across the body → optionally catch the racket in the finish. A table-tennis study of the non-playing hand exists, but a different implement and task cannot support tennis claims.</p>
+  <div class="note"><p style="margin:0">Every free-arm function beyond “organises the turn / aids spacing (coaching)” carries an <strong>unmeasured</strong> label on this page. That is the honest state of the evidence — not a dismissal of good coaching cues.</p></div>
+</section>
+
+<section>
+  <h2 style="margin-top:0;border:none;padding:0">Club-player drills (evidence-labelled)</h2>
+  <div class="tblwrap"><table>
+    <tr><th>Goal</th><th>Practice</th><th>Label</th></tr>
+    <tr><td>Unit turn with hand on throat</td><td>Ready position with hand on throat → turn shoulders and hips together, release near midline/back-shoulder plane, extend free arm parallel to baseline. Shadow turns, then hand-toss feeds. Success: shoulders turn side-on before the arm takes the racket back independently; contact in front, not jammed.</td><td>Textbook / coaching — no RCT vs no-hand turn</td></tr>
+    <tr><td>Spacing &amp; tracking</td><td>Point the free hand toward the incoming ball during the turn; use the extended arm as a spacing reference — if the ball tracks toward your elbow, create space.</td><td>Textbook / coaching — unmeasured, low risk</td></tr>
+    <tr><td>Separation without forcing</td><td>Unit turn first (hips + shoulders together), then let the hips start forward while the shoulders finish the turn — feel the stretch, don’t crank the shoulders back. Slow shadow swings plus light medicine-ball rotational throws (2–3 kg for juniors/beginners per S&amp;C guides).</td><td>Measured pattern + S&amp;C rationale — no forehand-speed RCT for med-ball work</td></tr>
+    <tr><td>Sequencing: hips lead, arm follows</td><td>Rear-leg drive → pelvis → trunk → arm shadow swings; “hips lead, arm follows” feeds at moderate speed before max effort. Blocked practice first for novices, then variable feeds.</td><td>Measured (Landlinger timing) + skill-acquisition research</td></tr>
+    <tr><td>Free-arm fold — not a forced tuck</td><td>Let the free arm fold across the body as the trunk turns; optional racket catch in the finish as a balance check. Holding a ball in the free hand can stop the arm dropping. Teach the fold as an <em>outcome</em> of rotation; stop the cue if the player tenses, cramps, or pulls the chest open early.</td><td>Textbook / coaching</td></tr>
+  </table></div>
+
+  <h3>Do NOT copy</h3>
+  <ul>
+    <li><strong>Extreme separation / over-coiling.</strong> Beyond the mature 20–30° description there is no proven benefit; juniors at −33° were slower than elites at −27°. Forcing shoulder turn against fixed hips stresses spine and hip without evidence.</li>
+    <li><strong>Forced tuck-as-brake.</strong> No benefit proven; risks tension, early chest opening, and cramped contact. Do not yank the elbow into the ribs through contact.</li>
+    <li><strong>Pro speeds and timing windows as targets.</strong> Club racket speeds run ~21–24 m/s vs pro ~33 m/s. Chase <em>order and lateness</em> (peaks nearer impact) at submaximal effort — not pelvis 540°/s or trunk 745°/s.</li>
+    <li><strong>Habitual defensive-open max efforts</strong> — particularly with hip/groin or knee pain, or when you have time to step in neutral/square. The load data come from advanced players at max effort; club players should be more conservative, not less.</li>
+    <li><strong>A single pro’s free-arm shape.</strong> Finishes vary (catch, near shoulder, across body). Endpoint repeatability at contact matters more than swing-path uniformity.</li>
+  </ul>
+</section>
+
+<section>
+  <h2 style="margin-top:0;border:none;padding:0">Frame-reading limits</h2>
+  <ul>
+    <li>The reel at the top is an edited highlight at ~30 fps with replays and close-ups. Separation angles, angular velocities, and free-arm timing cannot be extracted from it; it anchors the eye, nothing more.</li>
+    <li>The commentary’s ~110 mph forehand figure is an estimate by broadcasters, not a radar or tracking measurement.</li>
+    <li>All laboratory figures come from small, mostly male, elite or high-performance samples hitting fed or controlled balls — not match play, and not club players. Female elite separation/sequencing benchmarks comparable to Landlinger were not found; do not generalise male elite angles to all populations without labelling.</li>
+    <li>Contribution percentages depend on sensor, decomposition, and which velocity component is analysed. Compare rankings within a method, never across methods.</li>
+    <li>Peak values and at-impact values answer different questions. Any graphic or cue that mixes them will mislead.</li>
+  </ul>
+</section>
+
+<section>
+  <h2 style="margin-top:0;border:none;padding:0">Could not verify</h2>
+  <ul>
+    <li>The five-task “half-hidden engine” model (coil/frame/sequence/transfer/brake) as a defined or tested framework.</li>
+    <li>Any quantified angular-momentum transfer, braking torque, or energy contribution from the non-dominant arm to the hitting arm or racket.</li>
+    <li>“Torque leak” from premature free-arm opening — its magnitude and any relationship to “peak lag.”</li>
+    <li>Thoracic-specific (vs whole-trunk) loading from hand guidance; “connected chest-arm frame” as a measurable structure.</li>
+    <li>Elastic energy stored/returned (joules or %) attributable to separation, lag, or free-arm action in the forehand.</li>
+    <li>Stance effects on spin rate (rpm) from controlled experiments; stance effects on accuracy beyond the single 2025 running study (non-significant).</li>
+    <li>Efficacy of any specific unit-turn, throat-hand, tuck, or medicine-ball drill from randomised forehand trials.</li>
+    <li>An optimal free-arm release point (midline vs back shoulder vs service-line timing) — coaching variants only.</li>
+    <li>Female elite separation/sequencing benchmarks comparable to Landlinger’s male cohorts.</li>
+  </ul>
+</section>
+
+<section>
+  <h2 style="margin-top:0;border:none;padding:0">Sources</h2>
+  <p class="meta">All links as given in the research report; read 28 November 2026. Peer-reviewed sources first, coaching/textbook sources labelled.</p>
+  <h3>Peer-reviewed biomechanics</h3>
+  <ol class="srcs">
+    <li>Landlinger et al. (2010a). Key Factors and Timing Patterns in the Tennis Forehand of Different Skill Levels. <em>J Sports Sci Med</em> 9:643–651. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3761808/">pmc.ncbi.nlm.nih.gov/articles/PMC3761808</a></li>
+    <li>Landlinger et al. (2010b). Kinematic differences of elite and high-performance tennis players in the cross court and down the line forehand. <em>Sports Biomechanics</em> 9(4):280–295. <a href="https://www.researchgate.net/publication/49824903_Kinematic_differences_of_elite_and_high-performance_tennis_players_in_the_cross_court_and_down_the_line_forehand">ResearchGate</a></li>
+    <li>Reid, Elliott &amp; Crespo (2013). Mechanics and Learning Practices Associated with the Tennis Forehand: A Review. <em>J Sports Sci Med</em> 12. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3761830/">pmc.ncbi.nlm.nih.gov/articles/PMC3761830</a> · <a href="http://miguelcrespo.net/wp-content/uploads/2020/01/2013-Reid-Elliott-Crespo-Mechanics-forehand-JSSM-.pdf">PDF</a></li>
+    <li>Elliott, Takahashi &amp; Marshall. Internal Rotation of the Upper Arm: The Missing Link in the Kinematic Chain. <a href="https://ojs.ub.uni-konstanz.de/cpa/article/view/2695/2533">ojs.ub.uni-konstanz.de</a></li>
+    <li>Evaluation of Upper Limb Joint Contribution to Racket Head Speed in Elite Tennis Players Using IMU Sensors (2022). <em>Sensors</em> 22:1283. <a href="https://www.mdpi.com/1424-8220/22/3/1283">mdpi.com/1424-8220/22/3/1283</a></li>
+    <li>Bahamonde &amp; Knudson (2003). Kinetics of the upper extremity in the open and square stance tennis forehand. <em>J Sci Med Sport</em> 6:88–101. <a href="https://www.sciencedirect.com/science/article/pii/S1440244003800129">ScienceDirect</a></li>
+    <li>Kawamoto et al. (2019). Directionally compensated mechanical work in open and square stance forehand. <em>Eur J Sport Sci</em> 19:902–912. <a href="https://pubmed.ncbi.nlm.nih.gov/30551731/">PubMed 30551731</a></li>
+    <li>Seeley et al. (2011). Tennis forehand kinematics change as post-impact ball speed is altered. <em>Sports Biomechanics</em> 10:415–426. <a href="https://pubmed.ncbi.nlm.nih.gov/22303791/">PubMed 22303791</a></li>
+    <li>Loushin et al. (2022). Upper Extremity Kinematics and Electromyographic Activity in Uninjured Tennis Players. <em>Applied Sciences</em> 12:4638. <a href="https://mdpi-res.com/d_attachment/applsci/applsci-12-04638/article_deploy/applsci-12-04638.pdf">PDF</a></li>
+    <li>Three Reasons for Playing the Tennis Forehand in Square Stance (2025). <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12194768/">PMC12194768</a></li>
+    <li>The role of increased post-impact ball speed on plantar pressure during open and square stance groundstrokes in female tennis players (2024). <a href="https://bmcsportsscimedrehabil.biomedcentral.com/articles/10.1186/s13102-024-00919-0">BMC Sports Sci Med Rehabil</a></li>
+    <li>Shimokawa, Nelson &amp; Zois (2020). Does ground-reaction force influence post-impact ball speed in the tennis forehand groundstroke? <em>Sports Biomechanics</em>. <a href="https://www.researchgate.net/publication/339079200_Does_ground-reaction_force_influence_post-impact_ball_speed_in_the_tennis_forehand_groundstroke">ResearchGate</a></li>
+    <li>Martin et al. Influence of the forehand stance on knee biomechanics. <a href="https://www.researchgate.net/publication/346675931_Influence_of_the_forehand_stance_on_knee_biomechanics_Implications_for_potential_injury_risks_in_tennis_players">ResearchGate</a></li>
+    <li>Can the Open Stance Forehand Increase the Risk of Hip Injuries in Tennis Players? <a href="https://www.researchgate.net/publication/347559755_Can_the_Open_Stance_Forehand_Increase_the_Risk_of_Hip_Injuries_in_Tennis_Players">ResearchGate</a></li>
+  </ol>
+  <h3>Coaching / textbook summaries (labelled as such)</h3>
+  <ol class="srcs" start="15">
+    <li>Ten Things Tennis (2026). Functions of the Non-Dominant Arm and Hand for Tennis. <a href="https://tenthingstennis.com/2026/09/23/functions-of-the-non-dominant-arm-and-hand/">tenthingstennis.com</a></li>
+    <li>Judy Dixon. Sleight of Hand. <a href="https://judydixontennis.com/strategyandtechnique/sleight-of-hand/">judydixontennis.com</a></li>
+    <li>The Tennis Garage. The Non-Dominant Hand. <a href="https://thetennisgarage.com/blogs/news/the-non-dominant-hand">thetennisgarage.com</a></li>
+    <li>Forehand Backswing — From Theory to Practice (summarising Elliott et al. 2009). <a href="https://fsprm.mk/wp-content/uploads/2022/03/229-231.pdf">PDF</a></li>
+  </ol>
+  <h3>Video source</h3>
+  <ol class="srcs" start="19">
+    <li>Tennis Channel reel, Nitto ATP Finals Torino, posted 16 November 2025. <a href="https://www.facebook.com/reel/2079037126245074/">facebook.com/reel/2079037126245074</a></li>
+  </ol>
+</section>
+
+<footer>
+  <p>Deep research page · Tennis Knowledgebase research series. Figures verified against the published sources listed above on 28 November 2026. Where the evidence is thin, this page says so.</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  var tabs = document.querySelectorAll('.tabs [role="tab"]');
+  tabs.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      tabs.forEach(function(b){ b.setAttribute('aria-selected','false'); });
+      btn.setAttribute('aria-selected','true');
+      document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('on'); });
+      var el = document.getElementById(btn.getAttribute('data-tab'));
+      if (el) el.classList.add('on');
+    });
+  });
+})();
+</script>
+<nav class="post-nav">
+  <a href="index.html">&larr; Research Index</a>
+  <a href="index.html">All Research</a>
+  <a href="one-handed-backhand-elite.html">Elite One-Handed Backhand &rarr;</a>
+</nav>
+<footer class="tu-footer">
+  <p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
+  <p class="meta">Tennis Unified Library · Tennis Future Lab · Research Index</p>
+</footer>
 </body>
 </html>
