@@ -1,84 +1,587 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Momentum &amp; Angular Impulse in Tennis: The Dynamic Radius Forehand — Tennis Unified Library</title>
-  <meta name="description" content="Conservation of angular momentum, radius reduction (I = mr²), double-pendulum whip mechanics, and the Dynamic Radius Forehand (DRF) framework.">
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="canonical" href="https://protennis-player.github.io/research/momentum-control-theory.html">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Momentum &amp; Angular Impulse in Tennis: The Dynamic Radius Forehand — Tennis Unified Library">
-  <meta property="og:description" content="Conservation of angular momentum, radius reduction (I = mr²), double-pendulum whip mechanics, and the Dynamic Radius Forehand (DRF) framework.">
-  <meta property="og:url" content="https://protennis-player.github.io/research/momentum-control-theory.html">
-  <meta property="og:site_name" content="Tennis Unified Library">
-  <meta property="og:image" content="https://protennis-player.github.io/assets/tfl_logo.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Momentum &amp; Angular Impulse in Tennis: The Dynamic Radius Forehand — Tennis Unified Library">
-  <meta name="twitter:description" content="Conservation of angular momentum, radius reduction (I = mr²), double-pendulum whip mechanics, and the Dynamic Radius Forehand (DRF) framework.">
-  <meta name="twitter:image" content="https://protennis-player.github.io/assets/tfl_logo.png">
-</head>
-<body>
-  <header class="site-top"><a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a><nav class="site-nav" aria-label="Sections"><a href="https://protennis-player.github.io/index.html">Home</a><a class="active" href="../index.html#tennis-research">Tennis Research</a><a href="../index.html#stroke-guides">Stroke Guides</a><a href="../blog/index.html">Blog (107)</a><a href="https://rss.com/podcasts/the-power-of-now/" target="_blank" rel="noopener">Podcast</a><a href="https://tenniskb.github.io/" target="_blank" rel="noopener">Tennis Unified Library</a><a href="https://tenniskb.github.io/books/" target="_blank" rel="noopener">Books</a></nav></header>
+  <head>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="canonical" href="https://protennis-player.github.io/research/momentum-control-theory.html">
+<style>
+.breadcrumb,.breadcrumb a,.tu-footer,.tu-footer p,.tu-footer a{color:#54656f}
+h1{color:#14201a}
+@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a,.tu-footer,.tu-footer p,.tu-footer a{color:#a7b7c2}h1{color:#edf4f7}}
+</style>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Momentum &amp; Angular Impulse Forehand Research</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
 
-  <main class="wrap">
-    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Momentum &amp; Angular Impulse in Tennis: The Dynamic Radius Forehand</div>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f5f0;
+        --surface: #ffffff;
+        --surface-2: #efede6;
+        --ink: #1c1a16;
+        --ink-soft: #4c463c;
+        --ink-faint: #6f6759;
+        --line: #ddd6c8;
+        --accent: #1e6b4f;
+        --accent-soft: #e3efe8;
+        --refuted: #a02c1e;
+        --refuted-bg: #f9e7e3;
+        --partial: #8a5a00;
+        --partial-bg: #f7ecd2;
+        --supported: #1e6b4f;
+        --supported-bg: #e3efe8;
+        --mixed: #6d4c00;
+        --mixed-bg: #f3ead3;
+        --code-bg: #efede6;
+        --shadow: 0 1px 3px rgba(28, 26, 22, 0.08);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #14161a;
+          --surface: #1e2126;
+          --surface-2: #262a30;
+          --ink: #ece9e2;
+          --ink-soft: #c6c0b2;
+          --ink-faint: #9d968a;
+          --line: #3a3f47;
+          --accent: #5cc79b;
+          --accent-soft: #22352c;
+          --refuted: #ff9d8a;
+          --refuted-bg: #3d2420;
+          --partial: #f0c56b;
+          --partial-bg: #38301c;
+          --supported: #5cc79b;
+          --supported-bg: #22352c;
+          --mixed: #e8cd7d;
+          --mixed-bg: #36301e;
+          --code-bg: #262a30;
+          --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+        }
+      }
 
-    <header class="post-head">
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow">Research Synthesis · Physics &amp; Control</div>
-          <h1>Momentum &amp; Angular Impulse in Tennis: The Dynamic Radius Forehand</h1>
-          <p class="muted">Biomechanics &amp; Motor Control · Synthesized from Manus Research Corpus</p>
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+        font-size: 17px;
+        line-height: 1.65;
+      }
+      .wrap { max-width: 780px; margin: 0 auto; padding: 0 20px 72px; }
+
+      header.hero { padding: 44px 0 8px; }
+      .kicker {
+        font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase;
+        color: var(--accent); font-weight: 700; margin: 0 0 14px;
+      }
+      h1 {
+        font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+        font-size: clamp(30px, 6vw, 44px); line-height: 1.12; font-weight: 700;
+        margin: 0 0 16px; letter-spacing: -0.01em;
+      }
+      .lede { font-size: 19px; line-height: 1.55; color: var(--ink-soft); margin: 0 0 10px; }
+      .meta-line { font-size: 14px; color: var(--ink-faint); margin: 0; }
+
+      h2 {
+        font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+        font-size: clamp(23px, 4.5vw, 29px); line-height: 1.25; font-weight: 700;
+        margin: 52px 0 6px; padding-top: 26px; border-top: 2px solid var(--line);
+      }
+      h2 .sec-note { display: block; font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; font-size: 15px; font-weight: 400; color: var(--ink-faint); margin-top: 6px; line-height: 1.5; }
+      h3 { font-size: 18px; font-weight: 700; margin: 30px 0 8px; }
+      p { margin: 0 0 14px; }
+      ul, ol { margin: 0 0 16px; padding-left: 24px; }
+      li { margin-bottom: 8px; }
+      a { color: var(--accent); text-underline-offset: 2px; }
+      strong { font-weight: 700; }
+      .small { font-size: 14.5px; color: var(--ink-soft); }
+      .src { font-size: 13.5px; color: var(--ink-faint); }
+
+      figure { margin: 18px 0 8px; }
+      video {
+        width: 100%; height: auto; display: block; border-radius: 10px;
+        background: #000; box-shadow: var(--shadow);
+      }
+      figure img {
+        width: 100%; height: auto; display: block; border-radius: 10px; box-shadow: var(--shadow);
+      }
+      figcaption { font-size: 14px; color: var(--ink-soft); margin-top: 8px; line-height: 1.5; }
+      .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      @media (max-width: 620px) { .video-grid { grid-template-columns: 1fr; } }
+
+      .limits-box {
+        background: var(--surface-2); border-radius: 10px; padding: 16px 18px; margin: 18px 0 6px;
+      }
+      .limits-box p { margin: 0 0 8px; }
+      .limits-box p:last-child { margin-bottom: 0; }
+      .limits-box .lbl { font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+
+      .takeaways { list-style: none; padding: 0; margin: 16px 0 8px; counter-reset: tk; }
+      .takeaways li {
+        counter-increment: tk; position: relative; padding: 14px 16px 14px 52px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        margin-bottom: 10px; box-shadow: var(--shadow);
+      }
+      .takeaways li::before {
+        content: counter(tk); position: absolute; left: 16px; top: 13px;
+        font-family: Georgia, serif; font-size: 20px; font-weight: 700; color: var(--accent);
+      }
+
+      .claim {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 20px 20px 8px; margin: 20px 0; box-shadow: var(--shadow);
+      }
+      .claim blockquote {
+        margin: 0 0 12px; padding: 12px 16px; background: var(--code-bg); border-radius: 8px;
+        font-family: Georgia, serif; font-style: italic; font-size: 16.5px; line-height: 1.55;
+      }
+      .verdict {
+        display: inline-block; font-size: 12.5px; font-weight: 700; letter-spacing: 0.06em;
+        text-transform: uppercase; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
+      }
+      .v-refuted { color: var(--refuted); background: var(--refuted-bg); }
+      .v-partial { color: var(--partial); background: var(--partial-bg); }
+      .v-mixed { color: var(--mixed); background: var(--mixed-bg); }
+      .v-advice { color: var(--supported); background: var(--supported-bg); }
+      .replacement {
+        border-top: 1px dashed var(--line); padding-top: 12px; margin-top: 4px;
+      }
+      .replacement .lbl { font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+
+      .table-scroll { overflow-x: auto; margin: 16px 0 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+      table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.45; }
+      th, td { padding: 9px 12px; text-align: left; vertical-align: top; }
+      thead th { background: var(--surface-2); font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft); border-bottom: 2px solid var(--line); white-space: nowrap; }
+      tbody tr + tr td { border-top: 1px solid var(--line); }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      td:first-child { font-weight: 600; }
+      .post { color: var(--refuted); font-weight: 700; }
+      caption { text-align: left; font-size: 14px; color: var(--ink-soft); padding: 10px 12px 2px; caption-side: top; }
+
+      .seq { list-style: none; padding: 0; margin: 16px 0; }
+      .seq li {
+        display: flex; gap: 14px; align-items: baseline; padding: 8px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .seq li:last-child { border-bottom: none; }
+      .seq .t {
+        flex: 0 0 86px; text-align: right; font-variant-numeric: tabular-nums;
+        font-weight: 700; color: var(--accent); font-size: 15px;
+      }
+      .seq .t.post { color: var(--refuted); }
+      .seq .what { flex: 1; }
+
+      .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0 8px; }
+      @media (max-width: 620px) { .vs-grid { grid-template-columns: 1fr; } }
+      .vs-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; box-shadow: var(--shadow); }
+      .vs-card h3 { margin-top: 0; }
+      .contrib { list-style: none; padding: 0; margin: 12px 0 4px; }
+      .contrib li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); margin: 0; }
+      .contrib li:last-child { border-bottom: none; }
+      .contrib .pct { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+      .tag {
+        display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.05em;
+        text-transform: uppercase; padding: 2px 8px; border-radius: 999px; vertical-align: 2px;
+        background: var(--accent-soft); color: var(--accent); margin-right: 6px; white-space: nowrap;
+      }
+      .tag.inf { background: var(--partial-bg); color: var(--partial); }
+      .tag.exp { background: var(--surface-2); color: var(--ink-soft); }
+
+      .dont { background: var(--refuted-bg); border-radius: 12px; padding: 18px 20px 10px; margin: 20px 0; }
+      .dont h3 { margin-top: 0; color: var(--refuted); }
+      .dont li { margin-bottom: 10px; }
+
+      .sources { font-size: 15px; }
+      .sources li { margin-bottom: 10px; overflow-wrap: anywhere; }
+      /* Phone: tables reflow into stacked cards — no sideways scrolling. */
+      @media (max-width: 640px) {
+        .table-scroll { overflow-x: visible; border: none; background: transparent; border-radius: 0; }
+        table.data-table, table.compare-table { font-size: 15px; }
+        .data-table thead, .compare-table thead { display: none; }
+        .data-table caption { display: block; padding: 0 2px 12px; }
+        .data-table tbody, .compare-table tbody,
+        .data-table tr, .compare-table tr,
+        .data-table td, .compare-table td { display: block; width: 100%; }
+        .data-table tr, .compare-table tr {
+          background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+          margin-bottom: 10px; padding: 8px 0; box-shadow: var(--shadow);
+        }
+        .data-table td, .compare-table td { border-top: none !important; padding: 5px 14px; }
+        .data-table td:first-child, .compare-table td:first-child {
+          font-size: 16px; padding-bottom: 8px; margin-bottom: 6px;
+          border-bottom: 1px solid var(--line);
+        }
+        .data-table td:not(:first-child) {
+          display: flex; justify-content: space-between; align-items: baseline; gap: 18px;
+          text-align: right; white-space: normal;
+        }
+        .data-table td:not(:first-child)::before, .compare-table td:not(:first-child)::before {
+          font-size: 12.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+          color: var(--ink-faint); text-align: left;
+        }
+        .data-table td:nth-child(2)::before { content: "Elite"; }
+        .data-table td:nth-child(3)::before { content: "HP youth"; }
+        .data-table td:nth-child(4)::before { content: "Elite timing"; }
+        .data-table td:nth-child(5)::before { content: "HP timing"; }
+        .compare-table td:not(:first-child) { text-align: left; padding-top: 8px; padding-bottom: 8px; }
+        .compare-table td:not(:first-child)::before { display: block; margin-bottom: 4px; }
+        .compare-table td:nth-child(2)::before { content: "Double-bend (bent at contact)"; }
+        .compare-table td:nth-child(3)::before { content: "Straight-arm (near-extended)"; }
+        .compare-table td.span-note::before { content: none; }
+      }
+
+      footer { margin-top: 56px; padding-top: 20px; border-top: 2px solid var(--line); font-size: 14px; color: var(--ink-faint); }
+    </style>
+  </head>
+  <body>
+<header class="site-top">
+<a class="site-brand" href="https://tenniskb.github.io/"><img src="../assets/tfl_logo.png" alt="Tennis Unified Library logo"><span>Tennis Unified</span></a>
+<nav class="site-nav" aria-label="Primary">
+<a href="../index.html">Tennis Research</a>
+<a href="index.html" class="active">Research Index</a>
+<a href="../index.html#stroke-guides">Stroke Guides</a>
+<a href="taichi-volley.html">Taichi Volley</a>
+<a href="manus-artifacts.html">Archive</a>
+</nav>
+<div class="site-right">Tennis Unified Library</div>
+</header>
+<nav class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Momentum &amp; Angular Impulse in Tennis: The Dynamic Radius Forehand</nav>
+    <div class="wrap">
+
+      <header class="hero">
+        <p class="kicker">Deep Research · Forehand Biomechanics</p>
+        <h1>Momentum, Angular Impulse &amp; the “Dynamic Radius” Forehand</h1>
+        <p class="lede">A popular coaching story says forehand power works like a figure skater: pull the racket in, shrink the radius, and angular velocity “surges automatically.” This page audits that story claim by claim against the measured biomechanics — and replaces the physics analogy with what the data actually shows: racket speed is <em>created</em> by ground-up angular impulse and proximal-to-distal transfer, not conserved into existence.</p>
+        <p class="meta-line">Evidence audit · 28 November 2026 · For club players (3.0–5.0 NTRP), juniors and coaches. Every figure below carries its study and population; where studies disagree, both are shown.</p>
+      </header>
+
+      <h2>Watch first: Sinner’s compact forehand
+        <span class="sec-note">The same Tennis TV rally footage used in the companion Sinner forehand research — his bent-arm, double-bend forehand is the closest tour example of the “compact radius” pattern this page examines.</span>
+      </h2>
+
+      <div class="video-grid">
+        <figure>
+          <video controls playsinline preload="metadata" src="../media/momentum-forehand-research/sinner_forehand_crop.mp4"></video>
+          <figcaption><strong>Full speed.</strong> Sinner vs Michelsen rally crop, from Tennis TV’s “5 Times Sinner Blew Our Minds in 2026” reel.</figcaption>
+        </figure>
+        <figure>
+          <video controls playsinline preload="metadata" src="../media/momentum-forehand-research/sinner_forehand_crop_slowmotion_0.5x.mp4"></video>
+          <figcaption><strong>0.5× slow motion.</strong> The same rally at half speed — watch the elbow-led preparation and the bent elbow that is still bent at contact.</figcaption>
+        </figure>
+      </div>
+
+      <figure>
+        <img src="../media/momentum-forehand-research/contact_sheet.jpg" alt="Contact sheet of frames from the Sinner vs Michelsen rally, showing the forehand preparation, forward swing and contact positions" />
+        <figcaption>Frame contact sheet from the rally crop. Sinner prepares compact — elbow flexed, racket face inverted toward the back fence late in preparation — and contacts with the elbow still bent.</figcaption>
+      </figure>
+
+      <div class="limits-box">
+        <p><span class="lbl">What this footage can and cannot show</span></p>
+        <p>This is an edited highlight at broadcast frame rate. Moments of inertia, angular momentum, segment radii and angular velocities <strong>cannot be measured from these frames</strong>. The reel is a visual anchor only — every physics and biomechanics claim on this page comes from the peer-reviewed research cited below, not from the video.</p>
+        <p class="small">Source: <a href="https://www.facebook.com/reel/969511942679473">Tennis TV reel on Facebook</a>. Companion page: <a href="https://protennis-player.github.io/research/sinner-forehand-research.html">Sinner forehand research</a>.</p>
+      </div>
+
+      <h2>Executive takeaways</h2>
+      <ol class="takeaways">
+        <li><strong>Racket speed is built proximal-to-distal, then expressed at the racket — it is not created by conserving angular momentum while pulling the arm in.</strong> Measured elite sequence: rear-leg drive → pelvis peak (~541°/s) → trunk peak (~745°/s) → shoulder/elbow/wrist linear peaks → racket peak just before impact. The elite advantage over high-performance juniors was <em>timing</em> — later pelvis and trunk peaks — not larger peaks. <span class="src">[Landlinger 2010]</span></li>
+        <li><strong>The figure-skater story does not describe the forehand.</strong> The forehand is an open system: feet push on the ground and hip, trunk and shoulder muscles do work throughout, so angular impulse <em>creates</em> angular momentum. Conservation (L = Iω constant) requires zero net external torque — the opposite of what happens. A more compact arm does reduce moment of inertia and is easier to accelerate, but there is <strong>no measured evidence</strong> that elite players deliberately modulate radius during acceleration to exploit conservation, and no study quantifies a “dynamic radius” effect on racket speed.</li>
+        <li><strong>The double pendulum is narrower — and more useful — than the “whip” story.</strong> Forearm + racket behave like coupled pendulums: as the forearm decelerates, rotational energy transfers to the racket. Racket swing speed depends mainly on racket moment of inertia (swingweight), and only weakly — doubling MOI makes the swing ~20% slower. The model explicitly omits long-axis rotation (shoulder internal rotation, pronation), the very motions that contribute most to forehand racket speed — so “whip” must not be taught as passive flinging. <span class="src">[Cross 2011]</span></li>
+        <li><strong>Contribution rankings disagree by method — teach ranges, not a single pie chart.</strong> Classic optical work (Elliott 1997, via Reid 2013): internal rotation ~35%, horizontal flexion ~25%, hand ~25%, shoulder translation ~10%. Recent IMU work (Pedro 2022): horizontal flexion 48.1%/45.2%, elbow extension 17.3%/20.9%, internal rotation 15.6%/14.2%. Both agree pelvis/trunk rotation, shoulder horizontal flexion and internal rotation are primary; they disagree on the ranking.</li>
+        <li><strong>Internal rotation peaks <em>after</em> impact — +24 ms in Landlinger — so that peak cannot have caused racket speed at impact.</strong> IR still contributes before impact, rising through it, but the headline peak value (793.7°/s) is post-impact and model-sensitive. Never cite it as “explosive ISR at contact” without that caveat.</li>
+        <li><strong>Double-bend and straight-arm are both elite solutions; neither is proven faster or safer.</strong> Sinner and Djokovic contact bent; Alcaraz, Federer and Nadal contact straighter — all produce elite ball speed. Measured elbow angle at impact is grip-dependent (~130° eastern vs ~100° western, Elliott’s convention). Forcing either extreme is the error; spacing and timing matter more than copying a silhouette.</li>
+        <li><strong>“Effortless power” = sequencing + relaxation, not radius tricks.</strong> Turn early, drive from the rear leg, let the pelvis lead the trunk, keep grip pressure low until late, and let lag <em>emerge</em> from trunk rotation and a relaxed wrist. Do not manufacture lag, snap the wrist, or yank the elbow in mid-swing.</li>
+      </ol>
+
+      <h2>Claim audit: the old page, checked
+        <span class="sec-note">This research replaces an earlier “momentum control theory” page. Its five core claims are audited below — each with a verdict and the wording that should replace it.</span>
+      </h2>
+
+      <div class="claim">
+        <p><span class="verdict v-refuted">Claim (a) · Refuted as stated</span></p>
+        <blockquote>“By pulling the racquet closer to the body's rotational axis during the forward pull, players reduce their moment of inertia (I = mr²). To conserve angular momentum (L = Iω), angular velocity surges automatically.”</blockquote>
+        <p>The equations are correct for a <em>closed</em> system with zero net external torque — a figure skater on ice. The forehand violates every condition: ground reaction forces and hip, trunk and shoulder muscle torques act continuously, and angular impulse (∫τ dt) <em>increases</em> angular momentum from near-zero at the end of the backswing to its peak at impact. Iino &amp; Kojima show pelvic torque peaking at the start of forward racket movement, driven mainly by the rear-hip extension moment — angular momentum is being <em>created</em>, not conserved. Shimokawa shows ground-reaction force magnitude predicts ball speed — more external impulse, more speed.</p>
+        <p>I = mr² is also a point-mass simplification; a multi-segment arm + racket has a distributed inertia about moving, non-fixed axes. No peer-reviewed forehand study measures whole-system I(t) or demonstrates players reducing hand-path radius <em>in order to</em> spin faster via conservation. And even for the skater, shrinking I at constant L <em>increases</em> rotational kinetic energy — muscles pay for the spin-up. Nothing is “automatic.”</p>
+        <p>What is true and worth keeping: a more compact arm configuration has lower inertia about the shoulder/trunk and is easier to accelerate angularly for a given torque (α = τ/I); western-grip players do position the arm closer to the body (Elliott 1997, via Reid 2013); and Elliott hypothesised that shorter players with smaller segment inertias suit a rotational approach.</p>
+        <div class="replacement">
+          <p><span class="lbl">Say this instead</span></p>
+          <p>“A compact arm is easier to rotate quickly, but forehand speed comes from ground-up angular impulse and proximal-to-distal transfer — not from conserving angular momentum like a skater.”</p>
         </div>
-        <img class="site-logo" src="../assets/tfl_logo.png" alt="TFL Tennis Future Lab logo">
       </div>
-    </header>
 
-    <div class="pdf-bar">
-      <div class="pdf-bar__info"><strong>Full Research Paper (PDF):</strong> Download the complete source report (0.13 MB)</div>
-      <a class="pdf-btn" href="../pdfs/momentum-control-theory.pdf" download>Download PDF ↓</a>
+      <div class="claim">
+        <p><span class="verdict v-partial">Claim (b) · Partially supported as analogy — misleading if taught literally</span></p>
+        <blockquote>“Compact arm-body spacing during acceleration followed by distal release creates a whip-like double-pendulum effect.”</blockquote>
+        <p>Supported: Cross (2011) models forearm + racket as a double pendulum and shows coupled transfer — forearm angular velocity falls as racket angular velocity rises near impact. Landlinger confirms proximal-to-distal <em>linear</em> velocity sequencing (hip → shoulder → elbow → wrist → racket). Coaching “whip/lag” language gestures at this transfer.</p>
+        <p>Not supported: Cross’s model is forearm–racket about the wrist, <em>not</em> “compact spacing then release” of the whole arm about the body. The model omits shoulder internal rotation and forearm pronation — which the contribution studies rank among the top racket-speed sources. Cross’s segments are <em>actively</em> driven by muscle couples, not passively flung; and in his simulations, <em>reducing</em> the wrist couple (a relaxed wrist) can increase racket speed — that is about not braking the transfer, not about “releasing” on purpose. No study shows players first tucking, then extending, to trigger a pendulum release; elbow angle changes through the swing are modest and grip/task dependent.</p>
+        <div class="replacement">
+          <p><span class="lbl">Say this instead</span></p>
+          <p>“Think ‘sequence and transfer,’ not ‘tuck and fling’: big segments accelerate, then decelerate as speed passes outward; a relaxed wrist lets that transfer happen.”</p>
+        </div>
+      </div>
+
+      <div class="claim">
+        <p><span class="verdict v-partial">Claim (c) · Plausible mechanism, indirect evidence only — overstated as fact</span></p>
+        <blockquote>“Pre-stretching the anterior shoulder and forearm in lag loads the Stretch-Shortening Cycle before explosive ISR.”</blockquote>
+        <p>What is measured: the pelvis starts rotating before the shoulders (separation peaks ~168 ms before impact in elites), the racket lags behind, the wrist reaches maximum extension ~55 ms before impact (88.7° in Landlinger’s definition), and Bahamonde &amp; Knudson measured large shoulder internal-rotation and horizontal-adductor torques early in trunk rotation. Landlinger and Reid <em>infer</em> pre-stretch of trunk, shoulder and forearm musculature from this timing.</p>
+        <p>What is <em>not</em> measured in the peer-reviewed forehand literature: muscle-tendon stretch magnitude, elastic energy storage or return, or stretch-reflex contribution quantified for the forehand — unlike the serve and throwing literature. “SSC” for the forehand shoulder is largely a coaching-research hypothesis, circulated via forums and video rather than verified in full-text studies.</p>
+        <p>There is also a timing problem: Landlinger’s shoulder internal-rotation <em>peak</em> occurs +24 ms <em>after</em> impact in both groups. IR velocity is rising through impact and contributes before it, but calling the post-impact peak “explosive ISR” that creates impact speed reverses cause and effect. Reid notes IR “reaches its peak in the final milliseconds… out of classical proximal-to-distal sequence” — it is the exception to tidy sequencing, and its measurement is model-sensitive (Landlinger urges caution).</p>
+        <div class="replacement">
+          <p><span class="lbl">Say this instead</span></p>
+          <p>“Lag likely pre-stretches shoulder and forearm muscles and may aid force production, but the size of any elastic recoil in the forehand hasn't been measured — don't promise a rubber-band boost, and don't chase lag deliberately.”</p>
+        </div>
+      </div>
+
+      <div class="claim">
+        <p><span class="verdict v-mixed">Claim (d) · First half supported — “radius modulation” and “low effort” unsupported</span></p>
+        <blockquote>“Combining trunk angular momentum with controlled radius modulation lets players generate high ball speed with low perceived muscular effort.”</blockquote>
+        <p>Supported: trunk angular velocity correlates with racket velocity across skill levels (Bahamonde &amp; Knudson 1998, cited in Landlinger/Reid). Elites sustain higher pelvis and trunk velocities <em>through</em> impact via later peaks, yielding higher shoulder linear velocity (3.0 vs 2.5 m/s) and racket velocity (33.1 vs 31.1 m/s) than high-performance juniors. The trunk is ~70% of body mass — its momentum matters.</p>
+        <p>Unsupported: no study operationalises “controlled radius modulation,” measures perceived effort (RPE or EMG economy) as a function of radius, or shows effort drops when radius shrinks. EMG work cited in Reid (Rogowski 2011) shows muscle activity <em>increases</em> with hitting speed. “Low perceived effort” at elite level is better explained by sequencing efficiency, relaxation between bursts, and skill — none of which this claim measures.</p>
+        <div class="replacement">
+          <p><span class="lbl">Say this instead</span></p>
+          <p>“Well-timed trunk rotation does the heavy lifting so the arm doesn't have to muscle the ball — that's the honest version of ‘effortless.’”</p>
+        </div>
+      </div>
+
+      <div class="claim">
+        <p><span class="verdict v-advice">Claim (e) · Directionally sensible advice — wrong mechanism, overprescribed</span></p>
+        <blockquote>“Avoid swinging with a rigid, straight-locked lever through the entire pull; allow a compact radius during acceleration before extending through contact.”</blockquote>
+        <p>Sensible: no elite swings with a rigid locked lever from takeback to contact; the arm is relatively compact in preparation (elbow flexed, racket up and back) and extends toward contact to varying degrees. Telling club players not to lock the elbow and push is good advice.</p>
+        <p>Wrong mechanism: “compact radius during acceleration” implies a deliberate tuck-then-extend manoeuvre to exploit inertia and conservation. Measured swings show gradual, task-dependent elbow extension — and in double-bend players the elbow <em>stays</em> bent at contact, so extension “through contact” never fully happens. Sinner wins with a bent elbow at contact; Alcaraz wins straighter. Prescribing extension for everyone contradicts the double-bend evidence.</p>
+        <div class="replacement">
+          <p><span class="lbl">Say this instead</span></p>
+          <p>“Don't lock the arm straight and push. Prepare compact, turn from the ground up, and let the arm extend <em>as much as your grip, spacing, and timing naturally allow</em> — bent or straight at contact can both work.”</p>
+        </div>
+      </div>
+
+      <h2>Segment sequencing: the elite edge is timing, not bigger peaks
+        <span class="sec-note">Landlinger et al. 2010 — 6 elite ATP professionals vs 7 high-performance (HP) youth players, 400 Hz Vicon motion capture, ball machine feeding at 20 m/s. Times are relative to impact (0 ms).</span>
+      </h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <caption>Peak values and when they occur. Peak <em>magnitudes</em> barely differed between groups; <em>timing</em> did (pelvis/trunk timing p&lt;0.01, large effects).</caption>
+          <thead>
+            <tr><th>Peak variable</th><th class="num">Elite</th><th class="num">HP youth</th><th class="num">Elite timing</th><th class="num">HP timing</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Separation angle</td><td class="num">−27.0°</td><td class="num">−33.0°</td><td class="num">−168 ms</td><td class="num">−148 ms</td></tr>
+            <tr><td>Pelvis angular velocity</td><td class="num">540.5°/s</td><td class="num">505.2°/s</td><td class="num">−75 ms</td><td class="num">−93 ms</td></tr>
+            <tr><td>Rear-leg extension velocity</td><td class="num">−230°/s</td><td class="num">−270°/s</td><td class="num">−69 ms</td><td class="num">−91 ms</td></tr>
+            <tr><td>Trunk angular velocity</td><td class="num">745.0°/s</td><td class="num">728.0°/s</td><td class="num">−57 ms</td><td class="num">−75 ms</td></tr>
+            <tr><td>Max wrist extension</td><td class="num">88.7°</td><td class="num">84.5°</td><td class="num">−55 ms</td><td class="num">−56 ms</td></tr>
+            <tr><td>Shoulder linear velocity</td><td class="num">3.0 m/s</td><td class="num">2.5 m/s</td><td class="num">−45 ms</td><td class="num">−61 ms</td></tr>
+            <tr><td>Elbow linear velocity</td><td class="num">6.3 m/s</td><td class="num">5.9 m/s</td><td class="num">−39 ms</td><td class="num">−40 ms</td></tr>
+            <tr><td>Wrist linear velocity</td><td class="num">11.0 m/s</td><td class="num">10.3 m/s</td><td class="num">−37 ms</td><td class="num">−40 ms</td></tr>
+            <tr><td>Racket horizontal velocity</td><td class="num">33.1 m/s</td><td class="num">31.1 m/s</td><td class="num">−2 ms</td><td class="num">−3 ms</td></tr>
+            <tr><td>Shoulder internal rotation velocity</td><td class="num">793.7°/s</td><td class="num">791.4°/s</td><td class="num post">+24 ms</td><td class="num post">+24 ms</td></tr>
+            <tr><td>Elbow extension velocity</td><td class="num">277.5°/s</td><td class="num">312.5°/s</td><td class="num post">+35 ms</td><td class="num post">+12 ms</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Read the table the way Landlinger’s group did: the elites’ pelvis and trunk peaks arrive <em>later</em> (−75 and −57 ms vs −93 and −75 ms), so proximal speed is still high when the arm needs it — the forward swing takes ~0.32 s in both groups. The juniors actually had <em>more</em> separation (−33.0° vs −27.0°) and less racket speed, which undercuts the coaching claim that more separation automatically means more power. Separation magnitude alone did not discriminate; timing did.</p>
+
+      <p>Two peaks fall <em>after</em> impact in elites — shoulder internal rotation (+24 ms) and elbow extension (+35 ms). The authors state the IR peak “must have been irrelevant in terms of racquet speed because of their occurrence after impact,” and urge caution because the shoulder model is error-prone. IR still contributes <em>before</em> impact (it is already high and rising) — but the 793.7°/s figure is not the speed that hit the ball.</p>
+
+      <h3>The full elite sequence, in order</h3>
+      <ul class="seq">
+        <li><span class="t">−243 ms</span><span class="what">Maximum hip alignment</span></li>
+        <li><span class="t">−231 ms</span><span class="what">Maximum shoulder alignment</span></li>
+        <li><span class="t">−168 ms</span><span class="what">Maximum separation (−27.0°) — pelvis starts rotating before the shoulders</span></li>
+        <li><span class="t">−146 ms</span><span class="what">Maximum racket rotation — the lag position</span></li>
+        <li><span class="t">−75 ms</span><span class="what">Pelvis angular velocity peak — 540.5°/s</span></li>
+        <li><span class="t">−57 ms</span><span class="what">Trunk angular velocity peak — 745.0°/s</span></li>
+        <li><span class="t">−55 ms</span><span class="what">Maximum wrist extension — 88.7° (Landlinger’s forearm–racket/hand angle definition)</span></li>
+        <li><span class="t">−45 → −37 ms</span><span class="what">Shoulder, elbow, wrist linear velocity peaks — 3.0 → 6.3 → 11.0 m/s, a clean proximal-to-distal cascade</span></li>
+        <li><span class="t">−2 ms</span><span class="what">Racket horizontal velocity peak — 33.1 m/s</span></li>
+        <li><span class="t">0 ms</span><span class="what"><strong>Impact</strong></span></li>
+        <li><span class="t post">+24 ms</span><span class="what">Shoulder internal rotation peak — 793.7°/s, <em>after</em> the ball has gone</span></li>
+        <li><span class="t post">+35 ms</span><span class="what">Elbow extension velocity peak — 277.5°/s</span></li>
+        <li><span class="t post">+39 ms</span><span class="what">Racket vertical velocity peak</span></li>
+      </ul>
+
+      <p class="small">A companion analysis (Landlinger 2010, <em>Sports Biomechanics</em>) reports <em>at-impact</em> values instead of peaks: pelvis 295 vs 168°/s, trunk 453 vs 292°/s, shoulder linear 2.0 vs 1.2 m/s (elite vs HP). Same story — elites retain more proximal speed at impact — but different numbers, because peak ≠ at-impact. Secondary sources routinely conflate the two tables; do not mix them.</p>
+
+      <h2>Where racket speed comes from: two studies, two rankings
+        <span class="sec-note">Both studies decompose racket-head speed at impact into joint contributions (the Sprigings method: each joint’s angular velocity × its displacement vector). They agree on the ingredients and disagree on the recipe — the disagreement itself is the finding.</span>
+      </h2>
+
+      <div class="vs-grid">
+        <div class="vs-card">
+          <h3>Optical motion capture — Elliott 1997, via Reid, Elliott &amp; Crespo 2013</h3>
+          <p class="small">Elite players, optical DLT tracking, <strong>slow feed</strong>. Instantaneous contributions at impact:</p>
+          <ul class="contrib">
+            <li><span>Shoulder internal rotation</span><span class="pct">~35%</span></li>
+            <li><span>Shoulder horizontal flexion</span><span class="pct">~25%</span></li>
+            <li><span>Hand (palmar / ulnar flexion)</span><span class="pct">~25%</span></li>
+            <li><span>Shoulder linear velocity (translation)</span><span class="pct">~10%</span></li>
+            <li><span>Elbow extension + pronation</span><span class="pct">minor</span></li>
+          </ul>
+          <p class="small">Reid’s warning, verbatim in spirit: these percentages are instantaneous at impact, vary widely through the stroke, and depend on grip and feed speed — coaches routinely quote them as if they were fixed shares of the whole swing. They are not.</p>
+        </div>
+        <div class="vs-card">
+          <h3>IMU sensors — Pedro et al. 2022</h3>
+          <p class="small">6 elite males, wearable IMU sensors, <strong>attacking winners</strong> (cross-court and inside-out). Contribution to the anteroposterior component of racket velocity at impact:</p>
+          <ul class="contrib">
+            <li><span>Shoulder horizontal flexion — cross-court</span><span class="pct">48.1%</span></li>
+            <li><span>Shoulder horizontal flexion — inside-out</span><span class="pct">45.2%</span></li>
+            <li><span>Elbow extension — cross-court</span><span class="pct">17.3%</span></li>
+            <li><span>Elbow extension — inside-out</span><span class="pct">20.9%</span></li>
+            <li><span>Shoulder internal rotation — cross-court</span><span class="pct">15.6%</span></li>
+            <li><span>Shoulder internal rotation — inside-out</span><span class="pct">14.2%</span></li>
+          </ul>
+          <p class="small">Here internal rotation drops to third and elbow extension — “minor” in the optical work — becomes substantial.</p>
+        </div>
+      </div>
+
+      <p><strong>Why they disagree:</strong> different measurement systems (optical DLT vs IMU segment definitions), different tasks (slow feed vs attacking winners), different denominators (total racket speed vs its anteroposterior component only), different grip mixes (Pedro’s group: 5 semi-western + 1 western), and small samples (n = 6 in both lines of work). The honest consensus across both: <strong>axial pelvis/trunk rotation, shoulder horizontal adduction/flexion, and shoulder internal rotation are the primary sources</strong>; shoulder translation alone is small (~10%) but still discriminates levels. Anyone selling you one exact pie chart is selling certainty the literature doesn’t have.</p>
+
+      <h2>Angular impulse: the speed is made at the ground
+        <span class="sec-note">If angular momentum isn’t conserved into the forehand, where does it come from? From torque applied over time — angular impulse — starting at the feet.</span>
+      </h2>
+
+      <h3>Ground reaction force predicts ball speed — Shimokawa et al. 2020</h3>
+      <p>Nine senior players hit forehands at 80%, 90% and 100% effort on force plates. Peak <strong>anterior-posterior (forward) ground reaction force alone explained 26% of ball-speed variance (R² = 0.26)</strong>; adding the lateral component raised it to 33%, and all three components together to <strong>37% (R² = 0.37)</strong>. Ball speed reached 141.9 km/h at 100% effort and fell ~14 km/h for each 10% drop in effort. The rear leg’s horizontal drive was the most influential component — push <em>forward</em>, not just up.</p>
+
+      <h3>The pelvis is spun by the rear hip — Iino &amp; Kojima 2001</h3>
+      <p>In ten advanced players (closed stance, force plates + inverse dynamics), the pelvis rotated 60.3° and the shoulders 97.6° from backswing to impact. Pelvic torque about the vertical axis <strong>peaked at the start of forward racket movement</strong>, and its largest contributor was the rear (right) hip joint moment — mainly a hip <em>extension</em> moment while abducted, plus hip joint forces. This is the angular-impulse source: ∫τ dt from rear-leg drive spins the pelvis, then the trunk.</p>
+
+      <h3>Forward drive comes before rotation — Iino &amp; Kojima, ISBS 2006/2007</h3>
+      <p>In seven collegiate players (square and open stances), the upper body’s linear (forward) impulse correlated strongly with its angular impulse (r = 0.87 square, r = 0.92 open) — but angular impulse did <em>not</em> correlate with maximum pelvis angular velocity. Interpretation: forward linear drive precedes and enables rotation; the <em>sequencing</em> of impulses matters, not just their size.</p>
+
+      <p>Supporting links in the chain (via Reid 2013): dominant knee extension and plantarflexion angular velocities relate to ball speed (Seeley et al. 2011), and artificially constraining knee motion <em>reduces</em> racket velocity (Nesbit et al. 2008) — leg drive has individual optima, and over-coaching it backfires.</p>
+
+      <p><strong>The net picture:</strong> leg drive creates angular impulse at the pelvis; pelvis and trunk angular momentum is then transferred distally — with losses, and with further additions from trunk and shoulder muscles. At no point is total angular momentum conserved: it rises under ground-reaction and muscle torque, then falls as segments decelerate and the ball is struck.</p>
+
+      <h2>The double pendulum, done honestly
+        <span class="sec-note">Cross, American Journal of Physics 2011 — the model behind most “whip” talk, stated with its own limits.</span>
+      </h2>
+
+      <p>Cross models the forearm + racket as a double pendulum pivoted at the wrist, driven by muscle couples. Three of its findings survive scrutiny:</p>
+      <ul>
+        <li><strong>Coupled transfer is real.</strong> As the forearm decelerates, the racket accelerates — rotational energy and angular momentum pass from arm to racket near impact, matching Landlinger’s proximal-to-distal linear sequencing.</li>
+        <li><strong>Swingweight, not static mass, governs swing speed — and weakly.</strong> Doubling the racket’s moment of inertia makes the swing only ~20% slower. Racket MOI matters, but it is not a lever you pull for free speed.</li>
+        <li><strong>A relaxed wrist need not slow the racket.</strong> Reducing the wrist couple late in the swing can <em>increase</em> transfer — forcing wrist action can brake it. This is about not blocking the transfer, not about deliberately “releasing” anything.</li>
+      </ul>
+      <p>And the limits Cross himself states: the model contains <strong>no long-axis rotations</strong> — no shoulder internal rotation, no pronation — even though the contribution studies rank those among the top sources of racket speed. The elbow is not a fixed pivot (the shoulder rotates and translates), the real swing is three-dimensional with active, time-varying muscle torques rather than constant couples, and gravity is negligible — unlike a true pendulum. The popular “compact-then-release = pendulum” version adds a tuck-and-extend manoeuvre the model never describes.</p>
+      <p>The towel-whip analogy survives only as “proximal slows, distal speeds up.” A towel has no muscles, no joints, no grip, and no ball impact at ~4 ms that halts racket rotation. Do not use towel physics to justify wrist snapping.</p>
+
+      <h2>Double-bend vs straight-arm: two elite solutions, no winner
+        <span class="sec-note">Arm configuration at contact is where the “dynamic radius” story meets reality — because the straighter arm has the <em>larger</em> radius, and it wins just as often.</span>
+      </h2>
+
+      <div class="table-scroll">
+        <table class="compare-table">
+          <thead>
+            <tr><th>Feature</th><th>Double-bend (bent at contact)</th><th>Straight-arm (near-extended at contact)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Elite exemplars</td><td>Sinner, Djokovic <span class="src">(coaching/video consensus)</span></td><td>Alcaraz, Federer, Nadal, Del Potro, Verdasco <span class="src">(coaching/video consensus)</span></td></tr>
+            <tr><td>Contact</td><td>Closer to the body; elbow flexed (grip-dependent, ~100° in the western convention)</td><td>Further in front; elbow near extension</td></tr>
+            <tr><td>Theoretical upside</td><td>Lower moment of inertia about the shoulder → easier angular acceleration; elbow can still adjust mid-swing for spacing errors</td><td>Longer radius r → higher tangential speed at the same angular velocity (v = ωr)</td></tr>
+            <tr><td>Theoretical cost</td><td>Shorter lever; speed must come more from rotation rate</td><td>Higher inertia → more torque needed; spacing errors of a few centimetres ruin contact; no mid-swing elbow adjustment left</td></tr>
+            <tr><td>Measured speed difference</td><td colspan="2" class="span-note"><strong>None established.</strong> No peer-reviewed head-to-head study found; both groups produce elite ball speeds.</td></tr>
+            <tr><td>Joint loads</td><td>Flexed preparation → less bony constraint, more medial ligament/capsule strain (Arrigoni 2024, inference); internal-rotation torque transmitted through the humerus loads the medial elbow (Bahamonde 2005)</td><td>Moving toward full extension, dynamically stabilised by the flexors (Arrigoni 2024); no comparative load study by arm style found</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>What is actually measured:</strong> elbow angle at impact is grip-dependent — ~130° with an eastern grip vs ~100° with a western grip in Elliott’s convention (via Reid 2013) — and total elbow excursion through the forehand is small (~11°, Eygendaal 2007). Arrigoni et al. 2024 (video analysis of top-25 ATP players) found the elbow moving <em>toward</em> extension before contact, with a carrying angle of 11.5 ± 4.7° just before impact, stabilised by flexor contraction. USTA adolescent normative data reports elbow flexion of ~69° at the backswing and ~73° at impact — a different angle convention, so those values are <em>not</em> directly comparable to Elliott’s.</p>
+
+      <p><strong>Sinner specifically:</strong> Brian Gordon (September 2022, expert video analysis — not motion-capture peer review) describes a hybrid: an elbow-led positional backswing with an inverted racket-face orientation (strings toward the back fence) late in preparation, then a bent-arm forward swing. Multiple coaching analyses agree Sinner contacts with a bent elbow and never fully extends — which is exactly what the slow-motion footage at the top of this page shows. Alcaraz, Federer and Nadal reach a straighter arm at contact (consistent across coaching sources, e.g. Mouratoglou), though Federer and Nadal also bend when rushed: style is a tendency, not a lock.</p>
+
+      <p><strong>Injury:</strong> no peer-reviewed study found links straight vs bent forehand style to injury incidence. General elbow biomechanics (Eygendaal 2007; Bahamonde 2005) identifies valgus/varus and internal-rotation-transmitted torques, off-centre impacts, and racket inertia as load factors — technique labels alone don’t predict load. Grip matters here too, because grip and arm configuration covary: in Reid’s review, ~13% of 370 adults reported grip-related wrist pain, on the ulnar side with western grips.</p>
+
+      <p><strong>Bottom line:</strong> present both as valid; do not rank them; do not prescribe switching.</p>
+
+      <h2>Club-player guidance — labelled by evidence strength</h2>
+
+      <p><span class="tag">Measured</span><strong>Turn early and fully.</strong> Shoulders ~110°, hips ~90° at the end of the backswing in mature players; separation of 20–30°. The pelvis leads the trunk into the forward swing. <em>Drills:</em> shadow unit-turn + step, freezing at separation; medicine-ball rotational throws — ground-up sequencing without racket-timing pressure.</p>
+
+      <p><span class="tag">Measured</span><strong>Drive from the rear leg <em>forward</em>, then rotate.</strong> Anterior-posterior ground reaction force matters most (Shimokawa 2020) — don’t just jump up or spin in place. <em>Drill:</em> rear-leg push toward a target line; open-stance forehands with deliberate rear-foot drive at ~70% effort.</p>
+
+      <p><span class="tag">Measured</span><strong>Keep grip pressure low through the swing.</strong> Grip forces rise naturally only ~50 ms before impact. <em>Cue:</em> “hold a bird, not a hammer.” Squeezing early brakes the transfer Cross’s model describes.</p>
+
+      <p><span class="tag inf">Inferred — teach as feel, not fact</span><strong>Let lag emerge.</strong> A relaxed wrist plus trunk rotation lays the racket back on its own. <em>Cue:</em> “pull the butt cap, let the head trail.” If you have to <em>make</em> lag happen, you’re manufacturing it — the pre-stretch/SSC boost behind lag is inferred from timing, never quantified for the forehand.</p>
+
+      <p><span class="tag">Measured</span><strong>Contact with the wrist still laid back.</strong> The hand’s contribution is palmar/ulnar flexion <em>from</em> extension, grip-dependent — not a wrist snap through neutral. <em>Drill:</em> contact-point freezes (racket perpendicular, wrist extended) at slow speed.</p>
+
+      <p><span class="tag exp">Expert consensus</span><strong>Keep the arm configuration your grip and spacing produce naturally.</strong> Bent or straight at contact can both work — eastern grips trend straighter (~130°), western grips more bent (~100°). Don’t re-engineer elbow angle in isolation.</p>
+
+      <div class="dont">
+        <h3>What not to copy</h3>
+        <ul>
+          <li><strong>Forcing radius changes.</strong> Yanking the elbow into the ribs mid-swing (“tuck to spin faster”) or deliberately extending to “release” — no measured benefit, it destroys spacing and timing, and it misapplies skater physics to an open system.</li>
+          <li><strong>Pro lag extremes and Sinner’s inverted preparation.</strong> Strings-to-the-fence preparation with a late flip demands elite timing and correction before contact; club players and juniors typically net or spray the ball while learning it. Gordon’s description of Sinner is a <em>description</em>, not a prescription.</li>
+          <li><strong>Straight-arm extremes.</strong> Locking the elbow straight from the takeback (as opposed to <em>arriving</em> straighter at contact) removes mid-swing adjustment and demands tour-level spacing. Federer bends when rushed — so will you.</li>
+          <li><strong>Wrist manipulation.</strong> An active wrist snap or flick to “create whip.” Wrist flexion magnitude rises with swing speed as a <em>consequence</em> of proximal torques (Hirashima, via Reid); forcing it adds variance and ulnar-side wrist load — and western grips already stress that side.</li>
+          <li><strong>Abruptly “stopping” the trunk to fling the arm.</strong> Landlinger notes the pelvis and trunk decelerate <em>naturally</em> — “there is no need to block certain segments.” Cue smooth deceleration, not a brake-slam.</li>
+        </ul>
+      </div>
+
+      <h2>Frame-reading limits
+        <span class="sec-note">What the footage and the studies cannot tell you — read this before quoting any number from this page.</span>
+      </h2>
+      <ul>
+        <li><strong>The reel is an edited highlight at broadcast frame rate.</strong> Moments of inertia, angular momentum, segment radii and angular velocities cannot be measured from it. It shows <em>that</em> Sinner contacts bent — it cannot show why, or how fast anything rotated.</li>
+        <li><strong>Angle conventions differ between studies.</strong> Landlinger’s 88.7° “wrist extension” is a forearm–racket/hand angle under his definition — not interchangeable with the 30–50° “lag angles” quoted by coaching and AI sites, which use different definitions. Elliott’s elbow angles and the USTA adolescent values likewise use different conventions and must not be compared directly.</li>
+        <li><strong>Peaks are not at-impact values.</strong> Landlinger’s two 2010 papers report different numbers (pelvis peak 540.5°/s vs 295°/s at impact) because they measure different instants. Both are correct; mixing them is not.</li>
+        <li><strong>The internal-rotation peak is model-sensitive.</strong> Its +24 ms post-impact timing may be partly a modelling artefact (skin movement, shoulder joint-centre estimation at 400 Hz). Treat IR peak timing as approximately at/just after impact, method-dependent.</li>
+        <li><strong>The literature is overwhelmingly adult male.</strong> Female, junior-developmental and wheelchair forehand sequencing at Landlinger-level detail was not found — do not generalise these numbers silently.</li>
+      </ul>
+
+      <h2>Could not verify
+        <span class="sec-note">Open questions the research searched for and could not answer. They are stated plainly rather than filled in.</span>
+      </h2>
+      <ul>
+        <li>Any measured time-course of whole-body or arm moment of inertia, or of hand-path radius, in the forehand — or any experiment manipulating radius to test a conservation-based speed-up. Searched; not found in the peer-reviewed literature.</li>
+        <li>Direct measurement of stretch-shortening-cycle elastic energy return in the forehand shoulder/forearm — its magnitude or percentage contribution.</li>
+        <li>A peer-reviewed head-to-head comparison of double-bend vs straight-arm for racket speed, accuracy, or injury incidence.</li>
+        <li>Brian Gordon’s primary 2022 Sinner analysis text (paywalled/forum; only secondary summaries verified). The Sinner inverted-preparation details rest on expert video analysis.</li>
+        <li>Any perceived-effort (RPE) or EMG-economy benefit of “radius modulation.”</li>
+        <li>Female, junior-developmental and wheelchair forehand sequencing at Landlinger-level detail.</li>
+        <li>The exact Gordon “Type 3” taxonomy claims as circulated in forums (primary source not opened).</li>
+      </ul>
+
+      <h2>Sources</h2>
+      <h3>Peer-reviewed (verified live, full text unless noted)</h3>
+      <ol class="sources">
+        <li>Landlinger J et al. Key factors and timing patterns in the tennis forehand of different skill levels. <em>J Sports Sci Med</em> 2010;9:643–651. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3761808/">pmc.ncbi.nlm.nih.gov/articles/PMC3761808</a></li>
+        <li>Reid M, Elliott B, Crespo M. Mechanics and learning practices associated with the tennis forehand: a review. <em>J Sports Sci Med</em> 2013;12:225–231. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3761830/">pmc.ncbi.nlm.nih.gov/articles/PMC3761830</a></li>
+        <li>Pedro B et al. Evaluation of upper limb joint contribution to racket head speed in elite tennis players using IMU sensors. <em>Sensors</em> 2022;22:1283. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8839899/">pmc.ncbi.nlm.nih.gov/articles/PMC8839899</a></li>
+        <li>Cross R. A double pendulum model of tennis strokes. <em>American Journal of Physics</em> 2011;79:470–476. <a href="https://www.physics.sydney.edu.au/~cross/PUBLICATIONS/49.%20TennisDPend.pdf">physics.sydney.edu.au — TennisDPend.pdf</a></li>
+        <li>Elliott BC, Takahashi K, Noffal GJ. The influence of grip position on upper limb contributions to racket head velocity in a tennis forehand. <em>J Appl Biomech</em> 1997;13:182–196. (Via the Reid 2013 synthesis; abstract via ResearchGate.)</li>
+        <li>Shimokawa R, Nelson A, Zois J. Does ground-reaction force influence post-impact ball speed in the tennis forehand groundstroke? <em>Sports Biomechanics</em> 2020. <a href="https://www.researchgate.net/publication/339079200_Does_ground-reaction_force_influence_post-impact_ball_speed_in_the_tennis_forehand_groundstroke">ResearchGate — abstract/index verified</a></li>
+        <li>Iino Y, Kojima T. Torque acting on the pelvis about its superior-inferior axis through the hip joints during a tennis forehand stroke. <em>J Hum Mov Stud</em> 2001;40:269–290. <a href="https://www.researchgate.net/publication/292288536_Torque_acting_on_the_pelvis_about_its_superior-inferior_axis_through_the_hip_joints_during_a_tennis_forehand_stroke">ResearchGate — abstract/index verified</a></li>
+        <li>Iino Y, Kojima T. Linear and angular momentum of the upper body in tennis forehands. <em>ISBS Proceedings</em> 2006. <a href="https://ojs.ub.uni-konstanz.de/cpa/article/view/111">ojs.ub.uni-konstanz.de/cpa/article/view/111</a> (index verified)</li>
+        <li>Landlinger J et al. Kinematic differences of elite and high-performance tennis players in the cross court and down the line forehand. <em>Sports Biomechanics</em> 2010;9:280–295. (Abstract via PubMed/index.)</li>
+        <li>Arrigoni P et al. A low carrying angle is measured in elite tennis players just before ball impact during the forehand. <em>Knee Surg Sports Traumatol Arthrosc</em> 2024;32:29–36. <a href="https://air.unimi.it/handle/2434/1119172">air.unimi.it/handle/2434/1119172</a> (index verified)</li>
+        <li>Eygendaal D et al. Biomechanics of the elbow joint in tennis players and relation to pathology. <em>Br J Sports Med</em> 2007;41:820–823. (Index verified.)</li>
+        <li>Bahamonde R. Review of the biomechanical function of the elbow joint during tennis strokes. <em>Int SportMed J</em> 2005;6:42–63. (Index verified.)</li>
+      </ol>
+      <h3>Coaching / expert analysis (lower evidence tier, labelled as such in the text)</h3>
+      <ol class="sources" start="13">
+        <li>Gordon B. Sinner forehand analysis, TennisPlayer forum, September 2022 (via secondary summary). <a href="https://www.sportsin60.com/originals/sinner-forehand/">sportsin60.com/originals/sinner-forehand</a></li>
+        <li>Mouratoglou on Alcaraz’s straight arm (via Tennis Gazette). <a href="https://www.thetennisgazette.com/news/patrick-mouratoglou-explains-exactly-what-makes-carlos-alcarazs-forehand-so-special/">thetennisgazette.com</a></li>
+        <li>Pat Cash. Straight arm vs bent arm forehand. <a href="https://www.patcash.co.uk/2019/04/tennis-forehand-technique-straight-arm-vs-bent-arm/">patcash.co.uk</a></li>
+      </ol>
+
+      <footer>
+        <p>Deep-research page built 28 November 2026. All web sources read 2026-11-28. Figures are quoted with their study populations; coaching and video-analysis sources are labelled as a lower evidence tier wherever they are used. This page replaces the earlier “momentum control theory” page, whose claims are audited in the claim-audit section above.</p>
+      </footer>
+
     </div>
-
-    <article class="research-article">
-      <p class="lead">By pulling the racquet closer to the body&#x27;s rotational axis during the forward pull, players reduce their moment of inertia (I = mr²). To conserve angular momentum (L = Iω), angular velocity surges automatically.</p>
-
-      <h2>1. Physics of Effortless Racquet Speed</h2>
-      <div class="phase-grid">
-        <div class="phase-card"><h3>Radius Reduction &amp; Double Pendulum</h3><p>Compact arm-body spacing during acceleration followed by distal release creates a whip-like double-pendulum effect.</p></div>
-        <div class="phase-card"><h3>SSC &amp; Internal Shoulder Rotation</h3><p>Pre-stretching the anterior shoulder and forearm in lag loads the Stretch-Shortening Cycle before explosive ISR.</p></div>
-      </div>
-      <h2>2. Dynamic Radius Forehand (DRF)</h2>
-      <div class="phase-grid">
-        <div class="phase-card"><h3>Layered Architecture</h3><p>Combining trunk angular momentum with controlled radius modulation lets players generate high ball speed with low perceived muscular effort.</p></div>
-      </div>
-
-
-      <div class="research-callout">
-        <strong>Coaching &amp; Practice Takeaway:</strong> Avoid swinging with a rigid, straight-locked lever through the entire pull; allow a compact radius during acceleration before extending through contact.
-      </div>
-    </article>
-
-    <aside class="related-links" aria-label="Related research">
-      <strong>Related studies</strong>
-      <a href="forehand-force-engines.html">Forehand Force Engines →</a>
-      <a href="../posts/03_forehand_top5.html">Guide #03: 5 Elite Forehands →</a>
-    </aside>
-
-    <nav class="post-nav" aria-label="Research navigation">
-      <a href="feedforward-feedback-control.html">← Feedforward &amp; Feedback Control Systems in …</a>
-      <a href="index.html">All Research</a>
-      <a href="head-position-balance.html">Head Position &amp; The Balance Control System… →</a>
-    </nav>
-
-    <footer class="tu-footer">
-      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
-      <div class="tu-footer__meta">Tennis Unified Library · Tennis Future Lab · <a href="index.html">Research Index</a></div>
-    </footer>
-  </main>
+  <nav class="post-nav"><a href="feedforward-feedback-control.html">← Feedforward &amp; Feedback Control Systems</a><a href="index.html">All Research</a><a href="tennis-movement-neurology.html">Biomechanics of Tennis Movement →</a></nav>
+<footer class="tu-footer">
+<p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
+<p class="meta">Tennis Unified Library · Tennis Future Lab · Research Index</p>
+</footer>
 </body>
 </html>
