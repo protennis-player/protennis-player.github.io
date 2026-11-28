@@ -1,91 +1,355 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Modern 2026 Kinetic Chain Research: Discus Analogy &amp; Internal Mechanics — Tennis Unified Library</title>
-  <meta name="description" content="Quantifying torque, angular-to-linear velocity, the Dynamic Block, Magnus aerodynamics, and Dantian/Mingmen integration in modern tennis.">
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="canonical" href="https://protennis-player.github.io/research/modern-2026-kinetic-chain.html">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Modern 2026 Kinetic Chain Research: Discus Analogy &amp; Internal Mechanics — Tennis Unified Library">
-  <meta property="og:description" content="Quantifying torque, angular-to-linear velocity, the Dynamic Block, Magnus aerodynamics, and Dantian/Mingmen integration in modern tennis.">
-  <meta property="og:url" content="https://protennis-player.github.io/research/modern-2026-kinetic-chain.html">
-  <meta property="og:site_name" content="Tennis Unified Library">
-  <meta property="og:image" content="https://protennis-player.github.io/media/manus/modern-2026-kinetic-chain/fig-01.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Modern 2026 Kinetic Chain Research: Discus Analogy &amp; Internal Mechanics — Tennis Unified Library">
-  <meta name="twitter:description" content="Quantifying torque, angular-to-linear velocity, the Dynamic Block, Magnus aerodynamics, and Dantian/Mingmen integration in modern tennis.">
-  <meta name="twitter:image" content="https://protennis-player.github.io/media/manus/modern-2026-kinetic-chain/fig-01.png">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="canonical" href="https://protennis-player.github.io/research/modern-2026-kinetic-chain.html">
+<style>
+.breadcrumb,.breadcrumb a,.tu-footer,.tu-footer p,.tu-footer a{color:#54656f}
+h1{color:#14201a}
+@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a,.tu-footer,.tu-footer p,.tu-footer a{color:#a7b7c2}h1{color:#edf4f7}}
+</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Modern Kinetic Chain Research — What the Measurements Actually Show</title>
+<style>
+:root{
+  --bg:#f7f4ee; --surface:#ffffff; --surface2:#efe9dd; --ink:#1a1e1a; --muted:#5a635a;
+  --line:#ddd6c8; --accent:#0f6b5c; --accent-ink:#ffffff; --warn:#8a3b12; --warn-bg:#fdf0e6;
+  --good:#14532d; --good-bg:#e6f2e6; --bad:#7f1d1d; --bad-bg:#fde8e8; --mid:#713f12; --mid-bg:#fef9c3;
+  --chip:#e8e2d4;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#141713; --surface:#1e211e; --surface2:#262a26; --ink:#eef0ea; --muted:#a8b0a6;
+  --line:#383d38; --accent:#3ec9ae; --accent-ink:#0b1f1a; --warn:#fbbf24; --warn-bg:#2b2110;
+  --good:#86efac; --good-bg:#14291a; --bad:#fca5a5; --bad-bg:#2b1414; --mid:#fde68a; --mid-bg:#2b2510; --chip:#2e332e; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;line-height:1.15;color:var(--ink)}
+h1{font-size:2.35rem;margin:.2em 0 .35em;letter-spacing:-.02em}
+h2{font-size:1.55rem;margin:0 0 .6em}
+h3{font-size:1.12rem;margin:1.2em 0 .4em}
+p{margin:.6em 0}
+a{color:var(--accent);text-underline-offset:3px}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px 64px}
+.kicker{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-top:28px}
+.lede{font-size:1.12rem;color:var(--muted);max-width:68ch}
+.meta{font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin:18px 0 8px}
+section{padding:30px 0 6px;border-top:1px solid var(--line)}
+section:first-of-type{border-top:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;margin:14px 0}
+.card h3{margin-top:0}
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+@media(max-width:640px){.video-grid{grid-template-columns:1fr} h1{font-size:1.95rem}}
+figure{margin:0}
+video{width:100%;border-radius:12px;background:#000;aspect-ratio:9/16;object-fit:cover;max-height:520px}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:8px;line-height:1.5}
+img.sheet{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+ul,ol{padding-left:1.3em} li{margin:.45em 0}
+.table-wrap{overflow:hidden;margin:14px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;table-layout:auto}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:break-word}
+th{background:var(--surface2);color:var(--ink);font-weight:700}
+tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:480px){ table{font-size:.82rem} th,td{padding:7px 7px} }
+.verdict{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;margin-bottom:6px}
+.v-refute{background:var(--bad-bg);color:var(--bad)} .v-partial{background:var(--mid-bg);color:var(--mid)} .v-correct{background:var(--warn-bg);color:var(--warn)}
+.claim{font-style:italic;color:var(--muted);border-left:3px solid var(--line);padding-left:12px;margin:8px 0}
+.note{background:var(--surface2);border-radius:12px;padding:14px 16px;font-size:.94rem;margin:14px 0;color:var(--ink)}
+.warnbox{background:var(--warn-bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}
+.goodbox{background:var(--good-bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}
+.tag{display:inline-block;background:var(--chip);color:var(--ink);border-radius:999px;padding:2px 9px;font-size:.78rem;font-weight:600;margin-right:6px}
+.sources{font-size:.92rem;word-break:break-word}
+.sources li{margin:.7em 0}
+.small{font-size:.88rem;color:var(--muted)}
+strong{color:var(--ink)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.toc a{background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;padding:9px 13px;border-radius:999px;font-size:.88rem;min-height:36px;display:inline-flex;align-items:center}
+.toc a:hover{border-color:var(--accent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.two{grid-template-columns:1fr}}
+button,[role="button"]{min-height:36px}
+</style>
 </head>
 <body>
-  <header class="site-top"><a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a><nav class="site-nav" aria-label="Sections"><a href="https://protennis-player.github.io/index.html">Home</a><a class="active" href="../index.html#tennis-research">Tennis Research</a><a href="../index.html#stroke-guides">Stroke Guides</a><a href="../blog/index.html">Blog (107)</a><a href="https://rss.com/podcasts/the-power-of-now/" target="_blank" rel="noopener">Podcast</a><a href="https://tenniskb.github.io/" target="_blank" rel="noopener">Tennis Unified Library</a><a href="https://tenniskb.github.io/books/" target="_blank" rel="noopener">Books</a></nav></header>
+<header class="site-top">
+<a class="site-brand" href="https://tenniskb.github.io/"><img src="../assets/tfl_logo.png" alt="Tennis Unified Library logo"><span>Tennis Unified</span></a>
+<nav class="site-nav" aria-label="Primary">
+<a href="../index.html">Tennis Research</a>
+<a href="index.html" class="active">Research Index</a>
+<a href="../index.html#stroke-guides">Stroke Guides</a>
+<a href="taichi-volley.html">Taichi Volley</a>
+<a href="manus-artifacts.html">Archive</a>
+</nav>
+<div class="site-right">Tennis Unified Library</div>
+</header>
+<nav class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Modern 2026 Kinetic Chain Research: Discus Analogy &amp; Internal Mechanics</nav>
+<main class="wrap">
+  <p class="kicker">Deep Research · Tennis Biomechanics</p>
+  <h1>The modern kinetic chain, measured — not mythologised</h1>
+  <p class="lede">Hip–shoulder separation, proximal-to-distal sequencing, spin and the so-called “Dynamic Block” — audited claim by claim against peer-reviewed measurements. The chain is real. Several popular names for it are not.</p>
+  <p class="meta">For club players 3.0–5.0 NTRP, juniors &amp; coaches &nbsp;·&nbsp; Research read 28 Nov 2026 &nbsp;·&nbsp; Every figure below carries its study and population. Where the report calculates or extrapolates, the page says so.</p>
 
-  <main class="wrap">
-    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Modern 2026 Kinetic Chain Research: Discus Analogy &amp; Internal Mechanics</div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#video">Watch first</a><a href="#takeaways">Takeaways</a><a href="#audit">Claim audit</a><a href="#separation">Separation</a><a href="#sequencing">Sequencing</a><a href="#discus">Discus analogy</a><a href="#spin">Spin &amp; Magnus</a><a href="#relaxation">Relaxation</a><a href="#club">Club guidance</a>
+  </nav>
 
-    <header class="post-head">
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow">Research Synthesis · Physics &amp; Eastern Mechanics</div>
-          <h1>Modern 2026 Kinetic Chain Research: Discus Analogy &amp; Internal Mechanics</h1>
-          <p class="muted">Biomechanics &amp; Motor Control · Synthesized from Manus Research Corpus</p>
-        </div>
-        <img class="site-logo" src="../assets/tfl_logo.png" alt="TFL Tennis Future Lab logo">
-      </div>
-    </header>
-
-    <div class="pdf-bar">
-      <div class="pdf-bar__info"><strong>Full Research Paper (PDF):</strong> Download the complete source report (0.36 MB)</div>
-      <a class="pdf-btn" href="../pdfs/modern-2026-kinetic-chain.pdf" download>Download PDF ↓</a>
+  <!-- 2 VIDEOS FIRST -->
+  <section id="video">
+    <h2>Watch first — Alcaraz forehand as a visual anchor</h2>
+    <p>This is the same Tennis TV reel used on the <a href="https://protennis-player.github.io/research/alcaraz-forehand-research.html">Alcaraz forehand research page</a> — an open-stance rotational forehand from the Nitto ATP Finals in Turin, shared here so you can see the coil, hip lead and lag the measurements below describe.</p>
+    <div class="video-grid">
+      <figure>
+        <video controls playsinline preload="metadata" src="../media/modern-kinetic-chain-research/forehand_reel.mp4"></video>
+        <figcaption><strong>Original speed.</strong> Source: Tennis TV Facebook reel 1143704481917163 — Alcaraz forehand, Nitto ATP Finals Torino.</figcaption>
+      </figure>
+      <figure>
+        <video controls playsinline preload="metadata" src="../media/modern-kinetic-chain-research/forehand_slowmotion_0.5x.mp4"></video>
+        <figcaption><strong>0.5× slow motion.</strong> Use it to follow the order — hips start, racket waits — not to measure angles.</figcaption>
+      </figure>
     </div>
+    <figure>
+      <img class="sheet" src="../media/modern-kinetic-chain-research/contact_sheet.jpg" alt="Contact sheet of frames from the Alcaraz forehand reel showing unit turn, loading, forward swing and follow-through">
+      <figcaption class="small" style="margin-top:8px">Contact sheet from the same reel.</figcaption>
+    </figure>
+    <div class="warnbox"><strong>Limits — read before drawing conclusions.</strong> This is an edited highlight at broadcast frame rate. Hip–shoulder separation angles, segment torques and spin rates <strong>cannot</strong> be measured from these frames. The reel is a visual anchor only; every biomechanics claim on this page comes from the laboratory and tracking research cited below.</div>
+  </section>
 
-    <article class="research-article">
-      <p class="lead">Comparing modern open-stance forehands and serves to rotational discus throwing clarifies how the Dynamic Block converts lower-body angular torque into linear racquet-head speed and Magnus spin.</p>
+  <!-- 3 TAKEAWAYS -->
+  <section id="takeaways">
+    <h2>Executive takeaways</h2>
+    <ol>
+      <li><strong>Separation is real but modest — and timing, not size, separates elite from developing.</strong> Elite max separation −27.0° vs high-performance youth −33.0° (Landlinger 2010a). The youth coiled <em>more</em> and hit slower. Elite pelvis and trunk peaks came later: −75 / −57 ms vs −93 / −75 ms before impact.</li>
+      <li><strong>Sequencing holds for forehand linear velocities, not strictly for the serve.</strong> Forehand hip → shoulder → elbow → wrist → racket linear peaks occur in order — but shoulder internal-rotation velocity peaks <strong>+24 ms after impact</strong>. On serve (van Trigt 2025, 8 pros), pelvis peaked ~28 ms <em>after</em> trunk, and timing did not predict ball speed; velocity magnitude did.</li>
+      <li><strong>There is no measured “Dynamic Block” or “kinetic singularity” in tennis.</strong> Landlinger notes pelvis and trunk decelerate naturally, with “no need to block certain segments.” A throws “block” is a coaching concept from shot/discus, not a measured tennis mechanism.</li>
+      <li><strong>Spin is set at contact, then shaped by Magnus force in flight.</strong> Kwon 2017: only vertical racket velocity and a slightly closed face correlated with topspin. At ~3,000 rpm and 25 m/s, Magnus force is on the order of half the ball’s weight — an illustrative calculation, not a direct measurement (see § Spin).</li>
+      <li><strong>“Relaxed arm” is not one measurable quantity.</strong> Grip force rises in the last ~50 ms before impact. Skilled topspin producers raised vertical racket velocity <em>without</em> extra shoulder EMG (Rogowski 2011). “Song prevents internal friction” has no biomechanical operationalisation.</li>
+      <li><strong>Dantian / Mingmen / Song is not biomechanics language.</strong> Those terms do not appear in peer-reviewed tennis biomechanics. At most, they are a clearly labelled internal-arts metaphor for balance and tension awareness.</li>
+      <li><strong>The discus analogy illuminates sequencing — and misleads almost everywhere else.</strong> Release vs impact, grounded vs on-the-move, a 1.5-turn wind-up vs a single coil under time pressure, and spin for stability vs spin for dip are fundamentally different tasks.</li>
+    </ol>
+  </section>
 
-      <h2>1. Discus Analogy &amp; The Dynamic Block</h2>
-      <div class="phase-grid">
-        <div class="phase-card"><h3>Loading &amp; Hip-Shoulder Separation</h3><p>Like a discus thrower, the player winds the pelvis against a braced outside leg before releasing the torso.</p></div>
-        <div class="phase-card"><h3>The Dynamic Block</h3><p>Braking the front side at the kinetic singularity channels momentum cleanly out to the racquet tip.</p></div>
-      </div>
-      <h2>2. Internal Alignment &amp; Magnus Flight</h2>
-      <div class="phase-grid">
-        <div class="phase-card"><h3>Dantian, Mingmen &amp; Song (Relaxation)</h3><p>Relaxed connective tissue (Tùng/Song) prevents internal friction, while swing-plane angle governs Magnus lift and court penetration.</p></div>
-      </div>
+  <!-- 4 CLAIM AUDIT -->
+  <section id="audit">
+    <h2>Claim audit — the old page, checked</h2>
+    <p>The page this research replaces (<em>research/modern-2026-kinetic-chain.html</em>) made six claims. Verdicts are from the deep-research report.</p>
 
-      <h2>Extracted Biomechanical Figures</h2>
-      <div class="figure-grid">
-        <figure class="figure-card"><img src="../media/manus/modern-2026-kinetic-chain/fig-01.png" alt="Modern 2026 Kinetic Chain Research: Discus Analogy &amp; Internal Mechanics diagram 1" loading="lazy"><figcaption>Figure 1: Extracted biomechanical analysis visual from the Modern 2026 Kinetic Chain Research: Discus Analogy &amp; Internal Mechanics study.</figcaption></figure>
-        <figure class="figure-card"><img src="../media/manus/modern-2026-kinetic-chain/fig-02.png" alt="Modern 2026 Kinetic Chain Research: Discus Analogy &amp; Internal Mechanics diagram 2" loading="lazy"><figcaption>Figure 2: Extracted biomechanical analysis visual from the Modern 2026 Kinetic Chain Research: Discus Analogy &amp; Internal Mechanics study.</figcaption></figure>
-        <figure class="figure-card"><img src="../media/manus/modern-2026-kinetic-chain/fig-03.png" alt="Modern 2026 Kinetic Chain Research: Discus Analogy &amp; Internal Mechanics diagram 3" loading="lazy"><figcaption>Figure 3: Extracted biomechanical analysis visual from the Modern 2026 Kinetic Chain Research: Discus Analogy &amp; Internal Mechanics study.</figcaption></figure>
-        <figure class="figure-card"><img src="../media/manus/modern-2026-kinetic-chain/fig-04.png" alt="Modern 2026 Kinetic Chain Research: Discus Analogy &amp; Internal Mechanics diagram 4" loading="lazy"><figcaption>Figure 4: Extracted biomechanical analysis visual from the Modern 2026 Kinetic Chain Research: Discus Analogy &amp; Internal Mechanics study.</figcaption></figure>
-      </div>
+    <div class="card">
+      <span class="verdict v-refute">(a) Refuted as stated — rewrite</span>
+      <p class="claim">“Comparing modern open-stance forehands and serves to rotational discus throwing clarifies how the Dynamic Block converts lower-body angular torque into linear racquet-head speed and Magnus spin.”</p>
+      <p>The discus comparison clarifies only generic rotational sequencing. “Dynamic Block” is not a tennis biomechanics term or measured mechanism. Angular-to-linear conversion is described in tennis as summation of speed / segment contributions, and Magnus spin is set by racket–ball impact kinematics (vertical velocity + face angle), not by a block. Serves and open-stance forehands also differ fundamentally from each other, so lumping them via discus obscures more than it clarifies.</p>
+    </div>
+    <div class="card">
+      <span class="verdict v-partial">(b) Partially true — misleading analogy</span>
+      <p class="claim">“Like a discus thrower, the player winds the pelvis against a braced outside leg before releasing the torso.”</p>
+      <p>Keep the leg-drive fact: rear-leg drive initiates pelvis rotation in the forehand (Iino &amp; Kojima; Landlinger rear-leg extension timing). Drop the framing: “winds against a braced leg” inverts the discus sequence, and “releasing the torso” implies a stored-energy release model that has not been measured as such in tennis. Label as metaphor if used at all.</p>
+    </div>
+    <div class="card">
+      <span class="verdict v-refute">(c) Refuted</span>
+      <p class="claim">“The Dynamic Block: braking the front side at the kinetic singularity channels momentum cleanly out to the racquet tip.”</p>
+      <p>Neither term exists in the peer-reviewed tennis literature found. There is no evidence of deliberate front-side braking channelling momentum, proximal segments decelerate naturally and are still rotating at impact, and “cleanly” implies lossless transfer — actual transfer involves muscular work, joint torques and losses throughout. Remove, or replace with the summation-of-speed description in § Sequencing.</p>
+    </div>
+    <div class="card">
+      <span class="verdict v-correct">(d) Refuted + corrected</span>
+      <p class="claim">“Relaxed connective tissue (Tùng/Song) prevents internal friction, while swing-plane angle governs Magnus lift and court penetration.”</p>
+      <p><strong>First clause — refuted:</strong> no measurement of connective-tissue “internal friction” prevented by Song exists; fascia transmits force and stores elastic energy. <strong>Second clause — corrected:</strong> swing-plane (trajectory) angle alone did <em>not</em> correlate with topspin in Kwon 2017; vertical velocity + face angle did. For topspin, Magnus force is <em>downward</em>, not “lift,” and depth depends on ball speed, launch angle and spin jointly.</p>
+    </div>
+    <div class="card">
+      <span class="verdict v-refute">(e) Refuted as biomechanics — metaphor only</span>
+      <p class="claim">“Dantian, Mingmen &amp; Song (Relaxation)” presented as internal-alignment biomechanics.</p>
+      <p>Searches found these terms only in tai-chi/qigong instruction and tennis-transfer blogs/books, not in PubMed/PMC tennis biomechanics. Dantian (≈ centre of mass / lumbopelvic region), Mingmen (≈ lumbar spine) and Song (≈ reduced unnecessary tension) can be mapped loosely onto anatomy for cueing, but they add no measurable variables. If retained, frame exactly as: <em>internal-arts language some players find useful for balance and tension awareness — not terms used in biomechanics research.</em></p>
+    </div>
+    <div class="card">
+      <span class="verdict v-refute">(f) Refuted — use the replacement</span>
+      <p class="claim">Takeaway: “Combine a firm front-side Dynamic Block with a relaxed hitting arm so rotational torque converts cleanly into spin and depth.”</p>
+      <p>It combines an unmeasured block, an oversimplified relaxation claim and a lossless-conversion implication.</p>
+      <div class="goodbox" style="margin-bottom:4px"><strong>Evidence-based replacement (from the report):</strong> “Build racket speed from the legs and trunk with hips leading and the racket lagging, keep grip/forearm tension low until just before contact, and create spin with upward racket velocity and a slightly closed face — then let topspin’s downward Magnus force bring the ball down.”</div>
+    </div>
+  </section>
 
-      <div class="research-callout">
-        <strong>Coaching &amp; Practice Takeaway:</strong> Combine a firm front-side Dynamic Block with a relaxed hitting arm so rotational torque converts cleanly into spin and depth.
-      </div>
-    </article>
+  <!-- 5 SEPARATION -->
+  <section id="separation">
+    <h2>Separation, done honestly</h2>
+    <p><strong>Primary data:</strong> Landlinger et al. 2010a, <em>J Sports Sci Med</em> — 8-camera 400 Hz Vicon, 6 elite ATP professionals (mean best ranking 347, age 23) vs 7 high-performance youth (top-15 national youth, age 16.3), 12 analysed strokes each, ball machine at 20 m/s. Sign convention: negative separation = shoulders rotated further back than hips.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Variable (mean)</th><th class="num">Elite</th><th class="num">HP youth</th></tr></thead>
+      <tbody>
+        <tr><td>Max separation angle</td><td class="num">−27.0° (SD 8.9)</td><td class="num">−33.0° (9.8)</td></tr>
+        <tr><td>Max pelvis angular velocity</td><td class="num">540.5°/s</td><td class="num">505.2°/s</td></tr>
+        <tr><td>Max trunk angular velocity</td><td class="num">745.0°/s</td><td class="num">728.0°/s</td></tr>
+        <tr><td>Max shoulder internal-rotation velocity</td><td class="num">793.7°/s</td><td class="num">791.4°/s</td></tr>
+        <tr><td>Max horizontal racket velocity</td><td class="num">33.1 m/s</td><td class="num">31.1 m/s</td></tr>
+        <tr><td>Timing — max pelvis velocity</td><td class="num">−75 ms</td><td class="num">−93 ms, p&lt;.01</td></tr>
+        <tr><td>Timing — max trunk velocity</td><td class="num">−57 ms</td><td class="num">−75 ms, p&lt;.01</td></tr>
+        <tr><td>Timing — max separation</td><td class="num">−168 ms</td><td class="num">−148 ms</td></tr>
+        <tr><td>Timing — max shoulder IR velocity</td><td class="num">+24 ms after impact</td><td class="num">+24 ms after impact</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">Cross-court / down-the-line split for separation: elite −28.7° / −25.4°; HP −34.7° / −31.2°. Down-the-line showed greater hip/racket backward rotation but <em>smaller</em> separation in both groups. Forward-swing duration ~0.324 s in both groups. Shoulder IR values carry a model-caution note from the authors. Population: elite/HP males hitting fed balls — not club players, not match play.</p>
+    <p><strong>What it means:</strong> there were <em>no significant group differences</em> in maximum angular displacements or velocities. The authors conclude the <em>later</em> pelvis/trunk peaks explain the elite tendency to higher shoulder (3.0 vs 2.5 m/s) and racket speeds. Larger separation did <em>not</em> distinguish elite — the slower group averaged larger.</p>
+    <p><strong>Review synthesis:</strong> Reid, Elliott &amp; Crespo 2013 describe the mature backswing endpoint as hips ~90° and shoulders ~110° from the baseline — transverse-plane separation of <strong>20–30°</strong> (citing Takahashi et al. 1996). Separation is direction-dependent, and claims about youth development of rotation have “scant empirical support.”</p>
+    <div class="note"><strong>Serve — do not compare directly.</strong> Serve separation is defined differently (shoulder–pelvis in cocking, including lateral flexion/cartwheel). A 2023 review summarised trophy-position lateral-flexion separation of 17±11° to 34±7° and upper-torso counter-rotation ~50.9±16.1° — not comparable to forehand transverse values. Van Trigt 2025 reported no separation angle. Coaching figures of “40–50°” were found only in non-peer-reviewed guides and should not be presented as measured norms.</div>
+    <p><strong>Relation to racket speed:</strong> trunk rotation velocity correlates with racket velocity in earlier work, and trunk rotation pre-stretches shoulder internal rotators (Reid 2013) — but Landlinger found no evidence that maximising separation angle increases racket speed in tennis. That hypothesis was imported from golf (Myers 2008) and remained untested in their data.</p>
+  </section>
 
-    <aside class="related-links" aria-label="Related research">
-      <strong>Related studies</strong>
-      <a href="wave-generation-control.html">Wave Generation &amp; Control →</a>
-      <a href="momentum-control-theory.html">Momentum &amp; Angular Impulse →</a>
-    </aside>
+  <!-- 6 SEQUENCING -->
+  <section id="sequencing">
+    <h2>Sequencing — where the chain holds, and where it doesn’t</h2>
+    <h3>Forehand</h3>
+    <p>Landlinger elite means, ms relative to impact: hip alignment −243 → shoulder alignment −231 → separation −168 → racket angle −146 → hip linear velocity −97 → pelvis angular velocity −75 → rear-leg extension −69 → trunk angular velocity −57 → wrist extension −55 → shoulder linear −45 → elbow linear −39 → wrist linear −37 → racket horizontal −2 → <strong>impact 0</strong> → shoulder IR +24 → elbow extension +35 → racket vertical +39.</p>
+    <p>The authors report a “complete proximal-to-distal sequence of peak linear velocities” (hip, shoulder, elbow, wrist, racket) in both groups. Two HP-youth exceptions: rear-leg extension peaked earlier (nearly coinciding with the pelvis peak) and elbow extension peaked before shoulder IR.</p>
+    <div class="warnbox"><strong>Shoulder internal rotation peaks after impact (+24 ms)</strong> — so its <em>peak</em> cannot contribute to racket speed at impact, though IR still contributes substantially <em>before</em> its peak. Reid 2013 estimates at impact (slow-fed balls): IR ~35% of racket speed, horizontal flexion/adduction ~25%, hand rotations ~25%, shoulder forward translation ~10% — percentages vary through the swing and by grip, and other estimates run ~35–48% for IR depending on study and method.</div>
+    <h3>Serve</h3>
+    <p>Van Trigt et al. 2025 (<em>Frontiers in Sports and Active Living</em>), 8 Dutch professionals (ATP/WTA 173–1082 + 1 ITF junior), 347 serves, 1,000 Hz IMUs. First-serve ball speed 175.1 km/h, second serve 145.7 km/h.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Peak angular velocity</th><th class="num">1st serve</th><th class="num">2nd serve</th></tr></thead>
+      <tbody>
+        <tr><td>Pelvis</td><td class="num">586.8°/s</td><td class="num">541.8°/s</td></tr>
+        <tr><td>Trunk</td><td class="num">897.2°/s</td><td class="num">846.2°/s</td></tr>
+        <tr><td>Upper arm</td><td class="num">3,206.6°/s</td><td class="num">2,719.8°/s</td></tr>
+      </tbody>
+    </table></div>
+    <p>Magnitudes increase proximal-to-distal — but timing does not follow the textbook order: pelvis→trunk intersegmental timing averaged <strong>−28.3 ms</strong> (trunk peaks first; pelvis ~28 ms after trunk), trunk→upper arm <strong>+124.5 ms</strong>. Intersegmental timing was <em>not</em> associated with ball speed; trunk and upper-arm peak velocities were (approx. +181°/s trunk or +1,000°/s upper arm ≈ +10 km/h on first serve, group-level regression). The authors conclude professionals “do not strictly follow a proximal-to-distal sequence.”</p>
+    <h3>When sequencing “breaks down”</h3>
+    <p>Direct experimental evidence in tennis is thin. What exists: HP youth peaking pelvis/trunk ~18 ms earlier than elite, associated with lower racket speed (Landlinger — correlational, not a manipulation); Rogowski 2011 (§ Relaxation) showing less-skilled topspin producers recruiting more shoulder muscle; and Kibler’s kinetic-chain injury model (largely clinical/theoretical) proposing proximal deficits increase distal load. <strong>No study experimentally imposed “early trunk rotation” and measured a racket-speed cost.</strong> “Arm-first pushing” claims are plausible interpretation, not measurement — flagged here as inference.</p>
+    <h3>Front-side braking — the tennis evidence</h3>
+    <p>No peer-reviewed study measures a deliberate front-side deceleration “block” transferring momentum to the racket, and “Dynamic Block” / “kinetic singularity” returned no peer-reviewed tennis-biomechanics hits. The closest primary statement runs the other way — Landlinger (discussing Elliott et al. 2009): pelvis and trunk “slowed down naturally. Consequently, there is no need to block certain segments.” Proximal deceleration before impact is a normal feature of summation-of-speed models (Putnam 1993) — segment-by-segment slowing as distal segments accelerate, not a front-side brake. In the forehand, pelvis/trunk are still rotating substantially at impact (via review of Landlinger 2010b: pelvis 295 vs 168°/s and upper trunk 453 vs 292°/s <em>at impact</em>, elite vs HP).</p>
+    <p class="small">Front-side <em>stability</em> — balanced base, non-hitting-arm control — is sensible coaching. A firm deliberate “brake to channel momentum to the tip” is not a measured tennis mechanism and should not be taught as physics.</p>
+  </section>
 
-    <nav class="post-nav" aria-label="Research navigation">
-      <a href="tennis-movement-neurology.html">← Biomechanics of Tennis Movement: Knee &#x27;Gre…</a>
-      <a href="index.html">All Research</a>
-      <a href="stroke-analysis-framework.html">Total Stroke Analysis Framework &amp; Control … →</a>
-    </nav>
+  <!-- 7 DISCUS -->
+  <section id="discus">
+    <h2>The discus analogy, audited</h2>
+    <p><strong>Discus facts (elite):</strong> release velocities ~23–25 m/s (London 2017 men, top 4: 24.07, 23.97, 23.59, 23.40 m/s; 2017 women’s final: 22.6–25.6 m/s). Total throw duration for gold/silver men &lt;800 ms (entry-to-release ~0.8–0.9 s in Athens 2006 analysis; delivery phase ~0.16–0.22 s). Elite release angles ~35–40°. Spin is imparted by the fingers at release for gyroscopic stability — a different function from tennis topspin.</p>
+    <p>In shot/discus coaching, “block/brace” means the lead (non-throwing) leg/side plants and stops so the throwing side rotates around it (door-hinge analogy). Even in throwing, it is primarily a coaching model — delivery-phase data exist, but no isolated brake-effect coefficient was verified.</p>
+    <div class="two">
+      <div class="card"><h3>Where it holds — limited</h3><ul>
+        <li>Both are rotational skills where pelvis leads shoulders into delivery, creating trunk pre-stretch.</li>
+        <li>Both reward sequencing over isolated arm effort.</li>
+        <li>Both use ground reaction force through the legs to initiate rotation (tennis: rear-leg drive → pelvis torque, Iino &amp; Kojima 2001, closed-stance collegiate players).</li>
+      </ul></div>
+      <div class="card"><h3>Where it breaks</h3><ul>
+        <li><strong>Release vs impact:</strong> discus speed is hand speed at release; tennis speed/spin are set in a ~4–5 ms collision with a moving ball.</li>
+        <li><strong>Open vs closed chain:</strong> discus delivery is grounded and pre-planned in a 2.5 m circle; tennis forehands are reactive, often on the run, with varied stances.</li>
+        <li><strong>Wind-up:</strong> discus uses 1.5 turns; tennis uses a single coil under time pressure (~45% of hard-court groundstrokes under time pressure, Weber 2007 via Reid).</li>
+        <li><strong>Spin purpose:</strong> discus spin stabilises flight; tennis topspin creates downward Magnus force.</li>
+      </ul></div>
+    </div>
+    <p class="small">Stance illustration, not a norm: Federer open/semi-open on ~72–77% of forehands in one clay/grass set sample (Reid Table 1, small sample).</p>
+  </section>
 
-    <footer class="tu-footer">
-      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
-      <div class="tu-footer__meta">Tennis Unified Library · Tennis Future Lab · <a href="index.html">Research Index</a></div>
-    </footer>
-  </main>
+  <!-- 8 SPIN -->
+  <section id="spin">
+    <h2>Spin &amp; Magnus — set at contact, shaped in flight</h2>
+    <h3>Contact determinants (measured)</h3>
+    <p>Kwon et al. 2017, 13 male NCAA Division I players: mean racket-head impact angle 80.4±3.6° to ground (≈9.6° closed from vertical), trajectory 18.6±4.3° above horizontal, horizontal velocity 15.4±1.4 m/s, vertical velocity 6.6±2.2 m/s, ball topspin 969±375 rpm on lab feeds — far below tour match spin; population matters. <strong>Only a more closed face (70–85° range) and higher vertical racket velocity correlated with topspin (p&lt;.01).</strong> Trajectory angle per se, horizontal velocity and hitting-zone length did not.</p>
+    <p>Reid 2013 (citing Takahashi 1996): racket path ~20° (flat), ~40° (topspin), ~70° (lob) above horizontal at impact; horizontal/vertical racket velocities — flat 17/8, topspin 14/12, lob 9/13 m/s. More spin trades forward for upward racket velocity. Elliott &amp; Marsh 1989: topspin approach forehands ~7° closed. General rule: face near-vertical, slightly closed (~7–10°) for topspin drives.</p>
+    <h3>Tour spin (tracking, not lab)</h3>
+    <p>ATP / Tennis Data Innovations 2024: Alcaraz topspin forehand <strong>78 mph, 3,208 rpm</strong> vs tour average 2,708 rpm (Shot Quality 8.62, 2nd). Tracking spin estimates carry error (~219 rpm RMSE vs high-speed cameras in one validation, Cant et al. via secondary summary — treat tour rpm as approximate). Historical high-speed-video values (Yandell): Nadal ~3,190 rpm forehand — consistent scale.</p>
+    <h3>Magnus magnitude</h3>
+    <p>Cross &amp; Lindsey 2014 (<em>Sports Engineering</em>), new balls in free flight, 15–30 m/s, spin to 2,500 rpm: drag coefficient 0.507±0.024 (independent of spin/speed), lift coefficient ~0.1–0.3 in their range; trajectory shape governed mainly by lift, not drag.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Spin at 25 m/s</th><th class="num">Magnus force*</th><th class="num">Share of ball weight (≈0.57 N)</th></tr></thead>
+      <tbody>
+        <tr><td>1,000 rpm</td><td class="num">≈0.09 N</td><td class="num">~16%</td></tr>
+        <tr><td>2,000 rpm</td><td class="num">≈0.18 N</td><td class="num">~32%</td></tr>
+        <tr><td>3,000 rpm</td><td class="num">≈0.27 N</td><td class="num">~48%</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">* Illustrative calculation from Cross &amp; Lindsey’s measured coefficients using F = ½ρAC<sub>L</sub>v² (ρ≈1.21, A≈0.0034 m²) — <strong>not</strong> a direct force measurement. The 3,000 rpm row slightly extrapolates beyond the 2,500 rpm measured range, and therefore beyond Alcaraz’s 3,208 rpm tracking figure as well.</p>
+    <p><strong>Direction matters:</strong> Magnus force is perpendicular to velocity and spin axis. For topspin it points <em>downward</em> (increasing effective gravity) — “Magnus lift” for topspin is a misnomer. Backspin produces upward force (float).</p>
+    <p><strong>Topspin vs penetration:</strong> governed by the ratio of vertical to horizontal racket velocity + face angle + launch angle/speed, then Magnus/drag/gravity in flight. More vertical velocity → more spin but less forward ball speed for the same racket speed. Depth requires retaining forward velocity and an appropriate launch angle, not spin alone. Kwon found no racket-kinematic correlate of accuracy — spin and placement are separable skills.</p>
+  </section>
+
+  <!-- 9 RELAXATION -->
+  <section id="relaxation">
+    <h2>Relaxation, measured — what “Song” can and cannot mean</h2>
+    <ul>
+      <li><strong>Grip force:</strong> Knudson &amp; White 1989 (7 skilled players, force-sensing resistors) — a consistent pre-impact gripping pattern, forces increasing in the <strong>50 ms before impact</strong> (via Reid 2013). Post-impact peak hand force was highly variable (4–309 N). Elliott 1982: grip firmness had little effect on rebound velocity with a clamped racket. Choppin 2010: a firm grip may help off-centre hits. Whether grip modulation is consciously controllable is unknown (Reid 2013).</li>
+      <li><strong>EMG — topspin:</strong> Rogowski et al. 2011 (<em>J Appl Biomech</em>), young players split by ability to raise vertical racket velocity &gt;150% flat→topspin: the skilled group (GD) did it <em>without</em> increased shoulder EMG and with <em>reduced</em> forearm EMG; the other group (GND) increased shoulder activity. Radial deviation, not shoulder abduction, drove vertical velocity.</li>
+      <li><strong>EMG — serve:</strong> Kibler et al. (NTRP 4.5–6.5) found sequenced scapular/rotator-cuff onsets from −287 ms (serratus anterior) to +47 ms (infraspinatus, follow-through) — muscles active &gt;50% of the motion. The arm is not “relaxed” in any global sense during acceleration.</li>
+      <li><strong>Wearables:</strong> Sensors 2023 (experienced vs recreational) — recreational players showed higher forearm extensor activity in follow-through; grip strength at impact was similar across groups and spin levels.</li>
+    </ul>
+    <div class="note"><strong>Honest translation:</strong> “relaxed arm” as a cue likely targets <em>unnecessary</em> co-contraction and grip tension early in the swing and late in follow-through — measurable in principle via EMG co-contraction indices and grip-force sensors. But no study quantifies a “Song” level, an “internal friction” coefficient, or a target co-contraction value for club players. Elite strokes involve high, well-timed activity (EMG up to ~60% max for pectoralis major/forearm in Rogowski’s hierarchy), not relaxation. The measurable claim is narrower: <em>skilled players time activation better and avoid surplus distal activity for the same racket velocity.</em></div>
+  </section>
+
+  <!-- 10 CLUB -->
+  <section id="club">
+    <h2>Club-player guidance — labelled by evidence</h2>
+    <h3><span class="tag">Supported</span> Measured in skilled/elite players, reasonable to train</h3>
+    <ul>
+      <li><strong>Unit turn with modest coil:</strong> shoulders turn more than hips; mature separation ~20–30° emerges from a full turn, not forced twisting. Drill: shadow unit turns with the racket held across the shoulders to feel the hip/shoulder differential (coaching practice; the angle itself is from Reid/Takahashi).</li>
+      <li><strong>Hips start, racket lags:</strong> Landlinger timing — separation peaks after hip/shoulder maxima because hips start first; racket angle peaks later still. Cue: “hips go, racket waits.” Drill: medicine-ball rotational throws / cable rotations emphasising pelvis-first timing (general S&amp;C transfer — not tennis-validated; labelled as such).</li>
+      <li><strong>Low-to-high with a slightly closed face for topspin:</strong> vertical racket velocity + closed face (Kwon). Drill: drop-feed forehands from below ball height, finish high; check the face is ~vertical/slightly closed on a video freeze at contact.</li>
+      <li><strong>Later, not earlier, pelvis/trunk peaks:</strong> the elite vs HP difference. Translation: complete the coil; don’t rush rotation before the ball arrives. Practice progression (Reid learning review): blocked practice helps beginners short-term; random practice benefits advanced players.</li>
+    </ul>
+    <h3><span class="tag">Inference</span> Plausible coaching inference — not directly measured</h3>
+    <ul><li>Relaxed grip early (2–3/10 feel) firming naturally near contact; non-hitting-arm tuck for balance; stable base without locking the front knee.</li></ul>
+    <div class="warnbox"><h3 style="margin-top:0">Do NOT copy</h3><ul style="margin-bottom:4px">
+      <li><strong>Excessive separation &gt;30° as a goal:</strong> HP youth averaged −33° and were slower; no evidence more is better in tennis. Lumbar torsion risk is a reasonable caution (golf literature links large X-factor to back load — cross-sport, labelled).</li>
+      <li><strong>Forced front-side braking:</strong> no tennis evidence; likely disrupts rotation and recovery. Stability ≠ brake.</li>
+      <li><strong>Discus wind-up / 1.5 turns, discus-style release thinking:</strong> wrong task constraints (see § Discus).</li>
+      <li><strong>“Relax everything”:</strong> grip must firm pre-impact; shoulder/forearm activity is high in elite strokes. Cue selective relaxation (grip/forearm early), not global limpness.</li>
+      <li><strong>Chasing pro rpm/mph:</strong> club racket speeds 21–24 m/s vs pro ~33 m/s (Reid); Kwon collegiate topspin ~969 rpm on lab feeds vs tour ~2,700 rpm match tracking — different tasks and populations. Progress spin via path and face, not maximal effort.</li>
+    </ul></div>
+  </section>
+
+  <!-- 11 LIMITS -->
+  <section id="limits">
+    <h2>Frame-reading limits</h2>
+    <ul>
+      <li>The reel at the top is an edited highlight at broadcast frame rate — no separation angles, torques, joint loads or spin rates can be read from it. It shows order and posture, nothing more.</li>
+      <li>Landlinger’s players hit fed balls from a machine at 20 m/s in a lab — not match play, not club players, not women (elite/HP males). Timing differences are correlational.</li>
+      <li>Van Trigt’s serve data come from IMUs on 8 professionals — segment velocities, not joint torques; the ball-speed regression is group-level.</li>
+      <li>Kwon’s spin data are lab feeds to NCAA players (~969 rpm) — the mechanism (vertical velocity + face) transfers conceptually; the magnitudes do not transfer to tour tracking (~2,700–3,208 rpm).</li>
+      <li>Cross &amp; Lindsey measured free flight to 2,500 rpm. Anything at tour spin is extrapolation, and tour rpm itself is a tracking estimate (~219 rpm RMSE in one validation).</li>
+      <li>Disagreements kept visible: strict proximal-to-distal timing vs van Trigt / IR-after-impact; golf’s separation→speed link vs Landlinger’s null group difference; shoulder-IR contribution estimates (~35–48%, method-dependent); peer-reviewed serve separation ranges vs unverified coaching figures (40–50°).</li>
+    </ul>
+  </section>
+
+  <!-- 12 COULD NOT VERIFY -->
+  <section id="unverified">
+    <h2>Could not verify</h2>
+    <ul>
+      <li>Any peer-reviewed definition or measurement of “Dynamic Block,” “kinetic singularity,” “CPG” (as used in companion framing), or Dantian/Mingmen/Song/Tùng in tennis biomechanics.</li>
+      <li>A measured front-side braking impulse in tennis forehands/serves, or an intervention study showing forced braking improves racket speed or spin.</li>
+      <li>Experimental (manipulated) evidence that early trunk rotation <em>causes</em> a quantified racket-speed loss in tennis — only correlational timing differences exist.</li>
+      <li>A target co-contraction index or grip-force value that defines a “relaxed arm” for 3.0–5.0 players.</li>
+      <li>Serve transverse-plane hip–shoulder separation norms directly comparable to forehand values — definitions differ across studies.</li>
+      <li>Discus “block” as a quantified momentum-transfer coefficient — a coaching model; delivery-phase data exist but do not isolate a brake effect.</li>
+      <li>Long-term injury risk of &gt;30° separation specifically in tennis — inferred from other rotational sports; no tennis prospective data found.</li>
+    </ul>
+  </section>
+
+  <!-- 13 SOURCES -->
+  <section id="sources">
+    <h2>Sources</h2>
+    <p class="small">All read 28 Nov 2026 via web index, as listed in the deep-research report. Quotations are paraphrased; no source is quoted beyond brief factual phrases.</p>
+    <ol class="sources">
+      <li>Landlinger et al. 2010a — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3761808/">https://pmc.ncbi.nlm.nih.gov/articles/PMC3761808/</a></li>
+      <li>Reid, Elliott &amp; Crespo 2013 — <a href="http://miguelcrespo.net/wp-content/uploads/2020/01/2013-Reid-Elliott-Crespo-Mechanics-forehand-JSSM-.pdf">http://miguelcrespo.net/wp-content/uploads/2020/01/2013-Reid-Elliott-Crespo-Mechanics-forehand-JSSM-.pdf</a></li>
+      <li>van Trigt et al. 2025 (serve IMU) — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11746891/">https://pmc.ncbi.nlm.nih.gov/articles/PMC11746891/</a></li>
+      <li>Kwon et al. 2017 (topspin kinematics) — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5721180/">https://pmc.ncbi.nlm.nih.gov/articles/PMC5721180/</a></li>
+      <li>ATP Tour 2024 Alcaraz insights (TDI/TennisViz) — <a href="https://www.atptour.com/en/news/alcaraz-2024-insights/">https://www.atptour.com/en/news/alcaraz-2024-insights/</a></li>
+      <li>Cross &amp; Lindsey 2014 (drag/lift) — <a href="https://link.springer.com/article/10.1007/s12283-013-0144-9">https://link.springer.com/article/10.1007/s12283-013-0144-9</a></li>
+      <li>Rogowski et al. 2011 (EMG) — <a href="https://www.researchgate.net/profile/David-Rouffet/publication/50936613_Trunk_and_Upper_Limb_Muscle_Activation_During_Flat_and_Topspin_Forehand_Drives_in_Young_Tennis_Players/links/00b4951dbceb9831df000000/Trunk-and-Upper-Limb-Muscle-Activation-During-Flat-and_Topspin-Forehand-Drives-in-Young-Tennis-Players.pdf">ResearchGate PDF</a></li>
+      <li>Athletics Weekly / World Athletics London 2017 discus analysis — <a href="https://athleticsweekly.com/performance/analysis-marginal-gains-mens-discus-final-london-2017-69470/">https://athleticsweekly.com/performance/analysis-marginal-gains-mens-discus-final-london-2017-69470/</a></li>
+      <li>Throws “block” coaching definition (non-peer-reviewed, terminology only) — <a href="https://coachingyoungathletes.com/2016/09/14/what-is-a-block-in-the-throws-and-how-do-i-teach-it/">https://coachingyoungathletes.com/2016/09/14/what-is-a-block-in-the-throws-and-how-do-i-teach-it/</a></li>
+      <li>Serve kinematics review (trophy-position ranges) — <a href="https://pdfs.semanticscholar.org/9eda/797b6eb3083457279f40ce47f3b59aa44f12.pdf">https://pdfs.semanticscholar.org/9eda/797b6eb3083457279f40ce47f3b59aa44f12.pdf</a></li>
+    </ol>
+    <p class="small">Companion research: <a href="https://protennis-player.github.io/research/alcaraz-forehand-research.html">Alcaraz forehand research</a> (same reel, stroke-level breakdown). Video source: Tennis TV via Facebook — <a href="https://www.facebook.com/reel/1143704481917163">facebook.com/reel/1143704481917163</a>.</p>
+  </section>
+</main>
+<nav class="post-nav"><a href="tennis-movement-neurology.html">← Biomechanics of Tennis Movement</a><a href="index.html">All Research</a><a href="tiebreak-pressure.html">Tie-Break Pressure →</a></nav>
+<footer class="tu-footer">
+<p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
+<p class="meta">Tennis Unified Library · Tennis Future Lab · Research Index</p>
+</footer>
 </body>
 </html>
