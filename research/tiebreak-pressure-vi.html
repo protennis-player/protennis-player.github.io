@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="canonical" href="https://protennis-player.github.io/research/tiebreak-pressure-vi.html">
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/tiebreak-pressure.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/tiebreak-pressure-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/tiebreak-pressure.html">
+<style>
+.breadcrumb,.breadcrumb a,.tu-footer,.tu-footer p,.tu-footer a{color:#54656f}
+h1{color:#14201a}
+@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a,.tu-footer,.tu-footer p,.tu-footer a{color:#a7b7c2}h1{color:#edf4f7}}
+</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Nghiên cứu áp lực tie-break — Điều gì thực sự thay đổi dưới áp lực</title>
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece4; --ink:#1a231c; --muted:#4b5a4f;
+  --line:#d8d2c4; --accent:#1d5c3a; --accent-ink:#ffffff; --warn:#8a5a12; --warn-bg:#fdf3dc;
+  --good:#1d5c3a; --good-bg:#e6f2e9; --bad:#8f2d23; --bad-bg:#fbeae7; --mid:#5b4a12; --mid-bg:#f7f0d4;
+  --tag-bg:#e9e5d8; --video-bg:#101511;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#121613; --surface:#1c221d; --surface2:#232a24; --ink:#eef2ec; --muted:#b9c4ba;
+    --line:#374238; --accent:#5ec98a; --accent-ink:#0d1f14; --warn:#f0c36a; --warn-bg:#332a14;
+    --good:#7ed6a0; --good-bg:#1a3324; --bad:#ff9d8f; --bad-bg:#3a1f1b; --mid:#e8d98a; --mid-bg:#33301c;
+    --tag-bg:#2c352d; --video-bg:#000;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.65;font-size:17px}
+.sans{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px 64px}
+header{padding:36px 0 8px}
+.kicker{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.08;margin:10px 0 12px;font-weight:700}
+.lede{font-size:19px;color:var(--muted);max-width:680px}
+h2{font-size:26px;line-height:1.2;margin:44px 0 12px;border-top:2px solid var(--ink);padding-top:22px}
+h3{font-size:19px;margin:24px 0 8px}
+p{margin:0 0 14px}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+small,.note{font-size:14px;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:16px 0}
+.callout{background:var(--warn-bg);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:16px 0;color:var(--ink)}
+.callout strong{color:var(--warn)}
+.videos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+@media(max-width:640px){.videos{grid-template-columns:1fr}}
+.vid{background:var(--video-bg);border-radius:10px;overflow:hidden}
+.vid video{width:100%;display:block;aspect-ratio:9/16;max-height:520px;object-fit:contain;background:#000}
+.vid figcaption{color:#e8ece8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;padding:10px 12px;line-height:1.5}
+figure{margin:16px 0}
+figure img{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+figcaption{font-size:13px;color:var(--muted);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;margin-top:6px}
+ul,ol{padding-left:22px;margin:0 0 14px}
+li{margin-bottom:8px}
+.verdict{display:inline-block;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:8px}
+.v-good{background:var(--good-bg);color:var(--good)} .v-bad{background:var(--bad-bg);color:var(--bad)} .v-mid{background:var(--mid-bg);color:var(--mid)}
+.tag{display:inline-block;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.04em;background:var(--tag-bg);color:var(--ink);border-radius:4px;padding:2px 7px;margin-right:4px;vertical-align:1px}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px}
+@media(max-width:640px){table{font-size:12.5px}th,td{padding:8px 7px}td.num,th.num{white-space:nowrap}}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--surface2);color:var(--ink);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:none}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+@media(max-width:640px){.statgrid{grid-template-columns:1fr}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.stat .big{font-size:30px;font-weight:700;line-height:1;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
+.stat .lbl{font-size:13px;color:var(--muted);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;margin-top:6px;line-height:1.45}
+.routine{counter-reset:step;list-style:none;padding:0}
+.routine li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px 8px;margin-bottom:12px;position:relative}
+.routine li::before{counter-increment:step;content:counter(step);display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-weight:700;font-size:14px;margin-right:8px;vertical-align:2px}
+.dont li{margin-bottom:10px}
+.sources{font-size:14px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
+.sources li{margin-bottom:10px;word-break:break-word}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--muted);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
+.toc{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:20px 0}
+.toc a{display:inline-block;padding:6px 4px;min-height:32px}
+button,[role="button"],summary{min-height:2rem}
+</style>
+</head>
+<body>
+<header class="site-top">
+<a class="site-brand" href="https://tenniskb.github.io/"><img src="../assets/tfl_logo.png" alt="Tennis Unified Library logo"><span>Tennis Unified</span></a>
+<nav class="site-nav" aria-label="Điều hướng chính">
+<a href="../index-vi.html">Nghiên cứu quần vợt</a>
+<a href="index-vi.html" class="active">Mục lục nghiên cứu</a>
+<a href="../index-vi.html#stroke-guides">Hướng dẫn cú đánh</a>
+<a href="taichi-volley-vi.html">Volley Thái Cực</a>
+<span class="lang-toggle"><a href="tiebreak-pressure.html">EN</a> | <a href="tiebreak-pressure-vi.html" aria-current="page">VI</a></span>
+</nav>
+<div class="site-right">Tennis Unified Library</div>
+</header>
+<nav class="breadcrumb"><a href="../index-vi.html">Nghiên cứu quần vợt</a> / <a href="index-vi.html">Mục lục nghiên cứu</a> / Áp lực tie-break</nav>
+<div class="wrap">
+<header>
+  <div class="kicker">Nghiên cứu chuyên sâu · Tennis Knowledgebase</div>
+  <h1>Áp lực tie-break: Điều gì thực sự thay đổi — và điều gì không</h1>
+  <p class="lede">Áp lực dự báo lỗi, và lỗi thường dồn thành chuỗi. Nhưng bản thân các loạt tie-break không giống một sự sụp đổ: tại Wimbledon, các tay vợt nam đỉnh cao mắc <em>ít</em> lỗi tự đánh hỏng hơn trong tie-break, chứ không nhiều hơn. Trang này kiểm chứng các nhận định cũ, tách dữ liệu trận đấu đỉnh cao khỏi các nghiên cứu phòng thí nghiệm quy mô nhỏ, và xây dựng một quy trình cho tay vợt phong trào chỉ từ những gì bằng chứng thực sự ủng hộ.</p>
+  <p class="note">Đối tượng: tay vợt phong trào 3.0–5.0 NTRP, tay vợt trẻ, huấn luyện viên. Mọi con số đều được ghi rõ nhóm đối tượng và loại nguồn. Nghiên cứu được đọc ngày 28 tháng mười một năm 2026. Trang đồng hành: <a href="https://protennis-player.github.io/research/serve-pressure-biomechanics-vi.html">Giao bóng dưới áp lực</a>.</p>
+</header>
+
+<nav class="toc" aria-label="Mục lục">
+  <strong>Trên trang này:</strong>
+  <a href="#videos">Video</a> · <a href="#takeaways">Điểm chính</a> · <a href="#audit">Kiểm chứng nhận định</a> · <a href="#changes">Điều gì thay đổi</a> · <a href="#importance">Mức độ quan trọng</a> · <a href="#minibreak">Mini-break</a> · <a href="#attention">Sự chú ý</a> · <a href="#routines">Bằng chứng về quy trình</a> · <a href="#club">Quy trình cho tay vợt phong trào</a> · <a href="#limits">Giới hạn</a> · <a href="#unverified">Chưa thể kiểm chứng</a> · <a href="#sources">Nguồn</a>
+</nav>
+
+<h2 id="videos">Xem trước: một điểm tựa về sự điềm tĩnh, không phải bằng chứng về áp lực</h2>
+<p>Lorenzo Musetti giao bóng tại Mutua Madrid Open, từ một reel của Tennis TV — cùng reel đã dùng trên trang <a href="https://protennis-player.github.io/research/serve-pressure-biomechanics-vi.html">Giao bóng dưới áp lực</a>. Hãy xem nhịp độ thong thả giữa các quả bóng: đập bóng xuống sân, sự tĩnh lặng, tung bóng. Sự điềm tĩnh nhìn thấy được đó là lý do đoạn clip có mặt ở đây.</p>
+<div class="videos">
+  <figure class="vid">
+    <video controls playsinline preload="metadata" src="../media/tie-break-pressure-research/serve_reel.mp4"></video>
+    <figcaption><strong>Reel gốc (14 s).</strong> Tennis TV qua Facebook. Đồ họa phát sóng hiển thị 212 km/h. Nguồn: <a style="color:#9fd8b4" href="https://www.facebook.com/reel/1672853001000811">facebook.com/reel/1672853001000811</a></figcaption>
+  </figure>
+  <figure class="vid">
+    <video controls playsinline preload="metadata" src="../media/tie-break-pressure-research/serve_slowmotion_0.5x.mp4"></video>
+    <figcaption><strong>Chuyển động chậm 0.5×.</strong> Dùng nó để đọc hình dạng của quy trình — khoảng dừng, nhịp đập bóng, tung bóng — chứ không phải để bấm giờ. Chuyển động chậm làm sai lệch thời lượng theo thiết kế.</figcaption>
+  </figure>
+</div>
+<div class="callout">
+  <strong>Giới hạn, nói thẳng:</strong> đây là một đoạn highlight đã qua chỉnh sửa. Không có tỉ số tie-break nào được hiển thị, không có bối cảnh áp lực, và không thể đo thời gian quy trình nào từ nó. Nó chỉ là một điểm tựa trực quan cho sự điềm tĩnh — <em>không phải</em> bằng chứng về áp lực. Mọi nhận định về áp lực bên dưới đều đến từ nghiên cứu đã công bố, không phải từ đoạn clip này.
+</div>
+<figure>
+  <img src="../media/tie-break-pressure-research/contact_sheet.jpg" alt="Bảng khung hình từ reel giao bóng của Musetti tại Madrid, cho thấy chuỗi chuyển động giao bóng">
+  <figcaption>Bảng khung hình từ reel: chuỗi giao bóng theo từng khung hình. Hữu ích cho cấu trúc nhìn thấy được của quy trình; nó không chứa thông tin về tỉ số hay áp lực.</figcaption>
+</figure>
+
+<h2 id="takeaways">Điểm chính tóm tắt</h2>
+<ul>
+  <li><strong>Áp lực dự báo lỗi, và lỗi dồn thành chuỗi — ở cấp độ đỉnh cao.</strong> Trên 658,068 điểm Grand Slam (2016–2019), áp lực tình huống cao hơn làm tăng xác suất lỗi kép hoặc lỗi tự đánh hỏng; một lỗi ở điểm trước làm tăng khả năng mắc thêm một lỗi khoảng 20% (OR 1.2), và sự kết hợp này tệ hơn từng yếu tố riêng lẻ. Người thắng trận cũng dễ bị ảnh hưởng như người thua. [Harris et al. 2021, bình duyệt, dữ liệu trận đấu đỉnh cao]</li>
+  <li><strong>Bản thân các điểm tie-break không giống một sự sụp đổ.</strong> Tại Wimbledon 2016 (nam, 28,570 điểm), % giao bóng thứ nhất vào, điểm giao bóng thắng, ace và lỗi kép không thay đổi về mặt thống kê trong tie-break, lỗi tự đánh hỏng <em>giảm</em> (25.6% → 20.6% số điểm), và các đường bóng dài hơn một chút. Nam đỉnh cao, sân cỏ, một giải đấu — đừng khái quát hóa, nhưng cũng đừng khẳng định "giao bóng sụp đổ trong tie-break" như một sự thật ở cấp đỉnh cao. [Meffert et al. 2019, bình duyệt]</li>
+  <li><strong>Ở những điểm đơn lẻ quan trọng nhất, tay vợt bảo vệ quả giao bóng thứ hai thay vì tặng không nó.</strong> Tỉ lệ lỗi kép <em>thấp hơn</em> ở các tỉ số biến động cao — điểm bẻ giao bóng −19.1% so với trung bình của tay vợt, đối mặt set point −45.2% (Grand Slam 2012). Cơ chế hợp lý là giao bóng thứ hai an toàn hơn, không phải những pha liều lĩnh. [Tennis Abstract / Sackmann — không bình duyệt]</li>
+  <li><strong>"Ai bị nghẹt tâm lý" phụ thuộc vào thứ bạn đo.</strong> Dữ liệu cấp game ở set đầu cho thấy nam mất giao bóng nhiều hơn dưới áp lực, nữ ít hơn khoảng một nửa [Cohen-Zada et al. 2017]. Dữ liệu cấp điểm cho thấy tỉ trọng lỗi tự đánh hỏng của nữ tăng theo mức độ quan trọng (~36% → ~40%) trong khi của nam giữ nguyên (~30–31%) [Paserman]. Các kết quả khác nhau — chúng không thể gộp thành một tiêu đề về giới tính.</li>
+  <li><strong>Đà tâm lý nhỏ, còn tranh cãi, và một phần mang tính chiến thuật.</strong> Hiệu ứng lan từ điểm này sang điểm khác ở mức khoảng một phần mười điểm phần trăm trong một phân tích lại hiện đại trên 14 triệu điểm (không bình duyệt), tập trung ở các cấp độ thấp hơn. Không có gì ở đây biện minh cho việc "đuổi theo đà" — phát hiện có thể hành động được là ngược lại: chủ động ngắt các chuỗi lỗi.</li>
+  <li><strong>Quy trình giúp ích dưới áp lực tính trung bình; không có quy trình mang thương hiệu nào thắng.</strong> Phân tích gộp về quy trình trước khi thi đấu (112 hiệu ứng) cho thấy lợi ích từ trung bình đến lớn trong điều kiện có áp lực (g = 0.70, 95% CI 0.24–1.16) mà <em>không</em> có lợi thế cho bất kỳ loại quy trình nào. [Rupprecht et al.]</li>
+  <li><strong>Điểm ngay sau lỗi của bạn là điểm rủi ro cao nhất của tie-break.</strong> Dùng toàn bộ thời gian cho phép, chạy cùng một quy trình ngắn ở mọi điểm, gợi ý một mục tiêu nhiệm vụ bên ngoài bằng ngôn ngữ tích cực, và hãy dự kiến một quả giao bóng thứ hai thận trọng cùng các đường bóng dài hơn ở những điểm quan trọng.</li>
+</ul>
+
+<h2 id="audit">Kiểm chứng nhận định: trang cũ đã nói gì, đã kiểm tra</h2>
+<p>Trang mà nghiên cứu này thay thế đã đưa ra bốn nhận định. Dưới đây là từng nhận định đối chiếu với các nguồn.</p>
+
+<div class="card">
+  <span class="verdict v-good">Đã xác nhận — kèm lưu ý</span>
+  <h3>(a) Harris et al. 2021: áp lực + lỗi trước đó cộng dồn</h3>
+  <p><em>Nhận định cũ:</em> trong một phân tích lớn theo từng điểm của quần vợt Grand Slam, áp lực tình huống cao hơn làm tăng xác suất lỗi thi đấu; một lỗi ở điểm liền trước cũng làm tăng khả năng mắc thêm một lỗi, và sự kết hợp này tệ hơn từng yếu tố riêng lẻ.</p>
+  <p><em>Kiểm tra:</em> bộ dữ liệu chính xác ở mức <strong>658,068 điểm</strong> — 12 giải Grand Slam, 2016–2019, 3,552 trận, đơn nam và đơn nữ. Chỉ số áp lực 1–5 từ tình huống trận đấu; lỗi = lỗi kép + lỗi tự đánh hỏng. Hiệu ứng lỗi trước đó: <strong>OR = 1.2, 95% CI [1.17, 1.23], p &lt; .001</strong>, với tương tác nhân — hiệu ứng lỗi trước đó lớn hơn khi áp lực vốn đã cao, phù hợp với Attentional Control Theory: Sport. Hai lưu ý: Harris là một nghiên cứu về <em>áp lực tình huống</em> trên mọi điểm, không phải nghiên cứu về tie-break — tie-break không được tách riêng. Và một bản tóm tắt thứ cấp diễn giải hiệu ứng kết hợp thành xác suất lỗi "gấp đôi" ở áp lực cao sau một lỗi; con số đó không xuất hiện trong tóm tắt và chưa được kiểm chứng đối chiếu với các bảng toàn văn, nên nó <strong>không được dùng trên trang này</strong>.</p>
+</div>
+
+<div class="card">
+  <span class="verdict v-good">Đã xác nhận — kèm giới hạn thiết kế</span>
+  <h3>(b) Englert &amp; Oudejans 2014: sự phân tâm, không phải tập trung vào kỹ năng</h3>
+  <p><em>Nhận định cũ:</em> lo âu liên quan đến độ chính xác giao bóng thấp hơn, được trung gian bởi sự phân tâm tự báo cáo thay vì chỉ bởi sự tập trung vào kỹ năng.</p>
+  <p><em>Kiểm tra:</em> đã xác nhận như đã nêu. Tay vợt bán chuyên nghiệp, nhóm lo âu n = 25, nhóm trung tính n = 28 (tổng 53), đánh giao bóng thứ hai vào các vùng mục tiêu. Lo âu liên quan tiêu cực đến độ chính xác, và phân tích trung gian bootstrap cho thấy mối quan hệ được <strong>trung gian hoàn toàn bởi sự phân tâm tự báo cáo, không phải bởi sự tập trung vào kỹ năng</strong>. Các lưu ý trang phải mang theo: các biến trung gian là tự báo cáo sau khi thi đấu (tay vợt có thể quy sai lý do vì sao họ đánh hỏng), sự chú ý được đo chứ không được thao tác, chỉ giao bóng thứ hai được kiểm tra, và lo âu được gây ra trong phòng thí nghiệm. Nó ủng hộ cách giải thích phân tâm <em>trong nhiệm vụ này</em> — nó không giải quyết dứt điểm cuộc tranh luận lý thuyết nói chung.</p>
+</div>
+
+<div class="card">
+  <span class="verdict v-bad">Không phải can thiệp đã được kiểm tra</span>
+  <h3>(c) "Quy trình đặt lại tie-break 20 giây"</h3>
+  <p><em>Nhận định cũ:</em> một quy trình đặt lại 4 bước — buông bỏ điểm trước, gọi tên một nhiệm vụ kiểm soát được, hình dung trước quyết định đầu tiên, bắt đầu một quy trình quen thuộc — được trình bày như một tổng hợp thực tế.</p>
+  <p><em>Kiểm tra:</em> <strong>không tìm thấy thử nghiệm nào của đúng gói 4 bước, 20 giây đó.</strong> Các thành phần của nó đều ánh xạ tới bằng chứng (sự nhất quán của quy trình ở cấp phân tích gộp; một gợi ý nhiệm vụ tích cực duy nhất phù hợp với tài liệu về tự thoại và cảnh báo lỗi trớ trêu; hình dung trước từ một nghiên cứu giao bóng trong phòng thí nghiệm), nhưng bản thân gói này chưa được kiểm tra, và không thử nghiệm bình duyệt nào xác nhận 20 giây — hay bất kỳ cách chia theo từng giây nào — là tối ưu. Khung luật là 25 giây giữa các điểm, và việc đổi sân mỗi 6 điểm trong tie-break không cho thêm thời gian nghỉ, nên một quy trình 20 giây <em>vừa</em> với luật. Đó là một tuyên bố về tuân thủ, không phải phát hiện về hiệu quả. Trên trang này, quy trình đặt lại chỉ xuất hiện như tổng hợp huấn luyện được ghi nhãn rõ ràng.</p>
+</div>
+
+<div class="card">
+  <span class="verdict v-mid">Xác nhận một phần — đã làm nhẹ</span>
+  <h3>(d) Nghiên cứu thở sâu quy mô nhỏ ở tay vợt trẻ</h3>
+  <p><em>Nhận định cũ:</em> một nghiên cứu ca đơn quy mô nhỏ báo cáo cải thiện giao bóng lớn nhất khi thở sâu được thêm vào một quy trình trước cú đánh sẵn có, và can thiệp không làm giảm rõ rệt lo âu nhận thức.</p>
+  <p><em>Kiểm tra:</em> nghiên cứu là Moffat &amp; McCarthy 2023 — <strong>n = 4</strong> tay vợt trẻ cấp hạt (3 nam, 1 nữ, tuổi trung bình 14.9), một can thiệp CBT tiếp xúc ngắn liên quan đến thở cơ hoành, thiết kế rút lui ca đơn, với <strong>% giao bóng thứ nhất tăng 3.91 điểm phần trăm (p &lt; .05)</strong> và một gợi ý rằng có thể cần thời gian quy trình tối thiểu trên ~2 giây. Những con số đó được kiểm chứng từ tóm tắt. Hai mệnh đề về "cải thiện lớn nhất khi thêm vào một quy trình sẵn có" và lo âu nhận thức <strong>không</strong> xuất hiện trong tóm tắt và không thể kiểm chứng — chúng bị loại khỏi trang này thay vì lặp lại. Cũng cần giữ các kỹ thuật tách riêng: "thở" của Robin et al. là thở ra mạnh tại điểm tiếp xúc bóng (hiệu ứng tốc độ, không có hiệu ứng độ chính xác khi đứng riêng) — một kỹ thuật khác với thở cơ hoành trước giao bóng của Moffat.</p>
+</div>
+
+<p class="note">Cả tám phát hiện đồng hành được mang sang từ nghiên cứu Giao bóng dưới áp lực cũng vượt qua kiểm chứng (bóp bóng tay trái Beckmann, lỗi trớ trêu Gorgulu, Rupprecht g = 0.70, Mắt Tĩnh d = 1.04, Moffat n = 4, Englert n = 53, nghẹt tâm lý cấp game Cohen-Zada, Tennis Abstract −19.1%). Các sửa chữa cần thiết là về nhãn phạm vi — nhóm đối tượng, thước đo kết quả, loại kỹ thuật — không phải các con số tiêu đề.</p>
+
+<h2 id="changes">Điều gì thực sự thay đổi trong tie-break</h2>
+<p>So sánh trực tiếp tốt nhất là Meffert et al. 2019: đơn nam Wimbledon 2016, dữ liệu IBM, 126 trận, 28,570 điểm (1,039 điểm tie-break; 27,531 điểm không phải tie-break). Bình duyệt.</p>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>Thước đo (% số điểm)</th><th class="num">Không phải tie-break</th><th class="num">Tie-break</th><th>Ý nghĩa thống kê</th></tr></thead>
+  <tbody>
+    <tr><td>Giao bóng thứ nhất vào</td><td class="num">63.36%</td><td class="num">65.44%</td><td>ns (p = .50)</td></tr>
+    <tr><td>Điểm thắng khi giao bóng thứ nhất</td><td class="num">73.73%</td><td class="num">75.00%</td><td>ns (p = .77)</td></tr>
+    <tr><td>Điểm thắng khi giao bóng thứ hai</td><td class="num">52.04%</td><td class="num">52.37%</td><td>ns (p = .95)</td></tr>
+    <tr><td>Lỗi kép</td><td class="num">4.6%</td><td class="num">3.6%</td><td>ns (p = .24)</td></tr>
+    <tr><td>Ace</td><td class="num">12.5%</td><td class="num">13.6%</td><td>ns (p = .42)</td></tr>
+    <tr><td>Lỗi tự đánh hỏng (các cú đánh chung)</td><td class="num">25.59%</td><td class="num">20.60%</td><td>p &lt; .05 trong Bảng 1; tóm tắt báo cáo p &lt; .1 — không nhất quán trong nguồn, đã ghi nhận</td></tr>
+    <tr><td>Cú thắng điểm</td><td class="num">28.6%</td><td class="num">29.6%</td><td>ns (p = .65)</td></tr>
+    <tr><td>Lỗi tự đánh hỏng khi đỡ giao bóng</td><td class="num">8.8%</td><td class="num">7.4%</td><td>ns (p = .53)</td></tr>
+    <tr><td>Độ dài đường bóng sau giao bóng 1 (cú đánh)</td><td class="num">3.28</td><td class="num">3.70</td><td>p &lt; .1, hiệu ứng f = 0.03 — rất nhỏ</td></tr>
+    <tr><td>Độ dài đường bóng sau giao bóng 2 (cú đánh)</td><td class="num">4.54</td><td class="num">4.79</td><td>ns (p = .38)</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Cách đọc của các tác giả: nam đỉnh cao nâng cao sự tập trung và trình độ trong tie-break; có ít điểm tặng không hơn và không có sự sụp đổ giao bóng. Các giới hạn quan trọng: chỉ nam, chỉ sân cỏ, một giải đấu, mã hóa lỗi IBM, hiệu ứng rất nhỏ — và một hiệu ứng chọn lọc, vì một set đạt 6–6 nghĩa là cả hai tay vợt đều giữ giao bóng suốt set, tức một ngày cân bằng.</p>
+
+<h3>Mâu thuẫn bề ngoài — và sự hòa giải</h3>
+<p>Harris thấy tổ hợp lỗi (lỗi kép + lỗi tự đánh hỏng) tăng theo áp lực tình huống trên mọi điểm. Meffert thấy lỗi tự đánh hỏng <em>giảm</em> trong tie-break, và Tennis Abstract thấy lỗi kép giảm ở các tỉ số biến động nhất (3.0% ở 9 tỉ số ít biến động nhất so với 2.7% ở 9 tỉ số biến động nhất; điểm bẻ giao bóng −19.1% đã điều chỉnh so với trung bình mùa; đối mặt set point −45.2%). Tất cả có thể cùng đúng nếu tay vợt quản lý rủi ro: <strong>giao bóng thứ hai an toàn hơn cắt giảm lỗi kép trong khi lỗi tự đánh hỏng trong đường bóng tăng dưới áp lực theo cấp độ</strong> — và hai nghiên cứu cũng định nghĩa "áp lực" khác nhau (một chỉ số 1–5 theo cấp độ trên mọi tỉ số so với một so sánh tie-break nhị phân trên sân cỏ, với hiệu ứng chọn lọc 6–6). Trang này báo cáo cả hai phát hiện; nó không chọn một cái làm "sự thật" tie-break duy nhất.</p>
+<p>Hai khoảng trống trung thực: không tìm thấy con số bình duyệt toàn tour cho <strong>điểm đỡ giao bóng thắng</strong> trong tie-break so với game thường (Meffert chỉ cho các tách lỗi đỡ giao bóng), và <strong>không tồn tại dữ liệu hiệu suất tie-break cấp phong trào</strong> trong tài liệu này — mọi con số trận đấu ở trên đều là đỉnh cao. Phần chuyển đổi cho tay vợt phong trào bên dưới được ghi nhãn là ngoại suy.</p>
+
+<div class="statgrid">
+  <div class="stat"><div class="big">658,068</div><div class="lbl">Điểm Grand Slam trong Harris et al. 2021 — áp lực làm tăng xác suất lỗi; lỗi trước đó OR 1.2 [1.17, 1.23]</div></div>
+  <div class="stat"><div class="big">20.6%</div><div class="lbl">Tỉ trọng lỗi tự đánh hỏng trong tie-break Wimbledon 2016, giảm từ 25.6% ở các điểm không phải tie-break (nam)</div></div>
+  <div class="stat"><div class="big">−19.1%</div><div class="lbl">Tỉ lệ lỗi kép ở điểm bẻ giao bóng so với trung bình mùa, các Slam 2012 — không bình duyệt (Tennis Abstract)</div></div>
+</div>
+
+<h2 id="importance">Mức độ quan trọng, đòn bẩy — và ai chịu thiệt</h2>
+<p><strong>"Mức độ quan trọng" nghĩa là gì.</strong> Morris (1977): mức độ quan trọng của một điểm = P(thắng trận | thắng điểm) − P(thắng trận | thua điểm). Ở cấp game, 30–40 đáng giá khoảng 70 điểm phần trăm xác suất giữ giao bóng ở tỉ lệ giao bóng tour điển hình, so với ~3–4 điểm cho 40–0. Ở cấp trận đấu, mức độ quan trọng trung bình chỉ ~0.028 (nam) / 0.034 (nữ) — hầu hết các điểm hầu như không làm dịch chuyển xác suất thắng trận; một vài điểm làm dịch chuyển cực lớn. Các điểm tie-break muộn trong set quyết định nằm ở đầu cực đoan của phân phối đó, đó là lý do "áp lực" và "mức độ quan trọng" gần như đồng nghĩa ở đó.</p>
+<p><strong>Tay vợt có thi đấu tệ hơn ở các điểm quan trọng không?</strong> Điều đó phụ thuộc vào kết quả được đo:</p>
+<ul>
+  <li>Xác suất lỗi tăng theo áp lực tình huống [Harris 2021, đỉnh cao, cả hai giới].</li>
+  <li>Người giao bóng thắng ít hơn ở các điểm quan trọng, và tay vợt xếp hạng cao ít bị ảnh hưởng bởi mức độ quan trọng hơn đối thủ xếp hạng thấp [Klaassen &amp; Magnus 2001, Wimbledon 1992–95, ~90,000 điểm].</li>
+  <li>Tỉ trọng lỗi tự đánh hỏng của nữ tăng theo mức độ quan trọng trong khi của nam giữ nguyên [Paserman, dữ liệu điểm Slam 2006–07] — chi tiết bên dưới.</li>
+  <li>Nam mất game giao bóng nhiều hơn dưới áp lực ở set đầu; mức giảm của nữ khoảng một nửa khi có mặt [Cohen-Zada et al. 2017, 8,280 game set đầu, các Slam 2010; +1 SD áp lực ≈ +4.9 điểm phần trăm xác suất một nam mất game giao bóng của mình — một con số cấp đoạn trích, dùng thận trọng].</li>
+</ul>
+<h3>Bất đồng về giới tính — đừng gộp những điều này</h3>
+<p><strong>Paserman (cấp điểm):</strong> các điểm kết thúc bằng lỗi tự đánh hỏng — nam ~30–31% trên mọi tứ phân vị mức độ quan trọng (phẳng); nữ ~36% ở tứ phân vị dưới tăng lên ~40% ở tứ phân vị trên (mô hình: +3.8 đến +4.3 điểm phần trăm). Nữ cũng thích nghi về chiến thuật ở các điểm quan trọng: giao bóng thứ hai chậm hơn ~3.5 mph ở tứ phân vị mức độ quan trọng trên so với dưới, % giao bóng thứ nhất tăng (+3.5–4.5 điểm ở Q3) mà không thắng thêm điểm, và các đường bóng dài hơn +0.67 đến +1.0 cú đánh. Độ dài đường bóng của nam cũng tăng theo mức độ quan trọng.</p>
+<p><strong>Cohen-Zada (cấp game):</strong> nam nghẹt tâm lý nhất quán ở set đầu; nữ cho thấy mức giảm nhỏ hơn khoảng 50% khi có mặt. Nhưng một nghiên cứu cấp game không thể tách sự suy giảm của người giao bóng khỏi sự cải thiện của người đỡ giao bóng — một giới hạn được thừa nhận trong tài liệu sau này — và nó chỉ bao phủ set đầu, chỉ 2010.</p>
+<p>Mất một game giao bóng và mắc một lỗi tự đánh hỏng không phải cùng một kết quả. "Nam nghẹt tâm lý, nữ không" và điều ngược lại đều là những tiêu đề không thể ủng hộ từ các dữ liệu này, và trang này không đưa ra nhận định nào trong hai nhận định đó. Các phiên bản của chính Paserman cũng khác nhau về nhấn mạnh (bài làm việc nhấn mạnh sự tăng UE của nữ và thích nghi thận trọng; một tóm tắt sau nhấn mạnh cả hai giới suy giảm theo thuật ngữ mô hình) — các con số ở đây được trích dẫn tới phiên bản chúng đến từ.</p>
+<p><strong>Đà tâm lý, ngắn gọn:</strong> Klaassen &amp; Magnus thấy các điểm không hoàn toàn độc lập — thắng điểm trước làm tăng nhẹ xác suất thắng điểm tiếp theo — nhưng hiệu ứng nhỏ và tính độc lập vẫn là một xấp xỉ hữu ích. Một phân tích lại hiện đại trên 13,984,680 điểm (2023–26, không bình duyệt) đặt hiệu ứng điểm trước ở mức +0.11 điểm phần trăm tổng thể [0.07, 0.15], ~0 ở cấp ATP/WTA/Challenger và +0.25–0.29 ở cấp ITF. Page &amp; Coates (2017) thấy người thắng nam của các tie-break set đầu rất dài (617 trận quyết định 11–9 hoặc dài hơn, tay vợt gần ngang nhau) thắng set hai ~60% thời gian, không có hiệu ứng cho nữ; Gauriot &amp; Page (2019, bán thực nghiệm Hawk-Eye, 334,813 điểm) thấy thắng một điểm sát vạch làm tăng nhân quả thành công điểm tiếp theo chỉ cho nam, ủng hộ cách đọc chiến thuật (nỗ lực/khuyến khích) hơn cách đọc thuần tâm lý.</p>
+
+<h2 id="minibreak">Mini-break, thứ tự giao bóng, và super tie-break</h2>
+<h3>Mini-break đầu tiên</h3>
+<p><strong>Không tìm thấy con số thực nghiệm bình duyệt nào cho việc mini-break đầu tiên quyết định tie-break thường xuyên thế nào.</strong> Các trang huấn luyện và SEO khẳng định ~65%; những con số đó không có nguồn và bị loại khỏi trang này. Điều các mô hình có thể nói (ghi nhãn là mô hình): dưới giả định độc lập với tay vợt ngang nhau, một dẫn trước tie-break sớm 2–0 đáng giá khoảng 9 điểm phần trăm xác suất thắng trận ở set đầu và ~16 điểm ở set quyết định (cài đặt mô hình 77tennis) — minh họa đòn bẩy, không phải tần suất quan sát. Nguy cơ đã kiểm chứng sau một mini-break không phải bản thân khoản thâm hụt; nó là rủi ro lỗi cộng dồn ở các điểm tiếp theo (Harris).</p>
+<h3>Giao bóng trước trong tie-break: một bất đồng thực sự</h3>
+<ul>
+  <li><strong>Tennis Abstract (không bình duyệt):</strong> trên 5,200+ tie-break ATP, người giao bóng trước thắng 50.8% so với 48.8% kỳ vọng từ tỉ lệ thắng giao bóng (+2 điểm). WTA: 49.7% so với 49.4% kỳ vọng (~0). Nam Challenger: 48.1% so với 48.7% (~0).</li>
+  <li><strong>Bình duyệt:</strong> 1,701 tie-break nam và 920 tie-break nữ (2012–15) — <strong>không có hiệu ứng người giao bóng trước có ý nghĩa cho giới nào</strong> sau các kiểm soát chọn lọc.</li>
+</ul>
+<p>Trang này trọng số kết quả null bình duyệt cao hơn: đừng xây dựng chiến thuật quanh việc giao bóng trước. Các tách giao bóng/đỡ giao bóng bên trong tie-break đến từ Meffert (Mục trên): điểm giao bóng thắng về cơ bản không đổi (giao bóng thứ nhất 73.7% → 75.0%; giao bóng thứ hai 52.0% → 52.4%, cả hai ns).</p>
+<h3>Super tie-break (10 điểm) nén kỹ năng</h3>
+<p>Chỉ minh họa mô hình (Tennis Abstract, mô hình độc lập): nếu người giao bóng A thắng 70% điểm giao bóng và B 67%, thì trên một trận best-of-3 A thắng 63.9%; một <em>set</em> quyết định riêng cho A 59.3%; một tie-break 10 điểm thay vào đó cho A 56.0%; một tie-break 7 điểm 55.1% — cần một tie-break 26 điểm để bảo toàn lợi thế cấp set. Chuyển đổi: super tie-break làm tăng phương sai và thu hẹp lợi thế của tay vợt giỏi hơn, điều này làm tăng giá trị của các lựa chọn phương sai thấp — % giao bóng thứ nhất, khả năng chịu đựng đường bóng — hơn các cú đánh anh hùng.</p>
+
+<h2 id="attention">Cơ chế chú ý: hai lý thuyết, không có người thắng được trao vương miện</h2>
+<p><strong>Attentional Control Theory: Sport (ACTS)</strong> cho rằng lo âu phá vỡ cân bằng giữa sự chú ý hướng mục tiêu (từ trên xuống) và sự chú ý do kích thích dẫn dắt (từ dưới lên), làm suy giảm ức chế và chuyển đổi. ACTS thêm <em>nguồn gốc</em>: lo âu phát sinh từ đánh giá chi phí của thất bại ("điều gì đang bị đe dọa?") và xác suất thất bại ("tôi đang làm thế nào?"). Lỗi làm tăng xác suất thất bại cảm nhận; khi chi phí vốn đã cao — một tie-break, một điểm bẻ giao bóng — tương tác cộng dồn. Đó chính xác là mẫu Harris. Lưu ý giới hạn: Harris đo lỗi, không đo trực tiếp sự chú ý; cơ chế chú ý được suy luận.</p>
+<p><strong>Tái đầu tư / xử lý có ý thức</strong> giữ nhấn mạnh ngược lại: lo âu thúc đẩy kiểm soát có ý thức từng bước các kỹ năng tự động, làm chúng phân mảnh. Các sợi ủng hộ bao gồm công trình EEG về nghẹt tâm lý và lý do gốc cho can thiệp bóp tay (dịch chuyển cân bằng bán cầu; sau được diễn giải lại như một "đặt lại" alpha — chính các tác giả lưu ý cơ chế chưa ổn định).</p>
+<p><strong>Bằng chứng quần vợt ủng hộ điều gì:</strong> kiểm tra trung gian quần vợt trực tiếp duy nhất (Englert &amp; Oudejans, n = 53) ủng hộ sự phân tâm — nhưng nó dựa trên tự báo cáo mà không thao tác sự chú ý. Một cơ chế thứ ba cụ thể và được ủng hộ tốt trong ngách của nó: <strong>quá trình trớ trêu</strong> — dưới lo âu, các chỉ dẫn "đừng giao bóng vào đó" làm tăng chính lỗi đó (Gorgulu 2019, n = 32 tay vợt giàu kinh nghiệm; Anxiety × Zone F(2,62) = 32.27, p &lt; .001). Các phát hiện tương tác ở nơi khác (lo lắng gây hại nhất ở người biểu diễn tái đầu tư vận động cao) gợi ý cả hai con đường chính đều có thể vận hành, ở các tay vợt khác nhau hoặc tại các thời điểm khác nhau.</p>
+<div class="card">
+  <h3>Sự hội tụ thực tế</h3>
+  <p>Cuộc tranh luận lý thuyết chưa được giải quyết, nhưng cả hai cách giải thích đều chỉ cùng một hướng cho một tay vợt đứng ở 5–5 trong tie-break: một <strong>gợi ý nhiệm vụ bên ngoài cộng một quy trình cố định</strong> làm giảm cả sự phân tâm <em>và</em> giám sát có ý thức, trong khi các gợi ý cơ học nội bộ giữa tie-break rủi ro dưới cả hai cách giải thích. Hãy xây dựng quy trình trên sự hội tụ; đừng chờ phán quyết lý thuyết.</p>
+</div>
+
+<h2 id="routines">Quy trình giữa các điểm: bằng chứng đã đo</h2>
+<h3>Quy trình trước khi thi đấu (PPR) tổng thể</h3>
+<p>Phân tích gộp Rupprecht, Tran &amp; Gröpel (trực tuyến 2021, số 2024): 112 hiệu ứng. Điều kiện có áp lực <strong>g = 0.70, 95% CI [0.24, 1.16]</strong> — một lợi ích trung bình từ trung bình đến lớn với khoảng rộng — và <strong>không có điều tiết theo loại quy trình</strong>, tuổi, giới tính, kỹ năng, hay đặc điểm can thiệp. Sự nhất quán thắng sự mới lạ; không quy trình mang thương hiệu nào thắng quy trình khác.</p>
+<h3>Các mảnh riêng của quần vợt — mỗi mảnh kèm n của nó</h3>
+<ul>
+  <li><strong>Bóp bóng tay trái (Beckmann, Fimpel &amp; Wergin 2021).</strong> N = 20 nam trẻ thuận tay phải, 17–18. Dưới áp lực gây ra, độ chính xác giao bóng (khoảng cách trung bình từ mục tiêu) giữ ổn định ở nhóm bóp tay trái (<strong>29.74 cm</strong>) trong khi nhóm tay phải tệ đi (<strong>34.39 cm</strong>); tương tác ηp² = .40. Độ chính xác mục tiêu trong một nhiệm vụ phòng thí nghiệm, 8 quả giao bóng — hứa hẹn, nhỏ, và không phải bằng chứng trận đấu.</li>
+  <li><strong>Quy trình không tự động đã huấn luyện (Lautenbach et al.).</strong> N = 29, giao bóng thứ hai. Nhóm đã huấn luyện giảm dưới áp lực trước huấn luyện (p = .005) nhưng không sau (p = .161). Lưu ý: nhóm đối chứng cũng không giảm trước huấn luyện, điều này làm yếu nhận định nhân quả.</li>
+  <li><strong>Tự thoại (Hatzigeorgiadis et al. 2011).</strong> 32 nghiên cứu, 62 hiệu ứng, <strong>ES = 0.48</strong> (trung bình). Lớn hơn cho các nhiệm vụ vận động tinh và mới lạ; gợi ý chỉ dẫn thắng gợi ý động lực cho các nhiệm vụ tinh; tự thoại đã huấn luyện thắng chưa huấn luyện. Chủ yếu là nhiệm vụ phòng thí nghiệm.</li>
+  <li><strong>Hình dung và thở (Robin et al.).</strong> N = 20 nam trưởng thành có kỹ năng (~tương đương NTRP 4.0–5.5), giao bóng phòng thí nghiệm. Hình dung đơn thuần làm tăng độ chính xác/thành công (<strong>58% thành công so với 35% đối chứng</strong>); thở ra mạnh tại điểm tiếp xúc chỉ làm tăng <em>tốc độ</em> giao bóng; kết hợp là 52% — thắng đối chứng nhưng không thắng hình dung đơn thuần về độ chính xác.</li>
+  <li><strong>Thở cơ hoành trước giao bóng (Moffat &amp; McCarthy 2023).</strong> N = 4 tay vợt trẻ; % giao bóng thứ nhất +3.91 điểm phần trăm. Toàn bộ cơ sở bằng chứng quần vợt cho kỹ thuật này — trích dẫn nó kèm n của nó hoặc không trích dẫn chút nào.</li>
+  <li><strong>Mắt Tĩnh (Lebeau et al. 2016).</strong> Chuyên gia so với người mới <strong>d = 1.04</strong> trên 27 nghiên cứu — trong <em>các môn thể thao nhắm mục tiêu nói chung, không phải quần vợt</em>; hiệu suất huấn luyện Mắt Tĩnh d = 0.84 (k = 9, nhỏ). Ánh nhìn đỡ giao bóng quần vợt (Sáenz-Moncaleano et al. 2018, 40 quả đỡ giao bóng) là quan sát: người đỡ giao bóng kỹ năng cao cho thấy cố định trước nảy dài hơn và Mắt Tĩnh dài hơn, đặc biệt ở các quả đỡ giao bóng chất lượng cao — một dấu hiệu, không phải đòn bẩy huấn luyện đã chứng minh cho trận đấu. Giao bóng, một kỹ năng đóng, là ứng dụng hợp lý hơn.</li>
+</ul>
+<h3>Thực ra có bao nhiêu thời gian?</h3>
+<p>Không tìm thấy nghiên cứu bình duyệt nào đo thời lượng quy trình <em>riêng cho tie-break</em>. Thời gian giữa các điểm đỉnh cao mô tả từ thời kỳ trước đồng hồ bấm giờ cú đánh: ~25.1 s (SD 4.3) trên sân cứng so với ~17.2 s (SD 3.3) trên sân đất nện [Hornery et al.]; thời gian giữa các quả giao bóng ~11.7 s / 10.6 s. Dữ liệu bấm giờ báo chí (302 lần bấm giờ, 4 nam Wimbledon) gợi ý ~+2 s trước các điểm quan trọng và +0.4 s cho mỗi cú đánh đường bóng thêm — chỉ minh họa. Mức cho phép của luật là 25 giây giữa các điểm; trong tie-break, đổi sân mỗi 6 điểm không mang thêm thời gian nghỉ, nên 25 giây đó là toàn bộ cửa sổ phục hồi.</p>
+
+<h2 id="club">Quy trình tie-break cho tay vợt phong trào — ghi nhãn bằng chứng</h2>
+<p class="note">Nhãn: <span class="tag">Phân tích gộp</span> phân tích gộp · <span class="tag">Phòng thí nghiệm quần vợt</span> nghiên cứu phòng thí nghiệm/nhiệm vụ quần vợt nhỏ · <span class="tag">Dữ liệu đỉnh cao</span> dữ liệu trận đấu đỉnh cao · <span class="tag">Mô hình</span> minh họa mô hình · <span class="tag">Tổng hợp</span> tổng hợp huấn luyện, chưa kiểm tra như một gói. "Quy trình đặt lại 20 giây" quen thuộc xuất hiện bên dưới ở dạng đã sửa: các bước của nó ánh xạ tới bằng chứng, nhưng bản thân gói 4 bước/20 giây không có thử nghiệm — hãy coi nó như một phỏng đoán được xây dựng tốt, neo vào 25 giây luật thực sự cho phép.</p>
+<ol class="routine">
+  <li><strong>Cùng một quy trình, mọi điểm, toàn bộ thời gian.</strong> Dùng phần lớn 25 s cho phép; đừng vội sau lỗi. <span class="tag">Phân tích gộp</span> PPR g = 0.70 dưới áp lực, không lợi thế loại — sự nhất quán thắng sự mới lạ. <span class="tag">Dữ liệu đỉnh cao</span> thời gian giữa các điểm chạy ~17–25 s theo mặt sân.</li>
+  <li><strong>Sau một lỗi, chậm lại một nấc.</strong> Điểm tiếp theo mang khả năng lỗi cao hơn ~20% ở cấp đỉnh cao, tệ hơn khi áp lực cao. Quy trình đặt lại tồn tại <em>cho điểm đó</em>. <span class="tag">Dữ liệu đỉnh cao</span> Harris OR 1.2 cộng tương tác áp lực.</li>
+  <li><strong>Một gợi ý nhiệm vụ bên ngoài, tích cực.</strong> Một mục tiêu ("rộng, nặng") hoặc một gợi ý đường bay bóng — không bao giờ "đừng lỗi kép," không bao giờ một danh sách kiểm tra cơ học cơ thể. <span class="tag">Phòng thí nghiệm quần vợt</span> lỗi trớ trêu Gorgulu, n = 32. <span class="tag">Phân tích gộp</span> tự thoại chỉ dẫn ES = 0.48, đã huấn luyện &gt; chưa huấn luyện.</li>
+  <li><strong>Hình dung trước quyết định đầu tiên, ngắn gọn.</strong> Một hình ảnh của mục tiêu giao bóng hoặc vị trí đỡ giao bóng trước khi bạn bắt đầu. <span class="tag">Phòng thí nghiệm quần vợt</span> hình dung Robin 58% so với 35% thành công, n = 20 người trưởng thành có kỹ năng, giao bóng phòng thí nghiệm.</li>
+  <li><strong>Tùy chọn: bóp tay trái cho người thuận tay phải.</strong> Bóp bóng trong tay không thuận ~10–15 s trước khi giao bóng — cử chỉ "đặt lại" duy nhất đã kiểm tra trong quần vợt. Hãy thử trong luyện tập trước; n = 20 tay vợt trẻ, kết quả độ chính xác mục tiêu. <span class="tag">Phòng thí nghiệm quần vợt</span> Beckmann.</li>
+  <li><strong>Thở ra tại điểm tiếp xúc; giữ thở trước giao bóng đơn giản.</strong> Một hơi thở ra chậm trong khi đập bóng nằm thoải mái bên trong một quy trình. Đừng hứa với bản thân một mức tăng % giao bóng thứ nhất từ nó — con số đó dựa trên n = 4. <span class="tag">Phòng thí nghiệm quần vợt — rất yếu</span> Moffat n = 4; thở ra Robin = hiệu ứng tốc độ.</li>
+</ol>
+
+<h3>Hướng dẫn chiến thuật <span class="note">(dựa trên dữ liệu đỉnh cao, ngoại suy cho phong trào — ghi nhãn như vậy)</span></h3>
+<ul>
+  <li><strong>Giao bóng:</strong> quả giao bóng tie-break tốt nhất của bạn là quả giao bóng thứ nhất <em>đáng tin cậy</em>, không phải quả lớn nhất. % giao bóng thứ nhất và % thắng tie-break đỉnh cao không sụp đổ, và giao bóng thứ hai trở nên an toàn hơn ở các điểm quan trọng (lỗi kép giảm). Ở cấp phong trào, ưu tiên % giao bóng thứ nhất với một mục tiêu rõ ràng hơn các canh bạc tốc độ. <span class="tag">Dữ liệu đỉnh cao</span> Meffert; dữ liệu DF Tennis Abstract; dịch chuyển tốc độ giao bóng Paserman.</li>
+  <li><strong>Đỡ giao bóng:</strong> đứng ở nơi bạn có thể đưa quả đỡ giao bóng <em>vào</em>. Lỗi đỡ giao bóng tie-break đỉnh cao không tăng vọt và các đường bóng dài hơn một chút — trung hòa trước, tấn công các quả bóng thứ hai. <span class="tag">Dữ liệu đỉnh cao</span> UE đỡ giao bóng Meffert 8.8% → 7.4% (ns); độ dài đường bóng tăng.</li>
+  <li><strong>Khả năng chịu đựng đường bóng:</strong> lên kế hoạch cho một quả bóng thêm. Các đường bóng dài hơn ở các điểm quan trọng ở cấp đỉnh cao ở cả hai giới, và ở 3.0–5.0 hầu hết tie-break được quyết định bởi lỗi tự đánh hỏng — biên an toàn (chiều cao, độ sâu, thiên hướng chéo sân) là lối chơi phần trăm cho đến khi một quả bóng ngắn thực sự xuất hiện. <span class="tag">Dữ liệu đỉnh cao</span> Paserman; cơ chế UE Harris.</li>
+  <li><strong>Mini-break:</strong> có giá trị, không quyết định — không tồn tại con số "quyết định X%" đã kiểm chứng. Nguy cơ đã kiểm chứng là lỗi cộng dồn có thể theo sau một mini-break. <span class="tag">Dữ liệu đỉnh cao</span> Harris.</li>
+  <li><strong>Super tie-break (10 điểm):</strong> phương sai cao hơn và lợi thế kỹ năng nén lại (mô hình: lợi thế set 59.3% → 56.0% trong một tie-break 10 điểm). Các lựa chọn phương sai thấp tăng giá trị. <span class="tag">Mô hình</span> Tennis Abstract.</li>
+</ul>
+
+<h3>Điều KHÔNG nên làm</h3>
+<ul class="dont">
+  <li><strong>Đừng thay đổi kỹ thuật giữa tie-break.</strong> Cách cầm vợt mới, suy nghĩ tung bóng mới, danh sách kiểm tra cơ học mời gọi giám sát có ý thức các kỹ năng tự động. [Cách giải thích tái đầu tư; bối cảnh Beckmann/Englert]</li>
+  <li><strong>Đừng dùng gợi ý kết quả hoặc tránh né</strong> — "phải giữ," "đừng hỏng," "đừng lỗi kép." Các chỉ dẫn tránh né làm tăng đo được lỗi bị cấm dưới lo âu. [Gorgulu 2019, n = 32]</li>
+  <li><strong>Đừng vội.</strong> Bỏ qua quy trình sau một lỗi chơi trực tiếp vào sự dồn lỗi. Sự tham gia quy trình tối thiểu trên ~2 s trong nghiên cứu n = 4; thực tế, hãy dùng thời gian bạn có. [Harris; Moffat — yếu]</li>
+  <li><strong>Đừng đuổi theo cú thắng điểm của điểm trước.</strong> Hiệu ứng đà là ~0.1 điểm phần trăm ở cấp tour. Đặt lại về phần trăm. [Dòng Klaassen &amp; Magnus; phân tích lại hiện đại]</li>
+  <li><strong>Đừng lập chiến thuật quanh việc giao bóng trước</strong> — bằng chứng bình duyệt nói hiệu ứng là ~không. [Null bình duyệt so với blog +2 điểm]</li>
+</ul>
+
+<h2 id="limits">Giới hạn đọc khung hình</h2>
+<ul>
+  <li>Reel Musetti là một highlight đã chỉnh sửa không có bối cảnh tỉ số: nó không thể cho thấy áp lực, thời gian quy trình, hay hành vi tie-break. Nó neo điều sự điềm tĩnh <em>trông như thế nào</em>; không có gì trên trang này được suy luận từ nó.</li>
+  <li>Chuyển động chậm nhân đôi thời lượng biểu kiến — đừng bao giờ đọc độ dài quy trình hay thời gian phản ứng từ clip 0.5×.</li>
+  <li>Khung hình phát sóng cắt đi giữa các điểm, nên quy trình giữa các điểm — chủ đề thực tế của trang này — chủ yếu <em>không nhìn thấy</em> trong footage highlight. Bằng chứng cho quy trình đến từ các nghiên cứu, không phải từ việc xem reel.</li>
+  <li>Mọi dữ liệu trận đấu ở đây đều là đỉnh cao (Grand Slam / Wimbledon). Mọi dữ liệu can thiệp đều là phòng thí nghiệm, trẻ, hoặc người trưởng thành có kỹ năng n nhỏ. Không tìm thấy bộ dữ liệu tie-break cấp phong trào (3.0–5.0); hướng dẫn phong trào là ngoại suy và được ghi nhãn như vậy ở bất cứ nơi nào nó xuất hiện.</li>
+</ul>
+
+<h2 id="unverified">Chưa thể kiểm chứng</h2>
+<ol>
+  <li><strong>Chi tiết nhận định-(d) Moffat &amp; McCarthy</strong> — "cải thiện lớn nhất khi thở được thêm vào một quy trình trước cú đánh sẵn có" và "không làm giảm rõ rệt lo âu nhận thức" không có trong tóm tắt; bản thảo toàn văn không được mở. Những mệnh đề đó bị bỏ khỏi trang này.</li>
+  <li><strong>Độ lớn tương tác toàn văn Harris</strong> — tỉ lệ odds chính xác theo mỗi cấp áp lực (3/4/5) và diễn giải thứ cấp "xác suất gấp đôi". Chỉ tóm tắt. "Gấp đôi" không được dùng trên trang này.</li>
+  <li><strong>Mini-break đầu tiên quyết định tie-break (%)</strong> — thực nghiệm, bất kỳ cấp độ, mặt sân, hay giới tính nào: không tìm thấy con số bình duyệt hay dự án ghi biểu đồ. ~65% của trang huấn luyện bị bác bỏ vì không nguồn.</li>
+  <li><strong>Điểm đỡ giao bóng thắng, tie-break so với game thường, toàn tour</strong> — chỉ các tách lỗi đỡ giao bóng của Meffert (nam Wimbledon) tồn tại trong nghiên cứu này.</li>
+  <li><strong>Thời lượng quy trình riêng cho tie-break dưới áp lực</strong> — chỉ tìm thấy thời gian giữa các điểm chung (thời kỳ trước đồng hồ bấm giờ cú đánh).</li>
+  <li><strong>Dữ liệu hiệu suất tie-break cấp phong trào (3.0–5.0)</strong> — không tìm thấy.</li>
+  <li><strong>Kích thước hiệu ứng chính xác Klaassen &amp; Magnus</strong> và con số Jetter &amp; Walker "~8% tie-break thắng nhiều hơn tại các Slam" — chỉ trích dẫn thứ cấp; các con số sơ cấp không được trích xuất.</li>
+  <li><strong>Các bước quy trình Lautenbach nguyên văn</strong> — tóm tắt đã kiểm chứng; danh sách bước đến từ một bản tóm tắt thứ cấp.</li>
+  <li><strong>Một phân tích gộp tự thoại mới hơn (g = 0.52, 33 RCT)</strong> — chỉ thấy qua bản tóm tắt thứ cấp; Hatzigeorgiadis ES = 0.48 được dùng thay vào đó.</li>
+  <li><strong>Một bản sao chép quần vợt độc lập của sự dồn lỗi Harris</strong> trên một bộ dữ liệu khác — không tìm thấy (các bản sao chép tồn tại trong NFL và bóng đá chuyên nghiệp).</li>
+</ol>
+
+<h2 id="sources">Nguồn</h2>
+<p class="note">Tất cả được đọc ngày 28 tháng mười một năm 2026. Bình duyệt trừ khi ghi nhãn khác. Nhãn nhóm đối tượng nằm trong các mục trên; các con số từ phân tích ghi biểu đồ không bình duyệt được đánh dấu ở bất cứ nơi nào dùng.</p>
+<ol class="sources">
+  <li>Harris, Vine, Eysenck &amp; Wilson (2021). Áp lực tâm lý và lỗi cộng dồn trong quần vợt cấp đỉnh cao. <em>Psychology of Sport and Exercise</em> 56, 101987. <a href="https://www.sciencedirect.com/science/article/abs/pii/S1469029221001059">sciencedirect.com/science/article/abs/pii/S1469029221001059</a> — đã đọc tóm tắt. 658,068 điểm; OR 1.2 [1.17, 1.23].</li>
+  <li>Englert &amp; Oudejans (2014). Tập trung vào kỹ năng so với khả năng phân tâm trong một nhiệm vụ giao bóng quần vợt. <em>Psychology</em> 5(9), 1035–1043. DOI 10.4236/psych.2014.59116. <a href="https://psycnet.apa.org/record/2014-39120-012">psycnet.apa.org/record/2014-39120-012</a> — đã đọc tóm tắt. n = 25 + 28.</li>
+  <li>Beckmann, Fimpel &amp; Wergin (2021). Bóp tay động tay trái và độ chính xác giao bóng quần vợt dưới áp lực. <em>PLoS ONE</em> 16(7): e0255060. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8312934/">pmc.ncbi.nlm.nih.gov/articles/PMC8312934</a> — toàn văn. N = 20 tay vợt trẻ.</li>
+  <li>Gorgulu (2019). Lỗi trớ trêu so với lỗi bù quá mức trong giao bóng quần vợt. <em>Behavioral Sciences</em> 9(2): 21. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6406542/">pmc.ncbi.nlm.nih.gov/articles/PMC6406542</a> — toàn văn. N = 32.</li>
+  <li>Rupprecht, Tran &amp; Gröpel (2021 online / 2024 issue). Phân tích gộp quy trình trước khi thi đấu. <em>International Review of Sport and Exercise Psychology</em> 17(1), 39–64. DOI 10.1080/1750984X.2021.1944271. <a href="https://psycnet.apa.org/record/2022-02702-001">psycnet.apa.org/record/2022-02702-001</a> — đã đọc tóm tắt. 112 hiệu ứng; có áp lực g = 0.70 [0.24, 1.16].</li>
+  <li>Lebeau et al. (2016). Phân tích gộp Mắt Tĩnh. <em>Journal of Sport and Exercise Psychology</em> 38(5), 441–457. DOI 10.1123/jsep.2015-0123. <a href="https://pubmed.ncbi.nlm.nih.gov:443/27633956/">pubmed.ncbi.nlm.nih.gov:443/27633956</a> — đã đọc tóm tắt. Chuyên gia so với người mới d = 1.04 (thể thao nhắm mục tiêu).</li>
+  <li>Moffat &amp; McCarthy (2023). CBT tiếp xúc ngắn với thở cơ hoành trong quần vợt trẻ. <em>Case Studies in Sport and Exercise Psychology</em> 7(1), 33–42. DOI 10.1123/cssep.2022-0029. <a href="https://researchonline.gcu.ac.uk/en/publications/serving-a-brief-contact-cognitive-behavior-therapy-intervention-i/">researchonline.gcu.ac.uk — GCU record</a> — đã đọc tóm tắt. n = 4; +3.91% % giao bóng thứ nhất.</li>
+  <li>Cohen-Zada et al. (2017). Nghẹt tâm lý và giới tính trong các set đầu Grand Slam. <em>Journal of Economic Psychology</em> 61, 176–190. <a href="https://www.sciencedirect.com/science/article/pii/S016748701630589X">sciencedirect.com/science/article/pii/S016748701630589X</a> — tóm tắt + đoạn trích. 8,280 game set đầu, các Slam 2010.</li>
+  <li>Paserman (2010; 2007 working paper). Mức độ quan trọng, lỗi tự đánh hỏng và chiến thuật giao bóng theo giới tính. <a href="https://tst.economics.yale.edu/sites/default/files/files/Workshops-Seminars/Labor-Public/paserman-071109.pdf">tst.economics.yale.edu — PDF bài làm việc</a> — bài làm việc toàn văn. Dữ liệu điểm Slam 2006–07.</li>
+  <li>Meffert et al. (2019). Quần vợt tại tie-break: nam Wimbledon 2016. <em>German Journal of Exercise and Sport Research</em>. DOI 10.1007/s12662-019-00611-3. <a href="https://www.researchgate.net/publication/334908240_Tennis_at_tiebreaks_addressing_elite_players%27_performance_for_tomorrows%27_coaching">researchgate.net/publication/334908240</a> — toàn văn. 28,570 điểm.</li>
+  <li>Tennis Abstract / Sackmann (<strong>không bình duyệt</strong>). Lỗi kép theo độ biến động điểm, các Slam 2012. <a href="https://www.tennisabstract.com/blog/category/research/page/7/">tennisabstract.com/blog/category/research/page/7</a> — điểm bẻ giao bóng −19.1% đã điều chỉnh.</li>
+  <li>Tennis Abstract / Sackmann (<strong>không bình duyệt</strong>). Người giao bóng trước trong tie-break. <a href="https://www.tennisabstract.com/blog/category/research/page/5/">tennisabstract.com/blog/category/research/page/5</a> — ATP 50.8% so với 48.8% kỳ vọng.</li>
+  <li>Thứ tự giao bóng trong tie-break (bình duyệt). <em>Journal of Economic Behavior &amp; Organization</em>. <a href="https://www.sciencedirect.com/science/article/pii/S0167268117303530">sciencedirect.com/science/article/pii/S0167268117303530</a> — đã đọc tóm tắt. 1,701 tie-break nam + 920 tie-break nữ; hiệu ứng null.</li>
+  <li>Robin et al. (2025/26). Hình dung và thở (thở ra mạnh) trong giao bóng quần vợt có kỹ năng. <em>Sports Health</em>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12634397/">pmc.ncbi.nlm.nih.gov/articles/PMC12634397</a> — toàn văn. N = 20; hình dung 58% so với đối chứng 35% thành công.</li>
+  <li>Lautenbach et al. (2014/15). Quy trình trước khi thi đấu không tự động trong quần vợt. <em>Journal of Applied Sport Psychology</em>. DOI 10.1080/10413200.2014.957364. <a href="https://fis.dshs-koeln.de/en/publications/nonautomated-pre-performance-routine-in-tennis-an-intervention-st/">fis.dshs-koeln.de — publication record</a> — đã đọc tóm tắt. N = 29.</li>
+  <li>Sáenz-Moncaleano, Basevitch &amp; Tenenbaum (2018). Hành vi ánh nhìn trong đỡ giao bóng quần vợt. <em>Journal of Sport and Exercise Psychology</em> 40(2), 49–59. <a href="https://cris.iucc.ac.il/en/publications/gaze-behaviors-during-serve-returns-in-tennis-a-comparison-betwee/">cris.iucc.ac.il — hồ sơ xuất bản</a> — đã đọc tóm tắt.</li>
+  <li>Hatzigeorgiadis et al. (2011). Phân tích gộp tự thoại. <em>Perspectives on Psychological Science</em> 6(4), 348–356. <a href="https://pubmed.ncbi.nlm.nih.gov/26167788/">pubmed.ncbi.nlm.nih.gov/26167788</a> — đã đọc tóm tắt. 32 nghiên cứu; ES = 0.48.</li>
+  <li>Hornery et al. (2008). Thời gian giữa các điểm trong quần vợt chuyên nghiệp. <em>British Journal of Sports Medicine</em>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2465445/">pmc.ncbi.nlm.nih.gov/articles/PMC2465445</a> — toàn văn. Sân cứng 25.1 s so với sân đất nện 17.2 s.</li>
+  <li>Eysenck &amp; Wilson (2016) ACTS; Eysenck et al. (2007) ACT — khung như được tóm tắt trong Harris et al. 2021 và công trình đánh giá ACTS Frontiers. <a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2023.1182269/full">frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2023.1182269/full</a> — toàn văn (tóm tắt lý thuyết).</li>
+  <li>Klaassen &amp; Magnus (2001); mức độ quan trọng Morris (1977) — qua Paserman, Cohen-Zada, và các bản tóm tắt thứ cấp (các con số JASA sơ cấp không được trích xuất; xem Chưa thể kiểm chứng #7).</li>
+  <li>Video: reel Tennis TV, Musetti giao bóng, Mutua Madrid Open. <a href="https://www.facebook.com/reel/1672853001000811">facebook.com/reel/1672853001000811</a> — chỉ điểm tựa trực quan về sự điềm tĩnh; không có bối cảnh tỉ số. Chia sẻ với trang nghiên cứu Giao bóng dưới áp lực.</li>
+</ol>
+
+<footer>
+  Nghiên cứu chuyên sâu được biên soạn ngày 28 tháng mười một năm 2026 cho Tennis Knowledgebase. Các con số được tái hiện kèm nhãn nhóm đối tượng và lưu ý từ các nghiên cứu nền; khi một con số không thể kiểm chứng, trang này nói rõ thay vì lấp khoảng trống. Trang này được xây dựng để thay thế research/tiebreak-pressure.html trên protennis-player.github.io.
+</footer>
+</div>
+<nav class="post-nav"><a href="modern-2026-kinetic-chain-vi.html">← Nghiên cứu chuỗi động lực hiện đại 2026</a><a href="index-vi.html">Tất cả nghiên cứu</a><a href="contact-point-architecture-vi.html">Kiến trúc điểm tiếp xúc →</a></nav>
+<footer class="tu-footer">
+<p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
+<p class="meta">Tennis Unified Library · Tennis Future Lab · Mục lục nghiên cứu</p>
+</footer>
+</body>
+</html>
