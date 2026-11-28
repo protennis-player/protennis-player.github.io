@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<link rel="stylesheet" href="../styles.css">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Nghiên cứu bộ chân của Alcaraz — ATP Finals, Turin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f1; --surface:#ffffff; --surface2:#eaf0e6; --ink:#14211a; --muted:#5a6b60; --line:#d3ddd0;
+  --court:#0f4d2e; --court2:#0a3520; --lime:#c8e64a; --lime-ink:#243300; --blue:#1e4fd8; --blue-soft:#e3eaff;
+  --amber:#b7791f; --amber-bg:#fdf3d7; --red:#b42318; --red-bg:#fdecea;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0c1410; --surface:#15211a; --surface2:#1a2b20; --ink:#e8f0e8; --muted:#9db3a4; --line:#2a3d30; --blue-soft:#1b2a5e; --amber-bg:#3a2f0e; --red-bg:#3a1714; }
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px}
+a{color:var(--blue)} img{max-width:100%;display:block}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.15;margin:0}
+h2{font-size:clamp(1.55rem,3.4vw,2.3rem);font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+h3{font-size:1.08rem;font-weight:700}
+.sec{padding:52px 0 8px}
+.sec-head p{color:var(--muted);max-width:72ch;margin:0}
+.kicker{font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--court);margin-bottom:10px}
+@media(prefers-color-scheme:dark){.kicker{color:var(--lime)}}
+.mono{font-family:"JetBrains Mono",monospace}
+/* HERO */
+.hero{background:var(--court2);color:#eef6ee;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:rgba(255,255,255,.14)}
+.hero-inner{position:relative;z-index:1;padding:44px 20px 0}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:end}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(2rem,5.2vw,3.4rem);font-weight:900;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero .lead{color:#cfe3d2;font-size:1.06rem;max-width:56ch;margin:16px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.chip{border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 13px;font-size:.8rem;font-weight:600;background:rgba(255,255,255,.06)}
+.chip b{color:var(--lime)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--lime);color:var(--lime-ink);font-weight:800;text-decoration:none;padding:12px 20px;border-radius:10px;border:0;cursor:pointer;font-family:inherit;font-size:.95rem;min-height:44px}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5)}
+.hero-img{border-radius:16px 16px 0 0;overflow:hidden;border:1px solid rgba(255,255,255,.2);border-bottom:0}
+.hero-img img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3.4}
+.figcap{font-size:.78rem;color:var(--muted);margin-top:8px}
+.hero .figcap{color:#9fc2a8;padding-bottom:14px}
+.verify{background:var(--amber-bg);border:1px solid #e5cf8a;color:var(--ink);border-radius:var(--radius);padding:16px 18px;margin:22px 0 0;font-size:.92rem}
+.verify strong{color:var(--amber)}
+/* summary */
+.sum-list{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+@media(max-width:760px){.sum-list{grid-template-columns:1fr}}
+.sum-item{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;gap:14px}
+.sum-num{flex:0 0 38px;width:38px;height:38px;border-radius:50%;background:var(--court);color:#fff;display:grid;place-items:center;font-weight:800;font-family:"JetBrains Mono",monospace;font-size:.9rem}
+@media(prefers-color-scheme:dark){.sum-num{background:var(--lime);color:var(--lime-ink)}}
+.sum-item p{margin:4px 0 0;color:var(--muted);font-size:.93rem}
+.sum-item h3{font-size:.99rem}
+/* cycle */
+.cycle-box{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:22px}
+.cycle-btns{display:flex;flex-wrap:wrap;gap:8px}
+.cyc-btn{border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.9rem;min-height:44px}
+.cyc-btn[aria-pressed="true"]{background:var(--court);color:#fff;border-color:var(--court)}
+.cycle-detail{margin-top:18px;background:var(--surface2);border-radius:12px;padding:20px}
+.cycle-detail h3{font-size:1.2rem;margin-bottom:6px}
+.cycle-detail p{margin:0 0 8px;color:var(--muted)}
+.cycle-detail p:last-of-type{margin-bottom:0}
+.cycle-detail .cue{margin-top:12px;background:var(--surface);border-radius:8px;padding:10px 14px;font-size:.9rem;color:var(--ink)}
+.cycle-detail .cue b{color:var(--court)} @media(prefers-color-scheme:dark){.cycle-detail .cue b{color:var(--lime)}}
+.evtag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--blue-soft);color:var(--blue);margin-bottom:10px}
+.evtag.obs{background:#e2f0d9;color:#2f6b1e}.evtag.warn{background:var(--amber-bg);color:var(--amber)}
+@media(prefers-color-scheme:dark){.evtag.obs{background:#1e3a16;color:#a8d98a}}
+/* phase table */
+.phase-table{width:100%;border-collapse:collapse;margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.phase-table th{background:var(--court);color:#fff;text-align:left;padding:12px 14px;font-size:.85rem}
+.phase-table td{padding:13px 14px;border-top:1px solid var(--line);vertical-align:top;font-size:.93rem}
+.phase-table td:first-child{font-weight:700;white-space:nowrap}
+@media(max-width:700px){.phase-table thead{display:none}.phase-table tr{display:block;border-top:1px solid var(--line);padding:8px 0}.phase-table td{display:block;border:0;padding:4px 14px}.phase-table td:first-child{color:var(--court)}}
+.note{font-size:.88rem;color:var(--muted);margin-top:12px}
+/* timing */
+.timing-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:22px}
+.tbar{display:grid;grid-template-columns:230px 1fr 84px;gap:12px;align-items:center;margin:12px 0;font-size:.9rem}
+@media(max-width:600px){.tbar{grid-template-columns:1fr;gap:4px}.tbar .val{text-align:left}}
+.tbar .track{height:22px;background:var(--surface2);border-radius:6px;position:relative}
+.tbar .fill{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--court)}
+.tbar .fill.lime{background:#9db82e;color:#10160f}.tbar .fill.blue{background:var(--blue)}.tbar .fill.grey{background:#8a9a8f}
+.tbar .val{font-family:"JetBrains Mono",monospace;font-weight:700;text-align:right}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{color:var(--muted);font-size:.94rem;margin:8px 0 0}
+.card ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:.94rem}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--blue-soft);color:var(--blue);margin-bottom:8px}
+.tag.peer{background:#e2f0d9;color:#2f6b1e}.tag.opinion{background:var(--amber-bg);color:var(--amber)}
+@media(prefers-color-scheme:dark){.tag.peer{background:#1e3a16;color:#a8d98a}}
+/* decision tool */
+.tool{background:var(--court);color:#eef6ee;border-radius:18px;padding:24px;margin-top:22px}
+.tool h3{color:#fff;font-size:1.25rem}
+.tool label{font-weight:600;font-size:.92rem;display:block;margin:16px 0 6px}
+.tool input[type=range]{width:100%;accent-color:var(--lime);height:36px}
+.dist-val{font-family:"JetBrains Mono",monospace;color:var(--lime);font-weight:700;font-size:1.3rem}
+.tool-out{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:18px;margin-top:18px}
+.tool-out h4{margin:0 0 6px;font-size:1.1rem;color:var(--lime)}
+.tool-out p{margin:0;color:#d5e7d8;font-size:.94rem}
+/* benchmarks */
+.bench{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+@media(max-width:760px){.bench{grid-template-columns:1fr}}
+.big{font-family:"JetBrains Mono",monospace;font-size:2rem;font-weight:700;color:var(--court);line-height:1}
+@media(prefers-color-scheme:dark){.big{color:var(--lime)}}
+.bench .card p{margin-top:8px}
+/* data table */
+.data-table{width:100%;border-collapse:collapse;margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.data-table th{background:var(--court);color:#fff;text-align:left;padding:12px 14px;font-size:.85rem}
+.data-table td{padding:13px 14px;border-top:1px solid var(--line);vertical-align:top;font-size:.93rem}
+.data-table td.num{font-family:"JetBrains Mono",monospace;font-weight:700;white-space:nowrap}
+@media(max-width:700px){.data-table thead{display:none}.data-table tr{display:block;border-top:1px solid var(--line);padding:8px 0}.data-table td{display:block;border:0;padding:4px 14px}}
+/* drills */
+.drill-layout{display:grid;grid-template-columns:250px 1fr;gap:16px;margin-top:20px}
+@media(max-width:760px){.drill-layout{grid-template-columns:1fr}}
+.drill-nav{display:flex;flex-direction:column;gap:8px}
+@media(max-width:760px){.drill-nav{flex-direction:row;flex-wrap:wrap}}
+.drill-btn{text-align:left;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:12px 14px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.9rem;min-height:44px}
+.drill-btn small{display:block;font-weight:500;color:var(--muted)}
+.drill-btn[aria-selected="true"]{background:var(--court);color:#fff;border-color:var(--court)}
+.drill-btn[aria-selected="true"] small{color:#bcd8c2}
+.drill-panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.drill-panel ul{padding-left:18px;color:var(--muted);font-size:.94rem;margin:8px 0 0}
+.drill-panel li{margin-bottom:6px}
+.drill-panel .err{background:var(--red-bg);border-radius:8px;padding:10px 14px;font-size:.9rem;margin-top:12px}
+.drill-panel .err b{color:var(--red)}
+.hc{display:inline-block;background:var(--amber-bg);color:var(--amber);font-weight:700;font-size:.72rem;padding:2px 8px;border-radius:6px;margin-left:6px}
+/* checklist */
+.check{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.check li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px 14px 46px;position:relative;font-size:.95rem}
+.check li::before{content:"✕";position:absolute;left:14px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:.75rem;font-weight:800}
+.check li span{color:var(--muted);display:block;font-size:.88rem}
+/* frames strip */
+.frame-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+@media(max-width:760px){.frame-strip{grid-template-columns:1fr}}
+.frame-strip figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.frame-strip img{width:100%;aspect-ratio:9/13;object-fit:cover}
+.frame-strip figcaption{padding:12px 14px;font-size:.87rem;color:var(--muted)}
+.frame-strip figcaption b{color:var(--ink)}
+/* duo */
+.duo{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:start;margin-top:20px}
+@media(max-width:820px){.duo{grid-template-columns:1fr}}
+.duo img{border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%}
+/* open questions */
+.openq{background:var(--surface);border:1px dashed var(--muted);border-radius:14px;padding:20px;margin-top:20px}
+.openq li{margin-bottom:10px;color:var(--muted);font-size:.94rem}
+.openq li b{color:var(--ink)}
+/* sources */
+.sources{columns:2;column-gap:28px;margin-top:18px;font-size:.88rem;padding-left:18px}
+@media(max-width:700px){.sources{columns:1}}
+.sources li{break-inside:avoid;margin-bottom:9px}
+footer{margin-top:56px;background:var(--court2);color:#bcd8c2;padding:28px 0;font-size:.88rem}
+footer a{color:var(--lime)}
+/* video */
+.video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+@media(max-width:900px){.video-grid{grid-template-columns:1fr}}
+.vid-card{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.vid-card video{width:100%;aspect-ratio:9/12;max-height:480px;object-fit:contain;background:#000;display:block}
+.vid-card.crop video{aspect-ratio:9/8}
+.vid-card figcaption{padding:14px 16px;font-size:.92rem}
+.vid-card figcaption span{display:block;color:var(--muted);font-size:.87rem;margin-top:4px}
+.dl{display:inline-flex;align-items:center;margin-top:10px;background:var(--court);color:#fff !important;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:9px;min-height:44px;font-size:.88rem}
+@media(prefers-color-scheme:dark){.dl{background:var(--lime);color:var(--lime-ink) !important}}
+</style>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  
+  <link rel="canonical" href="https://protennis-player.github.io/research/alcaraz-footwork-research-vi.html">
+  <link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/alcaraz-footwork-research.html">
+  <link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/alcaraz-footwork-research-vi.html">
+  <link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/alcaraz-footwork-research.html">
+
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1{color:#14201a}}</style>
+</head>
+<body>
+  <header class="site-top">
+    <a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a>
+    <nav class="site-nav" aria-label="Các mục">
+      <a href="../index-vi.html">Nghiên cứu quần vợt</a>
+      <a class="active" href="index-vi.html">Mục lục nghiên cứu</a>
+      <a href="../index-vi.html#stroke-guides">Hướng dẫn cú đánh</a>
+      <a href="taichi-volley-vi.html">Volley Thái Cực</a>
+      <span class="lang-toggle"><a href="alcaraz-footwork-research.html">EN</a> | <a href="alcaraz-footwork-research-vi.html" aria-current="page">VI</a></span>
+          </nav>
+    <div class="site-right">Tennis Unified Library</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index-vi.html">Nghiên cứu quần vợt</a> / <a href="index-vi.html">Mục lục nghiên cứu</a> / Nghiên cứu bộ chân của Alcaraz: Bước nhảy tách chân, Bước đầu tiên &amp; Phanh</div>
+  </div>
+
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker" style="color:var(--lime)">Nghiên cứu sâu · Chỉ bộ chân · ATP Finals, Turin</div>
+        <h1>Đôi chân của Alcaraz: <em>nhảy múa</em> — nhưng điệu nhảy là một hệ thống căn thời điểm</h1>
+        <p class="lead">Một phân tích chỉ về bộ chân từ đoạn reel ATP Finals dài 28.2 giây của Tennis Channel về Carlos Alcaraz — bước nhảy tách chân, bước đầu tiên, bước chéo so với bước xê dịch, các bước điều chỉnh, cú thuận tay trên không, và phanh so với trượt trên sân cứng trong nhà. Kỹ thuật cú đánh và chiến thuật nằm ngoài phạm vi, trừ khi đôi chân làm cho cú đánh trở nên khả thi. Mọi nhận định đều được gắn nhãn: quan sát trong reel, đồng thuận huấn luyện, chuẩn mực đã qua bình duyệt, hoặc dữ liệu theo dõi đã xác minh.</p>
+        <div class="chips">
+          <span class="chip">Reel <b>28.2 s</b> · 720×1280 · 30 fps</span>
+          <span class="chip">Mặt sân <b>sân cứng trong nhà</b></span>
+          <span class="chip">Chữ trên màn hình <b>“CARLOS DANCING IN THE NIKES”</b></span>
+          <span class="chip">Đăng ngày <b>20 Nov 2026</b> · Tennis Channel</span>
+        </div>
+        <p style="display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px">
+          <a class="btn" href="https://www.facebook.com/reel/1087874634298510" target="_blank" rel="noopener">▶ Xem reel gốc trên Facebook</a>
+          <a class="btn ghost" href="#drills">Đi tới các bài tập ↓</a>
+        </p>
+      </div>
+      <figure style="margin:0">
+        <div class="hero-img"><img src="../media/alcaraz-footwork-research/hero.jpg" alt="Carlos Alcaraz nhìn từ phía sau trong tư thế bước nhảy tách chân rộng và thấp tại ATP Finals ở Turin, áo tím và quần ngắn vàng neon, chữ trên màn hình ghi Carlos Dancing in the Nikes"/></div>
+        <figcaption class="figcap">Khung hình trích từ chính reel đã tải xuống (≈1 s): đế rộng và thấp trên nửa trước bàn chân, gót nhấc lên, tại ATP Finals ở Turin. Không phải ảnh báo chí — là một khung hình của đoạn clip được phân tích bên dưới.</figcaption>
+      </figure>
+    </div>
+    <div class="verify"><strong>Mức độ bằng chứng — đọc trước:</strong> Reel đã được tải xuống và kiểm tra ở 1 fps vào ngày 27 Nov 2026. Đây là một <b>đoạn nổi bật đã dựng</b> — có cắt ghép và nhiều góc máy — nên số bước và căn thời điểm <b>không được xác minh theo khung hình</b>, và hầu hết các khung hình không cho thấy điểm chạm bóng của đối thủ, nên căn thời điểm bước nhảy tách chân không thể đo được từ đoạn clip này. Cũng <b>không có nghiên cứu đã qua bình duyệt nào về chính cơ sinh học của Alcaraz</b>: không nguồn nào đo căn thời điểm bước nhảy tách chân, độ cứng của chân, lực phản ứng mặt đất, tốc độ tối đa, hay khoảng cách trượt của anh. Mọi nội dung riêng về Alcaraz bên dưới đều là quan sát huấn luyện định tính hoặc dữ liệu theo dõi tổng hợp trận đấu, được gắn nhãn như vậy; các con số cứng là <b>chuẩn mực đỉnh cao chung</b> từ các nghiên cứu được trích dẫn, không bao giờ là số đo của Alcaraz. Các video đã tải được nhúng ngay bên dưới để bạn tự kiểm tra tư liệu.</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- VIDEO -->
+  <section class="sec" id="video">
+    <div class="sec-head"><div class="kicker">Reel đã tải xuống</div><h2>Xem reel tại đây — bản gốc, bản cắt phần thân dưới, quay chậm</h2><p>Tải xuống từ reel của Tennis Channel: <b>720×1280, 30 fps, 28.2 giây</b>. Bản dựng luân phiên các cảnh pha bóng góc rộng với cận cảnh phần thân dưới — một bản cắt “đôi chân nhảy múa”, không phải một pha bóng liên tục. Cả ba phiên bản đều phát trực tiếp và có thể tải xuống.</p></div>
+    <div class="video-grid">
+      <figure class="vid-card">
+        <video controls preload="none" playsinline poster="../media/alcaraz-footwork-research/contact-sheet.jpg" aria-label="Reel bộ chân gốc của Alcaraz, 28.2 giây"><source src="../media/alcaraz-footwork-research/reel-original.mp4" type="video/mp4"/></video>
+        <figcaption><b>Bản gốc — 28.2 s</b><span>Toàn bộ reel: các cảnh pha bóng góc rộng luân phiên với cận cảnh chỉ có đôi chân, sân cứng trong nhà ATP Finals.</span><a class="dl" href="../media/alcaraz-footwork-research/reel-original.mp4" download>⬇ Tải xuống bản gốc (MP4, ~4.2 MB)</a></figcaption>
+      </figure>
+      <figure class="vid-card crop">
+        <video controls preload="none" playsinline aria-label="Bản cắt phần thân dưới của reel bộ chân Alcaraz"><source src="../media/alcaraz-footwork-research/reel-footwork-crop.mp4" type="video/mp4"/></video>
+        <figcaption><b>Bản cắt phần thân dưới — 28.2 s</b><span>Khung hình được cắt tới chân và bàn chân (720×640) để tách riêng nhịp nảy bước nhảy tách chân, thu hồi vị trí bằng bước chéo và các bước điều chỉnh.</span><a class="dl" href="../media/alcaraz-footwork-research/reel-footwork-crop.mp4" download>⬇ Tải xuống bản cắt (MP4, ~3.1 MB)</a></figcaption>
+      </figure>
+      <figure class="vid-card">
+        <video controls preload="none" playsinline aria-label="Phiên bản quay chậm của reel bộ chân Alcaraz ở nửa tốc độ"><source src="../media/alcaraz-footwork-research/reel-slowmotion.mp4" type="video/mp4"/></video>
+        <figcaption><b>Quay chậm 0.5× — 56.4 s</b><span>Toàn bộ reel ở nửa tốc độ, không có âm thanh — để xem nhịp nảy trên nửa trước bàn chân, đế rộng khi bị kéo giãn và cú thuận tay trên không.</span><a class="dl" href="../media/alcaraz-footwork-research/reel-slowmotion.mp4" download>⬇ Tải xuống bản quay chậm (MP4, ~11.4 MB)</a></figcaption>
+      </figure>
+    </div>
+    <figure style="margin:20px 0 0"><img src="../media/alcaraz-footwork-research/contact-sheet.jpg" alt="Bảng liên hệ các khung hình lấy mỗi hai giây từ reel Alcaraz, cho thấy các cảnh pha bóng góc rộng và cận cảnh phần thân dưới" style="border-radius:14px;width:100%"/><figcaption class="figcap">Bảng liên hệ — các khung hình mỗi 2 giây từ bản tải xuống. Từ ghi chú khung hình 1 fps (quan sát, không đo theo khung hình): nhịp nảy bước nhảy tách chân liên tục trên nửa trước bàn chân giữa các cú đánh; đế rộng và thấp khi bị kéo giãn; các bước chéo khi thu hồi vị trí; một cú thuận tay trên không; một miếng hỗ trợ/băng gối màu đen ở gối trái hiện rõ trong nhiều khung hình; và nhiều khung hình cho thấy gót rõ ràng rời mặt đất giữa lúc di chuyển. Biển hiệu Turin (iren, NTT DATA, Haier, Emirates) xác nhận bối cảnh ATP Finals.</figcaption></figure>
+  </section>
+
+  <!-- EXEC TAKEAWAYS -->
+  <section class="sec" id="takeaways">
+    <div class="sec-head"><div class="kicker">Tóm tắt điều hành</div><h2>7 điểm chính — chỉ đôi chân</h2></div>
+    <div class="sum-list">
+      <div class="sum-item"><div class="sum-num">1</div><div><h3>Bước nhảy tách chân được căn theo điểm chạm bóng — nhưng đáp xuống sau đó</h3><p>Các nguồn huấn luyện đều thống nhất rằng Alcaraz bắt đầu bước nhảy tách chân khi trái bóng rời cây vợt của đối thủ. Tuy nhiên, những người đỡ giao bóng đỉnh cao đã được đo cất lên quanh điểm chạm bóng và <b>đáp xuống 131–160 ms sau đó</b>, khi thông tin đường bay sớm đã có. Khẩu hiệu phổ biến “đáp xuống khi đối thủ đánh” là một sự đơn giản hóa mâu thuẫn với các số đo nếu hiểu theo nghĩa đen. <span class="mono">[DW Tennis; Navia et al. 2022; Mecheri et al. 2019]</span></p></div></div>
+      <div class="sum-item"><div class="sum-num">2</div><div><h3>Bước đầu tiên: bùng nổ, thấp, đẩy từ bàn chân ngoài</h3><p>Mọi phân tích huấn luyện đều mô tả cùng một hình ảnh — hông hạ xuống, đẩy mạnh từ bàn chân ngoài, không do dự sau khi đọc tình huống. Nhưng <b>không nguồn nào xác định loại bước đầu tiên chủ đạo của anh</b> (trọng lực, xoay trục hay jab), và tài liệu chung bị chia theo nhiệm vụ: trọng lực thắng với các trái bóng rộng phản ứng, jab thắng các pha bứt tốc ngắn có kế hoạch. <span class="mono">[HoopsKing; DW Tennis; Bragg &amp; Andriacchi 2001; Vuong et al.]</span></p></div></div>
+      <div class="sum-item"><div class="sum-num">3</div><div><h3>Bước chéo trong phòng thủ — không “đi ngang như cua”</h3><p>Nguồn cụ thể nhất về Alcaraz: trong phòng thủ ở góc trái sau trước các cú tiến lưới, anh xoay hông và bước chân ngoài qua đường thân người, trong khi hầu hết tay vợt xê dịch ngang với ngực hướng lưới. Các hiệu quả được nêu: tới bóng nhanh hơn, giữ được độ xoay, giữ thăng bằng để bùng nổ về phía trước sau một cú cắt thấp. Mẫu chung là bước chéo khi đi ra, xê dịch khi trở về. <span class="mono">[Tennis Whisperer; DW Tennis]</span></p></div></div>
+      <div class="sum-item"><div class="sum-num">4</div><div><h3>Các bước điều chỉnh nhỏ mua lấy điểm tiếp xúc</h3><p>“Các bước điều chỉnh nhanh… các bước nhỏ chính xác bảo đảm anh luôn ở vị trí hoàn hảo” (DW Tennis); trên sân đất nện, “một điều chỉnh nhỏ, một bước ngập ngừng nửa inch trước điểm chạm bóng” cho mặt vợt thêm thời gian (SportsOrca). Tất cả đều định tính — <b>không tồn tại số đếm bước nào cho Alcaraz</b> trong bất kỳ nguồn nào tìm được. <span class="mono">[DW Tennis; SportsOrca; LetsPlayTennis UK]</span></p></div></div>
+      <div class="sum-item"><div class="sum-num">5</div><div><h3>Cú thuận tay trên không là một kết quả, không phải một cú nhảy</h3><p>Trên sân đất nện và sân cứng, các cú thuận tay rộng được đánh ở tư thế mở với chân phải đẩy mạnh đến mức anh rời mặt đất khi tháo xoắn, đáp xuống cùng bàn chân phải; trên sân cỏ anh dùng biến thể bước qua lặng lẽ hơn. Độ nâng là sự cộng dồn của lực đẩy chân và độ xoay — không phải một cú nhảy có chủ đích. <span class="mono">[Hugh Clarke 2025; Robson/Yandell — cơ chế chung]</span></p></div></div>
+      <div class="sum-item"><div class="sum-num">6</div><div><h3>Sân cứng nghĩa là phanh; sân đất nện nghĩa là trượt</h3><p>Cơ sinh học: trên sân cứng tay vợt phanh với <b>độ gập gối lớn hơn</b>; độ gập ít hơn tạo điều kiện cho cú trượt trên sân đất nện. Alcaraz có thể trượt trên sân cứng — các bình luận viên khen ngợi điều đó — nhưng không nguồn nào định lượng tần suất, và các nhà phân tích bất đồng về việc trượt có thực sự là trung tâm trong hệ thống sân cứng của anh hay không. <span class="mono">[Damm et al. 2013]</span></p></div></div>
+      <div class="sum-item"><div class="sum-num">7</div><div><h3>Các con số cứng duy nhất của anh là khoảng cách và kết quả đỡ giao bóng</h3><p>Số liệu tổng hợp trận đấu đã xác minh: 1,884.9 m và 2,325.0 m tại US Open 2026; 3,376.6 m trong trận chung kết Wimbledon 2025. Trước cú giao bóng một của Zverev, dữ liệu Infosys đã đối sánh cho thấy chỉ 34.6% không đỡ được trước Alcaraz so với 44.4% trước toàn giải. Tốc độ tối đa, gia tốc, số lần đổi hướng, căn thời điểm bước nhảy tách chân đo trên Alcaraz: <b>không tồn tại trong các nguồn đã công bố</b>. <span class="mono">[IBM SlamTracker; Infosys qua Willis]</span></p></div></div>
+      <div class="sum-item"><div class="sum-num">!</div><div><h3>Bỏ qua các con số lan truyền</h3><p>Các bài đăng mạng xã hội ghi công Alcaraz với tốc độ tối đa “45 km/h” và “phản ứng 0.38 s, nhanh hơn 92% của ATP.” Cả hai đều không có nguồn sơ cấp; 45 km/h là không hợp lý so với phân bố vận tốc đã đo (các tay vợt chuyên nghiệp dành 0.3% thời gian trận đấu ở 18–24 km/h), và tuyên bố về phản ứng mâu thuẫn với dữ liệu căn thời điểm đã qua bình duyệt. Danh sách đầy đủ trong <a href="#unverified">Không thể xác minh</a>. <span class="mono">[Pereira et al. 2016; Navia et al. 2022]</span></p></div></div>
+    </div>
+  </section>
+
+  <!-- FOOTWORK LOOP -->
+  <section class="sec" id="loop">
+    <div class="sec-head"><div class="kicker">Vòng lặp pha bóng</div><h2>Một điểm, sáu giai đoạn bộ chân</h2><p>Reel là một bản dựng, nên các giai đoạn bên dưới tuân theo chu trình di chuyển mà các nguồn huấn luyện mô tả — theo thứ tự giai đoạn, không phải dòng thời gian từng khung hình của đoạn clip này. Chạm vào một giai đoạn để xem các nguồn nói gì, reel cho thấy gì, và khẩu hiệu để học theo.</p></div>
+    <div class="cycle-box">
+      <div class="cycle-btns" role="group" aria-label="Các giai đoạn bộ chân">
+        <button class="cyc-btn" data-phase="0" aria-pressed="true">1 · Bước nhảy tách chân</button>
+        <button class="cyc-btn" data-phase="1" aria-pressed="false">2 · Bước đầu tiên</button>
+        <button class="cyc-btn" data-phase="2" aria-pressed="false">3 · Di chuyển</button>
+        <button class="cyc-btn" data-phase="3" aria-pressed="false">4 · Các bước điều chỉnh</button>
+        <button class="cyc-btn" data-phase="4" aria-pressed="false">5 · Chạm bóng</button>
+        <button class="cyc-btn" data-phase="5" aria-pressed="false">6 · Thu hồi vị trí</button>
+      </div>
+      <div class="cycle-detail" id="cycleDetail"></div>
+    </div>
+    <table class="phase-table">
+      <thead><tr><th>Giai đoạn</th><th>Điều xảy ra</th><th>Mức độ bằng chứng</th></tr></thead>
+      <tbody>
+        <tr><td>Bước nhảy tách chân</td><td>Bước nhảy nhẹ căn theo điểm chạm bóng của đối thủ; đáp xuống trên nửa trước bàn chân, rộng và thấp, đã đang đọc tình huống.</td><td>Quan sát trong reel · đồng thuận huấn luyện · căn thời điểm đã qua bình duyệt</td></tr>
+        <tr><td>Bước đầu tiên</td><td>Cú đẩy bùng nổ, thấp từ bàn chân ngoài theo hướng đã đọc trong lúc nhảy.</td><td>Đồng thuận huấn luyện (loại bước chưa xác định cho Alcaraz)</td></tr>
+        <tr><td>Di chuyển</td><td>Xê dịch cho 1–3 bước; bước chéo cho 4+ bước và các trái bóng rộng, hông xoay.</td><td>Quan sát trong reel (thu hồi vị trí) · đồng thuận huấn luyện</td></tr>
+        <tr><td>Các bước điều chỉnh</td><td>Các bước nhỏ nhanh trong 1–2 m cuối để đặt khoảng cách và chiều cao chạm bóng.</td><td>Đồng thuận huấn luyện (không có số đếm nào được công bố)</td></tr>
+        <tr><td>Chạm bóng</td><td>Cú thuận tay tư thế mở; trên các trái bóng rộng lực đẩy chân có thể nâng anh khỏi mặt đất; dồn lực vào bàn chân ngoài.</td><td>Quan sát trong reel (một khung hình trên không) · phân tích của nhà phân tích</td></tr>
+        <tr><td>Thu hồi vị trí</td><td>Bước chéo trở về phía đường phân giác của các góc của đối thủ, chảy thẳng vào bước nhảy tách chân tiếp theo.</td><td>Quan sát trong reel · đồng thuận huấn luyện</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Từ vựng tuân theo ngôn ngữ di chuyển Kovacs / iTPA (bước mogul, thu hồi vị trí bước chéo trước/sau, thu hồi vị trí phòng thủ 180°). Ngoài “thu hồi vị trí bằng bước chéo”, việc áp các nhãn Kovacs cụ thể cho Alcaraz sẽ là suy luận, không phải sự kiện có nguồn — nên trang này không làm vậy.</p>
+  </section>
+
+  <!-- SPLIT-STEP TIMING -->
+  <section class="sec" id="split-timing">
+    <div class="sec-head"><div class="kicker">Chuẩn mực 1 · Căn thời điểm bước nhảy tách chân</div><h2>Đáp xuống sau điểm chạm bóng, khi trái bóng đã cho bạn thông tin</h2><p>Đỡ giao bóng là trường hợp được đo tốt nhất trong khoa học di chuyển quần vợt. Ba nghiên cứu, ba phương pháp — và một bức tranh nhất quán: những người đỡ giao bóng đỉnh cao cất lên quanh điểm chạm bóng của người giao bóng và đáp xuống khoảng <b>130–160 ms sau đó</b>, rồi bắt đầu di chuyển ngang ở ~160–180 ms, khi đường bay sớm đã có thể đọc được. Đáp xuống “tại” điểm chạm bóng, như nhiều khẩu hiệu huấn luyện diễn đạt, sẽ nghĩa là di chuyển trước khi thông tin tồn tại.</p></div>
+    <div class="timing-card">
+      <h3>Mili giây sau điểm chạm bóng của đối thủ (đỡ giao bóng)</h3>
+      <div class="tbar"><span>Navia 2022 — bàn chân đầu tiên đáp xuống</span><div class="track"><div class="fill" style="width:41%"></div></div><span class="val">131 ms</span></div>
+      <div class="tbar"><span>Mecheri 2019 — đáp xuống bước nhảy tách chân (trung bình)</span><div class="track"><div class="fill" style="width:47.5%"></div></div><span class="val">+152 ms</span></div>
+      <div class="tbar"><span>Navia 2022 — bàn chân thứ hai đáp xuống</span><div class="track"><div class="fill lime" style="width:48.8%"></div></div><span class="val">156 ms</span></div>
+      <div class="tbar"><span>Navia 2022 — di chuyển ngang bắt đầu</span><div class="track"><div class="fill lime" style="width:55.3%"></div></div><span class="val">~177 ms</span></div>
+      <div class="tbar"><span>Nieminen 2014 (phòng thí nghiệm) — đáp xuống với bước nhảy tách chân</span><div class="track"><div class="fill blue" style="width:65%"></div></div><span class="val">208 ms</span></div>
+      <div class="tbar"><span>Filipcic 2017 — “thời gian phản ứng,” giao bóng 1*</span><div class="track"><div class="fill grey" style="width:93.8%"></div></div><span class="val">0.300 s</span></div>
+      <p class="note">*Không phải mâu thuẫn: Filipcic căn thời điểm một sự kiện khác — sự xuất hiện của bước nhảy tách chân trong video trận đấu 25 fps trên mọi loại cú đánh — không phải đáp xuống bàn chân đầu tiên ở 300 Hz khi đỡ giao bóng. Cất lên của Mecheri trung bình +9 ms so với điểm chạm bóng (các nghiên cứu sớm hơn: Avilès 2002 −40 ms cất lên / +160 ms đáp xuống); thời lượng bước nhảy tách chân 142 ms. Đáp xuống bước nhảy tách chân trong phòng thí nghiệm của Nieminen nhanh hơn 13.1% tới mục tiêu so với không có bước nhảy tách chân; Uzu 2009 thấy đáp xuống ~180 ms sau tín hiệu là nhanh nhất với hướng đáng tin cậy. Bối cảnh áp lực thời gian: khoảng 500–600 ms khả dụng trước một cú giao bóng 200 km/h.</p>
+    </div>
+    <div class="grid2">
+      <div class="card"><span class="tag peer">Đã qua bình duyệt</span><h3>Khẩu hiệu của các huấn luyện viên của Alcaraz đúng ở đâu — và đơn giản hóa ở đâu</h3><p>DW Tennis: anh “khởi đầu bước nhảy tách chân đúng khi trái bóng rời cây vợt của đối thủ.” Essential Tennis (Ian Westermann) chia nó thành ba bước — <b>nâng lên trước điểm chạm bóng, đọc trong không trung, xoay trục bàn chân ngoài khi đáp xuống</b> — và lưu ý Alcaraz đôi khi đổi hướng giữa không trung, đặt một bàn chân và xoay trục bàn chân còn lại. Khẩu hiệu khởi đầu khớp với cất lên đã đo (~điểm chạm bóng); việc đáp xuống xảy ra sau đó, theo thiết kế.</p></div>
+      <div class="card"><span class="tag peer">Đã qua bình duyệt</span><h3>Chân cứng hơn, bước muộn hơn — có chủ đích</h3><p>Mecheri et al. thấy độ cứng của chân tăng theo trình độ chuyên môn, và ở các nam tay vợt đẳng cấp thế giới (n=10) độ cứng tương quan với căn thời điểm di chuyển bàn chân ban đầu ở <b>r² = 0.54</b>: các tay vợt cứng hơn bước <i>muộn hơn</i>, tối đa hóa thời gian thông tin. Di chuyển ngang dự đoán trước cú đánh của đối thủ chỉ xảy ra trong <b>6–13%</b> tình huống trận đấu (Triolet et al. 2013). Di chuyển đỉnh cao chủ yếu là kiên nhẫn, rồi bùng nổ.</p></div>
+    </div>
+    <table class="phase-table">
+      <thead><tr><th>Nghiên cứu</th><th>Mẫu / phương pháp</th><th>Các con số chính</th></tr></thead>
+      <tbody>
+        <tr><td>Navia et al. 2022, J Sports Sci 40(1)</td><td>12 nam chuyên gia (ITN 1–2, gồm 6 ATP), sân cứng, 300 Hz, 600 lần thử</td><td>Đáp xuống 133 ms sau điểm chạm bóng của người giao bóng (tóm tắt); bàn chân đầu tiên 131 ms, bàn chân thứ hai 156 ms; khởi đầu di chuyển ngang ~177 ms, không có lỗi phản ứng khi sau điểm chạm bóng</td></tr>
+        <tr><td>Mecheri et al. 2019, J Sports Sci 37(17)</td><td>22 tay vợt đẳng cấp thế giới đỡ các cú giao bóng cùng trình độ, sân cứng; thí nghiệm độ cứng của chân</td><td>Cất lên +9 ms, đáp xuống +152 ms so với điểm chạm bóng; thời lượng bước nhảy tách chân 142 ms; độ cứng–căn thời điểm r² = 0.54 ở các nam đẳng cấp thế giới</td></tr>
+        <tr><td>Filipcic et al. 2017, J Hum Kinet</td><td>28 tay vợt (7 nam ATP), 15 trận đấu, video 25 Hz, 8,545 cú đánh</td><td>“Thời gian phản ứng” 0.300 s (giao bóng 1), 0.334 s (giao bóng 2); tổng ATP 0.306 s; các cú volley ngắn nhất (FH 0.242 s); mỗi tay vợt có căn thời điểm riêng</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- FIRST STEP -->
+  <section class="sec" id="first-step">
+    <div class="sec-head"><div class="kicker">Chuẩn mực 2 · Bước đầu tiên</div><h2>Trọng lực, xoay trục hay jab? Câu trả lời trung thực: tùy thuộc vào nhiệm vụ</h2><p>Ba bước đầu tiên được giảng dạy. <b>Jab</b> — bước trước bằng bàn chân gần (dẫn) về phía trái bóng. <b>Xoay trục</b> — xoay trục trên bàn chân dẫn, xoay hông, bước bằng chân đối diện. <b>Trọng lực / thả rơi</b> — kéo bàn chân dẫn vào trong để trọng tâm rơi ra ngoài đế đỡ và trọng lực khởi đầu di chuyển. Hai dòng nghiên cứu chỉ về các hướng đối ngược — vì chúng kiểm tra các nhiệm vụ khác nhau.</p></div>
+    <div class="timing-card">
+      <h3>Bragg &amp; Andriacchi 2001 (Stanford) — các trái bóng rộng phản ứng, máy bắn bóng, 10 tay vợt câu lạc bộ</h3>
+      <div class="tbar"><span>Bước trọng lực — tới được bóng</span><div class="track"><div class="fill" style="width:52%"></div></div><span class="val">52%</span></div>
+      <div class="tbar"><span>Bước xoay trục — tới được bóng</span><div class="track"><div class="fill lime" style="width:49%"></div></div><span class="val">49%</span></div>
+      <div class="tbar"><span>Bước jab — tới được bóng</span><div class="track"><div class="fill blue" style="width:34%"></div></div><span class="val">34%</span></div>
+      <p class="note">Các pha đỡ có kiểm soát: trọng lực 40% so với jab 20%. Căn thời điểm phòng thí nghiệm chuyển động (n=1): trọng tâm ra ngoài đế ở ~0.15 s (trọng lực) so với ~0.3 s (xoay trục) so với ~0.5 s (jab). Từ vạch cuối sân bước đi hầu như không quan trọng (96/100 có kiểm soát) — các khác biệt xuất hiện trên các trái bóng khởi đầu nhanh. Các giới hạn của chính tác giả: tay vợt tự chọn bước của họ, tất cả đều được huấn luyện trước về bước trọng lực, “có kiểm soát” được đánh giá tùy tiện. Một gợi ý mạnh cho các trái bóng rộng phản ứng — không phải bằng chứng.</p>
+    </div>
+    <div class="grid2">
+      <div class="card"><span class="tag peer">Đã qua bình duyệt</span><h3>Vuong et al. — kết quả phản biện</h3><p>22 nam vận động viên thi đấu, các pha bứt tốc ngang <i>có kế hoạch</i> (hướng biết trước, không có thành phần phản ứng): không có khác biệt đáng kể ở 25 cm; ở 50 và 100 cm <b>jab nhanh hơn</b> trọng lực; trên 5 m, các bước ngược đánh bại cả trọng lực và xoay trục theo cả hai hướng. Nhiệm vụ khác, người thắng khác.</p></div>
+      <div class="card"><span class="tag opinion">Điều này nghĩa là gì đối với Alcaraz</span><h3>Không tồn tại nhãn nào — và không nên bịa ra nhãn nào</h3><p>Các nguồn huấn luyện chỉ mô tả bước đầu tiên của Alcaraz là bùng nổ và thấp, đẩy từ bàn chân ngoài (HoopsKing, DW Tennis); LetsPlayTennis UK gọi gia tốc từ trạng thái đứng yên của anh là “trong số tốt nhất trên giải đấu” — định tính. Cụm “xoay trục bàn chân ngoài khi đáp xuống” của Essential Tennis gợi lại ngôn ngữ xoay trục của Kovacs nhưng không bao giờ được gắn nhãn hay đếm. Bất kỳ ai nói với bạn Alcaraz là “một tay vợt bước trọng lực” đều đang đoán.</p></div>
+    </div>
+    <div class="tool" id="tool">
+      <h3>Thử quy tắc huấn luyện: khoảng cách chọn mẫu di chuyển</h3>
+      <label for="distRange">Trái bóng cách bao nhiêu bước? <span class="dist-val" id="distVal">2 bước</span></label>
+      <input type="range" id="distRange" min="1" max="6" step="1" value="2" aria-describedby="toolOut"/>
+      <div class="tool-out" id="toolOut"><h4 id="toolTitle"></h4><p id="toolText"></p></div>
+      <p class="note" style="color:#bcd8c2">Quy tắc như được giảng dạy bởi Play-Rally và LetsPlayTennis: xê dịch cho 1–3 bước (giữ hướng mặt về lưới), bước chéo cho 4+ bước và các trái bóng rộng, rồi chuyển trở lại xê dịch / các bước điều chỉnh cho 2–3 bước cuối trước điểm chạm bóng, dồn lực vào bàn chân ngoài khi tới nơi. Đồng thuận huấn luyện — không phải một định luật đã đo.</p>
+    </div>
+  </section>
+
+  <!-- MOVEMENT VOLUME -->
+  <section class="sec" id="volume">
+    <div class="sec-head"><div class="kicker">Chuẩn mực 3 · Khối lượng di chuyển trong pha bóng</div><h2>Một điểm thực sự cần bao nhiêu di chuyển?</h2><p>Hai con số nổi tiếng dường như mâu thuẫn nhau — 1.6 so với 3–7 lần đổi hướng mỗi điểm. Cả hai đều đúng theo định nghĩa của chúng: Giles chỉ đếm các lần đổi hướng cường độ trung bình/cao được phát hiện bởi một thuật toán vận tốc/góc trong dữ liệu Hawk-Eye; số đếm thời Kovacs bao gồm mọi thay đổi hướng, gồm cả các bước điều chỉnh nhỏ và thu hồi vị trí. Luôn hỏi một con số dùng định nghĩa nào.</p></div>
+    <div class="bench">
+      <div class="card"><div class="big">1.6</div><p><b>Số lần đổi hướng mỗi điểm</b> — Giles, Peeling &amp; Reid 2024: 182 trận đấu Australian Open, Hawk-Eye, &gt;120,000 lần đổi hướng. 4.8 m mỗi lần đổi hướng; 1.3–1.4 cú đánh mỗi lần đổi hướng; nam đổi hướng mỗi 2.7 s (nữ 3.1 s); ~2 trong 3 lần đổi hướng vượt quá 105°; các lần đổi hướng cường độ cao: nam 1 mỗi 5 điểm.</p></div>
+      <div class="card"><div class="big">3–7</div><p><b>Số lần thay đổi hướng mỗi điểm</b> — các tổng quan cổ điển của Kovacs (2006–2009), đếm mọi thay đổi. Các điểm trung bình ~6 s, hầu hết dưới 10 s; làm việc-so với-nghỉ 1:2 tới 1:5; tay vợt hiếm khi chạy hơn 30 yard theo một hướng. Các tổng quan khác trích dẫn 4–6 mỗi tay vợt mỗi điểm.</p></div>
+      <div class="card"><div class="big">3,160 m</div><p><b>Mỗi trận đấu (± 880 m)</b> — Pereira et al. 2016, 8 tay vợt chuyên nghiệp trong các trận Futures trên sân đất nện ngoài trời, theo dõi tự động. Mỗi pha bóng: trung vị 5.2 m khi giao bóng so với 6.2 m khi đỡ giao bóng; ~5.5 m tổng thể; &gt;75% di chuyển theo chiều ngang; 79% thời gian ở 0–7 km/h, chỉ 0.3% ở 18–24 km/h.</p></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Hình dạng của di chuyển quần vợt</h3><ul><li><b>70% ngang, 20% về phía trước, &lt;10% về phía sau</b> (Weber et al. 2006; Kovacs 2009)</li><li>Các độ dài chạy điển hình: <b>3–4 m</b></li><li>Các bước nhảy tách chân là di chuyển ban đầu trong <b>66.59%</b> trường hợp (Hughes &amp; Meyers 2005, Wimbledon 2002)</li><li>Thu hồi vị trí: các bước ngang chiếm <b>42.01%</b> số lần thu hồi vị trí trong cùng nghiên cứu</li><li>Xê dịch bao phủ ít hơn ~30% khoảng cách so với bước chéo ngược (nghiên cứu trường hợp Nadal, iTPA) — một điểm dữ liệu của Nadal, không phải Alcaraz</li></ul></div>
+      <div class="card"><h3>Vì sao các khoảng cách mỗi điểm của Alcaraz trông lớn hơn</h3><p>Theo dõi Grand Slam (IBM/Hawk-Eye) đếm <i>mọi</i> di chuyển trong điểm — thu hồi vị trí, tái định vị, trôi giữa các cú đánh — trên các pha bóng dài hơn ở trình độ cao hơn. ~5–6 m của Pereira là trung vị pha bóng từ sân đất nện Futures với các quy tắc bao gồm khác. So sánh trực tiếp hai thứ, hoặc lấy trung bình các trận đấu của Alcaraz thành một con số, sẽ trộn lẫn các định nghĩa. Mục tiếp theo giữ chúng riêng biệt.</p></div>
+    </div>
+  </section>
+
+  <!-- ALCARAZ DATA -->
+  <section class="sec" id="alcaraz-data">
+    <div class="sec-head"><div class="kicker">Dữ liệu riêng về Alcaraz</div><h2>Các con số thực sự tồn tại cho Alcaraz</h2><p>Chưa phòng thí nghiệm cơ sinh học nào công bố về anh. Điều tồn tại là theo dõi tổng hợp trận đấu — khoảng cách đã bao phủ — và các kết quả đỡ giao bóng rút ra từ Infosys Court Vision bởi nhà phân tích Matthew Willis. Đó là toàn bộ hồ sơ định lượng riêng về Alcaraz tìm được.</p></div>
+    <table class="data-table">
+      <thead><tr><th>Trận đấu</th><th>Khoảng cách của Alcaraz</th><th>Mỗi điểm</th><th>Đối thủ</th><th>Nguồn</th></tr></thead>
+      <tbody>
+        <tr><td>US Open 2026 R1 vs Safiullin (6-4 6-4 6-4, 2:22)</td><td class="num">1,884.9 m</td><td class="num">9.9 m/pt</td><td>Safiullin 1,820.9 m · 9.6 m/pt</td><td>IBM SlamTracker (sơ cấp)</td></tr>
+        <tr><td>US Open 2026 R4 vs Paul (6-4 6-3 6-4, 2:21)</td><td class="num">2,325.0 m</td><td class="num">13.4 m/pt</td><td>Paul 2,332.8 m · 13.5 m/pt</td><td>IBM SlamTracker (sơ cấp)</td></tr>
+        <tr><td>Chung kết Wimbledon 2025 vs Sinner (4 set, &gt;3 h)</td><td class="num">3,376.6 m</td><td class="num">14.2 m/pt</td><td>Sinner 3,330.4 m · 14.0 m/pt</td><td>UIS Journal, báo cáo dữ liệu chính thức trận chung kết (thứ cấp)</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Khoảng cách mỗi điểm dao động từ 9.9 tới 14.2 m tùy thuộc vào đối thủ, mặt sân và độ dài pha bóng — đó là một thuộc tính của trận đấu, không phải một đặc điểm cố định của Alcaraz. Đừng lấy trung bình các số này thành “Alcaraz bao phủ X mét.”</p>
+    <div class="grid2">
+      <div class="card"><span class="tag">Theo dõi · báo cáo thứ cấp</span><h3>Các con số đỡ giao bóng: nơi bộ chân hiện lên trong dữ liệu</h3><p>Các cú giao bóng một của Zverev trên 7 lần gặp nhau trên sân cứng (2023–2026), <b>483 cú giao bóng</b> được đối sánh theo hướng, tốc độ (±3 mph), độ sâu (±30 cm) và vị trí (±5 cm): không đỡ được <b>34.6% trước Alcaraz so với 44.4% trước toàn giải</b>. Trong vòng 25 cm của một vạch, Alcaraz đỡ lại được <b>40.0%</b> so với 20.3% của toàn giải — gần gấp đôi; lợi thế phần lớn biến mất ngoài 75 cm (24.0% so với 21.9%). Tại chung kết ATP Finals 2026, tỷ lệ không đỡ được của Zverev giảm từ 57% ở các vòng sớm xuống <b>26%</b> trước Alcaraz. Được báo cáo bởi Tennis Tonic và Last Word on Sports (Nov 2026); bộ dữ liệu Infosys sơ cấp không công khai.</p></div>
+      <div class="card"><span class="tag">Theo dõi · báo cáo thứ cấp</span><h3>Chuyển đổi giao bóng cộng một — bối cảnh, không phải bộ chân</h3><p>Trên sân cứng 2024–2026 (Willis qua Second Serve Aces), các pha đỡ giao bóng ngắn (&gt;5.1 m từ vạch cuối sân) được chuyển đổi ở <b>Alcaraz 50%</b>, Sinner 51%, Zverev 43%, Medvedev 37%; các pha đỡ giao bóng trung bình: Alcaraz 31%, Sinner 31%. Điều này đo lường chuyển đổi chiến thuật sau pha đỡ giao bóng — liên quan tới di chuyển về phía trước và thu hồi vị trí, nhưng nó <b>không phải</b> một chỉ số tốc độ hay bộ chân, và trang này không coi nó là như vậy.</p></div>
+    </div>
+  </section>
+
+  <!-- BRAKING VS SLIDING -->
+  <section class="sec" id="braking">
+    <div class="sec-head"><div class="kicker">Chuẩn mực 4 · Phanh so với trượt</div><h2>Trên sân cứng gối gập để phanh — cú trượt là một công cụ sân đất nện</h2><p>Damm et al. 2013 đặt 8 tay vợt lên các tấm lực với động học 3D, thực hiện các cú nhảy ngang và cú thuận tay đang chạy trên sân đất nện (ma sát thấp) và sân cứng acrylic đệm (ma sát cao). Các mặt sân đòi hỏi các chiến lược đối ngược — và reel bên trên ở trên mặt sân ma sát cao.</p></div>
+    <div class="bench">
+      <div class="card"><div class="big">−5.6°</div><p><b>Độ gập gối tại va chạm, sân đất nện so với sân cứng</b> (± 10.2°) trong cú thuận tay đang chạy — gối <i>ít</i> gập hơn trên sân đất nện. Tại độ gập đỉnh khoảng cách tăng lên <b>−13.1°</b> (± 12.0°).</p></div>
+      <div class="card"><div class="big">0.5–0.7</div><p><b>Hệ số bám của sân đất nện</b>, so với <b>0.8–1.2</b> cho các mặt sân khác (Nigg 2003, qua Clarke et al. 2012). Ma sát đỉnh được sử dụng lớn hơn trên sân đất nện — tay vợt khai thác điều mặt sân cung cấp, khác nhau trên mỗi mặt sân.</p></div>
+      <div class="card"><div class="big">Phanh</div><p><b>Mặc định trên sân cứng.</b> Kết luận của Damm: “Độ gập gối ít hơn tạo điều kiện cho việc trượt trên sân đất nện, trong khi độ gập gối lớn hơn góp phần vào việc phanh trên sân cứng.” Trượt trên sân cứng là khả thi về vật lý, nhưng nghiên cứu về giày (Monnet et al.) cho thấy cùng độ dài trượt cần vận tốc tiếp cận cao hơn — nó tốn kém về cơ học, là một phòng thủ tình huống, không phải mặc định.</p></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Alcaraz trên sân đất nện: trượt-phanh</h3><p>Bản tường thuật của SportsOrca về bộ chân sân đất nện Paris của anh: bàn chân ngoài cắn vào đất, gối gập, hông vẫn dồn lực qua cú trượt, ngực tránh quay hoàn toàn đi — phanh trên chân ngoài, đánh ở tư thế mở, bùng nổ về phía trước mà không cần thiết lập lại hoàn toàn. Nhất quán với cơ học sân đất nện của Damm, nhưng SportsOrca không cung cấp số đo nào.</p></div>
+      <div class="card"><span class="tag opinion">Bất đồng — chưa giải quyết</span><h3>Alcaraz trên sân cứng: được ca ngợi, nhưng trung tâm đến mức nào?</h3><p>Bình luận truyền hình từ Australian Open 2025 khen ngợi một cú lao trượt toàn thân trên sân cứng là “một kỹ năng học được trên sân đất nện.” Phân tích diễn đàn (Talk Tennis, uy tín thấp) lập luận nhấn mạnh ngược lại: đối với Djokovic và Sinner trượt trên sân cứng là nền tảng, trong khi Alcaraz “có thể trượt trên sân cứng lúc này, nhưng nó không phải là một đặc điểm nền tảng của hệ thống của anh.” Không nguồn định lượng nào giải quyết điều này — không tồn tại tần suất hay khoảng cách trượt nào cho Alcaraz trên bất kỳ mặt sân nào.</p></div>
+    </div>
+  </section>
+
+  <!-- AIRBORNE FOREHAND -->
+  <section class="sec" id="airborne">
+    <div class="sec-head"><div class="kicker">Mẫu đặc trưng</div><h2>Cú thuận tay trên không: độ nâng là một kết quả, không phải một kỹ thuật</h2></div>
+    <div class="duo">
+      <div>
+        <div class="card" style="margin-bottom:16px"><span class="tag">Phân tích của nhà phân tích</span><h3>Điều Hugh Clarke thấy tại Queen's (2025)</h3><p>Tóm tắt trận chung kết Queen's (23 Jun 2025): trên sân đất nện và sân cứng, các cú thuận tay rộng của Alcaraz thường ở tư thế mở, nơi “chân phải được đẩy với lực mạnh đến mức họ nhảy lên khi tháo xoắn để tạo mômen góc, đáp xuống cùng bàn chân phải trước.” Trên sân cỏ anh chuyển sang một <b>bước qua</b> cuối cùng — thân trên lặng lẽ hơn, thu hồi vị trí cân bằng tốt hơn. Cùng một tay vợt, đôi chân theo mặt sân.</p></div>
+        <div class="card" style="margin-bottom:16px"><span class="tag opinion">Ý kiến chuyên gia · một đoạn clip</span><h3>“Chưa từng xảy ra trước đây” của Mouratoglou</h3><p>Patrick Mouratoglou quan sát rằng Alcaraz bắt đầu một mẫu cú thuận tay “thực sự trên chân sau, trọng lượng cơ thể nghiêng về phía sau,” nhưng vẫn chuyển về phía trước để kết thúc bên trong vạch cuối sân, nơi “99.9% tay vợt sẽ kết thúc khi di chuyển lùi.” Ấn tượng — nhưng đó là ý kiến chuyên gia trên một đoạn clip duy nhất, không phải cơ sinh học, và được gắn nhãn như vậy tại đây.</p></div>
+        <div class="card"><span class="tag peer">Cơ chế chung</span><h3>Vì sao tay vợt rời mặt đất</h3><p>John Yandell và Eli Ellenbecker (qua Douglas Robson, dùng các ví dụ Nadal/Murray — <b>không phải Alcaraz</b>): độ nâng “không hẳn là một cú nhảy mà là sự cộng dồn của các lực thân dưới và thân trên”; độ xoay đưa tay vợt lên không, họ đáp xuống cùng chân và đẩy vào bước nhảy tách chân tiếp theo. Kovacs/iTPA gọi mẫu này là “Forward Hit &amp; Hop”: cơ thể di chuyển về phía trước qua không trung vì sức mạnh tạo ra, chân sau đá lên phía sau. Dùng điều này để giải thích thời gian trên không của Alcaraz — không phải như các số đo của nó.</p></div>
+      </div>
+      <figure style="margin:0"><img src="../media/alcaraz-footwork-research/frame-airborne.jpg" alt="Khung hình từ reel cho thấy Alcaraz hoàn toàn trên không trong một cú thuận tay tại ATP Finals, cả hai bàn chân rời sân"/><figcaption class="figcap">Khung hình từ reel đã tải xuống: cả hai bàn chân rời sân giữa cú thuận tay — mẫu trên không mà các nhà phân tích mô tả. Một khung hình trong một đoạn nổi bật đã dựng; thời gian trên không và chiều cao nhảy đã không và không thể đo được từ đoạn clip này.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- DRILLS -->
+  <section class="sec" id="drills">
+    <div class="sec-head"><div class="kicker">Điểm rút ra cho tay vợt câu lạc bộ · 3.0–5.0 NTRP</div><h2>Tập vòng lặp, không phải thang</h2><p>Các nguồn huấn luyện uy tín hội tụ về việc tập toàn bộ chu trình — bước nhảy tách chân → bước đầu tiên → điều chỉnh → đánh → thu hồi vị trí → bước nhảy tách chân — thay vì tốc độ thang cô lập. Liều lượng như được công bố bởi mỗi nguồn. Ghi chú bằng chứng trung thực: các thử nghiệm ngẫu nhiên có đối chứng về bộ chân rất ít và nhỏ (nghiên cứu phòng thí nghiệm của Uzu n=10; Bragg n=10), và <b>không nguồn nào xác thực một chương trình bài tập cụ thể cho các tay vợt 3.0–5.0 với các kết quả có đối chứng</b> — hãy coi các bài này là khuyến nghị luyện tập được đối chiếu với các chuẩn mực bên trên, không phải các can thiệp đã chứng minh.</p></div>
+    <div class="drill-layout">
+      <div class="drill-nav" role="tablist" aria-label="Các nhóm bài tập">
+        <button class="drill-btn" role="tab" data-drill="0" aria-selected="true">Căn thời điểm bước nhảy tách chân<small>Đáp xuống theo từ “hit”</small></button>
+        <button class="drill-btn" role="tab" data-drill="1" aria-selected="false">Bước đầu tiên<small>Kiểm tra trọng lực so với jab — giữ người thắng của bạn</small></button>
+        <button class="drill-btn" role="tab" data-drill="2" aria-selected="false">Xê dịch, bước chéo &amp; điều chỉnh<small>Khoảng cách chọn mẫu di chuyển</small></button>
+        <button class="drill-btn" role="tab" data-drill="3" aria-selected="false">Thu hồi vị trí &amp; khối lượng đổi hướng<small>Đánh, bước chéo trở về, nhảy tách chân lại</small></button>
+      </div>
+      <div class="drill-panel" id="drillPanel" role="tabpanel"></div>
+    </div>
+    <div class="card" style="margin-top:16px"><h3>Các rào chắn liều lượng (trên các nguồn)</h3><ul><li>Khởi động trước; giữ các nỗ lực dưới ~8–10 s — các điểm trung bình ~6 s, với làm việc-so với-nghỉ 1:2 tới 1:5.</li><li>Dừng lượt khi chất lượng thăng bằng hoặc thu hồi vị trí suy giảm — các lượt cẩu thả tập luyện đôi chân cẩu thả.</li><li>Bước nhảy tách chân trên <b>mọi</b> trái bóng: cuối sân, đỡ giao bóng và chơi lưới đều như nhau.</li><li>Thu hồi vị trí về <b>đường phân giác</b> của các góc khả thi của đối thủ, không phải luôn về dấu giữa sân.</li></ul></div>
+    <h3 style="margin-top:26px">Điều không nên sao chép từ Alcaraz</h3>
+    <ul class="check">
+      <li><b>Đừng tập cú thuận tay trên không như một cú nhảy.</b><span>Các nguồn thống nhất độ nâng là kết quả của lực đẩy chân cộng độ xoay. Nhảy có chủ đích vào trái bóng khiến các tay vợt câu lạc bộ mất ổn định và sức mạnh.</span></li>
+      <li><b>Đừng biến trượt trên sân cứng thành mặc định.</b><span>Damm et al.: sân cứng thưởng cho việc phanh bằng độ gập gối. Trượt có chủ đích trên mặt sân ma sát cao làm tăng nguy cơ kẹt và chấn thương.</span></li>
+      <li><b>Đừng đoán hướng trước điểm chạm bóng.</b><span>Dữ liệu đỉnh cao cho thấy tay vợt chờ đường bay sớm — di chuyển ngang trước điểm chạm bóng chỉ xuất hiện trong 6–13% tình huống, và một bước nhảy tách chân ngang sớm làm tăng lỗi sai hướng (Navia et al.).</span></li>
+    </ul>
+  </section>
+
+  <!-- FRAMES & LIMITS -->
+  <section class="sec" id="frames">
+    <div class="sec-head"><div class="kicker">Đọc tư liệu</div><h2>Điều cần tìm trong các khung hình — và các giới hạn của một reel nổi bật</h2><p>Ba khung hình từ bản trích 1 fps, đối chiếu với các mẫu mà các nguồn huấn luyện mô tả. Đây là các quan sát từ ghi chú khung hình — các vết cắt và góc máy hỗn hợp của reel nghĩa là không điều gì tại đây là một số đo.</p></div>
+    <div class="frame-strip">
+      <figure><img src="../media/alcaraz-footwork-research/frame-split.jpg" alt="Alcaraz nhìn từ phía sau trong tư thế sẵn sàng, trọng lượng trên nửa trước bàn chân với gót nhấc lên, miếng hỗ trợ màu đen ở gối trái"/><figcaption><b>Nhịp nảy sẵn sàng.</b> Trọng lượng trên nửa trước bàn chân, gót nhấc lên, gối mềm — “hoạt động liên tục trên các ngón chân” mà DW Tennis và HoopsKing mô tả. Miếng hỗ trợ màu đen ở gối trái xuất hiện khắp reel.</figcaption></figure>
+      <figure><img src="../media/alcaraz-footwork-research/frame-bounce.jpg" alt="Cận cảnh chặt đôi chân của Alcaraz giữa lúc di chuyển, một bàn chân rời mặt đất, đế giày xanh neon hiện rõ"/><figcaption><b>Nhẹ trên các ụ bàn chân.</b> Các cận cảnh chỉ có đôi chân là cảnh đặc trưng của reel: một bàn chân đã rời mặt đất khi bàn chân còn lại đáp xuống — chu trình bước nhảy tách chân chạy liên tục giữa các cú đánh.</figcaption></figure>
+      <figure><img src="../media/alcaraz-footwork-research/frame-crossover.jpg" alt="Cận cảnh đôi chân của Alcaraz rời mặt đất giữa sải bước trên sân ATP Finals màu xanh"/><figcaption><b>Trên không giữa các bước.</b> Cả hai bàn chân rời sân giữa lúc di chuyển. Trong một đoạn nổi bật đã dựng điều này cho thấy tính bùng nổ mà các huấn luyện viên mô tả — nó không thể cho bạn biết số bước, căn thời điểm hay lực.</figcaption></figure>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Điều các khung hình thực sự cho thấy</h3><ul><li>Nhịp nảy bước nhảy tách chân liên tục trên nửa trước bàn chân giữa các cú đánh</li><li>Đế rộng và thấp khi bị kéo giãn</li><li>Các bước chéo khi thu hồi vị trí</li><li>Một cú thuận tay trên không</li><li>Gót rõ ràng rời mặt đất giữa lúc di chuyển trong nhiều khung hình</li><li>Miếng hỗ trợ/băng gối màu đen ở gối trái trong nhiều khung hình</li></ul></div>
+      <div class="card"><h3>Điều chúng không thể cho thấy</h3><ul><li>Số bước hoặc căn thời điểm — bản dựng cắt giữa các pha bóng và góc máy</li><li>Căn thời điểm bước nhảy tách chân — hầu hết các khung hình không có tham chiếu điểm chạm bóng của đối thủ</li><li>Lực, độ cứng, chiều cao nhảy hay khoảng cách trượt — không tồn tại dữ liệu đo lường trong một đoạn clip truyền hình</li><li>Liệu bất kỳ mẫu nào có điển hình hay không — một đoạn nổi bật 28 giây là một sự lựa chọn, không phải một mẫu</li></ul></div>
+    </div>
+  </section>
+
+  <!-- COULD NOT VERIFY -->
+  <section class="sec" id="unverified">
+    <div class="sec-head"><div class="kicker">Các câu hỏi mở</div><h2>Không thể xác minh</h2><p>Đã tìm kiếm và không tìm thấy, hoặc chỉ tìm thấy ở dạng không có nguồn. Các mục này vẫn mở — không điều gì trên trang này phụ thuộc vào chúng.</p></div>
+    <div class="openq"><ul style="margin:0;padding-left:18px">
+      <li><b>Bất kỳ cơ sinh học riêng nào của Alcaraz:</b> căn thời điểm hoặc chiều cao bước nhảy tách chân, độ cứng của chân, lực phản ứng mặt đất, tần suất loại bước đầu tiên, số đếm bước điều chỉnh, tần suất bước thu hồi vị trí, chiều cao trên không hoặc thời gian trên không, khoảng cách/tần suất/vận tốc trượt trên bất kỳ mặt sân nào. Không tìm thấy nguồn nào — các mục về Alcaraz của trang này là quan sát huấn luyện định tính.</li>
+      <li><b>Tốc độ tối đa, gia tốc hoặc số lần đổi hướng của Alcaraz</b> từ ATP, Infosys, Hawk-Eye, Wimbledon hoặc US Open. Chỉ các số liệu tổng hợp khoảng cách và các kết quả đỡ giao bóng / giao bóng cộng một được công bố.</li>
+      <li><b>“Bao phủ nhiều hơn 1.5 m mỗi điểm so với trung bình giải đấu; phản ứng 0.38 s, nhanh hơn 92% của ATP”</b> (LetsPlayTennis UK) — không có trích dẫn sơ cấp, bộ dữ liệu hay ngày; không thể xác thực, và tuyên bố về phản ứng mâu thuẫn với dữ liệu đã qua bình duyệt.</li>
+      <li><b>“Phản ứng 430–470 ms, giảm 40% khi căn thời điểm hoàn hảo”</b> (reel mạng xã hội của Fabian Donsbach) — không nghiên cứu được trích dẫn nào có thể xác minh. Các con số này đo các sự kiện khác (hoặc không sự kiện nào) so với khởi đầu di chuyển ngang 177 ms của Navia; không con số nào được đo trên Alcaraz, nên chúng không bao giờ được vẽ biểu đồ cùng nhau.</li>
+      <li><b>Tốc độ tối đa “45 km/h”</b> (đồ họa nổi bật Facebook) — chỉ mạng xã hội, không phương pháp; không hợp lý so với phân bố vận tốc của Pereira (0.3% thời gian trận đấu ở 18–24 km/h) và kích thước sân.</li>
+      <li><b>Bộ dữ liệu Infosys Court Vision sơ cấp</b> đằng sau các con số đỡ giao bóng và giao bóng cộng một của Willis — báo cáo thứ cấp nhất quán, nhưng dữ liệu thô và các phương pháp ngoài các tiêu chí đối sánh không truy cập công khai được.</li>
+      <li><b>Các khoảng cách chung kết Wimbledon 2025 từ một bảng sơ cấp của Wimbledon</b> — dựa vào báo cáo thứ cấp của dữ liệu chính thức. Các con số US Open đã được xác minh trên các trang IBM SlamTracker sơ cấp.</li>
+      <li><b>Hiệu quả bài tập cho 3.0–5.0 NTRP cụ thể</b> — không tìm thấy thử nghiệm ngẫu nhiên có đối chứng nào; các bài tập là đồng thuận chuyên gia cộng các nghiên cứu phòng thí nghiệm nhỏ trong các mẫu đại học/câu lạc bộ.</li>
+    </ul></div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="sec" id="sources">
+    <div class="sec-head"><div class="kicker">Nguồn</div><h2>Mọi thứ được trích dẫn, kèm liên kết</h2><p>Nghiên cứu đọc ngày 27 Nov 2026. Các bài báo đã qua bình duyệt trước, rồi phân tích huấn luyện Alcaraz, dữ liệu theo dõi, và các nguồn chuẩn mực/bài tập.</p></div>
+    <h3 style="margin-top:18px">Sơ cấp / đã qua bình duyệt</h3>
+    <ul class="sources">
+      <li>Mecheri et al. 2019, J Sports Sci — <a href="https://pure.port.ac.uk/ws/portalfiles/portal/13666713/Mecheri_et_al._Accepted.pdf" target="_blank" rel="noopener">pure.port.ac.uk (PDF)</a></li>
+      <li>Navia et al. 2022, J Sports Sci — <a href="https://pure.port.ac.uk/ws/portalfiles/portal/42805036/Navia_et_al._2021.pdf" target="_blank" rel="noopener">pure.port.ac.uk (PDF)</a></li>
+      <li>Filipcic et al. 2017, J Hum Kinet — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5304278/" target="_blank" rel="noopener">PMC5304278</a></li>
+      <li>Damm et al. 2013, Sports Biomechanics — <a href="https://pubmed.ncbi.nlm.nih.gov/24466651/" target="_blank" rel="noopener">PubMed 24466651</a></li>
+      <li>Giles, Peeling &amp; Reid 2024, J Strength Cond Res — <a href="https://pubmed.ncbi.nlm.nih.gov/38320234/" target="_blank" rel="noopener">PubMed 38320234</a></li>
+      <li>Pereira et al. 2016, J Sports Sci — <a href="https://www.researchgate.net/publication/295546097_Analysis_of_the_distances_covered_and_technical_actions_performed_by_professional_tennis_players_during_official_matches" target="_blank" rel="noopener">ResearchGate</a></li>
+      <li>Kovacs / iTPA Movement &amp; Footwork Language — <a href="https://tenniskb.github.io/../media/alcaraz-footwork-research/pdfs/kovacs-itpa-movement-and-footwork-language.pdf" target="_blank" rel="noopener">tenniskb.github.io (PDF)</a></li>
+    </ul>
+    <h3 style="margin-top:18px">Huấn luyện / phân tích Alcaraz</h3>
+    <ul class="sources">
+      <li>DW Tennis — các bài học bộ chân từ Alcaraz, Federer &amp; Sinner — <a href="https://www.dwtennis.sg/post/improving-tennis-footwork-lessons-from-alcaraz-federer-and-sinner" target="_blank" rel="noopener">dwtennis.sg</a></li>
+      <li>Tennis Whisperer — khoa học đằng sau việc biến phòng thủ thành tấn công — <a href="https://www.tenniswhisperer.com/2025/06/30/alcaraz-the-science-behind-turning-defense-into-attack/" target="_blank" rel="noopener">tenniswhisperer.com</a></li>
+      <li>Essential Tennis — cách di chuyển như các tay vợt chuyên nghiệp (Djokovic, Alcaraz) — <a href="https://www.essentialtennis.com/how-to-move-like-the-pros-djokovic-alcaraz/" target="_blank" rel="noopener">essentialtennis.com</a></li>
+      <li>Hugh Clarke — Alcaraz vs Lehecka, tóm tắt chung kết Queen's — <a href="https://hughclarke.substack.com/p/alcaraz-vs-lehecka-queens-final-recap" target="_blank" rel="noopener">hughclarke.substack.com</a></li>
+      <li>HoopsKing — di chuyển nhanh hơn như Carlos Alcaraz — <a href="https://hoopsking.com/blogs/default-blog/how-to-move-faster-on-the-tennis-court-like-carlos-alcaraz" target="_blank" rel="noopener">hoopsking.com</a></li>
+      <li>SportsOrca — bộ chân sân đất nện Paris của Alcaraz — <a href="https://sportsorca.com/tennis/alcaraz-parisian-clay-footwork/" target="_blank" rel="noopener">sportsorca.com</a></li>
+      <li>Mouratoglou qua The Tennis Gazette — cú thuận tay chưa ai từng làm trước đây — <a href="https://www.thetennisgazette.com/news/what-carlos-alcaraz-does-on-his-forehand-which-is-being-said-to-have-never-happened-in-tennis-before/" target="_blank" rel="noopener">thetennisgazette.com</a></li>
+      <li>Robson — cú đánh cuối sân trên không (cơ chế chung) — <a href="https://www.douglasrobson.com/new-blog/2015/4/26/airborne" target="_blank" rel="noopener">douglasrobson.com</a></li>
+    </ul>
+    <h3 style="margin-top:18px">Dữ liệu theo dõi</h3>
+    <ul class="sources">
+      <li>US Open IBM SlamTracker — Alcaraz vs Paul (match 1408) — <a href="https://www.usopen.org/en_US/scores/stats/1408.html" target="_blank" rel="noopener">usopen.org</a></li>
+      <li>US Open IBM SlamTracker — Alcaraz vs Safiullin (match 1164) — <a href="https://www.usopen.org/en_US/scores/stats/1164.html" target="_blank" rel="noopener">usopen.org</a></li>
+      <li>UIS Journal — phân tích kỹ thuật chung kết Wimbledon 2025 — <a href="https://uisjournal.com/sinner-is-the-first-italian-tennis-player-in-history-to-win-wimbledon-the-technical-analysis-of-the-final/" target="_blank" rel="noopener">uisjournal.com</a></li>
+      <li>Tennis Tonic — Alcaraz vô hiệu hóa cú giao bóng của Zverev (Willis / Infosys) — <a href="https://tennistonic.com/tennis-news/1083847/stats-carlos-alcaraz-neutralizes-alexander-zverevs-biggest-weapon-data-shows/" target="_blank" rel="noopener">tennistonic.com</a></li>
+      <li>Last Word on Sports — cách Alcaraz vô hiệu hóa Zverev — <a href="https://lastwordonsports.com/tennis/2026/11/23/alcaraz-neutralised-zverev/?referrer=hitc.com_in_the_news" target="_blank" rel="noopener">lastwordonsports.com</a></li>
+      <li>Second Serve Aces — phân tích chiến thuật giao bóng cộng một — <a href="https://secondserveaces.com/articles/alexander-zverev-carlos-alcaraz-serve-plus-one-tactical-analysis" target="_blank" rel="noopener">secondserveaces.com</a></li>
+      <li>Reel nguồn — Tennis Channel, Facebook — <a href="https://www.facebook.com/reel/1087874634298510" target="_blank" rel="noopener">facebook.com/reel/1087874634298510</a></li>
+    </ul>
+    <h3 style="margin-top:18px">Chuẩn mực &amp; bài tập (thứ cấp)</h3>
+    <ul class="sources">
+      <li>MyTennis — bước đầu tiên (tóm tắt Bragg &amp; Andriacchi) — <a href="https://mytennis.uk/tactics/footwork/first-step/" target="_blank" rel="noopener">mytennis.uk</a></li>
+      <li>Dominating Tennis — bước đầu tiên (tóm tắt Vuong et al.) — <a href="https://www.dominatingtennis.com/learn/first-step" target="_blank" rel="noopener">dominatingtennis.com</a></li>
+      <li>SimpliFaster — sự nhanh nhẹn &amp; đổi hướng (tóm tắt Pereira) — <a href="https://simplifaster.com/articles/agility-change-of-direction/" target="_blank" rel="noopener">simplifaster.com</a></li>
+      <li>LetsPlayTennis — kiến thức cơ bản về bộ chân: bước nhảy tách chân &amp; thu hồi vị trí — <a href="https://www.letsplaytennis.com/blog/tennis-footwork-basics-split-step-recovery?language=en" target="_blank" rel="noopener">letsplaytennis.com</a></li>
+      <li>Play-Rally — các mẫu di chuyển bộ chân quần vợt — <a href="https://www.play-rally.com/blog/tennis-footwork-movement-patterns/" target="_blank" rel="noopener">play-rally.com</a></li>
+      <li>LetsPlayTennis UK — tốc độ &amp; dự đoán của Alcaraz <i>(chứa các tuyên bố được gắn cờ là chưa xác minh trên trang này)</i> — <a href="https://www.letsplaytennis.co.uk/speed-movement-anticipation-alcaraz-and-the-art-of-court-positioning" target="_blank" rel="noopener">letsplaytennis.co.uk</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0">Tennis Knowledgebase · Chuỗi Nghiên cứu Bộ chân — bạn đồng hành với trang Nghiên cứu Bộ chân của Musetti. Nguồn đọc ngày 27 November 2026. Các chuẩn mực là dữ liệu đỉnh cao chung; không tồn tại số đo cơ sinh học riêng nào của Alcaraz trong các nguồn đã công bố tìm được — xem <a href="#unverified">Không thể xác minh</a>. Reel: <a href="https://www.facebook.com/reel/1087874634298510" target="_blank" rel="noopener">Tennis Channel trên Facebook</a>.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  /* ---- Footwork loop ---- */
+  var phases = [
+    { t:"1 · Bước nhảy tách chân — nâng lên, đọc, đáp xuống đã dồn lực",
+      ev:"Quan sát trong reel · Đồng thuận huấn luyện", evc:"obs",
+      body:"<p><b>Trong reel:</b> một nhịp nảy nhẹ, liên tục trên nửa trước bàn chân giữa các cú đánh, gót rời mặt đất — hiện rõ trong mọi chuỗi cận cảnh.</p><p><b>Các nguồn nói gì:</b> DW Tennis cho rằng Alcaraz khởi đầu bước nhảy tách chân đúng khi trái bóng rời cây vợt của đối thủ. Phiên bản ba bước của Essential Tennis: nâng lên <i>trước</i> điểm chạm bóng, đọc hướng trong không trung, xoay trục bàn chân ngoài khi đáp xuống. Các tay vợt đỉnh cao đã đo đáp xuống 131–160 ms <i>sau</i> điểm chạm bóng (Navia, Mecheri) — bước nhảy mua thông tin, không chỉ sự sẵn sàng.</p>",
+      cue:"Khẩu hiệu: “Nâng–đọc–chảy.” Hãy ở trên không khi họ đánh; đáp xuống trên nửa trước bàn chân, rộng và thấp; di chuyển từ điểm đáp xuống, không bao giờ từ trạng thái đứng yên." },
+    { t:"2 · Bước đầu tiên — bùng nổ từ bàn chân ngoài",
+      ev:"Đồng thuận huấn luyện · Loại bước chưa xác định", evc:"warn",
+      body:"<p><b>Trong reel:</b> các cận cảnh cho thấy một cú đẩy đầu tiên dữ dội ra khỏi bước nhảy tách chân — quan sát được, nhưng một đoạn clip đã dựng không thể cho bạn biết đó là loại bước nào.</p><p><b>Các nguồn nói gì:</b> HoopsKing và DW Tennis thống nhất về hình ảnh — hông hạ xuống, đẩy mạnh từ bàn chân ngoài, và nó “trông như anh phản ứng sớm hơn nửa giây.” Không nguồn nào gắn nhãn bước đầu tiên của anh là trọng lực, xoay trục hay jab, và tài liệu phòng thí nghiệm bị chia theo nhiệm vụ (Bragg so với Vuong, Chuẩn mực 2). Tuyên bố một loại bước cho Alcaraz sẽ là bịa đặt.</p>",
+      cue:"Khẩu hiệu: hạ hông và đẩy từ bàn chân ngoài. Trên các trái bóng rộng, đừng với bằng bàn chân gần trước — đó là jab, lựa chọn chậm nhất trong bài kiểm tra phản ứng." },
+    { t:"3 · Di chuyển — xê dịch ngắn, bước chéo rộng",
+      ev:"Quan sát trong reel · Đồng thuận huấn luyện", evc:"obs",
+      body:"<p><b>Trong reel:</b> các bước chéo xuất hiện khi thu hồi vị trí và trong các khung hình phòng thủ rộng; đế vẫn rộng và thấp khi anh bị kéo giãn.</p><p><b>Các nguồn nói gì:</b> Tuyên bố chính về Alcaraz của Tennis Whisperer: trong phòng thủ ở góc trái sau anh bước chân ngoài qua đường thân người thay vì “đi ngang như cua” — tới bóng nhanh hơn, giữ được độ xoay, giữ thăng bằng để tấn công sau một cú cắt thấp. Học viện Equelite của Ferrero được cho là đã tập quá mức bước chéo đầu tiên từ bước nhảy tách chân vì các tay vợt trẻ xê dịch quá nhiều trên các trái bóng rộng.</p>",
+      cue:"Khẩu hiệu: 1–3 bước = xê dịch, giữ hướng mặt về lưới. 4+ bước hoặc một trái bóng rộng = xoay hông và bước chéo qua." },
+    { t:"4 · Các bước điều chỉnh — các mét cuối là các bước nhỏ",
+      ev:"Đồng thuận huấn luyện · Không có số đếm nào được công bố", evc:"warn",
+      body:"<p><b>Trong reel:</b> các bước nhỏ nhanh trước điểm chạm bóng trong các chuỗi cận cảnh — quan sát như một mẫu, không đếm (bản dựng ngăn việc đếm).</p><p><b>Các nguồn nói gì:</b> DW Tennis: “các bước điều chỉnh nhanh… các bước nhỏ chính xác bảo đảm anh luôn ở vị trí hoàn hảo.” SportsOrca mô tả “một điều chỉnh nhỏ, một bước ngập ngừng nửa inch trước điểm chạm bóng” cho mặt vợt thêm thời gian. Không nguồn nào công bố số đếm bước điều chỉnh cho Alcaraz.</p>",
+      cue:"Khẩu hiệu: tới sớm có chủ đích, rồi dành các bước cuối cho các điều chỉnh nhỏ. Không bao giờ thực hiện bước cuối của bạn như một cú lao." },
+    { t:"5 · Chạm bóng — tư thế mở, bàn chân ngoài dồn lực, đôi khi trên không",
+      ev:"Quan sát trong reel · Phân tích của nhà phân tích", evc:"obs",
+      body:"<p><b>Trong reel:</b> một khung hình bắt được anh hoàn toàn trên không trong một cú thuận tay; các khung hình khác cho thấy đế tư thế mở rộng trên các trái bóng bị kéo giãn.</p><p><b>Các nguồn nói gì:</b> Hugh Clarke: trên sân đất nện và sân cứng, chân phải đẩy mạnh đến mức anh nhảy lên khi tháo xoắn, đáp xuống cùng bàn chân phải; trên sân cỏ, thay vào đó là biến thể bước qua. Cơ chế chung (Yandell/Ellenbecker): độ nâng là sự cộng dồn của lực đẩy chân và độ xoay — một kết quả của lực, không phải một cú nhảy được chọn.</p>",
+      cue:"Khẩu hiệu: dồn lực vào bàn chân ngoài, đẩy lên và xoay. Nếu bạn rời mặt đất, hãy để nó xảy ra — không bao giờ nhảy vào trái bóng." },
+    { t:"6 · Thu hồi vị trí — bước chéo trở về đường phân giác, thẳng vào bước nhảy tách chân tiếp theo",
+      ev:"Quan sát trong reel · Đồng thuận huấn luyện", evc:"obs",
+      body:"<p><b>Trong reel:</b> các bước chéo đưa anh trở về phía giữa sau các trái bóng rộng; nhịp nảy không bao giờ tắt giữa các cú đánh.</p><p><b>Các nguồn nói gì:</b> DW Tennis: các bước chéo đưa anh “trở lại vị trí nhanh chóng.” SportsOrca (sân đất nện): anh “đánh, rồi bật trở về phía giữa thay vì nhìn trái bóng.” Essential Tennis: thu hồi vị trí liên tục với bước nhảy tách chân tiếp theo — không có dừng, đặt, quyết định. Phân loại của Kovacs (bước mogul, thu hồi vị trí bước chéo trước/sau) đặt tên các lựa chọn; chỉ “thu hồi vị trí bằng bước chéo” có nguồn cho Alcaraz.</p>",
+      cue:"Khẩu hiệu: đánh, bước chéo trở về phía đường phân giác của các góc của họ, và nảy lại trước khi cú vung sau của họ kết thúc." }
+  ];
+  var detail = document.getElementById("cycleDetail");
+  var cycBtns = Array.prototype.slice.call(document.querySelectorAll(".cyc-btn"));
+  function showPhase(i){
+    var p = phases[i];
+    detail.innerHTML = "<span class=\"evtag " + p.evc + "\">" + p.ev + "</span><h3>" + p.t + "</h3>" + p.body + "<div class=\"cue\"><b>Học theo điều này:</b> " + p.cue + "</div>";
+    cycBtns.forEach(function(b, j){ b.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+  }
+  cycBtns.forEach(function(b, i){ b.addEventListener("click", function(){ showPhase(i); }); });
+  showPhase(0);
+
+  /* ---- Distance tool ---- */
+  var range = document.getElementById("distRange"), dval = document.getElementById("distVal"),
+      tTitle = document.getElementById("toolTitle"), tText = document.getElementById("toolText");
+  function showDist(){
+    var n = parseInt(range.value, 10);
+    dval.textContent = n + " bước";
+    if (n <= 3) {
+      tTitle.textContent = "Xê dịch — giữ hướng mặt về lưới";
+      tText.textContent = "Khoảng cách ngắn: xê dịch ngang với ngực hướng lưới, bàn chân không bao giờ bắt chéo hay chạm nhau. Bạn giữ thăng bằng và sẵn sàng đổi hướng, và bạn vẫn có thể đánh khi đang di chuyển. Kết thúc bằng các bước điều chỉnh nhỏ và dồn lực vào bàn chân ngoài khi tới nơi.";
+    } else {
+      tTitle.textContent = "Bước chéo — xoay hông và đi";
+      tText.textContent = "Trái bóng rộng: xoay hông và bước chân ngoài qua đường thân người — mẫu Alcaraz dùng trong phòng thủ ở góc trái sau thay vì “đi ngang như cua.” Nó bao phủ mặt đất nhanh hơn và giữ độ xoay của bạn cho cú đánh. Với " + n + " bước di chuyển, chuyển trở lại xê dịch / các bước điều chỉnh cho 2–3 bước cuối trước điểm chạm bóng, và dồn lực vào bàn chân ngoài khi tới nơi.";
+    }
+  }
+  range.addEventListener("input", showDist);
+  showDist();
+
+  /* ---- Drills ---- */
+  var drills = [
+    { h:"Căn thời điểm bước nhảy tách chân — đáp xuống theo từ “hit”",
+      items:[
+        "<b>Nói “hit” tại điểm chạm bóng (LetsPlayTennis).</b> Hô “hit” vào khoảnh khắc đồng đội luyện tập của bạn đánh trái bóng và đáp bước nhảy tách chân của bạn theo từ đó. Bắt đầu bước nhảy theo cú vung về phía trước của họ; đáp xuống tại hoặc ngay sau điểm chạm bóng — khớp với mẫu đỉnh cao đã đo, không phải trước đó.",
+        "<b>Chu trình bóng.</b> Từ dấu giữa sân: bước nhảy tách chân → cú thuận tay bóng → thu hồi vị trí → bước nhảy tách chân → cú trái tay bóng, liên tục. <b>3 × 30 s</b>. Bước nhảy tách chân xảy ra ở mọi lượt, gồm cả các lượt dễ.",
+        "<b>Phản ứng bước nhảy tách chân (HoopsKing).</b> Đồng đội chỉ sang trái hoặc phải khi bạn đáp bước nhảy tách chân; bứt tốc 4 bước theo hướng đó. Di chuyển theo tín hiệu, không phải trước đó. <b>2–3 buổi mỗi tuần</b>, ngắn và sắc, với nghỉ đầy đủ giữa các nỗ lực.",
+        "<b>Điểm chỉ-và-đi (Dominating Tennis).</b> 10 pha bóng hỗn hợp (5 mỗi bên, không báo trước). Đếm các lần tới nơi cân bằng có chỗ để vung cộng một lần thu hồi vị trí có kiểm soát; mục tiêu <b>9/10</b>. Quay phim từ phía sau. <span class='hc'>Điểm được tạo ra — một mục tiêu luyện tập, không phải bài kiểm tra tốc độ đã xác thực</span>"
+      ],
+      err:"<b>Lỗi thường gặp:</b> đáp xuống bằng cả bàn chân hoặc trước điểm chạm bóng của người cho bóng — bạn đã nhảy tách chân quá sớm và từ bỏ thông tin mà bước nhảy tồn tại để mua. Nếu bạn có thể đoán hướng một cách thoải mái, bạn đang đáp xuống quá sớm." },
+    { h:"Bước đầu tiên — kiểm tra cả hai, giữ người thắng của bạn",
+      items:[
+        "<b>Đóng băng sau một bước (MyTennis).</b> Đồng đội chỉ sang trái hoặc phải; thực hiện đúng một bước và đóng băng. Kiểm tra trung thực: trọng lượng của bạn có thực sự di chuyển về phía mục tiêu, hay bạn chỉ với một bàn chân ra? Lặp lại với bước trọng lực/thả rơi — bàn chân dẫn kéo vào, hông xoay, trọng lượng rơi về phía trái bóng.",
+        "<b>Jab so với trọng lực, có tính điểm (MyTennis / giao thức Bragg).</b> 10 pha bóng rộng bước jab, 10 bước trọng lực. Đếm số lần tới được + các pha đỡ có kiểm soát cho mỗi loại. Giữ loại điểm cao hơn làm bước bóng rộng của bạn — cùng bài kiểm tra đã tạo ra trọng lực 52% so với jab 34% trong nghiên cứu Stanford. Bắt đầu ở nửa tốc độ.",
+        "<b>Bước đầu tiên có kháng lực (HoopsKing).</b> Dây kháng lực quanh đùi; bùng nổ 3 bước mạnh sang ngang, giữ thấp. <b>6 lượt mỗi hướng</b>. Thêm các pha xê dịch ngang bằng dây kháng lực, 5 bước mỗi hướng, hông hạ xuống suốt quá trình."
+      ],
+      err:"<b>Lỗi thường gặp:</b> coi một nghiên cứu như giáo điều. Lợi thế trọng lực của Bragg đến từ việc với tới bóng rộng phản ứng với các tay vợt được huấn luyện trước; lợi thế jab của Vuong đến từ các pha bứt tốc có kế hoạch. Bài kiểm tra có tính điểm của bạn trên chính đôi chân của bạn xếp trên cả hai." },
+    { h:"Xê dịch, bước chéo &amp; điều chỉnh — khoảng cách chọn mẫu di chuyển",
+      items:[
+        "<b>Đưa đón cọc tập (LetsPlayTennis).</b> Hai cọc tập cách vài bước mỗi bên của tâm sân: xê dịch ra, chạm, xê dịch trở về, bước nhảy tách chân, đi hướng còn lại. <b>3 × 20–30 s</b>.",
+        "<b>Xê dịch cọc tập (Play-Rally).</b> 4 cọc tập cách nhau 6 ft; xê dịch dọc theo chúng chạm mỗi cọc bằng tay ngoài. <b>8 lượt, nghỉ 15 s</b>. Bàn chân không bao giờ khép lại; giữ thấp suốt quãng đường.",
+        "<b>Quy tắc, được tập luyện.</b> Xê dịch cho 1–3 bước hướng mặt về lưới; bước chéo cho 4+ bước và các trái bóng rộng; xê dịch / điều chỉnh cho 2–3 bước cuối; dồn lực vào bàn chân ngoài khi tới nơi (Play-Rally, LetsPlayTennis).",
+        "<b>Cho bóng-và-thu hồi vị trí.</b> Đồng đội luân phiên cho bóng cú thuận tay và cú trái tay. Bỏ qua chất lượng cú đánh của bạn — chỉ tính điểm hai điều: bước nhảy tách chân theo pha cho bóng, và thu hồi vị trí về phía đường phân giác trước pha cho bóng tiếp theo."
+      ],
+      err:"<b>Lỗi thường gặp:</b> “đi ngang như cua” tới các trái bóng rộng — xê dịch ngang với ngực hướng lưới, chính thói quen mà Tennis Whisperer đối chiếu với bước chéo của Alcaraz. Rộng nghĩa là hông xoay và chân bắt chéo." },
+    { h:"Thu hồi vị trí &amp; khối lượng đổi hướng",
+      items:[
+        "<b>Bài tập nhện.</b> Bứt tốc từ tâm sân tới mỗi vạch và góc rồi trở về tâm sân (LetsPlayTennis: bấm giờ hàng tuần). Phiên bản Play-Rally: 5 trái bóng đặt quanh sân, lấy mỗi trái về tâm sân, <b>nghỉ 60 s, × 3</b>. <span class='hc'>“Các tay vợt chuyên nghiệp kết thúc dưới 30 s” là một tuyên bố không có nguồn — không phải một chuẩn mực</span>",
+        "<b>Đặt chân-và-thu hồi vị trí (HoopsKing).</b> Bứt tốc tới một cọc tập rộng, đặt mạnh trên bàn chân ngoài — phanh bằng gối gập, phong cách sân cứng — rồi xê dịch trở về tâm sân. Cả hai cánh.",
+        "<b>Các cú vung bóng với di chuyển (Play-Rally).</b> Đồng đội hô “cú thuận tay” hoặc “cú trái tay”; di chuyển, đặt vị trí, vung bóng, thu hồi vị trí. <b>30 s bật / 15 s tắt</b>.",
+        "<b>Phản ứng thả bóng.</b> Đồng đội thả một trái bóng tại vạch giao bóng; bứt tốc và bắt nó trước lần nảy thứ hai. Tăng dần khoảng cách bắt đầu. Tập luyện bước đầu tiên thả rơi trọng lực về phía trước.",
+        "<b>Chạm lưới hình số 8 (Play-Rally).</b> Hai cọc tập cách nhau 10 ft trên vạch giao bóng; chạy hình số 8 quanh chúng, chạm điểm giữa lưới mỗi lượt qua. <b>6 hình số 8, nghỉ 30 s, × 3</b> — đổi hướng cong cho các pha trao đổi trên lưới."
+      ],
+      err:"<b>Lỗi thường gặp:</b> nhìn cú đánh của bạn. Vòng lặp đỉnh cao không có khoảng dừng — thu hồi vị trí bắt đầu khi cú vung kết thúc và chảy vào bước nhảy tách chân tiếp theo. Nếu bạn đang đứng yên ngắm một trái bóng đẹp, bài tập đã thất bại rồi." }
+  ];
+  var panel = document.getElementById("drillPanel");
+  var drillBtns = Array.prototype.slice.call(document.querySelectorAll(".drill-btn"));
+  function showDrill(i){
+    var d = drills[i];
+    panel.innerHTML = "<h3>" + d.h + "</h3><ul>" + d.items.map(function(x){ return "<li>" + x + "</li>"; }).join("") + "</ul><div class=\"err\">" + d.err + "</div>";
+    drillBtns.forEach(function(b, j){ b.setAttribute("aria-selected", j === i ? "true" : "false"); });
+  }
+  drillBtns.forEach(function(b, i){ b.addEventListener("click", function(){ showDrill(i); }); });
+  showDrill(0);
+})();
+</script>
+
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Điều hướng nghiên cứu">
+      <a href="index-vi.html">← Mục lục nghiên cứu</a>
+      <a href="index-vi.html">Tất cả nghiên cứu</a>
+      <a href="alcaraz-forehand-research-vi.html">Nghiên cứu cú thuận tay của Alcaraz →</a>
+    </nav>
+
+    <footer class="tu-footer">
+      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Unified Library · Tennis Future Lab · <a href="index-vi.html">Mục lục nghiên cứu</a></div>
+    </footer>
+  </div>
+</body>
+</html>
