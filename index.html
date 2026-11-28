@@ -43,35 +43,149 @@
       </div>
     </header>
 
-    <section>
+    <section id="tennis-research">
       <div class="section-head">
         <div>
-          <div class="eyebrow">Featured research</div>
-          <h2>Long-form biomechanics &amp; pressure studies</h2>
+          <div class="eyebrow">Tennis research</div>
+          <h2>Biomechanics, Internal Arts &amp; Coaching Studies</h2>
         </div>
-        <p>Peer-reviewed coaching synthesis</p>
+        <p>Full research collection &amp; extracted diagrams</p>
       </div>
-      <div class="grid">
-        <article class="card">
-          <span class="tag">Research Article</span>
+
+      <div class="filter-bar" id="research-filters" role="group" aria-label="Filter research">
+        <button class="filter-btn active" type="button" data-filter="all">All Research (21)</button>
+        <button class="filter-btn" type="button" data-filter="biomechanics">Biomechanics &amp; Motor Control (12)</button>
+        <button class="filter-btn" type="button" data-filter="psychology">Psychology &amp; Internal Arts (4)</button>
+        <button class="filter-btn" type="button" data-filter="training">Training &amp; Coaching (2)</button>
+        <button class="filter-btn" type="button" data-filter="ops">Operations &amp; API (3)</button>
+      </div>
+
+      <div class="grid" id="research-grid">
+        <article class="card" data-category="biomechanics">
+          <span class="tag">Featured Research</span>
           <h2><a href="research/taichi-volley.html">The Art of Redirection: Taichi Principles in the Tennis Volley</a></h2>
           <p class="meta">Fang Song · Ting Jin · U/L-shaped frames · Xu Shi footwork · Lu Jin redirection</p>
-          <p class="meta" style="margin-top:8px;">A structural and sensory analysis of the volley as force absorption and direction change.</p>
           <a class="btn" href="research/taichi-volley.html">Read research →</a>
         </article>
-        <article class="card">
+        <article class="card" data-category="biomechanics">
           <span class="tag">Serve Science</span>
           <h2><a href="research/serve-pressure-biomechanics.html">The Serve Under Pressure: What Changes, What Should Stay Stable</a></h2>
           <p class="meta">Toss height · Loading · Acceleration · Contact · Pre-performance routines</p>
-          <p class="meta" style="margin-top:8px;">Phase-by-phase analysis of how match tension alters serve kinematics and how to stabilize rhythm.</p>
           <a class="btn" href="research/serve-pressure-biomechanics.html">Read research →</a>
         </article>
-        <article class="card">
+        <article class="card" data-category="biomechanics">
+          <span class="tag">Serve Mechanics</span>
+          <h2><a href="research/elite-serve-biomechanics.html">Elite Tennis Serve Biomechanics: Trophy Position, Kinetic Chain &amp; Pronation</a></h2>
+          <p class="meta">Trophy position (~80% velocity) · GRF · Long-axis rotation · 5 figures · PDF</p>
+          <a class="btn" href="research/elite-serve-biomechanics.html">Read research →</a>
+        </article>
+        <article class="card" data-category="biomechanics">
+          <span class="tag">Forehand Mechanics</span>
+          <h2><a href="research/forehand-force-engines.html">Forehand Force Engines: The Non-Dominant Arm, Counter-Rotation &amp; Timing</a></h2>
+          <p class="meta">5-task non-dominant arm engine · Coil, frame, sequence, transfer, brake · 3 figures · PDF</p>
+          <a class="btn" href="research/forehand-force-engines.html">Read research →</a>
+        </article>
+        <article class="card" data-category="biomechanics">
+          <span class="tag">One-Handed Backhand</span>
+          <h2><a href="research/one-handed-backhand-elite.html">Elite One-Handed Backhand: Dimitrov, Wawrinka &amp; Federer Compared</a></h2>
+          <p class="meta">CPGs · Sideways chest integrity · 135° extension · 5 figures · PDF</p>
+          <a class="btn" href="research/one-handed-backhand-elite.html">Read research →</a>
+        </article>
+        <article class="card" data-category="biomechanics">
+          <span class="tag">Net Control</span>
+          <h2><a href="research/volley-direction-carving.html">Modern Volley Control: Direction Change, Carving &amp; Underspin Management</a></h2>
+          <p class="meta">Control-system volley model · Thumb-index actuation · Carving · 4 figures · PDF</p>
+          <a class="btn" href="research/volley-direction-carving.html">Read research →</a>
+        </article>
+        <article class="card" data-category="biomechanics">
+          <span class="tag">Footwork &amp; Timing</span>
+          <h2><a href="research/split-step-neurology.html">The Elite Split Step: Biomechanics, SSC &amp; Neurological Timing</a></h2>
+          <p class="meta">0.08s pre-contact window · Stretch-Shortening Cycle · APAs · 5 figures · PDF</p>
+          <a class="btn" href="research/split-step-neurology.html">Read research →</a>
+        </article>
+        <article class="card" data-category="biomechanics">
+          <span class="tag">Stances</span>
+          <h2><a href="research/tennis-stances-biomechanics.html">Biomechanical Analysis of Tennis Stances: Open, Parallel &amp; Closed</a></h2>
+          <p class="meta">Pizza (wide open), Parallel, and V stances · GRF &amp; recovery · 4 figures · PDF</p>
+          <a class="btn" href="research/tennis-stances-biomechanics.html">Read research →</a>
+        </article>
+        <article class="card" data-category="biomechanics">
+          <span class="tag">Motor Control</span>
+          <h2><a href="research/feedforward-feedback-control.html">Feedforward &amp; Feedback Control Systems in Tennis Biomechanics</a></h2>
+          <p class="meta">Predictive feedforward vs. real-time sensorimotor feedback · 4 CNS layers · 4 figures · PDF</p>
+          <a class="btn" href="research/feedforward-feedback-control.html">Read research →</a>
+        </article>
+        <article class="card" data-category="biomechanics">
+          <span class="tag">Physics &amp; Control</span>
+          <h2><a href="research/momentum-control-theory.html">Momentum &amp; Angular Impulse in Tennis: The Dynamic Radius Forehand</a></h2>
+          <p class="meta">Angular momentum (I = mr²) · Double-pendulum whip · DRF · PDF</p>
+          <a class="btn" href="research/momentum-control-theory.html">Read research →</a>
+        </article>
+        <article class="card" data-category="biomechanics">
+          <span class="tag">Movement &amp; Injury</span>
+          <h2><a href="research/tennis-movement-neurology.html">Biomechanics of Tennis Movement: Knee 'Green Zone' &amp; Joint Protection</a></h2>
+          <p class="meta">50–80° knee flexion Green Zone · Hip engagement · Tennis elbow prevention · 2 figures · PDF</p>
+          <a class="btn" href="research/tennis-movement-neurology.html">Read research →</a>
+        </article>
+        <article class="card" data-category="biomechanics">
+          <span class="tag">2026 Synthesis</span>
+          <h2><a href="research/modern-2026-kinetic-chain.html">Modern 2026 Kinetic Chain Research: Discus Analogy &amp; Internal Mechanics</a></h2>
+          <p class="meta">Torque · Dynamic Block · Magnus aerodynamics · Dantian &amp; Mingmen · 4 figures · PDF</p>
+          <a class="btn" href="research/modern-2026-kinetic-chain.html">Read research →</a>
+        </article>
+        <article class="card" data-category="psychology">
           <span class="tag">Match Psychology</span>
           <h2><a href="research/tiebreak-pressure.html">Tie-Break Pressure: Play the Next Point, Not the Score</a></h2>
           <p class="meta">Attention control · Between-point routines · Self-regulation · Pressure training</p>
-          <p class="meta" style="margin-top:8px;">Practical frameworks for maintaining execution clarity during high-consequence points.</p>
           <a class="btn" href="research/tiebreak-pressure.html">Read research →</a>
+        </article>
+        <article class="card" data-category="psychology">
+          <span class="tag">Unified Framework</span>
+          <h2><a href="research/contact-point-architecture.html">Contact Point Architecture: A Neurological Control Perspective</a></h2>
+          <p class="meta">Grip → face angle · Body configuration → space · Five analytical lenses · 5 figures</p>
+          <a class="btn" href="research/contact-point-architecture.html">Read research →</a>
+        </article>
+        <article class="card" data-category="psychology">
+          <span class="tag">Internal Arts</span>
+          <h2><a href="research/wave-generation-control.html">Wave Generation &amp; Neurological Control: Yin-Yang Mechanics in Tennis</a></h2>
+          <p class="meta">Yin compression · Yang release · Standing Wave · Dantian &amp; Mingmen · 3 figures · PDF</p>
+          <a class="btn" href="research/wave-generation-control.html">Read research →</a>
+        </article>
+        <article class="card" data-category="psychology">
+          <span class="tag">Balance &amp; Vision</span>
+          <h2><a href="research/head-position-balance.html">Head Position &amp; The Balance Control System (Head-First Approach)</a></h2>
+          <p class="meta">Vestibulo-Ocular Reflex (VOR) · Horizon reference · Tai Chi crown suspension</p>
+          <a class="btn" href="research/head-position-balance.html">Read research →</a>
+        </article>
+        <article class="card" data-category="training">
+          <span class="tag">Coaching System</span>
+          <h2><a href="research/stroke-analysis-framework.html">Total Stroke Analysis Framework &amp; Control System Training (NTRP 3.5–5.0)</a></h2>
+          <p class="meta">Five-lens stroke diagnosis · Continental serve-chopping model · Control drills · PDF</p>
+          <a class="btn" href="research/stroke-analysis-framework.html">Read research →</a>
+        </article>
+        <article class="card" data-category="training">
+          <span class="tag">Workflow Archive</span>
+          <h2><a href="research/archive/manus-tennis-content-workflow.html">Manus Tennis Content Workflow Notes</a></h2>
+          <p class="meta">Turning biomechanics references into structured posts, carousels, and review-gated content</p>
+          <a class="btn" href="research/archive/manus-tennis-content-workflow.html">Open workflow →</a>
+        </article>
+        <article class="card" data-category="ops">
+          <span class="tag">Facebook API</span>
+          <h2><a href="research/archive/facebook-page-api-reference.html">Facebook Page Graph API Reference</a></h2>
+          <p class="meta">Page objects, public data, permissions, access tokens, and field availability</p>
+          <a class="btn" href="research/archive/facebook-page-api-reference.html">Open reference →</a>
+        </article>
+        <article class="card" data-category="ops">
+          <span class="tag">Facebook API</span>
+          <h2><a href="research/archive/facebook-page-post-api-reference.html">Facebook Page Post Graph API Reference</a></h2>
+          <p class="meta">Post fields, publication status, expiration, source access, and Reels limitations</p>
+          <a class="btn" href="research/archive/facebook-page-post-api-reference.html">Open reference →</a>
+        </article>
+        <article class="card" data-category="ops">
+          <span class="tag">Archive</span>
+          <h2><a href="research/manus-artifacts.html">Manus Artifact Archive</a></h2>
+          <p class="meta">Index of web-readable artifacts ported from the earlier Manus workspace</p>
+          <a class="btn" href="research/manus-artifacts.html">Open archive →</a>
         </article>
       </div>
     </section>
@@ -85,7 +199,7 @@
         <p>Kinetic chain · Pro models · On-court feel cues</p>
       </div>
 
-      <div class="filter-bar" role="group" aria-label="Filter stroke guides">
+      <div class="filter-bar" id="guide-filters" role="group" aria-label="Filter stroke guides">
         <button class="filter-btn active" type="button" data-filter="all">All Guides (8)</button>
         <button class="filter-btn" type="button" data-filter="serve">Serve (2)</button>
         <button class="filter-btn" type="button" data-filter="groundstroke">Groundstrokes (3)</button>
@@ -167,19 +281,26 @@
 
   <script>
     (function () {
-      var buttons = document.querySelectorAll('.filter-btn');
-      var cards = document.querySelectorAll('#guides-grid .card');
-      buttons.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var filter = btn.getAttribute('data-filter');
-          buttons.forEach(function (b) { b.classList.remove('active'); });
-          btn.classList.add('active');
-          cards.forEach(function (card) {
-            var cat = card.getAttribute('data-category');
-            card.style.display = (filter === 'all' || cat === filter) ? 'flex' : 'none';
+      function bindFilter(barId, gridId) {
+        var bar = document.getElementById(barId);
+        var grid = document.getElementById(gridId);
+        if (!bar || !grid) return;
+        var buttons = bar.querySelectorAll('.filter-btn');
+        var cards = grid.querySelectorAll('.card');
+        buttons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var filter = btn.getAttribute('data-filter');
+            buttons.forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            cards.forEach(function (card) {
+              var cat = card.getAttribute('data-category');
+              card.style.display = (filter === 'all' || cat === filter) ? 'flex' : 'none';
+            });
           });
         });
-      });
+      }
+      bindFilter('research-filters', 'research-grid');
+      bindFilter('guide-filters', 'guides-grid');
     })();
   </script>
 </body>
