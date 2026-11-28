@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="canonical" href="https://protennis-player.github.io/posts/07_volley_net_play-vi.html">
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/posts/07_volley_net_play.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/posts/07_volley_net_play-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/posts/07_volley_net_play.html">
+<style>
+.breadcrumb{max-width:880px;margin:0 auto;padding:22px 20px 0}
+.breadcrumb,.breadcrumb a{color:#54656f}
+.hero p,.section-head p,.meta{color:#44503f}
+.eyebrow{color:#17573a}
+.site-top .site-brand,.site-top .brand{color:#d4ff14}
+.site-top .site-nav a.active{color:#d4ff14}
+.post-nav{max-width:880px;margin-left:auto;margin-right:auto;padding-left:20px;padding-right:20px}
+.tu-footer,.tu-footer p,.tu-footer a{color:#54656f}
+h1{color:#14201a}
+@media (prefers-color-scheme: dark){
+.breadcrumb,.breadcrumb a{color:#a7b7c2}
+.hero p,.section-head p,.meta{color:#c3ccb8}
+.eyebrow{color:#8fd0a8}
+.tu-footer,.tu-footer p,.tu-footer a{color:#a7b7c2}
+h1{color:#edf4f7}
+}
+</style>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Hướng dẫn 07 — Cơ học lưới đỉnh cao: Nghiên cứu chuyên sâu</title>
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#eef2e9; --ink:#1c2318; --muted:#5a6652;
+  --line:#d8ddd0; --accent:#1e5c2e; --accent-ink:#ffffff; --warn:#8a5a00; --warn-bg:#fdf3d7;
+  --bad:#8f1d1d; --bad-bg:#fbe9e7; --good:#1e5c2e; --good-bg:#e6f0e4; --mid:#6b4e00; --mid-bg:#f7ecd0;
+  --chip:#eef2e9;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#12160f; --surface:#1c2118; --surface2:#232a1e; --ink:#eef2e6; --muted:#b3bfa6;
+    --line:#394233; --accent:#7bc98a; --accent-ink:#10160e; --warn:#f0c96a; --warn-bg:#3a3013;
+    --bad:#ff9d94; --bad-bg:#3d1a16; --good:#8fd69a; --good-bg:#1d3320; --mid:#f0c96a; --mid-bg:#3a3013;
+    --chip:#232a1e;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.65;font-size:17px}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px 64px}
+header.hero{padding:36px 0 8px}
+.kicker{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 10px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.9rem,5.5vw,2.9rem);line-height:1.12;margin:0 0 14px;font-weight:700;color:var(--ink)}
+h2{font-family:Georgia,serif;font-size:1.55rem;line-height:1.25;margin:44px 0 12px;color:var(--ink)}
+h3{font-size:1.12rem;margin:26px 0 8px;color:var(--ink)}
+p{margin:0 0 14px}
+.lede{font-size:1.08rem;color:var(--ink)}
+.meta{color:var(--muted);font-size:.9rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0}
+.soft{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:16px 0}
+video{width:100%;border-radius:10px;background:#000;display:block}
+figure{margin:16px 0}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
+.vidgrid{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:760px){.vidgrid{grid-template-columns:1fr 1fr}}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin-bottom:7px}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--ink);border:1px solid var(--line);vertical-align:middle}
+.tag.primary{background:var(--good-bg);color:var(--good);border-color:var(--line)}
+.tag.secondary{background:var(--mid-bg);color:var(--mid);border-color:var(--line)}
+.verdict{display:inline-block;font-weight:800;font-size:.82rem;padding:3px 10px;border-radius:6px;margin-bottom:6px}
+.v-good{background:var(--good-bg);color:var(--good)}
+.v-mid{background:var(--mid-bg);color:var(--mid)}
+.v-bad{background:var(--bad-bg);color:var(--bad)}
+.claim{border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:14px 0;background:var(--surface)}
+.claim p:last-child{margin-bottom:0}
+.claim .old{font-style:italic;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin:12px 0 18px;background:var(--surface)}
+caption{text-align:left;font-weight:700;padding:6px 0;color:var(--ink)}
+th,td{border:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
+th{background:var(--surface2);color:var(--ink);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.small{font-size:.88rem;color:var(--muted)}
+.warnbox{background:var(--warn-bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:16px 0}
+.player{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0;background:var(--surface)}
+.player h3{margin-top:0}
+.statline{font-weight:700}
+footer{border-top:1px solid var(--line);margin-top:48px;padding-top:18px;color:var(--muted);font-size:.9rem}
+.sources{font-size:.92rem;word-break:break-word}
+.sources li{margin-bottom:9px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="site-top">
+<a class="site-brand" href="https://tenniskb.github.io/"><img src="../assets/tfl_logo.png" alt="Logo Thư Viện Tennis Unified"><span>Tennis Unified</span></a>
+<nav class="site-nav" aria-label="Chính">
+<a href="../index-vi.html">Nghiên cứu quần vợt</a>
+<a href="../research/index-vi.html">Mục lục nghiên cứu</a>
+<a href="../index-vi.html#stroke-guides" class="active">Hướng dẫn cú đánh</a>
+<a href="../research/taichi-volley-vi.html">Volley Thái Cực</a>
+<span class="lang-toggle"><a href="07_volley_net_play.html">EN</a> | <a href="07_volley_net_play-vi.html" aria-current="page">VI</a></span>
+</nav>
+<div class="site-right">Tennis Unified Library</div>
+</header>
+<nav class="breadcrumb"><a href="../index-vi.html">Nghiên cứu quần vợt</a> / <a href="../index-vi.html#stroke-guides">Hướng dẫn cú đánh</a> / #07 Đừng vung vợt ở cú volley: Cơ học lưới đỉnh cao</nav>
+<div class="wrap">
+
+<header class="hero">
+<p class="kicker">Hướng dẫn 07 · Ấn bản nghiên cứu chuyên sâu</p>
+<h1>Đừng vung vợt ở cú volley: Cơ học lưới đỉnh cao</h1>
+<p class="lede">Hướng dẫn cũ nắm đúng ý cốt lõi — cú volley là một cú chuyển hướng, không phải một cú đánh từ cuối sân — rồi chôn ý đó dưới những khẳng định tuyệt đối: cổ tay “khóa cứng”, “không có đà kéo vợt về sau”, “luôn bước bằng chân đối diện”, và những cú đánh vượt lưới đến với tốc độ “90+ mph”. Bản dựng lại này giữ những gì bằng chứng ủng hộ, sửa những gì bằng chứng bác bỏ, và ghi nhãn trung thực mọi phần còn lại. Không tồn tại nghiên cứu cơ sinh học có bình duyệt nào về bất kỳ ai trong năm tay vợt được nêu tên; mọi khẳng định kỹ thuật riêng cho từng tay vợt dưới đây đều là mô tả huấn luyện hoặc dữ liệu theo dõi, và được ghi nhãn như vậy.</p>
+<p class="meta">Nghiên cứu đọc ngày 28 tháng Mười một năm 2026. Nhãn bằng chứng: <span class="tag primary">Có bình duyệt / nguồn chính</span> <span class="tag secondary">Nguồn phụ / cộng đồng đóng góp</span> <span class="tag">Mô tả huấn luyện</span></p>
+</header>
+
+<h2>Xem trước: đoạn reel</h2>
+<p>Cú volley bỏ nhỏ thấp của Carlos Alcaraz trước Casper Ruud tại Rolex Paris Masters, từ Tennis TV — cùng một đoạn reel nguồn được dùng trong <a href="../research/taichi-volley-vi.html">nghiên cứu volley Thái Cực</a> đi kèm và <a href="../research/volley-direction-carving-vi.html">nghiên cứu khắc hướng volley</a>. Alcaraz là hình mẫu #1 trong hướng dẫn này, vì vậy đoạn clip là một điểm neo hình ảnh có chủ đích.</p>
+
+<div class="vidgrid">
+<figure>
+<video controls playsinline preload="metadata" poster="../media/guide-07-pro-net-mechanics-research/contact_sheet.jpg" src="../media/guide-07-pro-net-mechanics-research/volley_reel.mp4"></video>
+<figcaption>Tốc độ gốc — reel của Tennis TV qua Facebook (reel 988079243776455).</figcaption>
+</figure>
+<figure>
+<video controls playsinline preload="metadata" poster="../media/guide-07-pro-net-mechanics-research/contact_sheet.jpg" src="../media/guide-07-pro-net-mechanics-research/volley_slowmotion_0.5x.mp4"></video>
+<figcaption>Quay chậm 0.5× — cùng một điểm số, để quan sát khung vợt và đôi chân.</figcaption>
+</figure>
+</div>
+<figure>
+<img src="../media/guide-07-pro-net-mechanics-research/contact_sheet.jpg" alt="Bảng khung hình từ điểm số volley bỏ nhỏ của Alcaraz trước Ruud" style="width:100%;border-radius:10px;display:block"/>
+<figcaption>Bảng khung hình từ cùng một điểm số.</figcaption>
+</figure>
+
+<div class="warnbox">
+<strong>Đoạn reel này không thể cho bạn biết điều gì.</strong> Đây là một đoạn nổi bật đã dựng của một điểm số duy nhất. Thời gian phản ứng, lực cầm vợt, góc cổ tay và mẫu bước chân <em>không thể</em> đo được từ những khung hình này. Hãy coi nó như hình ảnh của sản phẩm hoàn chỉnh — mọi khẳng định cơ học trên trang này đều đến từ nghiên cứu dưới đây, không phải từ việc đọc video.
+</div>
+
+<h2>Điểm chính cần nắm</h2>
+<div class="card">
+<ul>
+<li><strong>Vật lý đúng; những khẳng định tuyệt đối sai.</strong> Cú volley là cú chuyển hướng/đấm bóng với khung cẳng tay–vợt ổn định ~90°, đà kéo vợt về sau tùy thuộc vị trí, và mẫu bước chân hỗn hợp — không phải “không có đà kéo về sau”, không phải “cổ tay khóa cứng”, không phải “luôn chân đối diện”.</li>
+<li><strong>Cú volley bỏ nhỏ mềm vì vợt gần như không di chuyển.</strong> Trong Furuya et al. 2021, cú volley bỏ nhỏ trả lại ~40% tốc độ đến so với ~100%+ ở cú volley tiêu chuẩn — vì tốc độ vợt trước chạm bóng thấp và vợt bị đẩy <em>ngược lại</em> sau chạm bóng, không phải vì cơ bắp đột ngột thả lỏng lúc tiếp xúc bóng. Hoạt động cơ tăng dần <em>lên</em> về phía thời điểm chạm bóng ở cả hai loại cú đánh.</li>
+<li><strong>Thành công ở lưới đều nhau đáng ngạc nhiên; tần suất lên lưới thì không.</strong> Trong dữ liệu sự nghiệp do cộng đồng đóng góp của Match Charting Project (MCP), cả năm tay vợt đều thắng ~70–73% số điểm ở lưới — nhưng Federer lên lưới ở 15.3% số điểm và Sabalenka chỉ ở 8.5%. Các hình mẫu khác nhau ở <em>thời điểm</em> họ lên lưới, không phải ở mức độ hiệu quả khi họ lên lưới.</li>
+<li><strong>“Cú đánh vượt lưới 90+ mph” không phải là chuẩn mực.</strong> Tốc độ cú đánh từ cuối sân trung bình của Top-10 ATP là 75 mph cú thuận tay / 68 mph cú trái tay (Infosys/TDI, qua ATP). Bạn đang tập chuyển hướng nhịp bóng trung bình của giải đấu, không phải những quả tên lửa.</li>
+<li><strong>Quy tắc bước chân bị bác bỏ.</strong> Hai nghiên cứu trên tay vợt trình độ cao bất đồng rõ rệt về tần suất dùng bước cùng bên (ipsilateral) — Chow et al.: cú thuận tay 45% / cú trái tay 34%; Chao et al.: cú thuận tay 67% / cú trái tay 86% — nhưng cả hai đều đồng ý rằng bước này phổ biến. Không một quy tắc chân đối diện phổ quát nào còn đứng vững.</li>
+<li><strong>Không có con số kỳ diệu nào cho chính cú volley.</strong> Không tồn tại số đo góc mặt vợt ở cú volley và không có tốc độ xoáy của cú volley trong tài liệu có bình duyệt. Bất kỳ hướng dẫn nào trích dẫn chúng đều đã bịa ra.</li>
+<li><strong>Học tính chọn lọc trước kỹ thuật.</strong> Hồ sơ của Sinner — chỉ lên lưới ở 9.8% số điểm, thắng 72.7% trong số đó — là hình mẫu câu lạc bộ dễ chuyển giao nhất: lên lưới sau một quả bóng đã đang gây khó cho đối thủ của bạn.</li>
+</ul>
+</div>
+
+<h2>Kiểm toán khẳng định: hướng dẫn cũ, từng khẳng định một</h2>
+<p>Mỗi khẳng định từ hướng dẫn mà trang này thay thế, cùng phán quyết của nó từ nghiên cứu.</p>
+
+<div class="claim">
+<span class="verdict v-mid">(a) Phần lớn được ủng hộ, nói quá</span>
+<p class="old">“Kết thúc điểm ở lưới là tất cả về việc hãm đà, giữ đầu vợt trên cổ tay, và hấp thụ hoặc chuyển hướng nhịp bóng với chuyển động khớp tối thiểu.”</p>
+<p>Cơ học chuyển hướng/đấm bóng và một khung ổn định đã được đo (xem MDPI 2026 dưới đây). Nhưng “chuyển động khớp tối thiểu” là sai: Elliott et al. 1988 tìm thấy chuyển động ở vai, khuỷu tay <em>và</em> cổ tay, với chi và vợt di chuyển như một khối. “Hãm đà” là một phép ẩn dụ — nó chưa bao giờ được định lượng. Giữ ý tưởng, bỏ những khẳng định tuyệt đối.</p>
+</div>
+
+<div class="claim">
+<span class="verdict v-mid">(b) Bị bác bỏ một phần</span>
+<p class="old">Alcaraz — “bước nhảy tách chân rộng, dứt khoát ngay trước khi đối thủ chạm bóng… những ngón tay thả lỏng hấp thụ những cú đánh vượt lưới 90+ mph thành những cú volley bỏ nhỏ nhẹ như lông vũ.”</p>
+<p>Sự xuất sắc ở lưới của Alcaraz là thật (72.2% số điểm ở lưới đã thắng, MCP). Nhưng căn thời điểm bước nhảy tách chân là hành vi đỉnh cao phổ biến, không phải một đặc điểm đã đo riêng của Alcaraz; 90+ mph không phải là chuẩn mực cho cú đánh vượt lưới (trung bình Top-10: 75 mph cú thuận tay, 68 mph cú trái tay); và cơ chế mềm của cú volley bỏ nhỏ bị mô tả sai — độ mềm đến từ tốc độ vợt thấp trước chạm bóng và một cách cầm vợt mềm được đặt <em>trước</em> chạm bóng, không phải ngón tay thả lỏng trong một lần tiếp xúc bóng ~5 ms (Furuya 2021; Brody).</p>
+</div>
+
+<div class="claim">
+<span class="verdict v-bad">(c) Bị bác bỏ như đã viết</span>
+<p class="old">Sinner — “khuỷu tay khép gọn phía trước thân người với góc cổ tay khóa cứng, dùng một bước tiến thẳng ngắn bằng chân đối diện để đấm những cú volley sâu, trượt thấp… không có bất kỳ đà kéo về sau nào.”</p>
+<p>Không tồn tại cơ sinh học riêng cho Sinner. “Cổ tay khóa cứng” mâu thuẫn với Elliott 1988 và MDPI 2026 (khung ổn định, khớp không đóng băng). “Chân đối diện, luôn luôn” mâu thuẫn với Chao và Chow. “Không có đà kéo về sau” mâu thuẫn với dữ liệu ở vạch giao bóng của Elliott. Điều <em>là</em> thật: tính chọn lọc và sự gọn gàng của Sinner — tần suất lên lưới 9.8%, thắng 72.7% (MCP), được dữ liệu theo dõi và bình luận ủng hộ.</p>
+</div>
+
+<div class="claim">
+<span class="verdict v-mid">(d) Được huấn luyện ủng hộ, chưa được đo</span>
+<p class="old">Federer — “đầu hoàn toàn yên từ bước nhảy tách chân đến kết thúc cú đánh trong khi đầu vợt ở trên cổ tay (‘tư thế chữ L’)… bước chéo về phía điểm tiếp xúc — tạo ra cú cắt xoáy ngược tự nhiên.”</p>
+<p>Đầu yên và vợt trên cổ tay là mô tả huấn luyện tiêu chuẩn về Federer (Tennis.com), với một ngoại lệ rõ ràng: ở những quả bóng cao ngang mắt cá chân, đầu vợt phải đi <em>xuống dưới</em> quả bóng. “Hoàn toàn yên” là một khẳng định tuyệt đối mà không phép đo nào ủng hộ, và không có dữ liệu xoáy đã đo nào liên kết bước chéo với xoáy ngược. Giữ nó như mô tả huấn luyện; bỏ những khẳng định tuyệt đối.</p>
+</div>
+
+<div class="claim">
+<span class="verdict v-mid">(e) Đồng thuận huấn luyện — không phải đo trên Djokovic</span>
+<p class="old">Djokovic — “hạ hông thẳng đứng vào tư thế ngồi xổm sâu, giữ cột sống thẳng đứng và mặt vợt hơi mở để có thể nâng những quả bóng thấp qua mép lưới một cách sạch sẽ.”</p>
+<p>Hạ thấp bằng đầu gối và hông thay vì gập ở thắt lưng là huấn luyện nhất trí (Bollettieri qua Tennis.com): gập thắt lưng làm đầu vợt hạ xuống và buộc cổ tay bù trừ. Nhưng không tồn tại nghiên cứu động học nào về cú volley thấp — và không có dữ liệu riêng về Djokovic. Đây là kỹ thuật chung, không phải dấu ấn đã đo của Djokovic. Tiếp xúc bóng dưới chiều cao lưới quả thật đòi hỏi mặt vợt hơi mở để nâng bóng; điều đó được dạy phổ quát và chưa bao giờ được định lượng bằng độ.</p>
+</div>
+
+<div class="claim">
+<span class="verdict v-mid">(f) Mô tả huấn luyện hợp lý</span>
+<p class="old">Sabalenka — “áp sát lưới nhanh để cắt góc độ… giữ tay không đánh tham gia để cân bằng và dồn trọng lượng cơ thể theo đường thẳng qua một cách cầm vợt Continental chắc.”</p>
+<p>Áp sát sau sức mạnh và cú volley đầu tiên được cải thiện được bình luận ủng hộ (Laura Robson qua TNT/Tennis Gazette). Các chi tiết về cách cầm vợt và tay không đánh chưa được đo. Và hồ sơ MCP của cô — tần suất lên lưới chỉ 8.5% — cho thấy sự áp sát <em>có chọn lọc</em> sau những quả bóng đã gây áp lực, không phải lao lên lưới liên tục.</p>
+</div>
+
+<div class="claim">
+<span class="verdict v-bad">(g) Không có cơ sở bằng chứng cho “#1”</span>
+<p class="old">“Lỗi #1 của tay vợt câu lạc bộ: vung vợt về sau hoặc gập cổ tay xuống dưới (‘chặt’) ở cú volley.”</p>
+<p>Vung vợt về sau từ vị trí gần lưới và gập cổ tay là những lỗi thật, thường được dạy — gập cổ tay làm đầu vợt hạ xuống và khiến mặt vợt khó đoán, làm bóng bật lên hoặc vào lưới (mô tả huấn luyện; không có nghiên cứu kết quả có bình duyệt nào định lượng nó). Nhưng thứ hạng “#1” là bịa đặt. Không có bằng chứng nào xếp hạng các lỗi volley ở câu lạc bộ. Lỗi vẫn giữ; tính từ cấp nhất bị bỏ.</p>
+</div>
+
+<div class="claim">
+<span class="verdict v-mid">(h) Hỗn hợp — phần bước chân bị bác bỏ</span>
+<p class="old">Gợi ý cảm giác: “Giữ khuỷu tay phía trước xương sườn, giữ đầu vợt cao hơn cổ tay, và bước chéo vào bóng bằng chân đối diện khi bạn tiếp xúc bóng.”</p>
+<p>Khuỷu tay phía trước và đầu vợt trên cổ tay là huấn luyện tiêu chuẩn, nhất quán với khung ổn định đã đo. Bước chéo bằng chân đối diện phổ quát bị bác bỏ: bước cùng bên xảy ra ở 34–86% số cú volley tùy thuộc nghiên cứu và phía. Viết lại: <strong>bước về phía bóng — chéo khi bạn có thể, cùng bên khi bạn bị kéo giãn.</strong></p>
+</div>
+
+<h2>Năm tay vợt lưới, đã đo</h2>
+<p>Dữ liệu lưới sự nghiệp có hệ thống duy nhất hiện có là Match Charting Project (MCP) — do tình nguyện viên ghi chép, không phải dữ liệu chính thức của ATP/WTA, cập nhật ngày 23 tháng Mười một năm 2026. Thống kê chính thức “điểm ở lưới đã thắng” tồn tại theo từng trận, nhưng không tìm thấy bảng xếp hạng sự nghiệp chính thức nào. Hãy coi MCP là nguồn <span class="tag secondary">phụ</span> tốt nhất hiện có.</p>
+
+<table>
+<caption>Dữ liệu lưới sự nghiệp — Match Charting Project (cộng đồng đóng góp, nguồn phụ)</caption>
+<thead><tr><th>Tay vợt</th><th class="num">Số trận đã ghi chép</th><th class="num">Tần suất giao bóng-&amp;-volley / thắng</th><th class="num">Tần suất lưới / thắng</th></tr></thead>
+<tbody>
+<tr><td><strong>Federer</strong></td><td class="num">819</td><td class="num">10.8% / 69.2%</td><td class="num"><strong>15.3% / 70.7%</strong></td></tr>
+<tr><td><strong>Alcaraz</strong></td><td class="num">285</td><td class="num">5.9% / 75.0%</td><td class="num"><strong>12.4% / 72.2%</strong></td></tr>
+<tr><td><strong>Djokovic</strong></td><td class="num">676</td><td class="num">2.5% / 70.8%</td><td class="num"><strong>11.2% / 70.5%</strong></td></tr>
+<tr><td><strong>Sinner</strong></td><td class="num">336</td><td class="num">1.8% / 70.6%</td><td class="num"><strong>9.8% / 72.7%</strong></td></tr>
+<tr><td><strong>Sabalenka</strong></td><td class="num">515</td><td class="num">0.8% / 62.6%</td><td class="num"><strong>8.5% / 71.5%</strong></td></tr>
+</tbody>
+</table>
+<p class="small">Cách đọc: Federer là tay vợt lưới khối lượng lớn; Alcaraz là mẫu lai hiện đại tần suất cao, thành công cao; Sinner và Sabalenka là những người kết thúc có chọn lọc — tần suất thấp, chuyển đổi cao, đến sau những điểm số đã thắng. Giao bóng và volley là vũ khí thật của Federer/Alcaraz và là điều hiếm thấy ở Sinner và Sabalenka.</p>
+
+<div class="player">
+<h3>Carlos Alcaraz — người áp sát toàn sân <span class="tag secondary">Theo dõi MCP</span> <span class="tag">Mô tả huấn luyện</span></h3>
+<p class="statline">Lưới 12.4% số điểm · thắng 72.2% · Giao bóng và volley 5.9% / 75.0% (285 trận đã ghi chép)</p>
+<p>Đoạn reel ở đầu trang này là lối chơi của anh thu nhỏ: đến sớm, hạ thấp, và để một cây vợt yên biến một quả bóng mạnh thành một cú volley bỏ nhỏ. Màu sắc hỗ trợ: tại Indian Wells 2023 anh thắng 9 trong 10 điểm giao bóng và volley trong trận chung kết (Tennishead / Craig O’Shannessy, nguồn phụ). Cảm giác volley bỏ nhỏ của anh là thật — nhưng cơ chế của nó là của Furuya, không phải “ngón tay thả lỏng lúc chạm bóng”: tốc độ vợt thấp trước tiếp xúc bóng, vợt bị đẩy ngược lại sau đó.</p>
+</div>
+
+<div class="player">
+<h3>Jannik Sinner — người kết thúc có chọn lọc <span class="tag secondary">Theo dõi MCP</span></h3>
+<p class="statline">Lưới 9.8% số điểm · thắng 72.7% · Giao bóng và volley 1.8% / 70.6% (336 trận đã ghi chép)</p>
+<p>Tỷ lệ % điểm ở lưới đã thắng cao nhất trong năm người, ở tần suất thấp thứ hai. Đó là toàn bộ câu chuyện: Sinner volley khi đường bóng đã nghiêng về phía anh. Một đoạn TennisViz (nguồn phụ, một trận duy nhất — Sinner gặp Svrcina, 2026) ghi nhận anh ở lưới ở 25% số điểm so với trung bình giải đấu ~13%, thắng 92% sau một cú volley so với tỷ lệ thường ~70% — hãy coi những đoạn một trận là màu sắc, không phải hồ sơ. Không tồn tại cơ sinh học volley riêng cho Sinner; những mô tả “cổ tay khóa cứng / không có đà kéo về sau” về anh bị bác bỏ như đã viết ở khẳng định (c).</p>
+</div>
+
+<div class="player">
+<h3>Roger Federer — tay vợt lưới khối lượng lớn <span class="tag secondary">Theo dõi MCP</span> <span class="tag">Mô tả huấn luyện</span></h3>
+<p class="statline">Lưới 15.3% số điểm · thắng 70.7% · Giao bóng và volley 10.8% / 69.2% (819 trận đã ghi chép)</p>
+<p>Cho đến nay là tay vợt lên lưới thường xuyên nhất trong năm người, và là người duy nhất mà giao bóng và volley là một chiến thuật cốt lõi. Chân dung huấn luyện — đầu yên, tiếp xúc bóng phía trước, đầu vợt trên cổ tay theo hình chữ “L” cho những quả bóng cao ngang ngực — nhất quán qua các nguồn huấn luyện (Tennis.com) và nhất quán với khung ~90° ổn định đã đo. Nó vẫn là một mô tả: sự yên của đầu chưa bao giờ được đo, và ngoại lệ bóng thấp (đầu vợt dưới quả bóng) là một phần của cùng nguồn huấn luyện đó.</p>
+</div>
+
+<div class="player">
+<h3>Novak Djokovic — cú chuyển hướng cân bằng <span class="tag secondary">Theo dõi MCP</span> <span class="tag">Mô tả huấn luyện</span></h3>
+<p class="statline">Lưới 11.2% số điểm · thắng 70.5% · Giao bóng và volley 2.5% / 70.8% (676 trận đã ghi chép)</p>
+<p>Một lối chơi lưới tần suất trung bình, hiệu quả cao được xây dựng trên sự cân bằng: một nền thấp, rộng, đầu gối cong, cột sống khá thẳng đứng — kỹ thuật volley thấp chung mà huấn luyện dạy, được thực hiện bởi tay vợt phản công vĩ đại của môn thể thao này. Không điều nào trong số đó được đo trên Djokovic; không có bộ dữ liệu động học nào mang tên anh. Điều dữ liệu nói: khi anh lên lưới, nó hiệu quả ở cùng tỷ lệ ~70% như mọi người khác trên trang này.</p>
+</div>
+
+<div class="player">
+<h3>Aryna Sabalenka — sức mạnh trước, rồi áp sát <span class="tag secondary">Theo dõi MCP</span> <span class="tag">Mô tả huấn luyện</span></h3>
+<p class="statline">Lưới 8.5% số điểm · thắng 71.5% · Giao bóng và volley 0.8% / 62.6% (515 trận đã ghi chép)</p>
+<p>Tần suất lên lưới thấp nhất trong năm người — và vẫn đạt tỷ lệ chuyển đổi 71.5%. Lối chơi lưới của Sabalenka là đoạn kết của một đường bóng sức mạnh, không phải một chiến thuật tự thân: cú đánh từ cuối sân nặng, quả bóng ngắn, áp sát, kết thúc — bao gồm cả những cú volley lái/vung trước những quả bóng lơ lửng. Bình luận (Robson qua Tennis Gazette) ghi nhận một cú volley đầu tiên được cải thiện; các chi tiết “Continental chắc, tay không đánh tham gia” là mô tả huấn luyện hợp lý, chưa được đo.</p>
+</div>
+
+<h2>Bằng chứng thực sự nói gì</h2>
+
+<h3>1. Khung: một ~90° ổn định, không phải cổ tay khóa cứng <span class="tag primary">Có bình duyệt</span></h3>
+<p>MDPI 2026 (12 tay vợt đại học trình độ cao + 8 người mới; bóng cấp 50–60 km/h) đã đo trực tiếp góc cẳng tay–vợt. Tay vợt trình độ cao: volley cú thuận tay 91.2 ± 3.1° ở đà kéo về sau → 90.9 ± 2.1° lúc chạm bóng; volley cú trái tay 89.6 ± 1.6° → 91.9 ± 1.6°. Góc được <em>duy trì</em>, thay đổi khoảng 2° — một khung ổn định, không phải một khớp đóng băng. Một nghiên cứu volley cú thuận tay của J-STAGE tìm thấy góc được giữ từ 97.9 ± 9.9° đến 108.5 ± 12.2° qua đà kéo về sau đến chạm bóng ở cả hai nhóm. Lưu ý sự bất đồng về giá trị tuyệt đối (~90° so với ~98–109°) — định nghĩa và quần thể khác nhau — nhưng cả hai đều đồng ý ở điểm quan trọng: góc không sụp đổ. Elliott et al. 1988 hoàn thiện bức tranh: chi và vợt di chuyển như một khối, nhưng chuyển động xảy ra ở vai, khuỷu tay và cổ tay. Gợi ý trung thực là “cổ tay yên, khung ổn định”.</p>
+
+<h3>2. Đà kéo về sau tùy thuộc vào vị trí bạn đứng <span class="tag primary">Có bình duyệt</span></h3>
+<p>Elliott et al. 1988 (qua bản tóm tắt ITF Coaches Review): tay vợt trình độ cao đặt vợt <em>phía sau vai đánh</em> khi volley từ vạch giao bóng; gần lưới hơn, vợt ở gần vai hơn. Đà kéo về sau cú trái tay đi xa về sau hơn cú thuận tay. Tốc độ bóng trước chạm bóng trong nghiên cứu đó là 15.7 m/s. Nghiên cứu J-STAGE đồng ý về hình dạng: chuyên gia kết thúc đà kéo về sau ở −47.2 ± 15.0° so với −66.8 ± 10.0° ở người chưa thành thạo — đà kéo về sau thành thạo <em>ngắn hơn</em>, nhưng nó tồn tại. MDPI 2026 đo độ xoay vai ở đà kéo về sau khoảng −46° ở volley cú thuận tay thành thạo — một cú xoay thân thật. “Không có đà kéo về sau” chỉ là cách nói tắt ở gần lưới. Cú volley đầu tiên của bạn, từ vạch giao bóng, cần một đà kéo về sau.</p>
+
+<h3>3. Bước chân: các nghiên cứu bất đồng — và điều đó giết chết gợi ý phổ quát <span class="tag primary">Có bình duyệt</span></h3>
+<p>Chow et al. 1999 (7 tay vợt đại học trình độ cao) tìm thấy bước cùng bên (ipsilateral) ở 45% số volley cú thuận tay và 34% số volley cú trái tay. Chao et al. 2008 (15 tay vợt trình độ cao, năm vị trí ngang, bóng máy cấp 21.3 m/s) tìm thấy bước cùng bên ở 67% số cú thuận tay và 86% số cú trái tay. Sự bất đồng có thể giải thích được — Chow thay đổi chiều cao, tốc độ và vị trí; Chao thay đổi vị trí ngang trước một bóng cấp nhanh cố định; các cửa sổ bước được định nghĩa khác nhau — nhưng kết luận chung là quyết định: bước cùng bên là <em>phổ biến</em>, điều ngược lại với “luôn bước bằng chân đối diện”. Bước chéo trong huấn luyện mô tả bước áp sát ở những quả bóng phía trước bạn; bước cùng bên chiếm ưu thế khi bạn bị kéo giãn rộng.</p>
+<p>Thời gian từ cùng tài liệu đó (Chow 1999): thời gian phản ứng cú thuận tay 226 ms / cú trái tay 205 ms; thời gian cú đánh 381 ms trước những quả bóng nhanh đến 803 ms trước những quả bóng chậm. Ghi chú: Andrew et al. 2003 tìm thấy thứ tự ngược lại — cú thuận tay nhanh hơn 14 ms — ở tay vợt mới–trung cấp, vì vậy thứ tự cú thuận tay/cú trái tay dường như tương tác với trình độ.</p>
+
+<h3>4. Cú volley bỏ nhỏ: vợt chậm, bị đẩy ngược lại, cơ tăng dần <span class="tag primary">Có bình duyệt</span></h3>
+<p>Furuya et al. 2021 (PLOS ONE; 11 tay vợt đại học nam, năm người trong số họ là tay vợt đại học cấp quốc gia Nhật Bản; video 300 Hz + EMG) là nghiên cứu volley bỏ nhỏ tốt nhất hiện có:</p>
+<ul>
+<li><strong>Tốc độ trả lại ÷ tốc độ đến:</strong> volley bỏ nhỏ cú thuận tay 39 ± 4% / cú trái tay 40 ± 3%, so với volley tiêu chuẩn cú thuận tay 104 ± 9% / cú trái tay 101 ± 10% (p &lt; 0.001).</li>
+<li><strong>Đầu vợt:</strong> ở cú volley tiêu chuẩn nó di chuyển về phía trước qua chạm bóng; ở cú volley bỏ nhỏ nó gần như không di chuyển về phía trước và bị <em>đẩy ngược lại</em> sau chạm bóng — cú “lật”.</li>
+<li><strong>Hoạt động cơ:</strong> thấp hơn ở cú volley bỏ nhỏ so với tiêu chuẩn, nhưng <em>tăng dần về phía chạm bóng ở cả hai</em>. Giả thuyết của chính các tác giả về sự ngừng hoạt động đột ngột đã bị dữ liệu của họ bác bỏ.</li>
+<li><strong>Vật lý cách cầm vợt:</strong> độ chắc của cách cầm vợt gần như không có tác dụng lên vận tốc bật lại (Brody; Grabiner et al. 1983), và thời gian bóng lưu lại là ~5 ms (khoảng 3–5 ms) — quá ngắn để “nới lỏng trong lúc tiếp xúc bóng” và thay đổi quả bóng. Độ mềm được đặt <em>trước</em> chạm bóng: tốc độ vợt thấp cộng với một cách cầm vợt mềm đặt trước.</li>
+</ul>
+<p>Vì vậy “đôi tay mềm” đúng một nửa: đặt trước một cách cầm vợt mềm hơn, đúng; thả lỏng vào thời điểm chạm bóng, không — đến lúc đó quả bóng đã rời đi.</p>
+
+<h3>5. Nhịp bóng bạn thực sự đối mặt <span class="tag secondary">Dữ liệu theo dõi</span></h3>
+<p>Trung bình Top-10 của ATP/Infosys: cú thuận tay 75 mph, cú trái tay 68 mph. Những cú đánh vượt lưới ở 90+ mph có xảy ra, nhưng chúng là phần đuôi, không phải chuẩn mực mà hướng dẫn cũ ám chỉ. Tập cú chuyển hướng trước nhịp bóng thực tế và quả bóng ngoại lệ trở nên có thể xử lý thay vì huyền thoại.</p>
+
+<h2>Chuyển giao cho tay vợt câu lạc bộ</h2>
+<h3>Hình mẫu nào phù hợp với bạn?</h3>
+<ul>
+<li><strong>Hình mẫu Sinner — mặc định cho 3.0–4.5.</strong> Người kết thúc có chọn lọc, cú đấm gọn gàng. Chỉ lên lưới sau một quả bóng gây áp lực, volley sâu, kỳ vọng một cú volley thứ hai. Tần suất 9.8% / chuyển đổi 72.7% của anh là khuôn mẫu.</li>
+<li><strong>Hình mẫu Alcaraz — tay vợt toàn sân thể thao 4.0–5.0</strong> đã biết xây dựng điểm số. Đừng sao chép khối lượng giao bóng và volley của anh mà không có một cú giao bóng giành được những cú đỡ giao bóng yếu.</li>
+<li><strong>Hình mẫu Federer — người đánh một tay và tay vợt cảm giác.</strong> Sao chép cái đầu yên và tiếp xúc bóng phía trước, không phải những cú đào bóng cao ngang mắt cá chân.</li>
+<li><strong>Hình mẫu Djokovic — người đánh hai tay và tay vợt phản công.</strong> Sao chép nền thấp, cân bằng và tư duy chuyển hướng; thêm cú volley vung trước những quả bóng lơ lửng.</li>
+<li><strong>Hình mẫu Sabalenka — tay vợt đánh mạnh.</strong> Áp sát sau một cú đánh từ cuối sân nặng và lái cú volley; đừng lao lên lưới trước những quả bóng trung lập.</li>
+</ul>
+
+<h3>Bài tập (có nhãn bằng chứng)</h3>
+<ul>
+<li><strong>Căn thời điểm bước nhảy tách chân:</strong> đáp bước nhảy tách chân của bạn khi đối thủ tiếp xúc bóng. Bằng chứng phòng thí nghiệm (Uzu 2009, tay vợt đại học — chỉ mang tính định hướng) tìm thấy một bước nhảy tách chân đáng giá khoảng 100 ms ở bước-và-với.</li>
+<li><strong>Bóng cấp ổn định khung:</strong> bắt bóng trên mặt lưới và giữ khung cẳng tay–vợt ~90° mà không để nó sụp đổ — tập đúng những gì MDPI 2026 đã đo ở tay vợt trình độ cao.</li>
+<li><strong>Volley hai vị trí:</strong> volley từ vạch giao bóng <em>với</em> một đà kéo về sau, rồi từ gần lưới gọn gàng — tập đà kéo về sau tùy thuộc vị trí của Elliott thay vì một quy tắc cho cả hai.</li>
+<li><strong>Thang gập gối volley thấp:</strong> bóng cấp thấp dần, hạ thấp bằng đầu gối và hông, cột sống khá thẳng đứng, mắt nhìn xuống ở mức bóng — đồng thuận huấn luyện, được ghi nhãn trung thực là chưa được đo.</li>
+<li><strong>Bước về phía bóng, cả hai cách:</strong> bước áp sát chéo ở những quả bóng phía trước; bước cùng bên khi bị kéo giãn — vì nghiên cứu nói cả hai đều xảy ra, liên tục.</li>
+</ul>
+
+<div class="warnbox">
+<strong>Danh sách đừng làm.</strong> Đừng khóa cứng cổ tay của bạn (khung ổn định ≠ khớp đóng băng). Đừng cấm đà kéo về sau từ vạch giao bóng. Đừng ép một bước chân đối diện ở một quả bóng rộng. Đừng cố nới lỏng cách cầm vợt trong lúc tiếp xúc bóng — 5 ms không đủ thời gian để thay đổi bất cứ điều gì; thay vào đó hãy đặt trước nó mềm hơn.
+</div>
+
+<h2>Giới hạn đọc khung hình</h2>
+<div class="soft">
+<p>Đoạn reel trên trang này cho thấy một điểm số đã dựng. Từ những khung hình như thế này bạn có thể thấy vị trí, chiều cao tiếp xúc bóng gần đúng, và kết quả. Bạn không thể đo thời gian phản ứng, lực cầm vợt, góc cổ tay, góc cẳng tay–vợt đến độ chính xác từng độ, sự kích hoạt cơ, hoặc tần suất mẫu bước chân — và một đoạn nổi bật được chọn <em>vì</em> nó đã hiệu quả. Mọi con số trên trang này đều đến từ các nghiên cứu được trích dẫn và dữ liệu ghi chép, không có con số nào từ video. Nơi trang này và video dường như bất đồng, các nghiên cứu thắng.</p>
+</div>
+
+<h2>Không thể xác minh</h2>
+<div class="card">
+<ul>
+<li>Bất kỳ số độ góc mặt vợt ở cú volley hoặc tốc độ xoáy của cú volley có bình duyệt nào — không tồn tại trong tài liệu đã tìm kiếm.</li>
+<li>Động học khớp riêng cho từng tay vợt trong năm tay vợt — không tồn tại.</li>
+<li>Sự yên của đầu đã đo cho Federer; độ sâu ngồi xổm cho Djokovic; vị trí khuỷu tay cho Sinner.</li>
+<li>Một bảng xếp hạng điểm ở lưới sự nghiệp chính thức của ATP/WTA — chỉ tìm thấy MCP (nguồn phụ, cộng đồng đóng góp) cộng với thống kê chính thức theo từng trận.</li>
+<li>Bất kỳ cơ sở bằng chứng nào cho thứ hạng “lỗi câu lạc bộ #1”.</li>
+<li>Bất kỳ định lượng nào của “hãm đà”.</li>
+<li>Một nghiên cứu kết quả có bình duyệt liên kết số độ gập cổ tay với kết quả volley — lỗi “chặt” là mô tả huấn luyện, hợp lý nhưng chưa được định lượng.</li>
+</ul>
+<p class="small">Những bất đồng đã biết được mang theo, không giấu: góc tuyệt đối cẳng tay–vợt ~90° (MDPI 2026) so với ~98–109° (J-STAGE); thứ tự thời gian phản ứng cú thuận tay so với cú trái tay (Chow 1999 so với Andrew et al. 2003); tần suất bước cùng bên (Chow so với Chao); vật lý độ chắc của cách cầm vợt — một mô hình Hatze cũ hơn khẳng định một cách cầm vợt chặt cộng thêm xung lượng, ngược với đồng thuận Brody/Grabiner rằng nó không cộng.</p>
+</div>
+
+<h2>Nguồn</h2>
+<ol class="sources">
+<li>Furuya et al. 2021, PLOS ONE — volley bỏ nhỏ so với volley tiêu chuẩn (đã xác minh trực tiếp): <a href="https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0257295">journals.plos.org/plosone/article?id=10.1371/journal.pone.0257295</a></li>
+<li>MDPI 2026 — động học volley, góc cẳng tay–vợt (đã xác minh trực tiếp): <a href="https://www.mdpi.com/2411-5142/11/2/203">mdpi.com/2411-5142/11/2/203</a></li>
+<li>J-STAGE — nghiên cứu volley cú thuận tay (chỉ mục): <a href="https://www.jstage.jst.go.jp/article/tennis/29/0/29_1/_article/-char/en">jstage.jst.go.jp/article/tennis/29/0/29_1</a></li>
+<li>Chao et al. 2008, ISBS — mẫu bước chân (chỉ mục): <a href="https://ojs.ub.uni-konstanz.de/cpa/article/download/1922/1790">ojs.ub.uni-konstanz.de/cpa/article/download/1922/1790</a></li>
+<li>Elliott et al. 1988, qua bản tóm tắt ITF Coaches Review (chỉ mục): <a href="http://miguelcrespo.net/wp-content/uploads/2020/01/1998-Crespo-What-research-ITF-CSSR-17.pdf">miguelcrespo.net — 1998 Crespo, What research says, ITF CSSR 17 (PDF)</a></li>
+<li>Brody — độ chặt của cách cầm vợt (chỉ mục): <a href="https://www.tennisserver.com/wildcards/wildcards_06_06.html">tennisserver.com/wildcards/wildcards_06_06</a>; Grabiner et al. 1983 (chỉ mục): <a href="https://pubmed.ncbi.nlm.nih.gov/6656566/">pubmed.ncbi.nlm.nih.gov/6656566</a></li>
+<li>Tốc độ cú đánh từ cuối sân của ATP Infosys, qua bản sao bài viết của ATP (chỉ mục): <a href="https://m.ru24.net/english/390768186/">m.ru24.net/english/390768186</a></li>
+<li>Match Charting Project — chiến thuật sự nghiệp nam (đã xác minh trực tiếp): <a href="https://tennisabstract.com/reports/mcp_leaders_tactics_men_career.html">tennisabstract.com/reports/mcp_leaders_tactics_men_career</a></li>
+<li>Match Charting Project — chiến thuật sự nghiệp nữ (chỉ mục): <a href="https://tennisabstract.com/reports/mcp_leaders_tactics_women_career.html">tennisabstract.com/reports/mcp_leaders_tactics_women_career</a></li>
+<li>Cú volley của Federer — Tennis.com (chỉ mục): <a href="https://www.tennis.com/news/articles/roger-federer-s-volley">tennis.com/news/articles/roger-federer-s-volley</a></li>
+<li>Bollettieri về cú volley thấp — Tennis.com (chỉ mục): <a href="https://www.tennis.com/news/articles/nick-s-notes-how-bollettieri-turned-students-volleys-into-an-intimidating-shot">tennis.com — Nick’s Notes: Bollettieri on volleys</a></li>
+<li>Những cú đánh được cải thiện của Sabalenka — Tennis Gazette / Robson (chỉ mục): <a href="https://www.thetennisgazette.com/news/the-two-shots-aryna-sabalenka-has-definitely-improved-have-already-been-noticed-in-her-australian-open-first-round-win/">thetennisgazette.com — Sabalenka’s two improved shots</a></li>
+<li>Alcaraz và giá trị của sự biến hóa — Tennishead / O’Shannessy (chỉ mục): <a href="https://tennishead.net/analysis-carlos-alcaraz-indian-wells-win-proves-value-of-variation/">tennishead.net — Alcaraz Indian Wells analysis</a></li>
+<li>Sinner trên sân cỏ, cùng Annacone — ATP (chỉ mục): <a href="https://www.atptour.com/en/news/sinner-annacone-grass-halle-2024-feature/">atptour.com — Sinner/Annacone, Halle 2024</a></li>
+<li>Reel nguồn — Tennis TV qua Facebook: <a href="https://www.facebook.com/reel/988079243776455">facebook.com/reel/988079243776455</a></li>
+</ol>
+<p>Nghiên cứu đi kèm: <a href="../research/taichi-volley-vi.html">Volley Thái Cực</a> · <a href="../research/volley-direction-carving-vi.html">Khắc hướng volley</a></p>
+
+<footer>
+Hướng dẫn 07 · Cơ học lưới đỉnh cao — ấn bản nghiên cứu chuyên sâu, xây dựng ngày 28 tháng Mười một năm 2026, thay thế bài viết volley/lối chơi lưới Hướng dẫn 07 trước đó. Mọi con số đều được rút ra từ các nguồn trên cùng với quần thể và nhãn bằng chứng của chúng; những câu hỏi mở được liệt kê dưới mục “Không thể xác minh” thay vì được điền vào.
+</footer>
+
+</div>
+<nav class="post-nav"><a href="06_return_of_serve-vi.html">← #06 0.45 giây để phản ứng: Cơ học đỡ giao bóng đỉnh cao</a><a href="../index-vi.html#stroke-guides">Tất cả Hướng dẫn cú đánh</a><a href="08_overhead_footwork-vi.html">#08 Đừng chạy lùi trước cú lốp: Cơ học cú đập đỉnh cao →</a></nav>
+<footer class="tu-footer">
+<p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
+<p class="meta">Tennis Unified Library · Tennis Future Lab · Mục lục nghiên cứu</p>
+</footer>
+</body>
+</html>
