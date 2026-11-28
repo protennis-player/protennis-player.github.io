@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+<link rel="stylesheet" href="../styles.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Nghiên cứu kiểm soát cú volley hiện đại: Đổi hướng, cắt gọt &amp; quản lý xoáy ngược</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+
+      :root {
+        --bg: #f5f2ea;
+        --surface: #fffdf6;
+        --surface-2: #efe9db;
+        --ink: #1d2420;
+        --muted: #55604f;
+        --faint: #6d7663;
+        --line: #d9d2bf;
+        --accent: #17573a;
+        --accent-ink: #ffffff;
+        --accent-soft: #e3efe4;
+        --link: #17573a;
+        --chip-refuted-bg: #fbe9e5; --chip-refuted-ink: #8f1d14; --chip-refuted-line: #d8a49e;
+        --chip-caution-bg: #fdf3da; --chip-caution-ink: #75500a; --chip-caution-line: #dec488;
+        --chip-part-bg: #e6efe4; --chip-part-ink: #2c5b3a; --chip-part-line: #a9c6ae;
+        --chip-meta-bg: #ece9e0; --chip-meta-ink: #4c4a40; --chip-meta-line: #c6c0ae;
+        --bar: #17573a;
+        --bar-alt: #b07a2e;
+        --marker: #b3352b;
+        --shadow: 0 1px 3px rgba(40, 45, 30, .10), 0 8px 24px rgba(40, 45, 30, .06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #12150f;
+          --surface: #1c211a;
+          --surface-2: #252b21;
+          --ink: #ecefe4;
+          --muted: #aeb8a2;
+          --faint: #8b957f;
+          --line: #3a4132;
+          --accent: #8fd0a8;
+          --accent-ink: #10231a;
+          --accent-soft: #223528;
+          --link: #9fd8b4;
+          --chip-refuted-bg: #3d1712; --chip-refuted-ink: #ffb4a6; --chip-refuted-line: #7a352b;
+          --chip-caution-bg: #332a10; --chip-caution-ink: #f2cf7e; --chip-caution-line: #6e5c24;
+          --chip-part-bg: #1d2f22; --chip-part-ink: #a5d6b2; --chip-part-line: #3c5a44;
+          --chip-meta-bg: #2a2a24; --chip-meta-ink: #cfccc0; --chip-meta-line: #55534a;
+          --bar: #57a773;
+          --bar-alt: #d19a3f;
+          --marker: #ff8a7a;
+          --shadow: 0 1px 3px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 17px;
+        line-height: 1.62;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px 72px; }
+      a { color: var(--link); }
+      a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+      header.hero { padding: 44px 0 8px; }
+      .kicker {
+        font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
+        color: var(--accent); font-weight: 700; margin: 0 0 12px;
+      }
+      h1 {
+        font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+        font-size: clamp(30px, 6vw, 46px); line-height: 1.12; margin: 0 0 16px; font-weight: 700;
+      }
+      .lede { font-size: 19px; color: var(--ink); margin: 0 0 14px; max-width: 46em; }
+      .meta { color: var(--muted); font-size: 14.5px; margin: 0; }
+      .meta strong { color: var(--ink); }
+
+      section { margin-top: 52px; }
+      h2 {
+        font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+        font-size: clamp(24px, 4.5vw, 31px); line-height: 1.2; margin: 0 0 6px;
+      }
+      h2 + .sub { color: var(--muted); margin: 0 0 20px; font-size: 16px; }
+      h3 { font-size: 19px; margin: 26px 0 8px; line-height: 1.3; }
+      p { margin: 0 0 14px; }
+      ul, ol { margin: 0 0 14px; padding-left: 22px; }
+      li { margin-bottom: 8px; }
+      .small { font-size: 14.5px; color: var(--muted); }
+      .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+      /* Videos */
+      .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 20px 0 14px; }
+      @media (max-width: 620px) { .video-grid { grid-template-columns: 1fr; } }
+      figure.vid { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); }
+      figure.vid video { display: block; width: 100%; aspect-ratio: 9 / 16; max-height: 560px; background: #000; object-fit: contain; }
+      figure.vid figcaption { padding: 12px 16px 14px; font-size: 15px; }
+      figure.vid figcaption strong { display: block; font-size: 16px; margin-bottom: 2px; }
+      figure.vid figcaption span { color: var(--muted); }
+      .limits-box {
+        background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px;
+        padding: 16px 18px; font-size: 15.5px;
+      }
+      .limits-box strong { color: var(--ink); }
+      .limits-box p { margin: 0; }
+      figure.sheet { margin: 18px 0 0; }
+      figure.sheet img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--line); }
+      figure.sheet figcaption { font-size: 14.5px; color: var(--muted); margin-top: 8px; }
+
+      /* Takeaways */
+      ol.takeaways { list-style: none; padding: 0; counter-reset: tk; }
+      ol.takeaways li {
+        counter-increment: tk; position: relative; padding: 16px 18px 16px 58px; margin-bottom: 12px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow);
+      }
+      ol.takeaways li::before {
+        content: counter(tk); position: absolute; left: 16px; top: 14px;
+        width: 30px; height: 30px; border-radius: 50%;
+        background: var(--accent); color: var(--accent-ink);
+        font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center;
+      }
+      ol.takeaways strong { display: block; margin-bottom: 3px; font-size: 17.5px; }
+
+      /* Claim audit */
+      .claim {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow);
+      }
+      .claim blockquote {
+        margin: 0 0 12px; padding: 0 0 0 14px; border-left: 3px solid var(--line);
+        font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+        font-size: 18.5px; line-height: 1.45; font-style: italic;
+      }
+      .claim blockquote .cl { font-style: normal; font-weight: 700; font-family: inherit; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+      .chip {
+        font-size: 13px; font-weight: 700; letter-spacing: .02em;
+        padding: 4px 10px; border-radius: 999px; border: 1px solid;
+      }
+      .chip.refuted { background: var(--chip-refuted-bg); color: var(--chip-refuted-ink); border-color: var(--chip-refuted-line); }
+      .chip.caution { background: var(--chip-caution-bg); color: var(--chip-caution-ink); border-color: var(--chip-caution-line); }
+      .chip.part { background: var(--chip-part-bg); color: var(--chip-part-ink); border-color: var(--chip-part-line); }
+      .chip.meta { background: var(--chip-meta-bg); color: var(--chip-meta-ink); border-color: var(--chip-meta-line); }
+      .claim p:last-child { margin-bottom: 0; }
+      .replacement {
+        background: var(--accent-soft); border-radius: 8px; padding: 12px 14px; margin-top: 12px; font-size: 16px;
+      }
+      .replacement strong { display: block; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px; color: var(--accent); }
+      .replacement p { margin: 0; }
+
+      /* Tabs */
+      .tabbar { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 0; }
+      .tabbar button {
+        appearance: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        font: inherit; font-weight: 600; font-size: 16px; padding: 10px 18px; border-radius: 999px; cursor: pointer;
+        min-height: 44px;
+      }
+      .tabbar button[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+      .tabpanel {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 24px; margin-top: 16px; box-shadow: var(--shadow);
+      }
+      .tabpanel h3:first-child { margin-top: 0; }
+      .tag {
+        display: inline-block; font-size: 12.5px; font-weight: 700; letter-spacing: .04em;
+        padding: 2px 8px; border-radius: 5px; vertical-align: 2px; margin-right: 6px;
+        background: var(--accent-soft); color: var(--accent); border: 1px solid var(--line);
+      }
+      .tag.warn { background: var(--chip-caution-bg); color: var(--chip-caution-ink); border-color: var(--chip-caution-line); }
+
+      /* Flight-time chart */
+      .chart { margin: 22px 0 8px; }
+      .chart-title { font-weight: 700; font-size: 16.5px; margin: 0 0 4px; }
+      .chart-note { font-size: 14px; color: var(--muted); margin: 0 0 16px; }
+      .chart-plot { position: relative; padding-top: 26px; }
+      .marker {
+        position: absolute; top: 22px; bottom: 0; width: 0; border-left: 2px dashed var(--marker); z-index: 2;
+      }
+      .marker span {
+        position: absolute; top: -24px; left: 0; transform: translateX(-50%);
+        font-size: 12.5px; font-weight: 700; color: var(--marker); white-space: nowrap;
+      }
+      .bar-row { margin-bottom: 14px; position: relative; z-index: 1; }
+      .bar-row .bar-label { font-size: 15px; margin-bottom: 4px; }
+      .bar-row .bar-label b { font-variant-numeric: tabular-nums; }
+      .bar-track { background: var(--surface-2); border-radius: 5px; height: 22px; }
+      .bar-fill { height: 100%; border-radius: 5px; background: var(--bar); }
+      .bar-fill.alt { background: var(--bar-alt); }
+      .axis { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--faint); border-top: 1px solid var(--line); padding-top: 5px; font-variant-numeric: tabular-nums; }
+
+      /* Data table (stacks on mobile) */
+      table.data { width: 100%; border-collapse: collapse; margin: 16px 0 20px; font-size: 15.5px; }
+      table.data th, table.data td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      table.data th { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+      table.data td.n, table.data th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      @media (max-width: 560px) {
+        table.data thead { display: none; }
+        table.data, table.data tbody, table.data tr, table.data td { display: block; width: 100%; }
+        table.data tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
+        table.data td { border: none; padding: 2px 0; }
+        table.data td.n { text-align: left; }
+      }
+
+      /* Drills */
+      .drill { border-top: 1px solid var(--line); padding: 16px 0 4px; }
+      .drill:first-of-type { border-top: none; padding-top: 4px; }
+      .drill h4 { margin: 0 0 6px; font-size: 17px; }
+      .dont { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; box-shadow: var(--shadow); }
+      .dont h3 { margin-top: 0; }
+      .dont li strong { color: var(--chip-refuted-ink); }
+
+      .metaphor-box {
+        border: 1.5px dashed var(--chip-meta-line); background: var(--chip-meta-bg);
+        border-radius: 10px; padding: 18px 20px; margin: 18px 0;
+      }
+      .metaphor-box .mb-title { font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--chip-meta-ink); margin: 0 0 8px; }
+      .metaphor-box p:last-child { margin-bottom: 0; }
+
+      .verify-list li { margin-bottom: 6px; }
+      .sources { font-size: 15.5px; }
+      .sources li { margin-bottom: 10px; word-break: break-word; }
+      .sources .kind { color: var(--muted); }
+      footer { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 18px; color: var(--muted); font-size: 14.5px; }
+    </style>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="canonical" href="https://protennis-player.github.io/research/volley-direction-carving-vi.html">
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/volley-direction-carving.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/volley-direction-carving-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/volley-direction-carving.html">
+<style>
+.breadcrumb{max-width:880px;margin:0 auto;padding:22px 20px 0}
+.breadcrumb,.breadcrumb a{color:#54656f}
+.hero p,.section-head p,.meta{color:#44503f}
+.eyebrow{color:#17573a}
+.site-top .site-brand,.site-top .brand{color:#d4ff14}
+.site-top .site-nav a.active{color:#d4ff14}
+.post-nav{max-width:880px;margin-left:auto;margin-right:auto;padding-left:20px;padding-right:20px}
+.tu-footer,.tu-footer p,.tu-footer a{color:#54656f}
+@media (prefers-color-scheme: dark){
+.breadcrumb,.breadcrumb a{color:#a7b7c2}
+.hero p,.section-head p,.meta{color:#c3ccb8}
+.eyebrow{color:#8fd0a8}
+.tu-footer,.tu-footer p,.tu-footer a{color:#a7b7c2}
+}
+</style>
+</head>
+  <body>
+<header class="site-top">
+  <a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a>
+  <nav class="site-nav" aria-label="Các mục">
+    <a href="../index-vi.html">Nghiên cứu quần vợt</a>
+    <a href="index-vi.html" class="active">Mục lục nghiên cứu</a>
+    <a href="../index-vi.html#stroke-guides">Hướng dẫn cú đánh</a>
+    <a href="taichi-volley-vi.html">Volley Thái Cực</a>
+    <span class="lang-toggle"><a href="volley-direction-carving.html">EN</a> | <a href="volley-direction-carving-vi.html" aria-current="page">VI</a></span>
+      </nav>
+  <div class="site-right">Tennis Unified Library</div>
+</header>
+<div class="breadcrumb"><a href="../index-vi.html">Nghiên cứu quần vợt</a> / <a href="index-vi.html">Mục lục nghiên cứu</a> / Kiểm soát cú volley hiện đại: Đổi hướng, cắt gọt &amp; quản lý xoáy ngược</div>
+
+    <main class="wrap">
+
+      <header class="hero">
+        <p class="kicker">Nghiên cứu chuyên sâu · Lối đánh trên lưới</p>
+        <h1>Kiểm soát cú volley hiện đại: Đổi hướng, cắt gọt &amp; xoáy ngược</h1>
+        <p class="lede">Điều gì thực sự kiểm soát một cú volley — trái bóng đi đâu, nó mang bao nhiêu xoáy ngược, và tốc độ được hấp thụ như thế nào — được kiểm chứng đối chiếu với tài liệu cơ sinh học đã qua bình duyệt. Một số khẳng định phổ biến về “cắt gọt”, cách cầm vợt hở lòng bàn tay, và việc lái bằng ngón cái và ngón trỏ không đứng vững trước bằng chứng. Trang này chỉ rõ khẳng định nào, và nên dạy điều gì thay thế.</p>
+        <p class="meta">Bản thay thế nghiên cứu chuyên sâu cho trang hướng volley trước đây. Mọi nguồn web được đọc vào <strong>28 tháng Mười một 2026</strong>. Mọi con số dưới đây đều được gắn nhãn: <strong>đã đo</strong> (đã qua bình duyệt), <strong>tính toán</strong>, <strong>huấn luyện</strong>, hoặc thống kê <strong>không chính thức</strong>. Bài đồng hành: <a href="https://protennis-player.github.io/research/taichi-volley-vi.html">trang nghiên cứu volley Thái Cực</a>, bao quát khung cẳng tay–vợt ~90° và cơ chế bàn tay mềm mà bài kiểm chứng này dựa trên.</p>
+      </header>
+
+      <section aria-labelledby="film-h">
+        <h2 id="film-h">Xem đoạn phim trước</h2>
+        <p class="sub">Một điểm số, xem theo hai cách. Mọi thứ sau mục này là bằng chứng, không phải ấn tượng.</p>
+        <div class="video-grid">
+          <figure class="vid">
+            <video controls playsinline preload="metadata" src="../media/modern-volley-control-research/volley_reel.mp4"></video>
+            <figcaption>
+              <strong>Tốc độ gốc</strong>
+              <span>Carlos Alcaraz, với thấp ở lưới, hấp thụ một cú đánh vượt mạnh của Casper Ruud và đổi hướng nó ngắn và có góc để trái bóng chết — Rolex Paris Masters. Do Tennis TV đăng, 7 tháng Mười một 2026.</span>
+            </figcaption>
+          </figure>
+          <figure class="vid">
+            <video controls playsinline preload="metadata" src="../media/modern-volley-control-research/volley_slowmotion_0.5x.mp4"></video>
+            <figcaption>
+              <strong>Quay chậm 0.5×</strong>
+              <span>Cùng điểm số đó ở nửa tốc độ. Hãy xem những gì các khung hình thực sự có thể cho thấy: chạm bóng xa phía trước, vung vợt ra sau tối thiểu, duỗi toàn thân, mặt vợt mở trên một trái bóng rất thấp.</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="limits-box">
+          <p><strong>Điều đoạn phim này không thể cho bạn biết:</strong> đây là một điểm số duy nhất với các lần phát lại ở 30 fps. Góc mặt vợt, lực cầm vợt, tốc độ xoáy và tốc độ bóng <strong>không thể đo được</strong> từ các khung hình này. Đoạn phim chỉ là điểm neo trực quan — mọi khẳng định trên trang này đến từ nghiên cứu được trích dẫn dưới đây, không phải từ việc đọc video.</p>
+        </div>
+        <figure class="sheet">
+          <img src="../media/modern-volley-control-research/contact_sheet.jpg" alt="Bảng khung hình từ đoạn phim cú volley bỏ nhỏ thấp của Alcaraz, cho thấy pha tiến lên, điểm tiếp xúc với xa phía trước cơ thể, và trái bóng chết ngắn ở phía bên kia lưới" />
+          <figcaption>Bảng khung hình từ cùng đoạn phim (khung hình ở 2 fps). Hữu ích cho vị trí tiếp xúc và hình dáng cơ thể; vô ích cho góc độ, lực hay độ xoáy — xem “Giới hạn khi đọc khung hình” dưới đây.</figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="takeaways-h">
+        <h2 id="takeaways-h">Điểm chính yếu</h2>
+        <p class="sub">Phiên bản ngắn gọn, với tiêu chuẩn bằng chứng được áp dụng xuyên suốt trang này.</p>
+        <ol class="takeaways">
+          <li>
+            <strong>Hướng được xác định trước khi chạm bóng — bởi nơi bạn đứng và nơi mặt vợt hướng tới.</strong>
+            Thời gian bóng–vợt tiếp xúc chỉ ~3–5 ms, và lực cầm vợt không thể thay đổi tốc độ bật lại trong khoảng đó (Liu 1983; Grabiner et al. 1983). Việc đổi hướng đỉnh cao là một pha xoay người đồng nhất sớm, một bước chéo vào bóng, và một mặt vợt được định hướng trước tới mục tiêu trong khi hình dáng cẳng tay–vợt ~90° được giữ. Việc bẻ cổ tay để “triệt tiêu độ lệch” được xác định trong tài liệu huấn luyện là lỗi đổi hướng phổ biến nhất.
+          </li>
+          <li>
+            <strong>Xoáy ngược trên cú volley là có thật — nhưng không tồn tại tốc độ xoáy volley nào đã qua bình duyệt.</strong>
+            Không nghiên cứu nào được tìm thấy báo cáo độ xoáy volley theo rpm. Trung bình cú cắt cuối sân khoảng 2,100–3,300 rpm (Yandell 1997) mô tả các cú đánh cuối sân và không được sao chép sang volley. Điều đã được đo: một cú volley tiêu chuẩn trả lại ~100% tốc độ bóng đến; một cú volley bỏ nhỏ trả lại ~40% (Furuya et al. 2021).
+          </li>
+          <li>
+            <strong>“Cắt gọt” không có góc quỹ đạo vung vợt nào đã đo đứng sau nó.</strong>
+            Công trình đã qua bình duyệt chỉ mô tả cú volley tiêu chuẩn là tiến về phía trước và hơi xuống, với vợt di chuyển xuống chủ yếu <em>sau</em> khi chạm bóng ở các tay vợt trình độ cao (Elliott et al. 1988; Furuya et al. 2021). Không tồn tại quỹ đạo cao-xuống thấp theo độ, và không tồn tại so sánh động học cắt gọt-so với chặn. Hình chữ U/J thấy trong video huấn luyện quay chậm tốt nhất là một tín hiệu cảm giác — và là một lỗi chặt xuống đang chờ xảy ra nếu được dạy theo nghĩa đen.
+          </li>
+          <li>
+            <strong>Thời gian ở lưới không cho phép sửa chữa phản ứng.</strong>
+            Thời gian phản ứng đã đo đến chuyển động vợt đầu tiên là ~205–226 ms, cộng thêm 381–803 ms thời gian cú đánh (Chow et al. 1999). Một cú đánh vượt 90 mph đến chỗ một tay vợt volley đã áp sát tới 2 m từ lưới trong ~350 ms bỏ qua lực cản — và một pha trao đổi lưới-đến-lưới trong đánh đôi cho phép ~125 ms. Kiểm soát phải là tiền tiếp (feedforward): căn thời điểm bước nhảy tách chân, định vị, mặt vợt đặt trước, độ cứng đặt trước.
+          </li>
+          <li>
+            <strong>Cảm giác bóng là độ cứng đặt trước cộng với tốc độ vợt — không bao giờ là việc nới lỏng vào khoảnh khắc cuối.</strong>
+            EMG cho thấy hoạt động cẳng tay tăng dần về phía chạm bóng ở cả volley tiêu chuẩn và volley bỏ nhỏ, và không bao giờ giảm đột ngột (Furuya et al. 2021). Cú volley bỏ nhỏ yên tĩnh hơn về tổng thể và để vợt lật ngược sau chạm bóng; nó không thả lỏng lúc chạm bóng.
+          </li>
+          <li>
+            <strong>Khung kiểm soát công nghiệp là ẩn dụ, với một cầu nối chân thực.</strong>
+            Khoa học thần kinh ủng hộ các lệnh tiền tiếp (feedforward), mô hình nội tại, và điều tiết trở kháng qua đồng co bóp cho các hành động chặn bắt nhanh nói chung (Milner &amp; Franklin 2005; Crevecoeur &amp; Scott 2014; Maeda et al. 2018). Nó không ủng hộ một vòng lặp Plant/DCS/PLC/PID theo nghĩa đen cho cú volley, và không tồn tại nghiên cứu PID riêng cho quần vợt.
+          </li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="audit-h">
+        <h2 id="audit-h">Kiểm chứng khẳng định: trang cũ, từng khẳng định một</h2>
+        <p class="sub">Trang mà nghiên cứu này thay thế đã đưa ra sáu khẳng định, được khung trong ngôn ngữ hệ thống kiểm soát công nghiệp. Đây là điều bằng chứng làm với mỗi khẳng định.</p>
+
+        <article class="claim">
+          <blockquote><span class="cl">(a)</span> “Một cách cầm vợt thả lỏng với một khe hở lòng bàn tay tinh tế và cổ tay ổn định, không cứng nhắc biến cây vợt thành một cảm biến nhạy thay vì một cây gậy cứng.”</blockquote>
+          <div class="chips">
+            <span class="chip part">Được ủng hộ một phần như cảm giác</span>
+            <span class="chip refuted">Bị bác bỏ như cơ chế</span>
+            <span class="chip caution">Khe hở lòng bàn tay: chưa được kiểm chứng — không dạy</span>
+          </div>
+          <p><strong>Nhịp thả lỏng-rồi-chắc:</strong> được ủng hộ như một mô tả. Hoạt động cẳng tay tăng ngay trước khi chạm bóng, và các tay vợt giỏi không siết cách cầm vợt hay cổ tay cho đến trước chạm bóng (Chow et al. 1999). “Giữ lỏng khi di chuyển, chắc ngay trước chạm bóng” khớp với điều các tay vợt làm.</p>
+          <p><strong>“Cảm biến nhạy” kiểm soát độ bật lại:</strong> bị bác bỏ nếu hiểu theo nghĩa đen. Liu (1983) cho thấy vận tốc bật lại thực tế độc lập với độ chắc của cách cầm vợt (kẹp chặt so với đứng tự do), và Grabiner et al. (1983) không tìm thấy khác biệt đáng kể nào về vận tốc bóng sau chạm giữa cầm vợt bằng không và tối đa trên các cú chạm lệch tâm ở 10.62 m/s. Một cách cầm vợt lỏng hơn không “hấp thụ” tốc độ trong 3–5 ms tiếp xúc; sự hấp thụ của volley bỏ nhỏ đến từ tốc độ vợt trước chạm thấp hơn và lật ngược sau chạm (Furuya et al. 2021). Cách cầm vợt thay đổi kiểm soát vợt sau chạm và truyền rung động, không phải tốc độ bóng đi ra.</p>
+          <p><strong>Cổ tay “không cứng nhắc”:</strong> cần sửa. Cổ tay được ổn định, không lỏng — góc cẳng tay–vợt được giữ ở ~90° từ vung ra sau đến chạm bóng ở cả tay vợt giỏi và kém giỏi như nhau (MDPI 2026: volley thuận tay 91.2° → 90.9° ở người giỏi; volley trái tay 89.6° → 91.9°; một nghiên cứu J-STAGE về volley thuận tay đã đo 97.9° ± 9.9° đến 108.5° ± 12.2°, được duy trì). Ngay cả cú volley bỏ nhỏ cũng giữ khóa cổ tay và cách cầm vợt ở mức độ nào đó để hướng bóng qua lưới.</p>
+          <p><strong>Khe hở lòng bàn tay:</strong> không tồn tại nghiên cứu khe hở lòng bàn tay nào đã qua bình duyệt. Các nguồn duy nhất là giai thoại diễn đàn (Talk Tennis) và một lần nhắc trong huấn luyện — không nguồn nào đo kiểm soát mặt vợt, tốc độ bóng, hay độ chính xác. Câu “cảm biến so với gậy” chỉ tồn tại như một ẩn dụ được gắn nhãn rõ ràng cho cảm giác rung động, không phải vật lý.</p>
+          <div class="replacement">
+            <strong>Cách diễn đạt đã sửa</strong>
+            <p>“Chắc nhưng không nắm chết; độ cứng đặt trước khi chạm bóng.”</p>
+          </div>
+        </article>
+
+        <article class="claim">
+          <blockquote><span class="cl">(b)</span> “Việc tinh chỉnh góc mặt vợt đến từ ngón cái và ngón trỏ, trong khi các cơ vai lớn hơn chỉ đơn giản định vị khung vợt.”</blockquote>
+          <div class="chips">
+            <span class="chip refuted">Bị bác bỏ như đã viết</span>
+          </div>
+          <p><strong>Áp lực ngón tay mâu thuẫn với sự thống trị của ngón cái/ngón trỏ.</strong> Takahashi et al. (2000) đã đo áp lực ngón tay cao nhất ở đầu ngón cái <em>và ngón út</em>, và ở gốc ngón giữa và ngón áp út, trong các cú vung đánh và volley. Ngón trỏ hoàn toàn không phải là điểm áp lực đỉnh.</p>
+          <p><strong>Định hướng mặt vợt là kết quả của toàn bộ cánh tay.</strong> Elliott et al. (1988) nhận thấy chi trên và vợt có xu hướng di chuyển như một khối duy nhất, với chuyển động ở vai, khuỷu tay và cổ tay. Furuya et al. (2021) đã đo các cơ ổn định cẳng tay theo từng phía làm việc lúc chạm bóng — cơ gấp cổ tay quay chiếm ưu thế trên volley tiêu chuẩn thuận tay, với đồng co bóp gần 300%; cơ duỗi cổ tay quay chiếm ưu thế trên phía trái tay — cộng với một cú đẩy duỗi khuỷu tay do cơ tam đầu chiếm ưu thế. Đó là ổn định cổ tay chống lại va chạm, không phải lái bằng ngón tay.</p>
+          <p><strong>Vai và thân người làm nhiều hơn “chỉ đơn giản định vị” rất nhiều.</strong> Các chuyên gia cho thấy độ xoay thân trên lớn hơn đáng kể so với tay vợt chưa giỏi ở cả pha đưa vợt ra sau và vung về trước (p &lt; 0.05), và kết thúc pha đưa ra sau ở −47.2° ± 15.0° so với −66.8° ± 10.0° ở người chưa giỏi (J-STAGE). Trên volley trái tay, các tay vợt giữ vị trí vai (~−50°) cụ thể để hạn chế biến thiên mặt vợt (MDPI 2026). Các cơ vai xác định căn thời điểm, độ gọn và độ ổn định mặt vợt.</p>
+          <p>Các giai thoại ngón cái/ngón trỏ trong diễn đàn huấn luyện thực ra mô tả việc lăn cán vợt hơi về phía một sắc thái bán-Continental và siết <em>ba ngón cuối</em> — chưa được đo, và nói về sắc thái cách cầm vợt và nhịp siết, không phải góc đổi hướng.</p>
+          <div class="replacement">
+            <strong>Giảng dạy đã sửa</strong>
+            <p>Góc mặt vợt được xác định bởi cách cầm vợt Continental + xoay người đồng nhất + hình dáng cẳng tay–vợt ~90° được giữ như một khối. Các ngón tay duy trì cách cầm vợt và độ cứng đặt trước. Không gợi ý lái bằng ngón cái/ngón trỏ.</p>
+          </div>
+        </article>
+
+        <article class="claim">
+          <blockquote><span class="cl">(c)</span> “Cắt gọt qua bóng với một quỹ đạo chéo cao-xuống thấp nhẹ ổn định quỹ đạo mà không chặt xuống vào lưới.”</blockquote>
+          <div class="chips">
+            <span class="chip caution">Chưa được kiểm chứng như động học đã đo</span>
+            <span class="chip meta">Chỉ là ẩn dụ huấn luyện</span>
+          </div>
+          <p><strong>Điều đã được đo:</strong> Furuya et al. (2021) mô tả vợt volley tiêu chuẩn di chuyển về phía trước và hơi xuống, với chuyển động về trước bị giảm chấn lúc chạm bóng và chuyển động xuống chủ yếu <em>sau</em> chạm bóng; các quỹ đạo dọc của volley tiêu chuẩn và volley bỏ nhỏ tương tự nhau, chỉ khác đáng kể ~20–30 ms sau chạm bóng ở phía thuận tay. Bản tóm tắt ITF về Elliott et al. (1988) cũng báo cáo các tay vợt trình độ cao di chuyển vợt về phía trước và xuống sau chạm bóng. Không nghiên cứu nào báo cáo góc quỹ đạo vung cao-xuống thấp theo độ, một quỹ đạo chéo, hay bất kỳ kết quả ổn định quỹ đạo nào.</p>
+          <p><strong>Điều là quan sát huấn luyện:</strong> Essential Tennis (2025) mô tả các cú volley chuyên nghiệp trong quay chậm là bắt đầu phía trên điểm tiếp xúc và đi xuống — một hình chữ U ở phía thuận tay, một chữ J nhẹ thẳng hơn ở phía trái tay — tạo ra xoáy ngược và biên an toàn. Đó là quan sát video không có đo lường, và nó căng thẳng với cú volley tiêu chuẩn đã đo của Furuya: một cú đẩy về trước trả lại ~100% tốc độ bóng.</p>
+          <p><strong>“Ổn định quỹ đạo” chưa được xác lập.</strong> Không nghiên cứu nào đã so sánh volley cắt gọt so với volley chặn về độ phân tán, độ vượt lưới, hay độ sâu. Lực nâng xoáy ngược chống lại trọng lực và kéo dài đường bay — điều có thể giúp một cú volley thấp vượt lưới và bay xa, nhưng cũng có thể làm một cú volley cao bay dài. Bất kỳ sự ổn định nào cũng hợp lý hơn là đến từ mặt vợt mở đặt trước cộng với chuyển động vợt về trước qua chạm bóng, không phải từ chính việc cắt gọt. Và “cắt gọt / cao-xuống thấp” dễ suy biến thành chặt xuống hoặc xúc dưới — những lỗi mà chính các nguồn huấn luyện cảnh báo.</p>
+          <div class="replacement">
+            <strong>Tín hiệu thay thế được khuyến nghị</strong>
+            <p>“Đẩy ngắn về phía trước qua chạm bóng, mặt vợt hơi mở, kết thúc phía trước; để xoáy ngược là sản phẩm phụ.” Nếu từ “cắt gọt” được giữ ở bất cứ đâu, nó được gắn nhãn ẩn dụ huấn luyện không có độ đã đo.</p>
+          </div>
+        </article>
+
+        <article class="claim">
+          <blockquote><span class="cl">(d)</span> “Trọng tâm thấp và khối lượng cơ thể về trước hấp thụ các cú đánh vượt 90+ mph trong khi giữ điểm tiếp xúc ở phía trước.”</blockquote>
+          <div class="chips">
+            <span class="chip part">Được ủng hộ một phần</span>
+            <span class="chip caution">“Hấp thụ 90+ mph” bị thổi phồng</span>
+          </div>
+          <p><strong>Chạm bóng phía trước:</strong> được ủng hộ. Động học cho thấy chạm bóng phía trước cơ thể — phía thuận trên volley thuận tay, phía không thuận trên volley trái tay — với vung ra sau gọn (MDPI 2026; Elliott et al. 1988). Chao et al. (2008) đã đo chiều cao chạm bóng 106.8–122.5 cm, không có khác biệt đáng kể giữa các vị trí ngang. Không tìm thấy khoảng cách chạm bóng theo centimet phía trước xương ức nào đã qua bình duyệt, nên không trích dẫn ở đây.</p>
+          <p><strong>Khối lượng về trước:</strong> huấn luyện nhất quán gợi ý bước về phía trước và chéo vào bóng để trọng lượng cơ thể di chuyển qua một cú đánh ngắn, với sức mạnh đến từ chuyển giao cộng với tốc độ đến. Nhưng không nghiên cứu nào định lượng “sự hấp thụ” của một cú đánh 90 mph theo chiều cao trọng tâm. Tốc độ bóng không được thấm hút bởi khối lượng cơ thể — nó được đổi hướng bởi định hướng mặt vợt và vận tốc vợt lúc chạm bóng. Điều đà về trước thực sự làm là giữ vợt di chuyển về trước để bóng không thể đẩy mặt vợt lệch khỏi đường, và giữ chạm bóng phía trước để mặt vợt có thể được trình diện vuông góc.</p>
+          <p><strong>Bối cảnh 90 mph:</strong> Trung bình ATP Top-10 là một cú thuận tay 75 mph và một cú trái tay 68 mph (Infosys ATP Beyond The Numbers, dữ liệu TDI, tháng Mười 2024). Một cú đánh vượt 90+ mph là một nỗ lực thắng điểm cao hơn trung bình rất nhiều, không phải một quả bóng rải rác — và ở tốc độ đó vấn đề ràng buộc là thời gian (~350 ms từ cuối sân đến một tay vợt volley đã áp sát; xem thẻ Thời gian dưới đây), không phải khối lượng.</p>
+          <p><strong>Trọng tâm thấp:</strong> một bước nhảy tách chân rộng, gập gối là huấn luyện tiêu chuẩn cho một bước đạp bùng nổ và nhặt bóng thấp. Không nghiên cứu volley nào đo chiều cao khối tâm so với thành công trên bóng nhanh. Hãy giữ nó như một tín hiệu tư thế thể thao, không phải một bộ giảm chấn đã định lượng.</p>
+          <div class="replacement">
+            <strong>Giảng dạy đã sửa</strong>
+            <p>“Bước nhảy tách chân thấp và rộng, bước chéo về phía trước để gặp bóng phía trước; bước về trước của bạn giữ mặt vợt ổn định — nó không thấm hút 90 mph như một chiếc đệm.”</p>
+          </div>
+        </article>
+
+        <article class="claim">
+          <blockquote><span class="cl">(e)</span> Điểm chính: “Giữ cổ tay chắc nhưng các ngón tay nhạy; định vị khung vợt bằng chân và thân người, và để ngón cái/ngón trỏ xác định góc đổi hướng.”</blockquote>
+          <div class="chips">
+            <span class="chip refuted">Không đăng như đã viết</span>
+            <span class="chip part">Hai mệnh đề đầu có thể sửa</span>
+          </div>
+          <p>“Cổ tay chắc” có thể ủng hộ được nếu được định nghĩa là hình dáng cẳng tay–vợt ~90° được giữ, với các cơ ổn định gấp/duỗi chống lại va chạm. “Định vị khung vợt bằng chân và thân người” có thể ủng hộ được: xoay người đồng nhất, độ xoay thân người, và bước chéo quyết định nơi chạm bóng xảy ra và liệu mặt vợt có thể được trình diện ổn định hay không. “Ngón tay nhạy” gây hiểu lầm — các ngón tay đặt trước lực cầm vợt và độ cứng <em>trước</em> chạm bóng; chúng không thể cảm nhận-và-sửa trong 3–5 ms tiếp xúc, và độ chắc cách cầm vợt dù sao cũng không thay đổi vận tốc bật lại. Và mệnh đề cuối — ngón cái/ngón trỏ xác định góc đổi hướng — bị bác bỏ bởi dữ liệu áp lực ngón tay trong khẳng định (b). Gợi ý nó mời gọi chính việc vẩy cổ tay phá vỡ độ ổn định mặt vợt.</p>
+          <div class="replacement">
+            <strong>Điểm chính thay thế</strong>
+            <p>“Giữ hình dáng cẳng tay–vợt ~90° với cổ tay chắc; di chuyển bộ chân và xoay như một khối để gặp bóng phía trước; hướng mặt vợt tới nơi bạn muốn bóng đi trước chạm bóng và đẩy qua — không lái bằng ngón tay hay cổ tay trong khi chạm bóng.”</p>
+          </div>
+        </article>
+
+        <article class="claim">
+          <blockquote><span class="cl">(f)</span> Khung: cú volley như một hệ thống kiểm soát công nghiệp — Plant, DCS/PLC, sửa lỗi PID, triệt tiêu nhiễu loạn.</blockquote>
+          <div class="chips">
+            <span class="chip meta">Ẩn dụ thuần túy</span>
+          </div>
+          <p>Khoa học thần kinh ủng hộ các lệnh tiền tiếp (feedforward), mô hình nội tại, và điều tiết trở kháng qua đồng co bóp cho các hành động chặn bắt nhanh <em>nói chung</em> — Milner &amp; Franklin (2005) cho thấy hệ thần kinh thêm đồng co bóp tiền tiếp vào lần thử thứ hai của một trường lực mới, giảm một nửa lỗi quỹ đạo tay; Crevecoeur &amp; Scott (2014) lập luận độ trễ phản hồi ~50 ms cộng với độ cứng tầm ngắn một mình không thể giải thích các sửa chữa rất nhanh, và một bộ kiểm soát ước lượng trạng thái (dựa trên mô hình) phù hợp hơn; Maeda et al. (2018) cho thấy học tiền tiếp chuyển giao sang các phản hồi độ trễ dài (~50 ms). Tất cả đó là nghiên cứu với tay và nhiễu loạn, không phải volley.</p>
+          <p>Một vòng lặp PID theo nghĩa đen không chuyển giao: một cú volley không có tín hiệu lỗi liên tục để tích phân trong 3–5 ms tiếp xúc bên trong một cửa sổ phản ứng ~200 ms, nên sửa chữa trong khi chạm bóng là không thể về vật lý. “Triệt tiêu nhiễu loạn” trong kỹ thuật có nghĩa là đo lường và tác động liên tục; thay vào đó tay vợt volley đặt trước trở kháng và quỹ đạo <em>trước khi</em> nhiễu loạn đến. Điều ẩn dụ gợi tới — làm cứng dự đoán, dự đoán từ tín hiệu đối thủ, cập nhật từ lần thử này sang lần thử khác — là có thật, nhưng nó ánh xạ tới kiểm soát tiền tiếp và ước lượng trạng thái, không phải kiến trúc DCS/PLC. Phiên bản trung thực đầy đủ nằm trong mục kiểm soát vận động dưới đây.</p>
+        </article>
+      </section>
+
+      <section aria-labelledby="deep-h">
+        <h2 id="deep-h">Ba vấn đề, chuyên sâu</h2>
+        <p class="sub">Hướng, xoáy ngược, và thời gian — chuyển thẻ. Nhãn bằng chứng có trên mọi khẳng định: đã đo, huấn luyện, tính toán, hoặc không chính thức.</p>
+
+        <div class="tabbar" role="tablist" aria-label="Các chủ đề kiểm soát volley">
+          <button role="tab" id="tab-direction" aria-controls="panel-direction" aria-selected="true">Đổi hướng</button>
+          <button role="tab" id="tab-underspin" aria-controls="panel-underspin" aria-selected="false" tabindex="-1">Xoáy ngược &amp; cú volley bỏ nhỏ</button>
+          <button role="tab" id="tab-time" aria-controls="panel-time" aria-selected="false" tabindex="-1">Vấn đề thời gian</button>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="panel-direction" aria-labelledby="tab-direction">
+          <h3>Mặt vợt lúc chạm bóng quyết định hướng; bộ chân quyết định liệu bạn có thể trình diện mặt vợt đó hay không</h3>
+          <p><span class="tag">Đồng thuận huấn luyện</span>Yếu tố quyết định chính của hướng bóng là góc vợt lúc chạm bóng. Cảm giác khác nhau theo mục tiêu: đánh vào phía ngoài của bóng cho chéo sân, phía sau của bóng cho thẳng (tài liệu kiểm soát hướng Tennis Canada / AceCoach; Feel Tennis). Không tồn tại độ góc mặt vợt đã qua bình duyệt cho volley chéo sân so với dọc biên — nhất quán với phát hiện của trang volley Thái Cực đồng hành — nên không trích dẫn độ nào ở đây.</p>
+          <p><span class="tag">Huấn luyện — sửa chữa then chốt</span>Để đổi một quả bóng chéo sân thành dọc biên, <strong>không</strong> triệt tiêu độ lệch bằng cách bẻ cổ tay — Feel Tennis xác định đó là lỗi phổ biến nhất. Thay vào đó, đánh dứt khoát về phía trước và di chuyển chéo vào bóng: <em>hãy tạo góc cho chính bạn, không chỉ cây vợt.</em> Các điều chỉnh vị trí vợt nhỏ cho chéo sân so với dọc biên xảy ra bên trong một pha xoay ngang gọn ~45° với chuyển trọng lượng về trước (hướng dẫn volley The Tennis Tribe).</p>
+          <h3>Cơ thể đang làm gì, theo từng phía</h3>
+          <p><span class="tag">Đã đo</span>Chạm bóng volley thuận tay ở phía trước bên thuận với độ xoay thân người lớn hơn; chạm bóng volley trái tay ở phía không thuận với độ xoay hạn chế và một vị trí vai được giữ có chủ đích để giảm biến thiên mặt vợt (MDPI 2026). Các chuyên gia đưa vợt ra sau ít hơn tay vợt chưa giỏi trên volley thuận tay (−47.2° so với −66.8°, J-STAGE), giữ chạm bóng phía trước. Độ dài vung ra sau và vị trí vợt sau vai khác nhau giữa volley ở vạch giao bóng và ở lưới và giữa các phía (Elliott et al. 1988) — vị trí quyết định mức độ xoay có thể. Trên bóng đánh vào cơ thể, Chao et al. (2008) đã đo tỷ lệ 55% thuận tay / 45% trái tay, với các mẫu bước khác nhau theo phía.</p>
+          <h3>Định vị: đường phân giác, được gắn nhãn trung thực</h3>
+          <p><span class="tag">Đã đo — chỉ cuối sân</span>Benguigui et al. (2024, <em>Scientific Reports</em>) đã kiểm tra lý thuyết góc 1933 của Cochet trên 5,679 cú đánh Hawk-Eye từ 23 tay vợt nam top-100 và nhận thấy các chuyên gia định vị trên đường phân giác của các quỹ đạo có thể của đối thủ — một chiến thuật hình học đánh bại các chiến thuật xác suất trung bình/trung vị, được thực hiện chính xác hơn theo kinh nghiệm.</p>
+          <p><span class="tag warn">Hạn chế — đọc điều này</span>Bộ dữ liệu đó bị giới hạn ở các pha rải rác cuối sân với cả hai tay vợt sau các ô giao bóng và bóng được đánh sau một lần nảy. <strong>Volley và vị trí lưới bị loại trừ rõ ràng</strong>, vì việc tái định vị ở đó rất hạn chế. Vì vậy đường phân giác dựa trên bằng chứng cho thu hồi vị trí cuối sân, và chỉ là một <em>mở rộng huấn luyện</em> hợp lý ở lưới: đứng trên đường phân giác của hai lựa chọn cực đoan của người đánh vượt, dịch chuyển khi người đánh vượt di chuyển, và áp sát để thu hẹp phễu. Huấn luyện chiến thuật minh họa hiệu ứng áp sát — một tay vợt 6-ft bao phủ 7 ft mỗi phía để lại khoảng 503 sq ft không được bao phủ khi đứng 2 ft bên trong vạch giao bóng, so với ~293 sq ft khi áp sát tới ~3 ft từ lưới (Tactical Tennis). Đó là một minh họa, không phải một phép đo.</p>
+          <h3>Và tỷ lệ thắng bạn có thể đã thấy được trích dẫn</h3>
+          <p><span class="tag warn">Không chính thức — không trích dẫn như dữ liệu hướng</span>Không tồn tại tỷ lệ thành công volley chéo sân-so với dọc biên nào đã qua bình duyệt. Thống kê giải đấu US Open 2012 chính thức (qua báo cáo thứ cấp) có nam giới thắng 66% điểm tiến lên lưới và 68.7% điểm giao bóng-lên lưới; các phân tích Match Charting Project mở cho thấy lợi thế lưới phần lớn phản ánh <em>những</em> quả bóng nào tay vợt chọn để tiến lên, không phải hướng volley; thống kê phong trào của ~1,000 trận đấu (Next Level Stats) nhận thấy một cú volley phong trào điển hình thắng ~51% điểm so với ~47% cho một cú đánh cuối sân. Không số liệu nào trong số này cô lập hướng volley với chất lượng bóng đến được kiểm soát, nên không số liệu nào được trình bày ở đây như tỷ lệ thành công đổi hướng.</p>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="panel-underspin" aria-labelledby="tab-underspin" hidden>
+          <h3>Cú volley bỏ nhỏ, đã đo: ~40% tốc độ đến, và không thả lỏng lúc chạm bóng</h3>
+          <p><span class="tag">Đã đo</span>Furuya et al. (2021, <em>PLOS ONE</em>; 11 tay vợt nam đại học, EMG cộng video chạm bóng 1,000 fps) đã đo tốc độ bóng trả lại như một phần trăm của tốc độ đến. Cú volley tiêu chuẩn trả lại về cơ bản tất cả — thuận tay 104% ± 9%, trái tay 101% ± 10%. Cú volley bỏ nhỏ trả lại thuận tay 39% ± 4% và trái tay 40% ± 3% (p &lt; 0.001). Cú volley bỏ nhỏ đạt được điều đó bằng cách đến chậm hơn và để vợt lật ngược sau chạm bóng — các quỹ đạo vợt dọc của hai cú volley tương tự nhau, và sự khác biệt là độ dịch chuyển về trước và lật ngược sau chạm, không phải một quỹ đạo chéo cắt gọt.</p>
+          <p><span class="tag">Đã đo</span>Kết quả EMG giết chết một huyền thoại huấn luyện: hoạt động cẳng tay trong volley bỏ nhỏ thấp hơn trong volley tiêu chuẩn ngay trước và sau chạm bóng, <strong>nhưng nó tăng dần về phía chạm bóng ở mọi cơ và mọi điều kiện — sự ngừng kích hoạt đột ngột không bao giờ xảy ra.</strong> Đồng co bóp cẳng tay ở gần 100% (gấp/duỗi cân bằng) trong volley bỏ nhỏ; trong volley tiêu chuẩn thuận tay nó tăng về phía ~300% (gấp chiếm ưu thế), trong khi volley tiêu chuẩn trái tay ở dưới 100% (duỗi chiếm ưu thế). Cơ tam đầu chiếm ưu thế hơn cơ nhị đầu trong volley tiêu chuẩn — một cú đẩy duỗi khuỷu tay. Cảm giác bóng là một cài đặt trước yên tĩnh hơn, không phải một sự thả ra.</p>
+          <p><span class="tag">Đã đo</span>Độ chắc cách cầm vợt không xác định tốc độ bật lại: vận tốc bật lại thực tế độc lập với độ chắc cách cầm vợt (Liu 1983), và cầm vợt bằng không so với tối đa không tạo ra khác biệt đáng kể nào về vận tốc bóng sau chạm trên các cú chạm lệch tâm (Grabiner et al. 1983). Một bất đồng cần giữ hiển thị: Hatze (1976) đã mô hình hóa một cách cầm vợt chặt làm tăng xung lượng và sốc rung động, và công trình thuận tay lệch tâm gợi ý một cách cầm vợt chắc có thể giảm thời gian bay và độ lệch góc — vì vậy cách cầm vợt có thể quan trọng cho <em>độ chính xác và rung động</em> trên các cú đánh lệch tâm ngay cả khi nó không thay đổi <em>tốc độ</em>. Sự giảm tốc độ của volley bỏ nhỏ được giải thích bởi tốc độ vợt cộng lật ngược, không phải bởi một bàn tay lỏng.</p>
+          <h3>Vật lý xoáy ngược — và rpm không tồn tại</h3>
+          <p><span class="tag warn">Không tồn tại rpm volley</span><strong>Không tìm thấy tốc độ xoáy volley theo rpm nào đã qua bình duyệt.</strong> Nghiên cứu tốc độ cao US Open 1997 của Yandell đã quay 700+ cú đánh bao gồm volley, nhưng các bảng đã công bố có thể tiếp cận chỉ báo cáo cú đánh cuối sân và giao bóng. Chỉ để làm bối cảnh — cú đánh cuối sân, <em>không phải</em> volley: các cú trái tay xoáy ngược của nam giới trung bình 2,127–3,244 rpm trên 10 tay vợt (Courier 3,244 rpm; Chang 2,813 rpm) so với các cú trái tay xoáy cuộn 1,250–2,382 rpm; cú trái tay xoáy ngược của Novotna đạt 3,375 rpm; trung bình xoáy thuận tay ATP TDI Top-10 là 2,708 rpm. Bất kỳ trang nào nêu một rpm volley đều đang bịa ra nó.</p>
+          <p><span class="tag">Vật lý — chung</span>Xoáy ngược tạo ra lực nâng Magnus hướng lên chống lại trọng lực (Brody; khí động học tiêu chuẩn), vì vậy một trái bóng xoáy ngược bay lâu hơn và sâu hơn với cùng một lần phóng, rồi — ở một góc nảy nông — trượt và ở thấp; ở một góc dốc nó có thể dựng lên. Xoáy cuộn làm điều ngược lại. Đối với tay vợt volley: xoáy ngược nhẹ giúp một cú volley thấp vượt lưới và vẫn rơi vào, và giữ lần nảy thấp cho người đánh vượt; bay quá mức trên một cú volley cao có nguy cơ bay dài. Không tìm thấy hệ số nâng riêng cho volley hay độ chênh sâu nào.</p>
+          <h3>Đấm, chặn, bỏ nhỏ — điều thực sự được phân biệt</h3>
+          <p><span class="tag">Phân loại huấn luyện</span>Huấn luyện phân biệt cú đấm (đẩy ngắn về trước, mặt vợt hơi mở, xoáy ngược nhẹ như sản phẩm phụ), cú chặn (chuyển động tối thiểu, mặt vợt đặt trước chống lại tốc độ), cú bỏ nhỏ (hấp thụ, lật ngược), và cú volley vung (một cú vung cuối sân đầy đủ — trình độ cao và theo tình huống). <span class="tag">Đã đo</span>Cơ chế đã qua bình duyệt chỉ tồn tại cho tiêu chuẩn so với bỏ nhỏ (Furuya et al. 2021, ở trên). Không có độ góc mặt vợt hay quỹ đạo vung nào đã qua bình duyệt phân biệt một “volley cắt” với một “volley đấm”. Đồng thuận huấn luyện là xoáy ngược trên hầu hết volley là sản phẩm phụ của cách cầm vợt Continental + mặt vợt hơi mở + chuyển động ngắn về trước — không phải một cú cắt cắt gọt có chủ đích — ngoại trừ trên volley bỏ nhỏ và bóng thấp, nơi một mặt vợt mở hơn cần thiết để nâng bóng.</p>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="panel-time" aria-labelledby="tab-time" hidden>
+          <h3>Tại sao cú volley là dự đoán, không phải phản ứng</h3>
+          <p><span class="tag">Đã đo</span>Chow et al. (1999) đã đo thời gian phản ứng — từ thả bóng đến chuyển động vợt đầu tiên — ở <strong>226 ms ở phía thuận tay và 205 ms ở phía trái tay</strong> (trái tay ngắn hơn đáng kể), với thời gian cú đánh từ chuyển động đầu tiên đến chạm bóng là <strong>381 ms chống lại bóng nhanh lên tới 803 ms chống lại bóng chậm</strong>. Hoạt động cẳng tay tỷ lệ với tốc độ bóng đến và tăng ngay trước chạm bóng: siết muộn, giữ qua chạm bóng.</p>
+          <p><span class="tag warn">Bất đồng — đã gắn cờ</span>Andrew et al. (2003), kiểm tra các tay vợt mới đến trung cấp, nhận thấy thứ tự ngược lại — thuận tay ngắn hơn trái tay 14 ms — và thời gian tổng thể ngắn hơn 10–30 ms so với Chow, được cho là do trình độ kỹ năng và tốc độ bóng (16.5–26.3 m/s). Một nghiên cứu vận tốc bóng/chiếu sáng riêng biệt báo cáo thời gian phản ứng ~195–263 ms trên các điều kiện. Hãy dạy “~200–230 ms để bắt đầu di chuyển” như một khoảng, không phải một quy luật thuận tay/trái tay cố định.</p>
+
+          <div class="chart" role="img" aria-label="Biểu đồ thanh thời gian bay đã tính cho một cú đánh vượt 90 mph: 455 mili giây từ cuối sân đến một tay vợt volley ở vạch giao bóng, khoảng 400 mili giây với lực cản đến một tay vợt volley đã áp sát 2 mét từ lưới, 346 mili giây bỏ qua lực cản, và 124 mili giây trong một pha trao đổi đánh đôi lưới-đến-lưới. Các dấu đứt nét cho thấy thời gian phản ứng đã đo 205 mili giây trái tay và 226 mili giây thuận tay.">
+            <p class="chart-title">Thời gian bay của một cú đánh vượt 90 mph (40.2 m/s) so với thời gian phản ứng của bạn</p>
+            <p class="chart-note">Tính toán từ kích thước sân ITF (cuối sân–lưới 39 ft / 11.89 m; vạch giao bóng–lưới 21 ft / 6.40 m). Đường đứt nét: thời gian đã đo chỉ để <em>bắt đầu</em> di chuyển (Chow et al. 1999) — bản thân cú đánh cần thêm 381–803 ms.</p>
+            <div class="chart-plot">
+              <div class="marker" style="left:41%"><span style="transform:translateX(-108%)">Phản ứng trái tay 205 ms</span></div>
+              <div class="marker" style="left:45.2%"><span style="transform:translateX(-8%)">Phản ứng thuận tay 226 ms</span></div>
+              <div class="bar-row">
+                <div class="bar-label">Người đánh vượt ở cuối sân → tay vợt volley ở vạch giao bóng (18.3 m), bỏ qua lực cản — <b>455 ms</b></div>
+                <div class="bar-track"><div class="bar-fill" style="width:91%"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-label">Người đánh vượt ở cuối sân → tay vợt volley đã áp sát 2 m từ lưới (13.9 m), với lực cản (~35 m/s trung bình) — <b>≈400 ms</b></div>
+                <div class="bar-track"><div class="bar-fill" style="width:80%"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-label">Cùng 13.9 m, bỏ qua lực cản — <b>346 ms</b></div>
+                <div class="bar-track"><div class="bar-fill alt" style="width:69.2%"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-label">Pha trao đổi đánh đôi lưới-đến-lưới (~5 m), bỏ qua lực cản — <b>124 ms</b></div>
+                <div class="bar-track"><div class="bar-fill alt" style="width:24.8%"></div></div>
+              </div>
+              <div class="axis"><span>0 ms</span><span>125</span><span>250</span><span>375</span><span>500 ms</span></div>
+            </div>
+          </div>
+
+          <p>Ngay cả khi lực cản có lợi cho bạn, tổng thời gian có sẵn chống lại một cú vượt 90 mph thực sự tương đương với thời gian phản ứng cộng thời gian cú đánh — và trong một pha trao đổi đánh đôi gần nó <em>ít hơn riêng thời gian phản ứng</em>. Ở tốc độ trung bình ATP (thuận tay 75 mph = 33.5 m/s; trái tay 68 mph = 30.4 m/s) cùng các đường bay đó mất lâu hơn khoảng 15–25%, đó là lý do hầu hết volley câu lạc bộ cảm thấy có thể quản lý được và các cú vượt 90 mph thực sự thì không. Kết luận là mang tính cấu trúc: chống lại tốc độ, cú volley phải được tổ chức trước khi đối thủ đánh — căn thời điểm bước nhảy tách chân, định vị dựa trên đường phân giác, mặt vợt đặt trước, và độ cứng đặt trước tỷ lệ với tốc độ kỳ vọng.</p>
+          <h3>Điểm tiếp xúc, như đã đo</h3>
+          <p><span class="tag">Đã đo</span>Chao et al. (2008) đã đo chiều cao chạm bóng 106.8–122.5 cm trên các vị trí ngang (không có khác biệt đáng kể), với vận tốc bóng lúc chạm 14.63–18.95 m/s trong mẫu giỏi của họ. Elliott et al. đã dùng bóng trước chạm 15.7 m/s. Không tồn tại khoảng cách chạm bóng “centimet phía trước cơ thể” nào đã qua bình duyệt — “phía trước xương ức / phía trước bàn chân trước” vẫn là một tín hiệu huấn luyện, không phải một phép đo.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="motor-h">
+        <h2 id="motor-h">Kiểm soát vận động, được nêu trung thực</h2>
+        <p class="sub">Trang cũ đã khung cú volley như một hệ thống kiểm soát công nghiệp. Đây là điều khoa học kiểm soát vận động thực sự ủng hộ — được gắn nhãn chung, không riêng cho quần vợt, vì không nghiên cứu nào đã đo bất kỳ điều gì trong số này trong một cú volley.</p>
+        <p><strong>Tiền tiếp trước tiên.</strong> Các hành động chặn bắt nhanh chủ yếu dựa vào các lệnh tiền tiếp (feedforward) — quỹ đạo dự đoán, độ cứng đặt trước — vì độ trễ phản hồi cảm giác (~50 ms cho phản xạ độ trễ dài, lâu hơn cho sửa chữa tự nguyện) vượt quá cửa sổ sửa chữa hữu ích ở lưới.</p>
+        <p><strong>Điều tiết trở kháng là có thật.</strong> Hệ thần kinh nâng độ cứng nhớt-đàn hồi của cánh tay bằng đồng co bóp để dự đoán một nhiễu loạn, rồi giảm nó khi các mô hình nội tại cải thiện (Milner &amp; Franklin 2005: đồng co bóp tiền tiếp được thêm vào lần thử thứ hai trong một trường lực mới, giảm một nửa lỗi quỹ đạo tay). Theo thuật ngữ volley: độ cứng cách cầm vợt và cổ tay đặt trước tỷ lệ với tốc độ kỳ vọng, được chọn trước chạm bóng — phát hiện của Chow rằng hoạt động cẳng tay tỷ lệ với tốc độ bóng nhất quán với điều này. White et al. (2011) nhận thấy đỉnh lực cầm vợt ~65 ms <em>sau</em> tải đỉnh trong một nhiệm vụ gõ và được lập trình trước — kiểm soát vận động chung, không phải quần vợt, nhưng cùng dấu hiệu tiền tiếp.</p>
+        <p><strong>Các mô hình nội tại giải thích các sửa chữa nhanh thực sự xảy ra.</strong> Kiểm soát ước lượng trạng thái (dựa trên mô hình) phù hợp với các sửa chữa rất nhanh tốt hơn độ cứng thuần túy hay phản hồi PID thuần túy (Crevecoeur &amp; Scott 2014), và học tiền tiếp chuyển giao sang các phản hồi độ trễ dài, gợi ý một mô hình nội tại chung (Maeda et al. 2018). Theo thuật ngữ volley, “mô hình” là đọc tín hiệu đối thủ, định vị đường phân giác, và căn thời điểm bước nhảy tách chân — tất cả đều xảy ra trước khi bóng được đánh.</p>
+        <div class="metaphor-box">
+          <p class="mb-title">Chỉ là ẩn dụ — nếu khung công nghiệp được giữ chút nào</p>
+          <p>Plant / DCS / PLC / PID là một ẩn dụ cho cú volley, không phải một cơ chế. Dịch trung thực: “điểm đặt” = định hướng mặt vợt và độ cứng bạn đặt trước khi đối thủ đánh; “triệt tiêu nhiễu loạn” = trở kháng đặt trước bằng đồng co bóp, không phải sửa chữa liên tục; “sửa lỗi” = học giữa các điểm số và giữa các cú đánh, không bao giờ trong 3–5 ms chạm bóng. Không vòng lặp PID nào hoạt động trong khi chạm bóng, và không tồn tại các giá trị PID, trở kháng (N·m/rad), hay độ lợi tiền tiếp riêng cho quần vợt trong tài liệu.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="drills-h">
+        <h2 id="drills-h">Bài tập cho tay vợt câu lạc bộ</h2>
+        <p class="sub">Cho các tay vợt 3.0–5.0, tay vợt trẻ, và huấn luyện viên. Mỗi bài tập mang nhãn bằng chứng của nó — hầu hết bài tập lưới là đồng thuận huấn luyện, và trang nói như vậy thay vì tô vẽ chúng.</p>
+
+        <h3>Đổi hướng</h3>
+        <div class="drill">
+          <h4>Gọi-và-gửi <span class="tag">Huấn luyện — Tennis Canada / AceCoach</span></h4>
+          <p>Một người cho bóng gửi bóng trung bình; tay vợt volley gọi trước chéo sân, dọc biên, hoặc trong-ra ngoài, rồi tiến tới các pha cho bóng ngẫu nhiên không gọi. Chơi hết điểm, ai đến 7 trước. Phiên bản volley bắt đầu ngay sau vạch giao bóng (vị trí volley đầu tiên). Nó rèn luyện mặt vợt đặt trước cộng bước chéo — hai điều thực sự đổi hướng — thay vì vẩy cổ tay.</p>
+        </div>
+        <div class="drill">
+          <h4>Rải rác dọc biên-và-chéo <span class="tag">Huấn luyện — Sportplan</span></h4>
+          <p>Nhóm bốn người: một đầu luôn đánh chéo sân, đầu kia luôn dọc biên; đổi vai theo tiếng gọi của huấn luyện viên. Thi đấu cho pha rải rác dài nhất hoặc ít lỗi nhất. Rèn luyện giữ một định hướng mặt vợt trong khi di chuyển.</p>
+        </div>
+        <div class="drill">
+          <h4>Tính điểm mục tiêu <span class="tag">Huấn luyện — Active.com</span></h4>
+          <p>Các nón chia các ô giao bóng thành các vùng. Mười cú volley thuận tay được cho bóng chéo sân, rồi mười dọc biên, tính điểm 3/2/1 theo vùng. Bài học nó dạy: thay đổi mặt vợt nhỏ tạo ra thay đổi hướng lớn — với bộ chân di chuyển chéo. Tín hiệu cho cả ba: <em>“Hãy tạo góc cho chính bạn”</em> — bước chéo về phía trước hướng tới đường mục tiêu, hướng mặt vợt tới mục tiêu trước chạm bóng, đẩy qua.</p>
+        </div>
+
+        <h3>Kiểm soát xoáy ngược</h3>
+        <div class="drill">
+          <h4>Hai tốc độ đặt trước <span class="tag">Cơ sở đã đo — Furuya et al. 2021</span></h4>
+          <p>Luyện tập sự tương phản tiêu chuẩn-so với bỏ nhỏ như hai cài đặt trước được chọn trước khi cho bóng: một cú đẩy chắc trả tốc độ sâu, so với một cây vợt yên tĩnh cho phép lật ngược sau chạm và thả bóng ngắn — mà không cố “thả lỏng lúc chạm bóng”, điều dữ liệu EMG bác bỏ. Bắt đầu với cho bóng nhẹ; trong nghiên cứu, cú volley bỏ nhỏ được dùng bởi các tay vợt đã chơi nó tự tin trong trận đấu, vì vậy hãy coi nó là trình độ cao.</p>
+        </div>
+        <div class="drill">
+          <h4>Rải rác nhất quán tiến gần hơn <span class="tag">Huấn luyện — Sportplan</span></h4>
+          <p>Rải rác volley chéo sân bắt đầu ở vạch giao bóng; bước vào hướng lưới sau mỗi cú đánh, rồi lùi ra. Kiểm soát hơn sức mạnh, không vung ra sau, xoáy ngược nhẹ được chấp nhận như sản phẩm phụ cho hướng. Giữ mặt vợt hơi mở; không cắt gọt dưới bóng. Tín hiệu: <em>“Mặt vợt mở nâng bóng thấp; đẩy về trước kiểm soát độ sâu.”</em> Xoáy ngược là sản phẩm phụ — không đuổi theo độ xoáy.</p>
+        </div>
+
+        <h3>Hấp thụ tốc độ</h3>
+        <div class="drill">
+          <h4>Chặn chống lại tốc độ <span class="tag">Cơ sở đã đo — Chow 1999; Furuya 2021</span></h4>
+          <p>Chống lại bóng nhanh, giảm tốc độ về trước của vợt và độ cứng đặt trước phù hợp với tốc độ (hoạt động cẳng tay tỷ lệ với tốc độ bóng; cú volley bỏ nhỏ đơn giản là ít chuyển động về trước hơn). Cú volley chặn là một mặt vợt đặt trước với đẩy tối thiểu và chạm bóng phía trước.</p>
+        </div>
+        <div class="drill">
+          <h4>Tiến trình phản xạ volley gần <span class="tag">Huấn luyện — tiến trình tiêu chuẩn, không có liều lượng đã qua bình duyệt</span></h4>
+          <p>Một đồng đội ở vạch giao bóng cho bóng chắc vào một tay vợt volley cách lưới 2–3 m. Tay vợt volley bước nhảy tách chân và chặn tới một mục tiêu lớn (giữa sâu) — không vung ra sau, không vẩy cổ tay. Chỉ tăng tốc độ khi mặt vợt vẫn ổn định. Tín hiệu: <em>“Gặp nó phía trước, để bóng làm việc, kết thúc phía trước.”</em></p>
+        </div>
+
+        <div class="dont">
+          <h3>Điều không nên sao chép</h3>
+          <ul>
+            <li><strong>Chặt xuống / cắt gọt dưới bóng.</strong> Đóng mặt vợt vào lưới hoặc xúc bóng lên thành một cú bật lên, và không có lợi ích đã đo. Thay bằng cú đẩy ngắn về trước.</li>
+            <li><strong>Vẩy cổ tay để lấy góc.</strong> Được xác định là lỗi đổi hướng phổ biến nhất; nó phá vỡ hình dáng ~90° và độ ổn định mặt vợt. Tạo góc bằng bộ chân và thân người.</li>
+            <li><strong>Thử nghiệm cách cầm vợt khe hở lòng bàn tay.</strong> Một giai thoại diễn đàn chưa được đo; nó có nguy cơ mặt vợt lỏng chống lại tốc độ và sắc thái cách cầm vợt không nhất quán. Giữ đệm gót tay và khớp ngón trỏ trên bevel 2 (Continental), các ngón tay quấn, cách cầm vợt chắc ngay trước chạm bóng.</li>
+            <li><strong>Lái bằng ngón cái/ngón trỏ.</strong> Bị bác bỏ bởi phép đo áp lực ngón tay — đỉnh là đầu ngón cái và ngón út. Không gợi ý nó.</li>
+            <li><strong>Đổi cách cầm vợt giữa các phía.</strong> Không có thời gian ở lưới; Continental ở cả hai phía là huấn luyện nhất trí và nhất quán với dữ liệu thời gian phản ứng.</li>
+            <li><strong>Nới lỏng đột ngột lúc chạm bóng để lấy cảm giác.</strong> Bị EMG bác bỏ trực tiếp: hoạt động tăng dần và không bao giờ giảm. Thay vào đó dạy một cài đặt trước yên tĩnh hơn và một cây vợt chậm hơn.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="limits-h">
+        <h2 id="limits-h">Giới hạn khi đọc khung hình</h2>
+        <p class="sub">Điều video quay chậm của một điểm số có thể và không thể ủng hộ — cùng tiêu chuẩn áp dụng cho đoạn phim ở đầu trang này.</p>
+        <ul>
+          <li><strong>Một điểm số là một giai thoại.</strong> Đoạn phim Alcaraz cho thấy một cú volley bỏ nhỏ thấp duy nhất với các lần phát lại truyền hình. Nó có thể neo điều cú đánh trông như thế nào; nó không thể xác lập điều Alcaraz — hay bất kỳ ai — làm nói chung.</li>
+          <li><strong>30 fps không thể phân giải chạm bóng.</strong> Thời gian bóng–vợt tiếp xúc là ~3–5 ms; ở 30 fps một khung hình kéo dài ~33 ms, vì vậy bản thân chạm bóng rơi giữa các khung hình. Góc mặt vợt lúc chạm, hướng quỹ đạo vung qua chạm bóng, và bất kỳ chuyển động “cắt gọt” nào đều không đo được từ đoạn phim này.</li>
+          <li><strong>Không lực, không xoáy, không tốc độ.</strong> Lực cầm vợt, hoạt động cơ, tốc độ xoáy, và vận tốc bóng đòi hỏi phép đo có dụng cụ (EMG, cảm biến lực, máy quay tốc độ cao ở 1,000 fps, Hawk-Eye). Không điều nào có thể đọc từ các khung hình truyền hình, và không điều nào được khẳng định từ chúng ở đây.</li>
+          <li><strong>Góc truyền hình làm méo.</strong> Một góc máy quay duy nhất nén chiều sâu và xoay các góc biểu kiến; một mặt vợt “trông mở X độ” trên màn hình không phải là một phép đo.</li>
+          <li><strong>Thiên lệch lựa chọn.</strong> Các đoạn phim nổi bật cho thấy cú volley đã thành công. Chúng không nói gì về tỷ lệ thành công — đó là lý do các tỷ lệ của trang này đến từ thống kê và nghiên cứu đã gắn nhãn, không phải từ các điểm nổi bật.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="verify-h">
+        <h2 id="verify-h">Không thể kiểm chứng</h2>
+        <p class="sub">Đã hỏi, đã tìm, và không tìm thấy trong tài liệu. Những điều này vẫn mở thay vì được lấp đầy bằng các con số có vẻ hợp lý.</p>
+        <ul class="verify-list">
+          <li>Bất kỳ tốc độ xoáy volley theo rpm nào đã qua bình duyệt — thuận tay hay trái tay, đấm, cắt, hay bỏ nhỏ. (Yandell đã quay volley vào 1997; không tìm thấy bảng volley nào trong các nguồn có thể tiếp cận.)</li>
+          <li>Độ góc mặt vợt volley đã qua bình duyệt cho chéo sân so với dọc biên, cắt so với đấm, hay bóng thấp so với cao.</li>
+          <li>Độ nghiêng quỹ đạo vung theo độ cho bất kỳ loại volley nào, và bất kỳ phân biệt động học “cắt gọt so với chặn” nào.</li>
+          <li>Khoảng cách chạm bóng phía trước cơ thể (cm) từ các nghiên cứu volley đã qua bình duyệt.</li>
+          <li>Bất kỳ định lượng nào về chiều cao khối tâm “hấp thụ” một tốc độ bóng nhất định.</li>
+          <li>Bất kỳ phép đo nào về ảnh hưởng của cách cầm vợt khe hở lòng bàn tay lên độ chính xác, tốc độ bóng, hay độ ổn định mặt vợt.</li>
+          <li>Kiểm soát góc mặt vợt độc lập bằng ngón cái/ngón trỏ (không tìm thấy phép đo nào; dữ liệu áp lực ngón tay sẵn có mâu thuẫn với nó).</li>
+          <li>Các thông số PID/DCS/PLC riêng cho quần vợt, giá trị trở kháng (N·m/rad), hay độ lợi tiền tiếp trong volley.</li>
+          <li>Tỷ lệ thành công volley chéo sân so với volley dọc biên kiểm soát chất lượng bóng đến.</li>
+          <li>Câu thường được trích dẫn “lực cầm vợt tăng ~50 ms trước chạm bóng” như một phép đo volley sơ cấp — chỉ tìm thấy hồi tưởng diễn đàn thứ cấp về nghiên cứu thuận tay.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="sources-h">
+        <h2 id="sources-h">Nguồn</h2>
+        <p class="sub">Các nguồn đã qua bình duyệt và sơ cấp mang các con số; các nguồn huấn luyện được gắn nhãn huấn luyện. Tất cả được đọc vào 28 tháng Mười một 2026.</p>
+        <h3>Đã qua bình duyệt / sơ cấp</h3>
+        <ul class="sources">
+          <li>Furuya et al. 2021, <em>PLOS ONE</em> — tốc độ trả lại tiêu chuẩn ~100% so với bỏ nhỏ ~40%; EMG tăng dần, không bao giờ thả lỏng đột ngột; vợt lật ngược. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8439447/">pmc.ncbi.nlm.nih.gov/articles/PMC8439447</a> <span class="kind">(đã kiểm chứng trực tiếp trong cửa sổ nghiên cứu)</span></li>
+          <li>MDPI 2026, động học volley — vợt–cẳng tay ~90° được duy trì; các mẫu vai và khung chậu. <a href="https://www.mdpi.com/2411-5142/11/2/203">mdpi.com/2411-5142/11/2/203</a></li>
+          <li>J-STAGE, động học volley thuận tay — vợt–cẳng tay 97.9–108.5°; độ xoay thân người chuyên gia; đưa ra sau −47.2° so với −66.8°. <a href="https://www.jstage.jst.go.jp/article/tennis/29/0/29_1/_article/-char/en">jstage.jst.go.jp/article/tennis/29/0/29_1</a></li>
+          <li>Chao et al. 2008, ISBS (bao gồm tóm tắt Chow et al. 1999) — thời gian phản ứng và cú đánh; chiều cao chạm bóng 106.8–122.5 cm; vận tốc bóng lúc chạm 14.63–18.95 m/s. <a href="https://ojs.ub.uni-konstanz.de/cpa/article/download/1922/1790">ojs.ub.uni-konstanz.de/cpa/article/download/1922/1790</a></li>
+          <li>Liu 1983 — vận tốc bật lại thực tế độc lập với độ chắc cách cầm vợt. <a href="https://pubmed.ncbi.nlm.nih.gov/6645867/">pubmed.ncbi.nlm.nih.gov/6645867</a></li>
+          <li>Grabiner et al. 1983 — cầm vợt bằng không so với tối đa: không khác biệt về vận tốc sau chạm. <a href="https://pubmed.ncbi.nlm.nih.gov/6656566/">pubmed.ncbi.nlm.nih.gov/6656566</a></li>
+          <li>Takahashi et al. 2000 — đỉnh áp lực ngón tay ở đầu ngón cái và ngón út. <a href="https://cir.nii.ac.jp/crid/1390282681047462656?lang=en">cir.nii.ac.jp/crid/1390282681047462656</a></li>
+          <li>Benguigui et al. 2024, <em>Scientific Reports</em> — đường phân giác Cochet được ủng hộ cho rải rác cuối sân (5,679 cú đánh Hawk-Eye); volley bị loại trừ. <a href="https://pure.cardiffmet.ac.uk/ws/portalfiles/portal/5493779/41598_2024_Article_53136.pdf">pure.cardiffmet.ac.uk (PDF)</a></li>
+          <li>Milner &amp; Franklin 2005 — đồng co bóp tiền tiếp và trở kháng; giảm lỗi ~50% (với tay chung). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1474192/">pmc.ncbi.nlm.nih.gov/articles/PMC1474192</a></li>
+          <li>Crevecoeur &amp; Scott 2014 — độ trễ phản hồi ~50 ms; kiểm soát ước lượng trạng thái (chung). <a href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003869">journals.plos.org/ploscompbiol</a></li>
+          <li>Maeda et al. 2018 — học tiền tiếp chuyển giao sang các phản hồi độ trễ dài (chung). <a href="https://www.jneurosci.org/node/637362.full.print">jneurosci.org/node/637362</a></li>
+          <li>White et al. 2011 — đỉnh lực cầm vợt ~65 ms sau tải đỉnh, được lập trình trước (nghiên cứu trở kháng cầm vợt chung). <a href="https://pubmed.ncbi.nlm.nih.gov/21640167/">pubmed.ncbi.nlm.nih.gov/21640167</a></li>
+          <li>Công trình lực cầm vợt Knudson (thuận tay, không phải volley) — cách cầm vợt trước chạm nhất quán; lực đỉnh sau chạm 4–309 N. <a href="https://cir.nii.ac.jp/crid/1361418520290330752">cir.nii.ac.jp/crid/1361418520290330752</a></li>
+        </ul>
+        <h3>Dữ liệu chính thức / nhà phân tích</h3>
+        <ul class="sources">
+          <li>ATP Infosys Beyond The Numbers (TDI) — Trung bình Top-10: thuận tay 75 mph, trái tay 68 mph; xoáy thuận tay 2,708 rpm (cú đánh cuối sân). <a href="https://www.atptour.com/en/news/dimitrov-infosys-atp-beyond-the-numbers-october-2024/">atptour.com</a></li>
+          <li>Kích thước sân ITF qua tóm tắt Sport Rules — tổng 78 ft; 39 ft cuối sân–lưới; 21 ft vạch giao bóng–lưới. <a href="https://sportrules.org/tennis/tennis-court-dimensions-and-markings/">sportrules.org</a></li>
+          <li>Nghiên cứu xoáy Yandell qua đăng lại diễn đàn — chỉ rpm cắt/xoáy cuộn cuối sân; không có bảng volley. <a href="https://tt.tennis-warehouse.com/index.php?threads/myth-of-heavy-shot-explained-part-3.77907/">tt.tennis-warehouse.com</a></li>
+          <li>Brody, “cửa sổ” đường bay bóng — lực nâng Magnus xoáy ngược và hành vi bay (vật lý chung). <a href="https://tennisone.tennisplayer.net/club/lessons/brody/windows/accept.php">tennisone.tennisplayer.net</a></li>
+        </ul>
+        <h3>Huấn luyện (được gắn nhãn huấn luyện, không phải phép đo)</h3>
+        <ul class="sources">
+          <li>Essential Tennis, hướng dẫn volley — quan sát quay chậm U/J cao-xuống thấp. <a href="https://www.essentialtennis.com/mastering-tennis-volley-complete-guide/">essentialtennis.com</a></li>
+          <li>Feel Tennis — đổi hướng bằng cách di chuyển chéo, không phải góc cổ tay. <a href="https://www.feeltennis.net/cross-court-down-the-line/">feeltennis.net</a></li>
+          <li>AceCoach / Tennis Canada, Kiểm soát hướng — mặt vợt quyết định hướng; bài tập gọi-và-gửi. <a href="https://acecoach.com/wp-content/uploads/2022/02/DirectionControl.pdf">acecoach.com (PDF)</a></li>
+          <li>Crespo, tóm tắt cơ sinh học ITF (Elliott et al. 1988) — các tay vợt trình độ cao di chuyển vợt về phía trước và xuống sau chạm bóng. <a href="http://miguelcrespo.net/wp-content/uploads/2020/01/1998-Crespo-What-research-ITF-CSSR-17.pdf">miguelcrespo.net (PDF)</a></li>
+          <li>Đoạn phim: Tennis TV, Facebook, 7 tháng Mười một 2026 — volley bỏ nhỏ thấp của Alcaraz, Rolex Paris Masters. <a href="https://www.facebook.com/reel/988079243776455/">facebook.com/reel/988079243776455</a></li>
+        </ul>
+      </section>
+
+      <footer>
+        <p>Trang nghiên cứu chuyên sâu được xây dựng để thay thế bài viết hướng volley trước đây. Nghiên cứu đồng hành: <a href="https://protennis-player.github.io/research/taichi-volley-vi.html">Volley Thái Cực — khung ~90° và bàn tay mềm, đã đo</a>. Nơi trang này và một khẩu hiệu huấn luyện bất đồng, bằng chứng đã gắn nhãn thắng; nơi bằng chứng cạn kiệt, trang nói như vậy.</p>
+      </footer>
+
+    </main>
+
+    <script>
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+        function select(tab, focus) {
+          tabs.forEach(function (t) {
+            var panel = document.getElementById(t.getAttribute('aria-controls'));
+            var on = t === tab;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            t.tabIndex = on ? 0 : -1;
+            if (panel) panel.hidden = !on;
+          });
+          if (focus) tab.focus();
+        }
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener('click', function () { select(tab, false); });
+          tab.addEventListener('keydown', function (e) {
+            var j = null;
+            if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+            else if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+            else if (e.key === 'Home') j = 0;
+            else if (e.key === 'End') j = tabs.length - 1;
+            if (j !== null) { e.preventDefault(); select(tabs[j], true); }
+          });
+        });
+      })();
+    </script>
+  <nav class="post-nav">
+  <a href="index-vi.html">&larr; Mục lục nghiên cứu</a>
+  <a href="index-vi.html">Tất cả nghiên cứu</a>
+  <a href="split-step-neurology-vi.html">Bước nhảy tách chân đỉnh cao &rarr;</a>
+</nav>
+<footer class="tu-footer">
+  <p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
+  <p class="meta">Tennis Unified Library · Tennis Future Lab · Mục lục nghiên cứu</p>
+</footer>
+</body>
+</html>
