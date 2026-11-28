@@ -1,111 +1,390 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Stop Muscling Your Serve — Tennis Unified Library</title>
-  <meta name="description" content="How elite servers generate effortless racquet head speed through ground reaction force, hip-shoulder separation, passive trophy drop, and forearm pronation.">
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="canonical" href="https://protennis-player.github.io/posts/01_serve_chain.html">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Stop Muscling Your Serve — Tennis Unified Library">
-  <meta property="og:description" content="How elite servers generate effortless racquet head speed through ground reaction force, hip-shoulder separation, passive trophy drop, and forearm pronation.">
-  <meta property="og:url" content="https://protennis-player.github.io/posts/01_serve_chain.html">
-  <meta property="og:site_name" content="Tennis Unified Library">
-  <meta property="og:image" content="https://protennis-player.github.io/media/serve-racket-drop.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Stop Muscling Your Serve — Tennis Unified Library">
-  <meta name="twitter:description" content="How elite servers generate effortless racquet head speed through ground reaction force, hip-shoulder separation, passive trophy drop, and forearm pronation.">
-  <meta name="twitter:image" content="https://protennis-player.github.io/media/serve-racket-drop.jpg">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="canonical" href="https://protennis-player.github.io/posts/01_serve_chain.html">
+<style>
+.breadcrumb{max-width:880px;margin:0 auto;padding:22px 20px 0}
+.breadcrumb,.breadcrumb a{color:#54656f}
+.hero p,.section-head p,.meta{color:#44503f}
+.eyebrow{color:#17573a}
+.site-top .site-brand,.site-top .brand{color:#d4ff14}
+.site-top .site-nav a.active{color:#d4ff14}
+.post-nav{max-width:880px;margin-left:auto;margin-right:auto;padding-left:20px;padding-right:20px}
+.tu-footer,.tu-footer p,.tu-footer a{color:#54656f}
+h1{color:#14201a}
+@media (prefers-color-scheme: dark){
+.breadcrumb,.breadcrumb a{color:#a7b7c2}
+.hero p,.section-head p,.meta{color:#c3ccb8}
+.eyebrow{color:#8fd0a8}
+.tu-footer,.tu-footer p,.tu-footer a{color:#a7b7c2}
+h1{color:#edf4f7}
+}
+</style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Guide 01 — Stop Muscling Your Serve: The Kinetic Chain, Measured</title>
+<style>
+  button, [role="button"], select, summary { min-height: 2.25rem; }
+  :root{
+    --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece4; --ink:#1c1a16; --ink2:#4c473e;
+    --line:#d8d2c4; --accent:#1d5c3f; --accent-ink:#ffffff; --warn:#9a4a12; --warn-bg:#fbeedd;
+    --good:#1d5c3f; --good-bg:#e3efe7; --bad:#8c2f22; --bad-bg:#f7e3df; --mid:#6b5410; --mid-bg:#f5ecc9;
+    --chip:#efece4;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#141311; --surface:#1e1c19; --surface2:#262320; --ink:#f0ece2; --ink2:#c9c2b2;
+      --line:#3d3933; --accent:#7fc79e; --accent-ink:#0e2417; --warn:#f0b27a; --warn-bg:#3a2a18;
+      --good:#8fd3ab; --good-bg:#1d3226; --bad:#f0a294; --bad-bg:#3d211c; --mid:#e8d189; --mid-bg:#38300f;
+      --chip:#262320;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;line-height:1.65;font-size:17px}
+  h1,h2,h3{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;line-height:1.2;color:var(--ink)}
+  a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 64px}
+  header.hero{padding:44px 0 8px}
+  .guide-no{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);font-weight:700}
+  h1{font-size:clamp(2rem,6vw,3.1rem);margin:.35em 0 .3em}
+  .lede{font-size:1.13rem;color:var(--ink2);max-width:44em}
+  .lede strong{color:var(--ink)}
+  section{margin-top:44px}
+  h2{font-size:1.55rem;border-bottom:2px solid var(--accent);padding-bottom:6px;margin-bottom:14px}
+  h3{font-size:1.15rem;margin:1.4em 0 .4em}
+  p{margin:.7em 0}
+  ul,ol{padding-left:1.3em} li{margin:.45em 0}
+  .small{font-size:.88rem;color:var(--ink2)}
+  .models{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:18px}
+  .model{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .model h3{margin:0 0 4px;font-size:1.2rem}
+  .model .role{font-weight:700;color:var(--accent);font-size:.85rem;letter-spacing:.04em;text-transform:uppercase}
+  .model .big{font-family:Georgia,serif;font-size:1.7rem;margin:6px 0 2px}
+  .videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  figure{margin:0}
+  video{width:100%;border-radius:10px;background:#000;display:block}
+  figcaption{font-size:.85rem;color:var(--ink2);margin-top:6px}
+  .sheet{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+  .limits{background:var(--warn-bg);color:var(--ink);border-radius:10px;padding:14px 18px;font-size:.95rem}
+  .limits strong{color:var(--warn)}
+  .takeaways{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 22px 14px}
+  .audit{display:grid;gap:14px}
+  .claim{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .claim blockquote{margin:0 0 8px;font-family:Georgia,serif;font-style:italic;font-size:1.02rem}
+  .verdict{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:3px 11px;margin-bottom:6px}
+  .v-good{background:var(--good-bg);color:var(--good)} .v-mid{background:var(--mid-bg);color:var(--mid)} .v-bad{background:var(--bad-bg);color:var(--bad)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+  .stat{background:var(--surface2);border-radius:10px;padding:14px 16px}
+  .stat .n{font-family:Georgia,serif;font-size:1.9rem;line-height:1.1}
+  .stat .l{font-size:.88rem;color:var(--ink2)}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  th,td{padding:9px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  th{background:var(--surface2);color:var(--ink)}
+  tr:last-child td{border-bottom:none}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .versus{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .vs{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .vs h3{margin-top:0}
+  .tag{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:6px;font-size:.76rem;font-weight:700;padding:2px 8px;margin-right:4px;color:var(--ink)}
+  .donot{background:var(--bad-bg);border-radius:10px;padding:6px 20px 12px}
+  .donot h3{color:var(--bad)}
+  .sources{font-size:.9rem;word-break:break-word}
+  .sources li{margin:.55em 0}
+  .chart{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .bar-row{display:grid;grid-template-columns:118px 1fr 74px;gap:10px;align-items:center;margin:7px 0;font-size:.85rem}
+  .bar-track{background:var(--surface2);border-radius:5px;height:16px;overflow:hidden}
+  .bar-fill{background:var(--accent);height:100%}
+  .bar-val{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+  footer{margin-top:52px;border-top:1px solid var(--line);padding-top:16px;font-size:.88rem;color:var(--ink2)}
+  @media (max-width:480px){ .bar-row{grid-template-columns:96px 1fr 64px;font-size:.78rem} th,td{padding:7px 6px;font-size:.85rem} }
+</style>
 </head>
 <body>
-  <header class="site-top"><a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a><nav class="site-nav" aria-label="Sections"><a href="https://protennis-player.github.io/index.html">Home</a><a href="../index.html#tennis-research">Tennis Research</a><a class="active" href="../index.html#stroke-guides">Stroke Guides</a><a href="../blog/index.html">Blog (107)</a><a href="https://rss.com/podcasts/the-power-of-now/" target="_blank" rel="noopener">Podcast</a><a href="https://tenniskb.github.io/" target="_blank" rel="noopener">Tennis Unified Library</a><a href="https://tenniskb.github.io/books/" target="_blank" rel="noopener">Books</a></nav></header>
+<header class="site-top">
+<a class="site-brand" href="https://tenniskb.github.io/"><img src="../assets/tfl_logo.png" alt="Tennis Unified Library logo"><span>Tennis Unified</span></a>
+<nav class="site-nav" aria-label="Primary">
+<a href="../index.html">Tennis Research</a>
+<a href="../research/index.html">Research Index</a>
+<a href="../index.html#stroke-guides" class="active">Stroke Guides</a>
+<a href="../research/taichi-volley.html">Taichi Volley</a>
+</nav>
+<div class="site-right">Tennis Unified Library</div>
+</header>
+<nav class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="../index.html#stroke-guides">Stroke Guides</a> / #01 Stop Muscling Your Serve</nav>
+<div class="wrap">
 
-  <main class="wrap">
-    <div class="breadcrumb"><a href="https://tenniskb.github.io/">Home</a> / <a href="../index.html">Tennis Research</a> / <a href="../index.html#stroke-guides">Stroke Guides</a> / Stop Muscling Your Serve</div>
+<header class="hero">
+  <div class="guide-no">Guide 01 · Serve · Deep-research edition · 28 Nov 2026</div>
+  <h1>Stop Muscling Your Serve</h1>
+  <p class="lede">The old version of this guide told a clean story: legs and trunk make the power, the shoulder just delivers it, and the racket drops “passively” into place. The measured evidence supports the spirit of that story — and corrects almost every sentence of it. This edition rebuilds the guide claim by claim from peer-reviewed serve biomechanics, with three tour models: <strong>Jannik Sinner</strong> (efficiency and a repeatable toss), <strong>Ben Shelton</strong> (the speed outlier), and <strong>Aryna Sabalenka</strong> (the player who fixed her chain instead of adding muscle). One honesty note up front: <strong>no peer-reviewed biomechanical analysis exists for any of the three individually</strong> — what exists is tour radar/tracking data, Australian Open skeletal tracking for Sinner, and a well-documented coaching overhaul for Sabalenka. Every number below carries its source and its population.</p>
 
-    <header class="post-head">
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow">Biomechanics Guide #01 · Serve</div>
-          <h1>Stop Muscling Your Serve</h1>
-          <p class="muted">Serve Kinetic Chain · Jannik Sinner, Ben Shelton, Aryna Sabalenka</p>
-        </div>
-        <img class="site-logo" src="../assets/tfl_logo.png" alt="TFL Tennis Future Lab logo">
-      </div>
-    </header>
+  <div class="models">
+    <div class="model">
+      <div class="role">Speed outlier</div>
+      <h3>Ben Shelton</h3>
+      <div class="big">150 mph</div>
+      <p class="small">Fastest recorded serve — Indian Wells 2025 vs Navone (ATP, verified live 28 Nov 2026). Also 149 mph at the US Open 2023, the fastest of that tournament. Averages (Tennis Abstract via Tennis Creative, secondary): 117.5 mph first / <strong>103.1 mph second</strong> — the second-serve average is the real outlier stat; fastest second serve 143 mph, US Open 2023. Radar caution: an uncorrected 158 mph stadium reading (US Open 2026) was revised to 144 mph on Hawk-Eye review — only corrected figures are cited here. Mechanics: coaching reports only (compact action, low toss, early deep leg bend) — no lab data.</p>
+    </div>
+    <div class="model">
+      <div class="role">Efficiency model</div>
+      <h3>Jannik Sinner</h3>
+      <div class="big">2.04 m/s leg drive</div>
+      <p class="small">Australian Open 2024 skeletal tracking (tournament system, not a journal paper): leg-drive speed 2.04 m/s — fastest of the four semifinalists; arm (wrist) speed 9.36 m/s, second fastest; toss horizontal variability just 28 cm, second lowest. Fastest serve 210 km/h at AO 2024; averages 118.1 / 94.5 mph (Tennis Abstract via Tennis Creative, secondary). Elite leg drive plus a repeatable toss at merely tour-average peak speed — that is the transferable lesson. Online “frame-by-frame” joint numbers for Sinner are coaching estimates, not measurements.</p>
+    </div>
+    <div class="model">
+      <div class="role">Fix-the-chain model</div>
+      <h3>Aryna Sabalenka</h3>
+      <div class="big">214 km/h (133 mph)</div>
+      <p class="small">Fastest recorded, 2018 WTA Elite Trophy — widely listed #2 all-time, with a caveat: the officially recognised WTA record in some listings remains Lisicki’s 210.8 km/h (131 mph, 2014), because Sabalenka’s mark lacks WTA-recognised measurement in those listings. Sources disagree on recognition, not on the reading. Averages 106.6 / 90.8 mph (Tennis Abstract via Tennis Creative). The mechanics story: biomechanist Gavin MacMillan’s 2022 overhaul found her tossing (left) arm dropping too far and pulling the hitting shoulder, with toss/weight-shift desync. Double faults fell from a tour-high <strong>428 in 2022 to roughly half</strong> the next season (WTA reporting) — a coaching case report, not a lab study.</p>
+    </div>
+  </div>
+</header>
 
-    <article class="article-body">
-      <p class="article-lead">When you watch elite servers like Jannik Sinner, Ben Shelton, or Aryna Sabalenka, their power comes from a strict proximal-to-distal kinetic chain—not from muscling the ball with the shoulder.</p>
+<section>
+  <h2>Watch first: the model serve</h2>
+  <p>The footage below is Alexander Zverev serving against Ben Shelton at the Nitto ATP Finals (Tennis TV reel) — the same source used by the <a href="../research/elite-serve-biomechanics.html">Elite Serve Biomechanics</a> research page. Zverev’s full kinetic chain is the visual anchor for this guide; the three players above supply the tour numbers.</p>
+  <div class="videos">
+    <figure>
+      <video controls preload="metadata" playsinline src="../media/guide-01-serve-chain-research/serve_crop.mp4"></video>
+      <figcaption>Serve reel, real time (first 32 s, cropped). Source: Tennis TV via Facebook reel 1147591504588274.</figcaption>
+    </figure>
+    <figure>
+      <video controls preload="metadata" playsinline src="../media/guide-01-serve-chain-research/serve_crop_slowmotion_0.5x.mp4"></video>
+      <figcaption>The same clip at 0.5× — watch the order: legs drive up, trunk turns, the racket lags behind, then the arm whips through last.</figcaption>
+    </figure>
+  </div>
+  <figure style="margin-top:16px">
+    <img class="sheet" src="../media/guide-01-serve-chain-research/contact_sheet_crop.jpg" alt="Contact sheet of frames from the Zverev serve reel, showing the serve sequence from toss through contact and follow-through" />
+    <figcaption>Contact sheet from the reel — the visible sequence: coil, drive, lag, contact high and in front, land inside the court.</figcaption>
+  </figure>
+  <div class="limits" style="margin-top:14px"><strong>Frame-reading limits:</strong> this is an edited compilation shot at a wide angle. Joint angles, sequencing timing, and muscle activation <strong>cannot</strong> be measured from these frames. The reel is a visual anchor only — every claim in this guide comes from the laboratory and tracking research cited below, not from reading these pictures.</div>
+</section>
 
-      <div class="phase-grid">
-        <div class="phase-card"><h3>1. Ground Reaction Force &amp; Hip-Shoulder Separation</h3><p>As the knees bend and the hips drive up and into the court, the pelvis rotates forward while the shoulders stay coiled sideways. That stretch across the anterior oblique sling stores massive elastic energy.</p></div>
-        <div class="phase-card"><h3>2. Thoracic Extension &amp; The Trophy Drop</h3><p>The chest opens toward the sky while the hitting elbow stays aligned with the shoulder plane. As the legs peak their upward drive, the torso snaps forward, pulling the racquet head down into a deep &quot;back-scratch&quot; drop passively—not by muscling it down.</p></div>
-        <div class="phase-card"><h3>3. Shoulder External-to-Internal Rotation</h3><p>The glenohumeral joint rapidly transitions from extreme external rotation (layback) into explosive internal rotation. This long-axis rotation of the upper arm accounts for the single largest spike in racquet head speed just before impact.</p></div>
-        <div class="phase-card"><h3>4. Pronation Through Contact</h3><p>Contrary to the old &quot;wrist snap&quot; myth, the forearm pronates (rotates inward so the thumb turns down) right through the ball, squaring the strings at the exact millisecond of contact.</p></div>
-      </div>
+<section>
+  <h2>Executive takeaways</h2>
+  <div class="takeaways">
+    <ul>
+      <li><strong>The chain is real, but not “strict,” and the shoulder is not passive.</strong> Elite serves build proximally (legs/trunk) and deliver distally — yet shoulder internal rotation (ISR) is itself the single largest contributor to racket speed at impact, 41–54%. The shoulder delivers well only when the legs and trunk deliver first.</li>
+      <li><strong>Legs + trunk supply 51–55% of the kinetic energy delivered to the hand</strong> (Kibler modelling, via Kovacs &amp; Ellenbecker 2011). That is an <em>energy</em> figure — it cannot be added to the <em>racket-speed</em> percentages (ISR 41–54%, wrist flexion ~31%, pronation ~3–5%).</li>
+      <li><strong>“Muscling” costs speed, and probably costs the shoulder.</strong> Servers with low knee flexion hit the same speed at higher shoulder and elbow torque (Elliott 2003); removing leg drive cut racket speed ~10% in the lab (Reid 2008). The speed cost is measured; the injury link is plausible and clinically supported, not prospectively proven — and Reid found shoulder loads did <em>not</em> rise acutely without leg drive (see the disagreement section).</li>
+      <li><strong>Hip–shoulder separation is measured (about 17–34° at trophy). The “anterior oblique sling storing massive elastic energy” is not.</strong> The sling is real pelvic-girdle anatomy borrowed into tennis coaching language; no serve study quantifies elastic energy stored in it — or anywhere in the serve.</li>
+      <li><strong>The racket drop is neither forced nor passive.</strong> Leg drive drives the racket down and behind; the shoulder is actively stabilised throughout cocking (serratus anterior at 70% of maximum voluntary contraction). “Don’t muscle it down” is good coaching; “it happens passively” is wrong anatomy.</li>
+      <li><strong>Pronation points the strings; ISR and wrist flexion make the speed.</strong> Pronation contributes only ~3–5% of racket speed. What squares the face is long-axis rotation — ISR carrying pronation with it. And a bigger wrist-flexion <em>share</em> marks slower servers (Tanabe, r = −0.43), which is the opposite of what “snap your wrist” promises.</li>
+      <li><strong>An early-dropping tossing arm is a plausible, fixable fault — not a proven “#1 mistake.”</strong> The strongest support is Kovacs’ arm-lag/impingement warning and Sabalenka’s documented fix. No study measures how long elite tossing arms stay up, or links early drop to balls hit into the net.</li>
+    </ul>
+  </div>
+</section>
 
-      <div class="callout-grid">
-        <div class="callout-box mistake">
-          <div class="callout-label">#1 Club Player Mistake</div>
-          <p>Pulling the tossing arm down too early. Dropping the left arm collapses your front shoulder, cuts your thoracic extension short, and forces your hitting arm to push the ball into the net.</p>
-        </div>
-        <div class="callout-box cue">
-          <div class="callout-label">On-Court Feel Cue</div>
-          <p>Keep your tossing hand pointing toward the sky until your chin tucks into your front shoulder—let your legs and torso pull the racquet up, rather than muscling it from the shoulder.</p>
-        </div>
-        <div class="callout-box question">
-          <div class="callout-label">Self-Check Question</div>
-          <p>Which phase of the serve feels hardest to synchronize in your own game—the leg drive timing, the trophy position, or pronation?</p>
-        </div>
-      </div>
+<section>
+  <h2>Audit: the old guide’s seven claims</h2>
+  <p>Each claim from the previous edition, quoted as written, with its verdict from the research. Nothing here was softened to protect the old text.</p>
+  <div class="audit">
+    <div class="claim">
+      <span class="verdict v-mid">Confirm — with corrections</span>
+      <blockquote>(a) “Elite servers’ power comes from a strict proximal-to-distal kinetic chain — not from muscling the ball with the shoulder.”</blockquote>
+      <p>Proximal-to-distal sequencing is measured (Fleisig peak order; Kovacs chain model). Two corrections: “strict” overstates it — in Fleisig’s own data the pelvis peak (440°/s) comes <em>after</em> the upper-torso peak (870°/s), and segments overlap rather than firing in a neat relay. And the shoulder is not excluded from power: ISR is the largest single speed contributor at impact. Accurate version: <em>power is built proximally and delivered distally; shoulder-dominant serving without legs/trunk caps speed and raises joint torque for the same speed.</em></p>
+    </div>
+    <div class="claim">
+      <span class="verdict v-mid">Half confirmed — half refuted as fact</span>
+      <blockquote>(b) “The pelvis rotates forward while the shoulders stay coiled sideways. That stretch across the anterior oblique sling stores massive elastic energy.”</blockquote>
+      <p>First sentence: confirmed — pelvis-leads-shoulders separation of 17–34° at trophy is measured. Second sentence: the anterior oblique sling (obliques linking to opposite-side adductors) is genuine anatomy from pelvic-girdle literature and appears in tennis <em>conditioning</em> writing, but no serve study measures its stretch or elastic-energy storage; “massive” is unquantified coaching language. Honest version: <em>separation pre-tensions the trunk musculature; how much elastic energy that returns in a serve has not been measured.</em></p>
+    </div>
+    <div class="claim">
+      <span class="verdict v-mid">Correct the mechanism</span>
+      <blockquote>(c) “The torso snaps forward, pulling the racquet head down into a deep ‘back-scratch’ drop passively — not by muscling it down.”</blockquote>
+      <p>Leg drive and trunk momentum do drive the racket down and behind (Kovacs), and muscling it down is the wrong cue. But the drop is not passive: cocking-phase EMG shows serratus anterior 70%, supraspinatus 53%, infraspinatus 41% of maximum voluntary contraction, with scapular stabilisers firing from 287 ms before impact. Rewrite: <em>drive up with the legs and let the racket lag behind; the shoulder stays actively stabilised while it externally rotates — don’t pull the racket down.</em></p>
+    </div>
+    <div class="claim">
+      <span class="verdict v-good">Confirmed</span>
+      <blockquote>(d) “Internal rotation of the upper arm accounts for the single largest spike in racquet head speed just before impact.”</blockquote>
+      <p>ISR = 54.2% of racket speed at impact (Elliott 1995, n=11) and 41.1% (Tanabe &amp; Ito 2007, n=66), peaking at 2,420°/s in male Olympians, and it is the fast-vs-slow server discriminator (Tanabe). Caveat printed with it: Gordon &amp; Dapena showed ISR in the final 0.03 s before impact is the least accurately measurable part — treat 41–54% as a range with error bars, not an exact figure.</p>
+    </div>
+    <div class="claim">
+      <span class="verdict v-mid">Correct the mechanism</span>
+      <blockquote>(e) “The forearm pronates right through the ball, squaring the strings at the exact millisecond of contact” (against the “wrist snap” myth).</blockquote>
+      <p>Pronation’s measured role is mainly racket <em>orientation</em> (Elliott 2006), with only ~3–5% speed contribution — briefly <em>negative</em> in Gordon &amp; Dapena’s analysis. Squaring is done by long-axis rotation, ISR + pronation coupled (Kovacs), not pronation alone, and “exact millisecond” claims a precision no study measures — contact sits inside the unmeasurable final 0.03 s window. The anti-wrist-snap instinct is right; the replacement mechanism should name ISR as the engine.</p>
+    </div>
+    <div class="claim">
+      <span class="verdict v-bad">Superlative &amp; net claim refuted as stated</span>
+      <blockquote>(f) “#1 Club Player Mistake: pulling the tossing arm down too early collapses the front shoulder, cuts thoracic extension short, and forces the hitting arm to push the ball into the net.”</blockquote>
+      <p>Supported part: premature tossing-arm drop <em>coupled with</em> early trunk rotation can produce arm lag and load shoulder impingement structures (Kovacs, citing Burkhart); a too-far-dropping tossing arm pulling the hitting shoulder was Sabalenka’s diagnosed fault. Not supported: the “#1” ranking (no fault-frequency study exists), “cuts thoracic extension short” (no linked measurement), and “push the ball into the net” (no fault-outcome study). Keep it as <em>a common, fixable fault that can wreck shoulder position and timing</em> — the superlative and the net mechanism are dropped from this edition.</p>
+    </div>
+    <div class="claim">
+      <span class="verdict v-mid">Untested cue — feel only</span>
+      <blockquote>(g) Feel cue: “Keep your tossing hand pointing toward the sky until your chin tucks into your front shoulder.”</blockquote>
+      <p>Keeping the tossing arm up through loading aligns with Kovacs, the Sabalenka fix, and standard coaching consensus. But no source measures a chin-to-shoulder endpoint, elite tossing-arm duration, or tests this cue. It may work as a <em>feel</em> for delaying the drop — presented in this edition explicitly as a cue to try, not a biomechanical checkpoint. The measured variables are shoulder tilt and hip–shoulder separation, not chin position.</p>
+    </div>
+  </div>
+</section>
 
-      <div class="tag-row">
-        <span class="tag-pill">#TennisBiomechanics</span>
-        <span class="tag-pill">#TennisServe</span>
-        <span class="tag-pill">#KineticChain</span>
-        <span class="tag-pill">#Pronation</span>
-        <span class="tag-pill">#ServeTechnique</span>
-      </div>
-    </article>
+<section>
+  <h2>The chain, measured</h2>
+  <p>The guide keeps its four-phase teaching shape — load, coil, drop, deliver — but every phase is now anchored to what was actually measured, in whom.</p>
 
-    <section class="media-shelf" aria-label="Biomechanics media resources">
-      <div class="media-card">
-        <div class="media-kicker">Conceptual biomechanics visual</div>
-        <h2>Serve Kinetic-Chain Timing</h2>
-        <img class="media-visual" src="../media/01-serve-chain.svg" alt="Conceptual biomechanics diagram for serve kinetic-chain timing">
-        <p>Movement relationship diagram illustrating key kinetic-chain timing and structural alignment.</p>
-      </div>
-      <div class="media-card">
-        <div class="media-kicker">Visual study + video reference</div>
-        <img class="media-photo" src="../media/serve-racket-drop.jpg" alt="Serve racket drop and antigravity loading phase">
-        <p class="media-credit">Racket drop and C-curve loading phase from the Tennis Unified biomechanics archive.</p>
-        <p>Explore slow-motion pro footage and coaching breakdowns for <strong>serve kinetic-chain timing</strong>.</p>
-        <a class="media-video-link" href="https://www.youtube.com/results?search_query=serve+kinetic+chain+biomechanics" target="_blank" rel="noopener">Watch video breakdowns →</a>
-      </div>
-    </section>
+  <h3>1 · Load — the legs are half the engine</h3>
+  <div class="stats">
+    <div class="stat"><div class="n">51–55%</div><div class="l">of kinetic energy and force delivered to the hand comes from the legs + trunk (Kibler modelling, via Kovacs &amp; Ellenbecker 2011)</div></div>
+    <div class="stat"><div class="n">+34% / +70%</div><div class="l">a modelled 20% drop in trunk kinetic energy must be repaid with +34% distal velocity or +70% distal mass to deliver the same energy (Kibler, via Kovacs 2011)</div></div>
+    <div class="stat"><div class="n">64.5 ± 9.7°</div><div class="l">front knee flexion at trophy, meta-analysis of 27 studies (Frontiers 2024) — methods vary widely; treat as a range, not a target</div></div>
+  </div>
+  <p>Kovacs recommends more than ~15° of front-knee flexion for effective leg drive — because servers who don’t bend pay for the same speed with shoulder torque (next section). Foot-up (pinpoint) vs foot-back (platform) made no difference to racket speed when leg drive was present (Reid 2008): <strong>stance is preference; drive is not.</strong></p>
 
-    <aside class="related-links" aria-label="Related research">
-      <strong>Continue reading</strong>
-      <a href="../research/serve-pressure-biomechanics.html">Serve Under Pressure Research →</a>
-      <a href="https://tenniskb.github.io/biomechanics-neurology/">Tennis Unified: Biomechanics &amp; Neurology →</a>
-      <a href="https://tenniskb.github.io/stroke-analysis/">Tennis Unified: Serve Stroke Analysis →</a>
-    </aside>
+  <h3>2 · Coil — separation is real, the “sling energy” is not measured</h3>
+  <div class="stats">
+    <div class="stat"><div class="n">17–34°</div><div class="l">shoulder–pelvis separation angle at trophy across studies (17 ± 11° to 34 ± 7°; summarised in MDPI Sensors 2024)</div></div>
+    <div class="stat"><div class="n">50.9 ± 16.1°</div><div class="l">counter upper-torso rotation at trophy (same literature summary)</div></div>
+    <div class="stat"><div class="n">25.0 ± 7.1°</div><div class="l">trunk inclination at trophy (Frontiers 2024 meta-analysis — authors stress heterogeneity and no consensus values for many parameters)</div></div>
+  </div>
+  <p>Separation pre-tensions the trunk — that much is consistent across the literature, and the Australian Open skeletal system likewise defines separation as shoulders rotating relative to hips. What no study does is put a number on elastic energy stored or returned by that stretch, in the trunk or in the “anterior oblique sling.” The old guide’s related claim that the trophy position is worth “~80% of serve velocity” is likewise unsubstantiated: no peer source assigns any percentage of velocity to a posture. Velocity contributions are measured <em>at impact</em>, not at trophy.</p>
 
-    <nav class="post-nav" aria-label="Guide navigation">
-      <a href="../index.html#stroke-guides">← All Stroke Guides</a>
-      <a href="../index.html#stroke-guides">All 8 Guides</a>
-      <a href="02_serve_top5.html">#02 5 Elite Serves. 5 Biomechanical Secrets. →</a>
-    </nav>
+  <h3>3 · Drop — momentum-driven, actively stabilised</h3>
+  <p>At maximal external rotation (MER), <strong>0.090 ± 0.014 s before contact</strong>, professionals show (Kovacs/Fleisig): shoulder abduction <strong>101 ± 13°</strong>, external rotation <strong>172 ± 12°</strong>, elbow flexion <strong>104 ± 12°</strong>, wrist extension 66 ± 19° — the racket near-parallel to the trunk. At the racket’s low point behind the back, shoulder external rotation is 130.1 ± 26.5° (meta-analytic; literature range 102 ± 18° to 130 ± 20°). <strong>Drop depth in centimetres could not be verified</strong> — studies report joint angles and racket-tip events, not a standardised distance, so this guide prints no “drop X cm” figure.</p>
+  <p>The drop is created by proximal momentum — in Kovacs’ words, effective leg drive forces the racket downward away from the back — while the shoulder works hard to stay safe: cocking-phase EMG (Kovacs summary) shows serratus anterior 70%, supraspinatus 53%, infraspinatus 41%, biceps 39%, subscapularis 25% of maximum voluntary contraction. Kibler 2007 (n=16, NTRP 4.5–6.5) found the scapular stabilisers fire <em>before</em> the rotator cuff — serratus anterior at −287 ms, upper trapezius −234 ms, anterior deltoid −250 ms relative to impact. A passive shoulder does none of that.</p>
 
-    <footer class="tu-footer">
-      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
-      <div class="tu-footer__meta">Tennis Unified Library · Tennis Future Lab · <a href="../research/index.html">Research Index</a></div>
-    </footer>
-  </main>
+  <h3>4 · Deliver — the whip, in numbers</h3>
+  <p>Peak angular velocities, Sydney 2000 Olympians (Fleisig 2003, n=20). Read the order carefully — it is proximal-to-distal <em>with overlap</em>, not a strict relay: the pelvis peaks after the upper torso.</p>
+  <div class="chart" role="img" aria-label="Bar chart of peak angular velocities in the serve: trunk tilt 280 degrees per second, pelvis rotation 440, upper torso rotation 870, elbow extension 1510, wrist flexion 1950, shoulder internal rotation 2420 in males.">
+    <div class="bar-row"><span>Trunk tilt</span><div class="bar-track"><div class="bar-fill" style="width:12%"></div></div><span class="bar-val">280°/s</span></div>
+    <div class="bar-row"><span>Pelvis rotation</span><div class="bar-track"><div class="bar-fill" style="width:18%"></div></div><span class="bar-val">440°/s</span></div>
+    <div class="bar-row"><span>Upper torso</span><div class="bar-track"><div class="bar-fill" style="width:36%"></div></div><span class="bar-val">870°/s</span></div>
+    <div class="bar-row"><span>Elbow extension</span><div class="bar-track"><div class="bar-fill" style="width:62%"></div></div><span class="bar-val">1,510°/s</span></div>
+    <div class="bar-row"><span>Wrist flexion</span><div class="bar-track"><div class="bar-fill" style="width:81%"></div></div><span class="bar-val">1,950°/s</span></div>
+    <div class="bar-row"><span>Shoulder ISR (M)</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-val">2,420°/s</span></div>
+    <p class="small" style="margin-bottom:0">Female Olympians’ ISR peak: 1,370°/s. Upper-torso peak occurs 0.058 s before impact in males, 0.075 s in females (Fleisig 2003).</p>
+  </div>
+  <h3>Who contributes what at impact</h3>
+  <table>
+    <thead><tr><th>Contributor</th><th class="num">Elliott 1995 (n=11)</th><th class="num">Tanabe &amp; Ito 2007 (n=66)</th></tr></thead>
+    <tbody>
+      <tr><td>Shoulder internal rotation</td><td class="num"><strong>54.2 ± 4.1%</strong></td><td class="num"><strong>41.1 ± 14.7%</strong></td></tr>
+      <tr><td>Wrist (hand) flexion</td><td class="num">31.0 ± 9.1%</td><td class="num">31.7 ± 7.5%</td></tr>
+      <tr><td>Shoulder horizontal flexion / abduction</td><td class="num">12.9 ± 5.9%</td><td class="num">6.4 ± 11.7%</td></tr>
+      <tr><td>Forearm pronation</td><td class="num">5.2 ± 4.1%</td><td class="num">3.6 ± 5.0%</td></tr>
+      <tr><td>Elbow extension</td><td class="num">−14.2 ± 6.4% at the impact instant</td><td class="num">3.2 ± 6.0%</td></tr>
+      <tr><td>Trunk flexion</td><td class="num">9.7 ± 1.8%</td><td class="num">—</td></tr>
+    </tbody>
+  </table>
+  <p class="small">A third, single-subject analysis (Sprigings, via Martin’s table) found ISR 30%, wrist flexion 26%, pronation 15% — one player, shown here only to mark the spread. <strong>The Gordon &amp; Dapena caveat (2006, n=9) applies to this whole table:</strong> upper-arm twist could not be measured accurately in the final 0.03 s before impact (errors over 20°; skin markers unusable), so contributions computed in that window are questionable, and pronation made a brief <em>negative</em> contribution in their analysis. The 41–54% ISR range is the best available estimate, not an exact value.</p>
+  <p>Two Tanabe findings every club player should know: the difference between fast and slow servers is the ISR contribution (r = +0.49 with racket speed) — and the wrist-flexion <em>share</em> correlates <em>negatively</em> with racket speed (r = −0.43). Wrist flexion contributes ~31% as a kinematic by-product of the chain; players who lean on it serve slower. That is the measured case against the “wrist snap.” What squares the strings is long-axis rotation — ISR carrying forearm pronation with it, continuing through contact (Kovacs). Pronation’s own job is orientation, at ~3–5% of speed.</p>
+</section>
+
+<section>
+  <h2>Muscling: what it actually costs</h2>
+  <p>“Muscling” now has an operational definition: <em>producing a given speed with the arm doing work the legs and trunk skipped.</em> Two key studies point in similar directions on speed — and genuinely disagree on shoulder load. Both are printed; neither is hidden.</p>
+  <div class="versus">
+    <div class="vs">
+      <h3>Elliott 2003 — same speed, higher price</h3>
+      <p>Sydney 2000 Olympians split by front-knee flexion in the backswing: the low-flexion group (7.6° vs 14.7°) hit <strong>similar speeds (~162 km/h)</strong> with <strong>higher shoulder internal-rotation torque</strong> at maximal external rotation (<strong>63.9 vs 55.6 Nm</strong>) and higher elbow varus torque. Between-player comparison: bend less, and the shoulder pays for what the legs didn’t do.</p>
+    </div>
+    <div class="vs">
+      <h3>Reid 2008 — slower, but loads unchanged</h3>
+      <p>Twelve high-performance males serving with minimal leg drive (250 Hz Vicon): peak racket speed fell from 43.6 m/s (foot-up) / 42.6 m/s (foot-back) to <strong>39.4 m/s</strong> — a clear ~10% speed cost. But shoulder joint kinetics were <strong>similar</strong> across all three conditions. Within-player lab test: “no legs → shoulder takes the load” was <em>not</em> shown acutely.</p>
+    </div>
+  </div>
+  <p>Supporting context: injured expert players showed <strong>later trunk-rotation peak timings</strong>, lower ball velocity, and higher upper-limb joint kinetics than non-injured experts (Martin 2013); sub-pro players produced higher shoulder/elbow kinetics than professionals while serving slower (143.3 vs 177.8 km/h, Martin 2014 review). And a 2026 narrative review (Sports Medicine – Open) notes that none of the leg-drive studies include prospective injury follow-up. <strong>Honest summary: the speed cost of muscling is measured and agreed. The injury risk is plausible and clinically supported — not prospectively proven.</strong> Note also what muscling does <em>not</em> mean: the shoulder should not be passive. In acceleration, pectoralis major and subscapularis activity exceeds 100% of maximum voluntary contraction (Kovacs EMG summary) — ISR is trained power, delivered last.</p>
+</section>
+
+<section>
+  <h2>Club-player translation: drills &amp; cues, evidence-labelled</h2>
+  <p><span class="tag">Measured</span> supported by cited biomechanics or tour data &nbsp;<span class="tag">Consensus</span> standard coaching practice consistent with the measurements, not itself trialled &nbsp;<span class="tag">Untested cue</span> a feel cue with no direct test found.</p>
+  <ul>
+    <li><strong>Leg-drive timing</strong> <span class="tag">Measured</span> — Load with real knee bend, then drive up; don’t serve from a tall, straight-leg trophy. Low-flexion servers paid higher shoulder torque for the same speed (Elliott 2003), and leg drive is worth ~10% racket speed (Reid 2008). Rhythm work — loaded trophy, deliberate bend, drive — beats deep slow squats.</li>
+    <li><strong>Trunk sequencing</strong> <span class="tag">Measured</span> — Mistimed (late) trunk peaks mean slower serves at higher loads (Martin 2013). Rotational and overhead medicine-ball throws are the training method with review-level support for serve-velocity gains, especially in younger players; specific sets and reps are <span class="tag">Consensus</span>.</li>
+    <li><strong>Trophy alignment</strong> <span class="tag">Measured posture</span> <span class="tag">Consensus drill</span> — Check on video: hip–shoulder separation roughly 17–34°, elbow around 85–107°, racket tip up before the drop. Use it as a checkpoint, not a pose to hold — elite serves move continuously from loading into cocking; the racket does not stop at trophy.</li>
+    <li><strong>The drop</strong> <span class="tag">Measured mechanism</span> <span class="tag">Consensus cue</span> — Cue leg drive plus a relaxed arm: “let the racket fall behind as you drive up.” The drop is made by momentum while the shoulder actively stabilises — never by pulling the racket down (see Do Not Do).</li>
+    <li><strong>Pronation and the face</strong> <span class="tag">Measured roles</span> <span class="tag">Consensus cue</span> — Continental grip, edge-on drop, “turn the forearm through.” Pronation orients (~3–5% of speed); ISR powers (41–54%). Turning the face early — the waiter’s tray — spends the rotation before contact.</li>
+    <li><strong>Tossing arm</strong> <span class="tag">Consensus</span> <span class="tag">Untested cue</span> — Keep the tossing hand up through loading until the upward swing begins; it supports shoulder tilt, matches the Kovacs arm-lag warning, and was central to Sabalenka’s fix. The specific endpoint in the old guide (“until your chin tucks into your front shoulder”) is a feel cue only — try it, don’t treat it as a checkpoint.</li>
+    <li><strong>Shoulder conditioning</strong> <span class="tag">Measured EMG</span> — Train the stabilisers that fire first (serratus anterior, trapezius) and external-rotator capacity (Kibler 2007; elite juniors show external:internal rotation strength ratios of 66–75% on the dominant arm — Kovacs). This is injury-risk management, not a speed drill.</li>
+    <li><strong>Model choice</strong> <span class="tag">Consensus</span> — Copy Sinner’s repeatable toss and load-drive rhythm, and Shelton’s second-serve intent — not Shelton’s low toss and deep bend wholesale; his timing is an outlier built on elite leg power. Sabalenka’s lesson is the most club-relevant: her faults halved by fixing the tossing arm and sync, not by adding muscle.</li>
+  </ul>
+  <div class="donot">
+    <h3>What NOT to do</h3>
+    <ul>
+      <li><strong>Force the racket drop.</strong> Cocking loads are already high (internal-rotator eccentric load; impingement risk at high abduction/external rotation). Chasing depth by pulling the racket down is the clearest error the EMG and loading data argue against.</li>
+      <li><strong>Cue a wrist snap.</strong> Wrist-flexion share marks <em>slower</em> servers (Tanabe, r = −0.43), high-speed video shows no visible wrist break at contact in elite serves, and pre-turning the face produces the waiter’s tray. Let the forearm turn; don’t snap.</li>
+      <li><strong>Serve arm-only for speed.</strong> You cap racket speed (~10% in Reid’s lab test) and, on Elliott’s Olympian data, pay more shoulder and elbow torque for every km/h you do make.</li>
+      <li><strong>Hold a static trophy pose, then arm the ball.</strong> The chain runs on momentum; stopping at trophy throws away the leg drive the drop depends on.</li>
+      <li><strong>Chase the “80% trophy” or “sling energy” numbers.</strong> Neither exists in any primary source. If a serve tip comes with a percentage, ask which study measured it, in whom, and at what instant.</li>
+    </ul>
+  </div>
+  <p class="small">Related deep-research pages: <a href="../research/elite-serve-biomechanics.html">Elite Serve Biomechanics</a> (the Zverev/Shelton reel study this guide’s footage comes from) and <a href="../research/serve-pressure-biomechanics.html">Serve Under Pressure</a>.</p>
+</section>
+
+<section>
+  <h2>Frame-reading limits</h2>
+  <ul>
+    <li>The reel on this page is an edited, wide-angle compilation: no joint angles, timing, or muscle activity can be measured from it. It illustrates the sequence; it proves nothing.</li>
+    <li>All laboratory figures come from specific populations — Sydney 2000 Olympians (n=20), high-performance males, NTRP 4.5–6.5 players, a 66-player male sample — and are labelled as such. None was measured on Sinner, Shelton, or Sabalenka.</li>
+    <li>Contribution percentages at impact carry the Gordon &amp; Dapena caveat: the final 0.03 s before contact is where measurement error is largest (over 20° on upper-arm twist).</li>
+    <li>Tour averages quoted from Tennis Abstract via Tennis Creative are secondary aggregations; windows and definitions differ between sources (e.g., Sinner’s AO 2024 “average serve speed” of 193.1 km/h vs his 118.1/94.5 mph first/second averages) — source and window are stated wherever they are used.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Could not verify</h2>
+  <ul>
+    <li>Any peer-reviewed biomechanical analysis (joint angles, EMG, kinetics) of Sinner, Shelton, or Sabalenka individually — none found; only tour tracking and coaching reports exist.</li>
+    <li>Racket-drop depth as a distance (cm) — the literature reports angles and events only.</li>
+    <li>Elastic energy stored or returned (joules or %) by the trunk, anterior oblique sling, or shoulder in the serve — described qualitatively only.</li>
+    <li>How long elite tossing arms stay elevated, and any causal link from early tossing-arm drop to net faults or loss of thoracic extension.</li>
+    <li>The “trophy = 80% of velocity” figure in any primary source — and, conversely, a study explicitly refuting that exact claim; it appears to be coaching folklore with no measurable referent.</li>
+    <li>TennisViz-branded serve-speed datasets for the three models (ATP/TDI Insights figures were used instead; AO skeletal data is the closest primary tracking source found for Sinner).</li>
+    <li>Prospective evidence that chain faults cause shoulder injury — all loading studies are cross-sectional or laboratory-based, with no injury follow-up.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources</h2>
+  <p class="small">Research compiled 28 Nov 2026. Peer-reviewed biomechanics preferred; the ATP Shelton page was verified live in the research window, other sources read via the web index on 2026-11-28.</p>
+  <h3>Peer-reviewed / primary biomechanics</h3>
+  <ul class="sources">
+    <li>Kovacs &amp; Ellenbecker 2011, 8-stage serve model — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3445225/">pmc.ncbi.nlm.nih.gov/articles/PMC3445225</a></li>
+    <li>Fleisig et al. 2003, Olympian serve kinematics — <a href="https://pubmed.ncbi.nlm.nih.gov/14658245/">pubmed.ncbi.nlm.nih.gov/14658245</a></li>
+    <li>Gordon &amp; Dapena 2006, joint contributions to racket speed — <a href="https://pubmed.ncbi.nlm.nih.gov/16368612/">pubmed.ncbi.nlm.nih.gov/16368612</a></li>
+    <li>Tanabe &amp; Ito 2007, upper-limb contributions (n=66) — <a href="https://pubmed.ncbi.nlm.nih.gov/17933202/">pubmed.ncbi.nlm.nih.gov/17933202</a></li>
+    <li>Elliott et al. 1995, upper-limb segment rotations — <a href="http://journals.humankinetics.com/view/journals/jab/11/4/article-p433.xml">journals.humankinetics.com — JAB 11(4)</a></li>
+    <li>Kibler et al. 2007, scapulohumeral EMG — <a href="https://pubmed.ncbi.nlm.nih.gov/17957010/">pubmed.ncbi.nlm.nih.gov/17957010</a></li>
+    <li>MDPI Sensors 2024, optoelectronic serve kinematics — <a href="https://www.mdpi.com/1424-8220/24/11/3292">mdpi.com/1424-8220/24/11/3292</a></li>
+    <li>Frontiers 2024, systematic review &amp; meta-analysis (27 studies) — <a href="https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2024.1432030/full">frontiersin.org — 10.3389/fspor.2024.1432030</a></li>
+    <li>Reid, Elliott &amp; Alderson 2008, lower-limb coordination &amp; shoulder mechanics — <a href="https://www.ovid.com/jnls/acsm-msse/abstract/10.1249/mss.0b013e31815c6d61~lower-limb-coordination-and-shoulder-joint-mechanics-in-the?redirectionsource=fulltextview">ovid.com — MSSE</a></li>
+    <li>Martin et al. 2013, temporal pathomechanical factors (abstract) — <a href="https://scienceon.kisti.re.kr/srch/selectPORSrchArticle.do?cn=NART67413818">scienceon.kisti.re.kr — NART67413818</a></li>
+    <li>Martin 2014 review (contribution tables) — <a href="https://www.caromartin-tennis.com/wp-content/uploads/2023/04/Blessures04-martin.pdf">caromartin-tennis.com (PDF)</a></li>
+    <li>Elliott et al. 2003, technique effects on upper-limb loading (extract) — <a href="https://www.academia.edu/80369022/Technique_effects_on_upper_limb_loading_in_the_tennis_serve">academia.edu/80369022</a></li>
+    <li>Step-by-step kinetic chain review — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7174497/">pmc.ncbi.nlm.nih.gov/articles/PMC7174497</a></li>
+    <li>Springer narrative review 2026, serve biomechanics &amp; overuse — <a href="https://link.springer.com/article/10.1186/s40798-026-01015-y">link.springer.com — 10.1186/s40798-026-01015-y</a></li>
+  </ul>
+  <h3>Tour / tracking (primary)</h3>
+  <ul class="sources">
+    <li>ATP — Shelton 150 mph, Indian Wells 2025 (verified live 2026-11-28) — <a href="http://www.atptour.com/en/news/shelton-serve-indian-wells-2025-saturday">atptour.com — shelton-serve-indian-wells-2025-saturday</a></li>
+    <li>ATP/TDI — Draper–Shelton serve insights — <a href="http://www.atptour.com/en/news/shelton-draper-serve-indian-wells-2025">atptour.com — shelton-draper-serve-indian-wells-2025</a></li>
+    <li>Australian Open — skeletal serve data (Sinner) — <a href="https://ausopen.com/articles/news/new-data-reveals-australian-open-super-servers">ausopen.com — super-servers</a></li>
+    <li>WTA — MacMillan / Sabalenka serve rebuild — <a href="https://www.wtatennis.com/news/4350009/best-decision-for-my-game-gauff-turns-to-macmillan-for-service-sustainability">wtatennis.com/news/4350009</a></li>
+    <li>US Open — technique changes incl. Sabalenka &amp; Sinner — <a href="https://www.usopen.org/amp/en_US/news/articles/2025-08-27/swiatek_sinner_alcaraz_and_more_tinker_with_technique_ahead_of_2025_us_open.html">usopen.org — 2025-08-27</a></li>
+    <li>Source reel (Tennis TV, Zverev vs Shelton, ATP Finals) — <a href="https://www.facebook.com/reel/1147591504588274">facebook.com/reel/1147591504588274</a></li>
+  </ul>
+  <h3>Aggregated statistics &amp; anatomy (secondary, labelled)</h3>
+  <ul class="sources">
+    <li>Tennis Creative — fastest/average serve lists (Tennis Abstract data) — <a href="https://tenniscreative.com/fastest-tennis-serve/">tenniscreative.com/fastest-tennis-serve</a></li>
+    <li>Physio-pedia — pelvic-girdle slings (anterior oblique sling anatomy) — <a href="https://www.physio-pedia.com/index.php?title=Biomechanics_and_Dynamics_of_the_Pelvic_Girdle&diff=cur&oldid=262684">physio-pedia.com — Pelvic Girdle</a></li>
+    <li>WTCA — diagonal deceleration / slings in tennis conditioning — <a href="https://wtcatennis.org/developing-diagonal-deceleration-strength/">wtcatennis.org</a></li>
+  </ul>
+</section>
+
+<footer>
+  <p>Guide 01 · Stop Muscling Your Serve — deep-research edition, replacing the previous guide text. Built for club players 3.0–5.0 NTRP, juniors, and coaches. Measured data and coaching cues are labelled separately throughout; open questions are listed, not filled in. Companion research: <a href="../research/elite-serve-biomechanics.html">Elite Serve Biomechanics</a> · <a href="../research/serve-pressure-biomechanics.html">Serve Under Pressure</a>.</p>
+</footer>
+
+</div>
+<nav class="post-nav"><a href="../index.html#stroke-guides">← All Stroke Guides</a><a href="../research/index.html">All Research</a><a href="02_serve_top5.html">#02 5 Elite Serves. 5 Biomechanical Secrets. →</a></nav>
+<footer class="tu-footer">
+<p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
+<p class="meta">Tennis Unified Library · Tennis Future Lab · Research Index</p>
+</footer>
 </body>
 </html>
