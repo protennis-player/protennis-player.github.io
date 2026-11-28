@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Sinner Forehand Research</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      :root {
+        --bg: #f4f6f4;
+        --surface: #ffffff;
+        --surface-2: #e9ede9;
+        --ink: #16211a;
+        --ink-soft: #3d4a41;
+        --muted: #68766c;
+        --line: #d3dad3;
+        --accent: #14663f;
+        --accent-ink: #0d4d2f;
+        --accent-soft: #e2efe6;
+        --amber: #8a5c0d;
+        --amber-soft: #f7ecd4;
+        --red: #9c2b1d;
+        --red-soft: #f9e6e2;
+        --court: #1d5c40;
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1411;
+          --surface: #18201b;
+          --surface-2: #212b24;
+          --ink: #e9efea;
+          --ink-soft: #c2cec4;
+          --muted: #93a396;
+          --line: #2e3a31;
+          --accent: #57c98c;
+          --accent-ink: #8fe0b2;
+          --accent-soft: #1d2f24;
+          --amber: #e0aa4e;
+          --amber-soft: #332a17;
+          --red: #ef9a8c;
+          --red-soft: #38211d;
+          --court: #57c98c;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+      }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px 72px; }
+      h1, h2, h3, .disp { font-family: "Archivo", -apple-system, sans-serif; letter-spacing: -0.01em; }
+      h1 { font-size: clamp(30px, 5.4vw, 46px); line-height: 1.08; font-weight: 800; margin: 0 0 14px; }
+      h2 { font-size: clamp(23px, 3.6vw, 30px); font-weight: 700; margin: 0 0 8px; line-height: 1.2; }
+      h3 { font-size: 19px; font-weight: 700; margin: 0 0 6px; }
+      p { margin: 0 0 14px; }
+      a { color: var(--accent-ink); text-underline-offset: 3px; }
+      .lede { font-family: "Source Serif 4", Georgia, serif; font-size: clamp(18px, 2.6vw, 21px); line-height: 1.55; color: var(--ink-soft); max-width: 46em; }
+      .kicker { font-family: "Archivo", sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+      header.top { padding: 40px 0 8px; border-bottom: 3px solid var(--court); margin-bottom: 30px; }
+      .meta-row { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: var(--muted); margin-top: 16px; }
+      .meta-row b { color: var(--ink-soft); font-weight: 600; }
+      section { margin: 52px 0 0; }
+      .sec-head { border-top: 2px solid var(--line); padding-top: 26px; margin-bottom: 18px; }
+      .sec-head p { color: var(--ink-soft); max-width: 46em; }
+
+      /* Video */
+      .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+      @media (max-width: 640px) { .video-grid { grid-template-columns: 1fr; } }
+      figure.clip { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+      figure.clip video { display: block; width: 100%; aspect-ratio: 9 / 16; max-height: 560px; object-fit: contain; background: #000; }
+      figure.clip figcaption { padding: 14px 16px 16px; }
+      figure.clip figcaption h3 { margin-bottom: 4px; }
+      figure.clip figcaption p { font-size: 15px; color: var(--ink-soft); margin-bottom: 10px; }
+      .dl { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; padding: 6px 0; min-height: 36px; }
+      .fullreel { margin-top: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+      .fullreel video { width: 100%; max-height: 420px; background: #000; border-radius: 6px; display: block; }
+      .sheet { margin-top: 22px; }
+      .sheet img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 10px; }
+      .sheet figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+
+      /* Takeaways */
+      .takeaways { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      @media (max-width: 640px) { .takeaways { grid-template-columns: 1fr; } }
+      .take { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+      .take .n { font-family: "Archivo", sans-serif; font-weight: 800; color: var(--accent); font-size: 15px; display: block; margin-bottom: 6px; }
+      .take p { margin: 0; font-size: 15.5px; color: var(--ink-soft); }
+      .take p b { color: var(--ink); }
+
+      /* Phase explorer */
+      .phase-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+      @media (max-width: 640px) { .phase-tabs { grid-template-columns: repeat(2, 1fr); } }
+      .phase-tab {
+        font-family: "Archivo", sans-serif; font-size: 14.5px; font-weight: 600; text-align: left;
+        background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 8px;
+        padding: 12px 14px; cursor: pointer; min-height: 52px;
+      }
+      .phase-tab .pn { display: block; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; margin-bottom: 2px; }
+      .phase-tab[aria-selected="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); }
+      .phase-tab[aria-selected="true"] .pn { color: var(--accent); }
+      .phase-tab:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .phase-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 24px; }
+      .phase-panel h3 { font-size: 22px; margin-bottom: 4px; }
+      .phase-panel .verdict { font-family: "Archivo", sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 14px; }
+      .verdict.ok { color: var(--accent); }
+      .verdict.warn { color: var(--amber); }
+      .phase-panel ul { margin: 0 0 14px; padding-left: 20px; }
+      .phase-panel li { margin-bottom: 7px; color: var(--ink-soft); }
+      .phase-panel li b { color: var(--ink); }
+      .phase-panel .src { font-size: 13.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; margin: 0; }
+
+      /* Stat cards + bars */
+      .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0; }
+      @media (max-width: 800px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+      .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+      .stat .v { font-family: "Archivo", sans-serif; font-size: 30px; font-weight: 800; line-height: 1.05; }
+      .stat .v small { font-size: 15px; font-weight: 600; color: var(--muted); }
+      .stat .l { font-size: 13.5px; color: var(--ink-soft); margin-top: 5px; line-height: 1.45; }
+      .bars { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; margin: 18px 0; }
+      .bar-row { display: grid; grid-template-columns: 130px 1fr 52px; align-items: center; gap: 12px; margin: 10px 0; font-size: 15px; }
+      @media (max-width: 480px) { .bar-row { grid-template-columns: 96px 1fr 46px; font-size: 14px; } }
+      .bar-track { background: var(--surface-2); border-radius: 4px; height: 18px; overflow: hidden; }
+      .bar-fill { height: 100%; background: var(--accent); border-radius: 4px; }
+      .bar-fill.dim { background: var(--muted); }
+      .bar-val { font-family: "Archivo", sans-serif; font-weight: 700; text-align: right; }
+      .note { font-size: 14.5px; color: var(--ink-soft); }
+      .callout { border-radius: 10px; padding: 18px 20px; margin: 18px 0; font-size: 15.5px; }
+      .callout p:last-child { margin-bottom: 0; }
+      .callout.amber { background: var(--amber-soft); }
+      .callout.red { background: var(--red-soft); }
+      .callout.green { background: var(--accent-soft); }
+      .callout .ct { font-family: "Archivo", sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; display: block; margin-bottom: 6px; }
+      .callout.amber .ct { color: var(--amber); }
+      .callout.red .ct { color: var(--red); }
+      .callout.green .ct { color: var(--accent); }
+
+      /* Tables */
+      .tbl-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 16px 0; }
+      table { border-collapse: collapse; width: 100%; font-size: 15px; }
+      th, td { text-align: left; padding: 11px 14px; vertical-align: top; }
+      thead th { font-family: "Archivo", sans-serif; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--line); }
+      tbody tr + tr td { border-top: 1px solid var(--line); }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      @media (max-width: 640px) {
+        table { font-size: 13.5px; }
+        th, td { padding: 9px 10px; }
+        td.num, th.num { white-space: normal; }
+        .tag { white-space: normal; }
+      }
+      td .sub { display: block; font-size: 13px; color: var(--muted); }
+      .tag { display: inline-block; font-family: "Archivo", sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 8px; border-radius: 20px; vertical-align: middle; }
+      .tag.primary { background: var(--accent-soft); color: var(--accent-ink); }
+      .tag.warn { background: var(--amber-soft); color: var(--amber); }
+      .tag.bad { background: var(--red-soft); color: var(--red); }
+
+      /* Drills */
+      .drills { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      @media (max-width: 640px) { .drills { grid-template-columns: 1fr; } }
+      .drill { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+      .drill h3 { color: var(--accent-ink); }
+      .drill p { font-size: 15px; color: var(--ink-soft); margin: 0; }
+      .drill p b { color: var(--ink); }
+      .dont { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; margin-top: 14px; }
+      .dont ul { margin: 6px 0 0; padding-left: 20px; }
+      .dont li { margin-bottom: 7px; color: var(--ink-soft); }
+      .dont li b { color: var(--ink); }
+
+      .limits ul, .unverified ol { padding-left: 22px; }
+      .limits li, .unverified li { margin-bottom: 9px; color: var(--ink-soft); }
+      .limits li b, .unverified li b { color: var(--ink); }
+      .sources { font-size: 14.5px; }
+      .sources h3 { margin-top: 22px; font-size: 16px; }
+      .sources ul { padding-left: 20px; margin: 6px 0 0; }
+      .sources li { margin-bottom: 6px; color: var(--ink-soft); overflow-wrap: anywhere; }
+      footer { margin-top: 60px; border-top: 2px solid var(--line); padding-top: 18px; font-size: 13.5px; color: var(--muted); }
+    </style>
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="canonical" href="https://protennis-player.github.io/research/sinner-forehand-research.html">
+</head>
+  <body>
+  <header class="site-top">
+    <a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../index.html">Tennis Research</a>
+      <a class="active" href="index.html">Research Index</a>
+      <a href="../index.html#stroke-guides">Stroke Guides</a>
+      <a href="taichi-volley.html">Taichi Volley</a>
+      <a href="manus-artifacts.html">Archive</a>
+    </nav>
+    <div class="site-right">Tennis Unified Library</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Sinner Forehand Research</div>
+  </div>
+
+    <div class="wrap">
+      <header class="top">
+        <p class="kicker">Deep Research · Forehand Technique</p>
+        <h1>Jannik Sinner's Forehand, Taken Apart</h1>
+        <p class="lede">A modern double-bend forehand built on an inverted, elbow-led preparation, tour-leading ball quality — and a grip that everyone describes but nobody has officially measured. This page separates what tracking data proves, what coaches observe, and what remains unverified.</p>
+        <div class="meta-row">
+          <span><b>Subject</b> Jannik Sinner — forehand only</span>
+          <span><b>Research date</b> 28 November 2026</span>
+          <span><b>Footage</b> Tennis TV reel, real match play</span>
+        </div>
+      </header>
+
+      <section id="video" style="margin-top:0">
+        <div class="sec-head" style="border-top:none;padding-top:0">
+          <h2>The footage</h2>
+          <p>Source reel: Tennis TV's compilation <i>“5 Times Sinner Blew Our Minds in 2026”</i> (Indian Wells vs Svrcina, Miami vs Michelsen, and further points), posted 25 November 2026. Real match footage from a quality page — no AI-generated material. The main clip is the 20-second Miami rally segment against Michelsen; watch the slow-motion version for the inverted racket drop and the bent-elbow contact.</p>
+        </div>
+        <div class="video-grid">
+          <figure class="clip">
+            <video controls preload="metadata" playsinline src="../media/sinner-forehand-research/sinner_forehand_crop.mp4"></video>
+            <figcaption>
+              <h3>Rally segment — vs Michelsen, Miami</h3>
+              <p>20 seconds at full speed. Semi-open and neutral stances, early contact, full uncoil finishes.</p>
+              <a class="dl" href="../media/sinner-forehand-research/sinner_forehand_crop.mp4" download>Download clip (MP4, 1.9 MB)</a>
+            </figcaption>
+          </figure>
+          <figure class="clip">
+            <video controls preload="metadata" playsinline src="../media/sinner-forehand-research/sinner_forehand_crop_slowmotion_0.5x.mp4"></video>
+            <figcaption>
+              <h3>Same segment at 0.5× speed</h3>
+              <p>Slow motion, 720p, no audio. Look for the racket face turning toward the back fence in the drop, then the flip into the slot.</p>
+              <a class="dl" href="../media/sinner-forehand-research/sinner_forehand_crop_slowmotion_0.5x.mp4" download>Download slow motion (MP4, 3.9 MB)</a>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="fullreel">
+          <h3>Full compilation (98.7 s)</h3>
+          <p class="note">The complete Tennis TV reel, 1080×1920 at 25 fps — all five points, including Indian Wells vs Svrcina and the Medvedev/Moutet points.</p>
+          <video controls preload="none" playsinline src="../media/sinner-forehand-research/sinner_forehand_reel.mp4"></video>
+          <a class="dl" href="../media/sinner-forehand-research/sinner_forehand_reel.mp4" download>Download full reel (MP4, 10.5 MB)</a>
+          &nbsp;·&nbsp; <a class="dl" href="https://www.facebook.com/reel/969511942679473/" target="_blank" rel="noopener">Original reel on Facebook</a>
+        </div>
+        <figure class="sheet">
+          <img src="../media/sinner-forehand-research/contact_sheet.jpg" alt="Contact sheet of frames sampled every second from the Tennis TV Sinner compilation, showing the Indian Wells point against Svrcina and the Miami rally against Michelsen" loading="lazy" />
+          <figcaption>Contact sheet — one frame per second across the full compilation. Wide broadcast angles throughout: the forehands are small in frame, so grip bevels and exact contact points cannot be read reliably from this footage (see frame-reading limits below).</figcaption>
+        </figure>
+      </section>
+
+      <section id="takeaways">
+        <div class="sec-head">
+          <h2>Executive takeaways</h2>
+        </div>
+        <div class="takeaways">
+          <div class="take"><span class="n">01</span><p><b>The signature is the preparation, not the turn.</b> Sinner uses a full unit turn like everyone else — what is unusual is the inverted, elbow-led backswing: the hitting face turns toward the back fence and must flip back before contact, buying extra lag at the cost of timing “noise.”</p></div>
+          <div class="take"><span class="n">02</span><p><b>Double-bend, not straight-arm.</b> The weight of coaching analysis (Brian Gordon via TennisPlayer, Mouratoglou, OTI) says Sinner contacts with a slightly bent elbow and laid-back wrist — unlike Federer, Nadal and Alcaraz. One frame-tracing source says “nearly straight”; the disagreement is flagged in Phase 5.</p></div>
+          <div class="take"><span class="n">03</span><p><b>Grip: bevel-4 consensus, never measured.</b> Coaching and photo-based sources consistently report a semi-western grip, index knuckle on bevel 4. No source cites a measurement by Sinner's team, HEAD, or a lab — and one careful source declines to state a grip at all. Probable, not verified.</p></div>
+          <div class="take"><span class="n">04</span><p><b>The ball data is elite and primary.</b> ATP/TDI tracking for 2024: <b>78 mph</b> average forehand (tour 73), <b>3,049 rpm</b> (tour 2,708), net clearance ~2 cm lower than the field, and Forehand Shot Quality <b>8.87 — #1 on tour</b>.</p></div>
+          <div class="take"><span class="n">05</span><p><b>Reject the 2,400–2,600 rpm figure.</b> It traces to a single unsourced “physics” essay and contradicts every TDI-derived number (3,041–3,164 rpm across windows). Sinner's paradox — heavy spin, flat trajectory — is explained by his low net clearance, not low spin.</p></div>
+          <div class="take"><span class="n">06</span><p><b>No Sinner lab biomechanics exist.</b> No published joint angles, angular velocities, racket-head speed, or contact height for Sinner himself. Every degree and m/s figure on this page is an elite-group benchmark, labelled as such.</p></div>
+        </div>
+      </section>
+
+      <section id="phases">
+        <div class="sec-head">
+          <h2>Phase by phase</h2>
+          <p>Eight phases of the stroke as described by published coaching analyses and biomechanics writing. Each phase carries its evidence status — coaching consensus is not the same thing as a measurement, and the page keeps them apart.</p>
+        </div>
+        <div class="phase-tabs" role="tablist" aria-label="Forehand phases" id="phaseTabs"></div>
+        <div class="phase-panel" id="phasePanel" role="tabpanel"></div>
+
+        <h3 style="margin-top:30px">The grip, source by source</h3>
+        <p class="note">The dispute is not Eastern vs Western. It is (a) how far the heel pad sits behind bevel 4, and (b) whether photo-based coaching claims count as credible at all.</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Source</th><th>Claim</th><th>Type</th></tr></thead>
+            <tbody>
+              <tr><td>Play! Tennis Singapore (2024)</td><td>“Strong semi-western grip… index knuckle on bevel 4”</td><td>Coaching breakdown, photo-based</td></tr>
+              <tr><td>Gripsnake (2025)</td><td>Index knuckle bevel 4, heel pad “just behind” → “mild semi-western” with “strong eastern flavour”; flatter trajectory than Alcaraz</td><td>Commercial grip-trainer site, photo-based</td></tr>
+              <tr><td>Gripsnake companion page</td><td>“Hybrid of Eastern and semi-western, roughly bevel 3–4”</td><td>Same publisher</td></tr>
+              <tr><td>Tennis Companion</td><td>Semi-western, knuckle on fourth bevel; grips slightly lower than the butt cap</td><td>Gear / photo analysis</td></tr>
+              <tr><td>Simon Konov (Instagram, Jul 2025)</td><td>Corrects the “Western grip myth”: semi-western, heel pad + base knuckle on bevel 4</td><td>Coaching video summary</td></tr>
+              <tr><td>Dominating Tennis (2026)</td><td><b>“We found no credible source stating Sinner's forehand grip, so we don't give one.”</b></td><td>Secondary synthesis — explicit non-claim</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout amber">
+          <span class="ct">Defensible wording</span>
+          <p>“Coaching analyses consistently report a semi-western grip (index knuckle on bevel 4), sometimes described as mild or strong semi-western; this has not been confirmed by a primary measurement.”</p>
+        </div>
+      </section>
+
+      <section id="tracking">
+        <div class="sec-head">
+          <h2>Sinner's numbers — ATP / TDI tracking</h2>
+          <p>Everything in this section is ball-tracking data (Hawk-Eye via Tennis Data Innovations and TennisViz), not laboratory biomechanics. Windows are date-stamped because the figures move with the sample. Tracking spin carries a measurement error of roughly ±219 rpm RMSE against high-speed cameras (Cant et al. validation), so differences smaller than ~200 rpm are not meaningful.</p>
+        </div>
+        <div class="stat-grid">
+          <div class="stat"><div class="v">78 <small>mph</small></div><div class="l">Average forehand speed, 2024 season — tour average 73 mph (ATP/TDI Insights, Sep 2024)</div></div>
+          <div class="stat"><div class="v">3,049 <small>rpm</small></div><div class="l">Average forehand topspin, 2024 — tour average 2,708 rpm (ATP/TDI)</div></div>
+          <div class="stat"><div class="v">8.87</div><div class="l">Forehand Shot Quality, 2024 final leaderboard — <b>#1 on tour</b> (composite of speed, spin, depth, width, opponent impact; scale 1–10)</div></div>
+          <div class="stat"><div class="v">−2 <small>cm</small></div><div class="l">Net clearance vs the field in 2024 — Nadal-level spin through a flatter window</div></div>
+        </div>
+
+        <div class="bars" aria-label="Forehand Shot Quality leaderboard, 2024 final, ATP TDI">
+          <h3>Forehand Shot Quality — 2024 final leaderboard (ATP/TDI)</h3>
+          <div class="bar-row"><span>Jannik Sinner</span><div class="bar-track"><div class="bar-fill" style="width:88.7%"></div></div><span class="bar-val">8.87</span></div>
+          <div class="bar-row"><span>Novak Djokovic</span><div class="bar-track"><div class="bar-fill dim" style="width:86.7%"></div></div><span class="bar-val">8.67</span></div>
+          <div class="bar-row"><span>Carlos Alcaraz</span><div class="bar-track"><div class="bar-fill dim" style="width:85.4%"></div></div><span class="bar-val">8.54</span></div>
+          <div class="bar-row"><span>Grigor Dimitrov</span><div class="bar-track"><div class="bar-fill dim" style="width:85%"></div></div><span class="bar-val">8.50</span></div>
+          <div class="bar-row"><span>Alexander Zverev</span><div class="bar-track"><div class="bar-fill dim" style="width:84%"></div></div><span class="bar-val">8.40</span></div>
+          <div class="bar-row"><span>Tour average FH</span><div class="bar-track"><div class="bar-fill dim" style="width:75%"></div></div><span class="bar-val">~7.5</span></div>
+          <p class="note" style="margin:10px 0 0">Mid-season cuts differ slightly (Sep 2024: Sinner 8.8, Alcaraz 8.62) — same metric, earlier window. Sinner's backhand also finished #1 at 8.46.</p>
+        </div>
+
+        <h3>The spin dispute, resolved by source</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Figure</th><th>Source</th><th>Window / pipeline</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td class="num"><b>3,049 rpm</b><span class="sub">78 mph avg</span></td><td>ATP Insights (TDI + TennisViz)</td><td>2024 season to Sep 2024</td><td><span class="tag primary">Primary</span></td></tr>
+              <tr><td class="num"><b>3,041 rpm</b><span class="sub">2021: 2,883 rpm</span></td><td>ESPN, citing TennisViz</td><td>2024 cut</td><td><span class="tag primary">Primary-derived</span> <span class="sub">8 rpm gap = different cut, within error</span></td></tr>
+              <tr><td class="num"><b>3,164 rpm</b><span class="sub">81 mph avg</span></td><td>Fault or Fiction compilation</td><td>52 weeks to 28 Jul 2026, ATP events excl. Slams</td><td><span class="tag primary">Primary-derived</span></td></tr>
+              <tr><td class="num"><b>2,400–2,600 rpm</b></td><td>Michael Quoc, “Physics of Alcaraz vs Sinner”</td><td>Undated essay, no pipeline cited</td><td><span class="tag bad">Unsourced — reject</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Every TDI/TennisViz-derived figure clusters at 3,040–3,165 rpm. The 2,400–2,600 range appears only in the unsourced essay. In the same 52-week compilation, Sinner hit just <b>8.2 forehand unforced errors per match</b> (3rd-lowest in the top 30; tour average 12.2), and the heaviest forehand belonged to Arthur Fils (84 mph / 3,293 rpm); the flattest to Alex de Minaur (74 mph / 2,210 rpm).</p>
+
+        <div class="callout green">
+          <span class="ct">Sinner vs Alcaraz, 2024 TDI</span>
+          <p>Identical average speed — <b>78 mph each</b>. Alcaraz spins it more (<b>3,208 rpm</b> vs Sinner's 3,049), but Sinner's composite Shot Quality is higher (8.87 vs 8.54), carried by the depth, width and opponent-impact components. Single-shot peaks are a different thing: broadcast Hawk-Eye graphics have shown Sinner forehands at <b>101 mph</b> (vs de Minaur, Turin 2024) and <b>102 mph</b> (Oct 2025 clip) — plausible individual readings, not averages.</p>
+        </div>
+        <p class="note">Pattern note: in the 2024 Shanghai final against Djokovic, points where Sinner hit an inside-out forehand in the rally, he won <b>9 of 13 (69%)</b> — among his most successful forehand types that night (Tennis Abstract data via Breakpoint). A forum-compiled tactics table (53 matches, definitions unstated) puts his forehand winner rate at 12.5% and inside-out winner rate at 12.9% — a Djokovic-like profile, but treat it with heavy caveats.</p>
+      </section>
+
+      <section id="benchmarks">
+        <div class="sec-head">
+          <h2>Elite benchmarks — not Sinner measurements</h2>
+          <p>The peer-reviewed reference frame for what an elite forehand looks like in the lab. None of these athletes is Sinner; these numbers define the neighbourhood his tracked ball data sits in, and they are the honest substitute for the Sinner-specific joint data that does not exist in public sources.</p>
+        </div>
+        <h3>Landlinger et al. 2010 — 6 ATP professionals, 400 Hz motion capture</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Variable (elite means)</th><th class="num">Elite</th><th class="num">High-performance</th></tr></thead>
+            <tbody>
+              <tr><td>Horizontal racket-head velocity</td><td class="num"><b>33.1 ± 2.4 m/s</b></td><td class="num">31.1 ± 1.9 m/s</td></tr>
+              <tr><td>Vertical racket-head velocity</td><td class="num">18.7 ± 2.6 m/s</td><td class="num">19.2 ± 1.3 m/s</td></tr>
+              <tr><td>Pelvis rotation velocity</td><td class="num"><b>540.5 ± 40.5 °/s</b></td><td class="num">505.2 ± 63.2 °/s</td></tr>
+              <tr><td>Trunk rotation velocity</td><td class="num"><b>745.0 ± 82.1 °/s</b></td><td class="num">728.0 ± 71.7 °/s</td></tr>
+              <tr><td>Shoulder internal-rotation velocity</td><td class="num"><b>793.7 ± 83.0 °/s</b></td><td class="num">791.4 ± 218.1 °/s</td></tr>
+              <tr><td>Hip–shoulder separation angle (max)</td><td class="num"><b>−27.0 ± 8.9°</b></td><td class="num">−33.0 ± 9.8°</td></tr>
+              <tr><td>Wrist extension (max)</td><td class="num">88.7 ± 10.2°</td><td class="num">84.5 ± 7.8°</td></tr>
+              <tr><td>Forward-swing time</td><td class="num">0.324 ± 0.086 s</td><td class="num">0.326 ± 0.064 s</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Timing is the elite differentiator: peak pelvis velocity arrives <b>−0.075 s</b> and trunk <b>−0.057 s</b> before impact — significantly later (closer to the ball) than in the high-performance group — with a complete proximal-to-distal sequence (hip → shoulder → elbow → wrist → racket). Peak shoulder internal rotation actually occurs <i>after</i> impact (+0.024 s). Caveats: small samples, 2010-era players, ball-machine feeds.</p>
+        <h3 style="margin-top:26px">Reid, Elliott &amp; Crespo 2013 — review anchors</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tbody>
+              <tr><td><b>Where racket speed comes from</b></td><td>Upper-arm internal rotation ~35%, hand action ~25%, upper-arm horizontal flexion ~25%; shoulder forward speed only ~10% directly — but it pre-stretches the internal rotators.</td></tr>
+              <tr><td><b>Separation in the mature backswing</b></td><td>Hips ~90°, shoulders ~110° from the baseline; shoulder–pelvis separation <b>20–30°</b> (Takahashi et al. 1996). Definitional conventions differ from Landlinger's −27°; both indicate ~25–30° magnitude.</td></tr>
+              <tr><td><b>Club vs pro racket speed</b></td><td>Club players <b>21–24 m/s</b> (Blackwell &amp; Knudson 2005) vs pro ~33 m/s. The gap is sequencing, not effort.</td></tr>
+              <tr><td><b>Elbow angle at impact, by grip</b></td><td>Eastern ~130°, western ~100° (Elliott et al. 1989/1997). A semi-western like Sinner's would predict the more bent end — inference, not a Sinner measurement.</td></tr>
+              <tr><td><b>Contact height, by grip</b></td><td>Eastern ~4 cm <i>below</i> hip height; semi-western/western <b>≥6 cm above hip</b> (hard court, preferred situations). Fits the observation that Sinner's forehand looks most comfortable above the knee.</td></tr>
+              <tr><td><b>Racket path at impact</b></td><td>Flat ~20° above horizontal, topspin ~40°, topspin lob ~70° (Takahashi et al. 1996).</td></tr>
+              <tr><td><b>Stance kinetics</b></td><td>Square stance produces <i>greater</i> peak shoulder internal-rotation and wrist-flexion torque than open stance (Bahamonde &amp; Knudson 2003) — the biomechanical case for Sinner's front-foot habit.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Historical lab comparison, do not mix with tracking: Choppin et al. 2011 measured Wimbledon qualifying practice (2006, 1,000 fps) at 33.9 m/s (~76 mph) ball velocity and 1,480 rpm — a different era, intensity and method.</p>
+      </section>
+
+      <section id="drills">
+        <div class="sec-head">
+          <h2>Club-player translation (3.0–5.0 NTRP)</h2>
+          <p>Reputable coaching sources converge on teaching the <i>functions</i> of Sinner's forehand — early turn, passive lag, contact in front, balanced finish — rather than copying his inverted flip, which several coaches flag as timing-demanding and wrist-loading for amateurs.</p>
+        </div>
+        <div class="drills">
+          <div class="drill"><h3>Unit turn</h3><p><b>Cue:</b> “Turn shoulders as the ball leaves the opponent's strings; both hands on the racket until the non-dominant shoulder points at the ball; non-dominant arm extends across the chest as a spacing sensor.” <b>Drill:</b> shadow unit turns to a freeze (racket still in peripheral vision), then hand-fed balls requiring the turn before the bounce. Set the grip first — anchor semi-western bevel 4 before the ball crosses the net if that's your grip; Eastern (bevel 3) remains the standard starting grip for beginners.</p></div>
+          <div class="drill"><h3>Compact backswing</h3><p><b>Cue:</b> “Let the unit turn do the work — don't pull back with the hitting arm.” Keep the racket head below shoulder height. <b>Drills:</b> “pat the dog” drop (strings down) from a shortened takeback; the fence drill — stand near the back fence so a big loop is physically impossible.</p></div>
+          <div class="drill"><h3>Lag — passive, never forced</h3><p><b>Cue:</b> grip tension 3/10; butt cap points at the ball as the hips start; <b>never snap the wrist</b> — a death grip, an arm that leads the trunk, or a flicky wrist all kill lag. <b>Drill:</b> the Pause-and-Fire medicine-ball progression (Mercier): 2–4 lb ball, semi-open stance, coil and pause 2 seconds, then rotate the hips to throw — feel leg and core speed, and transfer it straight onto court.</p></div>
+          <div class="drill"><h3>Contact in front</h3><p><b>Cue:</b> contact 6–12 inches in front of the lead hip, between hip and shoulder height, slightly to the side; “the ball goes where the strings point.” <b>Drills:</b> controlled hand feeds into the comfortable zone, self-rally drop-hits for consistency, cross-court consistency counts, target-depth work behind the service line.</p></div>
+          <div class="drill"><h3>Finish</h3><p><b>Cue:</b> let the windshield-wiper across the body <i>or</i> the over-shoulder finish happen from the swing path — do not manufacture the finish; its only job is deceleration. <b>Check:</b> film the low-point-to-contact angle (~30–40° for topspin per Reid et al.) rather than posing the endpoint.</p></div>
+          <div class="drill"><h3>Stance by situation</h3><p><b>Cue:</b> load the outside leg (~70% weight, knee ~45° — a coaching heuristic, not a lab norm), sit into it, then drive up and around. Step in neutral when time allows — Sinner's front-foot lesson — and go open when wide or late. <b>Drill:</b> 3-ball footwork (centre / medium-wide / very wide → neutral, semi-open, open). Progression per Reid et al.: blocked practice first for less-skilled players, then random and variable practice.</p></div>
+        </div>
+        <div class="dont">
+          <h3>What not to copy</h3>
+          <ul>
+            <li><b>The inverted racket-face flip.</b> Konov: it “could risk injury… demanding timing.” Ludlow cautions against copying it without the fundamentals underneath. The flip is a by-product of his structure, not a drill.</li>
+            <li><b>Hypermobile wrist action.</b> His wrist range is an outlier physical trait; forcing layback is how club players hurt themselves.</li>
+            <li><b>His string setup.</b> A 61 lb full-poly bed (per Play! Tennis) is “not recommended for recreational players… may lead to arm issues.”</li>
+            <li><b>His trajectory window.</b> Flattening to Sinner's low net clearance is a pro's trade. Club players gain more from contact in front than from flattening (Dominating Tennis).</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="limits" class="limits">
+        <div class="sec-head">
+          <h2>Frame-reading limits</h2>
+          <p>What the footage on this page can and cannot support — observed notes from the frame pass over the reel, stated plainly.</p>
+        </div>
+        <ul>
+          <li><b>Edited compilation, not a study feed.</b> The reel is a 98.7-second Tennis TV highlight edit across several matches (Indian Wells vs Svrcina, Miami vs Michelsen, plus Medvedev/Moutet points). Cuts remove preparation and recovery.</li>
+          <li><b>Wide broadcast angles throughout.</b> Sinner appears in pink (Indian Wells, purple court) and red (Miami, teal court), but the forehands are small in frame.</li>
+          <li><b>What can be observed:</b> baseline rallies with forehands from semi-open and neutral stances, early contact, full uncoil finishes.</li>
+          <li><b>What cannot be read:</b> grip bevels and the exact contact point cannot be determined reliably at this distance. No frame-verified swing measurements were taken.</li>
+          <li><b>Consequence:</b> every technique claim on this page comes from the published analyses cited below; Sinner-specific numbers appear only where primary tracking (ATP/TDI) supports them.</li>
+        </ul>
+      </section>
+
+      <section id="unverified" class="unverified">
+        <div class="sec-head">
+          <h2>Could not verify</h2>
+          <p>Open questions the research could not close. They are stated here rather than filled in.</p>
+        </div>
+        <ol>
+          <li><b>Sinner's exact grip.</b> No primary measurement found; bevel-4 semi-western is coaching consensus only. Dominating Tennis explicitly withholds a grip claim.</li>
+          <li><b>Sinner-specific biomechanics.</b> No published joint angles (including his elbow angle at contact in degrees), angular velocities, separation angle, racket-head speed, or contact height/distance for Sinner. All such numbers here are elite-group benchmarks.</li>
+          <li><b>Stance frequencies.</b> No counted dataset of Sinner's % open / semi-open / neutral across matches or seasons. “Front-foot more than anyone” is expert observation (Clarke), not a count.</li>
+          <li><b>Maximum forehand speed.</b> No official career max published; single-shot broadcast readings of 101–102 mph found. A “119 mph” figure in a highlight summary is not credible as stated.</li>
+          <li><b>Inside-out frequency</b> (as opposed to win rate when hit). Only the single-match Shanghai figure (9/13) and undefined forum percentages were found.</li>
+          <li><b>2025–2026 Shot Quality.</b> The final 2024 leaderboards are verified; later claims (e.g., an Alcaraz 8.99 “earlier this year” in a Mouratoglou article) were not traced to a primary TDI release.</li>
+          <li><b>Wimbledon 2025 match-level forehand stats</b> (an OffCourt table: 23 FH winners / 9 errors vs Alcaraz). No methodology or primary source — unverified.</li>
+          <li><b>Brian Gordon's full 2022 Sinner analysis</b> is paywalled (TennisPlayer); this page relies on Sportsin60's summary and forum excerpts. Original wording and figures were not directly read.</li>
+          <li><b>Whether Sinner's elbow is “nearly straight” on some balls.</b> Plausible situational variation, but no angle data exists to quantify when.</li>
+          <li><b>Injury-risk claims</b> about Sinner's wrist/elbow circulating on social media. Anecdotal discussion only; no medical source found. Not reported as fact.</li>
+        </ol>
+        <div class="callout amber">
+          <span class="ct">Also flagged</span>
+          <p>A secondary compilation (nairavoice, no methodology) claims Sinner's contact point is 1.03 m behind the baseline — unverified, and not used anywhere on this page. The same applies to unsourced telemetry (82 mph / 3,177 rpm season figures) from low-credibility outlets.</p>
+        </div>
+      </section>
+
+      <section id="sources" class="sources">
+        <div class="sec-head">
+          <h2>Sources</h2>
+          <p>Every figure and claim above traces to one of these. Research compiled 28 November 2026.</p>
+        </div>
+        <h3>Primary tracking / governing body</h3>
+        <ul>
+          <li>ATP Tour, “Jannik Sinner's 1-2 baseline punch…” (TDI Insights, 11 Sep 2024) — <a href="https://www.atptour.com/en/news/sinner-2024-insights/" target="_blank" rel="noopener">atptour.com/en/news/sinner-2024-insights</a></li>
+          <li>ATP Tour, “Sinner Supremacy…” (TDI 2024 leaderboards, 6 Dec 2024) — <a href="https://wwwx.atptour.com/en/news/sinner-insights-2024-december" target="_blank" rel="noopener">atptour.com/en/news/sinner-insights-2024-december</a></li>
+        </ul>
+        <h3>Peer-reviewed biomechanics</h3>
+        <ul>
+          <li>Landlinger et al. (2010), <i>Journal of Sports Sciences / J Sports Sci Med</i> 9:643–651 — <a href="https://www.researchgate.net/profile/Herbert-Wagner-3/publication/258035966_Key_Factors_and_Timing_Patterns_in_the_Tennis_Forehand_of_Different_Skill_Levels/links/0912f5138baef12e47000000/Key-Factors-and-Timing-Patterns-in-the-Tennis-Forehand-of-Different-Skill-Levels.pdf" target="_blank" rel="noopener">ResearchGate PDF</a></li>
+          <li>Reid, Elliott &amp; Crespo (2013), <i>J Sports Sci Med</i> 12:225–231 — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3761830/" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov/articles/PMC3761830</a></li>
+          <li>Choppin, Goodwill &amp; Haake (2011), <i>Sports Engineering</i> 13:163–170 — <a href="https://link.springer.com/article/10.1007/s12283-011-0062-7?error=cookies_not_supported&code=94d8f773-e483-4cfc-90e2-7db9e584dcb3" target="_blank" rel="noopener">link.springer.com</a></li>
+        </ul>
+        <h3>Sinner technique analyses &amp; tracking reporting</h3>
+        <ul>
+          <li>Play! Tennis Singapore (12 May 2024) — <a href="https://www.playtennis.sg/online-tennis-education/jannik-sinners-tennis-game" target="_blank" rel="noopener">playtennis.sg</a></li>
+          <li>Hugh Clarke, Player Spotlight (28 Mar 2022) — <a href="https://hughclarke.substack.com/p/player-spotlight-jannik-sinner" target="_blank" rel="noopener">hughclarke.substack.com</a></li>
+          <li>Hugh Clarke, Sinner vs Tien Beijing recap — <a href="https://hughclarke.substack.com/p/sinner-vs-tien-beijing-final-recap" target="_blank" rel="noopener">hughclarke.substack.com</a></li>
+          <li>Sportsin60, “Is Sinner's Forehand the Best Ever…” (cites Gordon 2022) — <a href="https://www.sportsin60.com/originals/sinner-forehand/" target="_blank" rel="noopener">sportsin60.com</a></li>
+          <li>TennisPlayer, “Do Hitting Arm Positions Really Matter?” (preview) — <a href="https://www.tennisplayer.net/article/do-hitting-arm-positions-really-matter/" target="_blank" rel="noopener">tennisplayer.net</a></li>
+          <li>Gripsnake, Alcaraz/Sinner grips (13 Jul 2025) — <a href="https://www.gripsnake.com/what-can-we-learn-from-alcaraz-and-sinners-forehand-grips/" target="_blank" rel="noopener">gripsnake.com</a></li>
+          <li>Tennis Companion, Sinner gear/grip — <a href="https://tenniscompanion.org/players/gear/jannik-sinner/" target="_blank" rel="noopener">tenniscompanion.org</a></li>
+          <li>Dominating Tennis, Sinner forehand — <a href="https://www.dominatingtennis.com/pros/sinner/forehand" target="_blank" rel="noopener">dominatingtennis.com/pros/sinner/forehand</a></li>
+          <li>Dominating Tennis, Alcaraz forehand — <a href="https://www.dominatingtennis.com/pros/alcaraz/forehand" target="_blank" rel="noopener">dominatingtennis.com/pros/alcaraz/forehand</a></li>
+          <li>ESPN, “Why Jannik Sinner's forehand is unique…” (TennisViz spin progression) — <a href="https://www.espn.ph/tennis/story/_/id/41111494/us-open-2024-jannik-sinner-forehand-unique" target="_blank" rel="noopener">espn.ph</a></li>
+          <li>Fault or Fiction, “Forehand Forensics” (52-week TDI compilation) — <a href="https://faultorfiction.substack.com/p/forehand-forensics" target="_blank" rel="noopener">faultorfiction.substack.com</a></li>
+          <li>Breakpoint, Sinner vs Djokovic Shanghai analysis — <a href="https://thebreakpoint.substack.com/p/sinner-vs-djokovic-shanghai-final" target="_blank" rel="noopener">thebreakpoint.substack.com</a></li>
+          <li>Tennis T-Mate, Sinner open stance — <a href="https://tennistmate.com/blog/jannik-sinner-forehand-mechanics" target="_blank" rel="noopener">tennistmate.com</a></li>
+          <li>Michael Quoc, “Physics of Alcaraz vs Sinner” — cited only to reject its unsourced 2,400–2,600 rpm claim — <a href="https://www.michaelquoc.com/physics/tennis-rivalry/" target="_blank" rel="noopener">michaelquoc.com</a></li>
+        </ul>
+        <h3>Coaching / drills</h3>
+        <ul>
+          <li>Michael Mercier (USPTA Master Pro), Modern Forehand Kinetic Chain — <a href="https://michael-mercier-tennis.netlify.app/blog/modern-forehand-power-topspin" target="_blank" rel="noopener">michael-mercier-tennis.netlify.app</a></li>
+          <li>BioMotix, Modern Tennis Forehand Biomechanics — <a href="https://biomotix.com/en/blog/modern-tennis-forehand-biomechanics" target="_blank" rel="noopener">biomotix.com</a></li>
+          <li>Tennisnerd / Coach Adri forehand guide — <a href="https://www.tennisnerd.net/tennisinstruction/master-your-forehand-coach-adris-complete-guide/48183" target="_blank" rel="noopener">tennisnerd.net</a></li>
+          <li>Athletes Untapped (USTA progressions summary) — <a href="https://athletesuntapped.com/blog/perfect-your-forehand-and-backhand-with-tennis-drills/" target="_blank" rel="noopener">athletesuntapped.com</a></li>
+        </ul>
+        <h3>Footage</h3>
+        <ul>
+          <li>Tennis TV reel, “5 Times Sinner Blew Our Minds in 2026” (posted 25 Nov 2026) — <a href="https://www.facebook.com/reel/969511942679473/" target="_blank" rel="noopener">facebook.com/reel/969511942679473</a></li>
+        </ul>
+      </section>
+
+      <footer>
+        Deep research page · Sinner forehand technique · Compiled 28 November 2026 from the sources listed above. Tracking figures are dated snapshots from the cited datasets, not current-form measurements. Benchmarks labelled as elite-group data are not measurements of Jannik Sinner.
+      </footer>
+    </div>
+
+    <script>
+      var PHASES = [
+        {
+          n: "Phase 1", title: "Grip — semi-western, bevel 4", verdict: "Coaching consensus · not primary-verified", vclass: "warn",
+          body: "<ul>" +
+            "<li><b>Index knuckle on bevel 4</b> is the consistent report across Play! Tennis, Gripsnake, Tennis Companion and Simon Konov — described variously as strong, mild, or strong-eastern-flavoured semi-western depending on where the heel pad sits.</li>" +
+            "<li><b>The “full western” claim is a myth</b> Konov explicitly corrects; a Gripsnake companion page hedges to “roughly bevel 3–4.”</li>" +
+            "<li><b>No primary measurement exists</b> — nothing from Sinner's team, HEAD, or a biomechanics lab. Dominating Tennis declines to state a grip at all for lack of a credible source.</li>" +
+            "<li>He also grips <b>slightly lower than the butt cap</b> (Tennis Companion, photo-based).</li>" +
+            "</ul>",
+          src: "Sources: Play! Tennis Singapore (2024); Gripsnake (2025); Tennis Companion; Konov (2025); Dominating Tennis (2026)."
+        },
+        {
+          n: "Phase 2", title: "Unit turn & preparation", verdict: "Strong agreement across analyses", vclass: "ok",
+          body: "<ul>" +
+            "<li><b>He does use a full unit turn.</b> Brian Gordon (2022): “Sinner still uses a unit turn. Turning the shoulders and preparing the body are separate from the size and shape of the racquet's backswing.” The economy is in the racket path, not the body turn.</li>" +
+            "<li><b>Left hand supports the throat</b> through the turn and releases when the racket face points fully right; the left elbow sits at ~90° (Play! Tennis).</li>" +
+            "<li>The left arm then <b>stays out to gauge distance</b> to the ball.</li>" +
+            "<li>Even in open stance the upper body coils fully sideways — “non-dominant shoulder tucked under his chin, back almost facing the net” (Tennis T-Mate).</li>" +
+            "</ul>",
+          src: "Sources: Play! Tennis; Sportsin60 citing Brian Gordon / TennisPlayer (2022); Ludlow / TPA Tennis Zone; Tennis T-Mate."
+        },
+        {
+          n: "Phase 3", title: "Inverted backswing, flip & lag", verdict: "His signature · consistently described", vclass: "ok",
+          body: "<ul>" +
+            "<li><b>Inverted racket face:</b> after the release he drops the racket back with the hitting face pointing toward the back fence — unconventional, and the face must be corrected before contact. Alcaraz, by contrast, keeps the racket on edge (OTI comparison).</li>" +
+            "<li><b>Gordon's classification (2022):</b> a hybrid — an elbow-led positional backswing combined with a bent-arm forward swing. Not a wholly new stroke type.</li>" +
+            "<li><b>Hugh Clarke:</b> Sinner sets the wrist in extension at setup (like Djokovic, helpful against pace) but, unlike Djokovic, doesn't use gravity — he sets the tip lower and inverts it toward the opponent, giving a longer path to contact and <b>more lag</b>, at the cost of more timing “noise.”</li>" +
+            "<li><b>The flip is passive</b> — the product of trunk rotation and a relaxed wrist, not an active snap. The forward swing starts with the wrist turning the face forward, butt cap pointing at the ball.</li>" +
+            "<li><b>“Compact” vs “long” is a wording split:</b> the hand path is compact and elbow-led; the racket head travels far because of the inverted drop — Clarke notes it finishes “well behind his back leg.” Both descriptions measure different things.</li>" +
+            "</ul>",
+          src: "Sources: Play! Tennis; Hugh Clarke (2022); Sportsin60 / Gordon; Topspin Tennis (2026); OTI / Konov comparisons."
+        },
+        {
+          n: "Phase 4", title: "Kinetic chain & hip–shoulder separation", verdict: "Qualitative for Sinner · no measured angle exists", vclass: "warn",
+          body: "<ul>" +
+            "<li>Coaching analyses describe the pattern: <b>shoulders coil past hips</b> to store stretch energy, then uncoil from the ground up — leg drive (bent knees) → torso rotation → arm and wrist (Ludlow / TPA).</li>" +
+            "<li>He <b>pivots on the front (left) leg</b> to initiate hip rotation and uncoils fully to square at the finish (Play! Tennis).</li>" +
+            "<li><b>No source publishes a measured separation angle for Sinner.</b> The elite reference values are 20–30° (Reid et al., citing Takahashi) and −27.0 ± 8.9° maximum in Landlinger's ATP sample — benchmarks, not Sinner data. Any degree figure attached to Sinner in popular content is illustrative.</li>" +
+            "</ul>",
+          src: "Sources: Ludlow / TPA; Baccelli tutorial; Play! Tennis; benchmarks from Reid et al. 2013 and Landlinger et al. 2010."
+        },
+        {
+          n: "Phase 5", title: "Contact — the double-bend", verdict: "Bent-elbow consensus · one dissenting description", vclass: "warn",
+          body: "<ul>" +
+            "<li><b>Contact is well out in front, early, on the rise</b>, starting below the ball and brushing up — the consensus across analyses. Front-foot hitting gets the hips side-on “down the court” and the racket travelling through the ball (Clarke).</li>" +
+            "<li><b>Double-bend structure</b> (TennisPlayer): at forward-swing start the elbow is bent and tucked toward the torso, the wrist laid back — and the structure is <b>maintained at contact and into the follow-through</b>; the wrist releases only well after the ball has left.</li>" +
+            "<li><b>Mouratoglou:</b> “Ideally, the arm should be straight… A little bent, like Sinner, is fine.” Federer, Nadal and Alcaraz are the fully-extended models; Djokovic's bent elbow is closer to Sinner's (Sportsin60).</li>" +
+            "<li><b>Why bent still produces elite speed:</b> in Gordon's framework, straight-arm players gain hand speed from lever length and lag stretch; bent-arm players compensate with a longer-path “functional” backswing — exactly Sinner's inverted drop. The bent elbow also adds adjustability.</li>" +
+            "<li><b>Flagged disagreement:</b> Dominating Tennis's frame tracing describes contact “with the hitting arm nearly straight.” That likely reflects tracing of stretched balls (extension increases when he is reaching) or a looser definition than Gordon's 165–180° criterion. <b>Weight of evidence: bent / double-bend on standard rally forehands.</b> No goniometric angle for Sinner exists.</li>" +
+            "<li><b>Limitation:</b> the forehand “has always looked more comfortable when hit above the knee” (Clarke) — low, skidding balls (the Medvedev pattern) expose it, consistent with a semi-western preference for contact above hip height.</li>" +
+            "</ul>",
+          src: "Sources: TennisPlayer, “Do Hitting Arm Positions Really Matter?”; Sportsin60; Mouratoglou via Yardbarker/LinkedIn; OTI / Konov; Dominating Tennis (dissenting); Clarke AO recap."
+        },
+        {
+          n: "Phase 6", title: "Follow-through & finish", verdict: "Both finishes observed · shot-dependent", vclass: "ok",
+          body: "<ul>" +
+            "<li>Full follow-through with the body <b>fully uncoiled, square to the net</b> at the end (Play! Tennis); frame tracing shows the finish wrapping over the opposite shoulder (Dominating Tennis).</li>" +
+            "<li>Tennis T-Mate describes a “massive <b>windshield-wiper</b> follow-through across the body, rather than over the shoulder.”</li>" +
+            "<li><b>Reconciliation:</b> Sinner shows both finishes depending on contact height, direction and balance — normal variation, not a contradiction. The high finish is the <i>consequence</i> of the circular lift through contact, not a manufactured position; the follow-through's only function is deceleration (Essential Tennis).</li>" +
+            "<li>Sportsin60's “second loop” — the racket's return path forming another loop after the wrap — is a coaching label, <b>not a measured power mechanism</b>: the ball is already gone.</li>" +
+            "</ul>",
+          src: "Sources: Play! Tennis; Dominating Tennis; Tennis T-Mate; Essential Tennis; Sportsin60. Reid et al. note the follow-through is “important but poorly investigated.”"
+        },
+        {
+          n: "Phase 7", title: "Stance — the front-foot signature", verdict: "Expert observation · no counted dataset", vclass: "warn",
+          body: "<ul>" +
+            "<li>Play! Tennis: he moves the left leg forward into <b>semi-open or neutral stance</b>, weight shifting forward.</li>" +
+            "<li><b>Clarke's signature claim:</b> Sinner commits to the front foot (neutral/square) “way more often than anyone else — even when receiving heat and depth.” It costs time — the left foot travels far forward and right — but buys forward weight transfer, earlier contact and more speed.</li>" +
+            "<li>The biomechanics back the trade: square stance produces <b>greater peak shoulder internal-rotation torque</b> than open stance (Bahamonde &amp; Knudson 2003, cited by Clarke and Reid et al.).</li>" +
+            "<li>When pushed wide or defending, he goes open with a fully coiled torso and outside-leg load — stance follows situation. (One tutorial's “80% weight on the outside leg” figure is unsourced.)</li>" +
+            "<li><b>No published stance-frequency count for Sinner exists</b> — no % open vs neutral across a season was found, and the wider literature lacks stance-ratio data too.</li>" +
+            "</ul>",
+          src: "Sources: Play! Tennis; Hugh Clarke (2022, Beijing recap); Tennis Highlight Arena; Tennis T-Mate; Reid et al. 2013."
+        },
+        {
+          n: "Phase 8", title: "Defensive & on-the-run forehand", verdict: "Improved weapon · no Sinner kinematics published", vclass: "warn",
+          body: "<ul>" +
+            "<li><b>It used to be the weakness:</b> Clarke's AO recap notes Sinner's open-stance running forehand historically “got him into trouble.” The fix was a higher, heavier defensive ball, using his rpm capacity to buy time and depth.</li>" +
+            "<li><b>Cahill (via ATP, Sep 2024):</b> the team worked on the “transition from defence… to get some power on those in the corners.”</li>" +
+            "<li>Evidence it landed: the Shanghai final running forehand down-the-line winner on break point against Djokovic, hit after being pushed completely off court — athleticism plus wrist and racket-head speed from stretched positions (Breakpoint / Clarke).</li>" +
+            "<li>Context: Sinner ranked 10th in ATP's “Steal” metric, winning <b>37.5% of points in which he played defence</b> at some stage (Sep 2024 Insights — all strokes, not forehand-specific).</li>" +
+            "<li>General elite context (Reid et al.): ~70% of elite groundstrokes involve covering ~3–4 m; ~45% of hard-court strokes are hit under time pressure vs ~30% on clay. <b>No Sinner-specific running-forehand kinematics were found.</b></li>" +
+            "</ul>",
+          src: "Sources: Clarke AO recap; ATP Insights (Sep 2024); Breakpoint, Shanghai final; Reid et al. 2013."
+        }
+      ];
+
+      var tabsEl = document.getElementById("phaseTabs");
+      var panelEl = document.getElementById("phasePanel");
+      var tabBtns = [];
+
+      function renderPhase(i) {
+        var p = PHASES[i];
+        panelEl.innerHTML = "<h3>" + p.title + "</h3>" +
+          "<p class='verdict " + p.vclass + "'>" + p.verdict + "</p>" +
+          p.body + "<p class='src'>" + p.src + "</p>";
+        tabBtns.forEach(function (b, j) {
+          b.setAttribute("aria-selected", j === i ? "true" : "false");
+          b.tabIndex = j === i ? 0 : -1;
+        });
+      }
+
+      PHASES.forEach(function (p, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "phase-tab";
+        b.setAttribute("role", "tab");
+        b.innerHTML = "<span class='pn'>" + p.n + "</span>" + p.title.split(" — ")[0].split(" – ")[0];
+        b.addEventListener("click", function () { renderPhase(i); });
+        b.addEventListener("keydown", function (e) {
+          var j = null;
+          if (e.key === "ArrowRight") j = (i + 1) % PHASES.length;
+          if (e.key === "ArrowLeft") j = (i - 1 + PHASES.length) % PHASES.length;
+          if (j !== null) { e.preventDefault(); renderPhase(j); tabBtns[j].focus(); }
+        });
+        tabsEl.appendChild(b);
+        tabBtns.push(b);
+      });
+      renderPhase(2);
+    </script>
+  
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Research navigation">
+      <a href="index.html">← Research Index</a>
+      <a href="index.html">All Research</a>
+      <a href="forehand-force-engines.html">Forehand Force Engines: The Non-Dominant A… →</a>
+    </nav>
+
+    <footer class="tu-footer">
+      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Unified Library · Tennis Future Lab · <a href="index.html">Research Index</a></div>
+    </footer>
+  </div>
+</body>
+</html>
