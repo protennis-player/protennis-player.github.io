@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="canonical" href="https://protennis-player.github.io/research/wide-reach-balance-touch-research.html">
+<style>
+.breadcrumb,.breadcrumb a,.tu-footer,.tu-footer p,.tu-footer a{color:#54656f}
+h1{color:#14201a}
+@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a,.tu-footer,.tu-footer p,.tu-footer a{color:#a7b7c2}h1{color:#edf4f7}}
+</style>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Wide Reach, Balance &amp; Touch Research</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --bg: #f4f6f8;
+        --surface: #ffffff;
+        --surface-2: #eef2f5;
+        --ink: #16222e;
+        --ink-soft: #3d4f60;
+        --muted: #5d7183;
+        --line: #d3dde4;
+        --accent: #0f5f9e;
+        --accent-ink: #ffffff;
+        --accent-soft: #e3eef7;
+        --warn-bg: #fdf3e2;
+        --warn-line: #e3b45c;
+        --warn-ink: #6d4c08;
+        --bad-bg: #fbeae7;
+        --bad-line: #d98a7d;
+        --bad-ink: #7c2d1e;
+        --good-bg: #e7f3ea;
+        --good-line: #7fb08c;
+        --good-ink: #1e5c33;
+        --bar-a: #0f5f9e;
+        --bar-b: #9db8cc;
+        --shadow: 0 1px 3px rgba(18, 34, 48, .08);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d141b;
+          --surface: #16212c;
+          --surface-2: #1c2a38;
+          --ink: #e9f0f6;
+          --ink-soft: #c3d2de;
+          --muted: #93a7b8;
+          --line: #2c3f50;
+          --accent: #5aa9e6;
+          --accent-ink: #0b1520;
+          --accent-soft: #1d3448;
+          --warn-bg: #3a2f16;
+          --warn-line: #a07c2e;
+          --warn-ink: #f0d48a;
+          --bad-bg: #3d211c;
+          --bad-line: #a05a4c;
+          --bad-ink: #f2b3a6;
+          --good-bg: #1d3524;
+          --good-line: #4f7d5e;
+          --good-ink: #a5dcb6;
+          --bar-a: #5aa9e6;
+          --bar-b: #54707f;
+          --shadow: 0 1px 3px rgba(0, 0, 0, .4);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 17px;
+        line-height: 1.62;
+      }
+      .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px 72px; }
+
+      header.hero { padding: 40px 0 8px; }
+      .kicker {
+        font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+        color: var(--accent); margin: 0 0 12px;
+      }
+      h1 {
+        font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+        font-size: clamp(30px, 6vw, 46px); line-height: 1.14; font-weight: 700;
+        margin: 0 0 14px; color: var(--ink);
+      }
+      .lede { font-size: 19px; color: var(--ink-soft); margin: 0 0 16px; max-width: 46em; }
+      .meta-line { font-size: 14px; color: var(--muted); margin: 0; }
+      .meta-line strong { color: var(--ink-soft); }
+
+      h2 {
+        font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+        font-size: clamp(23px, 4.5vw, 30px); line-height: 1.25; font-weight: 700;
+        margin: 52px 0 6px; color: var(--ink);
+      }
+      h2 .sec-num { color: var(--accent); font-size: .72em; margin-right: .35em; }
+      h3 { font-size: 18px; margin: 30px 0 6px; color: var(--ink); }
+      p { margin: 10px 0; }
+      .section-intro { color: var(--ink-soft); margin-top: 4px; }
+      a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+      ul, ol { padding-left: 1.35em; }
+      li { margin: 7px 0; }
+      small { font-size: 14px; }
+
+      .card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 20px 22px; box-shadow: var(--shadow); margin: 18px 0;
+      }
+      .callout {
+        border: 1px solid var(--warn-line); background: var(--warn-bg); color: var(--ink);
+        border-radius: 10px; padding: 16px 20px; margin: 18px 0;
+      }
+      .callout p { margin: 6px 0; }
+      .callout .callout-title { font-weight: 700; color: var(--warn-ink); margin-top: 0; }
+      .note-box {
+        border: 1px solid var(--line); background: var(--surface-2);
+        border-radius: 10px; padding: 16px 20px; margin: 18px 0;
+      }
+      .note-box p { margin: 6px 0; }
+
+      .tag {
+        display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .04em;
+        padding: 2px 9px; border-radius: 999px; vertical-align: baseline; white-space: nowrap;
+        border: 1px solid transparent;
+      }
+      .tag-measured { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+      @media (prefers-color-scheme: dark) { .tag-measured { color: #a9d2f5; } }
+      .tag-cue { background: var(--good-bg); color: var(--good-ink); border-color: var(--good-line); }
+      .tag-avoid { background: var(--bad-bg); color: var(--bad-ink); border-color: var(--bad-line); }
+      .tag-open { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-line); }
+
+      /* Videos */
+      .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0 6px; }
+      @media (max-width: 620px) { .video-grid { grid-template-columns: 1fr; } }
+      figure.video { margin: 0; }
+      figure.video video {
+        width: 100%; aspect-ratio: 9 / 16; max-height: 560px; object-fit: contain;
+        background: #000; border-radius: 10px; display: block;
+      }
+      figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+      figcaption strong { color: var(--ink-soft); }
+      figure.sheet { margin: 22px 0 6px; }
+      figure.sheet img { width: 100%; height: auto; border-radius: 10px; display: block; border: 1px solid var(--line); }
+
+      /* Takeaways */
+      ol.takeaways { list-style: none; padding: 0; margin: 18px 0; counter-reset: tk; }
+      ol.takeaways li {
+        counter-increment: tk; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 10px; padding: 16px 20px 16px 58px; margin: 12px 0; position: relative;
+        box-shadow: var(--shadow);
+      }
+      ol.takeaways li::before {
+        content: counter(tk); position: absolute; left: 18px; top: 15px;
+        font-family: "Iowan Old Style", Palatino, Georgia, serif; font-weight: 700; font-size: 22px; color: var(--accent);
+      }
+      ol.takeaways strong { color: var(--ink); }
+
+      /* Tables */
+      .table-scroll { margin: 16px 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+      table { border-collapse: collapse; width: 100%; font-size: 15px; }
+      caption { text-align: left; font-weight: 700; padding: 12px 14px 4px; color: var(--ink); font-size: 15px; }
+      th, td { padding: 9px 14px; text-align: left; vertical-align: top; }
+      thead th { border-bottom: 2px solid var(--line); color: var(--ink-soft); font-size: 13px; text-transform: uppercase; letter-spacing: .05em; }
+      tbody tr + tr td, tbody tr + tr th { border-top: 1px solid var(--line); }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+      @media (max-width: 560px) {
+        table { font-size: 14px; }
+        th, td { padding: 8px 10px; }
+      }
+      .src { font-size: 13px; color: var(--muted); }
+
+      /* Bar charts */
+      .chart { margin: 18px 0; }
+      .chart figcaption { margin-top: 6px; }
+      .chart-group { font-weight: 700; margin: 14px 0 2px; }
+      .bar-row { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+      .bar-name { flex: 0 0 52px; font-size: 14px; color: var(--ink-soft); }
+      .bar-track { flex: 1 1 auto; background: var(--surface-2); border-radius: 4px; height: 20px; min-width: 0; }
+      .bar-fill { height: 100%; border-radius: 4px; }
+      .bar-fill.open { background: var(--bar-b); }
+      .bar-fill.square { background: var(--bar-a); }
+      .bar-val { flex: 0 0 auto; font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
+
+      /* Drills */
+      .drill { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 22px; margin: 14px 0; box-shadow: var(--shadow); }
+      .drill h3 { margin-top: 0; font-size: 17px; }
+      .drill p { margin: 6px 0; }
+      .avoid-list li { margin: 10px 0; }
+
+      .sources { font-size: 15px; }
+      .sources li { margin: 10px 0; overflow-wrap: anywhere; }
+      footer { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 18px; font-size: 14px; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+<header class="site-top">
+<a class="site-brand" href="https://tenniskb.github.io/"><img src="../assets/tfl_logo.png" alt="Tennis Unified Library logo"><span>Tennis Unified</span></a>
+<nav class="site-nav" aria-label="Primary">
+<a href="../index.html">Tennis Research</a>
+<a href="index.html" class="active">Research Index</a>
+<a href="../index.html#stroke-guides">Stroke Guides</a>
+<a href="taichi-volley.html">Taichi Volley</a>
+</nav>
+<div class="site-right">Tennis Unified Library</div>
+</header>
+<nav class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Extreme Wide Reach: Balance in Motion &amp; Touch at Full Stretch</nav>
+    <main class="wrap">
+
+      <header class="hero">
+        <p class="kicker">Deep Research · Tennis Biomechanics</p>
+        <h1>Extreme Wide Reach: Balance in Motion &amp; Touch at Full Stretch</h1>
+        <p class="lede">What the measured evidence actually says about the shots in the reel below — hitting on the run, braking on one leg without collapsing, and producing touch when the kinetic chain is broken. Wide defence turns out to be three different problems, and they have three different answers.</p>
+        <p class="meta-line"><strong>Researched 28 November 2026</strong> · For club players 3.0–5.0 NTRP, juniors and coaches · Measured data (peer-reviewed biomechanics, Hawk-Eye tracking, ATP / TennisViz / TDI) is labelled with its study population throughout and kept separate from coaching cues. Where no measured number exists, this page says so instead of inventing one.</p>
+      </header>
+
+      <h2><span class="sec-num">1</span>The reel</h2>
+      <p class="section-intro">Tennis TV's highlight of Carlos Alcaraz at the Nitto ATP Finals in Torino (indoor hard court), posted 18 November 2026 with the caption “Carlos Alcaraz in Flow State.” Watch it first — then read what can and cannot be concluded from it.</p>
+
+      <div class="video-grid">
+        <figure class="video">
+          <video controls playsinline preload="metadata" src="../media/wide-reach-balance-touch-research/reach_reel.mp4"></video>
+          <figcaption><strong>Original reel (28 s).</strong> Alcaraz stretched wide beyond the doubles sideline on the forehand side, outside leg loaded; his opponent lunging low at the net at full extension; Alcaraz sprinting forward onto a short ball for a touch shot. Source: <a href="https://www.facebook.com/reel/1901568057679856">Tennis TV on Facebook</a>.</figcaption>
+        </figure>
+        <figure class="video">
+          <video controls playsinline preload="metadata" src="../media/wide-reach-balance-touch-research/reach_slowmotion_0.5x.mp4"></video>
+          <figcaption><strong>0.5× slow motion.</strong> The same clip at half speed — useful for watching the outside-leg plant and the recovery step, not for measuring anything (see the limits below).</figcaption>
+        </figure>
+      </div>
+
+      <figure class="sheet">
+        <img src="../media/wide-reach-balance-touch-research/contact_sheet.jpg" alt="Contact sheet of frames from the Tennis TV reel: Alcaraz in neon shorts stretched wide at the far end of the Torino court, his opponent lunging low near the net at full extension, and Alcaraz moving forward onto a short ball." />
+        <figcaption><strong>Contact sheet.</strong> Frames sampled from the reel. The opponent's identity is not confirmed from these frames and is deliberately not named.</figcaption>
+      </figure>
+
+      <div class="callout">
+        <p class="callout-title">What this footage cannot tell you</p>
+        <p>This is an edited highlight at broadcast frame rate and a wide angle. Reach distances, joint angles, balance / centre-of-mass data, racket speeds and touch quality <strong>cannot be measured from these frames</strong>. The reel is a visual anchor only — every biomechanics claim on this page comes from the published research cited below, not from the video.</p>
+      </div>
+
+      <h2><span class="sec-num">2</span>Executive takeaways</h2>
+      <ol class="takeaways">
+        <li><strong>The defensive open stance is the highest-load forehand.</strong> In 8 advanced males it produced peak hip abduction torque of 3.6 Nm/kg and vertical ground-reaction force of 32.9 N/kg — the highest of three stances tested. Habitual maximal wide defence is a load-management issue, not just a technique issue.</li>
+        <li><strong>Square beats open for ball speed when you can get there.</strong> In 42 competitive players hitting running forehands from a ball machine, square stance was +6 km/h (lateral) and +4 km/h (diagonal-inside) vs open; accuracy did not differ significantly. This does <em>not</em> prove square is better at full stretch in matches — the feeds were structured and reachable.</li>
+        <li><strong>Touch = take speed off by taking forward racket motion out.</strong> Drop volleys returned 39–40% of incoming speed vs ~101–104% for standard volleys. Muscle activity was lower but rose <em>gradually</em> toward impact — there was no sudden relaxation at impact. Coach “soft hands, still racket, let it flip,” not “relax at contact.”</li>
+        <li><strong>Gripping harder ≠ hitting harder (for rebound).</strong> Clamped vs free grip did not change rebound velocity in Liu (1983) modelling or Grabiner et al. (1983) drop tests. Grip matters for controlling the racket <em>after</em> impact, especially off-centre — which is exactly the stretched situation.</li>
+        <li><strong>Modern hard-court movement is longer than the old coaching lore.</strong> Hawk-Eye at the Australian Open 2021–22: average movement cycle 4.5 m (men) / 4.2 m (women), 80% of cycles ≤6 m. The old “80% &lt;2.5 m” figure (Roetert 2003, clay, hand notation) no longer describes hard-court Grand Slam play.</li>
+        <li><strong>Defence can steal points at elite level — but rarely.</strong> Medvedev won 43% of points from a defensive position across Rotterdam / Doha 2023 (TennisViz / TDI). ATP presents that as exceptional, not normal.</li>
+        <li><strong>For club players: buy time, don't chase winners.</strong> The evidence-labelled wide-ball play is a high, deep slice or lob crosscourt, then a crossover recovery. Diving, habitual end-range open-stance loading, and straight-arm wrist flicks at full extension have no supporting performance data and clear load signals against them.</li>
+      </ol>
+
+      <h2><span class="sec-num">3</span>Hitting on the run</h2>
+      <p class="section-intro">The best direct test of stance and ball speed on the move is Caprioli et al. (2025): 42 competitive players (17 female, 25 male, ages 13–58, national / international level) hitting 80 forehands each from a ball machine in lateral-running and diagonal-inside-running situations, aiming at a 2×2 m target.</p>
+
+      <div class="table-scroll">
+        <table>
+          <caption>Running forehand ball speed by stance — median, km/h <span class="src">(Caprioli et al. 2025, n=42)</span></caption>
+          <thead>
+            <tr><th>Situation</th><th class="num">Open stance</th><th class="num">Square stance</th><th class="num">Difference</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Lateral run</td><td class="num">116</td><td class="num">122</td><td class="num">+6 km/h</td></tr>
+            <tr><td>Diagonal-inside run</td><td class="num">114</td><td class="num">118</td><td class="num">+4 km/h</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Both differences were significant (p&lt;0.001, large effect sizes ~0.91–0.92). The fastest ball recorded in the study was 167 km/h (male, diagonal square, indoors). Accuracy — median proportion of balls into the target — did <strong>not</strong> differ significantly by stance (lateral open 0.30 vs square 0.35; diagonal open 0.35 vs square 0.40; p&gt;0.05), though accuracy reliability across sets was near zero (ICC 0.00–0.26), so that null result should be read cautiously. Players with good posterior-chain flexibility hit ~6 km/h faster and ~7% more accurately than low-flexibility players in the same study.</p>
+
+      <figure class="chart">
+        <p class="chart-group">Lateral run</p>
+        <div class="bar-row"><span class="bar-name">Open</span><div class="bar-track"><div class="bar-fill open" style="width:89%"></div></div><span class="bar-val">116 km/h</span></div>
+        <div class="bar-row"><span class="bar-name">Square</span><div class="bar-track"><div class="bar-fill square" style="width:94%"></div></div><span class="bar-val">122 km/h</span></div>
+        <p class="chart-group">Diagonal-inside run</p>
+        <div class="bar-row"><span class="bar-name">Open</span><div class="bar-track"><div class="bar-fill open" style="width:88%"></div></div><span class="bar-val">114 km/h</span></div>
+        <div class="bar-row"><span class="bar-name">Square</span><div class="bar-track"><div class="bar-fill square" style="width:91%"></div></div><span class="bar-val">118 km/h</span></div>
+        <figcaption>Median ball speeds (bar lengths scaled to a 130 km/h axis), Caprioli et al. (2025), n=42 competitive players, ball-machine feeds.</figcaption>
+      </figure>
+
+      <div class="callout">
+        <p class="callout-title">What this does not show</p>
+        <p>These were reachable, predictable feeds (~4–4.5 m of movement per shot, 6-second intervals) — not full-stretch match defence against an opponent's angled ball. <strong>How much ball speed is lost at true maximal reach has never been measured</strong>: there is no peer-reviewed figure for speed lost at maximal reach vs a set position in match play. Do not quote +6 / +4 km/h as “the cost of being stretched” — it is the cost of open vs square stance <em>when both are achievable</em>.</p>
+      </div>
+
+      <h3>Where the sources disagree: the open-stance power claim</h3>
+      <p>Older coaching hypotheses (cited in Caprioli's introduction) claim the open stance gives more power and spin, and faster recovery because the player faces the net. Caprioli's measured ball speeds contradict the power claim, and accuracy and recovery time were not measured in a way that settles the recovery claim. Martin's load data (next section) show the open stance — especially the defensive open stance — costs more physically. The current measured balance: <strong>square = faster ball, lower load; open = what you use when time and position prevent stepping in.</strong> Whether open stance recovers faster remains <span class="tag tag-open">Unmeasured</span></p>
+
+      <h2><span class="sec-num">4</span>Balance and braking</h2>
+      <p class="section-intro">Braking and loading on one leg without collapsing is the first of the three wide-defence problems — and the one with the hardest numbers. Martin et al. (2020) put 8 advanced right-handed males on force plates hitting a fixed foam ball at maximal effort after a run, in three stances: attacking neutral (ANS), attacking open (AOS), and defensive open (DOS — a 4.8 m lateral run, ball at pocket height).</p>
+
+      <div class="table-scroll">
+        <table>
+          <caption>Peak loads by forehand stance <span class="src">(Martin et al. 2020, n=8 advanced males; foam ball — these are loading measures, not ball speed or accuracy)</span></caption>
+          <thead>
+            <tr><th>Measure</th><th class="num">Neutral</th><th class="num">Open</th><th class="num">Defensive open</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Vertical ground-reaction force (N/kg)</td><td class="num">25.4 ± 4.5</td><td class="num">28.4 ± 5.6</td><td class="num"><strong>32.9 ± 7.1</strong></td></tr>
+            <tr><td>Lateral ground-reaction force (N/kg)</td><td class="num">12.0 ± 3.7</td><td class="num">—</td><td class="num"><strong>21.1 ± 2.8</strong></td></tr>
+            <tr><td>Hip abduction torque (Nm/kg)</td><td class="num">1.4 ± 0.3</td><td class="num">1.3 ± 0.8</td><td class="num"><strong>3.6 ± 0.8</strong></td></tr>
+            <tr><td>Hip external-rotation torque (Nm/kg)</td><td class="num">—</td><td class="num">—</td><td class="num">2.1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The defensive open stance's peak vertical force of 32.9 N/kg is ≈3.35× body weight through one leg. Hip joint forces were also highest in that stance (anterior 5.1 ± 0.9, medial 4.6 ± 0.8, compressive 22.0 ± 5.4 N/kg), and the hip reached flexion 68 ± 8°, abduction 34 ± 7° and external rotation 24 ± 14° — a combination the authors compare to the clinical FABER impingement posture. The companion knee study (Martin et al. 2021) reports, at abstract level, that the defensive open stance also increased maximum knee flexion / abduction angles, flexion–extension range, and peak compressive, distractive and medial knee forces and abduction / external-rotation torques; the authors conclude it is potentially higher risk for knee injury. The full knee tables are paywalled, so no exact knee values are quoted here.</p>
+
+      <h3>Slide braking: faster — in players already built for it</h3>
+      <p><span class="tag tag-measured">Measured</span> Ji et al. (2025) tested 100 elite college players (58 male / 42 female, mean age 21.4, mean 9.8 years of training) on forehand-side hit-to-return tasks on hard court. Slide braking vs traditional braking cut movement time by <strong>10% at short distance and 7% at long distance</strong> (p&lt;0.001). Who could use the technique was predicted by training years, hip abduction range of motion, 10 m sprint speed, braking-leg reactive strength index, braking-leg ground-reaction force, and recovery balance time. The study measured <em>time</em> only — not injury, not shot quality — and only on the forehand side.</p>
+
+      <h3>Sliding: protective or dangerous? Both — it depends on the surface</h3>
+      <ul>
+        <li><strong>On low-friction surfaces, sliding protects.</strong> Sliding spreads braking force over a longer time, lowering peak force. Nigg &amp; Segesser (summarised by Blazevich, 2019) found painful injuries 5–8× more likely on high-friction surfaces (asphalt / some synthetics) than on loose-sand courts that allow sliding, in &gt;1,000 players. Starbuck et al. (2016, n=10, 180° turns) found greater initial knee flexion on clay (32.5 ± 9.4°) than acrylic (20.8 ± 11.2°) and a more upright posture — a stability adaptation — with pressure patterns consistent with sliding on forefoot grip. A related synthetic-clay friction study (n=16) found lower friction → longer slides, later peak knee flexion, and lower loading rates. These are turn-task studies, not wide-ball hitting studies; transfer to stretched hitting is inference.</li>
+        <li><strong>Deliberate sliding on hard court is a different proposition.</strong> Sliding on acrylic requires high force at the right angle, with impact forces up to ~4× body weight in rig tests (Inside Science / AIP 2023, reporting Sheffield / Exeter ITF shoe–surface work). Clinicians quoted there warn recreational players risk ankle sprain or fracture attempting hard-court slides without elite strength and technique. Ji's 7–10% time benefit was measured in elite college players — it does not establish safety for club players. No prospective study quantifying injury rates for hard-court slide braking vs plant braking was found.</li>
+      </ul>
+      <p><span class="tag tag-cue">Coaching cues — not measured COM data</span> No study found reports centre-of-mass displacement, margin of stability, or recovery time in seconds after stretched shots, split by surface. The standard coaching descriptions — crossover step to cover distance, a “gravity” step after open-stance contact to throw the COM back toward the recovery position, sliding <em>into</em> the shot on clay so little slide remains after contact, head over COM at contact — are cues. Label them as such.</p>
+
+      <h2><span class="sec-num">5</span>Court coverage: how far the wide ball really is</h2>
+      <p class="section-intro">Armstrong et al. (2024) analysed Hawk-Eye tracking from the Australian Open 2021–22 — 155 male and 168 female players, 371 male and 483 female match files with &gt;90% of points tracked. A “movement cycle” runs from the return to the player's last shot of the point (serve and final shot excluded).</p>
+
+      <div class="table-scroll">
+        <table>
+          <caption>Movement-cycle distances, Australian Open 2021–22 <span class="src">(Armstrong et al. 2024, Hawk-Eye)</span></caption>
+          <thead>
+            <tr><th>Measure</th><th class="num">Men</th><th class="num">Women</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Average movement cycle</td><td class="num">4.5 m</td><td class="num">4.2 m</td></tr>
+            <tr><td>Cycles ≤ 6 m</td><td class="num" colspan="2">80% (both sexes)</td></tr>
+            <tr><td>Cycles &lt; 2.5 m</td><td class="num">~5%</td><td class="num">~7%</td></tr>
+            <tr><td>Cycles 2.5–4.5 m</td><td class="num">~44%</td><td class="num">~49%</td></tr>
+            <tr><td>Cycles &gt; 4.5 m</td><td class="num">51%</td><td class="num">44%</td></tr>
+            <tr><td>Match distance</td><td class="num">~2.4 km (best-of-5)</td><td class="num">~1.4 km (best-of-3)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Tiebreak games demanded +56–58% more distance than games 1–12. The between-sex match-distance difference (809 ± 139 m) is largely format-driven — it disappears when normalised per shot. Note what these numbers are: <em>travel</em> distances between shots, not reach. <strong>No Hawk-Eye or tracking figure for maximum reach</strong> — metres from centre of mass to contact at full stretch, or widest contact position relative to the sideline — was found in peer-reviewed or ATP / TDI sources. Any “players reach X metres” claim in coaching media is unverified.</p>
+      <p><span class="tag tag-measured">Measured — meta-analysis</span> Pluim et al. (2023, <em>Sports Medicine</em>, 42 studies): international men cover 9.6 m per point [95% CI 7.6–12.2], 607 m per set, 2,292 m per best-of-5 match; international women 8.2 m per point [4.4–15.2], 574 m per set, 1,249 m per match. Rally duration 5.5 s (men) / 6.4 s (women); 4.1 / 3.9 strokes per rally. The confidence intervals are wide — especially women's per-point distance — so don't over-precision these.</p>
+
+      <h3>Defence that steals points</h3>
+      <p><span class="tag tag-measured">Measured — tracking</span> TennisViz / TDI “Steal Score” counts points won from a defensive position. Medvedev won <strong>43%</strong> of such points across Rotterdam and Doha 2023 (a 9-match win streak), up from 38% in 2021 and 34% in 2022; in Dubai that week his steal rate was 34/77 = 44%. ATP presents this as exceptional. Comparable published Steal Scores for Djokovic or Alcaraz were not found. Brad Gilbert, quoted by ATP / TDI, rates Medvedev “probably second behind Djokovic as the best player on tour on the run” — expert opinion, not a metric.</p>
+      <p>Overall Shot Quality (TDI / TennisViz, 0–10 scale from speed, spin, depth, width and opponent impact; 2024 season to September 2024) puts Alcaraz at 8.62 forehand, 8.24 backhand and 7.78 return, behind Sinner (8.80 / 8.48 / 8.04) and around Djokovic (8.54 / 8.16 / 7.57); tour averages are 7.5 / 7.1 / 6.5. These are <em>overall</em> shot-quality scores — no published “shot quality when pulled wide” split was found.</p>
+
+      <h2><span class="sec-num">6</span>Touch at full extension</h2>
+      <p class="section-intro">The cleanest touch experiment in the literature is the drop volley. Furuya et al. (2021) tested 11 male college players (11.7 ± 2.2 years of experience) near the net against a ball machine, measuring racket-head trajectory at 300 Hz and forearm / arm EMG.</p>
+
+      <div class="table-scroll">
+        <table>
+          <caption>Returned ball speed as % of incoming speed <span class="src">(Furuya et al. 2021, n=11 male college players)</span></caption>
+          <thead>
+            <tr><th>Volley</th><th class="num">Forehand</th><th class="num">Backhand</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Standard volley</td><td class="num">104 ± 9%</td><td class="num">101 ± 10%</td></tr>
+            <tr><td>Drop volley</td><td class="num"><strong>39 ± 4%</strong></td><td class="num"><strong>40 ± 3%</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The mechanism is in the racket trajectory: a standard volley moves <em>forward</em> before impact; a drop volley moves forward only slightly and is pushed <em>backward</em> after impact — the “flip.” The touch adjustment is almost entirely forward (X) racket velocity; vertical trajectory barely differed. EMG tells the second half of the story: muscle activity was lower for drop volleys, but in both shot types it <strong>increased gradually toward impact</strong>. The hypothesised sudden relaxation at impact was <strong>not</strong> supported. Forearm co-contraction in drop volleys sat near 100% (balanced flexor / extensor), vs ~300% flexor-dominant at impact for forehand standard volleys. Practical reading: touch = less forward racket velocity + enough grip and wrist stiffness to control direction, letting the ball's momentum flip the racket back.</p>
+
+      <div class="callout">
+        <p class="callout-title">“Relax at impact” is contradicted — twice</p>
+        <p><strong>Timing:</strong> Furuya's EMG shows activity rising gradually toward impact, never dropping — there is no last-instant release in the measured drop volley. <strong>Mechanism:</strong> Liu (1983) modelled ball–racket impact and concluded rebound velocity is principally a function of the ball–string coefficient of restitution and “practically independent” of grip firmness (clamped vs free-standing). Grabiner et al. (1983) dropped balls from 5.75 m (impact speed 10.62 m/s) onto rackets under zero vs maximal grip firmness and found no significant difference in post-impact velocity, including off-centre hits — grip firmness matters for <em>post-impact racket control</em>, not rebound speed. A 2026 grip-strength review summarises the same pattern across later studies. <strong>Scope limit:</strong> the drop-test speeds (~38 km/h) are far below match groundstroke speeds; this is about impact physics, not about whether a loose grip helps you swing the racket to the right place at full stretch. The reconciled coaching line: keep modest grip pressure throughout, and take pace off with the racket's forward motion — “less forward, not loose at impact.”</p>
+      </div>
+
+      <h3>The Alcaraz drop shot — offensive touch, not stretched defence</h3>
+      <div class="callout">
+        <p class="callout-title">Read the context before quoting the number</p>
+        <p>Golden Set Analytics for TDI (ATP, February 2023): Alcaraz's forehand drop shot wins <strong>67.7%</strong> of points, hit 2.83 times per match, vs a tour average of 51.5% at 0.85 per match. Backhand: Alcaraz 1.34 per match at 52.1%; tour 1.05 at 39.7%. On clay he rises to 3.81 forehand + 1.84 backhand drop shots per match. <strong>But the mechanism is offensive:</strong> the preceding rally ball averaged 134 km/h (vs his usual 113–115), pushing the opponent to 14.5 m behind the net (vs a 12.9 m average), and the drop then forced ~10.9 m of coverage in 2.1 s. Alcaraz hits these from control, balanced, after pushing the opponent back. <strong>These figures are not evidence for drop shots hit while stretched</strong> — if anything, they show touch shots work when <em>you</em> are balanced and the opponent is not.</p>
+      </div>
+      <p>For genuinely defensive touch — slice, lob and squash-shot frequencies, speeds, spin rates or point-win percentages when pulled wide — <strong>no measured dataset was found</strong>; only coaching sources exist. The coaching consensus (labelled as cue, not data): when stretched, hit a high, deep slice or lob crosscourt to maximise flight time and court length, then recover. No measured racket-face angle data at full extension was found either; by analogy with Furuya's trajectories (flagged as analogy), the face is set before impact and held with modest co-contraction — the touch adjustment is forward velocity, not a last-millisecond face flick.</p>
+
+      <h2><span class="sec-num">7</span>Stretched forehand vs stretched backhand</h2>
+      <p><span class="tag tag-measured">Measured — review</span> Genevois et al. (2015) reviewed 61 articles on the one-handed (1BH) and two-handed (2BH) backhand: horizontal racket velocities, post-impact ball velocities and accuracy are <strong>comparable</strong> between the two in elite / national players — no study gives a clear-cut superior backhand. What differs is coordination: the 2BH relies more on trunk rotation (separation angle 29.4° vs 20.1°; pelvis angular velocity ~538.5 ± 194.8 vs 280.7 ± 108.8 °/s in cited studies), the 1BH more on upper-limb segmental rotations. Contact point in front of the body (Reid &amp; Elliott 2002, collegiate males, 6× 1BH vs 12× 2BH, reported via secondary summaries of the review — single study, small n): 0.59 m for the 1BH vs 0.40 m for the 2BH. The review's coaching key point: 2BH players should learn a one-handed slice early, because the coordination pattern differs.</p>
+      <p><strong>Reach at full stretch has not been measured head-to-head.</strong> No study found measures maximal reach distance for 1BH vs 2BH, or answers “which side tolerates reach better” for forehand vs backhand. The directional claim — releasing the non-dominant hand (one-handed slice / block) extends reach because the second arm no longer tethers the racket, so stretched 2BH players typically release the top hand to slice, block or lob — is consistent across coaching and biomechanics commentary, but it is <span class="tag tag-cue">Inference + coaching consensus</span>, not direct measurement. A frequently repeated “~40 cm extra reach” figure circulates in social-media animation content with no cited measurement: <span class="tag tag-open">Unverified — do not use</span></p>
+      <p>What the measured data do support:</p>
+      <ul>
+        <li><strong>Forehand side:</strong> the defensive open stance is the documented high-load wide solution (Martin, §4). The squash forehand — open face, wrist laid back, whip under / across the ball for slice + sidespin, floated deep crosscourt — is the documented <em>coaching</em> solution when even open-stance topspin is impossible; no lab data on its speed, spin or success was found.</li>
+        <li><strong>Backhand side:</strong> the one-handed slice is the documented wide solution for both 1BH and 2BH players (Genevois key point). Tour return data summarised in coaching sources show 1BH players slice far more returns than 2BH players (e.g., 53.9% vs 20.5% against first serves, Tennis Abstract ATP analysis as summarised by SoCal Adult Tennis) — secondary reporting, not peer-reviewed.</li>
+        <li><strong>High balls favour the 2BH</strong> (the second hand braces the racket); <strong>wide, low balls favour 1BH slice reach</strong>. Coaching consensus, consistent with — but not proven by — the trunk-vs-arm coordination findings.</li>
+      </ul>
+
+      <h2><span class="sec-num">8</span>Club-player translation</h2>
+      <p class="section-intro">Drills and progressions for 3.0–5.0 NTRP players, juniors and coaches. Every item carries its evidence label: <span class="tag tag-measured">Measured</span> = directly supported by the studies above · <span class="tag tag-cue">Cue</span> = coaching consensus consistent with measured data but not itself measured · <span class="tag tag-avoid">Avoid</span> = no supporting data plus a load / risk signal.</p>
+
+      <div class="drill">
+        <h3>1. Wide-ball recovery ladder <span class="tag tag-measured">Measured basis: Hawk-Eye distances</span> <span class="tag tag-cue">Cue: drill design</span></h3>
+        <p>Feed wide forehands and backhands requiring 4–6 m movement cycles (the modern 80th percentile), hit crosscourt deep, crossover-step recovery to a cone / bisector position, split-step before the next feed. Progress distance before speed. Rationale: train the distance actually played, not 2.5 m shuffles.</p>
+      </div>
+      <div class="drill">
+        <h3>2. Square when you can, open when you must <span class="tag tag-measured">Measured: Caprioli +6 / +4 km/h; Martin load</span></h3>
+        <p>Two-feed drill: first ball reachable → square / neutral stance, step in; second ball wider → open stance allowed. Score ball speed and depth, not winners. Teaches stance selection by time available.</p>
+      </div>
+      <div class="drill">
+        <h3>3. Brake-and-balance, no slide <span class="tag tag-measured">Measured basis: Ji predictors</span> <span class="tag tag-cue">Cue</span></h3>
+        <p>Sprint 5 m wide, plant on the outside leg, hold balance 2 s (hip abduction, knee tracking over toes, head over COM), shadow swing, crossover recover. Add reactive-strength work (single-leg land-and-hold, hop-and-stick) before any slide work. Hard-court sliding itself is on the do-not-copy list below for most club players.</p>
+      </div>
+      <div class="drill">
+        <h3>4. Touch progression: still-racket block → drop volley → stretched slice / lob <span class="tag tag-measured">Measured: Furuya 40% vs ~100%</span> <span class="tag tag-cue">Cue: progression</span></h3>
+        <p>(a) Partner feeds at net: racket still, let the ball flip the racket back, ball dies just over the net. (b) Same from mid-court: soft block deep middle. (c) Wide feed on the run: open-face slice / lob high crosscourt to a deep target zone; the point only counts if you recover to the middle before the opponent's next hit (use a coach's second feed as the clock). Cue: “less forward, not loose at impact” — keep modest grip pressure throughout (Furuya's EMG rose gradually; grip won't change rebound, but it keeps the face stable).</p>
+      </div>
+      <div class="drill">
+        <h3>5. Backhand wide-ball menu <span class="tag tag-measured">Measured basis: Genevois</span> <span class="tag tag-cue">Cue</span></h3>
+        <p>2BH players: drive when set; release the top hand to a one-handed slice / lob when stretched — drill the release explicitly. 1BH players: slice deep crosscourt as the default wide reply; drive only when balanced. Both: lob when the opponent closes the net and you are off-balance.</p>
+      </div>
+      <div class="drill">
+        <h3>6. Forehand squash shot — emergency only <span class="tag tag-cue">Cue</span></h3>
+        <p>Teach after drill 4: full-stretch forehand, continental-ish grip, open face, whip under / across, high and deep crosscourt. Rule: if you could have set your feet, the squash shot was the wrong choice.</p>
+      </div>
+
+      <h3>Do not copy</h3>
+      <ul class="avoid-list">
+        <li><span class="tag tag-avoid">Avoid</span> <strong>Diving for balls.</strong> No performance data; obvious injury / fall risk. Elites who dive (rare, usually on grass or clay) have elite landing skills and medical support. Club equivalent: concede the unreachable ball, protect the next point.</li>
+        <li><span class="tag tag-measured">Measured load</span> <strong>Habitual maximal defensive-open-stance loading.</strong> Repeated end-range hip flexion + abduction + external rotation under 32.9 N/kg of vertical force is the highest-load pattern measured. If hip or groin pain appears, Martin's clinical note applies: favour a neutral stance, take the ball earlier, get assessed — don't stretch wider.</li>
+        <li><span class="tag tag-avoid">Avoid</span> <strong>Hard-court sliding as a party trick</strong> (for 3.0–4.0 players and juniors without the strength prerequisites). Ji's 7–10% time benefit was measured in elite college players with 9.8 years of training, high reactive strength and hip mobility. Clinician warnings (ankle sprain / fracture) plus ~4× body-weight rig forces argue against teaching it before plant-braking, single-leg strength and hip mobility are in place. On clay, sliding is surface-appropriate — learn it there first, ideally with a coach.</li>
+        <li><span class="tag tag-avoid">Avoid</span> <strong>Straight-arm wrist flicks at full extension to “create” pace.</strong> No measured benefit; the wrist must already counteract impact torque (Furuya). At full reach, add height and depth with face angle and flight time, not wrist snap.</li>
+        <li><span class="tag tag-measured">Measured mismatch</span> <strong>Alcaraz's drop-shot frequency.</strong> His 67.7% comes after 134 km/h setup balls pushing opponents to 14.5 m. Club players copying the <em>frequency</em> (2.83 per match) without the setup will reproduce the tour-average outcome (~51.5% at best) or worse. Use the drop shot as a change-up from balance, not as a stretched rescue.</li>
+      </ul>
+
+      <h2><span class="sec-num">9</span>Frame-reading limits</h2>
+      <div class="note-box">
+        <p>The reel in §1 is an edited highlight: broadcast frame rate, wide angle, cuts between points. From frames like these you can observe <em>that</em> a player was stretched wide, which leg loaded, and roughly where contact happened. You cannot measure reach distance, joint angles, centre-of-mass position or velocity, braking forces, racket-head speed, or whether a touch shot succeeded because of technique or because of the incoming ball. The slow-motion version does not fix this — it is the same frames played slower, not a higher frame rate. Every number on this page therefore comes from force plates, motion capture, EMG or Hawk-Eye in the cited studies, whose populations (8 advanced males; 42 competitive players; 11 college volleyers; 100 elite college players; Grand Slam tracking) are stated wherever their numbers appear. None of those studies measured Alcaraz: <strong>no peer-reviewed biomechanics study of Carlos Alcaraz specifically was found</strong> in PubMed / PMC searches on 28 November 2026. His numbers here are match tracking (Golden Set Analytics for TDI, via ATP), not lab biomechanics.</p>
+      </div>
+
+      <h2><span class="sec-num">10</span>Could not verify</h2>
+      <p class="section-intro">Open questions the research could not answer. These are stated plainly rather than filled in.</p>
+      <ul>
+        <li><strong>Ball-speed / accuracy loss at true maximal reach</strong> (match play, stretched vs set): no peer-reviewed or tracking figure found. Caprioli compares stances on reachable feeds; Martin measures load against a foam ball.</li>
+        <li><strong>Maximum reach distance</strong> (COM-to-contact, or widest contact vs the sideline) for elite players: no Hawk-Eye / TDI figure found.</li>
+        <li><strong>Recovery time in seconds after stretched shots, hard vs clay:</strong> no measured figure found. Ji et al. use “recovery balance time” as a predictor without publishing normative stretched-shot recovery times.</li>
+        <li><strong>Defensive slice / lob / squash-shot frequencies, speeds, spin rates or point-win % when pulled wide:</strong> no dataset found; coaching sources only.</li>
+        <li><strong>COM displacement / margin of stability during wide defence:</strong> Hawk-Eye tracks COM position, but no published balance metrics for stretched hitting were found.</li>
+        <li><strong>Shoulder / wrist joint torques at full extension:</strong> no measured data found.</li>
+        <li><strong>Full numeric knee torque / force tables (Martin 2021):</strong> abstract verified via PubMed; full text paywalled. No knee numbers beyond the abstract's directional findings are quoted on this page.</li>
+        <li><strong>“~40 cm extra reach” for 1BH vs 2BH:</strong> appears in social-media content without a cited measurement; unverified.</li>
+        <li><strong>Peer-reviewed Alcaraz-specific biomechanics:</strong> none found in PubMed / PMC searches (28 Nov 2026). That is a search result, not proof no such study exists anywhere (non-indexed or in-press work would be missed).</li>
+        <li><strong>Djokovic / Alcaraz defensive-position win % (Steal Score) with exact figures:</strong> Medvedev's 43% is published; comparable Djokovic / Alcaraz steal figures were not found in ATP / TDI sources retrieved.</li>
+        <li><strong>Modern clay-court movement-cycle distribution (Hawk-Eye):</strong> Armstrong is hard-court Australian Open only; the Roetert clay data are from 2003 hand notation.</li>
+      </ul>
+
+      <h2><span class="sec-num">11</span>Sources</h2>
+      <ol class="sources">
+        <li>Martin et al. (2020). Can the Open Stance Forehand Increase the Risk of Hip Injuries in Tennis Players? <em>Orthopaedic Journal of Sports Medicine</em>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7734511/">pmc.ncbi.nlm.nih.gov/articles/PMC7734511</a></li>
+        <li>Martin et al. (2021). Influence of the forehand stance on knee biomechanics. <em>Journal of Sports Sciences</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/33283656/">pubmed.ncbi.nlm.nih.gov/33283656</a></li>
+        <li>Caprioli et al. (2025). Three Reasons for Playing the Tennis Forehand in Square Stance. <em>Journal of Functional Morphology and Kinesiology</em>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12194768/">pmc.ncbi.nlm.nih.gov/articles/PMC12194768</a> · PubMed: <a href="https://pubmed.ncbi.nlm.nih.gov/40566465/">pubmed.ncbi.nlm.nih.gov/40566465</a></li>
+        <li>Furuya et al. (2021). Difference in racket head trajectory and muscle activity between the standard volley and the drop volley in tennis. <em>PLOS ONE</em>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8439447/">pmc.ncbi.nlm.nih.gov/articles/PMC8439447</a></li>
+        <li>Liu, Y.K. (1983). Mechanical analysis of racket and ball during impact. <em>Medicine &amp; Science in Sports &amp; Exercise</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/6645867/">pubmed.ncbi.nlm.nih.gov/6645867</a></li>
+        <li>Grabiner et al. (1983). Resultant tennis ball velocity as a function of off-center impact and grip firmness. <em>Medicine &amp; Science in Sports &amp; Exercise</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/6656566/">pubmed.ncbi.nlm.nih.gov/6656566</a></li>
+        <li>Golden Set Analytics for TDI (2023). Copy That! Carlos Alcaraz Sparks Player Surge In This Tactic… ATP Tour, 16 Feb 2023. <a href="https://www.atptour.com/en/news/forehand-drop-shot-success-alcaraz-2023">atptour.com/en/news/forehand-drop-shot-success-alcaraz-2023</a></li>
+        <li>ATP Tour (2023). Preview: Djokovic &amp; Medvedev Winning Streaks Collide In Dubai. <a href="https://www.atptour.com/en/news/djokovic-medvedev-dubai-2023-sf-preview/">atptour.com/en/news/djokovic-medvedev-dubai-2023-sf-preview</a></li>
+        <li>ATP Tour / TDI (2024). How Alcaraz is “pushing opponents to the limit” (Shot Quality). <a href="https://wwwx.atptour.com/en/news/alcaraz-2024-insights">wwwx.atptour.com/en/news/alcaraz-2024-insights</a></li>
+        <li>Armstrong et al. (2024). Navigating the Court: A Comparison of Distance Demands… <em>Journal of Sports Science and Medicine</em> (Hawk-Eye, Australian Open 2021–22). <a href="https://jssm.org/researchjssm-23-1.xml.xml">jssm.org/researchjssm-23-1</a></li>
+        <li>Pluim et al. (2023). Physical Demands of Tennis Across the Different Court Surfaces, Performance Levels and Sexes: A Systematic Review with Meta-analysis. <em>Sports Medicine</em>. <a href="https://pubmed.ncbi.nlm.nih.gov/36752978/">pubmed.ncbi.nlm.nih.gov/36752978</a></li>
+        <li>Ji et al. (2025). Effectiveness of hard court slide braking technique and influencing factors in elite college tennis players. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12410543/">pmc.ncbi.nlm.nih.gov/articles/PMC12410543</a></li>
+        <li>Genevois et al. (2015). Performance Factors Related to the Different Tennis Backhand Groundstrokes: A Review. <em>Journal of Sports Science and Medicine</em>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4306773/">pmc.ncbi.nlm.nih.gov/articles/PMC4306773</a></li>
+        <li>Starbuck et al. (2016). The influence of tennis court surfaces on player perceptions and biomechanical response. <em>Journal of Sports Sciences</em> (accepted manuscript). <a href="https://eprints.whiterose.ac.uk/id/eprint/97527/3/Starbuck%2520et%2520al%25202016%2520-%2520Accepted%2520Manuscript%2520-%2520THE%2520INFLUENCE%2520OF%2520TENNIS%2520COURT%2520SURFACES%2520ON%2520PLAYER%2520PERCEPTIONS%2520AND%2520BIOMECHANICAL%2520RESPONSE.pdf">eprints.whiterose.ac.uk — accepted manuscript (PDF)</a></li>
+        <li>Zhang et al. Evaluating tennis player performance based on different types of grip strength (review). <a href="http://pmc.ncbi.nlm.nih.gov/articles/PMC13088397/">pmc.ncbi.nlm.nih.gov/articles/PMC13088397</a></li>
+        <li>Blazevich (2019). All that slipping and sliding on tennis courts prevents injuries. <em>The Conversation</em> via MedicalXpress. <a href="https://medicalxpress.com/news/2019-01-tennis-courts-injuries-biomechanics-expert.html?loadCommentsForm=1">medicalxpress.com/news/2019-01-tennis-courts-injuries-biomechanics-expert</a></li>
+        <li>Inside Science / AIP (2023). Sliding On Tennis' Hard Courts Inspires Awe, Poses Risks. <a href="https://www.aip.org/inside-science/sliding-on-tennis-hard-courts-inspires-awe-poses-risks">aip.org/inside-science/sliding-on-tennis-hard-courts-inspires-awe-poses-risks</a></li>
+        <li>SwingVantage glossary — coaching definitions, used only as labelled cues: <a href="https://swingvantage.com/glossary/tennis/squash-shot">Squash Shot</a> · <a href="https://swingvantage.com/glossary/tennis/slice-lob">Slice Lob</a></li>
+        <li>Video: Tennis TV (Facebook), “Carlos Alcaraz in Flow State,” Nitto ATP Finals, Torino, posted 18 Nov 2026. <a href="https://www.facebook.com/reel/1901568057679856">facebook.com/reel/1901568057679856</a></li>
+      </ol>
+
+      <footer>
+        <p>Deep research compiled 28 November 2026. Measured values are quoted with their study populations; coaching cues are labelled as cues. The open questions in §10 are open because the measurements do not exist yet — not because they were skipped.</p>
+      </footer>
+
+    </main>
+  <nav class="post-nav"><a href="alcaraz-footwork-research.html">← Alcaraz Footwork Research</a><a href="index.html">All Research</a><a href="tennis-movement-neurology.html">Biomechanics of Tennis Movement →</a></nav>
+<footer class="tu-footer">
+<p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
+<p class="meta">Tennis Unified Library · Tennis Future Lab · Research Index</p>
+</footer>
+</body>
+</html>
