@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="canonical" href="https://protennis-player.github.io/research/momentum-control-theory-vi.html">
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/momentum-control-theory.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/momentum-control-theory-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/momentum-control-theory.html">
+<style>
+.breadcrumb,.breadcrumb a,.tu-footer,.tu-footer p,.tu-footer a{color:#54656f}
+h1{color:#14201a}
+@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a,.tu-footer,.tu-footer p,.tu-footer a{color:#a7b7c2}h1{color:#edf4f7}}
+</style>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Nghiên cứu cú thuận tay: Động lượng &amp; Xung lượng góc</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f5f0;
+        --surface: #ffffff;
+        --surface-2: #efede6;
+        --ink: #1c1a16;
+        --ink-soft: #4c463c;
+        --ink-faint: #6f6759;
+        --line: #ddd6c8;
+        --accent: #1e6b4f;
+        --accent-soft: #e3efe8;
+        --refuted: #a02c1e;
+        --refuted-bg: #f9e7e3;
+        --partial: #8a5a00;
+        --partial-bg: #f7ecd2;
+        --supported: #1e6b4f;
+        --supported-bg: #e3efe8;
+        --mixed: #6d4c00;
+        --mixed-bg: #f3ead3;
+        --code-bg: #efede6;
+        --shadow: 0 1px 3px rgba(28, 26, 22, 0.08);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #14161a;
+          --surface: #1e2126;
+          --surface-2: #262a30;
+          --ink: #ece9e2;
+          --ink-soft: #c6c0b2;
+          --ink-faint: #9d968a;
+          --line: #3a3f47;
+          --accent: #5cc79b;
+          --accent-soft: #22352c;
+          --refuted: #ff9d8a;
+          --refuted-bg: #3d2420;
+          --partial: #f0c56b;
+          --partial-bg: #38301c;
+          --supported: #5cc79b;
+          --supported-bg: #22352c;
+          --mixed: #e8cd7d;
+          --mixed-bg: #36301e;
+          --code-bg: #262a30;
+          --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+        font-size: 17px;
+        line-height: 1.65;
+      }
+      .wrap { max-width: 780px; margin: 0 auto; padding: 0 20px 72px; }
+
+      header.hero { padding: 44px 0 8px; }
+      .kicker {
+        font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase;
+        color: var(--accent); font-weight: 700; margin: 0 0 14px;
+      }
+      h1 {
+        font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+        font-size: clamp(30px, 6vw, 44px); line-height: 1.12; font-weight: 700;
+        margin: 0 0 16px; letter-spacing: -0.01em;
+      }
+      .lede { font-size: 19px; line-height: 1.55; color: var(--ink-soft); margin: 0 0 10px; }
+      .meta-line { font-size: 14px; color: var(--ink-faint); margin: 0; }
+
+      h2 {
+        font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+        font-size: clamp(23px, 4.5vw, 29px); line-height: 1.25; font-weight: 700;
+        margin: 52px 0 6px; padding-top: 26px; border-top: 2px solid var(--line);
+      }
+      h2 .sec-note { display: block; font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; font-size: 15px; font-weight: 400; color: var(--ink-faint); margin-top: 6px; line-height: 1.5; }
+      h3 { font-size: 18px; font-weight: 700; margin: 30px 0 8px; }
+      p { margin: 0 0 14px; }
+      ul, ol { margin: 0 0 16px; padding-left: 24px; }
+      li { margin-bottom: 8px; }
+      a { color: var(--accent); text-underline-offset: 2px; }
+      strong { font-weight: 700; }
+      .small { font-size: 14.5px; color: var(--ink-soft); }
+      .src { font-size: 13.5px; color: var(--ink-faint); }
+
+      figure { margin: 18px 0 8px; }
+      video {
+        width: 100%; height: auto; display: block; border-radius: 10px;
+        background: #000; box-shadow: var(--shadow);
+      }
+      figure img {
+        width: 100%; height: auto; display: block; border-radius: 10px; box-shadow: var(--shadow);
+      }
+      figcaption { font-size: 14px; color: var(--ink-soft); margin-top: 8px; line-height: 1.5; }
+      .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      @media (max-width: 620px) { .video-grid { grid-template-columns: 1fr; } }
+
+      .limits-box {
+        background: var(--surface-2); border-radius: 10px; padding: 16px 18px; margin: 18px 0 6px;
+      }
+      .limits-box p { margin: 0 0 8px; }
+      .limits-box p:last-child { margin-bottom: 0; }
+      .limits-box .lbl { font-weight: 700; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+
+      .takeaways { list-style: none; padding: 0; margin: 16px 0 8px; counter-reset: tk; }
+      .takeaways li {
+        counter-increment: tk; position: relative; padding: 14px 16px 14px 52px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        margin-bottom: 10px; box-shadow: var(--shadow);
+      }
+      .takeaways li::before {
+        content: counter(tk); position: absolute; left: 16px; top: 13px;
+        font-family: Georgia, serif; font-size: 20px; font-weight: 700; color: var(--accent);
+      }
+
+      .claim {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 20px 20px 8px; margin: 20px 0; box-shadow: var(--shadow);
+      }
+      .claim blockquote {
+        margin: 0 0 12px; padding: 12px 16px; background: var(--code-bg); border-radius: 8px;
+        font-family: Georgia, serif; font-style: italic; font-size: 16.5px; line-height: 1.55;
+      }
+      .verdict {
+        display: inline-block; font-size: 12.5px; font-weight: 700; letter-spacing: 0.06em;
+        text-transform: uppercase; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
+      }
+      .v-refuted { color: var(--refuted); background: var(--refuted-bg); }
+      .v-partial { color: var(--partial); background: var(--partial-bg); }
+      .v-mixed { color: var(--mixed); background: var(--mixed-bg); }
+      .v-advice { color: var(--supported); background: var(--supported-bg); }
+      .replacement {
+        border-top: 1px dashed var(--line); padding-top: 12px; margin-top: 4px;
+      }
+      .replacement .lbl { font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+
+      .table-scroll { overflow-x: auto; margin: 16px 0 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+      table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.45; }
+      th, td { padding: 9px 12px; text-align: left; vertical-align: top; }
+      thead th { background: var(--surface-2); font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft); border-bottom: 2px solid var(--line); white-space: nowrap; }
+      tbody tr + tr td { border-top: 1px solid var(--line); }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      td:first-child { font-weight: 600; }
+      .post { color: var(--refuted); font-weight: 700; }
+      caption { text-align: left; font-size: 14px; color: var(--ink-soft); padding: 10px 12px 2px; caption-side: top; }
+
+      .seq { list-style: none; padding: 0; margin: 16px 0; }
+      .seq li {
+        display: flex; gap: 14px; align-items: baseline; padding: 8px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .seq li:last-child { border-bottom: none; }
+      .seq .t {
+        flex: 0 0 86px; text-align: right; font-variant-numeric: tabular-nums;
+        font-weight: 700; color: var(--accent); font-size: 15px;
+      }
+      .seq .t.post { color: var(--refuted); }
+      .seq .what { flex: 1; }
+
+      .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0 8px; }
+      @media (max-width: 620px) { .vs-grid { grid-template-columns: 1fr; } }
+      .vs-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; box-shadow: var(--shadow); }
+      .vs-card h3 { margin-top: 0; }
+      .contrib { list-style: none; padding: 0; margin: 12px 0 4px; }
+      .contrib li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); margin: 0; }
+      .contrib li:last-child { border-bottom: none; }
+      .contrib .pct { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+      .tag {
+        display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.05em;
+        text-transform: uppercase; padding: 2px 8px; border-radius: 999px; vertical-align: 2px;
+        background: var(--accent-soft); color: var(--accent); margin-right: 6px; white-space: nowrap;
+      }
+      .tag.inf { background: var(--partial-bg); color: var(--partial); }
+      .tag.exp { background: var(--surface-2); color: var(--ink-soft); }
+
+      .dont { background: var(--refuted-bg); border-radius: 12px; padding: 18px 20px 10px; margin: 20px 0; }
+      .dont h3 { margin-top: 0; color: var(--refuted); }
+      .dont li { margin-bottom: 10px; }
+
+      .sources { font-size: 15px; }
+      .sources li { margin-bottom: 10px; overflow-wrap: anywhere; }
+      /* Phone: tables reflow into stacked cards — no sideways scrolling. */
+      @media (max-width: 640px) {
+        .table-scroll { overflow-x: visible; border: none; background: transparent; border-radius: 0; }
+        table.data-table, table.compare-table { font-size: 15px; }
+        .data-table thead, .compare-table thead { display: none; }
+        .data-table caption { display: block; padding: 0 2px 12px; }
+        .data-table tbody, .compare-table tbody,
+        .data-table tr, .compare-table tr,
+        .data-table td, .compare-table td { display: block; width: 100%; }
+        .data-table tr, .compare-table tr {
+          background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+          margin-bottom: 10px; padding: 8px 0; box-shadow: var(--shadow);
+        }
+        .data-table td, .compare-table td { border-top: none !important; padding: 5px 14px; }
+        .data-table td:first-child, .compare-table td:first-child {
+          font-size: 16px; padding-bottom: 8px; margin-bottom: 6px;
+          border-bottom: 1px solid var(--line);
+        }
+        .data-table td:not(:first-child) {
+          display: flex; justify-content: space-between; align-items: baseline; gap: 18px;
+          text-align: right; white-space: normal;
+        }
+        .data-table td:not(:first-child)::before, .compare-table td:not(:first-child)::before {
+          font-size: 12.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+          color: var(--ink-faint); text-align: left;
+        }
+        .data-table td:nth-child(2)::before { content: "Elite"; }
+        .data-table td:nth-child(3)::before { content: "HP youth"; }
+        .data-table td:nth-child(4)::before { content: "Elite timing"; }
+        .data-table td:nth-child(5)::before { content: "HP timing"; }
+        .compare-table td:not(:first-child) { text-align: left; padding-top: 8px; padding-bottom: 8px; }
+        .compare-table td:not(:first-child)::before { display: block; margin-bottom: 4px; }
+        .compare-table td:nth-child(2)::before { content: "Double-bend (bent at contact)"; }
+        .compare-table td:nth-child(3)::before { content: "Straight-arm (near-extended)"; }
+        .compare-table td.span-note::before { content: none; }
+      }
+
+      footer { margin-top: 56px; padding-top: 20px; border-top: 2px solid var(--line); font-size: 14px; color: var(--ink-faint); }
+    </style>
+  </head>
+  <body>
+<header class="site-top">
+<a class="site-brand" href="https://tenniskb.github.io/"><img src="../assets/tfl_logo.png" alt="Logo Thư Viện Tennis Unified"><span>Tennis Unified</span></a>
+<nav class="site-nav" aria-label="Điều hướng chính">
+<a href="../index-vi.html">Nghiên cứu quần vợt</a>
+<a href="index-vi.html" class="active">Mục lục nghiên cứu</a>
+<a href="../index-vi.html#stroke-guides">Hướng dẫn cú đánh</a>
+<a href="taichi-volley-vi.html">Volley Thái Cực</a>
+<span class="lang-toggle"><a href="momentum-control-theory.html">EN</a> | <a href="momentum-control-theory-vi.html" aria-current="page">VI</a></span>
+</nav>
+<div class="site-right">Tennis Unified Library</div>
+</header>
+<nav class="breadcrumb"><a href="../index-vi.html">Nghiên cứu quần vợt</a> / <a href="index-vi.html">Mục lục nghiên cứu</a> / Động lượng &amp; Xung lượng góc trong quần vợt: Cú thuận tay “bán kính động”</nav>
+    <div class="wrap">
+
+      <header class="hero">
+        <p class="kicker">Nghiên cứu chuyên sâu · Cơ sinh học cú thuận tay</p>
+        <h1>Động lượng, Xung lượng góc &amp; Cú thuận tay “Bán kính động”</h1>
+        <p class="lede">Một câu chuyện huấn luyện phổ biến nói rằng sức mạnh cú thuận tay vận hành như vận động viên trượt băng nghệ thuật: kéo vợt vào gần, thu nhỏ bán kính, và vận tốc góc sẽ “tự động tăng vọt.” Trang này kiểm chứng câu chuyện đó theo từng luận điểm đối chiếu với cơ sinh học đã đo — và thay phép so sánh vật lý bằng những gì dữ liệu thực sự cho thấy: tốc độ vợt được <em>tạo ra</em> bởi xung lượng góc từ mặt đất lên và sự truyền từ gần đến xa, chứ không phải được bảo toàn mà thành.</p>
+        <p class="meta-line">Kiểm chứng bằng chứng · 28 tháng Mười Một năm 2026 · Dành cho tay vợt phong trào (3.0–5.0 NTRP), tay vợt trẻ và huấn luyện viên. Mọi số liệu dưới đây đều ghi rõ nghiên cứu và nhóm đối tượng; khi các nghiên cứu bất đồng, cả hai đều được trình bày.</p>
+      </header>
+
+      <h2>Xem trước: Cú thuận tay gọn của Sinner
+        <span class="sec-note">Cùng đoạn phim rải rác của Tennis TV đã dùng trong nghiên cứu đồng hành về cú thuận tay của Sinner — cú thuận tay tay gập, gập đôi của anh là ví dụ gần nhất trên tour về mẫu “bán kính gọn” mà trang này khảo sát.</span>
+      </h2>
+
+      <div class="video-grid">
+        <figure>
+          <video controls playsinline preload="metadata" src="../media/momentum-forehand-research/sinner_forehand_crop.mp4"></video>
+          <figcaption><strong>Tốc độ đầy đủ.</strong> Đoạn cắt rải rác Sinner gặp Michelsen, từ reel “5 Times Sinner Blew Our Minds in 2026” của Tennis TV.</figcaption>
+        </figure>
+        <figure>
+          <video controls playsinline preload="metadata" src="../media/momentum-forehand-research/sinner_forehand_crop_slowmotion_0.5x.mp4"></video>
+          <figcaption><strong>Quay chậm 0.5×.</strong> Cùng đường bóng ở nửa tốc độ — hãy quan sát khâu chuẩn bị dẫn bằng khuỷu tay và khuỷu tay gập vẫn còn gập khi chạm bóng.</figcaption>
+        </figure>
+      </div>
+
+      <figure>
+        <img src="../media/momentum-forehand-research/contact_sheet.jpg" alt="Bảng khung hình từ đường bóng Sinner gặp Michelsen, cho thấy khâu chuẩn bị cú thuận tay, vung về trước và vị trí chạm bóng" />
+        <figcaption>Bảng khung hình từ đoạn cắt đường bóng. Sinner chuẩn bị gọn — khuỷu tay gập, mặt vợt lật ngược hướng về hàng rào phía sau ở cuối khâu chuẩn bị — và chạm bóng với khuỷu tay vẫn gập.</figcaption>
+      </figure>
+
+      <div class="limits-box">
+        <p><span class="lbl">Đoạn phim này cho thấy được gì và không cho thấy được gì</span></p>
+        <p>Đây là đoạn điểm nhấn đã biên tập ở tốc độ khung hình phát sóng. Mô-men quán tính, mô-men động lượng, bán kính các đoạn cơ thể và vận tốc góc <strong>không thể đo được từ các khung hình này</strong>. Reel chỉ là điểm neo trực quan — mọi luận điểm vật lý và cơ sinh học trên trang này đều đến từ nghiên cứu bình duyệt được trích dẫn dưới đây, không phải từ video.</p>
+        <p class="small">Nguồn: <a href="https://www.facebook.com/reel/969511942679473">Reel Tennis TV trên Facebook</a>. Trang đồng hành: <a href="https://protennis-player.github.io/research/sinner-forehand-research-vi.html">Nghiên cứu cú thuận tay của Sinner</a>.</p>
+      </div>
+
+      <h2>Tóm tắt điều hành</h2>
+      <ol class="takeaways">
+        <li><strong>Tốc độ vợt được xây dựng từ gần đến xa, rồi thể hiện ở cây vợt — nó không được tạo ra bằng cách bảo toàn mô-men động lượng trong khi kéo tay vào.</strong> Trình tự đo được ở đẳng cấp cao: đạp chân sau → đỉnh khung chậu (~541°/s) → đỉnh thân người (~745°/s) → các đỉnh tuyến tính vai/khuỷu tay/cổ tay → đỉnh của vợt ngay trước khi chạm bóng. Lợi thế của đẳng cấp cao so với tay vợt trẻ hiệu suất cao nằm ở <em>thời điểm</em> — các đỉnh khung chậu và thân người đến muộn hơn — chứ không phải các đỉnh lớn hơn. <span class="src">[Landlinger 2010]</span></li>
+        <li><strong>Câu chuyện vận động viên trượt băng không mô tả cú thuận tay.</strong> Cú thuận tay là một hệ mở: bàn chân đạp lên mặt đất và các cơ hông, thân người và vai thực hiện công trong suốt quá trình, vì vậy xung lượng góc <em>tạo ra</em> mô-men động lượng. Bảo toàn (L = Iω không đổi) đòi hỏi mô-men xoắn bên ngoài ròng bằng không — điều ngược lại với những gì diễn ra. Cánh tay gọn hơn quả thật làm giảm mô-men quán tính và dễ tăng tốc hơn, nhưng <strong>không có bằng chứng đo được</strong> nào cho thấy tay vợt đẳng cấp cao chủ ý điều chỉnh bán kính trong lúc tăng tốc để khai thác bảo toàn, và không nghiên cứu nào định lượng hiệu ứng “bán kính động” lên tốc độ vợt.</li>
+        <li><strong>Con lắc kép hẹp hơn — và hữu ích hơn — câu chuyện “quất roi”.</strong> Cẳng tay + vợt vận hành như các con lắc liên kết: khi cẳng tay giảm tốc, năng lượng quay truyền sang vợt. Tốc độ vung vợt phụ thuộc chủ yếu vào mô-men quán tính của vợt (trọng lượng vung), và chỉ yếu ớt — tăng gấp đôi MOI khiến cú vung chậm hơn ~20%. Mô hình cố ý bỏ qua chuyển động xoay quanh trục dài (xoay trong của vai, sấp cẳng tay), chính những chuyển động đóng góp nhiều nhất vào tốc độ vợt của cú thuận tay — vì vậy “roi” không được dạy như động tác văng thụ động. <span class="src">[Cross 2011]</span></li>
+        <li><strong>Thứ hạng đóng góp bất đồng theo phương pháp — hãy dạy theo khoảng, không phải một biểu đồ tròn duy nhất.</strong> Công trình quang học cổ điển (Elliott 1997, qua Reid 2013): xoay trong ~35%, gập ngang ~25%, bàn tay ~25%, tịnh tiến vai ~10%. Công trình IMU gần đây (Pedro 2022): gập ngang 48.1%/45.2%, duỗi khuỷu tay 17.3%/20.9%, xoay trong 15.6%/14.2%. Cả hai đều đồng ý xoay khung chậu/thân người, gập ngang vai và xoay trong vai là chính; chúng bất đồng về thứ hạng.</li>
+        <li><strong>Xoay trong đạt đỉnh <em>sau</em> khi chạm bóng — +24 ms trong Landlinger — vì vậy đỉnh đó không thể đã gây ra tốc độ vợt khi chạm bóng.</strong> Xoay trong vẫn đóng góp trước khi chạm bóng, tăng dần qua thời điểm đó, nhưng giá trị đỉnh được nêu bật (793.7°/s) là sau chạm bóng và nhạy với mô hình. Đừng bao giờ trích dẫn nó như “ISR bùng nổ khi chạm bóng” mà không kèm lưu ý đó.</li>
+        <li><strong>Gập đôi và tay thẳng đều là giải pháp đẳng cấp cao; không giải pháp nào được chứng minh nhanh hơn hay an toàn hơn.</strong> Sinner và Djokovic chạm bóng khi tay gập; Alcaraz, Federer và Nadal chạm bóng thẳng hơn — tất cả đều tạo tốc độ bóng đẳng cấp cao. Góc khuỷu tay đo được khi chạm bóng phụ thuộc vào cách cầm vợt (~130° kiểu eastern so với ~100° kiểu western, theo quy ước của Elliott). Ép buộc bất kỳ cực đoan nào cũng là sai lầm; khoảng cách và căn thời điểm quan trọng hơn việc sao chép một bóng dáng.</li>
+        <li><strong>“Sức mạnh không tốn sức” = trình tự + thả lỏng, không phải mẹo bán kính.</strong> Xoay người sớm, đạp từ chân sau, để khung chậu dẫn thân người, giữ lực bóp cách cầm vợt thấp cho đến muộn, và để độ trễ <em>tự xuất hiện</em> từ xoay thân người và cổ tay thả lỏng. Đừng chế tạo độ trễ, bẻ cổ tay, hay giật khuỷu tay vào giữa cú vung.</li>
+      </ol>
+
+      <h2>Kiểm chứng luận điểm: trang cũ, đã kiểm tra
+        <span class="sec-note">Nghiên cứu này thay thế một trang “lý thuyết kiểm soát động lượng” trước đây. Năm luận điểm cốt lõi của nó được kiểm chứng dưới đây — mỗi luận điểm kèm phán quyết và cách diễn đạt nên thay thế.</span>
+      </h2>
+
+      <div class="claim">
+        <p><span class="verdict v-refuted">Luận điểm (a) · Bị bác bỏ như đã nêu</span></p>
+        <blockquote>“Bằng cách kéo vợt gần trục xoay của cơ thể hơn trong lúc kéo về trước, tay vợt làm giảm mô-men quán tính (I = mr²). Để bảo toàn mô-men động lượng (L = Iω), vận tốc góc tự động tăng vọt.”</blockquote>
+        <p>Các phương trình đúng đối với một hệ <em>kín</em> với mô-men xoắn bên ngoài ròng bằng không — vận động viên trượt băng nghệ thuật trên băng. Cú thuận tay vi phạm mọi điều kiện: lực phản ứng mặt đất và mô-men xoắn của cơ hông, thân người và vai tác động liên tục, và xung lượng góc (∫τ dt) <em>làm tăng</em> mô-men động lượng từ gần như bằng không ở cuối vung vợt về sau đến đỉnh khi chạm bóng. Iino &amp; Kojima cho thấy mô-men xoắn khung chậu đạt đỉnh lúc bắt đầu chuyển động vợt về trước, được dẫn chủ yếu bởi mô-men duỗi hông sau — mô-men động lượng đang được <em>tạo ra</em>, không phải bảo toàn. Shimokawa cho thấy độ lớn lực phản ứng mặt đất dự đoán tốc độ bóng — càng nhiều xung lượng bên ngoài, càng nhiều tốc độ.</p>
+        <p>I = mr² cũng là một đơn giản hóa chất điểm; cánh tay nhiều đoạn + vợt có quán tính phân bố quanh các trục chuyển động, không cố định. Không nghiên cứu cú thuận tay bình duyệt nào đo I(t) của toàn hệ hay chứng minh tay vợt giảm bán kính đường đi của bàn tay <em>nhằm</em> xoay nhanh hơn nhờ bảo toàn. Và ngay cả với vận động viên trượt băng, thu nhỏ I ở L không đổi <em>làm tăng</em> động năng quay — cơ bắp phải trả giá cho việc tăng tốc quay. Không có gì là “tự động.”</p>
+        <p>Điều đúng và đáng giữ: cấu hình cánh tay gọn hơn có quán tính thấp hơn quanh vai/thân người và dễ tăng tốc góc hơn với một mô-men xoắn cho trước (α = τ/I); tay vợt cầm vợt kiểu western quả thật đặt cánh tay gần cơ thể hơn (Elliott 1997, qua Reid 2013); và Elliott giả thuyết rằng tay vợt thấp hơn với quán tính đoạn cơ thể nhỏ hơn phù hợp với cách tiếp cận xoay.</p>
+        <div class="replacement">
+          <p><span class="lbl">Hãy nói thế này thay vào đó</span></p>
+          <p>“Cánh tay gọn dễ xoay nhanh hơn, nhưng tốc độ cú thuận tay đến từ xung lượng góc từ mặt đất lên và sự truyền từ gần đến xa — không phải từ bảo toàn mô-men động lượng như vận động viên trượt băng.”</p>
+        </div>
+      </div>
+
+      <div class="claim">
+        <p><span class="verdict v-partial">Luận điểm (b) · Được ủng hộ một phần như phép so sánh — gây hiểu lầm nếu dạy theo nghĩa đen</span></p>
+        <blockquote>“Khoảng cách tay-thân gọn trong lúc tăng tốc, tiếp nối bằng giải phóng ở đầu xa, tạo hiệu ứng con lắc kép giống roi.”</blockquote>
+        <p>Được ủng hộ: Cross (2011) mô hình hóa cẳng tay + vợt như một con lắc kép và cho thấy sự truyền liên kết — vận tốc góc cẳng tay giảm khi vận tốc góc vợt tăng gần lúc chạm bóng. Landlinger xác nhận trình tự vận tốc <em>tuyến tính</em> từ gần đến xa (hông → vai → khuỷu tay → cổ tay → vợt). Ngôn ngữ huấn luyện “roi/độ trễ” ám chỉ sự truyền này.</p>
+        <p>Không được ủng hộ: mô hình của Cross là cẳng tay–vợt quanh cổ tay, <em>không phải</em> “khoảng cách gọn rồi giải phóng” của toàn bộ cánh tay quanh cơ thể. Mô hình bỏ qua xoay trong của vai và sấp cẳng tay — những yếu tố mà các nghiên cứu đóng góp xếp vào nhóm nguồn tốc độ vợt hàng đầu. Các đoạn cơ thể của Cross được dẫn động <em>chủ động</em> bởi các cặp lực cơ, không phải bị văng thụ động; và trong các mô phỏng của ông, <em>giảm</em> cặp lực cổ tay (cổ tay thả lỏng) có thể làm tăng tốc độ vợt — điều đó liên quan đến việc không hãm sự truyền, không phải “giải phóng” có chủ ý. Không nghiên cứu nào cho thấy tay vợt trước tiên thu tay vào, rồi duỗi ra, để kích hoạt giải phóng con lắc; thay đổi góc khuỷu tay trong cú vung là khiêm tốn và phụ thuộc vào cách cầm vợt/nhiệm vụ.</p>
+        <div class="replacement">
+          <p><span class="lbl">Hãy nói thế này thay vào đó</span></p>
+          <p>“Hãy nghĩ ‘trình tự và truyền,’ không phải ‘thu vào và văng’: các đoạn lớn tăng tốc, rồi giảm tốc khi tốc độ truyền ra ngoài; cổ tay thả lỏng để sự truyền đó diễn ra.”</p>
+        </div>
+      </div>
+
+      <div class="claim">
+        <p><span class="verdict v-partial">Luận điểm (c) · Cơ chế khả thi, chỉ có bằng chứng gián tiếp — bị thổi phồng thành sự thật</span></p>
+        <blockquote>“Kéo giãn trước vai trước và cẳng tay trong độ trễ nạp chu trình co giãn rút ngắn trước ISR bùng nổ.”</blockquote>
+        <p>Điều được đo: khung chậu bắt đầu xoay trước vai (độ tách đạt đỉnh ~168 ms trước chạm bóng ở đẳng cấp cao), vợt trễ lại phía sau, cổ tay đạt duỗi tối đa ~55 ms trước chạm bóng (88.7° theo định nghĩa của Landlinger), và Bahamonde &amp; Knudson đo được mô-men xoắn xoay trong vai và khép ngang lớn ở đầu giai đoạn xoay thân người. Landlinger và Reid <em>suy luận</em> sự kéo giãn trước của cơ thân người, vai và cẳng tay từ thời điểm này.</p>
+        <p>Điều <em>không</em> được đo trong y văn cú thuận tay bình duyệt: độ lớn kéo giãn cơ-gân, lưu trữ hay hoàn trả năng lượng đàn hồi, hoặc đóng góp phản xạ kéo giãn được định lượng cho cú thuận tay — khác với y văn giao bóng và ném. “SSC” cho vai trong cú thuận tay phần lớn là giả thuyết nghiên cứu huấn luyện, lưu hành qua diễn đàn và video thay vì được xác minh trong các nghiên cứu toàn văn.</p>
+        <p>Còn có vấn đề thời điểm: <em>đỉnh</em> xoay trong vai của Landlinger xảy ra +24 ms <em>sau</em> chạm bóng ở cả hai nhóm. Vận tốc xoay trong tăng dần qua chạm bóng và đóng góp trước đó, nhưng gọi đỉnh sau chạm bóng là “ISR bùng nổ” tạo ra tốc độ chạm bóng là đảo ngược nhân quả. Reid lưu ý xoay trong “đạt đỉnh trong những mili giây cuối… ngoài trình tự từ gần đến xa cổ điển” — nó là ngoại lệ của trình tự gọn gàng, và phép đo của nó nhạy với mô hình (Landlinger kêu gọi thận trọng).</p>
+        <div class="replacement">
+          <p><span class="lbl">Hãy nói thế này thay vào đó</span></p>
+          <p>“Độ trễ có khả năng kéo giãn trước các cơ vai và cẳng tay và có thể hỗ trợ tạo lực, nhưng độ lớn của bất kỳ độ nảy đàn hồi nào trong cú thuận tay chưa được đo — đừng hứa hẹn cú hích dây thun, và đừng cố ý đuổi theo độ trễ.”</p>
+        </div>
+      </div>
+
+      <div class="claim">
+        <p><span class="verdict v-mixed">Luận điểm (d) · Nửa đầu được ủng hộ — “điều chỉnh bán kính” và “ít tốn sức” không được ủng hộ</span></p>
+        <blockquote>“Kết hợp mô-men động lượng thân người với điều chỉnh bán kính có kiểm soát cho phép tay vợt tạo tốc độ bóng cao với cảm nhận gắng sức cơ bắp thấp.”</blockquote>
+        <p>Được ủng hộ: vận tốc góc thân người tương quan với vận tốc vợt ở mọi trình độ (Bahamonde &amp; Knudson 1998, được trích trong Landlinger/Reid). Tay vợt đẳng cấp cao duy trì vận tốc khung chậu và thân người cao hơn <em>xuyên qua</em> chạm bóng nhờ các đỉnh muộn hơn, cho vận tốc tuyến tính vai cao hơn (3.0 so với 2.5 m/s) và vận tốc vợt (33.1 so với 31.1 m/s) so với tay vợt trẻ hiệu suất cao. Thân người chiếm ~70% khối lượng cơ thể — động lượng của nó quan trọng.</p>
+        <p>Không được ủng hộ: không nghiên cứu nào vận hành hóa “điều chỉnh bán kính có kiểm soát,” đo cảm nhận gắng sức (RPE hay tính kinh tế EMG) theo bán kính, hoặc cho thấy gắng sức giảm khi bán kính thu nhỏ. Công trình EMG được trích trong Reid (Rogowski 2011) cho thấy hoạt động cơ <em>tăng</em> theo tốc độ đánh. “Cảm nhận gắng sức thấp” ở đẳng cấp cao được giải thích tốt hơn bởi hiệu quả trình tự, thả lỏng giữa các đợt bùng phát, và kỹ năng — không điều nào trong số đó được luận điểm này đo.</p>
+        <div class="replacement">
+          <p><span class="lbl">Hãy nói thế này thay vào đó</span></p>
+          <p>“Xoay thân người đúng thời điểm gánh phần nặng để cánh tay không phải dùng sức cơ bắp đánh bóng — đó là phiên bản trung thực của ‘không tốn sức.’”</p>
+        </div>
+      </div>
+
+      <div class="claim">
+        <p><span class="verdict v-advice">Luận điểm (e) · Lời khuyên hợp lý về hướng — sai cơ chế, kê đơn quá mức</span></p>
+        <blockquote>“Tránh vung với đòn bẩy cứng, khóa thẳng trong toàn bộ cú kéo; hãy để bán kính gọn trong lúc tăng tốc trước khi duỗi qua chạm bóng.”</blockquote>
+        <p>Hợp lý: không tay vợt đẳng cấp cao nào vung với đòn bẩy khóa cứng từ lúc đưa vợt về sau đến chạm bóng; cánh tay tương đối gọn trong khâu chuẩn bị (khuỷu tay gập, vợt đưa lên và về sau) và duỗi về phía chạm bóng ở các mức độ khác nhau. Khuyên tay vợt phong trào không khóa khuỷu tay và đẩy là lời khuyên tốt.</p>
+        <p>Sai cơ chế: “bán kính gọn trong lúc tăng tốc” hàm ý một thao tác thu vào rồi duỗi ra có chủ ý để khai thác quán tính và bảo toàn. Các cú vung đo được cho thấy duỗi khuỷu tay dần dần, phụ thuộc nhiệm vụ — và ở tay vợt gập đôi, khuỷu tay <em>vẫn</em> gập khi chạm bóng, vì vậy duỗi “qua chạm bóng” không bao giờ hoàn toàn xảy ra. Sinner thắng với khuỷu tay gập khi chạm bóng; Alcaraz thắng thẳng hơn. Kê đơn duỗi cho mọi người mâu thuẫn với bằng chứng gập đôi.</p>
+        <div class="replacement">
+          <p><span class="lbl">Hãy nói thế này thay vào đó</span></p>
+          <p>“Đừng khóa cánh tay thẳng và đẩy. Hãy chuẩn bị gọn, xoay từ mặt đất lên, và để cánh tay duỗi <em>nhiều như cách cầm vợt, khoảng cách và căn thời điểm của bạn tự nhiên cho phép</em> — gập hay thẳng khi chạm bóng đều có thể hiệu quả.”</p>
+        </div>
+      </div>
+
+      <h2>Trình tự các đoạn cơ thể: lợi thế đẳng cấp cao là thời điểm, không phải đỉnh lớn hơn
+        <span class="sec-note">Landlinger và cộng sự 2010 — 6 tay vợt chuyên nghiệp ATP đẳng cấp cao so với 7 tay vợt trẻ hiệu suất cao (HP), ghi chuyển động Vicon 400 Hz, máy bắn bóng ở 20 m/s. Thời gian tính tương đối so với chạm bóng (0 ms).</span>
+      </h2>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <caption>Giá trị đỉnh và thời điểm chúng xảy ra. <em>Độ lớn</em> đỉnh hầu như không khác giữa các nhóm; <em>thời điểm</em> thì khác (thời điểm khung chậu/thân người p&lt;0.01, hiệu ứng lớn).</caption>
+          <thead>
+            <tr><th>Biến đỉnh</th><th class="num">Đẳng cấp cao</th><th class="num">HP trẻ</th><th class="num">Thời điểm đẳng cấp cao</th><th class="num">Thời điểm HP</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Góc tách</td><td class="num">−27.0°</td><td class="num">−33.0°</td><td class="num">−168 ms</td><td class="num">−148 ms</td></tr>
+            <tr><td>Vận tốc góc khung chậu</td><td class="num">540.5°/s</td><td class="num">505.2°/s</td><td class="num">−75 ms</td><td class="num">−93 ms</td></tr>
+            <tr><td>Vận tốc duỗi chân sau</td><td class="num">−230°/s</td><td class="num">−270°/s</td><td class="num">−69 ms</td><td class="num">−91 ms</td></tr>
+            <tr><td>Vận tốc góc thân người</td><td class="num">745.0°/s</td><td class="num">728.0°/s</td><td class="num">−57 ms</td><td class="num">−75 ms</td></tr>
+            <tr><td>Duỗi cổ tay tối đa</td><td class="num">88.7°</td><td class="num">84.5°</td><td class="num">−55 ms</td><td class="num">−56 ms</td></tr>
+            <tr><td>Vận tốc tuyến tính vai</td><td class="num">3.0 m/s</td><td class="num">2.5 m/s</td><td class="num">−45 ms</td><td class="num">−61 ms</td></tr>
+            <tr><td>Vận tốc tuyến tính khuỷu tay</td><td class="num">6.3 m/s</td><td class="num">5.9 m/s</td><td class="num">−39 ms</td><td class="num">−40 ms</td></tr>
+            <tr><td>Vận tốc tuyến tính cổ tay</td><td class="num">11.0 m/s</td><td class="num">10.3 m/s</td><td class="num">−37 ms</td><td class="num">−40 ms</td></tr>
+            <tr><td>Vận tốc ngang của vợt</td><td class="num">33.1 m/s</td><td class="num">31.1 m/s</td><td class="num">−2 ms</td><td class="num">−3 ms</td></tr>
+            <tr><td>Vận tốc xoay trong vai</td><td class="num">793.7°/s</td><td class="num">791.4°/s</td><td class="num post">+24 ms</td><td class="num post">+24 ms</td></tr>
+            <tr><td>Vận tốc duỗi khuỷu tay</td><td class="num">277.5°/s</td><td class="num">312.5°/s</td><td class="num post">+35 ms</td><td class="num post">+12 ms</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Hãy đọc bảng theo cách nhóm của Landlinger đã đọc: các đỉnh khung chậu và thân người của đẳng cấp cao đến <em>muộn hơn</em> (−75 và −57 ms so với −93 và −75 ms), vì vậy tốc độ gần vẫn cao khi cánh tay cần — cú vung về trước mất ~0.32 s ở cả hai nhóm. Tay vợt trẻ thực tế có độ tách <em>lớn hơn</em> (−33.0° so với −27.0°) và tốc độ vợt thấp hơn, điều này làm suy yếu luận điểm huấn luyện rằng tách nhiều hơn tự động đồng nghĩa nhiều sức mạnh hơn. Chỉ riêng độ lớn tách không phân biệt được; thời điểm thì có.</p>
+
+      <p>Hai đỉnh rơi <em>sau</em> chạm bóng ở đẳng cấp cao — xoay trong vai (+24 ms) và duỗi khuỷu tay (+35 ms). Các tác giả nêu đỉnh xoay trong “chắc hẳn không liên quan về mặt tốc độ vợt vì chúng xảy ra sau chạm bóng,” và kêu gọi thận trọng vì mô hình vai dễ sai. Xoay trong vẫn đóng góp <em>trước</em> chạm bóng (nó đã cao và đang tăng) — nhưng con số 793.7°/s không phải tốc độ đã đánh bóng.</p>
+
+      <h3>Trình tự đầy đủ ở đẳng cấp cao, theo thứ tự</h3>
+      <ul class="seq">
+        <li><span class="t">−243 ms</span><span class="what">Căn chỉnh hông tối đa</span></li>
+        <li><span class="t">−231 ms</span><span class="what">Căn chỉnh vai tối đa</span></li>
+        <li><span class="t">−168 ms</span><span class="what">Tách tối đa (−27.0°) — khung chậu bắt đầu xoay trước vai</span></li>
+        <li><span class="t">−146 ms</span><span class="what">Xoay vợt tối đa — vị trí độ trễ</span></li>
+        <li><span class="t">−75 ms</span><span class="what">Đỉnh vận tốc góc khung chậu — 540.5°/s</span></li>
+        <li><span class="t">−57 ms</span><span class="what">Đỉnh vận tốc góc thân người — 745.0°/s</span></li>
+        <li><span class="t">−55 ms</span><span class="what">Duỗi cổ tay tối đa — 88.7° (định nghĩa góc cẳng tay–vợt/bàn tay của Landlinger)</span></li>
+        <li><span class="t">−45 → −37 ms</span><span class="what">Các đỉnh vận tốc tuyến tính vai, khuỷu tay, cổ tay — 3.0 → 6.3 → 11.0 m/s, một thác từ gần đến xa gọn gàng</span></li>
+        <li><span class="t">−2 ms</span><span class="what">Đỉnh vận tốc ngang của vợt — 33.1 m/s</span></li>
+        <li><span class="t">0 ms</span><span class="what"><strong>Chạm bóng</strong></span></li>
+        <li><span class="t post">+24 ms</span><span class="what">Đỉnh xoay trong vai — 793.7°/s, <em>sau khi</em> bóng đã đi</span></li>
+        <li><span class="t post">+35 ms</span><span class="what">Đỉnh vận tốc duỗi khuỷu tay — 277.5°/s</span></li>
+        <li><span class="t post">+39 ms</span><span class="what">Đỉnh vận tốc dọc của vợt</span></li>
+      </ul>
+
+      <p class="small">Một phân tích đồng hành (Landlinger 2010, <em>Sports Biomechanics</em>) báo cáo giá trị <em>tại thời điểm chạm bóng</em> thay vì đỉnh: khung chậu 295 so với 168°/s, thân người 453 so với 292°/s, tuyến tính vai 2.0 so với 1.2 m/s (đẳng cấp cao so với HP). Cùng một câu chuyện — đẳng cấp cao giữ nhiều tốc độ gần hơn khi chạm bóng — nhưng số liệu khác, vì đỉnh ≠ tại chạm bóng. Các nguồn thứ cấp thường xuyên lẫn lộn hai bảng; đừng trộn chúng.</p>
+
+      <h2>Tốc độ vợt đến từ đâu: hai nghiên cứu, hai thứ hạng
+        <span class="sec-note">Cả hai nghiên cứu đều phân rã tốc độ đầu vợt khi chạm bóng thành đóng góp của các khớp (phương pháp Sprigings: vận tốc góc của mỗi khớp × vectơ dịch chuyển của nó). Chúng đồng ý về thành phần và bất đồng về công thức — chính sự bất đồng là phát hiện.</span>
+      </h2>
+
+      <div class="vs-grid">
+        <div class="vs-card">
+          <h3>Ghi chuyển động quang học — Elliott 1997, qua Reid, Elliott &amp; Crespo 2013</h3>
+          <p class="small">Tay vợt đẳng cấp cao, theo dõi DLT quang học, <strong>bóng đưa chậm</strong>. Đóng góp tức thời khi chạm bóng:</p>
+          <ul class="contrib">
+            <li><span>Xoay trong vai</span><span class="pct">~35%</span></li>
+            <li><span>Gập ngang vai</span><span class="pct">~25%</span></li>
+            <li><span>Bàn tay (gập lòng bàn tay / phía trụ)</span><span class="pct">~25%</span></li>
+            <li><span>Vận tốc tuyến tính vai (tịnh tiến)</span><span class="pct">~10%</span></li>
+            <li><span>Duỗi khuỷu tay + sấp cẳng tay</span><span class="pct">nhỏ</span></li>
+          </ul>
+          <p class="small">Cảnh báo của Reid, nguyên văn về tinh thần: các tỷ lệ phần trăm này là tức thời khi chạm bóng, biến thiên rộng trong cú đánh, và phụ thuộc vào cách cầm vợt và tốc độ đưa bóng — huấn luyện viên thường xuyên trích dẫn chúng như thể chúng là phần cố định của toàn bộ cú vung. Chúng không phải vậy.</p>
+        </div>
+        <div class="vs-card">
+          <h3>Cảm biến IMU — Pedro và cộng sự 2022</h3>
+          <p class="small">6 nam đẳng cấp cao, cảm biến IMU đeo được, <strong>cú thắng điểm tấn công</strong> (chéo sân và inside-out). Đóng góp vào thành phần trước-sau của vận tốc vợt khi chạm bóng:</p>
+          <ul class="contrib">
+            <li><span>Gập ngang vai — chéo sân</span><span class="pct">48.1%</span></li>
+            <li><span>Gập ngang vai — inside-out</span><span class="pct">45.2%</span></li>
+            <li><span>Duỗi khuỷu tay — chéo sân</span><span class="pct">17.3%</span></li>
+            <li><span>Duỗi khuỷu tay — inside-out</span><span class="pct">20.9%</span></li>
+            <li><span>Xoay trong vai — chéo sân</span><span class="pct">15.6%</span></li>
+            <li><span>Xoay trong vai — inside-out</span><span class="pct">14.2%</span></li>
+          </ul>
+          <p class="small">Ở đây xoay trong rơi xuống thứ ba và duỗi khuỷu tay — “nhỏ” trong công trình quang học — trở nên đáng kể.</p>
+        </div>
+      </div>
+
+      <p><strong>Vì sao chúng bất đồng:</strong> hệ thống đo khác nhau (DLT quang học so với định nghĩa đoạn IMU), nhiệm vụ khác nhau (bóng đưa chậm so với cú thắng điểm tấn công), mẫu số khác nhau (tổng tốc độ vợt so với chỉ thành phần trước-sau của nó), hỗn hợp cách cầm vợt khác nhau (nhóm của Pedro: 5 semi-western + 1 western), và mẫu nhỏ (n = 6 ở cả hai hướng công trình). Đồng thuận trung thực qua cả hai: <strong>xoay trục khung chậu/thân người, khép/gập ngang vai, và xoay trong vai là các nguồn chính</strong>; chỉ riêng tịnh tiến vai là nhỏ (~10%) nhưng vẫn phân biệt trình độ. Bất kỳ ai bán cho bạn một biểu đồ tròn chính xác duy nhất đang bán sự chắc chắn mà y văn không có.</p>
+
+      <h2>Xung lượng góc: tốc độ được tạo ra ở mặt đất
+        <span class="sec-note">Nếu mô-men động lượng không được bảo toàn vào cú thuận tay, nó đến từ đâu? Từ mô-men xoắn áp dụng theo thời gian — xung lượng góc — bắt đầu ở bàn chân.</span>
+      </h2>
+
+      <h3>Lực phản ứng mặt đất dự đoán tốc độ bóng — Shimokawa và cộng sự 2020</h3>
+      <p>Chín tay vợt kỳ cựu đánh cú thuận tay ở mức gắng sức 80%, 90% và 100% trên tấm đo lực. Chỉ riêng đỉnh <strong>lực phản ứng mặt đất trước-sau (về trước) đã giải thích 26% phương sai tốc độ bóng (R² = 0.26)</strong>; cộng thêm thành phần ngang nâng lên 33%, và cả ba thành phần cùng nhau lên <strong>37% (R² = 0.37)</strong>. Tốc độ bóng đạt 141.9 km/h ở mức gắng sức 100% và giảm ~14 km/h cho mỗi 10% giảm gắng sức. Lực đạp ngang của chân sau là thành phần ảnh hưởng nhất — hãy đạp <em>về trước</em>, không chỉ lên trên.</p>
+
+      <h3>Khung chậu được xoay bởi hông sau — Iino &amp; Kojima 2001</h3>
+      <p>Ở mười tay vợt nâng cao (tư thế đứng đóng, tấm đo lực + động lực học ngược), khung chậu xoay 60.3° và vai xoay 97.6° từ vung vợt về sau đến chạm bóng. Mô-men xoắn khung chậu quanh trục dọc <strong>đạt đỉnh lúc bắt đầu chuyển động vợt về trước</strong>, và đóng góp lớn nhất của nó là mô-men khớp hông sau (phải) — chủ yếu là mô-men <em>duỗi</em> hông trong khi dạng, cộng với lực khớp hông. Đây là nguồn xung lượng góc: ∫τ dt từ đạp chân sau xoay khung chậu, rồi thân người.</p>
+
+      <h3>Đạp về trước đến trước xoay — Iino &amp; Kojima, ISBS 2006/2007</h3>
+      <p>Ở bảy tay vợt đại học (tư thế đứng vuông và mở), xung lượng tuyến tính (về trước) của thân trên tương quan mạnh với xung lượng góc của nó (r = 0.87 tư thế vuông, r = 0.92 tư thế mở) — nhưng xung lượng góc <em>không</em> tương quan với vận tốc góc khung chậu tối đa. Diễn giải: đạp tuyến tính về trước đi trước và tạo điều kiện cho xoay; <em>trình tự</em> của các xung lượng quan trọng, không chỉ độ lớn của chúng.</p>
+
+      <p>Các mắt xích hỗ trợ trong chuỗi (qua Reid 2013): vận tốc góc duỗi gối thuận và gập lòng bàn chân liên quan đến tốc độ bóng (Seeley và cộng sự 2011), và việc hạn chế nhân tạo chuyển động gối <em>làm giảm</em> vận tốc vợt (Nesbit và cộng sự 2008) — đạp chân có mức tối ưu cá nhân, và huấn luyện quá mức nó sẽ phản tác dụng.</p>
+
+      <p><strong>Bức tranh tổng thể:</strong> đạp chân tạo xung lượng góc ở khung chậu; mô-men động lượng khung chậu và thân người sau đó được truyền ra xa — với tổn thất, và với bổ sung thêm từ cơ thân người và vai. Không tại điểm nào tổng mô-men động lượng được bảo toàn: nó tăng dưới mô-men xoắn phản ứng mặt đất và cơ bắp, rồi giảm khi các đoạn cơ thể giảm tốc và bóng bị đánh.</p>
+
+      <h2>Con lắc kép, trình bày trung thực
+        <span class="sec-note">Cross, American Journal of Physics 2011 — mô hình đằng sau hầu hết các bàn luận “roi”, được nêu cùng các giới hạn của chính nó.</span>
+      </h2>
+
+      <p>Cross mô hình hóa cẳng tay + vợt như một con lắc kép xoay quanh cổ tay, được dẫn động bởi các cặp lực cơ. Ba phát hiện của nó vượt qua kiểm chứng:</p>
+      <ul>
+        <li><strong>Truyền liên kết là có thật.</strong> Khi cẳng tay giảm tốc, vợt tăng tốc — năng lượng quay và mô-men động lượng truyền từ tay sang vợt gần lúc chạm bóng, khớp với trình tự tuyến tính từ gần đến xa của Landlinger.</li>
+        <li><strong>Trọng lượng vung, không phải khối lượng tĩnh, chi phối tốc độ vung — và yếu ớt.</strong> Tăng gấp đôi mô-men quán tính của vợt chỉ khiến cú vung chậm hơn ~20%. MOI của vợt quan trọng, nhưng nó không phải đòn bẩy bạn kéo để có tốc độ miễn phí.</li>
+        <li><strong>Cổ tay thả lỏng không nhất thiết làm chậm vợt.</strong> Giảm cặp lực cổ tay ở cuối cú vung có thể <em>làm tăng</em> truyền — ép buộc hành động cổ tay có thể hãm nó. Điều này liên quan đến việc không chặn sự truyền, không phải cố ý “giải phóng” bất cứ điều gì.</li>
+      </ul>
+      <p>Và các giới hạn chính Cross nêu: mô hình chứa <strong>không có chuyển động xoay quanh trục dài</strong> — không xoay trong vai, không sấp cẳng tay — dù các nghiên cứu đóng góp xếp chúng vào nhóm nguồn tốc độ vợt hàng đầu. Khuỷu tay không phải trục cố định (vai xoay và tịnh tiến), cú vung thực là ba chiều với mô-men xoắn cơ chủ động, biến thiên theo thời gian thay vì các cặp lực không đổi, và trọng lực không đáng kể — khác với con lắc thật. Phiên bản phổ biến “gọn rồi giải phóng = con lắc” thêm vào thao tác thu vào và duỗi ra mà mô hình không bao giờ mô tả.</p>
+      <p>Phép so sánh quất khăn chỉ tồn tại như “gần chậm lại, xa tăng tốc.” Khăn không có cơ bắp, không khớp, không cách cầm vợt, và không có chạm bóng ở ~4 ms làm dừng xoay vợt. Đừng dùng vật lý khăn để biện minh cho bẻ cổ tay.</p>
+
+      <h2>Gập đôi so với tay thẳng: hai giải pháp đẳng cấp cao, không có bên thắng
+        <span class="sec-note">Cấu hình cánh tay khi chạm bóng là nơi câu chuyện “bán kính động” gặp thực tế — vì cánh tay thẳng hơn có bán kính <em>lớn hơn</em>, và nó thắng thường xuyên như vậy.</span>
+      </h2>
+
+      <div class="table-scroll">
+        <table class="compare-table">
+          <thead>
+            <tr><th>Đặc điểm</th><th>Gập đôi (gập khi chạm bóng)</th><th>Tay thẳng (gần duỗi khi chạm bóng)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Điển hình đẳng cấp cao</td><td>Sinner, Djokovic <span class="src">(đồng thuận huấn luyện/video)</span></td><td>Alcaraz, Federer, Nadal, Del Potro, Verdasco <span class="src">(đồng thuận huấn luyện/video)</span></td></tr>
+            <tr><td>Chạm bóng</td><td>Gần cơ thể hơn; khuỷu tay gập (phụ thuộc cách cầm vợt, ~100° theo quy ước western)</td><td>Xa về trước hơn; khuỷu tay gần duỗi</td></tr>
+            <tr><td>Ưu điểm lý thuyết</td><td>Mô-men quán tính quanh vai thấp hơn → tăng tốc góc dễ hơn; khuỷu tay vẫn có thể điều chỉnh giữa cú vung cho lỗi khoảng cách</td><td>Bán kính r dài hơn → tốc độ tiếp tuyến cao hơn ở cùng vận tốc góc (v = ωr)</td></tr>
+            <tr><td>Chi phí lý thuyết</td><td>Đòn bẩy ngắn hơn; tốc độ phải đến nhiều hơn từ tốc độ xoay</td><td>Quán tính cao hơn → cần nhiều mô-men xoắn hơn; lỗi khoảng cách vài centimet phá hỏng chạm bóng; không còn điều chỉnh khuỷu tay giữa cú vung</td></tr>
+            <tr><td>Khác biệt tốc độ đo được</td><td colspan="2" class="span-note"><strong>Không có nào được xác lập.</strong> Không tìm thấy nghiên cứu đối đầu bình duyệt; cả hai nhóm đều tạo tốc độ bóng đẳng cấp cao.</td></tr>
+            <tr><td>Tải trọng khớp</td><td>Chuẩn bị gập → ít ràng buộc xương hơn, nhiều căng dây chằng/bao khớp phía trong hơn (Arrigoni 2024, suy luận); mô-men xoắn xoay trong truyền qua xương cánh tay tải lên khuỷu tay phía trong (Bahamonde 2005)</td><td>Di chuyển về phía duỗi hoàn toàn, được ổn định động bởi các cơ gập (Arrigoni 2024); không tìm thấy nghiên cứu tải trọng so sánh theo kiểu cánh tay</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>Điều thực sự được đo:</strong> góc khuỷu tay khi chạm bóng phụ thuộc vào cách cầm vợt — ~130° với cách cầm vợt eastern so với ~100° với cách cầm vợt western theo quy ước của Elliott (qua Reid 2013) — và tổng biên độ khuỷu tay trong cú thuận tay là nhỏ (~11°, Eygendaal 2007). Arrigoni và cộng sự 2024 (phân tích video tay vợt ATP top-25) phát hiện khuỷu tay di chuyển <em>về phía</em> duỗi trước chạm bóng, với góc mang 11.5 ± 4.7° ngay trước chạm bóng, được ổn định bởi co cơ gập. Dữ liệu chuẩn vị thành niên USTA báo cáo gập khuỷu tay ~69° ở vung vợt về sau và ~73° khi chạm bóng — một quy ước góc khác, vì vậy các giá trị đó <em>không</em> so sánh trực tiếp được với của Elliott.</p>
+
+      <p><strong>Cụ thể về Sinner:</strong> Brian Gordon (tháng Chín năm 2022, phân tích video chuyên gia — không phải bình duyệt ghi chuyển động) mô tả một dạng lai: vung vợt về sau theo vị trí dẫn bằng khuỷu tay với hướng mặt vợt lật ngược (mặt lưới hướng về hàng rào phía sau) ở cuối khâu chuẩn bị, rồi vung về trước tay gập. Nhiều phân tích huấn luyện đồng ý Sinner chạm bóng với khuỷu tay gập và không bao giờ duỗi hoàn toàn — chính xác là điều đoạn phim quay chậm ở đầu trang này cho thấy. Alcaraz, Federer và Nadal đạt cánh tay thẳng hơn khi chạm bóng (nhất quán qua các nguồn huấn luyện, ví dụ Mouratoglou), dù Federer và Nadal cũng gập khi bị vội: kiểu là xu hướng, không phải khóa cứng.</p>
+
+      <p><strong>Chấn thương:</strong> không nghiên cứu bình duyệt nào được tìm thấy liên kết kiểu cú thuận tay thẳng so với gập với tỷ lệ chấn thương. Cơ sinh học khuỷu tay tổng quát (Eygendaal 2007; Bahamonde 2005) xác định mô-men xoắn valgus/varus và truyền xoay trong, chạm bóng lệch tâm, và quán tính vợt là các yếu tố tải — chỉ riêng nhãn kỹ thuật không dự đoán tải. Cách cầm vợt cũng quan trọng ở đây, vì cách cầm vợt và cấu hình cánh tay đồng biến: trong tổng quan của Reid, ~13% trong 370 người lớn báo cáo đau cổ tay liên quan đến cách cầm vợt, ở phía trụ với cách cầm vợt western.</p>
+
+      <p><strong>Kết luận:</strong> trình bày cả hai đều hợp lệ; đừng xếp hạng chúng; đừng kê đơn chuyển đổi.</p>
+
+      <h2>Hướng dẫn cho tay vợt phong trào — ghi nhãn theo sức mạnh bằng chứng</h2>
+
+      <p><span class="tag">Đã đo</span><strong>Xoay người sớm và đầy đủ.</strong> Vai ~110°, hông ~90° ở cuối vung vợt về sau ở tay vợt trưởng thành; độ tách 20–30°. Khung chậu dẫn thân người vào cú vung về trước. <em>Giáo án bài tập:</em> xoay người đồng bộ bóng ma + bước, đóng băng ở độ tách; ném bóng tạ xoay — trình tự từ mặt đất lên mà không có áp lực căn thời điểm vợt.</p>
+
+      <p><span class="tag">Đã đo</span><strong>Đạp từ chân sau <em>về trước</em>, rồi xoay.</strong> Lực phản ứng mặt đất trước-sau quan trọng nhất (Shimokawa 2020) — đừng chỉ nhảy lên hay xoay tại chỗ. <em>Giáo án bài tập:</em> đạp chân sau về phía đường mục tiêu; cú thuận tay tư thế đứng mở với đạp bàn chân sau có chủ ý ở mức gắng sức ~70%.</p>
+
+      <p><span class="tag">Đã đo</span><strong>Giữ lực bóp cách cầm vợt thấp trong cú vung.</strong> Lực cầm vợt chỉ tăng tự nhiên ~50 ms trước chạm bóng. <em>Gợi ý:</em> “cầm một con chim, không phải một cái búa.” Bóp sớm hãm sự truyền mà mô hình của Cross mô tả.</p>
+
+      <p><span class="tag inf">Suy luận — dạy như cảm giác, không phải sự thật</span><strong>Để độ trễ tự xuất hiện.</strong> Cổ tay thả lỏng cộng với xoay thân người tự đặt vợt về sau. <em>Gợi ý:</em> “kéo nắp cán vợt, để đầu vợt theo sau.” Nếu bạn phải <em>làm cho</em> độ trễ xảy ra, bạn đang chế tạo nó — cú hích kéo giãn trước/SSC đằng sau độ trễ được suy luận từ thời điểm, chưa bao giờ được định lượng cho cú thuận tay.</p>
+
+      <p><span class="tag">Đã đo</span><strong>Chạm bóng với cổ tay vẫn ngửa về sau.</strong> Đóng góp của bàn tay là gập lòng bàn tay/phía trụ <em>từ</em> duỗi, phụ thuộc cách cầm vợt — không phải bẻ cổ tay qua trung tính. <em>Giáo án bài tập:</em> đóng băng điểm tiếp xúc (vợt vuông góc, cổ tay duỗi) ở tốc độ chậm.</p>
+
+      <p><span class="tag exp">Đồng thuận chuyên gia</span><strong>Giữ cấu hình cánh tay mà cách cầm vợt và khoảng cách của bạn tự nhiên tạo ra.</strong> Gập hay thẳng khi chạm bóng đều có thể hiệu quả — cách cầm vợt eastern có xu hướng thẳng hơn (~130°), cách cầm vợt western gập hơn (~100°). Đừng tái thiết kế góc khuỷu tay một cách cô lập.</p>
+
+      <div class="dont">
+        <h3>Điều không nên sao chép</h3>
+        <ul>
+          <li><strong>Ép buộc thay đổi bán kính.</strong> Giật khuỷu tay vào sườn giữa cú vung (“thu vào để xoay nhanh hơn”) hay cố ý duỗi để “giải phóng” — không có lợi ích đo được, nó phá hủy khoảng cách và căn thời điểm, và nó áp dụng sai vật lý vận động viên trượt băng vào một hệ mở.</li>
+          <li><strong>Cực đoan độ trễ chuyên nghiệp và khâu chuẩn bị lật ngược của Sinner.</strong> Chuẩn bị mặt lưới hướng hàng rào với cú lật muộn đòi hỏi căn thời điểm đẳng cấp cao và hiệu chỉnh trước chạm bóng; tay vợt phong trào và tay vợt trẻ thường đánh vào lưới hoặc phun bóng khi học nó. Mô tả của Gordon về Sinner là một <em>mô tả</em>, không phải đơn kê.</li>
+          <li><strong>Cực đoan tay thẳng.</strong> Khóa khuỷu tay thẳng từ lúc đưa vợt về sau (trái với <em>đến</em> thẳng hơn khi chạm bóng) loại bỏ điều chỉnh giữa cú vung và đòi hỏi khoảng cách cấp tour. Federer gập khi bị vội — bạn cũng vậy.</li>
+          <li><strong>Thao tác cổ tay.</strong> Bẻ hay vẩy cổ tay chủ động để “tạo roi.” Độ lớn gập cổ tay tăng theo tốc độ vung như một <em>hệ quả</em> của mô-men xoắn gần (Hirashima, qua Reid); ép buộc nó thêm biến thiên và tải cổ tay phía trụ — và cách cầm vợt western đã gây áp lực lên phía đó.</li>
+          <li><strong>Đột ngột “dừng” thân người để văng cánh tay.</strong> Landlinger lưu ý khung chậu và thân người giảm tốc <em>tự nhiên</em> — “không cần chặn một số đoạn cơ thể nhất định.” Hãy gợi ý giảm tốc mượt mà, không phải phanh gấp.</li>
+        </ul>
+      </div>
+
+      <h2>Giới hạn đọc khung hình
+        <span class="sec-note">Điều đoạn phim và các nghiên cứu không thể cho bạn biết — hãy đọc điều này trước khi trích dẫn bất kỳ con số nào từ trang này.</span>
+      </h2>
+      <ul>
+        <li><strong>Reel là đoạn điểm nhấn đã biên tập ở tốc độ khung hình phát sóng.</strong> Mô-men quán tính, mô-men động lượng, bán kính các đoạn cơ thể và vận tốc góc không thể đo được từ nó. Nó cho thấy <em>rằng</em> Sinner chạm bóng khi gập — nó không thể cho thấy vì sao, hay bất cứ thứ gì xoay nhanh đến đâu.</li>
+        <li><strong>Quy ước góc khác nhau giữa các nghiên cứu.</strong> “Duỗi cổ tay” 88.7° của Landlinger là góc cẳng tay–vợt/bàn tay theo định nghĩa của ông — không hoán đổi được với “góc độ trễ” 30–50° được các trang huấn luyện và AI trích dẫn, vốn dùng định nghĩa khác. Góc khuỷu tay của Elliott và các giá trị vị thành niên USTA cũng dùng quy ước khác và không được so sánh trực tiếp.</li>
+        <li><strong>Đỉnh không phải giá trị tại chạm bóng.</strong> Hai bài báo 2010 của Landlinger báo cáo số liệu khác nhau (đỉnh khung chậu 540.5°/s so với 295°/s khi chạm bóng) vì chúng đo các thời điểm khác nhau. Cả hai đều đúng; trộn chúng thì không.</li>
+        <li><strong>Đỉnh xoay trong nhạy với mô hình.</strong> Thời điểm +24 ms sau chạm bóng của nó có thể một phần là artefact mô hình hóa (chuyển động da, ước tính tâm khớp vai ở 400 Hz). Hãy coi thời điểm đỉnh xoay trong là xấp xỉ tại/ngay sau chạm bóng, phụ thuộc phương pháp.</li>
+        <li><strong>Y văn áp đảo là nam trưởng thành.</strong> Trình tự cú thuận tay nữ, phát triển trẻ và xe lăn ở mức chi tiết Landlinger không được tìm thấy — đừng khái quát hóa các con số này một cách âm thầm.</li>
+      </ul>
+
+      <h2>Không thể xác minh
+        <span class="sec-note">Các câu hỏi mở mà nghiên cứu đã tìm kiếm và không thể trả lời. Chúng được nêu thẳng thắn thay vì lấp đầy.</span>
+      </h2>
+      <ul>
+        <li>Bất kỳ diễn biến theo thời gian đo được nào của mô-men quán tính toàn thân hay cánh tay, hoặc của bán kính đường đi bàn tay, trong cú thuận tay — hoặc bất kỳ thí nghiệm nào thao tác bán kính để kiểm tra tăng tốc dựa trên bảo toàn. Đã tìm kiếm; không tìm thấy trong y văn bình duyệt.</li>
+        <li>Đo trực tiếp hoàn trả năng lượng đàn hồi chu trình co giãn rút ngắn ở vai/cẳng tay cú thuận tay — độ lớn hay tỷ lệ phần trăm đóng góp của nó.</li>
+        <li>So sánh đối đầu bình duyệt về gập đôi so với tay thẳng đối với tốc độ vợt, độ chính xác, hoặc tỷ lệ chấn thương.</li>
+        <li>Văn bản phân tích Sinner chính 2022 của Brian Gordon (trả phí/diễn đàn; chỉ tóm tắt thứ cấp được xác minh). Chi tiết chuẩn bị lật ngược của Sinner dựa trên phân tích video chuyên gia.</li>
+        <li>Bất kỳ lợi ích cảm nhận gắng sức (RPE) hay tính kinh tế EMG nào của “điều chỉnh bán kính.”</li>
+        <li>Trình tự cú thuận tay nữ, phát triển trẻ và xe lăn ở mức chi tiết Landlinger.</li>
+        <li>Các luận điểm phân loại “Type 3” chính xác của Gordon như lưu hành trong diễn đàn (nguồn chính chưa mở).</li>
+      </ul>
+
+      <h2>Nguồn</h2>
+      <h3>Bình duyệt (đã xác minh trực tiếp, toàn văn trừ khi ghi chú)</h3>
+      <ol class="sources">
+        <li>Landlinger J et al. Key factors and timing patterns in the tennis forehand of different skill levels. <em>J Sports Sci Med</em> 2010;9:643–651. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3761808/">pmc.ncbi.nlm.nih.gov/articles/PMC3761808</a></li>
+        <li>Reid M, Elliott B, Crespo M. Mechanics and learning practices associated with the tennis forehand: a review. <em>J Sports Sci Med</em> 2013;12:225–231. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3761830/">pmc.ncbi.nlm.nih.gov/articles/PMC3761830</a></li>
+        <li>Pedro B et al. Evaluation of upper limb joint contribution to racket head speed in elite tennis players using IMU sensors. <em>Sensors</em> 2022;22:1283. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8839899/">pmc.ncbi.nlm.nih.gov/articles/PMC8839899</a></li>
+        <li>Cross R. A double pendulum model of tennis strokes. <em>American Journal of Physics</em> 2011;79:470–476. <a href="https://www.physics.sydney.edu.au/~cross/PUBLICATIONS/49.%20TennisDPend.pdf">physics.sydney.edu.au — TennisDPend.pdf</a></li>
+        <li>Elliott BC, Takahashi K, Noffal GJ. The influence of grip position on upper limb contributions to racket head velocity in a tennis forehand. <em>J Appl Biomech</em> 1997;13:182–196. (Qua tổng hợp Reid 2013; tóm tắt qua ResearchGate.)</li>
+        <li>Shimokawa R, Nelson A, Zois J. Does ground-reaction force influence post-impact ball speed in the tennis forehand groundstroke? <em>Sports Biomechanics</em> 2020. <a href="https://www.researchgate.net/publication/339079200_Does_ground-reaction_force_influence_post-impact_ball_speed_in_the_tennis_forehand_groundstroke">ResearchGate — tóm tắt/chỉ mục đã xác minh</a></li>
+        <li>Iino Y, Kojima T. Torque acting on the pelvis about its superior-inferior axis through the hip joints during a tennis forehand stroke. <em>J Hum Mov Stud</em> 2001;40:269–290. <a href="https://www.researchgate.net/publication/292288536_Torque_acting_on_the_pelvis_about_its_superior-inferior_axis_through_the_hip_joints_during_a_tennis_forehand_stroke">ResearchGate — tóm tắt/chỉ mục đã xác minh</a></li>
+        <li>Iino Y, Kojima T. Linear and angular momentum of the upper body in tennis forehands. <em>ISBS Proceedings</em> 2006. <a href="https://ojs.ub.uni-konstanz.de/cpa/article/view/111">ojs.ub.uni-konstanz.de/cpa/article/view/111</a> (chỉ mục đã xác minh)</li>
+        <li>Landlinger J et al. Kinematic differences of elite and high-performance tennis players in the cross court and down the line forehand. <em>Sports Biomechanics</em> 2010;9:280–295. (Tóm tắt qua PubMed/index.)</li>
+        <li>Arrigoni P et al. A low carrying angle is measured in elite tennis players just before ball impact during the forehand. <em>Knee Surg Sports Traumatol Arthrosc</em> 2024;32:29–36. <a href="https://air.unimi.it/handle/2434/1119172">air.unimi.it/handle/2434/1119172</a> (chỉ mục đã xác minh)</li>
+        <li>Eygendaal D et al. Biomechanics of the elbow joint in tennis players and relation to pathology. <em>Br J Sports Med</em> 2007;41:820–823. (Chỉ mục đã xác minh.)</li>
+        <li>Bahamonde R. Review of the biomechanical function of the elbow joint during tennis strokes. <em>Int SportMed J</em> 2005;6:42–63. (Chỉ mục đã xác minh.)</li>
+      </ol>
+      <h3>Huấn luyện / phân tích chuyên gia (cấp bằng chứng thấp hơn, được ghi nhãn như vậy trong văn bản)</h3>
+      <ol class="sources" start="13">
+        <li>Gordon B. Phân tích cú thuận tay của Sinner, diễn đàn TennisPlayer, tháng Chín năm 2022 (qua tóm tắt thứ cấp). <a href="https://www.sportsin60.com/originals/sinner-forehand/">sportsin60.com/originals/sinner-forehand</a></li>
+        <li>Mouratoglou về tay thẳng của Alcaraz (qua Tennis Gazette). <a href="https://www.thetennisgazette.com/news/patrick-mouratoglou-explains-exactly-what-makes-carlos-alcarazs-forehand-so-special/">thetennisgazette.com</a></li>
+        <li>Pat Cash. Cú thuận tay tay thẳng so với tay gập. <a href="https://www.patcash.co.uk/2019/04/tennis-forehand-technique-straight-arm-vs-bent-arm/">patcash.co.uk</a></li>
+      </ol>
+
+      <footer>
+        <p>Trang nghiên cứu chuyên sâu được xây dựng ngày 28 tháng Mười Một năm 2026. Mọi nguồn web được đọc ngày 2026-11-28. Số liệu được trích dẫn cùng nhóm đối tượng nghiên cứu; các nguồn huấn luyện và phân tích video được ghi nhãn là cấp bằng chứng thấp hơn ở mọi nơi chúng được dùng. Trang này thay thế trang “lý thuyết kiểm soát động lượng” trước đây, các luận điểm của nó được kiểm chứng trong mục kiểm chứng luận điểm ở trên.</p>
+      </footer>
+
+    </div>
+  <nav class="post-nav"><a href="feedforward-feedback-control-vi.html">← Hệ thống điều khiển truyền thẳng &amp; phản hồi</a><a href="index-vi.html">Tất cả nghiên cứu</a><a href="tennis-movement-neurology-vi.html">Cơ sinh học của chuyển động quần vợt →</a></nav>
+<footer class="tu-footer">
+<p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
+<p class="meta">Thư Viện Tennis Unified · Tennis Future Lab · Mục lục nghiên cứu</p>
+</footer>
+</body>
+</html>
