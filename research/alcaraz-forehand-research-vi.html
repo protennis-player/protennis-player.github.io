@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<link rel="stylesheet" href="../styles.css">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Nghiên cứu cú thuận tay của Alcaraz — ATP Finals, Turin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f1; --surface:#ffffff; --surface2:#eaf0e6; --ink:#14211a; --muted:#5a6b60; --line:#d3ddd0;
+  --court:#0f4d2e; --court2:#0a3520; --lime:#c8e64a; --lime-ink:#243300; --blue:#1e4fd8; --blue-soft:#e3eaff;
+  --amber:#b7791f; --amber-bg:#fdf3d7; --red:#b42318; --red-bg:#fdecea;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0c1410; --surface:#15211a; --surface2:#1a2b20; --ink:#e8f0e8; --muted:#9db3a4; --line:#2a3d30; --blue-soft:#1b2a5e; --amber-bg:#3a2f0e; --red-bg:#3a1714; }
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px}
+a{color:var(--blue)} img{max-width:100%;display:block}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.15;margin:0}
+h2{font-size:clamp(1.55rem,3.4vw,2.3rem);font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+h3{font-size:1.08rem;font-weight:700}
+.sec{padding:52px 0 8px}
+.sec-head p{color:var(--muted);max-width:72ch;margin:0}
+.kicker{font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--court);margin-bottom:10px}
+@media(prefers-color-scheme:dark){.kicker{color:var(--lime)}}
+.mono{font-family:"JetBrains Mono",monospace}
+/* HERO */
+.hero{background:var(--court2);color:#eef6ee;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:rgba(255,255,255,.14)}
+.hero-inner{position:relative;z-index:1;padding:44px 20px 0}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:end}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(2rem,5.2vw,3.4rem);font-weight:900;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero .lead{color:#cfe3d2;font-size:1.06rem;max-width:56ch;margin:16px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.chip{border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 13px;font-size:.8rem;font-weight:600;background:rgba(255,255,255,.06)}
+.chip b{color:var(--lime)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--lime);color:var(--lime-ink);font-weight:800;text-decoration:none;padding:12px 20px;border-radius:10px;border:0;cursor:pointer;font-family:inherit;font-size:.95rem;min-height:44px}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5)}
+.hero-img{border-radius:16px 16px 0 0;overflow:hidden;border:1px solid rgba(255,255,255,.2);border-bottom:0}
+.hero-img img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3.4}
+.figcap{font-size:.78rem;color:var(--muted);margin-top:8px}
+.hero .figcap{color:#9fc2a8;padding-bottom:14px}
+.verify{background:var(--amber-bg);border:1px solid #e5cf8a;color:var(--ink);border-radius:var(--radius);padding:16px 18px;margin:22px 0 0;font-size:.92rem}
+.verify strong{color:var(--amber)}
+/* summary */
+.sum-list{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+@media(max-width:760px){.sum-list{grid-template-columns:1fr}}
+.sum-item{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;gap:14px}
+.sum-num{flex:0 0 38px;width:38px;height:38px;border-radius:50%;background:var(--court);color:#fff;display:grid;place-items:center;font-weight:800;font-family:"JetBrains Mono",monospace;font-size:.9rem}
+@media(prefers-color-scheme:dark){.sum-num{background:var(--lime);color:var(--lime-ink)}}
+.sum-item p{margin:4px 0 0;color:var(--muted);font-size:.93rem}
+.sum-item h3{font-size:.99rem}
+/* cycle */
+.cycle-box{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:22px}
+.cycle-btns{display:flex;flex-wrap:wrap;gap:8px}
+.cyc-btn{border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.9rem;min-height:44px}
+.cyc-btn[aria-pressed="true"]{background:var(--court);color:#fff;border-color:var(--court)}
+.cycle-detail{margin-top:18px;background:var(--surface2);border-radius:12px;padding:20px}
+.cycle-detail h3{font-size:1.2rem;margin-bottom:6px}
+.cycle-detail p{margin:0 0 8px;color:var(--muted)}
+.cycle-detail p:last-of-type{margin-bottom:0}
+.cycle-detail .cue{margin-top:12px;background:var(--surface);border-radius:8px;padding:10px 14px;font-size:.9rem;color:var(--ink)}
+.cycle-detail .cue b{color:var(--court)} @media(prefers-color-scheme:dark){.cycle-detail .cue b{color:var(--lime)}}
+.evtag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--blue-soft);color:var(--blue);margin-bottom:10px}
+.evtag.obs{background:#e2f0d9;color:#2f6b1e}.evtag.warn{background:var(--amber-bg);color:var(--amber)}
+@media(prefers-color-scheme:dark){.evtag.obs{background:#1e3a16;color:#a8d98a}}
+/* phase table */
+.phase-table{width:100%;border-collapse:collapse;margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.phase-table th{background:var(--court);color:#fff;text-align:left;padding:12px 14px;font-size:.85rem}
+.phase-table td{padding:13px 14px;border-top:1px solid var(--line);vertical-align:top;font-size:.93rem}
+.phase-table td:first-child{font-weight:700;white-space:nowrap}
+@media(max-width:700px){.phase-table thead{display:none}.phase-table tr{display:block;border-top:1px solid var(--line);padding:8px 0}.phase-table td{display:block;border:0;padding:4px 14px}.phase-table td:first-child{color:var(--court)}}
+.note{font-size:.88rem;color:var(--muted);margin-top:12px}
+/* timing */
+.timing-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:22px}
+.tbar{display:grid;grid-template-columns:230px 1fr 84px;gap:12px;align-items:center;margin:12px 0;font-size:.9rem}
+@media(max-width:600px){.tbar{grid-template-columns:1fr;gap:4px}.tbar .val{text-align:left}}
+.tbar .track{height:22px;background:var(--surface2);border-radius:6px;position:relative}
+.tbar .fill{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--court)}
+.tbar .fill.lime{background:#9db82e;color:#10160f}.tbar .fill.blue{background:var(--blue)}.tbar .fill.grey{background:#8a9a8f}
+.tbar .val{font-family:"JetBrains Mono",monospace;font-weight:700;text-align:right}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{color:var(--muted);font-size:.94rem;margin:8px 0 0}
+.card ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:.94rem}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--blue-soft);color:var(--blue);margin-bottom:8px}
+.tag.peer{background:#e2f0d9;color:#2f6b1e}.tag.opinion{background:var(--amber-bg);color:var(--amber)}
+@media(prefers-color-scheme:dark){.tag.peer{background:#1e3a16;color:#a8d98a}}
+/* benchmarks */
+.bench{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+@media(max-width:760px){.bench{grid-template-columns:1fr}}
+.big{font-family:"JetBrains Mono",monospace;font-size:2rem;font-weight:700;color:var(--court);line-height:1}
+@media(prefers-color-scheme:dark){.big{color:var(--lime)}}
+.bench .card p{margin-top:8px}
+/* data table */
+.data-table{width:100%;border-collapse:collapse;margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.data-table th{background:var(--court);color:#fff;text-align:left;padding:12px 14px;font-size:.85rem}
+.data-table td{padding:13px 14px;border-top:1px solid var(--line);vertical-align:top;font-size:.93rem}
+.data-table td.num{font-family:"JetBrains Mono",monospace;font-weight:700;white-space:nowrap}
+@media(max-width:700px){.data-table thead{display:none}.data-table tr{display:block;border-top:1px solid var(--line);padding:8px 0}.data-table td{display:block;border:0;padding:4px 14px}}
+/* drills */
+.drill-layout{display:grid;grid-template-columns:250px 1fr;gap:16px;margin-top:20px}
+@media(max-width:760px){.drill-layout{grid-template-columns:1fr}}
+.drill-nav{display:flex;flex-direction:column;gap:8px}
+@media(max-width:760px){.drill-nav{flex-direction:row;flex-wrap:wrap}}
+.drill-btn{text-align:left;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:12px 14px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.9rem;min-height:44px}
+.drill-btn small{display:block;font-weight:500;color:var(--muted)}
+.drill-btn[aria-selected="true"]{background:var(--court);color:#fff;border-color:var(--court)}
+.drill-btn[aria-selected="true"] small{color:#bcd8c2}
+.drill-panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.drill-panel ul{padding-left:18px;color:var(--muted);font-size:.94rem;margin:8px 0 0}
+.drill-panel li{margin-bottom:6px}
+.drill-panel .err{background:var(--red-bg);border-radius:8px;padding:10px 14px;font-size:.9rem;margin-top:12px}
+.drill-panel .err b{color:var(--red)}
+.hc{display:inline-block;background:var(--amber-bg);color:var(--amber);font-weight:700;font-size:.72rem;padding:2px 8px;border-radius:6px;margin-left:6px}
+/* checklist */
+.check{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.check li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px 14px 46px;position:relative;font-size:.95rem}
+.check li::before{content:"✕";position:absolute;left:14px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:.75rem;font-weight:800}
+.check li span{color:var(--muted);display:block;font-size:.88rem}
+/* frames strip */
+.frame-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+@media(max-width:760px){.frame-strip{grid-template-columns:1fr}}
+.frame-strip figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.frame-strip img{width:100%;aspect-ratio:9/13;object-fit:cover}
+.frame-strip figcaption{padding:12px 14px;font-size:.87rem;color:var(--muted)}
+.frame-strip figcaption b{color:var(--ink)}
+/* duo */
+.duo{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:start;margin-top:20px}
+@media(max-width:820px){.duo{grid-template-columns:1fr}}
+.duo img{border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%}
+/* open questions */
+.openq{background:var(--surface);border:1px dashed var(--muted);border-radius:14px;padding:20px;margin-top:20px}
+.openq li{margin-bottom:10px;color:var(--muted);font-size:.94rem}
+.openq li b{color:var(--ink)}
+/* sources */
+.sources{columns:2;column-gap:28px;margin-top:18px;font-size:.88rem;padding-left:18px}
+@media(max-width:700px){.sources{columns:1}}
+.sources li{break-inside:avoid;margin-bottom:9px}
+footer{margin-top:56px;background:var(--court2);color:#bcd8c2;padding:28px 0;font-size:.88rem}
+footer a{color:var(--lime)}
+/* video */
+.video-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:22px}
+@media(max-width:900px){.video-grid{grid-template-columns:1fr}}
+.vid-card{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.vid-card video{width:100%;aspect-ratio:9/12;max-height:480px;object-fit:contain;background:#000;display:block}
+.vid-card figcaption{padding:14px 16px;font-size:.92rem}
+.vid-card figcaption span{display:block;color:var(--muted);font-size:.87rem;margin-top:4px}
+.dl{display:inline-flex;align-items:center;margin-top:10px;background:var(--court);color:#fff !important;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:9px;min-height:44px;font-size:.88rem}
+@media(prefers-color-scheme:dark){.dl{background:var(--lime);color:var(--lime-ink) !important}}
+</style>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  
+  <link rel="canonical" href="https://protennis-player.github.io/research/alcaraz-forehand-research-vi.html">
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/alcaraz-forehand-research.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/alcaraz-forehand-research-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/alcaraz-forehand-research.html">
+
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1{color:#14201a}}</style>
+</head>
+<body>
+  <header class="site-top"><a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a><nav class="site-nav" aria-label="Các mục"><a href="https://protennis-player.github.io/index-vi.html">Trang chủ</a><a class="active" href="../index-vi.html#tennis-research">Nghiên cứu quần vợt</a><a href="../index-vi.html#stroke-guides">Hướng dẫn cú đánh</a><a href="../blog/index.html">Blog (107)</a><a href="https://rss.com/podcasts/the-power-of-now/" target="_blank" rel="noopener">Podcast</a><a href="https://tenniskb.github.io/" target="_blank" rel="noopener">Tennis Unified Library</a><a href="https://tenniskb.github.io/books/" target="_blank" rel="noopener">Sách</a><span class="lang-toggle"><a href="alcaraz-forehand-research.html">EN</a> | <a href="alcaraz-forehand-research-vi.html" aria-current="page">VI</a></span></nav></header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index-vi.html">Nghiên cứu quần vợt</a> / <a href="index-vi.html">Mục lục nghiên cứu</a> / Nghiên cứu cú thuận tay của Alcaraz</div>
+  </div>
+
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker" style="color:var(--lime)">Nghiên cứu chuyên sâu · Chỉ cú thuận tay · ATP Finals, Turin</div>
+        <h1>Cú thuận tay của Alcaraz: <em>chuẩn bị sớm, độ trễ sâu,</em> tay thẳng</h1>
+        <p class="lead">Một phân tích chỉ về cú thuận tay từ đoạn video dài 11.4 giây của Tennis TV về Carlos Alcaraz tại ATP Finals, đối chiếu với các phân tích huấn luyện đã công bố, dữ liệu theo dõi ATP/TDI và cơ sinh học được bình duyệt. Bộ chân nằm ngoài phạm vi, trừ khi tư thế đứng và lực đẩy của chân là một phần của cú đánh. Mọi khẳng định đều được gắn nhãn: quan sát trong video, đồng thuận huấn luyện, dữ liệu theo dõi đã xác minh, hoặc chuẩn tham chiếu đỉnh cao nói chung.</p>
+        <div class="chips">
+          <span class="chip">Video <b>11.4 s</b> · 720×1280 · 25 fps</span>
+          <span class="chip">Mặt sân <b>sân cứng trong nhà</b></span>
+          <span class="chip">Đồ họa trên màn hình <b>“164 KM/H”</b> — bản dựng của nhà đài, không phải số đo</span>
+          <span class="chip">Đăng ngày <b>16 tháng mười một năm 2026</b> · Tennis TV</span>
+        </div>
+        <p style="display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px">
+          <a class="btn" href="https://www.facebook.com/reel/1143704481917163" target="_blank" rel="noopener">▶ Xem video gốc trên Facebook</a>
+          <a class="btn ghost" href="#drills">Đến phần bài tập ↓</a>
+        </p>
+      </div>
+      <figure style="margin:0">
+        <div class="hero-img"><img src="../media/alcaraz-forehand-research/hero.jpg" alt="Carlos Alcaraz vươn rộng ở cuối một cú thuận tay tại ATP Finals ở Turin, vợt quấn cao, quần đùi vàng neon, đồ họa quỹ đạo bóng trong bản dựng"/></div>
+        <figcaption class="figcap">Khung hình trích từ chính video đã tải xuống (≈1.5 s): vươn hết cỡ ở cuối cú vung, vợt quấn cao, trọng lượng dồn về phía trước. Không phải ảnh báo chí — một khung hình của đoạn clip được phân tích dưới đây.</figcaption>
+      </figure>
+    </div>
+    <div class="verify"><strong>Mức độ bằng chứng — đọc trước:</strong> Đoạn video là một <b>bản dựng nổi bật dài 11 giây của một cú thuận tay duy nhất</b>; ở khoảng cách máy quay và độ phân giải này, <b>chi tiết cách cầm vợt và điểm tiếp xúc không thể đọc một cách đáng tin cậy</b>, và không có gì trong đó được đo theo khung hình. Cũng <b>không có nghiên cứu cơ sinh học được bình duyệt nào dành riêng cho Alcaraz</b> trong các nguồn tìm được: không tồn tại số đo X-factor, góc độ trễ, tốc độ đầu vợt hay tỷ lệ tư thế đứng nào của Alcaraz. Các con số đã xác minh của anh là dữ liệu <i>theo dõi</i> ATP/TDI (tốc độ bóng, độ xoáy, chất lượng cú đánh). Các con số phòng thí nghiệm trên trang này là <b>chuẩn tham chiếu đỉnh cao nói chung</b>, không bao giờ là số đo của Alcaraz. Cách cầm vợt của anh <b>gây tranh cãi về cách gọi</b> — xem bằng chứng bevel bên dưới. Con số “164 KM/H” trong bản dựng là <b>đồ họa của nhà đài</b>, không phải mức tối đa đã xác minh của Alcaraz.</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- VIDEO -->
+  <section class="sec" id="video">
+    <div class="sec-head"><div class="kicker">Video đã tải xuống</div><h2>Xem video tại đây — bản gốc và quay chậm</h2><p>Tải xuống từ video của Tennis TV: <b>720×1280, 25 fps, 11.4 giây</b>. Một chuỗi cú thuận tay từ góc quay rộng ngang mặt sân: vị trí phòng thủ, nạp lực ở tư thế mở, bung xoắn toàn bộ, đồ họa quỹ đạo bóng và “164 KM/H” của nhà đài, rồi màn ăn mừng. Cả hai phiên bản đều phát trực tiếp và có thể tải xuống.</p></div>
+    <div class="video-grid">
+      <figure class="vid-card">
+        <video controls preload="none" playsinline poster="../media/alcaraz-forehand-research/contact-sheet.jpg" aria-label="Video gốc cú thuận tay của Alcaraz, 11.4 giây"><source src="../media/alcaraz-forehand-research/reel-original.mp4" type="video/mp4"/></video>
+        <figcaption><b>Bản gốc — 11.4 s</b><span>Toàn bộ video: một cú thuận tay rộng tại ATP Finals ở Turin, với đồ họa “MESMERISING” và “164 KM/H” của bản dựng.</span><a class="dl" href="../media/alcaraz-forehand-research/reel-original.mp4" download>⬇ Tải bản gốc (MP4, ~2.8 MB)</a></figcaption>
+      </figure>
+      <figure class="vid-card">
+        <video controls preload="none" playsinline aria-label="Phiên bản quay chậm của video cú thuận tay Alcaraz ở nửa tốc độ"><source src="../media/alcaraz-forehand-research/reel-slowmotion.mp4" type="video/mp4"/></video>
+        <figcaption><b>Quay chậm 0.5× — 22.8 s</b><span>Toàn bộ video ở nửa tốc độ, không có âm thanh — để quan sát xoay thân chuẩn bị, độ hạ vợt và kết thúc quấn vợt. Vẫn là một bản dựng nổi bật: quay chậm không biến nó thành tư liệu đo lường.</span><a class="dl" href="../media/alcaraz-forehand-research/reel-slowmotion.mp4" download>⬇ Tải bản quay chậm (MP4, ~4.3 MB)</a></figcaption>
+      </figure>
+    </div>
+    <figure style="margin:20px 0 0"><img src="../media/alcaraz-forehand-research/contact-sheet.jpg" alt="Bảng khung hình lấy mỗi giây từ video cú thuận tay của Alcaraz, cho thấy xoay thân chuẩn bị, kết thúc vươn dài, đồ họa 164 km/h và màn ăn mừng" style="border-radius:14px;width:100%"/><figcaption class="figcap">Bảng khung hình — các khung hình mỗi 1 giây từ bản tải xuống. Từ ghi chú khung hình (quan sát, không đo theo khung hình): một vị trí phòng thủ rộng, nạp lực ở tư thế mở, bung xoắn toàn bộ, đồ họa quỹ đạo bóng, rồi màn ăn mừng nắm tay. Biển hiệu Torino / Nitto ATP Finals xác nhận bối cảnh; băng dán trên đầu gối trái hiện rõ, như trong video bộ chân.</figcaption></figure>
+  </section>
+
+  <!-- EXEC TAKEAWAYS -->
+  <section class="sec" id="takeaways">
+    <div class="sec-head"><div class="kicker">Tóm tắt điều hành</div><h2>7 điểm rút ra — chỉ cú thuận tay</h2></div>
+    <div class="sum-list">
+      <div class="sum-item"><div class="sum-num">1</div><div><h3>Chuẩn bị sớm, ngắn — và tay trái vẫn giữ trên cổ vợt</h3><p>Mouratoglou: Alcaraz “bắt đầu động tác thuận tay rất sớm… từ lâu trước khi bóng chạm đất. Chuẩn bị của anh ngắn và đơn giản.” Konov bổ sung chi tiết tạo nên độ xoắn: tay trái vẫn giữ trên cổ vợt “cho đến khi chạm hoặc thậm chí vượt qua đường vai phải của anh,” tạo thêm sức căng thân người trước khi thả. <span class="mono">[Tennis.com 2022; Top Tennis Training]</span></p></div></div>
+      <div class="sum-item"><div class="sum-num">2</div><div><h3>Cách cầm vợt: bevel 4 — “western” là tranh cãi về cách gọi, không phải một cách cầm khác</h3><p>Nguồn duy nhất đo bevel từ ảnh (TennisCraft) cho thấy <b>khớp gốc ngón trỏ và đệm gót tay đều ở bevel 4</b> — semi-western chuẩn/mạnh — và bác bỏ rõ ràng bevel 5. Các bình luận viên nói “gần với western” (Pat Cash) đang mô tả cùng một vị trí semi-western mạnh; GripSnake lưu ý nó có thể dịch sâu hơn trên sân đất nện. Bảng tranh cãi đầy đủ ở dưới. <span class="mono">[TennisCraft 2022; GripSnake 2025; Tennishead 2025]</span></p></div></div>
+      <div class="sum-item"><div class="sum-num">3</div><div><h3>Đưa vợt ra sau dẫn bằng khuỷu tay, đầu vợt hướng xuống sân, rồi hạ sâu vào độ trễ</h3><p>Konov: anh “dẫn động tác đưa vợt ra sau bằng khuỷu tay,” đầu vợt hướng xuống sân, nắp chuôi vợt hướng về hàng rào sau — một vị trí được tạo để lật vào độ trễ. Tennisresor (trích Fault Tolerant Tennis) lưu ý anh “để vợt rơi rất sâu — thấp hơn đáng kể so với, ví dụ, Djokovic,” và chỉ đến kịp vì khởi đầu sớm. Mouratoglou: “cổ tay của anh thả lỏng và hạ xuống” trước khi tiếp xúc, “điều này giúp anh luồn xuống dưới bóng và tạo độ xoáy điên rồ.” <span class="mono">[Top Tennis Training; Tennisresor 2025; Tennis.com]</span></p></div></div>
+      <div class="sum-item"><div class="sum-num">4</div><div><h3>Tay thẳng, tiếp xúc xa phía trước — một ngoại lệ so với mẫu thông thường của cách cầm vợt của anh</h3><p>Mouratoglou: anh “duỗi tay phải từ lâu trước khi đánh và giữ nó duỗi thẳng cho đến cuối động tác.” Điều đó quan trọng vì tài liệu nói chung (Reid 2013) cho biết người chơi cầm western thường tiếp xúc với độ gập khuỷu tay <i>nhiều hơn</i> (~100° so với ~130° đối với eastern). Tay thẳng trên cách cầm semi-western mạnh là ngoại lệ, không phải quy luật — và các huấn luyện viên rõ ràng <b>không</b> đưa nó ra làm lời khuyên cho người chơi câu lạc bộ. <span class="mono">[Tennis.com 2022; Reid et al. 2013]</span></p></div></div>
+      <div class="sum-item"><div class="sum-num">5</div><div><h3>Chuỗi phát lực muộn và theo thứ tự — nhưng những con số đó là của giới đỉnh cao nói chung</h3><p>Landlinger và cộng sự đã đo trình tự từ gần đến xa hông → vai → khuỷu tay → cổ tay → đầu vợt, với độ xoay khung chậu đỉnh cao đạt đỉnh <b>75 ms trước khi chạm bóng</b>, thân người <b>57 ms trước</b>, và độ xoay trong của vai đạt đỉnh <b>24 ms sau</b> khi chạm bóng; độ tách hông–vai tối đa trung bình <b>−27°</b>. Không tồn tại phép đo tương đương nào của Alcaraz — việc giữ tay trái lâu của anh là một yếu tố tối đa hóa độ xoắn <i>định tính</i>, không phải một X-factor đã đo. <span class="mono">[Landlinger et al. 2010]</span></p></div></div>
+      <div class="sum-item"><div class="sum-num">6</div><div><h3>Các con số đã xác minh của anh: nặng hơn trung bình giải đấu ở cả tốc độ VÀ độ xoáy</h3><p>Dữ liệu theo dõi ATP/TDI, mùa giải 2024: cú thuận tay xoáy cuộn trung bình <b>78 mph và 3,208 rpm</b> so với trung bình giải đấu 75 mph và 2,708 rpm; Chất lượng cú đánh thuận tay <b>8.62</b>, chỉ đứng sau 8.80 của Sinner. Trung bình độ xoáy theo mặt sân trong ba năm: <b>3,177 rpm sân cứng ngoài trời, 3,056 đất nện, 3,055 sân cứng trong nhà</b>. Đây là các số liệu theo dõi sơ cấp, đã xác minh trực tiếp trong quá trình nghiên cứu này. <span class="mono">[ATP Insights 2024; ATP Beyond The Numbers]</span></p></div></div>
+      <div class="sum-item"><div class="sum-num">7</div><div><h3>Kết thúc mặc định là kiểu gạt kính — lasso là một công cụ, không phải dấu ấn</h3><p>Tennisresor (trích playtennis.sg): anh “thường kết thúc với vợt ở quanh hoặc ngay dưới chiều cao vai ở phía trái… một kết thúc 'gạt kính' cổ điển”; lasso/buggy-whip xuất hiện theo tình huống — phòng thủ, muộn, xoáy cuộn nặng. Các đồ họa mạng xã hội xếp anh thuần túy dưới nhãn “THE LASSO” mâu thuẫn với phân tích chi tiết hơn. <span class="mono">[Tennisresor 2025; Dominating Tennis]</span></p></div></div>
+      <div class="sum-item"><div class="sum-num">!</div><div><h3>Không có tốc độ cú thuận tay tối đa đã xác minh nào của Alcaraz</h3><p>Các tuyên bố “tối đa” đã công bố mâu thuẫn nhau — <b>102, 106, 109 và 111 mph</b> — và không tuyên bố nào mang phương pháp theo dõi sơ cấp. Con số “164 KM/H” (≈102 mph) của video là đồ họa của nhà đài trong một bản dựng. Trình bày bất kỳ con số nào trong số này như mức tối đa đã đo của anh là bạn đang lặp lại một tuyên bố không có nguồn. Danh sách đầy đủ trong <a href="#unverified">Không thể xác minh</a>. <span class="mono">[ESPN; AP; Tennis TV graphic]</span></p></div></div>
+    </div>
+  </section>
+
+  <!-- PHASE BREAKDOWN -->
+  <section class="sec" id="phases">
+    <div class="sec-head"><div class="kicker">Cú đánh, theo từng giai đoạn</div><h2>Một cú thuận tay, tám giai đoạn</h2><p>Các giai đoạn tuân theo trình tự mà các phân tích đã công bố mô tả — theo thứ tự cú đánh, không phải như một dòng thời gian theo từng khung hình của đoạn clip này (một bản dựng 11 giây không thể cung cấp điều đó). Chạm vào một giai đoạn để xem các nguồn nói gì và gợi ý đáng học theo.</p></div>
+    <div class="cycle-box">
+      <div class="cycle-btns" role="group" aria-label="Các giai đoạn cú thuận tay">
+        <button class="cyc-btn" data-phase="0" aria-pressed="true">1 · Cách cầm vợt</button>
+        <button class="cyc-btn" data-phase="1" aria-pressed="false">2 · Xoay thân &amp; chuẩn bị</button>
+        <button class="cyc-btn" data-phase="2" aria-pressed="false">3 · Đưa vợt ra sau &amp; hạ vợt</button>
+        <button class="cyc-btn" data-phase="3" aria-pressed="false">4 · Độ trễ</button>
+        <button class="cyc-btn" data-phase="4" aria-pressed="false">5 · Chuỗi động lực</button>
+        <button class="cyc-btn" data-phase="5" aria-pressed="false">6 · Tiếp xúc</button>
+        <button class="cyc-btn" data-phase="6" aria-pressed="false">7 · Kết thúc</button>
+        <button class="cyc-btn" data-phase="7" aria-pressed="false">8 · Cú thuận tay trên không</button>
+      </div>
+      <div class="cycle-detail" id="cycleDetail"></div>
+    </div>
+    <table class="phase-table">
+      <thead><tr><th>Giai đoạn</th><th>Điều các nguồn mô tả</th><th>Mức độ bằng chứng</th></tr></thead>
+      <tbody>
+        <tr><td>Cách cầm vợt</td><td>Semi-western mạnh: khớp ngón trỏ và đệm gót tay ở bevel 4 (phân tích ảnh); “gần với western” trong bình luận; có thể dịch sâu hơn trên sân đất nện.</td><td>Phân tích bevel từ ảnh · bình luận viên bất đồng</td></tr>
+        <tr><td>Xoay thân &amp; chuẩn bị</td><td>Bắt đầu trước khi bóng nảy; ngắn và đơn giản; tay trái trên cổ vợt cho đến khi chạm/vượt đường vai phải để xoắn thêm.</td><td>Đồng thuận huấn luyện (không đo góc/thời điểm)</td></tr>
+        <tr><td>Đưa vợt ra sau &amp; hạ vợt</td><td>Dẫn bằng khuỷu tay; đầu vợt hướng xuống sân, nắp chuôi về hàng rào sau; mặt vợt ~45°; hạ sâu hơn của Djokovic, kịp thời nhờ khởi đầu sớm.</td><td>Phân tích huấn luyện (tổng hợp thứ cấp)</td></tr>
+        <tr><td>Độ trễ</td><td>Vợt lật từ đầu hướng xuống sân vào độ trễ; cổ tay thả lỏng và hạ xuống trước khi tiếp xúc. Độ ngửa cổ tay đỉnh cao đạt đỉnh ở 88.7° ~55 ms trước khi chạm bóng — dữ liệu nói chung.</td><td>Đồng thuận huấn luyện · bình duyệt (nói chung)</td></tr>
+        <tr><td>Chuỗi động lực</td><td>Từ gần đến xa: hông → vai → khuỷu tay → cổ tay → vợt. Độ tách đỉnh cao ~27°; khung chậu/thân người đạt đỉnh ở −75/−57 ms; độ xoay vai đạt đỉnh sau khi chạm bóng.</td><td>Bình duyệt (đỉnh cao nói chung, không phải Alcaraz)</td></tr>
+        <tr><td>Tiếp xúc</td><td>Tay duỗi từ lâu trước khi tiếp xúc và giữ duỗi; tiếp xúc xa phía trước, thường trên đường lên; chiều cao tiếp xúc trong các pha bóng ở Madrid 2023 là 1.08 m (mọi cú đánh nền).</td><td>Đồng thuận huấn luyện · theo dõi ATP (một phần)</td></tr>
+        <tr><td>Kết thúc</td><td>Gạt kính quanh/ngay dưới vai đối diện làm mặc định; lasso/buggy-whip theo tình huống (phòng thủ, muộn, xoáy nặng).</td><td>Phân tích huấn luyện (một mẫu truy vết quấn đến cổ)</td></tr>
+        <tr><td>Cú thuận tay trên không</td><td>Quan sát thấy rời mặt đất ở các cú thuận tay rộng; độ nâng là kết quả tích lũy của lực đẩy chân + độ xoay, không phải một cú nhảy có chủ ý.</td><td>Quan sát định tính · cơ chế chuyên gia nói chung</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Ghi chú thuật ngữ: “pat the dog” (hạ vợt mặt lưới úp xuống) so với hạ vợt “dựng cạnh” <b>chưa được xác định đối với Alcaraz</b> — tuyên bố dựng cạnh chỉ xuất hiện trong một chủ đề diễn đàn Talk Tennis, vốn là bằng chứng ở mức diễn đàn. Các nguồn uy tín mô tả dẫn bằng khuỷu tay + đầu vợt hướng xuống sân + hạ sâu mà không giải quyết câu hỏi về mặt lưới, vì vậy trang này cũng không giải quyết.</p>
+  </section>
+
+  <!-- GRIP DISPUTE -->
+  <section class="sec" id="grip">
+    <div class="sec-head"><div class="kicker">Chi tiết gây tranh cãi</div><h2>Cách cầm vợt: một phép đo bevel, nhiều cách gọi</h2><p>Hỏi năm nguồn Alcaraz dùng cách cầm vợt nào và bạn nhận được “semi-western,” “semi-western mạnh,” “semi-western đến western” và “khá gần với western.” Chỉ một trong số đó thực sự đo đạc điều gì. Sự bất đồng nằm ở cách gọi; vị trí bàn tay mà bằng chứng ủng hộ là như nhau.</p></div>
+    <table class="data-table">
+      <thead><tr><th>Nguồn</th><th>Tuyên bố</th><th>Cơ sở</th></tr></thead>
+      <tbody>
+        <tr><td>TennisCraft, “Alcaraz Forehand Grip, Illustrated” (2022)</td><td><b>Semi-western chuẩn — khớp ngón trỏ ở bevel 4, đệm gót tay ở bevel 4</b>; bác bỏ rõ ràng western: khớp ngón “không vượt ngưỡng vào Bevel 5”</td><td>Đường viền bevel trên ảnh — Andalucia Open 2021 (giữa cú vung), Australian Open 2022 (kết thúc vung)</td></tr>
+        <tr><td>GripSnake (2025)</td><td>“Semi-western mạnh ở bevel 4” (cả hai mốc); “đôi khi thậm chí có thể dịch về phía cách cầm western hoàn toàn trên sân đất nện, nhưng bevel 4 vẫn là điểm neo”</td><td>Khẳng định trên một trang thương mại về dụng cụ tập cầm vợt; không trình bày phép đo ảnh</td></tr>
+        <tr><td>Tổng hợp của Dominating Tennis (cập nhật 2026)</td><td>“Cách cầm vợt của anh gây tranh cãi: Yandell đặt nó giữa của Federer và của Nadal, một nhà phân tích gọi là western, các blog huấn luyện nói semi-western. Chúng tôi nói semi-western đến western.”</td><td>Gán nguồn thứ cấp — <b>nguồn sơ cấp của Yandell không được tìm thấy hay xác minh</b> trong nghiên cứu này</td></tr>
+        <tr><td>Pat Cash trên BBC, qua Tennishead (2025)</td><td>“Thường khá gần với cách cầm Western”; khi đỡ giao bóng trên sân cỏ anh đứng với cách cầm continental và chặn bóng — cách cầm thay đổi theo mặt sân và cú đánh</td><td>Ấn tượng bình luận trực tiếp; không đo bevel</td></tr>
+        <tr><td>Mouratoglou, qua ESPN (2023)</td><td>Alcaraz và Nadal cùng có “cách cầm vợt, động tác đưa vợt ra sau, cách họ huy động đôi chân, gia tốc vợt khi chạm bóng và đường đi của vợt”</td><td>So sánh của huấn luyện viên; không nêu bevel</td></tr>
+      </tbody>
+    </table>
+    <div class="verify"><strong>Cách diễn đạt trung thực:</strong> semi-western mạnh (bevel 4), được một số nhà phân tích mô tả là semi-western đến western / gần với western, có thể dịch sâu hơn trên sân đất nện; cách cầm khi đỡ giao bóng có thể khác theo mặt sân (Cash). Một trang không nguồn tuyên bố “western cực đoan” — nó mâu thuẫn với phân tích ảnh và không dùng được. <i>Lực</i> cầm vợt (nghiên cứu nói chung, Reid 2013): lực cầm tăng trong 50 ms trước khi chạm bóng; các huấn luyện viên thường nhắc giữ lỏng cho đến lúc đó.</div>
+  </section>
+
+  <!-- ALCARAZ TRACKING DATA -->
+  <section class="sec" id="alcaraz-data">
+    <div class="sec-head"><div class="kicker">Dữ liệu riêng của Alcaraz</div><h2>Những con số thực sự tồn tại cho cú thuận tay của anh</h2><p>Chưa có phòng thí nghiệm cơ sinh học nào công bố về Alcaraz. Điều tồn tại là dữ liệu theo dõi giải đấu — ATP / Tennis Data Innovations (TDI) / TennisViz qua Infosys — và nó thực sự là sơ cấp: đo từ thi đấu, không phải ước tính. Ba số liệu tiêu đề dưới đây đã được xác minh trực tiếp trên trang của ATP trong quá trình nghiên cứu này.</p></div>
+    <div class="bench">
+      <div class="card"><div class="big">78 mph</div><p><b>Tốc độ trung bình cú thuận tay xoáy cuộn, mùa giải 2024</b> — trung bình giải đấu 75 mph (“+3 mph”). ATP Insights (TDI), 2024-09-13. <b>Đã xác minh trực tiếp.</b></p></div>
+      <div class="card"><div class="big">3,208 rpm</div><p><b>Độ xoáy trung bình cú thuận tay, mùa giải 2024</b> — trung bình giải đấu 2,708 rpm. Cùng bản phát hành ATP Insights. <b>Đã xác minh trực tiếp.</b> Trung bình một trận đạt 3,316 rpm trước Ruud (tứ kết Beijing 2023).</p></div>
+      <div class="card"><div class="big">8.62</div><p><b>Chất lượng cú đánh thuận tay, 2024</b> — thứ 2 toàn giải (Sinner 8.80, Djokovic 8.54). Chỉ số tổng hợp TDI/TennisViz của tốc độ, độ xoáy, độ sâu, độ rộng và tác động lên đối thủ. <b>Đã xác minh trực tiếp.</b></p></div>
+    </div>
+    <table class="data-table">
+      <thead><tr><th>Chỉ số</th><th>Giá trị</th><th>Bối cảnh</th><th>Nguồn</th></tr></thead>
+      <tbody>
+        <tr><td>Độ xoáy cú thuận tay theo mặt sân (3 năm đến tháng mười năm 2024)</td><td class="num">3,177 / 3,056 / 3,055 rpm</td><td>Sân cứng ngoài trời / đất nện / sân cứng trong nhà — 3 trong 6 vị trí dẫn đầu của tập dữ liệu Top-10, chỉ chia sẻ với Ruud</td><td>ATP Beyond The Numbers, 2024-10-30</td></tr>
+        <tr><td>Độ xoáy trung bình một trận</td><td class="num">3,316 rpm</td><td>trước Ruud, tứ kết Beijing 2023 (Ruud trung bình 3,175 rpm trong cùng trận)</td><td>ATP Beyond The Numbers, 2024-10-30</td></tr>
+        <tr><td>Độ cao qua lưới, cú thuận tay trên đất nện</td><td class="num">0.87 m</td><td>Thứ 2 trong nhóm dẫn đầu Top-10, sau 0.89 m của Ruud</td><td>ATP Beyond The Numbers, 2024-10-30</td></tr>
+        <tr><td>Madrid 2023 (6 trận) — tốc độ cú thuận tay trung bình</td><td class="num">116 km/h</td><td>Đối thủ trung bình 120 km/h — anh vô địch khi đánh <i>chậm hơn</i> trung bình so với những người anh đã thắng</td><td>ATP Beyond The Numbers, 2024-04-26</td></tr>
+        <tr><td>Madrid 2023 — tỷ lệ cú thuận tay</td><td class="num">54%</td><td>524 trong 967 cú đánh nền là cú thuận tay</td><td>ATP Beyond The Numbers, 2024-04-26</td></tr>
+        <tr><td>Madrid 2023 — chiều cao tiếp xúc trong pha bóng</td><td class="num">1.08 m</td><td>so với 1.22 m của đối thủ — <b>mọi cú đánh nền trong pha bóng, không chỉ cú thuận tay</b>; nhất quán với việc đánh bóng sớm hơn/trên đường lên</td><td>ATP Beyond The Numbers, 2024-04-26</td></tr>
+        <tr><td>Queen's 2023</td><td class="num">73 mph · SQ 8.5</td><td>Cú thuận tay = 58% cú đánh nền (379), 82% vào sân — <b>chỉ từ đoạn trích tìm kiếm, chưa mở trang đầy đủ; coi là thứ cấp</b></td><td>ATP Beyond The Numbers, tháng sáu năm 2024</td></tr>
+      </tbody>
+    </table>
+    <div class="grid2">
+      <div class="card"><span class="tag">Báo cáo thứ cấp</span><h3>Săn cú thuận tay: inside-out và cú đánh thứ ba</h3><p>TennisMajors (2024), trích đồ họa TennisViz/TDI: <i>cơ hội</i> cú thuận tay inside-out trước Sinner — China Open 2023: Sinner 19, Alcaraz 10; Indian Wells 2024: Alcaraz 16, Sinner 10. Đồ họa nền là hình ảnh; các con số đếm là như được báo cáo trong văn bản. Riêng, Dominating Tennis trích Simon Rea (Tennis Australia) qua The Age: Alcaraz dùng cú thuận tay làm cú đánh thứ ba <b>79%</b> thời gian vào năm 2023 (Djokovic 64%, Sinner 69%) — bài báo sơ cấp chưa được mở, vì vậy đây vẫn là gán nguồn thứ cấp. <b>Không có tỷ lệ sử dụng inside-out cả mùa nào được xác minh.</b></p></div>
+      <div class="card"><span class="tag opinion">Thứ cấp · nguồn không nêu tên</span><h3>Cú thắng điểm và lỗi: chỉ một giải đấu</h3><p>ACE Tennis Magazine (2026-04-09, nguồn không nêu tên): qua 7 trận ở Melbourne — <b>129 cú thuận tay thắng điểm (75% số cú đánh nền thắng điểm của anh), 256 lỗi thuận tay (53% số lỗi đánh nền)</b>, cú thuận tay = 56% số cú đánh trong pha bóng, trung bình 78 mph. Chỉ dùng được với gán nguồn đó. Trang chính thức của Roland-Garros (qua đoạn trích tìm kiếm) ghi nhận 65 cú thuận tay thắng điểm qua 4 trận vào năm 2023. Tổng cả mùa theo cánh từ nguồn sơ cấp: không tìm thấy.</p></div>
+    </div>
+  </section>
+
+  <!-- ELITE BENCHMARKS -->
+  <section class="sec" id="benchmarks">
+    <div class="sec-head"><div class="kicker">Chuẩn tham chiếu đỉnh cao · không phải Alcaraz</div><h2>Một cú thuận tay đẳng cấp giải đấu đo được gì trong phòng thí nghiệm</h2><p>Đây là các con số tham chiếu cho cơ chế được mô tả ở trên — từ Landlinger và cộng sự (2010, ghi hình chuyển động Vicon 400 Hz) và bài tổng quan của Reid, Elliott &amp; Crespo (2013). Chúng mô tả các cú thuận tay đỉnh cao <i>nói chung</i>. Gắn bất kỳ con số nào trong số đó cho riêng Alcaraz sẽ là bịa đặt; trang này không bao giờ làm vậy.</p></div>
+    <div class="cycle-box">
+      <h3>Chuỗi động lực, theo từng mắt xích</h3>
+      <p class="note" style="margin-top:6px">Vận tốc tuyến tính đỉnh tuân theo thứ tự nghiêm ngặt từ gần đến xa — hông → vai → khuỷu tay → cổ tay → đầu vợt. Chạm vào một mắt xích để xem đỉnh đã đo của nó và thời điểm nó phát lực so với lúc chạm bóng. Mọi giá trị: Landlinger và cộng sự 2010, nhóm đỉnh cao.</p>
+      <div class="cycle-btns" role="group" aria-label="Các mắt xích của chuỗi động lực" style="margin-top:14px">
+        <button class="cyc-btn seg-btn" data-seg="0" aria-pressed="true">Khung chậu (hông)</button>
+        <button class="cyc-btn seg-btn" data-seg="1" aria-pressed="false">Thân người</button>
+        <button class="cyc-btn seg-btn" data-seg="2" aria-pressed="false">Độ xoay vai</button>
+        <button class="cyc-btn seg-btn" data-seg="3" aria-pressed="false">Duỗi khuỷu tay</button>
+        <button class="cyc-btn seg-btn" data-seg="4" aria-pressed="false">Cổ tay (độ trễ)</button>
+        <button class="cyc-btn seg-btn" data-seg="5" aria-pressed="false">Đầu vợt</button>
+      </div>
+      <div class="cycle-detail" id="segDetail"></div>
+    </div>
+    <div class="timing-card">
+      <h3>Vận tốc xoay đỉnh — các cú thuận tay đỉnh cao (Landlinger và cộng sự 2010)</h3>
+      <div class="tbar"><span>Xoay trong của vai</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="val">794 °/s</span></div>
+      <div class="tbar"><span>Xoay thân người</span><div class="track"><div class="fill" style="width:94%"></div></div><span class="val">745 °/s</span></div>
+      <div class="tbar"><span>Xoay khung chậu</span><div class="track"><div class="fill lime" style="width:68%"></div></div><span class="val">541 °/s</span></div>
+      <div class="tbar"><span>Duỗi khuỷu tay</span><div class="track"><div class="fill blue" style="width:35%"></div></div><span class="val">278 °/s</span></div>
+      <p class="note">Trung bình: khung chậu 540.5 ± 40.5 °/s, thân người 745.0 ± 82.1 °/s, xoay trong của vai 793.7 ± 83.0 °/s (đạt đỉnh 24 ms <i>sau</i> khi chạm bóng — các tác giả lưu ý giá trị này phụ thuộc vào mô hình), duỗi khuỷu tay 277.5 ± 95.9 °/s. Dấu ấn đỉnh cao là thời điểm, không chỉ độ lớn: đỉnh khung chậu và thân người đỉnh cao đến <i>muộn hơn</i> (−75 ms / −57 ms) so với các tay vợt trẻ hiệu suất cao (−93 ms / −75 ms).</p>
+    </div>
+    <table class="data-table">
+      <thead><tr><th>Biến số</th><th>Chuẩn tham chiếu đỉnh cao</th><th>Nguồn</th></tr></thead>
+      <tbody>
+        <tr><td>Tốc độ đầu vợt, theo chiều ngang</td><td class="num">33.1 ± 2.4 m/s</td><td>Landlinger 2010 (chéo sân 34.4, dọc biên 31.7); người chơi câu lạc bộ đo được 21–24 m/s (Reid 2013)</td></tr>
+        <tr><td>Tốc độ đầu vợt, theo chiều dọc</td><td class="num">18.7 ± 2.6 m/s</td><td>Landlinger 2010</td></tr>
+        <tr><td>Độ tách hông–vai, tối đa</td><td class="num">−27.0 ± 8.9°</td><td>Landlinger 2010 (chéo sân −28.7°, dọc biên −25.4°); khoảng chuẩn bị 20–30° theo Takahashi 1996 qua Reid 2013</td></tr>
+        <tr><td>Căn chỉnh ở cuối động tác đưa vợt ra sau</td><td class="num">Hông ~90° · Vai ~110°</td><td>Reid 2013 — độ xoay từ đường cuối sân trong cú thuận tay trưởng thành</td></tr>
+        <tr><td>Độ ngửa cổ tay (chỉ số thay thế cho độ trễ), tối đa</td><td class="num">88.7 ± 10.2°</td><td>Landlinger 2010 — đạt đỉnh ~55 ms trước khi chạm bóng; “cổ tay ổn định” trong huấn luyện ≈ 90° cẳng tay–vợt (Feel Tennis)</td></tr>
+        <tr><td>Đường đi của vợt khi chạm bóng</td><td class="num">~20° / ~40° / ~70°</td><td>Phẳng / xoáy cuộn / lốp xoáy cuộn, trên đường ngang — Reid 2013 (Takahashi 1996)</td></tr>
+        <tr><td>Đóng góp vào tốc độ vợt khi chạm bóng</td><td class="num">35% · 25% · 25% · 10%</td><td>Xoay trong cánh tay trên ~35%, gập ngang cánh tay trên ~25%, bàn tay (gập lòng bàn tay/trụ) ~25%, tốc độ vai về phía trước ~10% — tổng hợp Reid 2013</td></tr>
+        <tr><td>Góc khuỷu tay khi chạm bóng, theo cách cầm vợt</td><td class="num">~130° eastern · ~100° western</td><td>Reid 2013 (Elliott 1989/1997) — mẫu mà tay thẳng của Alcaraz phá vỡ</td></tr>
+        <tr><td>Chiều cao chạm bóng theo cách cầm vợt (sân cứng)</td><td class="num">−4 cm · ≥ +6 cm</td><td>Eastern ~4 cm dưới chiều cao hông; semi-western/western ≥6 cm trên hông — Reid 2013</td></tr>
+        <tr><td>Thời lượng vung về phía trước</td><td class="num">~0.32 s</td><td>Landlinger 2010 (0.324 ± 0.086 s)</td></tr>
+      </tbody>
+    </table>
+    <div class="verify"><strong>Các lưu ý đi kèm những con số này:</strong> (a) nhóm “đỉnh cao” của Landlinger (n=6) có thứ hạng ATP tốt nhất trung bình ~347 — đẳng cấp giải đấu, không phải Top-10; (b) tốc độ vợt trong phòng thí nghiệm phụ thuộc vào lọc/làm mịn, vì vậy so sánh giữa các nghiên cứu bị hạn chế (Reid 2013); (c) các trang huấn luyện AI thương mại công bố các đơn vị X-factor không tương thích (“&gt;25 cm độ tách,” “30–45° đỉnh cao,” “+10° = +4–5 km/h”) — <b>không con số nào được xác minh đối chiếu với nguồn sơ cấp trong nghiên cứu này, và không con số nào được dùng trên trang này</b>. Khoảng độ tách được bình duyệt là ~20–30°, trung bình ~27°.</div>
+  </section>
+
+  <!-- STANCE & AIRBORNE -->
+  <section class="sec" id="stance">
+    <div class="sec-head"><div class="kicker">Tư thế đứng &amp; cú thuận tay trên không</div><h2>Tư thế mở là mặc định của giải đấu — độ nâng là vật lý, không phải trình diễn</h2></div>
+    <div class="grid2">
+      <div class="card"><span class="tag peer">Dữ liệu đỉnh cao nói chung</span><h3>Tư thế đứng: không tồn tại tỷ lệ phần trăm của Alcaraz</h3><p>Không nguồn uy tín nào công bố tỷ lệ mở so với bán mở so với trung lập của Alcaraz. Các blog huấn luyện mô tả anh định tính — mở/bán mở ở những quả bóng nhanh hơn và rộng hơn, nạp lực lên chân phải. Bối cảnh nói chung: một phân tích video 2,479 tư thế đứng từ 20 tay vợt chuyên nghiệp cho thấy <b>tư thế mở trong 83.6% cú thuận tay</b> (65.4% trong các tình huống thuận lợi) — chỉ được biết ở đây qua một đoạn trích tìm kiếm ResearchGate, vì vậy hãy coi nó là trích dẫn thứ cấp. Nghiên cứu trường hợp Federer của Reid (2013): mở 77% (đất nện) / 72% (cỏ). Và Knudson &amp; Bahamonde nhận thấy <b>không có tác động đáng kể của tư thế đứng</b> lên vận tốc vợt khi chạm bóng trong phòng thí nghiệm — tư thế đứng trong trận đấu được chọn dưới áp lực thời gian, không phải vì tốc độ phụ thêm đã được chứng minh.</p></div>
+      <div class="card"><span class="tag">Giải thích chuyên gia · nói chung</span><h3>Trên không: một hệ quả, không phải một kỹ thuật</h3><p>Không tìm thấy nghiên cứu hay phép đo trên không nào dành riêng cho Alcaraz — anh được <i>quan sát</i> rời mặt đất (chuỗi truy vết của Dominating Tennis kết thúc với anh trên không, vợt quấn quanh cổ) và được mô tả là dùng “những cú đá chân mạnh mẽ (đôi khi nhảy khi đánh)” (Tennisresor). Cơ chế có thể bảo vệ được đến từ Robson (2014), với John Yandell và giám đốc y tế ATP Todd Ellenbecker, về Nadal/Murray: rời mặt đất <b>không phải một cú nhảy có chủ ý</b> — “các lực xoay tích lũy ở phần dưới cơ thể của anh đưa anh lên không trung”; độ tách hông–vai tối ưu hóa lực thân người, và việc tiếp đất hỗ trợ thu hồi vị trí ngay lập tức. Hãy diễn đạt theo cách đó — không bao giờ như một cú nhảy để bắt chước.</p></div>
+    </div>
+  </section>
+
+  <!-- DRILLS -->
+  <section class="sec" id="drills">
+    <div class="sec-head"><div class="kicker">Bài học cho người chơi câu lạc bộ · 3.0–5.0 NTRP</div><h2>Tập trình tự — không tập tay thẳng</h2><p>Các nguồn huấn luyện uy tín hội tụ vào việc tập <i>trình tự</i> Alcaraz sử dụng, đồng thời rõ ràng không khuyến nghị hai đặc điểm dễ thấy nhất của anh. Mouratoglou, qua Dominating Tennis: “Bắt đầu sớm và giữ ngắn… Phần đó có thể bắt chước. Độ hạ cổ tay và tay thẳng không được đưa ra làm lời khuyên cho câu lạc bộ.” Liều lượng là như mỗi nguồn công bố.</p></div>
+    <div class="drill-layout">
+      <div class="drill-nav" role="tablist" aria-label="Các nhóm bài tập">
+        <button class="drill-btn" role="tab" data-drill="0" aria-selected="true">Xoay thân &amp; chuẩn bị sớm<small>Để độ xoay đưa vợt ra sau</small></button>
+        <button class="drill-btn" role="tab" data-drill="1" aria-selected="false">Độ trễ — hãy để nó xảy ra, đừng ép<small>Cổ tay lỏng, nắp chuôi hướng về bóng</small></button>
+        <button class="drill-btn" role="tab" data-drill="2" aria-selected="false">Tiếp xúc phía trước<small>Các huấn luyện viên bất đồng về số inch — không phải nguyên lý</small></button>
+        <button class="drill-btn" role="tab" data-drill="3" aria-selected="false">Kết thúc gạt kính<small>Hoàn thành vòng tròn</small></button>
+      </div>
+      <div class="drill-panel" id="drillPanel" role="tabpanel"></div>
+    </div>
+    <h3 style="margin-top:26px">Điều không nên bắt chước từ Alcaraz</h3>
+    <ul class="check">
+      <li><b>Đừng ép độ trễ cổ tay.</b><span>Mercier: “Không bao giờ ép độ trễ cổ tay bằng tay — độ trễ là kết quả của việc kéo bàn tay về phía trước bằng hông/thân người trong khi giữ cổ tay thư giãn; ép nó phá hỏng nhịp và gây nguy cơ viêm gân cổ tay.”</span></li>
+      <li><b>Đừng bắt chước tay thẳng như một mục tiêu.</b><span>Nó đòi hỏi căn thời điểm chính xác trên một điểm tiếp xúc cố định, và nó là ngoại lệ ngay cả trong giới chuyên nghiệp với cách cầm vợt của anh. Tay gập đôi hoặc gần thẳng đều ổn nếu tiếp xúc ở phía trước (TorqAI).</span></li>
+      <li><b>Đừng ép tay thẳng trên cách cầm western cực đoan.</b><span>Huấn luyện viên Adri: thay vào đó hãy kỳ vọng khuỷu tay gập và điểm tiếp xúc gần hơn — hình học của cách cầm vợt quyết định, không phải tham vọng.</span></li>
+      <li><b>Đừng nghiêng mặt lưới xuống khi tiếp xúc để “tạo” xoáy cuộn.</b><span>Huấn luyện viên Adri: đón bóng bằng mặt vợt phẳng, rồi vuốt lên sau khi tiếp xúc. Độ xoáy đến từ đường đi, không phải từ việc khép mặt vợt vào bóng.</span></li>
+      <li><b>Đừng nhảy vì cú thuận tay trên không.</b><span>Độ nâng là lực đẩy chân và độ xoay tích lũy tự rời mặt đất (Robson/Yandell/Ellenbecker). Một cú nhảy có chủ ý làm mất thăng bằng, sức mạnh và thu hồi vị trí.</span></li>
+      <li><b>Đừng thay đổi cách cầm vợt tùy tiện.</b><span>TorqAI: thay đổi cách cầm vợt mất nhiều tuần và nên có huấn luyện viên hướng dẫn. Bevel 4 hiệu quả với Alcaraz; đó không phải là đơn thuốc cho bàn tay của bạn.</span></li>
+    </ul>
+  </section>
+
+  <!-- FRAMES & LIMITS -->
+  <section class="sec" id="frames">
+    <div class="sec-head"><div class="kicker">Đọc tư liệu hình ảnh</div><h2>Điều các khung hình cho thấy — và điều một bản dựng 11 giây không thể chứng minh</h2><p>Ba khung hình từ lần trích xuất 2 fps, đối chiếu với điều các phân tích đã công bố mô tả. Đây là các quan sát từ ghi chú khung hình — góc quay rộng duy nhất và bản dựng của video có nghĩa là không có gì ở đây là một phép đo.</p></div>
+    <div class="frame-strip">
+      <figure><img src="../media/alcaraz-forehand-research/frame-base.jpg" alt="Alcaraz từ phía sau trong tư thế sẵn sàng rộng tại ATP Finals, trọng lượng dồn về phía trước, băng dán đầu gối trái hiện rõ"/><figcaption><b>Tư thế nền.</b> Tư thế đứng rộng, trọng lượng dồn về phía trước, sẵn sàng di chuyển theo cả hai hướng — vị trí bắt đầu mà mọi phân tích giả định. Băng dán đầu gối trái được ghi trong nhật ký khung hình hiện rõ.</figcaption></figure>
+      <figure><img src="../media/alcaraz-forehand-research/frame-prep.jpg" alt="Alcaraz giữa lúc xoay thân chuẩn bị, vợt giơ lên với tay trái vẫn trên cổ vợt, cơ thể xoắn khi bóng qua lưới"/><figcaption><b>Xoay thân chuẩn bị.</b> Vợt giơ lên, tay trái vẫn trên cổ vợt, vai xoay khi bóng qua — chuẩn bị sớm bằng hai tay mà Konov và Mouratoglou mô tả. Một khung hình trong bản dựng; góc xoắn không thể đo từ nó.</figcaption></figure>
+      <figure><img src="../media/alcaraz-forehand-research/frame-finish.jpg" alt="Alcaraz ở cuối cú thuận tay, vợt quấn quanh vai đối diện, tư thế mở rộng, đồ họa quỹ đạo bóng trong bản dựng"/><figcaption><b>Kết thúc quấn vợt.</b> Vợt kết thúc quanh vai đối diện từ tư thế mở rộng — nhất quán với mô tả mặc định gạt kính. Đường màu vàng là đồ họa quỹ đạo của nhà đài, không phải dữ liệu.</figcaption></figure>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Điều các khung hình cho thấy</h3><ul><li>Một chuỗi cú thuận tay: vị trí phòng thủ rộng, nạp lực ở tư thế mở, bung xoắn toàn bộ</li><li>Xoay thân chuẩn bị với tay trái trên cổ vợt, đầu vợt giơ lên</li><li>Kết thúc quấn vợt quanh vai đối diện</li><li>Biển hiệu Turin / Nitto ATP Finals; băng dán trên đầu gối trái</li><li>Đồ họa của chính bản dựng: “MESMERISING” và “164 KM/H”</li></ul></div>
+      <div class="card"><h3>Điều chúng không thể cho thấy</h3><ul><li>Cách cầm vợt — bevel không thể đọc ở khoảng cách và độ phân giải này</li><li>Điểm tiếp xúc chính xác hay chiều cao tiếp xúc</li><li>Bất kỳ phép đo cú vung nào — không có góc, tốc độ hay thời điểm nào được xác minh theo khung hình</li><li>Liệu cú đánh này có điển hình không — một khoảnh khắc pha bóng trong bản dựng nổi bật</li><li>Con số “164 KM/H” như một phép đo — nó là đồ họa do bản dựng của nhà đài đặt vào</li></ul></div>
+    </div>
+    <p class="note">Ghi chú hàng đợi cho trang Tennis Knowledgebase: cú thuận tay của Alcaraz đã xuất hiện trong bài so sánh Alcaraz với Sinner ngày 26 tháng mười một năm 2026, vì vậy một bài Facebook mới về tay vợt + cú đánh này sẽ lặp lại tổ hợp trong khung 60 ngày của bản tóm tắt thương hiệu. Trang nghiên cứu này đứng độc lập; hãy gắn cờ trước khi lên lịch bất kỳ bài nào từ nó.</p>
+  </section>
+
+  <!-- COULD NOT VERIFY -->
+  <section class="sec" id="unverified">
+    <div class="sec-head"><div class="kicker">Câu hỏi còn mở</div><h2>Không thể xác minh</h2><p>Đã tìm kiếm nhưng không thấy, hoặc chỉ thấy ở dạng không nguồn hay mâu thuẫn. Những điều này vẫn còn mở — không có gì trên trang này phụ thuộc vào chúng.</p></div>
+    <div class="openq"><ul style="margin:0;padding-left:18px">
+      <li><b>Không tồn tại phép đo cơ sinh học dành riêng cho Alcaraz trong các nguồn tìm được</b> — không có X-factor/góc tách ghi hình chuyển động, vận tốc góc hông/thân người, góc độ trễ, tốc độ đầu vợt, phản lực mặt đất hay tải trọng khớp nào cho Alcaraz. Mọi con số Landlinger/Reid trên trang này được gắn nhãn đỉnh cao nói chung chính vì lý do này.</li>
+      <li><b>Cách cầm vợt dựa trên một phân tích ảnh</b> (TennisCraft, 2022, hai ảnh). Không tìm thấy phép đo cách cầm vợt bằng thiết bị hay được đội xác nhận nào, và cách gọi “western so với semi-western” trong bình luận chưa được giải quyết ngoài bằng chứng ảnh bevel-4. Vị trí được gán cho Yandell (“giữa của Federer và của Nadal”) không thể xác minh trong nguồn sơ cấp của Yandell.</li>
+      <li><b>Không có tốc độ hay độ xoáy cú thuận tay tối đa đã xác minh nào của Alcaraz.</b> Các mức tối đa đã công bố mâu thuẫn nhau — 102 mph (AP, ATP Finals trước Tiafoe), 106 mph (ESPN, chung kết Queen's 2023), 109 mph (các báo cáo khác về cùng trận Tiafoe), 111 mph (đồ họa mạng xã hội của Tennis TV trước Ruud) — không có phương pháp sơ cấp nào đứng sau bất kỳ con số nào. <i>Trung bình</i> trận trên 3,300 rpm được ghi nhận; đỉnh độ xoáy của một cú đánh đơn lẻ thì không.</li>
+      <li><b>Không có phân bổ tư thế đứng của Alcaraz</b> (tỷ lệ mở so với bán mở so với trung lập) và <b>không có tỷ lệ sử dụng inside-out/inside-in cả mùa</b> từ nguồn sơ cấp — chỉ có số đếm cơ hội inside-out trong hai trận trước Sinner (đồ họa TennisMajors/TDI) và một con số thứ cấp 79% cho cú đánh thứ ba.</li>
+      <li><b>Loại hạ vợt khi đưa vợt ra sau (dựng cạnh so với pat-the-dog) đối với Alcaraz</b> chỉ được khẳng định ở mức diễn đàn. Các nguồn uy tín mô tả dẫn bằng khuỷu tay + đầu vợt hướng xuống sân + hạ sâu mà không xác định câu hỏi mặt lưới úp xuống/dựng cạnh.</li>
+      <li><b>Tần suất và cơ chế cú thuận tay trên không của Alcaraz</b> — quan sát định tính; không có số đếm, chiều cao nhảy hay dữ liệu tải trọng tiếp đất.</li>
+      <li><b>Tổng số cú thắng điểm/lỗi cả mùa theo cánh</b> — chỉ có báo cáo thứ cấp một giải đấu (ACE, Melbourne; một đoạn trích Roland-Garros). Dữ liệu Match Charting Project được một nguồn tham chiếu cho một khoảnh khắc trận đấu nhưng không được trích xuất trong nghiên cứu này.</li>
+      <li><b>Cập nhật theo dõi 2025–2026:</b> tập dữ liệu sơ cấp mạnh nhất là mùa TDI 2024 cộng với phân tách theo mặt sân ba năm đến tháng mười năm 2024. Các đồ họa trận đấu “Tennis Insights” trên mạng xã hội sau đó (đánh giá một trận và số liệu rpm/tốc độ) là theo từng trận, dựa trên hình ảnh và không thể xác minh độc lập dưới dạng văn bản; không tìm thấy bảng xếp hạng cú thuận tay ATP/TDI sơ cấp của mùa hiện tại.</li>
+      <li><b>Khoảng cách điểm tiếp xúc phía trước cơ thể (cm) đối với Alcaraz</b> — chỉ được mô tả định tính (“xa phía trước,” “duỗi ra phía bên”). Ngay cả các mục tiêu huấn luyện ở cấp câu lạc bộ cũng bất đồng với nhau (6–12 in so với 12–18 in phía trước hông dẫn).</li>
+    </ul></div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="sec" id="sources">
+    <div class="sec-head"><div class="kicker">Nguồn</div><h2>Mọi thứ được trích dẫn, kèm liên kết</h2><p>Nghiên cứu được đọc ngày 28 tháng mười một năm 2026. Dữ liệu theo dõi sơ cấp và công trình bình duyệt trước, rồi các phân tích huấn luyện về Alcaraz, rồi các nguồn bài tập cho người chơi câu lạc bộ.</p></div>
+    <h3 style="margin-top:18px">Theo dõi sơ cấp &amp; bình duyệt</h3>
+    <ul class="sources">
+      <li>ATP Tour — “How Alcaraz is 'pushing opponents to the limit'” (TDI Insights), 2024-09-13 — <a href="https://www.atptour.com/en/news/alcaraz-2024-insights/" target="_blank" rel="noopener">atptour.com</a> (đã xác minh trực tiếp)</li>
+      <li>ATP Tour, O'Shannessy — “Dimitrov's damaging forehand tops the charts” (Infosys Beyond The Numbers), 2024-10-30 — <a href="https://www.atptour.com/en/news/dimitrov-infosys-atp-beyond-the-numbers-october-2024/" target="_blank" rel="noopener">atptour.com</a></li>
+      <li>ATP Tour, O'Shannessy — “Rise Up! Alcaraz's winning Madrid formula,” 2024-04-26 — <a href="https://www.atptour.com/en/news/alcaraz-madrid-infosys-april-2024" target="_blank" rel="noopener">atptour.com</a></li>
+      <li>ATP Tour — Alcaraz Queen's, Infosys Beyond The Numbers, tháng sáu năm 2024 (chỉ đoạn trích) — <a href="https://www.atptour.com/en/news/alcaraz-infosys-atp-beyond-the-numbers-june-2024/" target="_blank" rel="noopener">atptour.com</a></li>
+      <li>Landlinger et al. (2010), J Sports Sci Med 9:643–651 — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3761808/" target="_blank" rel="noopener">PMC3761808</a></li>
+      <li>Reid, Elliott &amp; Crespo (2013), J Sports Sci Med 12:225–231 — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3761830/" target="_blank" rel="noopener">PMC3761830</a></li>
+    </ul>
+    <h3 style="margin-top:18px">Huấn luyện / thứ cấp uy tín — kỹ thuật của Alcaraz</h3>
+    <ul class="sources">
+      <li>Tennis.com — “Weapon Wednesday: Why Carlos Alcaraz's powerful forehand begins with his feet” (Mouratoglou), 2022-07-27 — <a href="https://www.tennis.com/news/articles/weapon-wednesday-why-carlos-alcaraz-s-powerful-forehand-begins-with-his-feet" target="_blank" rel="noopener">tennis.com</a></li>
+      <li>ESPN, Roenigk — “Inside US Open champion Carlos Alcaraz's game” (2023) — <a href="https://www.espn.ph/espn/feature/story/_/id/38087576/inside-carlos-alcaraz-2023-game-federer-djokovic-nadal" target="_blank" rel="noopener">espn.ph</a></li>
+      <li>TennisCraft — “Alcaraz Forehand Grip, Illustrated,” 2022-03-24 — <a href="https://www.tenniscraft.nyc/blog/alcaraz-forehand-grip" target="_blank" rel="noopener">tenniscraft.nyc</a></li>
+      <li>GripSnake — “What Can We Learn from the Alcaraz and Sinner Forehand Grips?” 2025-07-13 — <a href="https://www.gripsnake.com/what-can-we-learn-from-alcaraz-and-sinners-forehand-grips/" target="_blank" rel="noopener">gripsnake.com</a></li>
+      <li>Tennishead — Pat Cash BBC commentary on Alcaraz's grip (2025) — <a href="https://tennishead.net/pat-cash-has-noticed-what-carlos-alcaraz-has-changed-since-winning-roland-garros-which-pete-sampras-also-made/" target="_blank" rel="noopener">tennishead.net</a></li>
+      <li>Top Tennis Training / Simon Konov — phân tích sức mạnh cú thuận tay của Alcaraz (mô tả video) — <a href="https://invidious.ltg722.synology.me/watch?v=b0Ehi-kSCto&listen=true" target="_blank" rel="noopener">invidious (bản sao)</a></li>
+      <li>Dominating Tennis — “Carlos Alcaraz's forehand, traced frame by frame,” cập nhật 2026-09-25 — <a href="https://www.dominatingtennis.com/pros/alcaraz/forehand" target="_blank" rel="noopener">dominatingtennis.com</a></li>
+      <li>Tennisresor — “Modern forehand biomechanics: From Nadal's lasso swing to Alcaraz's whip,” 2025-08-19 — <a href="https://www.tennisresor.net/en/blogs/tennisresor-guide/nadal-forehand-alcaraz-forehand" target="_blank" rel="noopener">tennisresor.net</a></li>
+      <li>Douglas Robson — “Airborne” (Yandell/Ellenbecker breakdown), 2014 — <a href="https://www.douglasrobson.com/new-blog/2015/4/26/airborne" target="_blank" rel="noopener">douglasrobson.com</a></li>
+      <li>TennisMajors — “Sinner v Alcaraz: The key battle,” 2024-06-06 — <a href="https://www.tennismajors.com/roland-garros-news/sinner-v-alcaraz-the-key-battle-who-gets-on-their-forehand-first-766311.html" target="_blank" rel="noopener">tennismajors.com</a></li>
+      <li>ACE Tennis Magazine — “Winning, Alcaraz style,” 2026-04-09 — <a href="https://acetennismag.com/grand-slam-history/" target="_blank" rel="noopener">acetennismag.com</a></li>
+      <li>Video nguồn — Tennis TV, Facebook — <a href="https://www.facebook.com/reel/1143704481917163" target="_blank" rel="noopener">facebook.com/reel/1143704481917163</a></li>
+    </ul>
+    <h3 style="margin-top:18px">Bài tập cho người chơi câu lạc bộ</h3>
+    <ul class="sources">
+      <li>Michael Mercier (USPTA Master Professional) — “The Modern Forehand Kinetic Chain” — <a href="https://michael-mercier-tennis.netlify.app/blog/modern-forehand-power-topspin" target="_blank" rel="noopener">michael-mercier-tennis.netlify.app</a></li>
+      <li>TorqAI — “How to Improve Your Tennis Forehand,” cập nhật tháng tám năm 2026 — <a href="https://torqai.org/tennis/guides/improve-forehand" target="_blank" rel="noopener">torqai.org</a></li>
+      <li>Tennisnerd — “Master Your Forehand: Coach Adri's Complete Guide,” 2025-06-14 — <a href="https://www.tennisnerd.net/tennisinstruction/master-your-forehand-coach-adris-complete-guide/48183" target="_blank" rel="noopener">tennisnerd.net</a></li>
+      <li>Feel Tennis — “The Modern Forehand Drop &amp; Wrist Lag Techniques Comparison” — <a href="https://www.feeltennis.net/forehand-wrist-lag/" target="_blank" rel="noopener">feeltennis.net</a></li>
+    </ul>
+  </section>
+</main>
+
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Điều hướng nghiên cứu">
+      <a href="index-vi.html">← Mục lục nghiên cứu</a>
+      <a href="index-vi.html">Tất cả nghiên cứu</a>
+      <a href="forehand-force-engines-vi.html">Động cơ lực cú thuận tay: Cánh tay không thuận… →</a>
+    </nav>
+
+    <footer class="tu-footer">
+      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Unified Library · Tennis Future Lab · <a href="index-vi.html">Mục lục nghiên cứu</a></div>
+    </footer>
+  </div>
+
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0">Tennis Knowledgebase · Nghiên cứu cú thuận tay — trang đồng hành với các trang Nghiên cứu bộ chân của Musetti và Alcaraz. Các nguồn được đọc ngày 28 tháng mười một năm 2026. Số liệu theo dõi là dữ liệu trận đấu ATP/TDI; chuẩn tham chiếu phòng thí nghiệm là dữ liệu đỉnh cao nói chung — không tồn tại phép đo cơ sinh học dành riêng cho Alcaraz trong các nguồn đã công bố tìm được; xem <a href="#unverified">Không thể xác minh</a>. Video: <a href="https://www.facebook.com/reel/1143704481917163" target="_blank" rel="noopener">Tennis TV trên Facebook</a>.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  /* ---- Forehand phases ---- */
+  var phases = [
+    { t:"1 · Cách cầm vợt — semi-western mạnh, bevel 4 (cách gọi gây tranh cãi)",
+      ev:"Phân tích bevel từ ảnh · Bình luận bất đồng", evc:"warn",
+      body:"<p><b>Điều các nguồn nói:</b> phân tích ảnh của TennisCraft (Andalucia 2021, Australian Open 2022) đặt cả khớp gốc ngón trỏ và đệm gót tay ở <b>bevel 4</b> — semi-western chuẩn/mạnh — và bác bỏ rõ ràng bevel 5. GripSnake đồng ý (điểm neo bevel 4, có thể dịch về phía western hoàn toàn trên sân đất nện). Pat Cash gọi nó là “khá gần với cách cầm Western” — ấn tượng của bình luận viên về cùng một vị trí mạnh, với một cách cầm khác (continental, chặn bóng) được dùng khi đỡ giao bóng trên sân cỏ.</p><p><b>Tại sao điều đó quan trọng:</b> bevel 4 hỗ trợ tiếp xúc cao, phía trước và chiều cao chạm bóng ≥6 cm trên hông mà tài liệu liên kết với các cách cầm semi-western/western (Reid 2013) — đồng thời vẫn cho phép tay thẳng vốn bất thường đối với họ cách cầm này.</p>",
+      cue:"Hãy biết các bevel của chính bạn trước khi bắt chước của bất kỳ ai. Nếu bạn chơi semi-western, các mốc của bạn là khớp ngón và đệm gót tay ở bevel 4 — kiểm tra chúng giữa các điểm, không phải giữa pha bóng." },
+    { t:"2 · Xoay thân & chuẩn bị — sớm, ngắn, hai tay",
+      ev:"Đồng thuận huấn luyện · Không đo góc", evc:"",
+      body:"<p><b>Điều các nguồn nói:</b> Mouratoglou (Tennis.com): “Anh bắt đầu động tác thuận tay rất sớm… Anh định vị cơ thể và bắt đầu đưa vợt ra sau từ lâu trước khi bóng chạm đất. Chuẩn bị của anh ngắn và đơn giản.” Konov: tay trái vẫn giữ trên cổ vợt “cho đến khi chạm hoặc thậm chí vượt qua đường vai phải của anh,” tạo thêm độ xoắn thân người trước khi thả. Truy vết của Dominating Tennis đồng ý: vai xoay sớm, vợt giơ lên, tay tự do duỗi ngang về phía bóng trước khi đầu vợt hạ xuống dưới hông.</p><p><b>Giới hạn trung thực:</b> không nguồn nào định lượng góc xoay thân hay thời điểm của Alcaraz theo độ hay mili giây. Tham chiếu đỉnh cao nói chung (Reid 2013): hông ~90°, vai ~110° từ đường cuối sân ở cuối động tác đưa vợt ra sau, độ tách 20–30°.</p>",
+      cue:"Xoay vai, đừng đưa vợt ra sau bằng tay đánh (Huấn luyện viên Adri). Giữ tay không đánh trên cổ vợt lâu hơn một nhịp so với cảm giác tự nhiên — độ xoắn là mục đích." },
+    { t:"3 · Đưa vợt ra sau & hạ vợt — dẫn bằng khuỷu tay, đầu vợt hướng xuống sân, sâu",
+      ev:"Phân tích huấn luyện · Tổng hợp thứ cấp", evc:"",
+      body:"<p><b>Điều các nguồn nói:</b> Konov: “Carlos dẫn động tác đưa vợt ra sau bằng khuỷu tay, điều này nghiêng vợt vào một vị trí độc đáo” — đầu vợt hướng xuống sân, nắp chuôi hướng về hàng rào sau. Tennisresor (trích playtennis.sg) đặt mặt vợt ở khoảng <b>45°</b> trong động tác đưa vợt ra sau, “giữa cổ điển và NextGen cực đoan,” và (trích Fault Tolerant Tennis) lưu ý vợt sau đó rơi “rất sâu — thấp hơn đáng kể so với, ví dụ, Djokovic,” một đường xuống-lên dài chỉ hiệu quả vì chuẩn bị bắt đầu sớm.</p><p><b>Chưa giải quyết:</b> việc hạ vợt là mặt lưới úp xuống (“pat the dog”) hay dựng cạnh chỉ được tuyên bố cho Alcaraz trong một chủ đề diễn đàn — không được xác định bởi bất kỳ phân tích uy tín nào.</p>",
+      cue:"Khuỷu tay dẫn, vợt theo sau. Bắt đầu đủ sớm để một lần hạ vợt đầy đủ, thư giãn không bao giờ khiến bạn muộn — độ sâu của lần hạ được mua bằng sự sớm của độ xoay." },
+    { t:"4 · Độ trễ — cú lật, và một cổ tay thả lỏng",
+      ev:"Đồng thuận huấn luyện · Dữ liệu cổ tay đỉnh cao nói chung", evc:"",
+      body:"<p><b>Điều các nguồn nói:</b> Konov xác định hai cơ chế roi: (1) cú lật vợt từ đầu hướng xuống sân vào độ trễ, và (2) duỗi khuỷu tay từ chuẩn bị gập đến tiếp xúc duỗi. Mouratoglou: “Trước khi tiếp xúc, bạn có thể thấy cổ tay của anh thả lỏng và hạ xuống, điều này giúp anh luồn xuống dưới bóng và tạo độ xoáy điên rồ.”</p><p><b>Tham chiếu đỉnh cao nói chung:</b> độ ngửa cổ tay đạt đỉnh ở <b>88.7°</b> khoảng <b>55 ms trước khi chạm bóng</b> (Landlinger 2010); Feel Tennis mô tả cổ tay ngửa ra sau ổn định là ~90° giữa cẳng tay và vợt — và nhấn mạnh nó phải được <i>để xảy ra</i> bằng sự thư giãn, không bao giờ ép. Không nguồn nào đo góc độ trễ của Alcaraz.</p>",
+      cue:"Độ trễ là một kết quả, không phải một động tác: cầm lỏng (~3/10), để bàn tay đi sau khi hông kéo nó về phía trước. Nếu bạn cố tình bẻ cổ tay, bạn đang làm ngược lại giai đoạn này." },
+    { t:"5 · Chuỗi động lực — đỉnh muộn, thứ tự nghiêm ngặt",
+      ev:"Bình duyệt · Đỉnh cao nói chung, không phải Alcaraz", evc:"obs",
+      body:"<p><b>Điều các nguồn nói về Alcaraz:</b> chỉ ngôn ngữ định tính — “xoay toàn thân quá mức, xoắn cơ thể tối đa” (Tennisresor, trích The Tennis Bros) và việc giữ tay trái lâu của Konov như một yếu tố tối đa hóa độ xoắn. Không tồn tại phép đo X-factor nào của Alcaraz.</p><p><b>Mẫu đỉnh cao đã đo (Landlinger 2010):</b> vận tốc tuyến tính đỉnh chạy hông → vai → khuỷu tay → cổ tay → đầu vợt, theo thứ tự đó. Độ tách hông–vai tối đa trung bình <b>−27.0°</b>. Độ xoay khung chậu đỉnh cao đạt đỉnh <b>75 ms</b> trước khi chạm bóng và thân người <b>57 ms</b> trước — <i>muộn hơn</i> các tay vợt trẻ hiệu suất cao (−93/−75 ms), yếu tố phân biệt đỉnh cao then chốt — trong khi xoay trong của vai đạt đỉnh <b>24 ms sau</b> khi chạm bóng. Khám phá các mắt xích trong phần Chuẩn tham chiếu bên dưới.</p>",
+      cue:"Trình tự thắng nỗ lực: hông trước, ngực thứ hai, tay cuối cùng. Nếu tay của bạn bắt đầu cú vung, chuỗi không bao giờ phát lực — bất kể bạn vung mạnh thế nào." },
+    { t:"6 · Tiếp xúc — tay thẳng, xa phía trước",
+      ev:"Đồng thuận huấn luyện · Theo dõi (một phần)", evc:"",
+      body:"<p><b>Điều các nguồn nói:</b> Mouratoglou: “Carlos Alcaraz duỗi tay phải từ lâu trước khi đánh và giữ nó duỗi thẳng cho đến cuối động tác… Trọng lượng càng xa điểm trung tâm, nó di chuyển càng nhanh.” Truy vết của Dominating Tennis: “Tiếp xúc đến với tay duỗi ra phía bên.” Tennisresor: tiếp xúc xa phía trước, thường trên đường lên — sớm hơn Nadal trẻ. Konov: khuỷu tay gập trong chuẩn bị, “gần như nếu không hoàn toàn duỗi thẳng” khi tiếp xúc.</p><p><b>Điểm căng thẳng cần nói rõ:</b> Reid (2013) báo cáo người chơi cầm western thường cho thấy ~100° độ gập khuỷu tay khi chạm bóng (eastern ~130°). Tay thẳng của Alcaraz trên cách cầm semi-western mạnh là một ngoại lệ so với mẫu điển hình của cách cầm của anh. Một ý kiến huấn luyện (Joel Myers) bổ sung rằng tay thẳng cố định điểm tiếp xúc và đòi hỏi căn thời điểm chính xác — ý kiến, không phải phép đo. Con số cứng duy nhất gần đó: chiều cao tiếp xúc trung bình trong pha bóng ở Madrid 2023 <b>1.08 m</b> so với 1.22 m của đối thủ (mọi cú đánh nền, ATP).</p>",
+      cue:"Tiếp xúc phía trước là phần có thể bắt chước — các huấn luyện viên đặt nó 6–12 in (Mercier) hoặc 12–18 in (TorqAI) phía trước hông dẫn. Tay hoàn toàn thẳng không phải là phần để bắt chước." },
+    { t:"7 · Kết thúc — gạt kính mặc định, lasso khi cần",
+      ev:"Phân tích huấn luyện · Tần suất không được đếm", evc:"",
+      body:"<p><b>Điều các nguồn nói:</b> Tennisresor (trích playtennis.sg): anh “thường kết thúc với vợt ở quanh hoặc ngay dưới chiều cao vai ở phía trái… một kết thúc 'gạt kính' cổ điển,” với lasso/buggy-whip được dùng theo tình huống — phòng thủ, muộn, xoáy cuộn nặng — “một trong nhiều công cụ… không phải tiêu chuẩn mọi lần.” Mẫu truy vết của Dominating Tennis kết thúc với “vợt quấn ngay quanh cổ khi anh rời mặt đất” — một cú đánh mẫu, không phải tuyên bố tần suất.</p><p><b>Ghi chú khoa học:</b> Reid (2013) gọi động tác kết thúc vung là “ít được nghiên cứu”; điểm cuối “3 × 90°” trong huấn luyện (vai/khuỷu tay/cổ tay) là lời của người hành nghề, không phải dữ liệu đã xác lập. Các đồ họa mạng xã hội xếp Alcaraz thuần túy dưới nhãn “THE LASSO” đơn giản hóa quá mức hồ sơ.</p>",
+      cue:"Hoàn thành cú vung trọn vẹn — giữa vai đối diện và lồng ngực (Mercier) — và để kết thúc thay đổi theo quả bóng. Một cú vung dừng ngắn là lỗi, không phải vị trí kết thúc 'sai'." },
+    { t:"8 · Cú thuận tay trên không — độ nâng như một sản phẩm phụ",
+      ev:"Quan sát định tính · Cơ chế nói chung", evc:"warn",
+      body:"<p><b>Điều các nguồn nói:</b> Alcaraz được quan sát rời mặt đất trong tư liệu truy vết (Dominating Tennis) và được mô tả là dùng “những cú đá chân mạnh mẽ (đôi khi nhảy khi đánh)” (Tennisresor). Không tồn tại số đếm, chiều cao nhảy hay tải trọng tiếp đất nào cho anh.</p><p><b>Cơ chế (Robson 2014, với Yandell và Ellenbecker, về Nadal/Murray):</b> rời mặt đất không phải một cú nhảy có chủ ý — “các lực xoay tích lũy ở phần dưới cơ thể của anh đưa anh lên không trung”; độ tách hông–vai tối ưu hóa lực thân người, và việc tiếp đất hỗ trợ thu hồi vị trí ngay lập tức. Đó cũng là cách diễn đạt có thể bảo vệ được cho thời gian trên không của Alcaraz.</p>",
+      cue:"Không bao giờ tập cú nhảy. Tập lực đẩy chân và độ xoay đủ mạnh để việc rời mặt đất thỉnh thoảng tự xảy ra — rồi tiếp đất cân bằng và thu hồi vị trí." }
+  ];
+  var detail = document.getElementById("cycleDetail");
+  var cycBtns = Array.prototype.slice.call(document.querySelectorAll(".cyc-btn[data-phase]"));
+  function showPhase(i){
+    var p = phases[i];
+    detail.innerHTML = "<span class=\"evtag " + p.evc + "\">" + p.ev + "</span><h3>" + p.t + "</h3>" + p.body + "<div class=\"cue\"><b>Hãy thử điều này:</b> " + p.cue + "</div>";
+    cycBtns.forEach(function(b, j){ b.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+  }
+  cycBtns.forEach(function(b, i){ b.addEventListener("click", function(){ showPhase(i); }); });
+  showPhase(0);
+
+  /* ---- Kinetic chain segments ---- */
+  var segs = [
+    { t:"Khung chậu (hông) — nơi chuỗi bắt đầu",
+      ev:"Landlinger và cộng sự 2010 · Nhóm đỉnh cao", evc:"obs",
+      body:"<p><b>Vận tốc xoay đỉnh: 540.5 ± 40.5 °/s</b> (chéo sân 547, dọc biên 534). Vận tốc tuyến tính đỉnh của nó đến đầu tiên trong thứ tự từ gần đến xa — mọi thứ phía sau được xây trên nó.</p><p><b>Thời điểm:</b> vận tốc xoay đỉnh đến <b>75 ms trước khi chạm bóng</b> ở giới đỉnh cao — muộn hơn các tay vợt trẻ hiệu suất cao (93 ms), một trong những dấu ấn đỉnh cao rõ nhất trong nghiên cứu. Ở cuối động tác đưa vợt ra sau, hông ở ~90° từ đường cuối sân (Reid 2013).</p>",
+      cue:"Hông là xi-lanh đầu tiên của động cơ. Trong cú đánh của Alcaraz, việc giữ tay trái lâu tồn tại để lên dây cót cho mắt xích này trước khi nó phát lực." },
+    { t:"Thân người — bộ khuếch đại lớn nhất bạn có thể tập",
+      ev:"Landlinger và cộng sự 2010 · Nhóm đỉnh cao", evc:"obs",
+      body:"<p><b>Vận tốc xoay đỉnh: 745.0 ± 82.1 °/s.</b> Thân người chuyển độ xoay hông thành tốc độ vai; độ tách của nó khỏi hông (tối đa <b>−27.0 ± 8.9°</b>, vai xoay xa hơn) là X-factor của cú thuận tay.</p><p><b>Thời điểm:</b> đạt đỉnh <b>57 ms trước khi chạm bóng</b> ở giới đỉnh cao (trẻ: 75 ms). Vai đạt ~110° từ đường cuối sân ở cuối động tác đưa vợt ra sau (Reid 2013), so với khoảng độ tách chuẩn bị 20–30°.</p>",
+      cue:"Độ xoắn là năng lượng dự trữ: vai xoay xa hơn hông, rồi thả theo thứ tự. 'Xoắn cơ thể tối đa' của Alcaraz (Tennisresor) là mắt xích này, được mô tả định tính." },
+    { t:"Xoay trong của vai — khớp nhanh nhất, đạt đỉnh sau khi tiếp xúc",
+      ev:"Landlinger và cộng sự 2010 · Phụ thuộc mô hình", evc:"warn",
+      body:"<p><b>Vận tốc đỉnh: 793.7 ± 83.0 °/s</b> — độ xoay nhanh nhất trong chuỗi. Trong tổng hợp của Reid (2013) về đóng góp của các mắt xích khi chạm bóng, xoay trong cánh tay trên cung cấp ~<b>35%</b> tốc độ vợt, phần đơn lẻ lớn nhất (gập ngang ~25%, bàn tay ~25%, tốc độ vai về phía trước ~10%).</p><p><b>Thời điểm:</b> đỉnh của nó đến <b>24 ms sau khi chạm bóng</b> — tay vẫn đang tăng tốc xuyên qua cú đánh, đó là lý do 'đánh xuyên qua bóng' hơn là một khẩu hiệu. Các tác giả của nghiên cứu lưu ý giá trị này phụ thuộc vào mô hình.</p>",
+      cue:"Bạn không vung tay vào bóng; thân người đang xoay đưa tay đến, và xoay trong thu hoạch nó xuyên qua tiếp xúc." },
+    { t:"Duỗi khuỷu tay — chiếc roi thứ hai của Alcaraz",
+      ev:"Landlinger và cộng sự 2010 · Nhóm đỉnh cao", evc:"obs",
+      body:"<p><b>Vận tốc duỗi đỉnh: 277.5 ± 95.9 °/s</b> trong nhóm đỉnh cao (nghiên cứu không báo cáo giá trị thời điểm đỉnh cho mắt xích này trong tài liệu đã đọc).</p><p><b>Liên hệ Alcaraz:</b> Konov nêu duỗi khuỷu tay là một trong hai cơ chế roi của anh — gập trong chuẩn bị, duỗi về phía tiếp xúc. Nó duỗi bao xa phụ thuộc vào cách cầm vợt trong tài liệu: ~130° góc khuỷu tay khi chạm bóng đối với cách cầm eastern, ~100° đối với western (Reid 2013). Alcaraz, gần như hoàn toàn duỗi thẳng trên cách cầm bevel-4, nằm ngoài mẫu đó.</p>",
+      cue:"Đối với hầu hết người chơi câu lạc bộ, khuỷu tay giữ độ gập mềm — đó là vùng đánh dài hơn, dễ tha thứ hơn. Độ duỗi nên đến từ chuỗi, không phải từ việc khóa tay sớm." },
+    { t:"Cổ tay — bể chứa độ trễ",
+      ev:"Landlinger 2010 · Feel Tennis", evc:"obs",
+      body:"<p><b>Độ ngửa đỉnh: 88.7 ± 10.2°</b>, đạt được khoảng <b>55 ms trước khi chạm bóng</b> — khuôn mặt đo được của 'độ trễ.' Bàn tay sau đó đóng góp ~25% tốc độ vợt khi chạm bóng qua gập lòng bàn tay/trụ (Reid 2013).</p><p><b>Diễn giải huấn luyện (Feel Tennis):</b> cổ tay ngửa ra sau ổn định ở ~90° giữa cẳng tay và vợt. Nó phải được <i>để xảy ra</i> — cổ tay rơi ra sau vì tay tăng tốc trong khi cổ tay vẫn thư giãn. Lực cầm chỉ tăng trong ~50 ms cuối trước khi chạm bóng (Reid 2013).</p>",
+      cue:"Nắp chuôi hướng về bóng, cầm ở ~3/10, và để cổ tay đi sau. Chữ 'L' 90° là một bức ảnh của sự thư giãn dưới gia tốc, không phải một vị trí để giữ." },
+    { t:"Đầu vợt — đầu ra mà mọi thứ nuôi dưỡng",
+      ev:"Landlinger 2010 · Reid 2013", evc:"obs",
+      body:"<p><b>Tốc độ đỉnh: 33.1 ± 2.4 m/s theo chiều ngang</b> (chéo sân 34.4, dọc biên 31.7) và <b>18.7 ± 2.6 m/s theo chiều dọc</b> trong nhóm đỉnh cao — so với 21–24 m/s theo chiều ngang đối với người chơi câu lạc bộ. Toàn bộ cú vung về phía trước mất ~<b>0.32 s</b>.</p><p><b>Đường đi khi chạm bóng (Reid 2013):</b> ~20° trên đường ngang đối với cú đánh phẳng, ~40° đối với xoáy cuộn, ~70° đối với lốp xoáy cuộn. Tốc độ đầu vợt của chính Alcaraz chưa bao giờ được công bố — đầu ra <i>bóng</i> của anh (78 mph, trung bình 3,208 rpm) là bằng chứng theo dõi thay thế.</p>",
+      cue:"Tốc độ vợt là một đầu ra, không phải một đầu vào. Hãy theo đuổi trình tự và điểm tiếp xúc; tốc độ xuất hiện trong quả bóng, theo cách TDI đo nó cho Alcaraz." }
+  ];
+  var segDetail = document.getElementById("segDetail");
+  var segBtns = Array.prototype.slice.call(document.querySelectorAll(".seg-btn"));
+  function showSeg(i){
+    var s = segs[i];
+    segDetail.innerHTML = "<span class=\"evtag " + s.evc + "\">" + s.ev + "</span><h3>" + s.t + "</h3>" + s.body + "<div class=\"cue\"><b>Ý nghĩa:</b> " + s.cue + "</div>";
+    segBtns.forEach(function(b, j){ b.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+  }
+  segBtns.forEach(function(b, i){ b.addEventListener("click", function(){ showSeg(i); }); });
+  showSeg(0);
+
+  /* ---- Drills ---- */
+  var drills = [
+    { h:"Xoay thân & chuẩn bị sớm — để độ xoay làm việc",
+      items:[
+        "<b>Gợi ý (Huấn luyện viên Adri, huấn luyện viên ATP, qua Tennisnerd):</b> “Đừng đưa vợt ra sau bằng tay đánh. Hãy để xoay thân làm việc.” Bước nhảy tách chân khi đối thủ chạm bóng, xoay vai giữ vợt trong tầm nhìn, duỗi tay không đánh ngang để tạo khoảng cách và thăng bằng.",
+        "<b>Vung vợt không bóng với xoay thân (TorqAI):</b> xoay vai không thuận về phía lưới ngay khi bạn 'thấy' bóng đến; vợt theo độ xoay cơ thể. <b>3 hiệp × 20 lần</b>, không bóng. Đây là thói quen của Alcaraz đáng bắt chước trước tiên — sớm và ngắn thắng lớn và muộn.",
+        "<b>Tạm dừng và phát lực (Mercier, USPTA Master Professional):</b> bóng tạ 2–4 lb, tư thế bán mở; xoắn hông và vai, <b>tạm dừng 2 s</b>, đẩy khỏi chân sau và xoay hông để thả — cảm nhận đôi chân và cơ lõi, không phải tay, tạo ra tốc độ. Mang cảm giác đó thẳng ra sân."
+      ],
+      err:"<b>Lỗi thường gặp:</b> đưa vợt ra sau chỉ bằng tay — vợt trôi ra sau trong khi vai vẫn vuông góc. Nếu ngực của bạn vẫn hướng về lưới khi vợt đã ở phía sau, không có độ xoắn để thả và tay phải tự tạo mọi sức mạnh." },
+    { h:"Độ trễ — hãy để nó xảy ra, không bao giờ ép",
+      items:[
+        "<b>Rãnh vợt (Mercier):</b> để vợt hạ xuống dưới bóng vào 'rãnh,' nắp chuôi chỉ về bóng, lực cầm <b>~3/10</b>. “Không bao giờ ép độ trễ cổ tay bằng tay — độ trễ là kết quả của việc kéo bàn tay về phía trước bằng hông/thân người trong khi giữ cổ tay thư giãn; ép nó phá hỏng nhịp và gây nguy cơ viêm gân cổ tay.”",
+        "<b>Góc 90° ổn định (Feel Tennis):</b> cổ tay ngửa ra sau ở ~90° giữa cẳng tay và vợt. Học nó bằng cách thư giãn khi cú vung về phía trước bắt đầu — một huấn luyện viên giữ cẳng tay của bạn, đưa tay ra sau, rồi nhanh về phía trước, để cổ tay tự rơi ra sau.",
+        "<b>Chọn cách hạ vợt của bạn (Feel Tennis):</b> đối với người chơi phong trào họ khuyến nghị <b>hạ vợt dựng cạnh</b> — cổ tay ổn định ~<b>0.13 s</b> trước khi tiếp xúc (ví dụ Halep) so với ~0.08 s đối với hạ vợt úp mặt (Federer): ít sức mạnh hơn một chút, biên độ an toàn hơn. 'Pat the dog' của Huấn luyện viên Adri (mặt lưới úp xuống) cũng tạo độ trễ nhưng 'không bắt buộc — một động tác đưa vợt ra sau kiểu gạt kính gọn gàng cũng hiệu quả.' Các nguồn bất đồng về cách hạ vợt; cả hai đều đồng ý độ trễ phải thụ động."
+      ],
+      err:"<b>Lỗi thường gặp:</b> cố tình bẻ cổ tay ra sau ở đầu cú vung về phía trước. Đó là căng thẳng, không phải độ trễ — nó làm chậm vợt và tải lên gân cổ tay. Nếu nó không xảy ra khi bạn thư giãn và xoay, vấn đề là trình tự, không phải nỗ lực cổ tay." },
+    { h:"Tiếp xúc phía trước — nguyên lý đã xác định, số inch thì chưa",
+      items:[
+        "<b>Hãy biết sự bất đồng:</b> Mercier nhắm <b>6–12 inches</b> phía trước hông dẫn; TorqAI nhắm <b>12–18 inches</b>, ở chiều cao eo. Trình bày bất kỳ con số nào như tiêu chuẩn 'duy nhất' là bạn đang nói quá — thay vào đó hãy dùng bài kiểm tra cảm giác của TorqAI: khuỷu tay ghim vào bên hông = quá gần; hoàn toàn duỗi thẳng và với = quá xa. Gập đôi hoặc gần thẳng đều chấp nhận được nếu tiếp xúc ở phía trước.",
+        "<b>Cú thuận tay tự thả bóng × 50 (TorqAI):</b> tự thả, chỉ một trọng tâm — tiếp xúc phía trước, ở chiều cao eo. Khắc sâu vị trí chạm bóng trước khi thêm bất cứ điều gì khác.",
+        "<b>Mục tiêu chéo sân (TorqAI):</b> nón hoặc khăn ở góc chéo sân sâu; đếm số bóng rơi trong vòng 3 ft của nó từ các lần cấp bóng pha bóng.",
+        "<b>Bài tập ba bóng (Huấn luyện viên Adri):</b> cấp bóng trung tâm / rộng vừa / rất rộng — bước nhảy tách chân, đánh, thu hồi vị trí mỗi lần, thêm tư thế mở hoặc bán mở ở quả bóng rộng nhất. Tiếp xúc vẫn ở phía trước ngay cả khi bạn bị kéo giãn."
+      ],
+      err:"<b>Lỗi thường gặp:</b> bắt chước tay hoàn toàn duỗi của Alcaraz để 'đưa tiếp xúc ra phía trước.' Tay thẳng của anh cố định điểm tiếp xúc và đòi hỏi căn thời điểm chính xác (và phá vỡ mẫu điển hình của chính cách cầm vợt của anh). Phía trước với độ gập mềm thắng bị kẹt hoặc với quá mức với tay khóa cứng." },
+    { h:"Kết thúc gạt kính — hoàn thành vòng tròn",
+      items:[
+        "<b>Vuốt và sấp cẳng tay (Mercier):</b> vuốt từ 6 đến 12 giờ xuyên qua tiếp xúc, để cẳng tay sấp tự nhiên ngang cơ thể, và kết thúc <b>giữa vai đối diện và lồng ngực</b> — đừng đẩy vợt cứng nhắc qua vai.",
+        "<b>Kết thúc qua vai không thuận (TorqAI):</b> điểm kiểm tra tiêu chuẩn. Một cú vung dừng ngắn báo hiệu căng thẳng và giảm tốc — hai điều giết chết cả tốc độ lẫn độ xoáy.",
+        "<b>Vòng tròn khổng lồ (Huấn luyện viên Adri):</b> “Nếu bạn dừng nửa chừng, quả bóng sẽ dừng nửa chừng.” Kết thúc chính xác — qua vai so với sau đầu — ít quan trọng hơn tính trọn vẹn và trôi chảy. Điều đó khớp với bằng chứng Alcaraz: gạt kính làm mặc định, lasso khi quả bóng đòi hỏi.",
+        "<b>Cấu trúc luyện tập (Reid 2013, bình duyệt):</b> luyện tập theo khối phù hợp với người chơi kém kỹ năng hơn trong ngắn hạn; luyện tập biến thiên/ngẫu nhiên có lợi cho người chơi nâng cao. Điều phải lặp lại là <i>vị trí chạm bóng</i>, không phải một đường vung giống hệt. Đối với 3.0–5.0: khắc sâu tiếp xúc bằng các lần tự thả bóng và cấp bóng theo khối trước, rồi thêm chiều cao, hướng và di chuyển."
+      ],
+      err:"<b>Lỗi thường gặp:</b> dùng sức cẳng tay đưa vợt lên và qua để giả lập gạt kính. Độ sấp nên là kết thúc tự nhiên của chuỗi — nếu vai và thân người đã xoay, vợt tự quấn." }
+  ];
+  var panel = document.getElementById("drillPanel");
+  var drillBtns = Array.prototype.slice.call(document.querySelectorAll(".drill-btn"));
+  function showDrill(i){
+    var d = drills[i];
+    panel.innerHTML = "<h3>" + d.h + "</h3><ul>" + d.items.map(function(x){ return "<li>" + x + "</li>"; }).join("") + "</ul><div class=\"err\">" + d.err + "</div>";
+    drillBtns.forEach(function(b, j){ b.setAttribute("aria-selected", j === i ? "true" : "false"); });
+  }
+  drillBtns.forEach(function(b, i){ b.addEventListener("click", function(){ showDrill(i); }); });
+  showDrill(0);
+})();
+</script>
+</body>
+</html>
