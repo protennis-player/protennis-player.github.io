@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<link rel="stylesheet" href="../styles.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Alcaraz Pattern Play Research: Neutral to Offensive to Winner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,650;0,6..72,800;1,6..72,500&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f7f4;
+        --surface: #ffffff;
+        --surface-2: #ecefe9;
+        --ink: #17211b;
+        --ink-soft: #3d4a41;
+        --ink-faint: #5d6b61;
+        --line: #d3d9d0;
+        --accent: #14663f;
+        --accent-ink: #0d4a2d;
+        --accent-soft: #e2efe4;
+        --amber: #8a5a05;
+        --amber-bg: #faf0da;
+        --red: #9c2b1d;
+        --red-bg: #f9e7e2;
+        --chart-a: #14663f;
+        --chart-b: #c08a1e;
+        --chart-grid: #d3d9d0;
+        --video-bg: #101613;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0e130f;
+          --surface: #171d18;
+          --surface-2: #1f2721;
+          --ink: #e9ede7;
+          --ink-soft: #c3ccc2;
+          --ink-faint: #9aa79b;
+          --line: #333e35;
+          --accent: #63cf96;
+          --accent-ink: #8fe0b2;
+          --accent-soft: #1d2f24;
+          --amber: #e9bd63;
+          --amber-bg: #2e2716;
+          --red: #f0947f;
+          --red-bg: #33201b;
+          --chart-a: #63cf96;
+          --chart-b: #e9bd63;
+          --chart-grid: #333e35;
+          --video-bg: #000000;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.62;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px 72px; }
+      h1, h2, h3 { font-family: "Newsreader", Georgia, serif; line-height: 1.15; color: var(--ink); }
+      h1 { font-size: clamp(2rem, 6vw, 3.1rem); font-weight: 800; margin: 0 0 14px; letter-spacing: -0.01em; }
+      h2 { font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 650; margin: 0 0 10px; }
+      h3 { font-size: 1.22rem; font-weight: 650; margin: 0 0 6px; }
+      p { margin: 0 0 14px; }
+      a { color: var(--accent-ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+      a:hover { text-decoration-thickness: 2px; }
+      .kicker {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em;
+        text-transform: uppercase; color: var(--accent-ink); margin: 0 0 10px;
+      }
+      .lede { font-size: 1.13rem; color: var(--ink-soft); max-width: 68ch; }
+      header.hero { padding: 40px 0 8px; }
+      .src-tag {
+        display: inline-block; font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em;
+        padding: 2px 8px; border-radius: 999px; vertical-align: 2px;
+        background: var(--accent-soft); color: var(--accent-ink); white-space: nowrap;
+      }
+      .src-tag.unofficial { background: var(--amber-bg); color: var(--amber); }
+      .src-tag.general { background: var(--surface-2); color: var(--ink-soft); }
+      .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 26px 0 6px; }
+      .stat {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 14px 14px 12px; min-width: 0; overflow-wrap: break-word;
+      }
+      .stat b {
+        display: block; font-family: "Newsreader", Georgia, serif;
+        font-size: 1.9rem; font-weight: 800; line-height: 1; color: var(--accent-ink); margin-bottom: 6px;
+      }
+      .stat span { display: block; font-size: 0.82rem; line-height: 1.4; color: var(--ink-soft); }
+      section { margin-top: 52px; }
+      .section-head { border-top: 3px solid var(--accent); padding-top: 18px; margin-bottom: 16px; }
+      .section-head p { color: var(--ink-soft); max-width: 70ch; margin: 0; }
+      /* Videos */
+      .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      figure.video { margin: 0; background: var(--video-bg); border-radius: 12px; overflow: hidden; }
+      figure.video video { display: block; width: 100%; aspect-ratio: 9 / 14; max-height: 560px; object-fit: contain; background: var(--video-bg); }
+      figure.video figcaption { padding: 10px 14px 12px; color: #e9ede7; font-size: 0.88rem; line-height: 1.45; }
+      figure.video figcaption b { color: #ffffff; }
+      .limits {
+        margin-top: 16px; background: var(--amber-bg); border: 1px solid var(--line);
+        border-radius: 10px; padding: 14px 18px; font-size: 0.95rem; color: var(--ink);
+      }
+      .limits b { color: var(--amber); }
+      .limits p { margin: 0 0 8px; }
+      .limits p:last-child { margin-bottom: 0; }
+      .sheet { margin-top: 16px; }
+      .sheet img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); display: block; }
+      .sheet figcaption { font-size: 0.85rem; color: var(--ink-faint); margin-top: 8px; }
+      /* Takeaways */
+      ol.takeaways { margin: 0; padding: 0; list-style: none; counter-reset: tk; }
+      ol.takeaways li {
+        counter-increment: tk; position: relative; padding: 14px 0 14px 52px;
+        border-bottom: 1px solid var(--line);
+      }
+      ol.takeaways li:last-child { border-bottom: none; }
+      ol.takeaways li::before {
+        content: counter(tk); position: absolute; left: 0; top: 12px;
+        width: 36px; height: 36px; border-radius: 50%;
+        background: var(--accent); color: #ffffff;
+        font-family: "Newsreader", Georgia, serif; font-weight: 800; font-size: 1.05rem;
+        display: flex; align-items: center; justify-content: center;
+      }
+      @media (prefers-color-scheme: dark) { ol.takeaways li::before { color: #0e130f; } }
+      ol.takeaways b.lead { color: var(--ink); }
+      /* Tabs */
+      .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 0; }
+      .tabs button {
+        font: inherit; font-weight: 700; font-size: 1rem; cursor: pointer;
+        min-height: 44px; padding: 10px 20px; border-radius: 10px 10px 0 0;
+        border: 1px solid var(--line); border-bottom: none;
+        background: var(--surface-2); color: var(--ink-soft);
+      }
+      .tabs button[aria-selected="true"] { background: var(--surface); color: var(--accent-ink); box-shadow: inset 0 3px 0 var(--accent); }
+      .tabs button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .panel {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 0 12px 12px 12px;
+        padding: 24px 22px 10px;
+      }
+      .panel[hidden] { display: none; }
+      .panel h3 { margin-top: 22px; }
+      .panel h3:first-child { margin-top: 0; }
+      .phase-flow {
+        display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+        font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.82rem; font-weight: 600;
+        color: var(--ink-soft); margin-bottom: 18px;
+      }
+      .phase-flow .on { background: var(--accent); color: #ffffff; padding: 4px 12px; border-radius: 999px; }
+      @media (prefers-color-scheme: dark) { .phase-flow .on { color: #0e130f; } }
+      .phase-flow .off { background: var(--surface-2); padding: 4px 12px; border-radius: 999px; }
+      ul.tight { margin: 0 0 14px; padding-left: 20px; }
+      ul.tight li { margin-bottom: 8px; }
+      .callout {
+        background: var(--accent-soft); border-radius: 10px; padding: 14px 18px; margin: 0 0 16px;
+      }
+      .callout p { margin: 0; }
+      .warn {
+        background: var(--red-bg); border-radius: 10px; padding: 14px 18px; margin: 0 0 16px;
+      }
+      .warn p { margin: 0; }
+      .warn b { color: var(--red); }
+      /* Charts */
+      figure.chart { margin: 18px 0 20px; background: var(--surface-2); border-radius: 12px; padding: 18px 18px 12px; }
+      figure.chart figcaption { font-size: 0.88rem; color: var(--ink-soft); margin-top: 10px; }
+      figure.chart figcaption b { color: var(--ink); }
+      .chart-title { font-weight: 700; font-size: 0.98rem; margin: 0 0 12px; color: var(--ink); }
+      svg text { font-family: "Archivo", system-ui, sans-serif; }
+      .bar-a { fill: var(--chart-a); }
+      .bar-b { fill: var(--chart-b); }
+      .bar-track { fill: var(--bg); }
+      .svg-label { fill: var(--ink); font-size: 13px; font-weight: 600; }
+      .svg-val { fill: var(--ink); font-size: 13px; font-weight: 700; }
+      .svg-sub { fill: var(--ink-faint); font-size: 12px; }
+      .svg-axis { stroke: var(--chart-grid); stroke-width: 1; }
+      .chart-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      @media (max-width: 640px) { .chart-pair { grid-template-columns: 1fr; } }
+      /* Tables */
+      .table-scroll { overflow-x: auto; margin: 0 0 18px; }
+      table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 0.94rem; }
+      th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      th { font-weight: 700; color: var(--ink); background: var(--surface-2); }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      caption { text-align: left; font-weight: 700; padding-bottom: 8px; color: var(--ink); }
+      /* Cards for studies / drills */
+      .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+      .card h3 { font-size: 1.08rem; }
+      .card p { font-size: 0.95rem; color: var(--ink-soft); margin: 0; }
+      .card p b { color: var(--ink); }
+      .label {
+        display: inline-block; font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 0.7rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+        padding: 3px 9px; border-radius: 999px; margin-bottom: 10px;
+      }
+      .label.measured { background: var(--accent-soft); color: var(--accent-ink); }
+      .label.heuristic { background: var(--amber-bg); color: var(--amber); }
+      .label.danger { background: var(--red-bg); color: var(--red); }
+      .drill-num {
+        font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.78rem;
+        color: var(--ink-faint); font-weight: 600;
+      }
+      ul.dont { margin: 0; padding: 0; list-style: none; }
+      ul.dont li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+      ul.dont li:last-child { border-bottom: none; }
+      ul.verify { margin: 0; padding-left: 20px; }
+      ul.verify li { margin-bottom: 9px; }
+      .sources { font-size: 0.92rem; }
+      .sources h3 { margin-top: 24px; font-size: 1.05rem; }
+      .sources ul { margin: 0 0 8px; padding-left: 20px; }
+      .sources li { margin-bottom: 7px; overflow-wrap: anywhere; }
+      footer { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 18px; font-size: 0.88rem; color: var(--ink-faint); }
+      @media (max-width: 640px) {
+        body { font-size: 16px; }
+        .stat-row { grid-template-columns: 1fr 1fr; }
+        .video-grid { grid-template-columns: 1fr; }
+        figure.video video { max-height: 480px; }
+        .cards { grid-template-columns: 1fr; }
+        .panel { padding: 20px 16px 6px; border-radius: 0 0 12px 12px; }
+        .tabs button { flex: 1 1 30%; padding: 10px 8px; font-size: 0.95rem; }
+        .src-tag { white-space: normal; }
+        table { min-width: 0; font-size: 0.88rem; }
+        th, td { padding: 8px 8px; }
+      }
+    </style>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="canonical" href="https://protennis-player.github.io/research/alcaraz-pattern-play-research.html">
+</head>
+  <body>
+<header class="site-top">
+  <a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a>
+  <nav class="site-nav" aria-label="Sections">
+    <a href="../index.html">Tennis Research</a>
+    <a href="index.html" class="active">Research Index</a>
+    <a href="../index.html#stroke-guides">Stroke Guides</a>
+    <a href="taichi-volley.html">Taichi Volley</a>
+    <a href="manus-artifacts.html">Archive</a>
+  </nav>
+  <div class="site-right">Tennis Unified Library</div>
+</header>
+<div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Alcaraz Pattern Play Research: Neutral to Offensive to Winner</div>
+
+    <div class="wrap">
+      <header class="hero">
+        <p class="kicker">Deep Research · Tactics &amp; Point Construction</p>
+        <h1>Alcaraz Pattern Play: Neutral to Offensive to Winner</h1>
+        <p class="lede">How Carlos Alcaraz builds a point in stages — holding the neutral rally with the backhand, flipping to offence with the forehand and the return, and finishing with the drop shot and the net. Every figure below is labelled by source: <span class="src-tag">ATP / Infosys</span> primary tracking, <span class="src-tag unofficial">Tennis Abstract MCP</span> crowdsourced charting (unofficial), or <span class="src-tag general">Peer-reviewed</span> general elite benchmarks that were <em>not</em> measured on Alcaraz.</p>
+      </header>
+
+      <section id="video">
+        <div class="section-head">
+          <h2>Watch first: the Turin reel</h2>
+          <p>Alcaraz vs Frances Tiafoe, Nitto ATP Finals, Torino (indoor hard). The footage shows the pattern sequence this page documents: heavy crosscourt forehands from behind the baseline, stepping in when the reply shortens, a down-the-line change, approaches behind forcing shots, and volley / drop-shot finishes — with Tiafoe repeatedly pushed wide and deep on the backhand side.</p>
+        </div>
+        <div class="video-grid">
+          <figure class="video">
+            <video controls preload="metadata" playsinline src="../media/alcaraz-pattern-play-research/pattern_reel.mp4"></video>
+            <figcaption><b>Full speed (46 s).</b> Broadcast highlights of Alcaraz vs Tiafoe, Turin.</figcaption>
+          </figure>
+          <figure class="video">
+            <video controls preload="metadata" playsinline src="../media/alcaraz-pattern-play-research/pattern_slowmotion_0.5x.mp4"></video>
+            <figcaption><b>0.5× slow motion.</b> Watch the recovery to centre after each shot and the step-in on short replies.</figcaption>
+          </figure>
+        </div>
+        <div class="limits">
+          <p><b>Provenance.</b> This is a repost by the Facebook page Baseline Highlights of Tennis TV / ATP broadcast footage (user-supplied link, posted 2026-11-16) — not an official ATP upload. The on-screen scoreboard in one frame reads Alcaraz 4–1, 40–15.</p>
+          <p><b>Limits.</b> It is an edited highlight compilation across multiple points. Exact shot-by-shot sequences, rally lengths and pattern frequencies <b>cannot</b> be counted reliably from this reel, and no shot speeds or spin values are shown. Treat it as a visual anchor only — every pattern claim and number on this page comes from the sourced research below, not from the video.</p>
+        </div>
+        <figure class="sheet">
+          <img src="../media/alcaraz-pattern-play-research/contact_sheet.jpg" alt="Contact sheet of frames from the Alcaraz vs Tiafoe Turin highlights reel, showing rally positions, net approaches and finishes" width="720" height="960" loading="lazy" />
+          <figcaption>Contact sheet — frames sampled at 2 fps from the reel. Useful for reading court position (how deep Tiafoe is pushed, how Alcaraz recovers to centre), not for counting patterns.</figcaption>
+        </figure>
+      </section>
+
+      <section id="takeaways">
+        <div class="section-head">
+          <h2>Executive takeaways</h2>
+        </div>
+        <ol class="takeaways">
+          <li><b class="lead">He wins short first, then long.</b> At Queen's 2023, 75% of his points ended in 0–4 shots and that window produced his largest point differential (+27). Yet charting over the last 52 weeks shows his win rate <em>rising</em> as rallies lengthen — 51.3% at 1–3 shots up to 59.6% at 10+ shots. He is not a pure first-strike player; he survives the first strike and then outlasts. <span class="src-tag">ATP / Infosys</span> <span class="src-tag unofficial">Tennis Abstract MCP</span></li>
+          <li><b class="lead">The forehand is the pattern engine; the backhand is the pattern holder.</b> Alcaraz hits 57–58% forehands in ATP single-match samples, runs around the backhand in the ad court (22 times in one final; 38% of his forehands in another), and uses heavy crosscourt forehands to push opponents deep before changing the picture with a drop shot, a down-the-line change, or a net approach. <span class="src-tag">ATP Brain Game</span> <span class="src-tag">Golden Set</span></li>
+          <li><b class="lead">The drop shot is a system, not a trick.</b> Tour average: 0.85 rally-ending forehand drop shots per match at 51.5% won. Alcaraz: 2.83 per match at 67.7% won (3.81 on clay). It works because it follows 134 km/h rally balls — well above his 113–115 km/h average — with identical preparation. Copy the <em>setup</em>, not just the shot. <span class="src-tag">Golden Set / ATP</span></li>
+          <li><b class="lead">Serve and return are pattern starters with opposite geometries.</b> On second serve Alcaraz goes high and wide to the backhand (Deuce T 59%, Ad wide 49% across 80+ matches) while Sinner jams the body. On return, Alcaraz leads the Top 10 at winning points with <em>both</em> deep (61.8%) and short (58.8%) second-serve returns — what matters is the heavy spin that jumps after the bounce, not only where the ball lands. <span class="src-tag">ATP / Infosys</span></li>
+          <li><b class="lead">He needs to be the aggressor; Sinner does not.</b> Across 181 charted matches since 2023, Alcaraz wins 93% when his rally and return aggression are both above tour average, but only 65% when both are below. Sinner's gap is only 7 percentage points. That is the single clearest measured Alcaraz-vs-Sinner tactical difference. <span class="src-tag unofficial">MCP secondary analysis</span></li>
+          <li><b class="lead">For club players, the transferable lesson is sequencing, not shot-making:</b> serve to a spot → expect the forehand → hit the big crosscourt target first → change direction only on a short, inside, balanced ball → approach or drop only after the opponent is pinned deep. The peer-reviewed literature supports first-four-shots and court-position dominance; it does <em>not</em> validate copying running winners or defensive drop shots. <span class="src-tag general">Peer-reviewed</span></li>
+        </ol>
+        <div class="stat-row">
+          <div class="stat"><b>75%</b><span>of Alcaraz's points at Queen's 2023 ended in 0–4 shots — where his biggest differential came from (+27) <span class="src-tag">ATP / Infosys</span></span></div>
+          <div class="stat"><b>2.83</b><span>rally-ending forehand drop shots per match at 67.7% won — tour average is 0.85 at 51.5% <span class="src-tag">Golden Set / ATP</span></span></div>
+          <div class="stat"><b>61.8%</b><span>of points won with deep second-serve returns — No. 1 among the 2023 Top 10 returners <span class="src-tag">ATP Return Tracker</span></span></div>
+          <div class="stat"><b>93%</b><span>match win rate when his aggression is above tour average — only 65% when it is below <span class="src-tag unofficial">MCP analysis</span></span></div>
+        </div>
+      </section>
+
+      <section id="phases">
+        <div class="section-head">
+          <h2>The three phases of an Alcaraz point</h2>
+          <p>Point construction is a sequence: hold the neutral rally, flip the rally to offence, then finish. Switch phases below — each one lists only what tracking and charting actually document, with the gaps flagged where no verified number exists.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Point construction phases">
+          <button role="tab" id="tab-neutral" aria-controls="panel-neutral" aria-selected="true">1 · Neutral</button>
+          <button role="tab" id="tab-offensive" aria-controls="panel-offensive" aria-selected="false" tabindex="-1">2 · Offensive</button>
+          <button role="tab" id="tab-winner" aria-controls="panel-winner" aria-selected="false" tabindex="-1">3 · Winner</button>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-neutral" aria-labelledby="tab-neutral">
+          <div class="phase-flow"><span class="on">NEUTRAL</span> → <span class="off">OFFENSIVE</span> → <span class="off">WINNER</span></div>
+          <h3>The rally structure: short points dominate, long points favour him</h3>
+          <p>At Queen's 2023 (grass, 696 points across his title run), three quarters of Alcaraz's points were over within four shots — serve, return, Serve+1, Return+1, what ATP calls "two-touch" tennis. His point differential was largest exactly there. <span class="src-tag">ATP / Infosys, Queen's 2023</span></p>
+          <figure class="chart">
+            <p class="chart-title">Rally-length distribution — Alcaraz, Queen's 2023 (696 points)</p>
+            <svg viewBox="0 0 640 182" role="img" aria-label="Bar chart: 75 percent of points ended in 0 to 4 shots with a plus 27 differential; 20 percent in 5 to 8 shots, plus 20; 5 percent in 9 or more shots, plus 9.">
+              <text class="svg-label" x="0" y="26">0–4</text>
+              <rect class="bar-track" x="64" y="10" width="400" height="22" rx="4"></rect>
+              <rect class="bar-a" x="64" y="10" width="400" height="22" rx="4"></rect>
+              <text class="svg-val" x="472" y="26">75% · +27</text>
+              <text class="svg-label" x="0" y="76">5–8</text>
+              <rect class="bar-track" x="64" y="60" width="400" height="22" rx="4"></rect>
+              <rect class="bar-a" x="64" y="60" width="107" height="22" rx="4"></rect>
+              <text class="svg-val" x="179" y="76">20% · +20</text>
+              <text class="svg-label" x="0" y="126">9+</text>
+              <rect class="bar-track" x="64" y="110" width="400" height="22" rx="4"></rect>
+              <rect class="bar-a" x="64" y="110" width="27" height="22" rx="4"></rect>
+              <text class="svg-val" x="99" y="126">5% · +9</text>
+              <text class="svg-sub" x="64" y="156">Share of points in each rally-length band (shots), with Alcaraz's point differential.</text>
+              <text class="svg-sub" x="64" y="174">Source: ATP / Infosys Beyond The Numbers, Queen's 2023.</text>
+            </svg>
+          </figure>
+          <p>But the longer view complicates the "first-strike player" label. Across 33 charted matches in the last 52 weeks, his average rally length is 4.0 shots (3.9 on serve, 4.1 on return) and his win rate <em>climbs</em> with rally length — the opposite profile of a pure Serve+1 gambler. <span class="src-tag unofficial">Tennis Abstract MCP</span> (last 52 weeks; crowdsourced, unofficial)</p>
+          <div class="table-scroll">
+            <table>
+              <caption>Win % by rally length in shots — last 52 weeks, charted matches</caption>
+              <thead><tr><th>Player</th><th class="num">1–3</th><th class="num">4–6</th><th class="num">7–9</th><th class="num">10+</th></tr></thead>
+              <tbody>
+                <tr><td><b>Alcaraz</b></td><td class="num">51.3%</td><td class="num">57.8%</td><td class="num">55.1%</td><td class="num">59.6%</td></tr>
+                <tr><td>Sinner</td><td class="num">55.3%</td><td class="num">—</td><td class="num">—</td><td class="num">52.7%</td></tr>
+                <tr><td>Djokovic</td><td class="num">50.9%</td><td class="num">—</td><td class="num">—</td><td class="num">53.9%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:0.9rem;color:var(--ink-faint)">Sinner and Djokovic mid-band values were not published in the source table; only the endpoints were. Source: Tennis Abstract MCP rally leaders (crowdsourced charting, unofficial).</p>
+          <h3>Forehand engine, backhand shield</h3>
+          <ul class="tight">
+            <li><b>Forehand share:</b> 58% of groundstrokes at Queen's 2023 (379 forehands vs 278 backhands), at an average 73 mph vs the backhand's 60 mph. <span class="src-tag">ATP / Infosys</span> In the MCP 52-week sample the forehand share is lower — 50.7% — a surface/opponent mix effect; always read the sample with the number.</li>
+            <li><b>The backhand holds the pattern:</b> in the Indian Wells 2023 final, Alcaraz's backhand produced only 1 winner but forced 13 errors (forehand: 9 winners, forced 9), and at one stretch he hit 43 straight backhands without an error — going backhand-to-backhand willingly from superior court position. <span class="src-tag">ATP Brain Game</span></li>
+            <li><b>Variation inside the exchange:</b> on the Indian Wells 2024 set point vs Medvedev, Alcaraz controlled deuce-court forehand-to-forehand crosscourt, alternating ripping the ball and looping it high to deny rhythm — Medvedev was the one who eventually missed the down-the-line change. <span class="src-tag">ATP Brain Game</span></li>
+          </ul>
+          <div class="warn">
+            <p><b>Honest gap — court position.</b> No ATP-published "% of shots hit inside the baseline" or average contact-distance figure for Alcaraz exists in the sources found, and none is quoted here. What is documented is that his position is opponent-dependent: against serve-volleyer Jan-Lennard Struff in Madrid, ATP analysis recorded only 3 returns within 4 m of the baseline and <em>none</em> inside it — typically 6 m or more back, dipping returns to force volley errors. Deep against a net-rusher, in against second serves. Any single "Alcaraz stands X% inside" number would be invented.</p>
+          </div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-offensive" aria-labelledby="tab-offensive" hidden>
+          <div class="phase-flow"><span class="off">NEUTRAL</span> → <span class="on">OFFENSIVE</span> → <span class="off">WINNER</span></div>
+          <h3>Serve patterns: pull them wide, kick it to the backhand</h3>
+          <p>First serves at Queen's 2023 went wide 44% of the time in <em>both</em> courts — "pulling opponents off the court to immediately open holes" — and 39% of his first serves (91/235) went unreturned, feeding the first-strike strategy. On second serve the geometry is consistent across samples: high kick to the backhand. <span class="src-tag">ATP / Infosys</span></p>
+          <div class="table-scroll">
+            <table>
+              <caption>Second-serve direction — Alcaraz</caption>
+              <thead><tr><th>Sample</th><th class="num">Deuce wide</th><th class="num">Deuce body</th><th class="num">Deuce T</th><th class="num">Ad wide</th><th class="num">Ad body</th><th class="num">Ad T</th></tr></thead>
+              <tbody>
+                <tr><td>Queen's 2023 (5 matches)</td><td class="num">7%</td><td class="num">35%</td><td class="num">58%</td><td class="num">45%</td><td class="num">45%</td><td class="num">10%</td></tr>
+                <tr><td>80+ matches, 3 seasons</td><td class="num">14%</td><td class="num">27%</td><td class="num"><b>59%</b></td><td class="num"><b>49%</b></td><td class="num">38%</td><td class="num">13%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="tight">
+            <li><b>Second-serve points won:</b> 55% across the 80+ match sample, vs a 51% tour average and Sinner's 54%. <span class="src-tag">ATP / Infosys</span> (A tournament-leading 70.8% at Turin 2026 is a hot 4-match indoor sample — not a season norm.)</li>
+            <li><b>Serve+1 forehand:</b> described qualitatively as elite — Alexander Zverev called Alcaraz's serve-plus-one "absolutely amazing" in Turin. But <b>no ATP-published season Serve+1 forehand % for Alcaraz was found</b>; the famous 95% Serve+1 figure belongs to Nadal (2018 Rogers Cup final), not Alcaraz. See Could Not Verify.</li>
+          </ul>
+          <h3>Return +1: the best second-serve return in the Top 10</h3>
+          <div class="callout">
+            <p>In the 2023 ATP Return Tracker (Top 10), Alcaraz ranked <b>No. 1 for points won with deep second-serve returns (61.8%)</b> and <b>No. 1 with short ones (58.8%)</b> — even though only 26.1% of his second-serve returns actually land deep (5th). The mechanism is ball behaviour: heavy power and spin that leap off the court and rush the server's Serve+1 backswing, after which he stays on the attack. <span class="src-tag">ATP / Infosys Return Tracker</span></p>
+          </div>
+          <ul class="tight">
+            <li><b>First-serve return:</b> in the MCP 52-week sample he gets more first serves back in play than all but 4 of 36 players with 10+ charted matches, <em>and</em> wins more in-play return points than almost anyone — no quantity/quality trade-off. Against Djokovic he put 76.5% of first serves in play (Australian Open final) and 75% (US Open semi), holding Djokovic's first-serve win rate to 65.9% / 66.1%. <span class="src-tag unofficial">Tennis Abstract MCP — unofficial</span></li>
+            <li><b>Return stance:</b> no ATP-published "% inside the baseline" figure exists. Hand-logged blog claims (e.g. "inside on 71% of Sinner second serves") use private video coding with no ATP validation and are treated here as unverified.</li>
+          </ul>
+          <h3>The run-around forehand: his clearest measured pattern</h3>
+          <ul class="tight">
+            <li><b>Indian Wells 2024 final:</b> 22 run-around forehands from the ad court — 4 forced errors, only 2 errors of his own. <span class="src-tag">ATP Brain Game</span></li>
+            <li><b>Indian Wells 2023 final:</b> 30 of his 79 forehands (38%) were run-arounds from the ad court, upgrading the backhand to the forehand. <span class="src-tag">ATP Brain Game</span></li>
+            <li>Coaching literature distinguishes the inside-out (no direction change, into the opponent's backhand) from the inside-in (a 90° change to the open court) — but Alcaraz tracking tables found do not split the two, so no frequencies are quoted for either.</li>
+          </ul>
+          <h3>Why offence is not optional for him</h3>
+          <p>Across 181 charted Alcaraz matches since 2023, when both his rally aggression and return aggression were above tour average he won <b>93%</b> of matches; when both were below, only <b>65%</b>. Sinner, across 185 matches, shows only a 7-point gap — he wins either way. Alcaraz's patterns exist to manufacture the aggressor role; when opponents keep him reacting, his edge shrinks. <span class="src-tag unofficial">Fault or Fiction / MCP</span> (secondary analysis of charted matches; unofficial)</p>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-winner" aria-labelledby="tab-winner" hidden>
+          <div class="phase-flow"><span class="off">NEUTRAL</span> → <span class="off">OFFENSIVE</span> → <span class="on">WINNER</span></div>
+          <h3>The drop shot: a finishing system with a measurable setup</h3>
+          <p>Alcaraz hits the rally-ending forehand drop shot more than three times as often as the tour average, and wins it at a rate the tour does not approach. On clay the frequency climbs further, to 3.81 per match. <span class="src-tag">Golden Set Analytics via ATP</span></p>
+          <figure class="chart">
+            <p class="chart-title">Rally-ending drop shots — Alcaraz vs ATP tour average</p>
+            <div class="chart-pair">
+              <svg viewBox="0 0 300 182" role="img" aria-label="Frequency per match: Alcaraz forehand drop 2.83, tour forehand 0.85, Alcaraz backhand 1.34, tour backhand 1.05.">
+                <text class="svg-label" x="0" y="14">Per match</text>
+                <text class="svg-sub" x="0" y="43">Alcaraz FH</text>
+                <rect class="bar-a" x="84" y="30" width="180" height="16" rx="3"></rect>
+                <text class="svg-val" x="84" y="62">2.83</text>
+                <text class="svg-sub" x="0" y="85">Tour FH</text>
+                <rect class="bar-b" x="84" y="72" width="54" height="16" rx="3"></rect>
+                <text class="svg-val" x="84" y="104">0.85</text>
+                <text class="svg-sub" x="0" y="127">Alcaraz BH</text>
+                <rect class="bar-a" x="84" y="114" width="85" height="16" rx="3"></rect>
+                <text class="svg-val" x="84" y="146">1.34</text>
+                <text class="svg-sub" x="0" y="169">Tour BH</text>
+                <rect class="bar-b" x="84" y="156" width="67" height="16" rx="3"></rect>
+                <text class="svg-val" x="178" y="169">1.05</text>
+              </svg>
+              <svg viewBox="0 0 300 182" role="img" aria-label="Win rate: Alcaraz forehand drop 67.7 percent, tour forehand 51.5, Alcaraz backhand 52.1, tour backhand 39.7.">
+                <text class="svg-label" x="0" y="14">Points won %</text>
+                <text class="svg-sub" x="0" y="43">Alcaraz FH</text>
+                <rect class="bar-a" x="84" y="30" width="122" height="16" rx="3"></rect>
+                <text class="svg-val" x="84" y="62">67.7%</text>
+                <text class="svg-sub" x="0" y="85">Tour FH</text>
+                <rect class="bar-b" x="84" y="72" width="93" height="16" rx="3"></rect>
+                <text class="svg-val" x="84" y="104">51.5%</text>
+                <text class="svg-sub" x="0" y="127">Alcaraz BH</text>
+                <rect class="bar-a" x="84" y="114" width="94" height="16" rx="3"></rect>
+                <text class="svg-val" x="84" y="146">52.1%</text>
+                <text class="svg-sub" x="0" y="169">Tour BH</text>
+                <rect class="bar-b" x="84" y="156" width="71" height="16" rx="3"></rect>
+                <text class="svg-val" x="164" y="169">39.7%</text>
+              </svg>
+            </div>
+            <figcaption><b>Why it works — the setup metrics:</b> before the drop, the opponent stands 14.5 m from the net (vs a 12.9 m average rally position against Alcaraz), the preceding Alcaraz rally ball travels at 134 km/h (vs his 113–115 km/h average), and the opponent must cover 10.9 m in 2.1 s. One in six of his forehand drops comes on break point or a break-point-leading point, won at 71.4%. Source: Golden Set Analytics / TDI via ATP.</figcaption>
+          </figure>
+          <ul class="tight">
+            <li><b>Miami 2022, all attempts (6 matches):</b> 50 drop shots, 70% won (35/50) — forehand drops 30 at 73%, backhand 20 at 65%; 18 clean winners; on serve 34 drops won 74%, on return 16 won 63%. In the final vs Ruud it fell to 36% (4/11) after 79% (31/39) in the first five matches — opponent anticipation matters. <span class="src-tag">ATP / Infosys</span></li>
+            <li><b>Read the denominators:</b> Miami's ~8.3 attempts per match and Golden Set's 2.83 per match are different measures — all attempts vs rally-ending forehand drops only. Both agree on the conclusion: roughly 3× tour frequency at ~16 points above tour win rate.</li>
+          </ul>
+          <h3>Net finishing: selective, then ruthless</h3>
+          <ul class="tight">
+            <li><b>Season level:</b> Alcaraz wins roughly <b>75% of net points</b> — snapshots of 562/748 across 52 matches and 539/715 (75%) across 48 matches. Treat as ~75% with a sample-date caveat. <span class="src-tag general">Tennis Majors / ATP stats</span></li>
+            <li><b>Frequency:</b> he comes in on only ~1 in 8 points — net frequency 12.8% in the charted MCP sample — and his net win rate runs 7.4 points higher in wins than in losses. <span class="src-tag unofficial">MCP analysis — unofficial</span></li>
+            <li><b>Serve-volley as a targeted variation:</b> against Medvedev returning from more than 6 m back at Indian Wells 2023, Alcaraz serve-volleyed 10 times and won 9. It is a matchup weapon, not a base pattern. <span class="src-tag">ATP Brain Game</span></li>
+          </ul>
+          <h3>Forehand winners — what is and isn't counted</h3>
+          <p>No season split of Alcaraz forehand winners by direction (down-the-line vs inside-in vs inside-out) was found in primary sources, so none is presented here. Single-match counts exist: Indian Wells 2023 final — 9 forehand winners, 17 errors, 9 forced errors; Indian Wells 2024 final, second set — 30 forehands producing 3 winners, 2 errors, 5 forced errors. The tour-level coaching claim that forehands produce ~70% of baseline winners is an O'Shannessy assertion about the tour, not an Alcaraz measurement. A Tennis Gazette snippet listing Alcaraz "FH DTL winner% 23.3" gives no methodology or denominator and is <b>not</b> used as a verified figure.</p>
+        </div>
+      </section>
+
+      <section id="science">
+        <div class="section-head">
+          <h2>The peer-reviewed frame</h2>
+          <p>What the academic literature says about point construction in general. None of these studies measured Alcaraz — populations are labelled on every card.</p>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <span class="label measured">Peer-reviewed · Elite men &amp; women</span>
+            <h3>The 0–4 window decides matches</h3>
+            <p>Fitzpatrick et al. (2019; 984 matches, Roland Garros + Wimbledon 2016–17): points won in <b>0–4 shots</b>, first-serve points won and baseline points won were most associated with winning; aces, double faults and serve speed were least. About <b>72% of men's Wimbledon points ended in under 5 shots</b>, and ~90% of players who won more short points won the match. Practical implication from the authors: allocate practice to short rallies and point-ending strategies.</p>
+          </div>
+          <div class="card">
+            <span class="label measured">Peer-reviewed · Wimbledon men &amp; women</span>
+            <h3>Inside the 0–4: a Serve+1 disagreement</h3>
+            <p>Fitzpatrick et al. (2021; 211 men's + 209 women's Wimbledon matches, 2015–17): points ending at 1, 2 and 4 shots were associated with winning — but <b>3-shot points (the Serve+1 point-ender) were not</b>. That contravenes the analyst emphasis on Serve+1 as an immediate finisher <em>on grass</em>. Both can be true: Serve+1 matters as a <em>setup</em> that decides who hits shots 4–5 from offence. Quote either side only with the surface caveat.</p>
+          </div>
+          <div class="card">
+            <span class="label measured">Peer-reviewed · Elite men</span>
+            <h3>Position separates winners — direction share does not</h3>
+            <p>Martínez-Gallego et al. (2013; 8 ATP 500 Valencia matches, SAGIT tracking): game winners spent more time in the offensive zone (median 50.88 s vs 44.74 s per game) and far less in the defensive zone (5.86 s vs 14.24 s). Crucially, there was <b>no difference in crosscourt vs down-the-line proportion</b> between winners and losers. Winners win by where they stand, not by changing direction more often.</p>
+          </div>
+          <div class="card">
+            <span class="label measured">Peer-reviewed · Meta-analysis</span>
+            <h3>How long is a rally, really?</h3>
+            <p>Pluim et al. (2023; systematic review of 42 studies): international men average <b>4.1 strokes per rally</b> and 5.5 s duration — grass 4.3 s, hard 5.6 s, clay 7.1 s. Alcaraz's Queen's 75/20/5 split is slightly more short-point-heavy than the men's benchmark, as expected on grass — not evidence of a unique Alcaraz rally signature.</p>
+          </div>
+          <div class="card">
+            <span class="label measured">Peer-reviewed · Elite men</span>
+            <h3>Offence = a break in the pattern</h3>
+            <p>Carvalho et al. (2013/14) formalised rally patterns with a Goal-Directed Displacement index: stable patterns (crosscourt or down-the-line) break via <b>parallel variation</b> (cross → down-the-line) or <b>angle opening</b> (lateral displacement). A "perturbation" is the action that unbalances a stable rally — the academic analogue of neutral → offensive: a measurable break in relative positioning, not just hitting harder. Wei et al.'s Hawk-Eye work (Australian Open 2012) adds the mechanism: deeper, faster incoming balls are the most error-forcing.</p>
+          </div>
+          <div class="card">
+            <span class="label heuristic">Coaching heuristic · Not measured data</span>
+            <h3>Wardlaw Directionals — a decision rule, not a law</h3>
+            <p>Paul Wardlaw's college-coaching system: an <b>outside ball</b> (crosses your body) → hold direction crosscourt; an <b>inside ball</b> (doesn't cross your body) → you may change direction with rotation; attempt the 90° change only on a short ball while moving forward. The geometry is coherent — down-the-line means a higher net and a shorter court — and it matches Carvalho's parallel-variation break. But <b>no peer-reviewed study quantifying elite down-the-line change error rates was found</b>, and Wardlaw has not been validated with published elite error-rate tables. Teach it as a decision rule, never as measured fact.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contrast">
+        <div class="section-head">
+          <h2>Alcaraz vs Sinner — only where sources actually compare</h2>
+          <p>Direct pattern comparisons are rare in primary sources. This table contains only dimensions a source measured for both players; coaching interpretations are labelled as such and carry no tracking table.</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <caption>Measured head-to-head dimensions</caption>
+            <thead><tr><th>Dimension</th><th>Alcaraz</th><th>Sinner</th><th>Source</th></tr></thead>
+            <tbody>
+              <tr><td>Second-serve direction (80+ matches)</td><td>Deuce T 59%; Ad wide 49% — high kick to the backhand</td><td>Deuce body 44%; Ad body 63% — jam the returner</td><td>ATP / Infosys 2024</td></tr>
+              <tr><td>Second-serve points won</td><td>55%</td><td>54% (tour avg 51%)</td><td>ATP / Infosys 2024</td></tr>
+              <tr><td>2nd-serve return — deep-return win %</td><td><b>61.8% (1st)</b></td><td>58.3% (6th)</td><td>ATP Return Tracker 2023</td></tr>
+              <tr><td>2nd-serve return — short-return win %</td><td><b>58.8% (1st)</b></td><td>55.1% (5th)</td><td>ATP Return Tracker 2023</td></tr>
+              <tr><td>Aggression dependence (since 2023)</td><td><b>Needs aggression:</b> 93% win as aggressor vs 65% as reactor — a 28-point gap</td><td><b>Wins either way:</b> 7-point gap; 103 "reactor" matches vs Alcaraz's 52</td><td>Fault or Fiction / MCP (unofficial)</td></tr>
+              <tr><td>Net frequency (charted sample)</td><td>12.8% of points</td><td>9.8% of points</td><td>Fault or Fiction / MCP (unofficial)</td></tr>
+              <tr><td>Rally win % by length (52 weeks)</td><td>Rises with length: 51.3% (1–3 shots) → 59.6% (10+)</td><td>Flatter: 55.3% (1–3) → 52.7% (10+)</td><td>Tennis Abstract MCP (unofficial)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Djokovic appears in the same Return Tracker table (deep 61.5%, 2nd; short 55.4%, 3rd) and as the opponent in the MCP return data above — but <b>no primary source found directly compares Alcaraz vs Djokovic pattern frequencies</b> beyond those return tables. Claims beyond that would be speculation. Coaching reads (Alcaraz = explosiveness plus variety layered after pace; Sinner = relentless baseline rhythm that must be rushed and disrupted) are plausible and consistent with the aggression data, but their specific claims — such as raising pace 10–20 km/h early vs Sinner — have no published tracking table behind them.</p>
+      </section>
+
+      <section id="drills">
+        <div class="section-head">
+          <h2>Club-player pattern drills</h2>
+          <p>For 3.0–5.0 players, juniors and coaches. Steal the sequencing, not the hero shots. Every drill carries its evidence label.</p>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <span class="drill-num">DRILL 1</span><br /><span class="label measured">Measured — O'Shannessy + Fitzpatrick</span>
+            <h3>Serve +1 forehand unit</h3>
+            <p>Practise the serve and the next ball as one rep, not isolated serves. Server calls the target (wide deuce / wide ad, per Alcaraz's 44%/44% wide first serves at Queen's), partner feeds a predictable return, server hunts the forehand to the big crosscourt target. Score the <em>unit</em> (serve in + forehand in), not aces. Rationale: 0–4 shots decide ~70% of elite points.</p>
+          </div>
+          <div class="card">
+            <span class="drill-num">DRILL 2</span><br /><span class="label measured">Measured — ATP Return Tracker</span>
+            <h3>Return deep-or-heavy, then Return+1</h3>
+            <p>Against second serves, target deep middle (no angle for the server) with height and spin rather than a flat winner attempt, then play out the Return+1. Alcaraz wins 61.8% with deep and 58.8% even with short second-serve returns because the ball jumps — the club translation is to prioritise <em>in + deep/heavy</em> over <em>in + hard</em>.</p>
+          </div>
+          <div class="card">
+            <span class="drill-num">DRILL 3</span><br /><span class="label heuristic">Coaching heuristic — Wardlaw</span>
+            <h3>Crosscourt rally → change only on the green light</h3>
+            <p>Cooperative crosscourt forehand rally to big targets. You may change down the line <em>only</em> when all four hold: ball short (lands inside the baseline), inside ball (drifting to the middle), balanced and moving forward, drive straight rather than a sharp angle. Otherwise hold crosscourt. This trains the direction change as an <em>earned</em> break, not a habit.</p>
+          </div>
+          <div class="card">
+            <span class="drill-num">DRILL 4</span><br /><span class="label measured">Measured — ATP Brain Game counts</span>
+            <h3>Run-around forehand from the ad court</h3>
+            <p>Feed to the backhand side in the ad court; run around to hit the inside-out forehand crosscourt to the opponent's backhand (no direction change), then recover to the middle. Add the inside-in (down-the-line) only when the feed is short and you are inside the baseline. Alcaraz did this 22–30 times in finals — but only when footwork allows balance. A stretched run-around is a backhand.</p>
+          </div>
+          <div class="card">
+            <span class="drill-num">DRILL 5</span><br /><span class="label measured">Measured — Martínez-Gallego</span>
+            <h3>Approach behind depth, not behind hope</h3>
+            <p>Rally crosscourt; when your ball lands beyond the service-line-to-baseline midpoint <em>and</em> the opponent is behind the baseline or off-balance, approach down the line (or behind them) and close. Score approaches only from inside or around the baseline. Winners spend ~51 s vs losers' ~45 s per game in the offensive zone — position precedes the volley.</p>
+          </div>
+          <div class="card">
+            <span class="drill-num">DRILL 6</span><br /><span class="label measured">Measured — Golden Set setup</span>
+            <h3>Drop-shot conditions drill</h3>
+            <p>The drop shot is allowed <em>only</em> after two heavy deep balls that push your partner behind the baseline, hit from inside the baseline, with the same backswing as the drive. Partner starts 1–2 m behind the baseline; if the partner is on or inside the baseline, the drop is forbidden — drive instead. Alcaraz's drops follow 134 km/h balls with the opponent 14.5 m from the net: replicate the <em>distance</em>, not just the touch.</p>
+          </div>
+        </div>
+        <p style="margin-top:16px"><b>Junior note</b> <span class="src-tag general">Kovalchik &amp; Reid 2017</span> — junior rallies are nearly as long as pro rallies (median 4.8 vs 5.0 shots), but junior serves go to the centre more than twice as often and win fewer serve points. Junior pattern work should therefore emphasise serve <em>direction</em> (wide / T, not centre) and return depth before adding Alcaraz-style variety.</p>
+
+        <h3 style="margin-top:28px">What not to copy</h3>
+        <ul class="dont">
+          <li><span class="label danger">Do not copy</span><br /><b>Drop shots from defensive positions.</b> Alcaraz's 67.7% forehand-drop win rate depends on elite disguise, preceding pace and opponent depth. Tour players who increased forehand-drop use after Alcaraz saw their win rate <em>fall</em> from 52.4% to 48.2% (Golden Set). From behind the baseline, on the stretch, or against an opponent on the baseline, the club drop shot is a donation.</li>
+          <li><span class="label danger">Do not copy</span><br /><b>Running forehand winners on the stretch as a default.</b> Alcaraz occasionally injects pace on the run, but his normal wide-ball play is to neutralise — deep slice or high topspin, reset. Default club play on a wide ball: high, deep, crosscourt reset. The buggy-whip winner is a highlight, not a pattern.</li>
+          <li><span class="label danger">Do not copy</span><br /><b>Changing direction from behind the baseline or on outside balls.</b> Down-the-line from deep or wide pays the higher net, the shorter court and the shearing angle simultaneously. Martínez-Gallego found winners do <em>not</em> hit more down-the-line balls than losers — they win by position. Earn the change with your feet first.</li>
+          <li><span class="label danger">Do not copy blindly</span><br /><b>Serve-and-volley as a base tactic.</b> Alcaraz went 9/10 against Medvedev <em>because</em> Medvedev returned from 6 m+ back. Against a club returner standing in, blind serve-and-volley exposes you. Use it as he does: a surprise against deep returners, a few times per set.</li>
+          <li><span class="label danger">Do not copy</span><br /><b>Hunting forehands you can't reach.</b> Run-around forehands require early recognition and balance. If you are late, hit the backhand crosscourt — the shield — and stay in the pattern. Alcaraz himself won a final stretch with 43 straight backhands and 13 forced errors off that wing.</li>
+        </ul>
+      </section>
+
+      <section id="limits">
+        <div class="section-head">
+          <h2>Frame-reading limits</h2>
+          <p>What this page's evidence can and cannot support.</p>
+        </div>
+        <ul class="tight">
+          <li><b>The reel is a highlight edit.</b> The Turin video is a 46-second compilation across multiple points. Shot sequences, rally lengths and pattern frequencies cannot be counted from it; it anchors the concepts visually and nothing more. No shot speeds or spin values appear in it, and none are quoted from it.</li>
+          <li><b>Samples differ — read them with the numbers.</b> Alcaraz's forehand share is 57–58% in ATP single-match samples (Queen's grass, Indian Wells hard) but 50.7% in the MCP 52-week mixed-surface sample. Both are reported here with their samples; neither is "the" number.</li>
+          <li><b>Denominators differ.</b> Drop-shot frequency is 2.83/match counting only rally-ending forehand drops (Golden Set) vs ~8.3 attempts/match counting all attempts (ATP Miami). Do not average them.</li>
+          <li><b>MCP data is crowdsourced.</b> Tennis Abstract's Match Charting Project is volunteer charting — high quality, widely used, but unofficial and not ATP-validated. It is labelled unofficial wherever it appears.</li>
+          <li><b>Hot samples are flagged.</b> Turin 2026 serving numbers (70.8% second-serve points won) come from four indoor matches and are not season norms.</li>
+          <li><b>Peer-reviewed studies are population-bound.</b> Fitzpatrick, Martínez-Gallego, Pluim and others measured elite fields, juniors, or — in Prieto-Lage et al. 2022 — elite <em>women</em>; their percentages describe point construction in general and are never presented as Alcaraz measurements.</li>
+        </ul>
+      </section>
+
+      <section id="unverified">
+        <div class="section-head">
+          <h2>Could not verify</h2>
+          <p>Searched for in ATP / TennisViz / Infosys / Hawk-Eye primary sources and <b>not found</b> as published Alcaraz-specific tables. None of the following should be quoted as Alcaraz facts without new primary evidence — and none appear as facts anywhere on this page.</p>
+        </div>
+        <ul class="verify">
+          <li>Alcaraz % of shots hit inside the baseline, or average contact distance from baseline/net (season or by surface).</li>
+          <li>Alcaraz Serve+1 forehand frequency % and win % (season). Secondary-site figures (e.g. "68% Serve+1 FH rate, 57.5% win" for a single final) lack traceable methodology.</li>
+          <li>Alcaraz inside-out vs inside-in forehand frequencies, and forehand down-the-line winner % (season). Single-match counts exist; season splits do not, in the sources found.</li>
+          <li>Backhand-crosscourt → forehand sequence frequency ("2-1 pattern" counts).</li>
+          <li>TennisViz direct Alcaraz tables — TennisViz is the ATP's tracking partner, but its detailed Alcaraz breakdowns were not openly indexed; ATP articles citing Infosys were used instead.</li>
+          <li>Measured change-of-direction error rates in elite match play that would validate Wardlaw Directionals numerically.</li>
+          <li>Alcaraz return stance % inside the baseline (ATP-published). Hand-logged video studies exist but are unvalidated.</li>
+          <li>Alcaraz vs Djokovic pattern-frequency comparison beyond the Return Tracker second-serve return tables.</li>
+        </ul>
+      </section>
+
+      <section id="sources" class="sources">
+        <div class="section-head">
+          <h2>Sources</h2>
+          <p>All read 2026-11-28. The ATP Queen's article was verified live; others are index reads as flagged in the underlying research.</p>
+        </div>
+        <h3>Primary — ATP / Infosys / Brain Game (Alcaraz-specific)</h3>
+        <ul>
+          <li>ATP Infosys Beyond The Numbers, Queen's 2023 — <a href="https://www.atptour.com/en/news/alcaraz-infosys-atp-beyond-the-numbers-june-2024/">atptour.com/en/news/alcaraz-infosys-atp-beyond-the-numbers-june-2024</a></li>
+          <li>ATP Infosys, Alcaraz &amp; Sinner second-serve standouts — <a href="http://www.atptour.com/en/news/alcaraz-sinner-infosys-atp-beyond-the-numbers-july-2024/">atptour.com/en/news/alcaraz-sinner-infosys-atp-beyond-the-numbers-july-2024</a></li>
+          <li>ATP Infosys Return Tracker, Alcaraz second-serve returner — <a href="https://www.atptour.com/en/news/alcaraz-infosys-btn-december-2023">atptour.com/en/news/alcaraz-infosys-btn-december-2023</a></li>
+          <li>ATP Brain Game, Indian Wells 2024 final — <a href="https://www.atptour.com/en/news/alcaraz-medvedev-indian-wells-2024-final-brain-game">atptour.com/en/news/alcaraz-medvedev-indian-wells-2024-final-brain-game</a></li>
+          <li>ATP Infosys, Turin 2026 serving — <a href="https://www.atptour.com/en/news/zverev-alcaraz-infosys-atp-beyond-the-numbers-nitto-atp-finals-2026">atptour.com/en/news/zverev-alcaraz-infosys-atp-beyond-the-numbers-nitto-atp-finals-2026</a></li>
+          <li>ATP Infosys Miami drop-shot analysis (mirror) — <a href="https://www.tenniscourtsmap.com/dual-threat-why-carlos-alcarazs-drop-shot-is-so-devastating/">tenniscourtsmap.com/dual-threat-why-carlos-alcarazs-drop-shot-is-so-devastating</a></li>
+          <li>Golden Set Analytics / TDI via ATP, forehand drop shot — <a href="https://www.tenniscourtsmap.com/copy-that-carlos-alcaraz-sparks-player-surge-in-this-tactic/">tenniscourtsmap.com/copy-that-carlos-alcaraz-sparks-player-surge-in-this-tactic</a></li>
+        </ul>
+        <h3>Analyst charting (Alcaraz-specific, unofficial)</h3>
+        <ul>
+          <li>Tennis Abstract, Alcaraz return — <a href="https://www.tennisabstract.com/blog/2026/02/03/carlos-alcaraz-will-return-your-serve-good-luck-with-that/">tennisabstract.com/blog/2026/02/03/carlos-alcaraz-will-return-your-serve-good-luck-with-that</a></li>
+          <li>Tennis Abstract MCP Rally Leaders, last 52 — <a href="https://tennisabstract.com/reports/mcp_leaders_rally_men_last52.html">tennisabstract.com/reports/mcp_leaders_rally_men_last52.html</a></li>
+          <li>Fault or Fiction, Two Paths to Dominance — <a href="https://faultorfiction.substack.com/p/two-paths-to-dominance-how-alcaraz?r=3k3cys&utm_campaign=post&utm_medium=web&triedRedirect=true">faultorfiction.substack.com/p/two-paths-to-dominance-how-alcaraz</a></li>
+        </ul>
+        <h3>Coaching / analyst frameworks (general, not Alcaraz measurements)</h3>
+        <ul>
+          <li>O'Shannessy, First four shots — <a href="https://tennishead.net/coaching-analysis-from-the-experts-first-four-shots-are-the-key/">tennishead.net/coaching-analysis-from-the-experts-first-four-shots-are-the-key</a></li>
+          <li>O'Shannessy, Indian Wells 2023 variation — <a href="https://tennishead.net/analysis-carlos-alcaraz-indian-wells-win-proves-value-of-variation/">tennishead.net/analysis-carlos-alcaraz-indian-wells-win-proves-value-of-variation</a></li>
+          <li>CoachLife, Alcaraz vs Sinner final review — <a href="https://www.coachlife.com/blog/alcaraz-sinner-final-review">coachlife.com/blog/alcaraz-sinner-final-review</a></li>
+          <li>Wardlaw Directionals (Drake summary) — <a href="https://godrakebulldogs.com/news/2013/2/27/206538477.aspx">godrakebulldogs.com/news/2013/2/27/206538477</a></li>
+        </ul>
+        <h3>Peer-reviewed (general populations, labelled in text)</h3>
+        <ul>
+          <li>Fitzpatrick et al. 2019 — <a href="https://ideas.repec.Org/a/taf/rpanxx/v19y2019i6p942-952.html">ideas.repec.org/a/taf/rpanxx/v19y2019i6p942-952</a></li>
+          <li>Fitzpatrick et al. 2021 — <a href="https://www.researchgate.net/publication/349763236_Investigating_the_most_important_aspect_of_elite_grass_court_tennis_Short_points">researchgate.net/publication/349763236</a></li>
+          <li>Prieto-Lage et al. 2022 (elite women) — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9266198/">pmc.ncbi.nlm.nih.gov/articles/PMC9266198</a></li>
+          <li>Martínez-Gallego et al. 2013 (elite men) — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3761832/">pmc.ncbi.nlm.nih.gov/articles/PMC3761832</a></li>
+          <li>Kovalchik &amp; Reid 2017 (junior vs pro) — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5721178/">pmc.ncbi.nlm.nih.gov/articles/PMC5721178</a></li>
+          <li>Pluim et al. 2023 meta-analysis — <a href="https://pubmed.ncbi.nlm.nih.gov/36752978/">pubmed.ncbi.nlm.nih.gov/36752978</a></li>
+          <li>Carvalho et al. 2013 — <a href="https://eprints.qut.edu.au/220632/">eprints.qut.edu.au/220632</a></li>
+          <li>Wei et al., Sweet-Spot (Hawk-Eye) — <a href="https://la.disneyresearch.com/publication/sweet-spot-using-spatiotemporal-data-to-discover-and-predict-shots-in-tennis/">la.disneyresearch.com/publication/sweet-spot-using-spatiotemporal-data-to-discover-and-predict-shots-in-tennis</a></li>
+        </ul>
+        <h3>Video</h3>
+        <ul>
+          <li>Facebook reel (Baseline Highlights repost of Tennis TV / ATP footage), Alcaraz vs Tiafoe, Nitto ATP Finals Torino — <a href="https://www.facebook.com/share/r/19QL293UGt/">facebook.com/share/r/19QL293UGt</a></li>
+        </ul>
+      </section>
+
+      <footer>
+        <p>Deep research compiled 2026-11-28 from ATP/Infosys tracking articles, Tennis Abstract Match Charting Project data, Golden Set Analytics and peer-reviewed match-analysis literature. Figures are reproduced with their source labels and samples; items that could not be traced to a primary source are listed under Could Not Verify rather than presented as fact.</p>
+      </footer>
+    </div>
+    <script>
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+        function select(tab, focus) {
+          tabs.forEach(function (t) {
+            var panel = document.getElementById(t.getAttribute('aria-controls'));
+            var active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.tabIndex = active ? 0 : -1;
+            if (panel) panel.hidden = !active;
+          });
+          if (focus) tab.focus();
+        }
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener('click', function () { select(tab, false); });
+          tab.addEventListener('keydown', function (e) {
+            var j = null;
+            if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+            else if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+            else if (e.key === 'Home') j = 0;
+            else if (e.key === 'End') j = tabs.length - 1;
+            if (j !== null) { e.preventDefault(); select(tabs[j], true); }
+          });
+        });
+      })();
+    </script>
+  <nav class="post-nav">
+  <a href="index.html">&larr; Research Index</a>
+  <a href="index.html">All Research</a>
+  <a href="alcaraz-forehand-research.html">Alcaraz Forehand Research &rarr;</a>
+</nav>
+<footer class="tu-footer">
+  <p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
+  <p class="meta">Tennis Unified Library · Tennis Future Lab · Research Index</p>
+</footer>
+</body>
+</html>
