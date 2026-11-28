@@ -1,88 +1,383 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Contact Point Architecture: A Neurological Control Perspective — Tennis Unified Library</title>
-  <meta name="description" content="How grip (racket face angle) and arm/body configuration (racket position in space) interact across five analytical lenses to define clean ball contact.">
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="canonical" href="https://protennis-player.github.io/research/contact-point-architecture.html">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Contact Point Architecture: A Neurological Control Perspective — Tennis Unified Library">
-  <meta property="og:description" content="How grip (racket face angle) and arm/body configuration (racket position in space) interact across five analytical lenses to define clean ball contact.">
-  <meta property="og:url" content="https://protennis-player.github.io/research/contact-point-architecture.html">
-  <meta property="og:site_name" content="Tennis Unified Library">
-  <meta property="og:image" content="https://protennis-player.github.io/media/manus/contact-point-architecture/fig-01.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Contact Point Architecture: A Neurological Control Perspective — Tennis Unified Library">
-  <meta name="twitter:description" content="How grip (racket face angle) and arm/body configuration (racket position in space) interact across five analytical lenses to define clean ball contact.">
-  <meta name="twitter:image" content="https://protennis-player.github.io/media/manus/contact-point-architecture/fig-01.png">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="canonical" href="https://protennis-player.github.io/research/contact-point-architecture.html">
+<style>
+.breadcrumb,.breadcrumb a,.tu-footer,.tu-footer p,.tu-footer a{color:#54656f}
+h1{color:#14201a}
+@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a,.tu-footer,.tu-footer p,.tu-footer a{color:#a7b7c2}h1{color:#edf4f7}}
+</style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Contact Point Architecture — Deep Research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,600;0,700;1,500&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f4f6f2; --surface:#ffffff; --surface2:#e9eee4;
+    --ink:#17211a; --ink2:#43514a; --line:#ccd6c6;
+    --accent:#1d5c33; --accent-ink:#ffffff;
+    --clay:#a34d1f; --clay-bg:#f7e9df;
+    --warn-bg:#f7e9df; --warn-ink:#7a3410;
+    --good-bg:#e2efe3; --good-ink:#1d5c33;
+    --mid-bg:#fdf3d7; --mid-ink:#6b5200;
+    --bad-bg:#f9e3e0; --bad-ink:#8c2418;
+    --chip:#e9eee4;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#10160f; --surface:#1a221a; --surface2:#232d23;
+      --ink:#e8eee6; --ink2:#a9b8ab; --line:#354335;
+      --accent:#7cc491; --accent-ink:#0d1a10;
+      --clay:#e09a6a; --clay-bg:#33231a;
+      --warn-bg:#33231a; --warn-ink:#e8b08a;
+      --good-bg:#1e3524; --good-ink:#9fd8ab;
+      --mid-bg:#38300f; --mid-ink:#ecd27a;
+      --bad-bg:#3a1e1a; --bad-ink:#f0a79b;
+      --chip:#232d23;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16.5px;line-height:1.62;}
+  h1,h2,h3{font-family:"Spectral",Georgia,serif;line-height:1.2;margin:0}
+  a{color:var(--accent)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px 64px}
+  header.hero{padding:44px 0 8px}
+  .kicker{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);margin:0 0 10px}
+  h1{font-size:clamp(2rem,6vw,3.1rem);font-weight:700}
+  .lede{font-size:1.13rem;color:var(--ink2);margin:14px 0 0;max-width:44em}
+  .meta{margin-top:16px;font-size:.86rem;color:var(--ink2)}
+  section{margin-top:44px}
+  h2{font-size:1.65rem;font-weight:700;border-bottom:2px solid var(--accent);padding-bottom:8px;margin-bottom:16px}
+  h3{font-size:1.18rem;font-weight:600;margin:26px 0 8px}
+  p{margin:10px 0}
+  ul,ol{margin:10px 0;padding-left:22px}
+  li{margin:6px 0}
+  .small{font-size:.88rem;color:var(--ink2)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+  .video-grid{display:grid;gap:16px}
+  @media(min-width:700px){.video-grid{grid-template-columns:1fr 1fr}}
+  figure{margin:0}
+  video{width:100%;border-radius:10px;background:#000;display:block}
+  figcaption{font-size:.86rem;color:var(--ink2);margin-top:6px}
+  img.sheet{width:100%;border-radius:10px;display:block;border:1px solid var(--line)}
+  .limits{background:var(--warn-bg);color:var(--warn-ink);border-radius:10px;padding:14px 18px;margin:16px 0;font-size:.95rem}
+  .limits strong{color:inherit}
+  .verdict{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    padding:3px 10px;border-radius:999px;vertical-align:middle;margin-left:8px;white-space:nowrap}
+  .v-good{background:var(--good-bg);color:var(--good-ink)}
+  .v-mid{background:var(--mid-bg);color:var(--mid-ink)}
+  .v-bad{background:var(--bad-bg);color:var(--bad-ink)}
+  .claim{font-style:italic;color:var(--ink2)}
+  .replacement{background:var(--surface2);border-radius:8px;padding:12px 16px;margin:10px 0;font-size:.97rem}
+  .replacement strong{color:var(--accent)}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;margin:14px 0;background:var(--surface)}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+  th{background:var(--surface2);font-weight:700}
+  td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+  @media(max-width:560px){
+    table{font-size:.82rem}
+    th,td{padding:6px 7px}
+    td.num{white-space:normal}
+    .verdict{white-space:normal;margin-left:0;margin-top:4px}
+  }
+  .tag{display:inline-block;font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--ink);margin-right:4px;white-space:nowrap}
+  .tag-m{background:var(--good-bg);color:var(--good-ink)}
+  .tag-i{background:var(--mid-bg);color:var(--mid-ink)}
+  .tag-c{background:var(--warn-bg);color:var(--warn-ink)}
+  .stat-row{display:grid;gap:12px;margin:14px 0}
+  @media(min-width:640px){.stat-row{grid-template-columns:repeat(3,1fr)}}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .stat .big{font-family:"Spectral",Georgia,serif;font-size:1.55rem;font-weight:700;color:var(--accent);line-height:1.15}
+  .stat .lab{font-size:.85rem;color:var(--ink2);margin-top:4px}
+  .dont{border-left:4px solid var(--bad-ink);background:var(--surface);border-radius:0 10px 10px 0;padding:12px 16px;margin:12px 0}
+  .sources{font-size:.9rem}
+  .sources li{margin:8px 0;overflow-wrap:anywhere}
+  footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:.86rem;color:var(--ink2)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+</style>
 </head>
 <body>
-  <header class="site-top"><a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a><nav class="site-nav" aria-label="Sections"><a href="https://protennis-player.github.io/index.html">Home</a><a class="active" href="../index.html#tennis-research">Tennis Research</a><a href="../index.html#stroke-guides">Stroke Guides</a><a href="../blog/index.html">Blog (107)</a><a href="https://rss.com/podcasts/the-power-of-now/" target="_blank" rel="noopener">Podcast</a><a href="https://tenniskb.github.io/" target="_blank" rel="noopener">Tennis Unified Library</a><a href="https://tenniskb.github.io/books/" target="_blank" rel="noopener">Books</a></nav></header>
+<header class="site-top">
+<a class="site-brand" href="https://tenniskb.github.io/"><img src="../assets/tfl_logo.png" alt="Tennis Unified Library logo"><span>Tennis Unified</span></a>
+<nav class="site-nav" aria-label="Primary">
+<a href="../index.html">Tennis Research</a>
+<a href="index.html" class="active">Research Index</a>
+<a href="../index.html#stroke-guides">Stroke Guides</a>
+<a href="taichi-volley.html">Taichi Volley</a>
+</nav>
+<div class="site-right">Tennis Unified Library</div>
+</header>
+<nav class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Contact Point Architecture</nav>
+<div class="wrap">
 
-  <main class="wrap">
-    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Contact Point Architecture: A Neurological Control Perspective</div>
+<header class="hero">
+  <p class="kicker">Deep Research · Tennis Biomechanics</p>
+  <h1>Contact Point Architecture</h1>
+  <p class="lede">Where contact actually occurs for each stroke, how grip sets the cost of presenting the racket face, and why there is no single “optimal” strike height. Every figure below comes from the deep-research report of 2026-11-28 — peer-reviewed biomechanics and primary tracking data where available, with secondary summaries and coaching synthesis explicitly labelled where they are used — and every claim from the previous version of this page is audited against it.</p>
+  <p class="meta">Audience: club players (3.0–5.0 NTRP), juniors, coaches. Companion page: <a href="https://protennis-player.github.io/research/sinner-forehand-research.html">Sinner forehand research</a> — the reel below is the same Tennis TV source.</p>
+</header>
 
-    <header class="post-head">
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow">Research Synthesis · Unified Framework</div>
-          <h1>Contact Point Architecture: A Neurological Control Perspective</h1>
-          <p class="muted">Psychology &amp; Internal Arts · Synthesized from Manus Research Corpus</p>
-        </div>
-        <img class="site-logo" src="../assets/tfl_logo.png" alt="TFL Tennis Future Lab logo">
-      </div>
-    </header>
+<section id="videos">
+  <h2>Watch first: Sinner’s contact point</h2>
+  <p>Jannik Sinner’s early, in-front contact with a stable double-bend arm is the tour’s clearest contact-point example. This Tennis TV compilation (Sinner vs Michelsen rally) is shared with the Sinner forehand research page.</p>
+  <div class="video-grid">
+    <figure>
+      <video controls preload="metadata" playsinline src="../media/contact-point-architecture-research/sinner_forehand_crop.mp4"></video>
+      <figcaption>Real-time crop — 20 s rally segment. Source: Tennis TV reel via Facebook.</figcaption>
+    </figure>
+    <figure>
+      <video controls preload="metadata" playsinline src="../media/contact-point-architecture-research/sinner_forehand_crop_slowmotion_0.5x.mp4"></video>
+      <figcaption>0.5× slow motion — watch how early and how far in front contact happens, with the wrist still laid back.</figcaption>
+    </figure>
+  </div>
+  <figure style="margin-top:16px">
+    <img class="sheet" src="../media/contact-point-architecture-research/contact_sheet.jpg" alt="Contact sheet of frames from the Sinner forehand reel, showing preparation, contact, and follow-through positions" loading="lazy" />
+    <figcaption>Frame contact sheet from the same rally.</figcaption>
+  </figure>
+  <div class="limits">
+    <strong>What this video cannot show:</strong> this is an edited highlight at broadcast frame rate. Contact coordinates, racket-face angles, and string-bed orientation <strong>cannot be measured</strong> from these frames. The reel is a visual anchor only — every contact-point claim on this page comes from the laboratory and tracking research below, not from reading the video.
+  </div>
+</section>
 
+<section id="takeaways">
+  <h2>Executive takeaways</h2>
+  <ol>
+    <li><strong>Contact is repeatable at the endpoint, variable on the way there.</strong> In skilled forehands, elbow and wrist <em>positions</em> at impact are comparatively stable while their velocities and accelerations vary a lot (Knudson 1990, summarised in Reid et al. 2013). Coach a repeatable impact configuration — spacing, grip, posture — not an identical swing path.</li>
+    <li><strong>Topspin is not “brush harder with the wrist.”</strong> In Kwon et al. 2017 (13 NCAA Division I men), only two near-impact variables correlated with topspin: a more closed face and higher <em>vertical</em> racket velocity. Horizontal velocity and hitting-zone length did not correlate — and none of the five correlated with accuracy.</li>
+    <li><strong>Grip biases contact; it does not lock it.</strong> Eastern forehand contact sits lower than semi-western/western, and elbow angle differs (≈130° vs ≈100°) — yet players orient the racket roughly perpendicular at impact regardless of grip, and forcing a semi-western grip changed face tilt by only ~4° because the arm compensated (Busuttil et al. 2023).</li>
+    <li><strong>There is no single measured “optimal strike height.”</strong> Elite Hawk-Eye groundstroke contact clusters near waist height (≈0.94–0.96 m), but returns are contacted far higher (≈1.17–1.50 m), volleys around 1.07–1.23 m in the lab, and serves at ~149% of standing height. Height is chosen — by grip, surface, tactics, and the incoming ball.</li>
+    <li><strong>The one-handed backhand really does contact further forward than the two-hander</strong> (Genevois et al. 2015, reviewing Reid &amp; Elliott 2002). The trade-off: two-handers generate speed more from trunk rotation; one-handers more from upper-limb rotations, with a longer hitting radius.</li>
+    <li><strong>The wrist at forehand impact is extended (“laid back”), not flicked forward.</strong> Hand flexion contributes ~25% of forehand racket speed, but forearm pronation contributes little and is largely a consequence of proximal torques. On the serve the picture reverses — hand flexion is a major contributor (~31%). “Passive wrist” is stroke-specific, not universal.</li>
+    <li><strong>Off-centre contact mainly costs direction and arm load, not always ball speed.</strong> The ball is gone in ~4–5 ms; the “sweet spot” that feels best is a zone between the vibration node and the centre of percussion — not necessarily where the ball leaves fastest.</li>
+  </ol>
+</section>
 
-    <article class="research-article">
-      <p class="lead">Every tennis stroke is fundamentally a contact-point engineering problem. The entire kinematic chain exists to deliver the string bed to a precise point in space, at a precise angle, with controlled velocity.</p>
+<section id="audit">
+  <h2>Auditing the old page, claim by claim</h2>
+  <p>The previous version of this page made five claims. Here is what the evidence does to each.</p>
 
-      <h2>1. Two Primary Determinants</h2>
-      <div class="phase-grid">
-        <div class="phase-card"><h3>Grip → Racket Face Angle</h3><p>Grip establishes the resting relationship between the palm/wrist and string bed, setting natural face orientation without mid-swing wrist manipulation.</p></div>
-        <div class="phase-card"><h3>Arm &amp; Body Configuration → Space</h3><p>Stance, spine angle, and elbow extension place the contact point in front of the body at the optimal strike height.</p></div>
-      </div>
-      <h2>2. Five Analytical Lenses</h2>
-      <div class="phase-grid">
-        <div class="phase-card"><h3>Geometry, Compatibility &amp; Chain</h3><p>Diagnosing any stroke through Contact Geometry, Grip-to-Contact Compatibility, Kinematic Chain Integrity, Swing Path, and Margin Architecture.</p></div>
-      </div>
+  <h3>(a) “Every stroke is a contact-point engineering problem” <span class="verdict v-mid">Partially supported</span></h3>
+  <p class="claim">“Every tennis stroke is fundamentally a contact-point engineering problem. The entire kinematic chain exists to deliver the string bed to a precise point in space, at a precise angle, with controlled velocity.”</p>
+  <p>Proximal-to-distal sequencing is well documented, and endpoint repeatability matters. But the chain does not exist <em>only</em> to place the string bed — it also generates racket velocity, spin, disguise, balance, recovery, and load distribution. And “precise point” misleads: skilled players show measurable variability (successful-shot racket kinematics CV &lt;6.3%; meaningful differences ≈3° / 2 m/s — Knudson &amp; Blackwell 2005), and Kwon’s hitting zone was only 79.8 ± 8.6 mm of quasi-linear travel. Serves, volleys, and returns each violate a single “deliver to a point” model in different ways.</p>
+  <div class="replacement"><strong>Replacement wording:</strong> “Every stroke can be <em>analysed</em> as a contact problem — where the strings meet the ball, at what angle, moving how fast — but the body solves that problem under perceptual, tactical, and physical constraints. The kinematic chain’s job is to make a repeatable impact configuration achievable, not to hit one universal point.”</div>
 
-      <h2>Extracted Biomechanical Figures</h2>
-      <div class="figure-grid">
-        <figure class="figure-card"><img src="../media/manus/contact-point-architecture/fig-01.png" alt="Contact Point Architecture: A Neurological Control Perspective diagram 1" loading="lazy"><figcaption>Figure 1: Extracted biomechanical analysis visual from the Contact Point Architecture: A Neurological Control Perspective study.</figcaption></figure>
-        <figure class="figure-card"><img src="../media/manus/contact-point-architecture/fig-02.png" alt="Contact Point Architecture: A Neurological Control Perspective diagram 2" loading="lazy"><figcaption>Figure 2: Extracted biomechanical analysis visual from the Contact Point Architecture: A Neurological Control Perspective study.</figcaption></figure>
-        <figure class="figure-card"><img src="../media/manus/contact-point-architecture/fig-03.png" alt="Contact Point Architecture: A Neurological Control Perspective diagram 3" loading="lazy"><figcaption>Figure 3: Extracted biomechanical analysis visual from the Contact Point Architecture: A Neurological Control Perspective study.</figcaption></figure>
-        <figure class="figure-card"><img src="../media/manus/contact-point-architecture/fig-04.png" alt="Contact Point Architecture: A Neurological Control Perspective diagram 4" loading="lazy"><figcaption>Figure 4: Extracted biomechanical analysis visual from the Contact Point Architecture: A Neurological Control Perspective study.</figcaption></figure>
-        <figure class="figure-card"><img src="../media/manus/contact-point-architecture/fig-05.png" alt="Contact Point Architecture: A Neurological Control Perspective diagram 5" loading="lazy"><figcaption>Figure 5: Extracted biomechanical analysis visual from the Contact Point Architecture: A Neurological Control Perspective study.</figcaption></figure>
-      </div>
+  <h3>(b) “Grip sets the natural face orientation” <span class="verdict v-mid">Partially confirmed</span></h3>
+  <p class="claim">“Grip establishes the resting relationship between the palm/wrist and string bed, setting natural face orientation without mid-swing wrist manipulation.”</p>
+  <p>Grip genuinely influences swing kinematics, impact height, elbow angle, wrist deviation, and injury profile. The correction: the effect at impact is small because players compensate. Constraining the grip to semi-western produced only ~4° more closed face tilt at impact (Busuttil et al. 2023, n=11, 22-camera Vicon), and players orient the racket perpendicular at impact irrespective of grip (Reid et al. 2013). Grip sets a <em>bias and a cost</em>, not a fixed resting face. And the wrist <em>does</em> move through the forward swing — what elite data reject is a late, conscious, isolated flick, not wrist motion itself.</p>
+  <div class="replacement"><strong>Replacement wording:</strong> “Grip sets the starting geometry between hand and string bed, which biases the face angle you can present at each contact height and which wrist/forearm actions are cheap or expensive. Skilled players still adjust face angle through the swing — mostly via forearm rotation driven by the shoulder and trunk.”</div>
 
-      <div class="research-callout">
-        <strong>Coaching &amp; Practice Takeaway:</strong> Never fix a contact-point symptom by twisting the wrist mid-swing—align grip choice and spacing so clean contact happens naturally.
-      </div>
-    </article>
+  <h3>(c) “Contact in front, at the optimal strike height” <span class="verdict v-mid">In front: confirmed · Optimal height: refuted</span></h3>
+  <p class="claim">“Stance, spine angle, and elbow extension place the contact point in front of the body at the optimal strike height.”</p>
+  <p>Groundstroke contact is in front of the body in every measured stroke. But no study establishes one optimal height band: Hawk-Eye data show contact height does <em>not</em> differentiate top-ranked from lower-ranked men. “Spine angle” as a named determinant was never quantified as such, and “elbow extension” fits no stroke cleanly — the forehand elbow is flexed at impact (~100–130° depending on grip), the one-handed backhand is near-straight (~164–170°), and serve elbow flexion averages ~30° from straight.</p>
+  <div class="replacement"><strong>Replacement wording:</strong> “Stance, trunk rotation and tilt, and arm configuration determine <em>where in front</em> contact can occur and at what height — but the ‘right’ height shifts with grip, bounce, surface, and intent. Train a <em>preferred</em> height per grip and stroke, plus adjustments for high and low balls.”</div>
 
-    <aside class="related-links" aria-label="Related research">
-      <strong>Related studies</strong>
-      <a href="stroke-analysis-framework.html">Total Stroke Analysis Framework →</a>
-      <a href="../posts/05_one_handed_bh.html">Guide #05: One-Handed Backhand →</a>
-    </aside>
+  <h3>(d) The “five analytical lenses” <span class="verdict v-bad">Unvalidated framework</span></h3>
+  <p class="claim">Diagnose any stroke through Contact Geometry, Grip-to-Contact Compatibility, Kinematic Chain Integrity, Swing Path, and Margin Architecture.</p>
+  <p>No peer-reviewed source validates these five named lenses as a diagnostic model, tests their reliability, or shows scoring them predicts outcomes. The components map to real phenomena — measured impact location and face angle; grip × height × joint cost; proximal-to-distal sequencing; vertical-plane trajectory; margin for error — but the framework itself is a coaching heuristic invented for the old page, and the five lenses are not equally evidenced. If you use them, label them that way.</p>
 
-    <nav class="post-nav" aria-label="Research navigation">
-      <a href="tennis-stances-biomechanics.html">← Biomechanical Analysis of Tennis Stances: …</a>
-      <a href="index.html">All Research</a>
-      <a href="wave-generation-control.html">Wave Generation &amp; Neurological Control: Yi… →</a>
-    </nav>
+  <h3>(e) “Never fix a symptom by twisting the wrist” <span class="verdict v-good">Directionally supported</span></h3>
+  <p class="claim">“Never fix a contact-point symptom by twisting the wrist mid-swing — align grip choice and spacing so clean contact happens naturally.”</p>
+  <p>The direction is right: wrist position at impact is normally extended and stable, pronation contributes little forehand speed, and forcing wrist flexion at backhand impact is associated with tennis-elbow mechanisms. But “never” and “naturally” overstate it — elite players <em>do</em> adjust face angle late via integrated forearm and shoulder rotation, and nothing about grip changes or spacing is automatic without practice.</p>
+  <div class="replacement"><strong>Replacement wording:</strong> “Don’t rescue a late or jammed contact with a last-instant wrist flick. Fix the cause — grip set early, feet creating space, contact height matched to grip. Integrated forearm rotation through the swing is normal; an isolated flick at the ball is the fault.”</div>
+</section>
 
-    <footer class="tu-footer">
-      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
-      <div class="tu-footer__meta">Tennis Unified Library · Tennis Future Lab · <a href="index.html">Research Index</a></div>
-    </footer>
-  </main>
+<section id="location">
+  <h2>Contact location by stroke</h2>
+
+  <div class="stat-row">
+    <div class="stat"><div class="big">0.94–0.96 m</div><div class="lab">Typical elite groundstroke contact height — men 0.96 m, women 0.94 m (Hawk-Eye, Australian Open 2012–14, secondary summary)</div></div>
+    <div class="stat"><div class="big">149.2 ± 2.7%</div><div class="lab">Elite serve contact height as % of standing height, vs 142.6 ± 4.7% for beginners (Girard et al. 2005, power serves, n=32)</div></div>
+    <div class="stat"><div class="big">1.17–1.50 m</div><div class="lab">Return-of-serve contact heights (Hawk-Eye, secondary summary) — far higher than rally groundstrokes</div></div>
+  </div>
+
+  <h3>Forehand</h3>
+  <ul>
+    <li><strong>Height depends on grip</strong> (preferred situations, hard court): eastern ≈4 cm <em>below</em> hip height; semi-western/western ≥6 cm <em>above</em> hip height (Elliott et al. 1989, via Reid et al. 2013; high-performance players).</li>
+    <li><strong>Forward distance:</strong> ~26 cm in front of the front foot for high-level topspin forehands (Elliott &amp; Marsh 1989 — reported in a secondary coaching summary; the primary table was not re-fetched, so treat as <em>reported</em>, not independently re-measured).</li>
+    <li><strong>The chest rule fails:</strong> the popular “contact 1–1.5 ft in front of the chest” could not be validated in any peer-reviewed source. A front-foot reference cannot be converted to a chest reference without stance geometry. Treat it as a coaching cue, never as measured fact.</li>
+    <li><strong>Racket speed context:</strong> professionals ~33 m/s (elite 33.1 ± 2.4 m/s, Landlinger et al. 2010), high-performance youth 31.1 ± 1.9 m/s, club players 21–24 m/s (Blackwell &amp; Knudson 2005, via Reid). Compare within studies only — smoothing methods differ.</li>
+  </ul>
+
+  <h3>Backhand: one hand reaches further forward</h3>
+  <ul>
+    <li>The one-handed backhand contacts <strong>significantly further forward</strong> than the two-handed relative to the hip midpoint (Reid &amp; Elliott 2002, via Genevois et al. 2015). Secondary reporting puts it at <strong>0.59 m (1BH) vs 0.40 m (2BH)</strong> ahead of the hips, with similar lateral offset (0.75 m vs 0.70 m) — label those metres as secondary, not primary. Population: 18 male collegiate players (6 one-handers, 12 two-handers — different players, not the same player hitting both).</li>
+    <li>Cross-court contacts are further forward than down-the-line for both strokes. Topspin one-handers contact further forward than slice one-handers (eastern/western grips for topspin vs continental for slice).</li>
+    <li>Arm at impact: one-handed elbow near-straight (~164° topspin, ~170° slice); two-handed dominant elbow more flexed, wrist more extended. No club-player backhand contact-distance dataset exists — this is collegiate/elite data only.</li>
+  </ul>
+
+  <h3>Serve</h3>
+  <ul>
+    <li>Elite contact at 149.2 ± 2.7% of standing height vs beginner 142.6 ± 4.7% (Girard et al. 2005). For a 180 cm player that is ≈268 cm vs ≈257 cm — an ~11 cm advantage from leg drive and extension, not stature. Elite impact height correlates strongly with vertical ground reaction force (r = 0.85).</li>
+    <li>Arm at impact (meta-analysis, 27 studies; Jacquier-Bret &amp; Gorce 2024): shoulder elevation 110.7 ± 16.9°, elbow flexion 30.1 ± 15.9° — arm high but not vertical, elbow near-straight but not locked. Trophy-position trunk inclination 25.0 ± 7.1°.</li>
+    <li>Toss-to-contact distance varies by serve type (flat more in front, kick more overhead) — coaching consensus, <em>not</em> quantified with one peer-reviewed distance. There is no honest single “cm in front” serve number to publish.</li>
+  </ul>
+
+  <h3>Volley</h3>
+  <ul>
+    <li>Lab ball height at impact (Chao et al. 2008, 15 skilled men, ball machine): condition means of <strong>106.8–122.5 cm</strong> across five lateral locations — but standard deviations run 18.6–42.5 cm and there was <em>no significant difference</em> across locations. These are condition means, not an “optimal band.”</li>
+    <li>Incoming ball velocity at impact was 14.63–18.95 m/s. Volley contact height is largely <em>dictated by the incoming ball</em>, not chosen — the key difference from groundstrokes and serves.</li>
+    <li>No peer-reviewed volley “distance in front of body” measurement exists. “Contact in front” at net is coaching doctrine, supported indirectly by reaction-time and footwork data (ipsilateral step; grip firms only just before impact — Chow et al. 1999).</li>
+  </ul>
+
+  <h3>Return of serve</h3>
+  <ul>
+    <li>Hawk-Eye match heights (secondary summary): return of first serve — men 1.27 m, women 1.17 m; return of second serve — men 1.50 m, women 1.37 m. Substantially higher than rally groundstrokes, reflecting taking the ball earlier and higher, and second-serve bounce.</li>
+    <li>No measured “distance in front” for returns exists in peer-reviewed sources; compact preparation under severe time pressure is the documented feature.</li>
+  </ul>
+
+  <h3>What actually separates elite from club</h3>
+  <p>Not contact height — Hawk-Eye found no difference between top- and lower-ranked men. The differences are racket speed, pelvis/trunk timing (elites peak <em>later</em>: pelvis −0.075 ± 0.008 s vs −0.093 ± 0.012 s before impact; trunk −0.057 ± 0.004 s vs −0.075 ± 0.011 s — Landlinger et al. 2010), anticipation and foot-placement consistency, and contact precision relative to the ball’s apex (computer-vision study: top-level players show higher overlap ratios and smaller vertical deviations, p &lt; 0.001). Chase elite <em>repeatability</em>, not elite heights.</p>
+</section>
+
+<section id="grip">
+  <h2>Grip → face angle: a bias, not a lock</h2>
+  <div class="stat-row">
+    <div class="stat"><div class="big">80.4 ± 3.6°</div><div class="lab">Forehand face angle to the ground at impact — ≈9.6° closed from vertical (Kwon et al. 2017, 13 NCAA Division I men)</div></div>
+    <div class="stat"><div class="big">~130° vs ~100°</div><div class="lab">Elbow angle at forehand impact — eastern vs western grip (Elliott et al., via Reid et al. 2013; 180° = straight)</div></div>
+    <div class="stat"><div class="big">~4°</div><div class="lab">Extra face closure when the grip was forced to semi-western vs preferred — the arm compensates (Busuttil et al. 2023)</div></div>
+  </div>
+  <ul>
+    <li><strong>Kwon 2017 in detail:</strong> face angle ranged 70–85° to the ground (5–20° closed). Only face angle and <em>vertical</em> racket velocity correlated with topspin (p &lt; 0.01). Lab topspin averaged 969 ± 375 rpm — modest next to tour spin, so treat the study as mechanism evidence, not tour numbers.</li>
+    <li><strong>Definitions disagree, so numbers disagree.</strong> Elliott &amp; Marsh report ~7° closed; Choppin (Wimbledon qualifying) reports a mean of 21° — but measured to vertical with different markers. Never merge face-angle figures without stating the reference (to ground vs to vertical).</li>
+    <li><strong>There is no clean grip-by-grip face-angle table.</strong> No study reports “eastern = X°, semi-western = Y°, western = Z°” under matched conditions. What exists: grip changes <em>which</em> actions produce racket speed (eastern: more wrist flexion; western: more ulnar deviation plus shoulder internal rotation — Elliott et al. 1997), and within-grip variation exceeds between-grip mean differences once players compensate.</li>
+    <li><strong>Backhand grips:</strong> topspin grips (eastern/western) vs continental (slice) change contact position and shoulder actions, while wrist/elbow patterns are comparable for matched impact conditions (King et al. 2011, via Genevois). In the two-hander, a non-dominant eastern grip produced faster racket/ball speed than continental at similar accuracy (Busuttil et al. 2020, sub-elite).</li>
+    <li><strong>Serve:</strong> no peer-reviewed mean face angle at serve impact was found. The mechanism is documented — edge-leading ascent, forearm/shoulder rotation squares the face — and segment contributions are quantified (internal rotation 54.2%, hand flexion 31.0% of racket-head velocity; Elliott et al. 1995), but a “continental = X°” number would be invented.</li>
+    <li><strong>Wrist behaviour:</strong> the forehand wrist flexes late in the forward swing but arrives at impact <em>extended</em>. Grip forces rise in the 50 ms before impact (Knudson &amp; White 1989, via Reid) — firmness is about pre-impact stability, not squeezing during contact. One recent small study (Wang 2025) found advanced players show <em>smaller</em> wrist flexion/extension range (45.96 ± 4.39° vs 63.77 ± 6.24°) but <em>larger</em> radial/ulnar deviation (44.87 ± 6.50° vs 23.72 ± 8.67°) than intermediates — selectively mobile, not rigid. Preliminary; single study.</li>
+  </ul>
+</section>
+
+<section id="strike-zone">
+  <h2>The strike zone, honestly</h2>
+  <p>There is <strong>no measured universal optimal height band</strong> in the literature. What exists are <em>preferred</em> heights by grip and <em>typical</em> match heights. Neither is an optimum derived from outcome data — and Hawk-Eye contact height does not separate top-ranked from lower-ranked men, which kills any simple “pros contact higher” story for groundstrokes. (Serve height <em>does</em> differ by level — Girard — so this is stroke-specific.)</p>
+  <ul>
+    <li><strong>The grip × height interaction is real.</strong> Western grips are advantageous where bounce is higher (clay) and more challenging in low, quick conditions (grass): with the hand more under the handle, presenting a square face on a low ball demands more wrist/forearm compensation; on a high ball the same geometry is cheap. Eastern grips invert the profile — comfortable low, expensive high (Reid et al. 2013).</li>
+    <li><strong>Stance acts through rotation, not height.</strong> Open/semi-open stances pair with rotational (western) forehands; square/neutral with more linear (eastern) forehands. No study quantifies “stance X raises contact by Y cm.”</li>
+    <li><strong>Skilled players adjust with height explicitly.</strong> High-accuracy two-handed backhand players linearly adjust racket velocities <em>and</em> face angle as impact height rises (R² 0.36–0.66); low-accuracy players adjust face angle only. Teach height-dependent adjustments — not one swing for all heights.</li>
+  </ul>
+  <div class="card">
+    <strong>Club translation — labelled as coaching synthesis, not measured optima.</strong> Teach the strike zone as grip-relative: eastern — thigh-to-waist comfort; semi-western — waist-to-lower-chest; western — waist-to-chest, struggling below the knee. This is synthesised from the Elliott hip-relative data plus match heights. Any centimetre band published without that label overstates the evidence.
+  </div>
+</section>
+
+<section id="quality">
+  <h2>Contact quality: dwell, sweet spots, off-centre hits</h2>
+  <div class="stat-row">
+    <div class="stat"><div class="big">4–5 ms</div><div class="lab">Ball–string dwell time (Cross 1999; Brody/Cross/Lindsey) — the ball is gone before any conscious correction</div></div>
+    <div class="stat"><div class="big">+33.7 mm</div><div class="lab">Average above-axis impact offset in intermediate forehands — launch angle and wrist load changed; ball speed and spin did not (Ikenaga et al.)</div></div>
+    <div class="stat"><div class="big">79.8 ± 8.6 mm</div><div class="lab">Kwon’s measured hitting-zone length — and it correlated with neither topspin nor accuracy</div></div>
+  </div>
+  <ul>
+    <li><strong>Three different “sweet spots.”</strong> The vibration node (least frame vibration), the centre of percussion (least net jolt to the hand), and the maximum-rebound point (fastest ball) are different places. The best-<em>feel</em> zone lies between the node and the COP, near string-bed centre, a few centimetres wide. Elites aim for the node on forehands (Choppin 2011: 106 shots, 16 ranked players). “Holding the ball on the strings” is feel language, not a controllable duration.</li>
+    <li><strong>Off-centre effects (Ikenaga et al., intermediate forehands):</strong> impacts averaging +33.7 mm above the longitudinal axis (up to 92.4 mm) vs centre showed no significant change in ball speed or spin — but a significantly lower launch angle, the face opening a few degrees <em>after</em> impact (too late to affect that ball), higher wrist-extensor activity, and a ~30 cm rightward net-crossing shift (not significant). Off-axis impacts twist the racket and raise shock to the arm sharply (~3× arm acceleration in Hennig et al. 1992, via secondary summary).</li>
+    <li><strong>A diagnostic link:</strong> delayed timing tends to produce above-axis contact plus a rightward launch (right-handed forehand) — late → high on the strings → pushed right. From one small study (n=8), so use it as a prompt to check timing, not a law.</li>
+    <li><strong>Elite string-bed data:</strong> Choppin’s Wimbledon-qualifying forehands produced outbound spin of 800–2,200 rpm and ball velocities of 25–40 m/s (13 elite players). Tour spin claims above 3,000 rpm were not verified in peer-reviewed sources.</li>
+  </ul>
+</section>
+
+<section id="club">
+  <h2>Club-player diagnostics and drills</h2>
+  <p>Labels: <span class="tag tag-m">Measured</span> directly supported by the research above · <span class="tag tag-i">Inferred</span> consistent with measured mechanisms, not tested as an intervention · <span class="tag tag-c">Coaching heuristic</span> common practice, no direct evidence found.</p>
+
+  <h3>Diagnose in order — cause before symptom</h3>
+  <ol>
+    <li><span class="tag tag-m">Measured</span> <strong>Film the contact frame side-on.</strong> Is contact ahead of the front foot/hip, near hip height (forehand), with the wrist extended and the elbow bent but not collapsed? Compare against the ranges in this page — not against a chest-distance rule.</li>
+    <li><span class="tag tag-m">Measured</span> <strong>Check the grip before the swing</strong> — bevels by feel, non-dominant hand on the throat. The grip must be set during the unit turn; a late grip forces wrist compensation. Busuttil’s ~4° compensation shows why “same face, wrong grip” still costs load.</li>
+    <li><span class="tag tag-i">Inferred</span> <strong>Chart contact height vs error type for 20 balls.</strong> Errors under high time pressure skew into the net; errors with time skew long (Pieper/Weber, via Reid). That pattern points to spacing and time, not face flicking. Context: ~70% of elite groundstrokes involve covering ~3–4 m, and ~45% are played under time pressure on hard courts vs ~30% on clay.</li>
+    <li><span class="tag tag-m">Measured</span> <strong>String-bed audit.</strong> Use impact tape or ball-fuzz marks. Repeated above-axis contact with rightward misses suggests late timing (the Ikenaga pattern); repeated low contact on the one-hander with elbow symptoms warrants a technique review, not harder gripping.</li>
+  </ol>
+
+  <h3>Drills</h3>
+  <ul>
+    <li><span class="tag tag-i">Inferred</span> <strong>Spacing and anticipation:</strong> variable-height feeds that force last-step adjustment (blocked same-height feeds first for novices, per Reid’s practice synthesis). Success criterion = contact-height repeatability, not swing shape. Intermediates anticipate earlier and show lower foot-placement variability than novices — that gap is trainable.</li>
+    <li><span class="tag tag-i">Inferred</span> <strong>Grip-to-height matching:</strong> feed low, mid, and high balls; the player calls the grip-appropriate contact — take it on the rise or back up — instead of forcing one height. This trains the grip × height interaction directly.</li>
+    <li><span class="tag tag-c">Coaching heuristic</span> <strong>Shadow-contact freeze:</strong> swing to the expected contact point, freeze, and check face, wrist, and elbow against the measured configurations. Useful for awareness; no trial evidence found.</li>
+    <li><span class="tag tag-m">Measured basis</span> <strong>Serve height work:</strong> toss plus leg-drive work to raise contact toward full extension (Girard: height follows vertical force, r = 0.85). On video, check the elbow near-straight (~30° flexion) and arm elevation (~111°) — meta-analytic averages, not pass/fail cutoffs.</li>
+  </ul>
+
+  <h3>What not to do</h3>
+  <div class="dont"><span class="tag tag-m">Measured</span> <strong>Don’t flick the wrist forward at the ball</strong> to close or open the face — on forehand or backhand. The wrist should arrive extended; face angle is set by grip plus forearm rotation through the swing. Flicking correlates with tennis-elbow mechanisms and adds negligible speed.</div>
+  <div class="dont"><span class="tag tag-i">Inferred</span> <strong>Don’t reach for late contact</strong> by straightening or locking the elbow, or leaning. Reaching moves elbow and wrist geometry away from every measured impact configuration. Move the feet, or concede height — back up, or take it on the rise.</div>
+  <div class="dont"><span class="tag tag-c">Coaching heuristic</span> <strong>Don’t change grips during the forward swing or mid-rally</strong> without preparation time. Grip changes belong in recovery and the unit turn, via the non-dominant hand. At net, default to continental rather than swapping per volley under time pressure. (No study measured the cost of a grip change in milliseconds — don’t quote one.)</div>
+  <div class="dont"><span class="tag tag-m">Measured</span> <strong>Don’t squeeze harder at contact</strong> to “hold” the ball. It leaves in ~5 ms. Firm up <em>before</em> impact for stability — especially on volleys and off-centre hits.</div>
+  <p class="small">One honest caveat for this whole section: nearly all biomechanics samples are collegiate, elite, or high-performance youth. Club-player (3.0–5.0) contact-point distributions have essentially never been measured — every club translation here is extrapolation, labelled as such.</p>
+</section>
+
+<section id="limits">
+  <h2>Frame-reading limits</h2>
+  <ul>
+    <li>The Sinner reel is an edited broadcast highlight. Contact coordinates, face angles, and string-bed positions cannot be extracted from it — it illustrates <em>that</em> contact is early and in front, never <em>how many centimetres</em>.</li>
+    <li>Face-angle numbers are definition-sensitive: measured to the ground vs to the vertical, with different marker sets, studies differ by more than the effects they report. Always carry the reference with the number.</li>
+    <li>Several key figures are secondary reporting (backhand distances 0.59 vs 0.40 m; the ~26 cm front-foot figure; Hawk-Eye return heights) because primary tables were not openly available. They are labelled secondary wherever they appear.</li>
+    <li>Small samples dominate this literature (Kwon n=13; Busuttil n=11; Ikenaga n=8; anticipation study 5 vs 4). Directions are consistent; exact values should not be treated as population constants.</li>
+  </ul>
+</section>
+
+<section id="unverified">
+  <h2>Could not verify</h2>
+  <ul>
+    <li>Any peer-reviewed validation of “1–1.5 ft in front of the chest,” or any chest-referenced contact distance. Only coaching and forum sources exist.</li>
+    <li>The five-lenses framework as a tested model — no reliability, validity, or outcome study found.</li>
+    <li>A single optimal groundstroke contact-height band (in cm) derived from outcome optimisation.</li>
+    <li>Serve face angle at impact by serve type; a forehand/backhand face-angle table by grip under matched conditions.</li>
+    <li>Forehand contact distance in front of the <em>body</em> (vs front foot) from primary tables; lateral player-to-ball distance for the forehand.</li>
+    <li>Volley contact distance in front of the body (cm); return-of-serve contact distance.</li>
+    <li>A millisecond lag/release timeline for the forehand wrist from peer-reviewed sources; the circulating “wrist contributes ~1%” figure (forum attribution; primary source not retrieved).</li>
+    <li>Adjustment-step counts, grip-change duration in milliseconds, and randomised trials of spacing drills for club players.</li>
+    <li>Tour match spin rates above 3,000 rpm from peer-reviewed tracking — verified lab/qualifying ranges are lower (800–2,200 rpm).</li>
+    <li>Prescriptive spine-angle (trunk flexion) values for groundstroke contact. Serve trunk inclination is verified; a groundstroke spine rule is not.</li>
+    <li>Club-player (3.0–5.0 NTRP) contact-point distributions — the population this page is written for is the population that has not been measured.</li>
+  </ul>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <p class="small">All read 2026-11-28. Peer-reviewed sources preferred; secondary summaries are marked.</p>
+  <ol class="sources">
+    <li>Kwon et al. 2017 — forehand racquet kinematics &amp; topspin. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5721180/">pmc.ncbi.nlm.nih.gov/articles/PMC5721180</a></li>
+    <li>Reid, Elliott &amp; Crespo 2013 — forehand mechanics review. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3761830/">pmc.ncbi.nlm.nih.gov/articles/PMC3761830</a></li>
+    <li>Genevois et al. 2015 — backhand groundstrokes review. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4306773/">pmc.ncbi.nlm.nih.gov/articles/PMC4306773</a></li>
+    <li>Landlinger et al. 2010 — forehand key factors by skill level. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3761808/">pmc.ncbi.nlm.nih.gov/articles/PMC3761808</a></li>
+    <li>Girard, Micallef &amp; Millet 2005 — lower-limb activity, power serve. <a href="https://pubmed.ncbi.nlm.nih.gov/15947729/">pubmed.ncbi.nlm.nih.gov/15947729</a></li>
+    <li>Jacquier-Bret &amp; Gorce 2024 — serve kinematics systematic review / meta-analysis (Frontiers). <a href="https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2024.1432030/pdf">frontiersin.org — 10.3389/fspor.2024.1432030</a></li>
+    <li>Chao et al. 2008 (ISBS) — kinematic analysis of the tennis volley. <a href="https://ojs.ub.uni-konstanz.de/cpa/article/download/1922/1790">ojs.ub.uni-konstanz.de/cpa/article/download/1922/1790</a></li>
+    <li>Ikenaga et al. — ball impact location, forehand (MDPI Proceedings). <a href="https://www.mdpi.com/2504-3900/49/1/89">mdpi.com/2504-3900/49/1/89</a></li>
+    <li>Cross — sweet spots of a tennis racquet. <a href="https://www.physics.sydney.edu.au/~cross/PUBLICATIONS/4. RacquetSweetSpot.PDF">physics.sydney.edu.au — RacquetSweetSpot</a></li>
+    <li>Cross 1999 — impact of a ball with a bat or racket (Am J Phys). <a href="http://www.physics.usyd.edu.au/~cross/PUBLICATIONS/9.%20ImpactofBall.pdf">physics.usyd.edu.au — Impact of Ball</a></li>
+    <li>Choppin, Goodwill &amp; Haake 2011 — Wimbledon qualifying impact characteristics (Sports Engineering). <a href="https://link.springer.com/article/10.1007/s12283-011-0062-7?error=cookies_not_supported&amp;code=94d8f773-e483-4cfc-90e2-7db9e584dcb3">link.springer.com/article/10.1007/s12283-011-0062-7</a></li>
+    <li>Busuttil et al. 2023 (ISBS) — grip-constraint tool, forehands. <a href="https://shura.shu.ac.uk/32134/1/THE ACUTE EFFECTS OF A GRIP-CONSTRAINT TOOL ON UPPER BODY AND RAC.pdf">shura.shu.ac.uk/32134</a></li>
+    <li>Whiteside et al. 2015 (ISBS) — Hawk-Eye, top vs lower ranked, Australian Open. <a href="https://ojs.ub.uni-konstanz.de/cpa/article/view/6659/6018">ojs.ub.uni-konstanz.de/cpa/article/view/6659/6018</a></li>
+    <li>Tennis Match KPIs ebook (secondary summary, incl. Hawk-Eye contact heights). <a href="https://athleticperformanceacademy.co.uk/wp-content/uploads/woocommerce_uploads/2022/09/Tennis-Match-KPIs-rqbwcp.pdf">athleticperformanceacademy.co.uk — Tennis Match KPIs</a></li>
+    <li>Elliott, Takahashi &amp; Noffal 1997 — grip position &amp; upper-limb contributions (abstract). <a href="https://www.researchgate.net/publication/287167307_The_Influence_of_Grip_Position_on_Upper_Limb_Contributions_to_Racket_Head_Velocity_in_a_Tennis_Forehand">researchgate.net/publication/287167307</a></li>
+    <li>Elliott, Marshall &amp; Noffal 1995 — serve segment contributions (CiNii record). <a href="https://cir.nii.ac.jp/crid/1363951795398818816">cir.nii.ac.jp/crid/1363951795398818816</a></li>
+    <li>Knudson &amp; Blackwell 2005 — variability of impact kinematics. <a href="https://www.researchgate.net/publication/225748153_Variability_of_impact_kinematics_and_margin_for_error_in_the_tennis_forehand_of_advanced_players">researchgate.net/publication/225748153</a></li>
+    <li>Reid &amp; Elliott 2002 backhand distances — secondary reporting (MyTennis). <a href="https://mytennis.uk/tactics/backhand/one-handed-contact/">mytennis.uk/tactics/backhand/one-handed-contact</a></li>
+    <li>Reid &amp; Elliott 2002 backhand distances — secondary reporting (SoCal Adult Tennis). <a href="https://socaladulttennis.com/technique/one-vs-two-handed-backhand/">socaladulttennis.com/technique/one-vs-two-handed-backhand</a></li>
+    <li>TennisIA forehand guide (secondary: Elliott &amp; Marsh 26 cm figure). <a href="https://tennis-ia.com/en/guide/dritto-topspin/">tennis-ia.com/en/guide/dritto-topspin</a></li>
+    <li>Huang et al. — computer-vision contact point characteristics (J Hum Kinet). <a href="https://jhk.termedia.pl/pdf-221547-142194?filename=Computer-Vision-Based-Ana.pdf">jhk.termedia.pl — Computer-Vision-Based Analysis</a></li>
+    <li>Wang 2025 — wrist biomechanics by skill level (APJCRI). <a href="http://apjcriweb.org/content/vol11no9/32.pdf">apjcriweb.org/content/vol11no9/32.pdf</a></li>
+    <li>Video source: Tennis TV reel (Sinner compilation), Facebook. <a href="https://www.facebook.com/reel/969511942679473">facebook.com/reel/969511942679473</a></li>
+  </ol>
+</section>
+
+<footer>
+  <p>Deep-research replacement for the earlier synthesis page on contact point architecture. Figures are reproduced with their study populations and evidence labels; secondary figures are marked as secondary. Research compiled 2026-11-28.</p>
+</footer>
+
+</div>
+<nav class="post-nav"><a href="tiebreak-pressure.html">← Tie-Break Pressure</a><a href="index.html">All Research</a><a href="wave-generation-control.html">Wave Generation &amp; Neurological Control →</a></nav>
+<footer class="tu-footer">
+<p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
+<p class="meta">Tennis Unified Library · Tennis Future Lab · Research Index</p>
+</footer>
 </body>
 </html>
