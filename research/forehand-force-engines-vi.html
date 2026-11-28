@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<link rel="stylesheet" href="../styles.css">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Nghiên cứu về các động cơ tạo lực của cú thuận tay: Cánh tay không thuận, phản xoay và căn thời điểm</title>
+<style>
+  button, [role="button"], select, summary { min-height: 2.25rem; }
+  * { box-sizing: border-box; }
+  :root{
+    --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece4; --ink:#1a1d21; --muted:#5a6068;
+    --line:#ddd8cc; --accent:#8a3b12; --accent2:#1f5c3a; --warn:#8a3b12; --good:#1f5c3a;
+    --badge-ref:#7a1f1f; --badge-ref-bg:#fbe9e9; --badge-corr:#7a5a00; --badge-corr-bg:#fdf3d0;
+    --badge-unv:#3d3d6b; --badge-unv-bg:#e8e8f5; --badge-part:#1f5c3a; --badge-part-bg:#e2f0e6;
+    --chart-bg:#ffffff; --chart-line:#ddd8cc;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#14161a; --surface:#1e2126; --surface2:#262a30; --ink:#ece9e2; --muted:#a8adb5;
+      --line:#3a3f46; --accent:#e8a06a; --accent2:#7ec99a; --warn:#e8a06a; --good:#7ec99a;
+      --badge-ref:#f0a0a0; --badge-ref-bg:#3d2222; --badge-corr:#e8d07a; --badge-corr-bg:#3d3517;
+      --badge-unv:#b0b0e8; --badge-unv-bg:#2a2a44; --badge-part:#7ec99a; --badge-part-bg:#1e3326;
+      --chart-bg:#1e2126; --chart-line:#3a3f46;
+    }
+  }
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Iowan Old Style',serif;line-height:1.65;font-size:17px}
+  .sans{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px 64px}
+  header.hero{padding:36px 0 8px}
+  .kicker{font-family:-apple-system,'Segoe UI',sans-serif;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 10px}
+  h1{font-size:2.15rem;line-height:1.15;margin:0 0 14px;font-weight:700}
+  h2{font-size:1.45rem;line-height:1.25;margin:44px 0 12px;border-bottom:2px solid var(--line);padding-bottom:8px}
+  h3{font-size:1.12rem;margin:26px 0 8px}
+  p{margin:0 0 14px}
+  .lede{font-size:1.08rem;color:var(--ink)}
+  .meta{font-family:-apple-system,'Segoe UI',sans-serif;font-size:.85rem;color:var(--muted)}
+  a{color:var(--accent)}
+  section{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px 22px 10px;margin:22px 0}
+  section.plain{background:transparent;border:none;padding:0}
+  .vidgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:640px){.vidgrid{grid-template-columns:1fr} h1{font-size:1.7rem}}
+  video{width:100%;border-radius:8px;background:#000;display:block}
+  .cap{font-family:-apple-system,'Segoe UI',sans-serif;font-size:.82rem;color:var(--muted);margin-top:6px}
+  img.sheet{width:100%;border-radius:8px;display:block}
+  ul,ol{margin:0 0 14px;padding-left:22px}
+  li{margin-bottom:8px}
+  .takeaways li{margin-bottom:12px}
+  .badge{display:inline-block;font-family:-apple-system,'Segoe UI',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;vertical-align:middle;margin-right:8px}
+  .b-ref{color:var(--badge-ref);background:var(--badge-ref-bg)}
+  .b-corr{color:var(--badge-corr);background:var(--badge-corr-bg)}
+  .b-unv{color:var(--badge-unv);background:var(--badge-unv-bg)}
+  .b-part{color:var(--badge-part);background:var(--badge-part-bg)}
+  .claim{border-top:1px solid var(--line);padding:16px 0 6px}
+  .claim:first-of-type{border-top:none}
+  .claim q{font-style:italic}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  .tabs button{font-family:-apple-system,'Segoe UI',sans-serif;font-size:.88rem;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);cursor:pointer;min-height:2.5rem}
+  .tabs button[aria-selected="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+  @media (prefers-color-scheme: dark){.tabs button[aria-selected="true"]{color:#14161a}}
+  .panel{display:none}
+  .panel.on{display:block}
+  .statrow{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 16px}
+  .stat{flex:1 1 150px;background:var(--surface2);border-radius:8px;padding:12px 14px}
+  .stat .n{font-size:1.5rem;font-weight:700;line-height:1.1}
+  .stat .l{font-family:-apple-system,'Segoe UI',sans-serif;font-size:.78rem;color:var(--muted)}
+  .tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 16px}
+  table{border-collapse:collapse;width:100%;font-size:.92rem}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:break-word}
+  @media(max-width:640px){ table{font-size:.84rem;table-layout:fixed;width:100%} th,td{padding:6px 7px;word-break:break-word} }
+  th{background:var(--surface2);font-family:-apple-system,'Segoe UI',sans-serif;font-size:.8rem}
+  .note{background:var(--surface2);border-radius:8px;padding:14px 16px;margin:0 0 16px;font-size:.95rem}
+  .warnbox{border:1px solid var(--accent);border-radius:8px;padding:14px 16px;margin:0 0 16px}
+  .srcs{font-size:.9rem}
+  .srcs li{margin-bottom:6px;word-break:break-word}
+  footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-family:-apple-system,'Segoe UI',sans-serif;font-size:.82rem;color:var(--muted)}
+  .chartbox{background:var(--chart-bg);border:1px solid var(--chart-line);border-radius:8px;padding:14px;margin:0 0 16px;overflow-x:auto}
+  svg text{font-family:-apple-system,'Segoe UI',sans-serif}
+</style>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="canonical" href="https://protennis-player.github.io/research/forehand-force-engines-vi.html">
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/forehand-force-engines.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/forehand-force-engines-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/forehand-force-engines.html">
+<style>
+.breadcrumb{max-width:880px;margin:0 auto;padding:22px 20px 0}
+.breadcrumb,.breadcrumb a{color:#54656f}
+.hero p,.section-head p,.meta{color:#44503f}
+.eyebrow{color:#17573a}
+.site-top .site-brand,.site-top .brand{color:#d4ff14}
+.site-top .site-nav a.active{color:#d4ff14}
+.post-nav{max-width:880px;margin-left:auto;margin-right:auto;padding-left:20px;padding-right:20px}
+.tu-footer,.tu-footer p,.tu-footer a{color:#54656f}
+@media (prefers-color-scheme: dark){
+.breadcrumb,.breadcrumb a{color:#a7b7c2}
+.hero p,.section-head p,.meta{color:#c3ccb8}
+.eyebrow{color:#8fd0a8}
+.tu-footer,.tu-footer p,.tu-footer a{color:#a7b7c2}
+}
+</style>
+</head>
+<body>
+<header class="site-top">
+  <a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a>
+  <nav class="site-nav" aria-label="Các mục">
+    <a href="../index-vi.html">Nghiên cứu quần vợt</a>
+    <a href="index-vi.html" class="active">Mục lục nghiên cứu</a>
+    <a href="../index-vi.html#stroke-guides">Hướng dẫn cú đánh</a>
+    <a href="taichi-volley-vi.html">Volley Thái Cực</a>
+    <span class="lang-toggle"><a href="forehand-force-engines.html">EN</a> | <a href="forehand-force-engines-vi.html" aria-current="page">VI</a></span>
+      </nav>
+  <div class="site-right">Tennis Unified Library</div>
+</header>
+<div class="breadcrumb"><a href="../index-vi.html">Nghiên cứu quần vợt</a> / <a href="index-vi.html">Mục lục nghiên cứu</a> / Các động cơ tạo lực của cú thuận tay: Cánh tay không thuận, phản xoay và căn thời điểm</div>
+
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">Nghiên cứu sâu · Cơ sinh học cú thuận tay</p>
+  <h1>Các động cơ tạo lực của cú thuận tay: Cánh tay không thuận, phản xoay và căn thời điểm</h1>
+  <p class="lede">Điều gì thực sự tạo ra tốc độ vợt trong cú thuận tay — và cánh tay tự do làm được gì và không làm được gì. Trang này thay thế một bản tổng hợp trước đó, trong đó các khẳng định về một “động cơ nửa ẩn” ở cánh tay không thuận được kiểm chứng từng khẳng định một dưới đây đối chiếu với tài liệu cơ sinh học đã qua bình duyệt.</p>
+  <p class="meta">Ngày nghiên cứu: 28 tháng Mười Một năm 2026 · Đối tượng: tay vợt câu lạc bộ trình độ 3.0–5.0 NTRP, tay vợt trẻ, huấn luyện viên · Mọi số liệu đều kèm theo nghiên cứu và nhóm đối tượng của nó. Tay vợt chuyên nghiệp nam đỉnh cao không phải là tay vợt câu lạc bộ.</p>
+</header>
+
+<section>
+  <h2 style="margin-top:0;border:none;padding:0">Xem trước: điểm neo hình ảnh</h2>
+  <p>Đoạn reel của Tennis Channel từ Nitto ATP Finals, Torino (đăng ngày 16 tháng Mười Một năm 2025): Carlos Alcaraz đánh một cú thuận tay thắng điểm trong nhà. Hãy quan sát bàn tay trái đặt trên cổ vợt trong lúc xoay người đồng bộ, độ cuộn xoắn của vai, điểm tiếp xúc ở phía trước, và cánh tay trái gập ngang qua thân người ở giai đoạn kết thúc — rồi đọc xem bằng chứng trong phòng thí nghiệm nói những chuyển động đó thực sự làm gì.</p>
+  <div class="vidgrid">
+    <div>
+      <video controls preload="metadata" playsinline src="../media/forehand-force-engines-research/forehand_reel.mp4"></video>
+      <p class="cap">Đoạn reel gốc (24 s, ~30 fps). Nguồn: Tennis Channel qua Facebook — <a href="https://www.facebook.com/reel/2079037126245074/">facebook.com/reel/2079037126245074</a></p>
+    </div>
+    <div>
+      <video controls preload="metadata" playsinline src="../media/forehand-force-engines-research/forehand_slowmotion_0.5x.mp4"></video>
+      <p class="cap">Quay chậm 0.5× của cùng đoạn reel.</p>
+    </div>
+  </div>
+  <img class="sheet" src="../media/forehand-force-engines-research/contact_sheet.jpg" alt="Bảng hình liên hoàn gồm các khung hình từ đoạn reel cú thuận tay của Alcaraz cho thấy xoay người đồng bộ, độ cuộn xoắn, tiếp xúc và kết thúc" />
+  <p class="cap">Bảng hình liên hoàn từ đoạn reel. Các khung hình cho thấy bàn tay không thuận đặt trên cổ vợt trong lúc xoay người đồng bộ và cánh tay trái áp ngang qua thân người khi cánh tay đánh tăng tốc.</p>
+  <div class="warnbox">
+    <p style="margin:0"><strong>Giới hạn, nói thẳng:</strong> đây là một đoạn nổi bật đã qua dựng, có phát lại và cận cảnh, ở mức ~30 fps. Góc độ tách hông–vai, vận tốc góc và căn thời điểm của cánh tay không thuận <strong>không thể đo được</strong> từ các khung hình này. Câu bình luận “gần 110 mph” là một ước tính, không phải dữ liệu. Đoạn reel chỉ là điểm neo hình ảnh — mọi khẳng định cơ sinh học trên trang này đều đến từ các nghiên cứu đã công bố dưới đây.</p>
+  </div>
+</section>
+
+<section>
+  <h2 style="margin-top:0;border:none;padding:0">Các điểm chính</h2>
+  <ol class="takeaways">
+    <li><strong>Các động cơ đã được đo là chân → khung chậu → thân người → vai, không phải cánh tay tự do.</strong> Đỉnh xoay khung chậu ở tay vợt đỉnh cao là ~541°/s và đỉnh xoay thân người là ~745°/s, với tốc độ ngang của đầu vợt ~33 m/s (Landlinger và cộng sự 2010, 6 tay vợt chuyên nghiệp ATP). Cánh tay không thuận <strong>không có đóng góp nào vào tốc độ vợt được đo</strong> trong bất kỳ nghiên cứu cú thuận tay đã qua bình duyệt nào được tìm thấy.</li>
+    <li><strong>Căn thời điểm quan trọng hơn độ lớn của đỉnh.</strong> Tay vợt đỉnh cao và tay vợt trẻ hiệu suất cao đạt vận tốc đỉnh tương tự và độ tách tối đa tương tự. Điều phân biệt họ là <em>thời điểm</em> các đỉnh xuất hiện: đỉnh khung chậu và thân người của tay vợt đỉnh cao đến muộn hơn ~18 ms, gần thời điểm chạm bóng hơn, nên vận tốc <em>tại thời điểm chạm bóng</em> của tay vợt đỉnh cao cao hơn nhiều (khung chậu 295 so với 168°/s; thân người trên 453 so với 292°/s).</li>
+    <li><strong>Độ tách là có thật nhưng vừa phải — và quan niệm “càng nhiều = càng nhanh” chưa được chứng minh trong quần vợt.</strong> Độ tách ở giai đoạn vung vợt ra sau trưởng thành là ~20–30°. Các giá trị tối đa trong giai đoạn vung vợt về trước của Landlinger: tay vợt đỉnh cao −27.0°, tay vợt trẻ hiệu suất cao −33.0°. Các tay vợt trẻ có độ tách <em>lớn hơn</em> và vợt <em>chậm hơn</em>.</li>
+    <li><strong>Câu chuyện “áp tay như phanh để chuyển mô-men động lượng” là ẩn dụ huấn luyện, không phải phép đo — và dấu vật lý của nó còn gây tranh cãi.</strong> Không có nghiên cứu nào theo dõi cánh tay tự do xuyên suốt cú thuận tay hoặc định lượng sự chuyển mô-men động lượng từ nó. Kéo khối lượng vào trong, theo logic mô-men quán tính, sẽ có xu hướng <em>tăng tốc</em> độ xoay thân người, chứ không phải phanh nó lại.</li>
+    <li><strong>Tư thế đứng là sự đánh đổi, không phải thứ bậc.</strong> Tư thế vuông/trung lập có xu hướng tạo tốc độ bằng hoặc cao hơn một chút trong các thử nghiệm phòng thí nghiệm và chạy; tư thế mở đạt mức tương đương trong các nghiên cứu khác nhờ xoay thân người nhiều hơn và công hướng lên nhiều hơn, đồng thời chiếm ưu thế ở những quả bóng rộng/phòng thủ. Mô-men xoắn ở cánh tay trên <em>không</em> cao hơn ở tư thế mở — mối lo về tải trọng rõ ràng là tư thế mở <em>phòng thủ</em> ở hông và gối.</li>
+    <li><strong>Đối với tay vợt câu lạc bộ: hãy tổ chức động tác xoay, đừng tạo ra các cực đoan.</strong> Giữ bàn tay không thuận trên cổ vợt để tổ chức xoay người đồng bộ và khoảng cách — phù hợp với các tài liệu huấn luyện của ITF và quan sát phổ biến ở tay vợt đỉnh cao, mặc dù mức độ ảnh hưởng nhân quả của nó chưa được đo. Sau đó hãy để cánh tay tự do duỗi ra và gập lại một cách tự nhiên.</li>
+  </ol>
+</section>
+
+<section>
+  <h2 style="margin-top:0;border:none;padding:0">Kiểm chứng khẳng định: trang cũ đã nói gì, và điều gì còn đứng vững</h2>
+  <p>Phiên bản trước của trang này đưa ra năm khẳng định về cánh tay không thuận. Mỗi khẳng định được kiểm chứng đối chiếu với tài liệu. Các kết luận sử dụng cách diễn đạt của báo cáo nghiên cứu.</p>
+
+  <div class="claim">
+    <p><span class="badge b-ref">Bị bác bỏ về mặt khoa học</span><strong>(a)</strong> <q>Hoàn toàn không phải là một công cụ hỗ trợ cân bằng thụ động, cánh tay không thuận hoạt động như một ‘động cơ nửa ẩn’ … điều phối năm nhiệm vụ then chốt: cuộn xoắn, tạo khung, trình tự, chuyển giao và phanh.</q></p>
+    <p>Không có bài báo đã qua bình duyệt nào định nghĩa, kiểm tra hay tán thành một mô hình năm nhiệm vụ cho cánh tay không thuận. “Động cơ” hàm ý tạo năng lượng cho tốc độ vợt; các bộ tạo lực đã được đo là xoay trục khung chậu/thân người, gập ngang/khép vai, xoay trong vai và chuyển động bàn tay (Reid, Elliott &amp; Crespo 2013). Cánh tay tự do không xuất hiện trong bất kỳ phân tích đóng góp nào. Hai từ có sự ủng hộ huấn luyện yếu hơn — <em>cuộn xoắn</em> (bàn tay tự do hỗ trợ đưa vợt ra sau và xoay vai) và cân bằng/khoảng cách — trong khi <em>tạo khung, trình tự, chuyển giao, phanh</em> đều chưa được đo. Mô hình năm nhiệm vụ chỉ có thể xuất hiện dưới dạng ẩn dụ huấn luyện được ghi nhãn rõ ràng. Cách diễn đạt thay thế: “Huấn luyện viên dùng cánh tay tự do như một công cụ tổ chức cho động tác xoay và khoảng cách. Liệu nó có cộng thêm tốc độ vợt, sắp xếp trình tự của chuỗi động lực, hay phanh độ xoay hay không vẫn chưa được đo.”</p>
+  </div>
+
+  <div class="claim">
+    <p><span class="badge b-corr">Đã sửa</span><strong>(b)</strong> <q>Trong lúc xoay người đồng bộ, bàn tay không thuận dẫn cây vợt ngang qua thân người, nạp độ xoay ngực và thiết lập một khung ngực–tay liên kết.</q></p>
+    <p>Có thể chấp nhận như một mô tả huấn luyện; cơ chế và giải phẫu bị phóng đại. Các vị trí vung vợt ra sau trưởng thành (hông ~90°, vai ~110° so với đường biên cuối sân; độ tách 20–30°) đã được đo, nhưng không có nghiên cứu nào tách riêng vai trò nhân quả của bàn tay — tay vợt xoay người với bàn tay đặt trên cổ vợt, song không có nghiên cứu nào so sánh biên độ xoay khi có và không có bàn tay dẫn. Các nghiên cứu đo <em>thân người</em> và <em>khung chậu</em>, không phải “độ xoay ngực” một cách cụ thể, và “khung ngực–tay liên kết” không có định nghĩa hay phép đo cơ sinh học nào. Các nguồn huấn luyện mô tả một quy trình: bàn tay đặt nhẹ trên cổ vợt trong giai đoạn đầu của xoay người đồng bộ, sau đó thả ra và duỗi gần như song song với đường biên cuối sân.</p>
+  </div>
+
+  <div class="claim">
+    <p><span class="badge b-ref">Bị bác bỏ về mặt thực tế</span><strong>(c)</strong> <q>Khi hông mở xoắn, cánh tay không thuận áp vào/phanh vào thân người, ngăn ngực xoay quá mức và chuyển mô-men động lượng vào cánh tay đánh.</q></p>
+    <p>Không có nghiên cứu cú thuận tay nào đo động học của động tác áp cánh tay tự do, độ xoay quá mức của ngực khi có/không có động tác áp, hay sự chuyển mô-men động lượng từ cánh tay tự do sang cánh tay đánh. Landlinger và cộng sự ghi nhận khung chậu và thân người giảm tốc một cách tự nhiên, không cần chặn các phân đoạn — và vai gần như song song với lưới tại thời điểm chạm bóng và tiếp tục xoay vào giai đoạn kết thúc; độ xoay không dừng lại tại điểm tiếp xúc. Vật lý cũng đi theo chiều ngược lại: áp tay kéo khối lượng cánh tay lại gần trục xoay hơn, làm giảm mô-men quán tính, điều này sẽ có xu hướng <em>làm tăng</em> vận tốc góc của thân người (hiệu ứng vận động viên trượt băng), chứ không phải phanh nó lại. Việc cánh tay tự do gập ngang qua thân người thực sự được quan sát trên video; “phanh + chuyển giao” với tư cách chức năng đã được chứng minh của nó thì không.</p>
+  </div>
+
+  <div class="claim">
+    <p><span class="badge b-unv">Không thể kiểm chứng</span><strong>(d)</strong> <q>Kéo mở cánh tay không thuận quá sớm làm rò rỉ mô-men xoắn xoay trước khi vai đánh đạt độ trễ tối đa.</q></p>
+    <p>Không có dữ liệu đo lường. Không có nghiên cứu nào thao tác thời điểm mở cánh tay tự do và đo mô-men xoắn, độ trễ hay tốc độ vợt, và “rò rỉ mô-men xoắn xoay” không có định nghĩa thao tác trong tài liệu. Các sự kiện đo lường liên quan — tay vợt trẻ đạt đỉnh khung chậu/thân người sớm hơn ~18 ms với vận tốc tại thời điểm chạm bóng thấp hơn; duỗi cổ tay đạt đỉnh ~55 ms trước khi chạm bóng — liên quan đến khung chậu, thân người và cổ tay, <em>không phải</em> cánh tay tự do, và không được gán sai cho nó. Huấn luyện viên quả thực cảnh báo không nên hạ thấp hay mở cánh tay tự do quá sớm; hãy trình bày điều đó như quan sát huấn luyện với mức độ ảnh hưởng chưa biết.</p>
+  </div>
+
+  <div class="claim">
+    <p><span class="badge b-part">Được ủng hộ một phần</span><strong>(e)</strong> Điểm chính huấn luyện: <q>Dùng bàn tay không thuận để hoàn thành xoay người đồng bộ và bám sát trái bóng đang đến, sau đó áp nó một cách trơn tru gần xương sườn như một phanh xoay xuyên qua điểm tiếp xúc.</q></p>
+    <p>Giữ nửa đầu, sửa nửa sau. Đặt bàn tay trên cổ vợt để tổ chức xoay người đồng bộ, và duỗi/chỉ bàn tay tự do để phán đoán khoảng cách và bám sát trái bóng, phù hợp với mô tả trong sách giáo khoa của Elliott, Reid &amp; Crespo (2009) và sự đồng thuận huấn luyện — được ghi nhãn “huấn luyện/sách giáo khoa ITF, mức độ ảnh hưởng chưa được đo.” Nửa sau trở thành: “hãy để cánh tay gập lại một cách tự nhiên khi thân người xoay; đừng ép áp tay để phanh độ xoay.” Và bổ sung ưu tiên còn thiếu: đòn bẩy hiệu suất đã được đo là <em>căn thời điểm</em> xoay khung chậu/thân người, được dẫn động bởi lực đạp của chân sau — không phải vị trí của cánh tay tự do.</p>
+  </div>
+</section>
+
+<section>
+  <h2 style="margin-top:0;border:none;padding:0">Các động cơ đã được đo: trình tự và căn thời điểm</h2>
+  <p>Mọi số liệu dưới đây đều từ Landlinger và cộng sự (2010a), 6 tay vợt chuyên nghiệp ATP đỉnh cao (thứ hạng tốt nhất ~347) so với 7 tay vợt trẻ hiệu suất cao (top-15 toàn quốc, ~16 tuổi), trừ khi được ghi nhãn khác. Chạm vào một phân đoạn để khám phá chuỗi động lực.</p>
+
+  <div class="tabs" role="tablist" aria-label="Các phân đoạn của chuỗi động lực">
+    <button role="tab" aria-selected="true" data-tab="t-legs">Lực đạp chân sau</button>
+    <button role="tab" aria-selected="false" data-tab="t-pelvis">Khung chậu</button>
+    <button role="tab" aria-selected="false" data-tab="t-trunk">Thân người</button>
+    <button role="tab" aria-selected="false" data-tab="t-shoulder">Xoay trong vai</button>
+    <button role="tab" aria-selected="false" data-tab="t-racket">Vợt</button>
+  </div>
+
+  <div class="panel on" id="t-legs">
+    <h3>Lực đạp chân sau khởi động chuỗi động lực</h3>
+    <p>Duỗi chân sau tối đa đạt đỉnh ở −69 ms so với thời điểm chạm bóng ở tay vợt đỉnh cao — ngay trước các đỉnh vận tốc góc của khung chậu và thân người. Nghiên cứu về lực phản ứng mặt đất (Shimokawa và cộng sự 2020, n=9) nhận thấy lực đỉnh trước–sau (hướng về trước) là yếu tố dự đoán GRF đơn lẻ tốt nhất cho tốc độ bóng (R²=0.26; cả ba thành phần đỉnh R²=0.37): lực đẩy về trước quan trọng, nhưng phần lớn phương sai tốc độ bóng nằm ở vận tốc các phân đoạn và căn thời điểm. Khi tốc độ bóng tăng từ chậm đến nhanh, <em>vận tốc</em> góc của khớp tăng nhiều hơn hẳn <em>góc</em> khớp — vận tốc xoay thân người +99% so với góc +28% (Seeley và cộng sự 2011, 12 nam giới kỹ năng cao).</p>
+  </div>
+  <div class="panel" id="t-pelvis">
+    <h3>Khung chậu: đỉnh 540.5°/s ở −75 ms</h3>
+    <div class="statrow">
+      <div class="stat"><div class="n">540.5°/s</div><div class="l">Vận tốc góc đỉnh của khung chậu ở tay vợt đỉnh cao</div></div>
+      <div class="stat"><div class="n">−75 ms</div><div class="l">Thời điểm đỉnh so với thời điểm chạm bóng (tay vợt đỉnh cao)</div></div>
+      <div class="stat"><div class="n">295 vs 168°/s</div><div class="l">Tại thời điểm chạm bóng: tay vợt đỉnh cao so với tay vợt trẻ HP (p&lt;0.01)</div></div>
+    </div>
+    <p>Tay vợt trẻ hiệu suất cao đạt đỉnh ở mức tương tự 505.2°/s — nhưng ở −93 ms, sớm hơn ~18 ms. Đến thời điểm chạm bóng, vận tốc khung chậu của họ đã giảm xuống 168°/s, trong khi tay vợt đỉnh cao vẫn ở 295°/s. Độ lớn của đỉnh không phân biệt các trình độ; thời điểm của đỉnh mới phân biệt.</p>
+  </div>
+  <div class="panel" id="t-trunk">
+    <h3>Thân người: đỉnh 745.0°/s ở −57 ms</h3>
+    <div class="statrow">
+      <div class="stat"><div class="n">745.0°/s</div><div class="l">Vận tốc góc đỉnh của thân người ở tay vợt đỉnh cao</div></div>
+      <div class="stat"><div class="n">−57 ms</div><div class="l">Thời điểm đỉnh so với thời điểm chạm bóng (tay vợt đỉnh cao)</div></div>
+      <div class="stat"><div class="n">453 vs 292°/s</div><div class="l">Thân người trên tại thời điểm chạm bóng: tay vợt đỉnh cao so với tay vợt trẻ HP</div></div>
+    </div>
+    <p>Độ tách tối đa xảy ra ở −168 ms (tay vợt đỉnh cao), sau các độ căn chỉnh tối đa của hông (−243 ms) và vai (−231 ms), vì hông bắt đầu tiến về trước trong khi vai vẫn đang xoay ra sau — một trình tự phù hợp với kéo giãn trước của thân người. Xoay thân người cũng hỗ trợ kéo giãn trước các cơ xoay trong vai (Reid và cộng sự 2013). Không có nghiên cứu nào báo cáo năng lượng đàn hồi được lưu trữ hay hoàn trả tính bằng joule; “kéo giãn” ở đây là một góc động học, không phải phép đo năng lượng.</p>
+  </div>
+  <div class="panel" id="t-shoulder">
+    <h3>Xoay trong vai: đỉnh 793.7°/s — thời điểm còn tranh cãi</h3>
+    <div class="statrow">
+      <div class="stat"><div class="n">793.7°/s</div><div class="l">Vận tốc xoay trong vai đỉnh ở tay vợt đỉnh cao (Landlinger)</div></div>
+      <div class="stat"><div class="n">+24 ms</div><div class="l">Thời điểm đỉnh của Landlinger: SAU khi chạm bóng</div></div>
+      <div class="stat"><div class="n">~−10 ms</div><div class="l">Elliott/Takahashi/Marshall: đỉnh TRƯỚC khi chạm bóng</div></div>
+    </div>
+    <p><strong>Hãy báo cáo cả hai mô hình.</strong> Trong mô hình Plug-In Gait của Landlinger, đỉnh xoay trong rơi vào +24 ms sau khi chạm bóng (chính các tác giả cũng khuyến nghị diễn giải thận trọng đối với xoay trong vai), nên bản thân đỉnh không thể cộng thêm tốc độ tại thời điểm chạm bóng — vận tốc <em>tại</em> thời điểm chạm bóng mới là điều quan trọng. Nghiên cứu quang học trước đó (Elliott, Takahashi &amp; Marshall) đặt đỉnh ở ~10 ms <em>trước</em> khi chạm bóng (16.6 rad/s giảm xuống 15.3 tại thời điểm chạm bóng). Cả hai đều đồng ý vận tốc xoay trong rất cao trong suốt cửa sổ chạm bóng. Đừng bao giờ nêu “+24 ms” như một giá trị phổ quát.</p>
+  </div>
+  <div class="panel" id="t-racket">
+    <h3>Vợt: 33.1 m/s ở tay vợt đỉnh cao so với 31.1 m/s ở tay vợt trẻ</h3>
+    <div class="statrow">
+      <div class="stat"><div class="n">33.1 m/s</div><div class="l">Tốc độ ngang của đầu vợt ở tay vợt đỉnh cao</div></div>
+      <div class="stat"><div class="n">31.1 m/s</div><div class="l">Tay vợt trẻ HP</div></div>
+      <div class="stat"><div class="n">~21–24 m/s</div><div class="l">Khoảng điển hình của tay vợt câu lạc bộ (Reid và cộng sự 2013)</div></div>
+    </div>
+    <p>Tốc độ ngang của đầu vợt đạt đỉnh ở −2 ms, về cơ bản tại thời điểm chạm bóng. Vận tốc tuyến tính đạt đỉnh theo thứ tự nghiêm ngặt từ gần đến xa — hông → vai → khuỷu tay → cổ tay → vợt — ở mọi tay vợt. Thời lượng vung vợt về trước là ~0.324 s (tay vợt đỉnh cao) / 0.326 s (HP). Duỗi cổ tay tối đa (~88.7° ở tay vợt đỉnh cao) đạt đỉnh ở −55 ms, phù hợp với kéo giãn trước cẳng tay và độ trễ của vợt; xoay vợt đạt đỉnh ở −146 ms, sau độ tách.</p>
+  </div>
+
+  <h3>Độ tách (“X-factor”)</h3>
+  <div class="tblwrap"><table>
+    <tr><th>Nguồn</th><th>Nhóm đối tượng</th><th>Độ tách</th><th>Ghi chú</th></tr>
+    <tr><td>Takahashi và cộng sự 1996, qua Reid và cộng sự 2013</td><td>Cú thuận tay trưởng thành (tổng hợp từ bài tổng quan)</td><td><strong>20–30°</strong> ở cuối giai đoạn vung vợt ra sau</td><td>Hông ~90°, vai ~110° so với đường biên cuối sân</td></tr>
+    <tr><td>Landlinger và cộng sự 2010a</td><td>6 tay vợt ATP đỉnh cao so với 7 tay vợt trẻ HP; tối đa trong giai đoạn vung vợt về trước</td><td>Tay vợt đỉnh cao <strong>−27.0°</strong> (SD 8.9); HP <strong>−33.0°</strong> (9.8)</td><td>Âm = vai xoay nhiều hơn hông. Không có khác biệt giữa các nhóm. Chéo sân &gt; dọc biên ở cả hai nhóm</td></tr>
+    <tr><td>Nghiên cứu IMU 2022 (Sensors)</td><td>6 nam giới đỉnh cao, các cú thuận tay tấn công</td><td>Chéo sân 22.1 ± 4.6°; inside-out 20.9 ± 6.3°</td><td>Phù hợp với khoảng 20–25° ở tay vợt đỉnh cao</td></tr>
+  </table></div>
+  <p>Landlinger giả thuyết độ tách lớn hơn ở tay vợt đỉnh cao; điều đó <strong>không được tìm thấy</strong>. Không có nghiên cứu quần vợt nào thiết lập quan hệ liều–đáp ứng từ góc tách đến tốc độ vợt hay tốc độ bóng. Hãy coi 20–30° là một <em>mô tả</em> về các giai đoạn vung vợt ra sau trưởng thành, không phải mục tiêu để tối đa hóa.</p>
+
+  <h3>Biểu đồ căn thời điểm: vận tốc đỉnh ở tay vợt đỉnh cao (Landlinger 2010a)</h3>
+  <div class="chartbox">
+    <svg viewBox="0 0 640 250" width="100%" role="img" aria-label="Biểu đồ cột về vận tốc góc đỉnh ở tay vợt đỉnh cao: khung chậu 540.5 độ mỗi giây ở trừ 75 mili-giây, thân người 745 ở trừ 57, xoay trong vai 793.7 đạt đỉnh sau khi chạm bóng">
+      <line x1="150" y1="20" x2="150" y2="200" stroke="var(--line)"/>
+      <text x="145" y="45" text-anchor="end" font-size="13" fill="var(--ink)">Khung chậu</text>
+      <rect x="150" y="30" width="272" height="22" fill="#8a7a5c"/>
+      <text x="430" y="46" font-size="13" fill="var(--ink)">540.5°/s · −75 ms</text>
+      <text x="145" y="95" text-anchor="end" font-size="13" fill="var(--ink)">Thân người</text>
+      <rect x="150" y="80" width="375" height="22" fill="#5c7a52"/>
+      <text x="533" y="96" font-size="13" fill="var(--ink)">745.0°/s · −57 ms</text>
+      <text x="145" y="145" text-anchor="end" font-size="13" fill="var(--ink)">Xoay trong vai</text>
+      <rect x="150" y="130" width="400" height="22" fill="#7a4a2e"/>
+      <text x="150" y="170" font-size="12" fill="var(--muted)">793.7°/s · đỉnh +24 ms sau khi chạm bóng trong mô hình này (còn tranh cãi — xem thẻ)</text>
+      <text x="150" y="195" font-size="12" fill="var(--muted)">Các thời điểm là giá trị trung bình ở tay vợt đỉnh cao so với thời điểm chạm bóng (0 ms). Là các đỉnh, không phải giá trị tại thời điểm chạm bóng.</text>
+      <text x="150" y="225" font-size="12" fill="var(--muted)">Tốc độ ngang của đầu vợt đạt đỉnh ở −2 ms: 33.1 m/s ở tay vợt đỉnh cao · 31.1 m/s ở tay vợt trẻ HP</text>
+    </svg>
+  </div>
+  <p class="cap">Đỉnh so với tại thời điểm chạm bóng là sự phân biệt then chốt: tay vợt đỉnh cao không nhanh hơn ở các đỉnh của họ — họ nhanh hơn tại thời điểm chạm bóng vì các đỉnh của họ xảy ra muộn hơn.</p>
+</section>
+
+<section>
+  <h2 style="margin-top:0;border:none;padding:0">Điều gì đóng góp vào tốc độ vợt? Hai phương pháp, hai thứ hạng</h2>
+  <p>Đừng tin bất kỳ biểu đồ tròn đơn lẻ nào về “đóng góp.” Hai phép phân rã chính bất đồng về thứ hạng — rất có thể do cảm biến, thành phần vận tốc và nhiệm vụ khác nhau.</p>
+  <div class="tblwrap"><table>
+    <tr><th>Thành phần</th><th>Truyền thống Elliott — quang học, bóng đưa chậm (qua Reid 2013)</th><th>IMU 2022 — tấn công đỉnh cao, thành phần AP</th></tr>
+    <tr><td>Xoay trong vai</td><td><strong>~35%</strong> (văn bản tổng quan; ~40% trong bản tóm tắt Elliott/Takahashi/Marshall) — xếp hạng 1</td><td>15.6% chéo sân / 14.2% inside-out</td></tr>
+    <tr><td>Gập ngang vai (± dạng vai)</td><td>~25%</td><td><strong>48.1% / 45.2%</strong> (gập+dạng kết hợp) — xếp hạng 1</td></tr>
+    <tr><td>Gập lòng bàn tay/trụ của bàn tay</td><td>~25%</td><td>— (duỗi cẳng tay 17.3% / 20.9% là thành phần được liệt kê gần nhất)</td></tr>
+    <tr><td>Tốc độ tiến về trước của vai (tuyến tính)</td><td>~10%</td><td>—</td></tr>
+    <tr><td>Duỗi khuỷu tay / pronation</td><td>Nhỏ</td><td>Pronation hơi âm (−2%)</td></tr>
+  </table></div>
+  <p><strong>Đồng thuận định tính:</strong> xoay khung chậu/thân người + gập ngang vai + xoay trong vai + chuyển động bàn tay chiếm ưu thế trong tốc độ vợt tại thời điểm chạm bóng; duỗi khuỷu tay và pronation là nhỏ <em>đối với tốc độ</em> (pronation quan trọng hơn đối với hướng mặt vợt và độ xoáy sau khi chạm bóng). Reid và cộng sự cảnh báo các tỷ lệ phần trăm thay đổi rộng rãi xuyên suốt cú đánh và thường bị huấn luyện viên đặt sai ngữ cảnh. Cánh tay không thuận không xuất hiện trong <strong>cả hai</strong> phân tích.</p>
+</section>
+
+<section>
+  <h2 style="margin-top:0;border:none;padding:0">Tư thế đứng: liên kết xoay so với liên kết tuyến tính</h2>
+  <p>Vuông/trung lập = bàn chân và hông hướng ngang; mở = bàn chân và hông hướng về lưới; bán mở ở giữa. Việc sử dụng tư thế mở trong thi đấu được trích dẫn ở mức ~60–70% (tài liệu về áp lực bàn chân); một khẳng định cũ hơn ~90% (Schonborn 1999) có nguồn không rõ ràng. Hãy coi cả hai là xấp xỉ.</p>
+  <div class="tblwrap"><table>
+    <tr><th>Nghiên cứu</th><th>Phát hiện</th></tr>
+    <tr><td>Bahamonde &amp; Knudson 2003 (7 huấn luyện viên chuyên nghiệp, 8 tay vợt trung cấp)</td><td>Tốc độ vợt tại thời điểm chạm bóng: vuông 22.3 so với mở 21.2 m/s (chuyên nghiệp); 16.4 so với 15.8 m/s (trung cấp) — lợi thế nhỏ cho tư thế vuông</td></tr>
+    <tr><td>Knudson &amp; Bahamonde 1999</td><td>Không có ảnh hưởng đáng kể của tư thế đứng lên vận tốc vợt, quỹ đạo vợt theo chiều dọc, hay vận tốc góc của thân người tại thời điểm chạm bóng</td></tr>
+    <tr><td>Kawamoto và cộng sự 2019 (13 nam giới trình độ cao, nỗ lực tối đa)</td><td>Tốc độ đầu vợt <em>tương tự</em>, đạt được theo cách khác: tư thế mở thực hiện ít công của vai theo hướng đánh hơn (0.30 ± 0.11 so với 0.38 ± 0.16 J/kg, p=0.005) nhưng nhiều công sang ngang (0.07 so với 0.05) và hướng lên (0.08 so với 0.04 J/kg) hơn, với xoay thân người nhiều hơn</td></tr>
+    <tr><td>Nghiên cứu chạy với tư thế vuông 2025 (n=42 tay vợt thi đấu)</td><td>Tốc độ bóng trung vị ở tư thế vuông +6 km/h (bóng đưa ngang) và +4 km/h (chéo-trong) so với tư thế mở, có ý nghĩa; khác biệt về độ chính xác và nhịp tim nhìn chung không có ý nghĩa</td></tr>
+    <tr><td>Nghiên cứu áp lực bàn chân 2024 (15 nữ đỉnh cao, xoáy cuộn dọc biên)</td><td>vmax mô tả: vuông 137.1 ± 9.3 so với mở 132.8 ± 7.1 km/h (không phải đối chiếu kiểm tra chính)</td></tr>
+  </table></div>
+  <h3>Tải trọng khớp — mối lo được ủng hộ là chi dưới, phòng thủ, tư thế mở</h3>
+  <ul>
+    <li><strong>Chi trên:</strong> mô-men xoắn đỉnh của xoay trong vai và gập cổ tay <em>lớn hơn ở tư thế vuông</em> so với tư thế mở (Bahamonde &amp; Knudson 2003, p&lt;0.05). Dữ liệu không ủng hộ quan niệm “tư thế mở làm quá tải cánh tay.” Kích hoạt cơ thân người nhìn chung tương đương giữa các tư thế ở tay vợt đại học.</li>
+    <li><strong>Chi dưới:</strong> tư thế mở <em>phòng thủ</em> (chạy ngang, nỗ lực tối đa; Martin và cộng sự, n=8 trình độ cao) làm tăng góc và biên độ gập/dạng gối, lực nén và lực phía trong của gối, và mô-men xoắn dạng/xoay ngoài của gối so với các tư thế tấn công. Nghiên cứu đồng hành về hông nhận thấy lực và mô-men xoắn ở hông tăng với các vị trí cực đoan hơn — một mối lo về chèn ép phía sau-trên. Lời khuyên lâm sàng trong tài liệu đó: tay vợt bị đau hông nên ưu tiên tư thế trung lập và tránh các nỗ lực tối đa ở tư thế mở phòng thủ theo thói quen.</li>
+    <li><strong>Độ xoáy:</strong> không tìm thấy thí nghiệm trực tiếp nào về tốc độ xoáy giữa tư thế mở và tư thế vuông. Điều được đo là quỹ đạo vợt tại thời điểm chạm bóng — phẳng ~20° trên đường ngang, xoáy cuộn ~40°, lốp xoáy cuộn ~70° (Takahashi và cộng sự 1996 qua Reid). Đừng khẳng định một tư thế “tạo ra nhiều xoáy hơn” như một kết quả đã được đo.</li>
+  </ul>
+  <p><strong>Kết luận cho câu lạc bộ:</strong> hãy học tư thế vuông/trung lập cho những quả bóng bạn có thể bước vào, tư thế mở/bán mở cho những quả bóng rộng, sâu hoặc vội và để thu hồi vị trí — đó là cách các tư thế thực sự được sử dụng.</p>
+</section>
+
+<section>
+  <h2 style="margin-top:0;border:none;padding:0">Cánh tay không thuận: tóm tắt bằng chứng trung thực</h2>
+  <p><strong>Bằng chứng đã qua bình duyệt về cánh tay tự do trong cú thuận tay với tư cách tác nhân cơ học là mỏng đến không có.</strong> Các tìm kiếm vào ngày 28 tháng Mười Một năm 2026 không tìm thấy nghiên cứu cú thuận tay nào theo dõi động học vai/khuỷu tay không thuận xuyên suốt cú đánh, ghi EMG của cánh tay tự do, thay đổi hành động của cánh tay tự do bằng thực nghiệm, hay tính đóng góp mô-men động lượng hoặc công của nó. Bản tổng hợp tiêu chuẩn (Reid và cộng sự 2013) không có mục cơ sinh học về cánh tay tự do. Ngay cả “hỗ trợ cân bằng” cũng chưa được đo trong động lực học cú thuận tay — không tìm thấy phân tích khối tâm nào tách riêng cánh tay tự do; cân bằng là một cách diễn giải huấn luyện hợp lý về một cánh tay duỗi ra, không phải một kết quả đã được định lượng.</p>
+  <p><strong>Điều lớp huấn luyện/sách giáo khoa nói (được ghi nhãn như vậy):</strong> Elliott, Reid &amp; Crespo (2009), như được tóm tắt trong tài liệu huấn luyện, mô tả cánh tay tự do giúp đưa vợt ra sau và hỗ trợ xoay vai/thân người, sau đó giữ ở phía trước ở khoảng chiều cao của cánh tay đánh để cân bằng. Huấn luyện hiện đại bổ sung quy trình: ôm cổ vợt → thả gần đường giữa/vai sau → duỗi song song với đường biên cuối sân, lòng bàn tay úp xuống → chỉ/bám sát để giữ khoảng cách → gập ngang qua thân người → tùy chọn bắt vợt ở giai đoạn kết thúc. Có một nghiên cứu bóng bàn về bàn tay không chơi, nhưng một dụng cụ và nhiệm vụ khác không thể ủng hộ các khẳng định về quần vợt.</p>
+  <div class="note"><p style="margin:0">Mọi chức năng của cánh tay tự do ngoài “tổ chức động tác xoay / hỗ trợ khoảng cách (huấn luyện)” đều mang nhãn <strong>chưa được đo</strong> trên trang này. Đó là trạng thái trung thực của bằng chứng — không phải sự bác bỏ các gợi ý huấn luyện tốt.</p></div>
+</section>
+
+<section>
+  <h2 style="margin-top:0;border:none;padding:0">Bài tập cho tay vợt câu lạc bộ (được ghi nhãn bằng chứng)</h2>
+  <div class="tblwrap"><table>
+    <tr><th>Mục tiêu</th><th>Thực hành</th><th>Nhãn</th></tr>
+    <tr><td>Xoay người đồng bộ với bàn tay trên cổ vợt</td><td>Tư thế sẵn sàng với bàn tay trên cổ vợt → xoay vai và hông cùng nhau, thả gần mặt phẳng đường giữa/vai sau, duỗi cánh tay tự do song song với đường biên cuối sân. Xoay không bóng, sau đó bóng tung tay. Thành công: vai xoay hướng ngang trước khi cánh tay tự đưa vợt ra sau; tiếp xúc ở phía trước, không bị kẹt.</td><td>Sách giáo khoa / huấn luyện — không có RCT so với xoay không dùng tay</td></tr>
+    <tr><td>Khoảng cách &amp; bám sát</td><td>Chỉ bàn tay tự do về phía trái bóng đang đến trong lúc xoay; dùng cánh tay duỗi ra làm tham chiếu khoảng cách — nếu bóng đi về phía khuỷu tay của bạn, hãy tạo khoảng cách.</td><td>Sách giáo khoa / huấn luyện — chưa được đo, rủi ro thấp</td></tr>
+    <tr><td>Độ tách mà không ép buộc</td><td>Xoay người đồng bộ trước (hông + vai cùng nhau), sau đó để hông bắt đầu tiến về trước trong khi vai hoàn thành động tác xoay — cảm nhận độ kéo giãn, đừng vặn vai ra sau. Vung vợt không bóng chậm cộng với ném xoay bóng y học nhẹ (2–3 kg cho tay vợt trẻ/người mới bắt đầu theo các hướng dẫn S&amp;C).</td><td>Mẫu đã được đo + lý luận S&amp;C — không có RCT về tốc độ cú thuận tay cho bài tập bóng y học</td></tr>
+    <tr><td>Trình tự: hông dẫn, tay theo</td><td>Lực đạp chân sau → khung chậu → thân người → vung vợt không bóng bằng tay; bóng đưa theo kiểu “hông dẫn, tay theo” ở tốc độ vừa phải trước nỗ lực tối đa. Tập luyện theo khối trước cho người mới, sau đó bóng đưa biến đổi.</td><td>Đã được đo (căn thời điểm của Landlinger) + nghiên cứu tiếp thu kỹ năng</td></tr>
+    <tr><td>Gập cánh tay tự do — không phải ép áp tay</td><td>Để cánh tay tự do gập ngang qua thân người khi thân người xoay; tùy chọn bắt vợt ở giai đoạn kết thúc như một kiểm tra cân bằng. Cầm một trái bóng trong bàn tay tự do có thể ngăn cánh tay hạ xuống. Dạy động tác gập như một <em>kết quả</em> của độ xoay; dừng gợi ý nếu tay vợt căng thẳng, chuột rút, hoặc kéo mở ngực sớm.</td><td>Sách giáo khoa / huấn luyện</td></tr>
+  </table></div>
+
+  <h3>KHÔNG nên sao chép</h3>
+  <ul>
+    <li><strong>Độ tách cực đoan / cuộn xoắn quá mức.</strong> Ngoài mô tả trưởng thành 20–30° không có lợi ích đã được chứng minh; tay vợt trẻ ở −33° chậm hơn tay vợt đỉnh cao ở −27°. Ép xoay vai trong khi hông cố định gây căng thẳng cho cột sống và hông mà không có bằng chứng.</li>
+    <li><strong>Ép áp tay như phanh.</strong> Không có lợi ích đã được chứng minh; có nguy cơ căng thẳng, mở ngực sớm và tiếp xúc bị kẹt. Đừng giật khuỷu tay vào xương sườn xuyên qua điểm tiếp xúc.</li>
+    <li><strong>Tốc độ và cửa sổ căn thời điểm của tay vợt chuyên nghiệp làm mục tiêu.</strong> Tốc độ vợt ở câu lạc bộ khoảng ~21–24 m/s so với chuyên nghiệp ~33 m/s. Hãy theo đuổi <em>thứ tự và độ muộn</em> (các đỉnh gần thời điểm chạm bóng hơn) ở nỗ lực dưới tối đa — không phải khung chậu 540°/s hay thân người 745°/s.</li>
+    <li><strong>Các nỗ lực tối đa ở tư thế mở phòng thủ theo thói quen</strong> — đặc biệt khi đau hông/háng hoặc gối, hoặc khi bạn có thời gian bước vào tư thế trung lập/vuông. Dữ liệu tải trọng đến từ tay vợt trình độ cao ở nỗ lực tối đa; tay vợt câu lạc bộ nên thận trọng hơn, không phải ít hơn.</li>
+    <li><strong>Hình dạng cánh tay tự do của một tay vợt chuyên nghiệp đơn lẻ.</strong> Các giai đoạn kết thúc khác nhau (bắt vợt, gần vai, ngang qua thân người). Tính lặp lại của điểm cuối tại điểm tiếp xúc quan trọng hơn tính đồng nhất của quỹ đạo vung vợt.</li>
+  </ul>
+</section>
+
+<section>
+  <h2 style="margin-top:0;border:none;padding:0">Giới hạn đọc khung hình</h2>
+  <ul>
+    <li>Đoạn reel ở phía trên là một đoạn nổi bật đã qua dựng ở mức ~30 fps với phát lại và cận cảnh. Góc tách, vận tốc góc và căn thời điểm của cánh tay tự do không thể trích xuất từ nó; nó neo giữ con mắt, không hơn.</li>
+    <li>Con số cú thuận tay ~110 mph của bình luận là một ước tính của phát thanh viên, không phải phép đo radar hay theo dõi.</li>
+    <li>Mọi số liệu phòng thí nghiệm đều đến từ các mẫu nhỏ, chủ yếu là nam giới, đỉnh cao hoặc hiệu suất cao, đánh bóng được đưa hoặc bóng được kiểm soát — không phải thi đấu, và không phải tay vợt câu lạc bộ. Không tìm thấy các chuẩn độ tách/trình tự ở nữ đỉnh cao tương đương với Landlinger; đừng khái quát hóa các góc ở nam đỉnh cao cho mọi nhóm đối tượng mà không ghi nhãn.</li>
+    <li>Các tỷ lệ phần trăm đóng góp phụ thuộc vào cảm biến, phép phân rã và thành phần vận tốc nào được phân tích. Hãy so sánh thứ hạng trong cùng một phương pháp, đừng bao giờ so sánh giữa các phương pháp.</li>
+    <li>Giá trị đỉnh và giá trị tại thời điểm chạm bóng trả lời các câu hỏi khác nhau. Bất kỳ đồ họa hay gợi ý nào trộn lẫn chúng sẽ gây hiểu lầm.</li>
+  </ul>
+</section>
+
+<section>
+  <h2 style="margin-top:0;border:none;padding:0">Không thể kiểm chứng</h2>
+  <ul>
+    <li>Mô hình “động cơ nửa ẩn” năm nhiệm vụ (cuộn xoắn/tạo khung/trình tự/chuyển giao/phanh) với tư cách một khung khổ đã được định nghĩa hay kiểm tra.</li>
+    <li>Bất kỳ sự chuyển mô-men động lượng, mô-men xoắn phanh hay đóng góp năng lượng nào đã được định lượng từ cánh tay không thuận sang cánh tay đánh hay vợt.</li>
+    <li>“Rò rỉ mô-men xoắn” từ việc mở cánh tay tự do quá sớm — độ lớn của nó và bất kỳ mối quan hệ nào với “độ trễ tối đa.”</li>
+    <li>Tải trọng đặc thù cho ngực (so với toàn bộ thân người) từ sự dẫn dắt của bàn tay; “khung ngực–tay liên kết” với tư cách một cấu trúc đo được.</li>
+    <li>Năng lượng đàn hồi được lưu trữ/hoàn trả (joule hoặc %) có thể quy cho độ tách, độ trễ hay hành động của cánh tay tự do trong cú thuận tay.</li>
+    <li>Ảnh hưởng của tư thế đứng lên tốc độ xoáy (rpm) từ các thí nghiệm có kiểm soát; ảnh hưởng của tư thế đứng lên độ chính xác ngoài nghiên cứu chạy đơn lẻ năm 2025 (không có ý nghĩa).</li>
+    <li>Hiệu quả của bất kỳ bài tập xoay người đồng bộ, bàn tay trên cổ vợt, áp tay hay bóng y học cụ thể nào từ các thử nghiệm cú thuận tay ngẫu nhiên.</li>
+    <li>Một điểm thả cánh tay tự do tối ưu (đường giữa so với vai sau so với thời điểm đường giao bóng) — chỉ là các biến thể huấn luyện.</li>
+    <li>Các chuẩn độ tách/trình tự ở nữ đỉnh cao tương đương với các đoàn hệ nam của Landlinger.</li>
+  </ul>
+</section>
+
+<section>
+  <h2 style="margin-top:0;border:none;padding:0">Nguồn</h2>
+  <p class="meta">Mọi liên kết như được đưa ra trong báo cáo nghiên cứu; đọc ngày 28 tháng Mười Một năm 2026. Các nguồn đã qua bình duyệt trước, các nguồn huấn luyện/sách giáo khoa được ghi nhãn.</p>
+  <h3>Cơ sinh học đã qua bình duyệt</h3>
+  <ol class="srcs">
+    <li>Landlinger et al. (2010a). Key Factors and Timing Patterns in the Tennis Forehand of Different Skill Levels. <em>J Sports Sci Med</em> 9:643–651. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3761808/">pmc.ncbi.nlm.nih.gov/articles/PMC3761808</a></li>
+    <li>Landlinger et al. (2010b). Kinematic differences of elite and high-performance tennis players in the cross court and down the line forehand. <em>Sports Biomechanics</em> 9(4):280–295. <a href="https://www.researchgate.net/publication/49824903_Kinematic_differences_of_elite_and_high-performance_tennis_players_in_the_cross_court_and_down_the_line_forehand">ResearchGate</a></li>
+    <li>Reid, Elliott &amp; Crespo (2013). Mechanics and Learning Practices Associated with the Tennis Forehand: A Review. <em>J Sports Sci Med</em> 12. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3761830/">pmc.ncbi.nlm.nih.gov/articles/PMC3761830</a> · <a href="http://miguelcrespo.net/wp-content/uploads/2020/01/2013-Reid-Elliott-Crespo-Mechanics-forehand-JSSM-.pdf">PDF</a></li>
+    <li>Elliott, Takahashi &amp; Marshall. Internal Rotation of the Upper Arm: The Missing Link in the Kinematic Chain. <a href="https://ojs.ub.uni-konstanz.de/cpa/article/view/2695/2533">ojs.ub.uni-konstanz.de</a></li>
+    <li>Evaluation of Upper Limb Joint Contribution to Racket Head Speed in Elite Tennis Players Using IMU Sensors (2022). <em>Sensors</em> 22:1283. <a href="https://www.mdpi.com/1424-8220/22/3/1283">mdpi.com/1424-8220/22/3/1283</a></li>
+    <li>Bahamonde &amp; Knudson (2003). Kinetics of the upper extremity in the open and square stance tennis forehand. <em>J Sci Med Sport</em> 6:88–101. <a href="https://www.sciencedirect.com/science/article/pii/S1440244003800129">ScienceDirect</a></li>
+    <li>Kawamoto et al. (2019). Directionally compensated mechanical work in open and square stance forehand. <em>Eur J Sport Sci</em> 19:902–912. <a href="https://pubmed.ncbi.nlm.nih.gov/30551731/">PubMed 30551731</a></li>
+    <li>Seeley et al. (2011). Tennis forehand kinematics change as post-impact ball speed is altered. <em>Sports Biomechanics</em> 10:415–426. <a href="https://pubmed.ncbi.nlm.nih.gov/22303791/">PubMed 22303791</a></li>
+    <li>Loushin et al. (2022). Upper Extremity Kinematics and Electromyographic Activity in Uninjured Tennis Players. <em>Applied Sciences</em> 12:4638. <a href="https://mdpi-res.com/d_attachment/applsci/applsci-12-04638/article_deploy/applsci-12-04638.pdf">PDF</a></li>
+    <li>Three Reasons for Playing the Tennis Forehand in Square Stance (2025). <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12194768/">PMC12194768</a></li>
+    <li>The role of increased post-impact ball speed on plantar pressure during open and square stance groundstrokes in female tennis players (2024). <a href="https://bmcsportsscimedrehabil.biomedcentral.com/articles/10.1186/s13102-024-00919-0">BMC Sports Sci Med Rehabil</a></li>
+    <li>Shimokawa, Nelson &amp; Zois (2020). Does ground-reaction force influence post-impact ball speed in the tennis forehand groundstroke? <em>Sports Biomechanics</em>. <a href="https://www.researchgate.net/publication/339079200_Does_ground-reaction_force_influence_post-impact_ball_speed_in_the_tennis_forehand_groundstroke">ResearchGate</a></li>
+    <li>Martin et al. Influence of the forehand stance on knee biomechanics. <a href="https://www.researchgate.net/publication/346675931_Influence_of_the_forehand_stance_on_knee_biomechanics_Implications_for_potential_injury_risks_in_tennis_players">ResearchGate</a></li>
+    <li>Can the Open Stance Forehand Increase the Risk of Hip Injuries in Tennis Players? <a href="https://www.researchgate.net/publication/347559755_Can_the_Open_Stance_Forehand_Increase_the_Risk_of_Hip_Injuries_in_Tennis_Players">ResearchGate</a></li>
+  </ol>
+  <h3>Tóm tắt huấn luyện / sách giáo khoa (được ghi nhãn như vậy)</h3>
+  <ol class="srcs" start="15">
+    <li>Ten Things Tennis (2026). Functions of the Non-Dominant Arm and Hand for Tennis. <a href="https://tenthingstennis.com/2026/09/23/functions-of-the-non-dominant-arm-and-hand/">tenthingstennis.com</a></li>
+    <li>Judy Dixon. Sleight of Hand. <a href="https://judydixontennis.com/strategyandtechnique/sleight-of-hand/">judydixontennis.com</a></li>
+    <li>The Tennis Garage. The Non-Dominant Hand. <a href="https://thetennisgarage.com/blogs/news/the-non-dominant-hand">thetennisgarage.com</a></li>
+    <li>Forehand Backswing — From Theory to Practice (summarising Elliott et al. 2009). <a href="https://fsprm.mk/wp-content/uploads/2022/03/229-231.pdf">PDF</a></li>
+  </ol>
+  <h3>Nguồn video</h3>
+  <ol class="srcs" start="19">
+    <li>Đoạn reel của Tennis Channel, Nitto ATP Finals Torino, đăng ngày 16 tháng Mười Một năm 2025. <a href="https://www.facebook.com/reel/2079037126245074/">facebook.com/reel/2079037126245074</a></li>
+  </ol>
+</section>
+
+<footer>
+  <p>Trang nghiên cứu sâu · loạt nghiên cứu Tennis Knowledgebase. Các số liệu được kiểm chứng đối chiếu với các nguồn đã công bố liệt kê ở trên vào ngày 28 tháng Mười Một năm 2026. Nơi bằng chứng còn mỏng, trang này nói rõ như vậy.</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  var tabs = document.querySelectorAll('.tabs [role="tab"]');
+  tabs.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      tabs.forEach(function(b){ b.setAttribute('aria-selected','false'); });
+      btn.setAttribute('aria-selected','true');
+      document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('on'); });
+      var el = document.getElementById(btn.getAttribute('data-tab'));
+      if (el) el.classList.add('on');
+    });
+  });
+})();
+</script>
+<nav class="post-nav">
+  <a href="index-vi.html">&larr; Mục lục nghiên cứu</a>
+  <a href="index-vi.html">Tất cả nghiên cứu</a>
+  <a href="one-handed-backhand-elite-vi.html">Cú trái tay một tay đỉnh cao &rarr;</a>
+</nav>
+<footer class="tu-footer">
+  <p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
+  <p class="meta">Tennis Unified Library · Tennis Future Lab · Mục lục nghiên cứu</p>
+</footer>
+</body>
+</html>
