@@ -1,112 +1,444 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>0.45 Seconds to React: Elite Return Mechanics — Tennis Unified Library</title>
-  <meta name="description" content="How elite returners neutralize 130+ mph serves using elastic split-step timing, compact torso blocks, and explosive first-step push-offs.">
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="canonical" href="https://protennis-player.github.io/posts/06_return_of_serve.html">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="0.45 Seconds to React: Elite Return Mechanics — Tennis Unified Library">
-  <meta property="og:description" content="How elite returners neutralize 130+ mph serves using elastic split-step timing, compact torso blocks, and explosive first-step push-offs.">
-  <meta property="og:url" content="https://protennis-player.github.io/posts/06_return_of_serve.html">
-  <meta property="og:site_name" content="Tennis Unified Library">
-  <meta property="og:image" content="https://protennis-player.github.io/media/return-court-stance.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="0.45 Seconds to React: Elite Return Mechanics — Tennis Unified Library">
-  <meta name="twitter:description" content="How elite returners neutralize 130+ mph serves using elastic split-step timing, compact torso blocks, and explosive first-step push-offs.">
-  <meta name="twitter:image" content="https://protennis-player.github.io/media/return-court-stance.jpg">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="canonical" href="https://protennis-player.github.io/posts/06_return_of_serve.html">
+<style>
+.breadcrumb{max-width:880px;margin:0 auto;padding:22px 20px 0}
+.breadcrumb,.breadcrumb a{color:#54656f}
+.hero p,.section-head p,.meta{color:#44503f}
+.eyebrow{color:#17573a}
+.site-top .site-brand,.site-top .brand{color:#d4ff14}
+.site-top .site-nav a.active{color:#d4ff14}
+.post-nav{max-width:880px;margin-left:auto;margin-right:auto;padding-left:20px;padding-right:20px}
+.tu-footer,.tu-footer p,.tu-footer a{color:#54656f}
+h1{color:#14201a}
+@media (prefers-color-scheme: dark){
+.breadcrumb,.breadcrumb a{color:#a7b7c2}
+.hero p,.section-head p,.meta{color:#c3ccb8}
+.eyebrow{color:#8fd0a8}
+.tu-footer,.tu-footer p,.tu-footer a{color:#a7b7c2}
+h1{color:#edf4f7}
+}
+</style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Guide 06 — Elite Return Mechanics: Deep Research</title>
+<style>
+  :root{
+    --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece4; --ink:#1c1a15; --muted:#5c574c;
+    --line:#d8d2c4; --accent:#8a5a12; --accent-ink:#7a4d0c;
+    --ok:#1e6b3a; --ok-bg:#e2f0e5; --bad:#9c2b1e; --bad-bg:#f7e3df;
+    --warn:#8a5a12; --warn-bg:#f3ead2; --info:#24507e; --info-bg:#e1ebf5;
+    --chip:#efece4;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#141311; --surface:#1e1c18; --surface2:#26231e; --ink:#ece7da; --muted:#b3ab99;
+      --line:#3a362c; --accent:#d9a441; --accent-ink:#e8b95a;
+      --ok:#7fce9a; --ok-bg:#1d3325; --bad:#f0927f; --bad-bg:#3d211c;
+      --warn:#e8b95a; --warn-bg:#38300f; --info:#8db8e8; --info-bg:#1d2f45;
+      --chip:#26231e;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:Georgia,'Iowan Old Style','Times New Roman',serif;
+    font-size:17px;line-height:1.62;-webkit-text-size-adjust:100%}
+  .sans{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
+  main{max-width:880px;margin:0 auto;padding:0 20px 64px}
+  h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;line-height:1.2;color:var(--ink)}
+  h1{font-size:clamp(28px,5.4vw,44px);margin:0 0 14px;letter-spacing:-.01em}
+  h2{font-size:clamp(22px,4vw,29px);margin:52px 0 14px;padding-top:26px;border-top:2px solid var(--line)}
+  h3{font-size:19px;margin:28px 0 8px}
+  p{margin:0 0 14px}
+  a{color:var(--accent-ink)}
+  .kicker{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+    font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);font-weight:700;margin:0 0 10px}
+  header.hero{padding:36px 0 8px}
+  .lede{font-size:19px;line-height:1.55;color:var(--ink)}
+  .lede strong{color:var(--accent-ink)}
+  .meta{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+    font-size:13px;color:var(--muted);margin-top:14px}
+  .callout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:20px 0}
+  .callout p:last-child{margin-bottom:0}
+  .warnbox{background:var(--warn-bg);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:20px 0;color:var(--ink)}
+  figure{margin:20px 0}
+  video{width:100%;height:auto;border-radius:10px;background:#000;display:block}
+  img.sheet{width:100%;height:auto;border-radius:10px;display:block;border:1px solid var(--line)}
+  figcaption{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+    font-size:13px;color:var(--muted);margin-top:8px;line-height:1.5}
+  ul,ol{margin:0 0 14px;padding-left:22px}
+  li{margin-bottom:8px}
+  .takeaways{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 22px 8px 8px}
+  .takeaways li{margin-bottom:10px}
+  .verdict{display:inline-block;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+    font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    padding:3px 9px;border-radius:999px;vertical-align:2px;white-space:nowrap}
+  .v-ok{background:var(--ok-bg);color:var(--ok)}
+  .v-bad{background:var(--bad-bg);color:var(--bad)}
+  .v-warn{background:var(--warn-bg);color:var(--warn)}
+  .v-info{background:var(--info-bg);color:var(--info)}
+  .claim{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:14px 0}
+  .claim .old{font-style:italic;color:var(--muted);margin-bottom:8px}
+  .claim p:last-child{margin-bottom:0}
+  .tag{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+    font-size:11px;font-weight:600;letter-spacing:.04em;padding:2px 7px;border-radius:5px;
+    background:var(--chip);color:var(--muted);white-space:nowrap}
+  .player{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:16px 0}
+  .player h3{margin-top:0}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;margin:14px 0 20px;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .stack td:first-child{font-weight:600}
+  @media (max-width:560px){
+    table.stack-table thead{display:none}
+    table.stack-table tr{display:block;border-bottom:2px solid var(--line);padding:6px 0}
+    table.stack-table td{display:block;border-bottom:none;padding:3px 10px}
+    table.stack-table td.num{text-align:left}
+    table.stack-table td::before{content:attr(data-l);display:block;font-size:11px;
+      letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  }
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:640px){.grid2{grid-template-columns:1fr}}
+  .mini{background:var(--surface2);border-radius:10px;padding:16px 18px}
+  .mini h3{margin-top:0;font-size:16px}
+  .mini p:last-child,.mini ul:last-child{margin-bottom:0}
+  .donot li{margin-bottom:6px}
+  .sources{font-size:14.5px}
+  .sources li{margin-bottom:10px;word-break:break-word}
+  footer{margin-top:56px;padding-top:20px;border-top:2px solid var(--line);
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+    font-size:13.5px;color:var(--muted)}
+  footer a{min-height:32px;display:inline-block;padding:6px 2px}
+  .xlinks{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+  .xlinks a{background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    padding:8px 14px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+    font-size:13.5px;text-decoration:none;color:var(--ink);min-height:36px;display:inline-flex;align-items:center}
+  .num-big{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+    font-size:30px;font-weight:700;color:var(--accent-ink)}
+</style>
 </head>
 <body>
-  <header class="site-top"><a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a><nav class="site-nav" aria-label="Sections"><a href="https://protennis-player.github.io/index.html">Home</a><a href="../index.html#tennis-research">Tennis Research</a><a class="active" href="../index.html#stroke-guides">Stroke Guides</a><a href="../blog/index.html">Blog (107)</a><a href="https://rss.com/podcasts/the-power-of-now/" target="_blank" rel="noopener">Podcast</a><a href="https://tenniskb.github.io/" target="_blank" rel="noopener">Tennis Unified Library</a><a href="https://tenniskb.github.io/books/" target="_blank" rel="noopener">Books</a></nav></header>
+<header class="site-top">
+<a class="site-brand" href="https://tenniskb.github.io/"><img src="../assets/tfl_logo.png" alt="Tennis Unified Library logo"><span>Tennis Unified</span></a>
+<nav class="site-nav" aria-label="Primary">
+<a href="../index.html">Tennis Research</a>
+<a href="../research/index.html">Research Index</a>
+<a href="../index.html#stroke-guides" class="active">Stroke Guides</a>
+<a href="../research/taichi-volley.html">Taichi Volley</a>
+</nav>
+<div class="site-right">Tennis Unified Library</div>
+</header>
+<nav class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="../index.html#stroke-guides">Stroke Guides</a> / #06 0.45 Seconds to React: Elite Return Mechanics</nav>
+<main>
 
-  <main class="wrap">
-    <div class="breadcrumb"><a href="https://tenniskb.github.io/">Home</a> / <a href="../index.html">Tennis Research</a> / <a href="../index.html#stroke-guides">Stroke Guides</a> / 0.45 Seconds to React: Elite Return Mechanics</div>
+<header class="hero">
+  <p class="kicker">Guide 06 · Deep Research Edition</p>
+  <h1>Elite Return Mechanics: You Have Longer Than 0.45 Seconds — and Less Than You Think</h1>
+  <p class="lede">The old guide opened with a scare number: <em>“Against a 130 mph serve, you have roughly 0.45 seconds from impact to contact.”</em> The measured record says otherwise. Expert returners contacted 176&nbsp;km/h (109&nbsp;mph) first serves at <strong>692&nbsp;ms</strong> after serve contact (Navia et al., 12 male experts, hard court), and a 200&nbsp;km/h serve still allows <strong>just under 600&nbsp;ms</strong>. A 130&nbsp;mph serve to a returner on or just behind the baseline works out to roughly <strong>0.55–0.65 seconds</strong>, depending on position — not 0.45. The drama is real; the number was wrong. This page rebuilds the guide from peer-reviewed split-step studies and primary ATP/TennisViz tracking, and audits every claim the old guide made about Djokovic, Sinner, Alcaraz, Zverev and Sabalenka.</p>
+  <p class="meta">Research checked on the live web, 28 November 2026. Every figure carries its population and whether it is primary tracking, peer-reviewed measurement, or coaching description. Where no measurement exists, the page says so.</p>
+  <nav class="xlinks" aria-label="Related research">
+    <a href="../research/alcaraz-pattern-play-research.html">Alcaraz pattern play — deep research</a>
+    <a href="../research/split-step-neurology.html">Split-step neurology</a>
+    <a href="../research/feedforward-feedback-control.html">Feedforward &amp; feedback control</a>
+  </nav>
+</header>
 
-    <header class="post-head">
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow">Biomechanics Guide #06 · Return of Serve</div>
-          <h1>0.45 Seconds to React: Elite Return Mechanics</h1>
-          <p class="muted">Return of Serve Models · Novak Djokovic, Jannik Sinner, Carlos Alcaraz, Alexander Zverev, Aryna Sabalenka</p>
-        </div>
-        <img class="site-logo" src="../assets/tfl_logo.png" alt="TFL Tennis Future Lab logo">
-      </div>
-    </header>
+<h2>Watch first: the return in real time and at half speed</h2>
+<p>Tennis TV / ATP footage via Baseline Highlights: Carlos Alcaraz vs Frances Tiafoe at the Nitto ATP Finals. Alcaraz is model #3 in this guide, and the reel shows his return positioning and first-strike patterns in match play. Watch the full-speed version first — that is the actual time budget this page is about — then the half-speed version to see the unit turn and first step.</p>
 
-    <article class="article-body">
-      <p class="article-lead">Against a 130 mph serve, you have roughly 0.45 seconds from impact to contact. Elite returners buy time not by swinging faster, but by simplifying preparation and timing the split-step.</p>
+<figure>
+  <video controls preload="metadata" playsinline src="../media/guide-06-elite-return-mechanics-research/pattern_reel.mp4"></video>
+  <figcaption>Full speed. Source: Tennis TV / ATP footage (Alcaraz vs Tiafoe, Nitto ATP Finals), via Baseline Highlights reel.</figcaption>
+</figure>
+<figure>
+  <video controls preload="metadata" playsinline src="../media/guide-06-elite-return-mechanics-research/pattern_slowmotion_0.5x.mp4"></video>
+  <figcaption>Half speed (0.5×). Same footage, slowed to make the split, turn and first move readable.</figcaption>
+</figure>
+<figure>
+  <img class="sheet" src="../media/guide-06-elite-return-mechanics-research/contact_sheet.jpg" alt="Contact sheet of frames from the Alcaraz vs Tiafoe return footage, showing return positioning and first-strike patterns across several points" />
+  <figcaption>Frame contact sheet from the same footage.</figcaption>
+</figure>
+<div class="warnbox">
+  <p><strong>What this video cannot tell you:</strong> it is an edited compilation across multiple points. Reaction times, split-step timing, return positions and contact points <em>cannot be measured from these frames</em>. Treat it as a visual anchor only — every return claim on this page comes from the deep research below, not from frame-reading.</p>
+</div>
 
-      <div class="phase-grid">
-        <div class="phase-card"><h3>1. Novak Djokovic — Wide Elastic Split-Step &amp; Compact Torso Block</h3><p>The gold standard of returning starts before the server hits the ball. Djokovic lands his wide, low split-step at the exact millisecond the server strikes the ball, loading his ankles like coiled springs. Instead of taking his hands back, he rotates his shoulders as a single unit with the racquet head staying in front of his chest—redirecting 130+ mph pace deep down the middle.</p></div>
-        <div class="phase-card"><h3>2. Jannik Sinner — Low Center of Gravity &amp; Explosive First-Step Push-Off</h3><p>Sinner returns from an ultra-wide, grounded athletic base that keeps his head completely level through contact. By pairing a synchronized split-step with an immediate outside-foot push-off (crossover or lateral step), he channels opponent speed into a compact, whip-like forward swing.</p></div>
-        <div class="phase-card"><h3>3. Carlos Alcaraz — Dynamic Court Positioning &amp; Split-Second Acceleration</h3><p>Alcaraz constantly disrupts a server&#x27;s rhythm by varying his return depth—from stepping right onto the baseline to dropping deep behind it to unleash full swings. On aggressive baseline returns, his ultra-short unit turn lets him absorb pace with a firm front shoulder while still generating violent hip-to-shoulder snap.</p></div>
-        <div class="phase-card"><h3>4. Alexander Zverev — Deep-Court Leverage &amp; Full-Swing Absorption</h3><p>At 6&#x27;6&quot;, Zverev often stands several feet behind the baseline on first serves to buy extra reaction time. That extra space allows his long levers to take a fuller, rhythmic swing path—converting high-bouncing kick and slice serves into heavy, deep crosscourt rally balls.</p></div>
-        <div class="phase-card"><h3>5. Aryna Sabalenka — Forward Momentum &amp; Early Strike-Zone Attack</h3><p>Sabalenka treats the return as a first-strike weapon rather than a neutralizer. She steps forward through her split-step to catch the ball early at the top of the bounce, keeping her elbows close to her ribs for a compact, linear punch that sends flat, heavy returns skidding deep into the corners.</p></div>
-      </div>
+<h2>Executive takeaways</h2>
+<div class="takeaways">
+<ul>
+  <li><strong>The budget is ~0.6 s, not 0.45 s.</strong> Measured return contact: 692&nbsp;ms vs 176&nbsp;km/h serves (Navia, experts); &lt;600&nbsp;ms available vs 200&nbsp;km/h (Abernethy &amp; Wollstein 1989, via Mecheri). A 130&nbsp;mph serve gives a baseline returner ~0.55–0.65&nbsp;s, position-dependent.</li>
+  <li><strong>Nobody lands the split-step at serve contact.</strong> Experts take off <em>at</em> contact (+5&nbsp;ms Navia; +9&nbsp;ms Mecheri) and land 131–156&nbsp;ms <em>after</em> it, committing laterally at ~177&nbsp;ms. The old cue — land at contact — is backwards.</li>
+  <li><strong>Elites do not guess sideways.</strong> Avilés et al. (2019) found no pre-contact lateral moves on first-serve returns; overt anticipation appears in only 6.14–13.42% of pro situations (Triolet 2013), and guessing splits produced wrong-direction moves in 12 of 36 trials vs 2 of 313 for neutral splits (Navia).</li>
+  <li><strong>Position is the lever you control.</strong> Alcaraz’s first-serve contact averaged 1.49&nbsp;m behind the baseline on grass, 1.71&nbsp;m on hard, 4.84&nbsp;m on clay (Infosys). Zverev’s second-serve contact sits ~5&nbsp;m back (TennisViz). Each extra metre buys roughly 30–40&nbsp;ms — and costs angle and recovery distance.</li>
+  <li><strong>Depth beats direction.</strong> Match Charting Project: men’s back-half returns win 50% vs 41.4% for returns landing in the service box; deep-corner vs shallow-middle is worth ~20 percentage points. Yet only ~24–27% of elite returns actually land deep.</li>
+  <li><strong>The ball is not travelling 130&nbsp;mph when you hit it.</strong> By contact it has decayed to roughly 55–65&nbsp;mph — and elites still <em>add</em> speed: Zverev’s first-serve returns averaged 67&nbsp;mph in 2024. There is no measured “80% of power comes from the server.”</li>
+  <li><strong>There is no peer-reviewed biomechanics for any of the five individuals.</strong> What is measured for individuals is tracking output — speed, return-in %, contact position, depth, points won. Everything else is coaching description, and this page labels it that way.</li>
+</ul>
+</div>
 
-      <div class="callout-grid">
-        <div class="callout-box mistake">
-          <div class="callout-label">#1 Club Player Mistake</div>
-          <p>Taking a full groundstroke backswing on fast first serves. By the time the racquet finishes looping back, the ball is already past your contact zone.</p>
-        </div>
-        <div class="callout-box cue">
-          <div class="callout-label">On-Court Feel Cue</div>
-          <p>Land your split-step just as the server makes contact, turn your shoulders instead of pulling your arm back, and let the server&#x27;s own pace supply 80% of your power.</p>
-        </div>
-        <div class="callout-box question">
-          <div class="callout-label">Self-Check Question</div>
-          <p>Which return philosophy works best for your own game—standing right on the baseline to block early like Djokovic, or stepping back to take a full swing like Zverev?</p>
-        </div>
-      </div>
+<h2>Claim audit: what the old guide said, checked</h2>
+<p>Eight claims from the guide this page replaces, each with its verdict. “Refuted” means measured data contradicts it; “unverified” means no measurement or primary source was found — not that it is necessarily false, but that it cannot be published as fact.</p>
 
-      <div class="tag-row">
-        <span class="tag-pill">#TennisBiomechanics</span>
-        <span class="tag-pill">#ReturnOfServe</span>
-        <span class="tag-pill">#SplitStep</span>
-        <span class="tag-pill">#TennisReturn</span>
-        <span class="tag-pill">#TennisCoaching</span>
-      </div>
-    </article>
+<div class="claim">
+  <p class="old">(a) “Against a 130 mph serve, you have roughly 0.45 seconds from impact to contact.”</p>
+  <p><span class="verdict v-bad">Refuted</span> Measured anchors: 692&nbsp;ms to contact vs 176&nbsp;km/h serves (Navia, 12 male experts); &lt;600&nbsp;ms available vs 200&nbsp;km/h (Abernethy &amp; Wollstein via Mecheri). At 130&nbsp;mph (209&nbsp;km/h), a returner on the baseline gets ~550–600&nbsp;ms; 1.5–2&nbsp;m back, ~600–660&nbsp;ms. The 0.45&nbsp;s figure is roughly the time to the <em>bounce</em> on a very fast serve. Kleinöder’s older delivery times (clay 913/1158&nbsp;ms, carpet 720/868&nbsp;ms, via Carboch 2014) disagree with the modern figures — different speeds, eras and definitions; they are reported separately below and never averaged.</p>
+</div>
 
-    <section class="media-shelf" aria-label="Biomechanics media resources">
-      <div class="media-card">
-        <div class="media-kicker">Conceptual biomechanics visual</div>
-        <h2>Return Reaction, Split Step &amp; Redirection</h2>
-        <img class="media-visual" src="../media/06-return-of-serve.svg" alt="Conceptual biomechanics diagram for return reaction, split step, and redirection">
-        <p>Movement relationship diagram illustrating key kinetic-chain timing and structural alignment.</p>
-      </div>
-      <div class="media-card">
-        <div class="media-kicker">Visual study + video reference</div>
-        <img class="media-photo" src="../media/return-court-stance.jpg" alt="Side view of athletic court stance and preparation">
-        <p class="media-credit">Athletic base, low center of gravity, and early shoulder turn for fast-ball redirection.</p>
-        <p>Explore slow-motion pro footage and coaching breakdowns for <strong>return reaction, split step, and redirection</strong>.</p>
-        <a class="media-video-link" href="https://www.youtube.com/results?search_query=tennis+return+of+serve+technique" target="_blank" rel="noopener">Watch video breakdowns →</a>
-      </div>
-    </section>
+<div class="claim">
+  <p class="old">(b) Djokovic “lands his wide, low split-step at the exact millisecond the server strikes the ball… rotates his shoulders as a single unit with the racquet head staying in front of his chest — redirecting 130+ mph pace deep down the middle.”</p>
+  <p><span class="verdict v-bad">Timing refuted</span> <span class="verdict v-warn">Technique: coaching description</span> No measured population lands at contact: take-off is +5&nbsp;ms (Navia) / +9&nbsp;ms (Mecheri); landing is +131/+156&nbsp;ms (Navia) and +152&nbsp;ms (Mecheri). The guide confused take-off with landing, and “exact millisecond” ignores standard deviations of 25–53&nbsp;ms. The shoulder-turn, minimal-backswing redirect <em>is</em> supported as coaching description (Mouratoglou: “zero backswing… only turn the shoulders… guide the ball deep through the centre”). Two corrections: the ball arrives at ~55–65&nbsp;mph, not 130+; and Djokovic’s returns land 26% deep / 52% middle / 22% short (Big Four Tracker 2011–17) — deep middle is a sound default, not his typical landing spot.</p>
+</div>
 
-    <aside class="related-links" aria-label="Related research">
-      <strong>Continue reading</strong>
-      <a href="../research/tiebreak-pressure.html">Tie-Break Pressure Research →</a>
-      <a href="https://tenniskb.github.io/biomechanics-neurology/">Tennis Unified: Biomechanics &amp; Neurology →</a>
-      <a href="07_volley_net_play.html">Guide #07: Volley &amp; Net Play →</a>
-    </aside>
+<div class="claim">
+  <p class="old">(c) Sinner: “ultra-wide, grounded athletic base that keeps his head completely level through contact… synchronized split-step with an immediate outside-foot push-off… compact, whip-like forward swing.”</p>
+  <p><span class="verdict v-warn">Mostly unverified</span> <span class="verdict v-bad">“Compact” contradicted</span> No measured stance width, head-stability or return-specific base data for Sinner exists; “completely level” is an absolute no study supports for anyone. The general elite split pattern (take off at contact, land ~150&nbsp;ms after, commit at ~177&nbsp;ms) is real but not Sinner-specific — and “immediate” push-off overstates a deliberate 25–45&nbsp;ms wait for flight information. On swing length, analyst frame comparison (Hugh Clarke) found Sinner’s hands travel <em>farther</em> back with a <em>longer</em> path than Alcaraz’s — the guide’s compact/violent pairing inverts the best available comparison. What is verified: Sinner changed his return stance at Roland Garros 2025 (turned stance, front-foot drive, block first serves, vary second-serve position — his own description), and his 2024 return output was elite (rating 158.4, 3rd; 31.7% of first-serve and 56.1% of second-serve return points won).</p>
+</div>
 
-    <nav class="post-nav" aria-label="Guide navigation">
-      <a href="05_one_handed_bh.html">← #05 5 Masterclasses in the One-Handed Backhand</a>
-      <a href="../index.html#stroke-guides">All 8 Guides</a>
-      <a href="07_volley_net_play.html">#07 Stop Swinging at Volleys: Pro Net Mechanics →</a>
-    </nav>
+<div class="claim">
+  <p class="old">(d) Alcaraz: “varying his return depth — from stepping right onto the baseline to dropping deep behind it to unleash full swings… ultra-short unit turn… violent hip-to-shoulder snap.”</p>
+  <p><span class="verdict v-ok">Position confirmed</span> <span class="verdict v-warn">Swing unverified</span> Primary Infosys data: first-serve contact averaged 1.49&nbsp;m behind the baseline on grass (Queen’s), 1.71&nbsp;m on hard (Indian Wells), 4.84&nbsp;m on clay (Madrid). One nuance: even his closest average is ~1.5&nbsp;m <em>behind</em> the line on first serves — he is not on the line. No swing-length or hip-snap measurement for his returns exists; frame analysis suggests his backhand is the <em>more compact, flatter “push”</em> of the Alcaraz–Sinner pair, which cuts against “violent snap” as the distinguishing feature.</p>
+</div>
 
-    <footer class="tu-footer">
-      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
-      <div class="tu-footer__meta">Tennis Unified Library · Tennis Future Lab · <a href="../research/index.html">Research Index</a></div>
-    </footer>
-  </main>
+<div class="claim">
+  <p class="old">(e) Zverev: “stands several feet behind the baseline on first serves to buy extra reaction time… fuller, rhythmic swing path — converting kick and slice serves into heavy, deep crosscourt rally balls.”</p>
+  <p><span class="verdict v-ok">Position confirmed — and understated</span> <span class="verdict v-warn">Swing/direction unverified</span> The sourced figure is ~5&nbsp;m (≈16&nbsp;ft) — for <em>second-serve</em> contact vs Shelton (TennisViz graphic via Hugh Clarke). “Several feet” understates it three- to four-fold, and the guide attached it to the wrong serve. The analyst mechanism is reach plus bounce decay — the kick serve’s energy “gets dried up” by 5&nbsp;m — not just reaction time. His measured 2024 output supports “heavy” as a result (first-serve returns 66% in at 67&nbsp;mph; second-serve 85% in at 77&nbsp;mph, both above tour average), but his second-serve returns landed deep only 23.5% of the time in 2023, below the Top-10 average of 25.4% — “deep crosscourt” as a tendency is not supported.</p>
+</div>
+
+<div class="claim">
+  <p class="old">(f) Sabalenka: “steps forward through her split-step to catch the ball early at the top of the bounce, keeping her elbows close to her ribs for a compact, linear punch that sends flat, heavy returns skidding deep into the corners.”</p>
+  <p><span class="verdict v-warn">Unverified</span> No WTA or primary tracking data — return speed, contact position, depth distribution, elbow kinematics — was found for Sabalenka. Secondary coaching content describes a compact backhand return and stepping in on second serves, which is directionally consistent but proves none of the specifics. What is verifiable is outcome level only: she wins roughly 44–47% of return points overall in recent seasons in secondary databases (e.g., 46.6% in a 63-match 2025 sample). The mechanical portrait in the old guide is invention-grade detail and is cut from this page.</p>
+</div>
+
+<div class="claim">
+  <p class="old">(g) “#1 Club Player Mistake: taking a full groundstroke backswing on fast first serves. By the time the racquet finishes looping back, the ball is already past your contact zone.”</p>
+  <p><span class="verdict v-warn">Direction supported</span> <span class="verdict v-bad">“#1” refuted</span> The time maths is sound: an instructed full-swing forehand return took ~0.49&nbsp;s of backswing plus ~0.16&nbsp;s of forward swing (Carboch) — ~0.65&nbsp;s of swing alone, against a ~0.6&nbsp;s first-serve budget that must also fit reaction and movement. Advanced returners measurably shorten backswing duration as serve speed rises. But no study ranks club-player return errors, so “#1” has no evidence base. The accurate framing: the mistake is <em>mismatching swing length to position and serve speed</em> — from a deep position, a fuller swing does fit.</p>
+</div>
+
+<div class="claim">
+  <p class="old">(h) Feel cue: “Land your split-step just as the server makes contact, turn your shoulders instead of pulling your arm back, and let the server’s own pace supply 80% of your power.”</p>
+  <p><span class="verdict v-bad">One third wrong</span> <span class="verdict v-ok">One third sound</span> <span class="verdict v-bad">One third invented</span> “Land at contact” is wrong — elites leave the ground at the strike and land into early flight. “Turn shoulders instead of pulling your arm back” is a sound translation of the compact-return evidence; keep it. “80% of your power” is invented: no source quantifies pace contribution that way, and the data point the other way — the ball arrives at ~55–65&nbsp;mph and Zverev’s first-serve returns leave at ~67&nbsp;mph. Returners add speed even while redirecting. Borrow the pace; you still have to swing through it.</p>
+</div>
+
+<h2>The five returners, on measured data</h2>
+<p>Two kinds of evidence, kept separate throughout: <span class="tag">PRIMARY TRACKING</span> ATP / Infosys / TennisViz output, and <span class="tag">COACHING DESCRIPTION</span> expert observation with no measurement behind it. No individual peer-reviewed biomechanics exists for any of the five.</p>
+
+<div class="player">
+  <h3>Novak Djokovic — the compact redirect <span class="tag">TRACKING + COACHING</span></h3>
+  <table class="stack-table">
+    <thead><tr><th>Measure</th><th class="num">Value</th><th>Source / population</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Measure">Return rating, 2024</td><td class="num" data-l="Value">157.7 (4th)</td><td data-l="Source">ATP leaders, via Tennis Gazette</td></tr>
+      <tr><td data-l="Measure">Return points won, 2024</td><td class="num" data-l="Value">32.6% vs 1st · 54.7% vs 2nd</td><td data-l="Source">ATP leaders, via Tennis Gazette</td></tr>
+      <tr><td data-l="Measure">Return games won, 2024</td><td class="num" data-l="Value">29.0%</td><td data-l="Source">ATP leaders, via Tennis Gazette</td></tr>
+      <tr><td data-l="Measure">2nd-serve returns, 2023 Tracker</td><td class="num" data-l="Value">61.5% won deep · 55.4% won short · 26.4% land deep</td><td data-l="Source">ATP Return Tracker, Top 10</td></tr>
+      <tr><td data-l="Measure">1st-serve return depth, 2011–17</td><td class="num" data-l="Value">22% short / 52% mid / 26% deep; won 46% / 51% / 58%</td><td data-l="Source">Big Four Serve &amp; Return Tracker (ATP data)</td></tr>
+      <tr><td data-l="Measure">2nd-serve position, AO 2021 final</td><td class="num" data-l="Value">Contact 0.5 m inside baseline; return speed 112.9 km/h (70 mph)</td><td data-l="Source">Infosys, Australian Open</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Coaching description (not measurement):</strong> Mouratoglou’s breakdown — near-zero backswing against first serves, shoulder turn only, guide the ball deep through the centre — matches the general compact-return evidence. Typical position: ~2&nbsp;m behind on first serves, around the baseline on second serves (AO 2021). There is no Djokovic-specific split-step timing study; his timing is the expert pattern in the evidence section, not a personal measurement.</p>
+</div>
+
+<div class="player">
+  <h3>Jannik Sinner — deep, heavy, and newly re-tooled <span class="tag">TRACKING + PLAYER QUOTE</span></h3>
+  <table class="stack-table">
+    <thead><tr><th>Measure</th><th class="num">Value</th><th>Source / population</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Measure">Return rating, 2024</td><td class="num" data-l="Value">158.4 (3rd)</td><td data-l="Source">ATP leaders, via Tennis Gazette</td></tr>
+      <tr><td data-l="Measure">Return points won, 2024</td><td class="num" data-l="Value">31.7% vs 1st · 56.1% vs 2nd</td><td data-l="Source">ATP leaders, via Tennis Gazette</td></tr>
+      <tr><td data-l="Measure">2nd-serve returns, 2023 Tracker</td><td class="num" data-l="Value">58.3% won deep · 55.1% won short · 26.8% land deep</td><td data-l="Source">ATP Return Tracker, Top 10</td></tr>
+      <tr><td data-l="Measure">Cincinnati 2024 final (single match)</td><td class="num" data-l="Value">59% of 1st returns in · 89% of 2nd; 93% of 1st-serve contacts behind 2 m</td><td data-l="Source">ATP Brain Game (Craig O’Shannessy)</td></tr>
+      <tr><td data-l="Measure">2nd-serve return speed, Madrid final vs Zverev</td><td class="num" data-l="Value">81 mph average (single match)</td><td data-l="Source">TennisViz via Hugh Clarke</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Verified change, in his own words:</strong> at Roland Garros 2025 Sinner described a new return stance — turned stance, front-foot drive, blocking first serves on both sides, varying second-serve position. That supports a rhythm-and-momentum model, not the old guide’s fixed “ultra-wide base, head completely level” portrait, for which no measurement exists. Frame comparison also contradicts “compact”: his backhand swing path is longer than Alcaraz’s.</p>
+</div>
+
+<div class="player">
+  <h3>Carlos Alcaraz — position as a dial <span class="tag">PRIMARY TRACKING</span></h3>
+  <table class="stack-table">
+    <thead><tr><th>Measure</th><th class="num">Value</th><th>Source / population</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Measure">1st-serve contact behind baseline — grass</td><td class="num" data-l="Value">1.49 m</td><td data-l="Source">Infosys, Queen’s 2023</td></tr>
+      <tr><td data-l="Measure">1st-serve contact behind baseline — hard</td><td class="num" data-l="Value">1.71 m</td><td data-l="Source">Infosys, Indian Wells 2023</td></tr>
+      <tr><td data-l="Measure">1st-serve contact behind baseline — clay</td><td class="num" data-l="Value">4.84 m</td><td data-l="Source">Infosys, Madrid 2023</td></tr>
+      <tr><td data-l="Measure">Return rating, 2024</td><td class="num" data-l="Value">162.2 (2nd)</td><td data-l="Source">ATP leaders, via Tennis Gazette</td></tr>
+      <tr><td data-l="Measure">Return points won, 2023 pre-Toronto</td><td class="num" data-l="Value">36.87% vs 1st · 54.33% vs 2nd</td><td data-l="Source">Infosys via ATP — highest 1st-serve figure since Nadal 2012</td></tr>
+      <tr><td data-l="Measure">2nd-serve returns, 2023 Tracker</td><td class="num" data-l="Value">#1 deep: 61.8% won · #1 short: 58.8% won · only 26.1% land deep</td><td data-l="Source">ATP Return Tracker, Top 10</td></tr>
+    </tbody>
+  </table>
+  <p>The cleanest position dataset of the five: a ~3.3&nbsp;m swing in contact depth between grass and clay, chosen by surface. In the Madrid final vs Struff he contacted only 3 returns within 4&nbsp;m of the baseline, typically 6&nbsp;m or more behind. The Tracker line is the lesson: he is #1 at <em>winning</em> with deep second-serve returns while landing only about a quarter of them deep — depth is a weapon he deploys, not his default landing spot.</p>
+</div>
+
+<div class="player">
+  <h3>Alexander Zverev — the 5-metre leverage play <span class="tag">PRIMARY TRACKING</span></h3>
+  <table class="stack-table">
+    <thead><tr><th>Measure</th><th class="num">Value</th><th>Source / population</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Measure">2nd-serve contact position</td><td class="num" data-l="Value">~5 m behind baseline</td><td data-l="Source">TennisViz graphic via Hugh Clarke (vs Shelton)</td></tr>
+      <tr><td data-l="Measure">1st-serve returns, 2024</td><td class="num" data-l="Value">66% in · 67 mph · 1,735 rpm</td><td data-l="Source">TDI / TennisViz via ATP (tour avg: 62% · 59 mph)</td></tr>
+      <tr><td data-l="Measure">2nd-serve returns, 2024</td><td class="num" data-l="Value">85% in · 77 mph · 2,078 rpm</td><td data-l="Source">TDI / TennisViz via ATP (tour avg: 82% · 69 mph)</td></tr>
+      <tr><td data-l="Measure">2nd-serve returns, 2023 Tracker</td><td class="num" data-l="Value">57.4% won deep · 52.4% won short · 23.5% land deep</td><td data-l="Source">ATP Return Tracker, Top 10 (Top-10 avg deep: 25.4%)</td></tr>
+    </tbody>
+  </table>
+  <p>Five metres back works for Zverev because of what he is: 6′6″ of reach, with a two-handed backhand that keeps its leverage from deep. The analyst reading of the TennisViz graphic is that by 5&nbsp;m the kick serve’s bounce energy has decayed — he is neutralising bounce height and spin, with extra flight time as a side benefit. Note the disagreement flagged in the research: a Roddick quote puts Zverev “five or six feet behind the baseline,” but that describes his rally comfort zone, a different shot in a different context. The 5&nbsp;m figure is return-specific and graphic-sourced.</p>
+</div>
+
+<div class="player">
+  <h3>Aryna Sabalenka — outcomes only, honestly labelled <span class="tag">SECONDARY OUTCOMES</span></h3>
+  <table class="stack-table">
+    <thead><tr><th>Measure</th><th class="num">Value</th><th>Source / population</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Measure">Return points won, 2025</td><td class="num" data-l="Value">46.6%</td><td data-l="Source">Secondary database, 63-match sample — not WTA-official</td></tr>
+      <tr><td data-l="Measure">Return points won, other snapshots</td><td class="num" data-l="Value">45.6% (2025) · 44.0% (2026)</td><td data-l="Source">Tennis Abstract-derived tables — secondary</td></tr>
+      <tr><td data-l="Measure">Return speed / position / depth</td><td class="num" data-l="Value">No primary data found</td><td data-l="Source">No WTA / Infosys tracking located</td></tr>
+    </tbody>
+  </table>
+  <p>Sabalenka is a strong returner by results — roughly 44–47% of return points won across recent-season secondary databases, with first/second splits that vary by database (~35% / ~57% in one 2026 snapshot). That is all this page can honestly say. The old guide’s specifics — elbows pinned to ribs, contact at the top of the bounce, returns “skidding deep into the corners” — have no source and are removed. If WTA tracking for her returns is published, this section should be rebuilt around it.</p>
+</div>
+
+<h2>What the evidence says</h2>
+
+<h3>The flight-time budget, by speed and surface</h3>
+<table class="stack-table">
+  <thead><tr><th>Source (population)</th><th>Serve</th><th class="num">Serve contact → return contact</th></tr></thead>
+  <tbody>
+    <tr><td data-l="Source">Navia et al. 2022 (12 male experts, hard court, 300 Hz)</td><td data-l="Serve">176 km/h first serves, mean</td><td class="num" data-l="Time">692 ms (median 678)</td></tr>
+    <tr><td data-l="Source">Abernethy &amp; Wollstein 1989, via Mecheri 2019</td><td data-l="Serve">200 km/h</td><td class="num" data-l="Time">&lt;600 ms available</td></tr>
+    <tr><td data-l="Source">Vaverka 2003, via Navia</td><td data-l="Serve">Flat, fast serves</td><td class="num" data-l="Time">~700 ms</td></tr>
+    <tr><td data-l="Source">Kleinöder 2001, via Carboch 2014 — clay</td><td data-l="Serve">First / second</td><td class="num" data-l="Time">913 / 1158 ms</td></tr>
+    <tr><td data-l="Source">Kleinöder 2001, via Carboch 2014 — carpet</td><td data-l="Serve">First / second</td><td class="num" data-l="Time">720 / 868 ms</td></tr>
+    <tr><td data-l="Source">Takahashi 2006 (41 Slam matches, shot duration)</td><td data-l="Serve">First serves</td><td class="num" data-l="Time">Clay 0.91 s · grass 0.71 s · hard 0.73 s</td></tr>
+    <tr><td data-l="Source">Carboch 2014 experiment (Czech national-level players)</td><td data-l="Serve">95–135 km/h</td><td class="num" data-l="Time">960–1240 ms</td></tr>
+  </tbody>
+</table>
+<p><strong>The disagreement, stated plainly:</strong> Kleinöder’s clay figure (913&nbsp;ms) and Navia’s hard-court figure (692&nbsp;ms) do not reconcile — different serve speeds, surfaces, eras and endpoints (bounce vs contact vs “shot duration”). They are anchors from different worlds; this page never averages them. For a 130&nbsp;mph serve, triangulating the 109&nbsp;mph and 124&nbsp;mph anchors gives ~550–600&nbsp;ms to a baseline returner and ~600–660&nbsp;ms from 1.5–2&nbsp;m back. No study measured exactly 130&nbsp;mph to contact — that range is a labelled estimate, not a measurement.</p>
+<p><strong>Position buys time at a known rate.</strong> Post-bounce, the ball travels at roughly 25–30&nbsp;m/s near the baseline, so each metre back adds ~33–40&nbsp;ms (physics estimate). Five metres back vs on the baseline is worth ~+150–180&nbsp;ms — minus the wider angles you concede and the recovery distance you owe. And the ball decays hard on the way: digitised Sampras data show a 120&nbsp;mph serve at 87&nbsp;mph before the bounce, 62&nbsp;mph after it, ~55&nbsp;mph at the racket. Whatever the radar gun said, you are returning a ~55–65&nbsp;mph ball.</p>
+
+<h3>The split-step, measured — on returns specifically</h3>
+<table class="stack-table">
+  <thead><tr><th>Event (first serves, experts)</th><th class="num">Time vs serve contact</th><th>Source</th></tr></thead>
+  <tbody>
+    <tr><td data-l="Event">Preparatory heel-lifts begin</td><td class="num" data-l="Time">−253 ms</td><td data-l="Source">Navia 2022</td></tr>
+    <tr><td data-l="Event">Take-off</td><td class="num" data-l="Time">+5 ms / +9 ms</td><td data-l="Source">Navia 2022 / Mecheri 2019</td></tr>
+    <tr><td data-l="Event">First-foot landing</td><td class="num" data-l="Time">+131 ms / +152 ms</td><td data-l="Source">Navia (first toe contact, 300 Hz) / Mecheri (first foot touch, 100 Hz)</td></tr>
+    <tr><td data-l="Event">Second-foot landing</td><td class="num" data-l="Time">+156 ms</td><td data-l="Source">Navia 2022</td></tr>
+    <tr><td data-l="Event">Lateral commitment — trunk onset</td><td class="num" data-l="Time">+177 ms</td><td data-l="Source">Navia 2022</td></tr>
+    <tr><td data-l="Event">Initial racket movement</td><td class="num" data-l="Time">+187 ms</td><td data-l="Source">Mecheri 2019</td></tr>
+    <tr><td data-l="Event">Return contact</td><td class="num" data-l="Time">+692 ms</td><td data-l="Source">Navia 2022</td></tr>
+  </tbody>
+</table>
+<p>The 131 vs 152&nbsp;ms landing gap is a method difference (toe contact at 300&nbsp;Hz vs foot touch at 100&nbsp;Hz, coder agreement ±20&nbsp;ms) — both labs agree on the substantive point: <strong>landing is 130–160&nbsp;ms after contact, never at it</strong>. Flight time of the hop is ~126–142&nbsp;ms, and landing is the most consistent event measured (SD ~25–27&nbsp;ms). One more finding worth knowing: greater leg stiffness predicted <em>later</em> commitment (r²&nbsp;=&nbsp;0.54) — better athletes wait longer for better information. Some coaching sources still teach “land at contact”; measured data from two independent labs outweighs cue tradition, and this page follows the measurement.</p>
+
+<h3>No guessing, and the swing has to fit the clock</h3>
+<p><strong>Anticipation:</strong> Avilés et al. (2019, systematic review of 8 high-representativeness studies) found <em>no</em> pre-contact lateral moves on first-serve returns under representative conditions. Triolet et al. (2013) coded overt anticipatory moves in only 6.14–13.42% of professional situations, almost always when the player was already in trouble. Navia’s error data is the sharpest warning: directional (guessing) split-steps produced wrong-direction moves in 12 of 36 trials, vs 2 of 313 for neutral splits.</p>
+<p><strong>Backswing:</strong> no study reports takeback <em>distance</em> for tour returns. What exists: Carboch’s instructed full-swing forehand returns — against only 95–135&nbsp;km/h serves with 0.96–1.24&nbsp;s of delivery time — used ~0.49&nbsp;s of backswing and ~0.16&nbsp;s of forward swing, ~0.65&nbsp;s of swing alone. Set that against a ~0.6&nbsp;s first-serve budget that must also contain ~0.18–0.27&nbsp;s of reaction and first movement, and a full loop arithmetically cannot fit. A kinematic comparison study confirms the direction: at higher serve speeds, higher-quality returns come with shortened backswing duration and a faster trunk turn. “Shorten as pace rises” is supported; any specific backswing length attributed to one of the five players is not measured.</p>
+<p><strong>Block vs drive:</strong> there is no peer-reviewed frequency or outcome table by serve speed — no dataset was found, and no percentage split is given here because any would be invented. The indirect evidence converges: Sinner describes blocking first serves on both sides and stepping in on second serves; return speeds jump from first to second serves (Zverev 67 → 77&nbsp;mph; tour 59 → 69&nbsp;mph), implying more swing when time allows; contact positions move in on second serves (Djokovic 0.5&nbsp;m inside the baseline). Treat block-vs-first / drive-vs-second as a labelled coaching decision menu, not a measured frequency.</p>
+<p><strong>Depth and direction:</strong> Match Charting Project data (2020s): men’s returns landing in the back half win 50% of points vs 41.4% for returns landing in the service box, and deep-corner vs shallow-middle is worth ~20 percentage points; the depth effect persists to shot 8 for men. For direction, the crosscourt-vs-middle gap is smaller than the depth gap for men, and down-the-line is slightly better <em>if it lands in</em>, at higher risk. Big Four first-serve returns went 62% toward the deuce court. The practical read: deep middle first — it is the high-make-percentage default, not the highest-value target — and corners when you are balanced.</p>
+
+<h2>Club-player translation</h2>
+<p>Copy constraints, not coordinates. The right model depends on the serve speeds you actually face and the body you actually have.</p>
+
+<div class="grid2">
+  <div class="mini">
+    <h3>Djokovic model — compact redirect</h3>
+    <p><strong>Copy:</strong> shoulder-turn takeback, outside-leg push forward, deep-middle default vs first serves. <strong>Suits:</strong> most 3.5–5.0 players facing pace; two-handers especially. <strong>Skip:</strong> expecting pro-level anticipation, or aiming corners while stretched.</p>
+  </div>
+  <div class="mini">
+    <h3>Sinner model — deep and heavy</h3>
+    <p><strong>Copy:</strong> first-serve position 1–2&nbsp;m back (not 4&nbsp;m), block first serves, drive second serves, rhythm hop. <strong>Suits:</strong> strong baseliners who win long rallies; tall juniors. <strong>Skip:</strong> 4&nbsp;m-plus second-serve positions without the recovery speed to pay for them.</p>
+  </div>
+  <div class="mini">
+    <h3>Alcaraz model — position variation</h3>
+    <p><strong>Copy:</strong> adjust depth by surface and opponent; step in against weak second serves. <strong>Suits:</strong> athletic all-courters and clay-courters. <strong>Skip:</strong> importing his 4.84&nbsp;m clay depth onto hard courts, or full swings vs first serves from deep without elite foot speed.</p>
+  </div>
+  <div class="mini">
+    <h3>Zverev model — principle only</h3>
+    <p><strong>Copy:</strong> give kick serves room to drop and decay, if you are tall. <strong>Suits:</strong> players 6′2″+ with long levers facing kick second serves. <strong>Skip:</strong> the 5&nbsp;m position at average height and reach, and fuller swings vs first serves.</p>
+  </div>
+  <div class="mini">
+    <h3>Sabalenka model — principle only</h3>
+    <p><strong>Copy:</strong> a compact backhand punch and stepping in vs second serves — as coaching principles, since her mechanics are unmeasured. <strong>Suits:</strong> power baseliners with a stable two-hander. <strong>Skip:</strong> early contact vs first serves beyond your timing, and “elbows pinned to ribs” as literal technique.</p>
+  </div>
+  <div class="mini">
+    <h3>Choosing your position</h3>
+    <p>Start on or just behind the baseline vs first serves at club pace, 1&nbsp;m back if the server is genuinely quick, and step in on second serves. Move deeper only when the bounce — not the radar number — is beating you: each metre back buys ~30–40&nbsp;ms and costs you angle coverage.</p>
+  </div>
+</div>
+
+<h3>Drills, labelled by evidence</h3>
+<ol>
+  <li><strong>Split-timing film drill</strong> — side-on phone video with the server and your feet in frame; 10 returns; check that take-off lands at the server’s contact and your feet land after it. Adapted directly from the Navia/Mecheri measurement protocol.</li>
+  <li><strong>Compact-turn constraint</strong> — shadow swings with a wall behind you, then fed first-serve pace: shoulder turn only, target deep-middle cones. A coaching model, supported indirectly by the backswing time-budget evidence.</li>
+  <li><strong>Position ladder</strong> — same server, three positions (on the line, 1&nbsp;m back, 2&nbsp;m back); count returns in and returns landing past the service line. Built on the Tracker / Match Charting Project depth logic.</li>
+  <li><strong>Block–drive menu</strong> — the feeder calls the pace; you decide block or drive <em>before</em> the toss. Coaching practice with a decision-making rationale; no randomised trial exists — labelled as such.</li>
+</ol>
+
+<h3>Do not do this</h3>
+<ul class="donot">
+  <li><strong>Do not train “land at contact.”</strong> Leave the ground as they strike; land as the ball reveals itself. Landing at contact means taking off ~130&nbsp;ms <em>before</em> the strike — the opposite of the measured pattern.</li>
+  <li><strong>Do not take a full loop vs fast first serves.</strong> ~0.65&nbsp;s of swing cannot fit a ~0.6&nbsp;s budget. Shorten the turn; lengthen it only as pace drops or your position deepens.</li>
+  <li><strong>Do not stand 5&nbsp;m back without the reach.</strong> Zverev’s depth is a 6′6″ leverage play against kick serves. At average height it concedes angles you cannot recover.</li>
+  <li><strong>Do not guess direction before contact.</strong> Guessing splits went the wrong way in 12 of 36 Navia trials; neutral splits, 2 of 313.</li>
+  <li><strong>Do not aim deep corners on stretched first-serve returns.</strong> Deep middle is the make-percentage default; corners are for when you are balanced.</li>
+  <li><strong>Do not play passively because “the server supplies 80%.”</strong> No such measurement exists. The ball arrives at ~55–65&nbsp;mph and elites leave the return <em>faster</em> than that. Borrow the pace — and swing through it.</li>
+</ul>
+
+<h2>Frame-reading limits</h2>
+<p>The footage at the top of this page is an edited compilation across multiple points from one match. From frames like these you cannot measure reaction time, split-step timing relative to serve contact, return position in metres, or contact point — the edits remove the continuous timebase all four require, and broadcast angles distort depth. The contact sheet is a visual reference for shape and sequence only. Every timing, position and speed figure on this page comes from the cited studies and tracking sources, which used calibrated high-speed cameras (100–300&nbsp;Hz) or tour tracking systems — not from the reel.</p>
+
+<h2>Could not verify</h2>
+<ul>
+  <li>Any peer-reviewed biomechanics — joint angles, forces, EMG, head stability, elbow position — for the returns of Djokovic, Sinner, Alcaraz, Zverev or Sabalenka. None was found. (Australian Open skeletal data exist for <em>serves</em>; they are not return biomechanics and are not peer-reviewed.)</li>
+  <li>Sabalenka return speeds, contact positions and depth distributions from WTA or other primary tracking. None found; only secondary outcome databases.</li>
+  <li>Season-average return speeds for Djokovic, Sinner and Alcaraz from primary sources — only single-match or tournament figures exist (e.g., Djokovic 112.9&nbsp;km/h in the AO 2021 final; Sinner 81&nbsp;mph second-serve average in one Madrid final).</li>
+  <li>Block-vs-drive frequencies or win rates by serve speed. No dataset found.</li>
+  <li>Backswing <em>distance</em> on returns vs groundstrokes — only durations, and only under instructed-full-swing, slow-serve conditions.</li>
+  <li>The “#1 club mistake” ranking, “80% of power from the server’s pace,” “head completely level,” “elbows close to ribs,” and “top of the bounce” contact timing for Sabalenka. No sources; treated as inventions and removed.</li>
+  <li>An exact measured 130&nbsp;mph serve-to-contact time. The ~0.55–0.65&nbsp;s range is triangulated from 109&nbsp;mph and 124&nbsp;mph anchors.</li>
+  <li>Zverev’s <em>first-serve</em> contact distance from TennisViz — only the second-serve ~5&nbsp;m graphic was verified.</li>
+  <li>Zverev’s 2024 return rating — not present in the top-5 leaders table located; not estimated here.</li>
+</ul>
+
+<h2>Sources</h2>
+<ol class="sources">
+  <li>Navia et al. 2022, <em>Journal of Sports Sciences</em> — split-step timing and return contact (692&nbsp;ms) in 12 male experts. <a href="https://pure.port.ac.uk/ws/portalfiles/portal/42805036/Navia_et_al._2021.pdf">pure.port.ac.uk (PDF)</a></li>
+  <li>Mecheri et al. 2019, <em>Journal of Sports Sciences</em> — take-off +9&nbsp;ms, landing +152&nbsp;ms; &lt;600&nbsp;ms vs 200&nbsp;km/h (Abernethy &amp; Wollstein 1989). <a href="https://pure.port.ac.uk/ws/portalfiles/portal/13666713/Mecheri_et_al._Accepted.pdf">pure.port.ac.uk (PDF)</a></li>
+  <li>Triolet et al. 2013 — overt anticipation in 6.14–13.42% of pro situations. <a href="https://pubmed.ncbi.nlm.nih.gov/23362917/">PubMed 23362917</a></li>
+  <li>Avilés et al. 2019 — systematic review: no pre-contact lateral moves on first-serve returns. <a href="http://zenodo.org/records/14650906/files/Avile%CC%81s,%20Navia,%20Ruiz%20&amp;%20Marti%CC%81nez%20de%20Quel%20(2019).pdf?download=1">Zenodo (PDF)</a></li>
+  <li>Carboch et al. 2014, PMC — Kleinöder delivery times (clay 913/1158&nbsp;ms; carpet 720/868&nbsp;ms); full-swing return timings. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3990883/">PMC3990883</a></li>
+  <li>ATP — Alcaraz Return Tracker, December 2023 (deep 61.8%, short 58.8%, 26.1% deep). <a href="https://www.atptour.com/en/news/alcaraz-infosys-btn-december-2023">atptour.com</a></li>
+  <li>ATP — Alcaraz Infosys Beyond The Numbers, August 2023 (contact 1.49 / 1.71 / 4.84&nbsp;m; 36.87% / 54.33%). <a href="https://www.atptour.com/en/news/alcaraz-infosys-beyond-the-numbers-august-2023">atptour.com</a></li>
+  <li>ATP — Zverev 2024 Insights, TDI/TennisViz (66% in / 67&nbsp;mph first; 85% / 77&nbsp;mph second). <a href="https://www.atptour.com/en/news/zverev-2024-insights/">atptour.com</a></li>
+  <li>ATP — Sinner vs Tiafoe, Cincinnati 2024 final, Brain Game. <a href="https://www.Atptour.Com/en/news/sinner-tiafoe-cincinnati-2024-final-brain-game">atptour.com</a></li>
+  <li>Australian Open / Infosys — Djokovic return analysis, AO 2021 final (0.5&nbsp;m inside; 112.9&nbsp;km/h). <a href="https://ausopen.com/articles/news/infosys-analysis-djokovic-ramps-returns-ao-2021-final">ausopen.com</a></li>
+  <li>Big Four Serve &amp; Return Tracker 2011–17 (ATP data, republished) — Djokovic depth 22/52/26%, win 46/51/58%. <a href="https://www.tenniscourtsmap.com/the-best-returner-among-the-big-four/">tenniscourtsmap.com</a></li>
+  <li>Hugh Clarke — Shelton vs Zverev preview, TennisViz graphic (Zverev ~5&nbsp;m second-serve contact). <a href="https://hughclarke.substack.com/p/shelton-vs-zverev-us-open-final-preview">hughclarke.substack.com</a></li>
+  <li>Hugh Clarke — Alcaraz vs Sinner, Monte Carlo recap (Sinner longer swing path than Alcaraz). <a href="https://hughclarke.substack.com/p/alcaraz-vs-sinner-monte-carlo-recap">hughclarke.substack.com</a></li>
+  <li>Match Charting Project / Heavy Topspin — return depth analysis (back-half 50% vs in-box 41.4%). <a href="https://www.tennisabstract.com/blog/category/match-charting/">tennisabstract.com</a></li>
+  <li>Kinematic forehand serve-return study — backswing duration shortens as serve speed rises. <a href="https://pubmed.ncbi.nlm.nih.gov/39496757/">PubMed 39496757</a></li>
+  <li>Gillet et al. 2010 — single-pro return case study. <a href="http://www.ncbi.nlm.nih.gov/pubmed/20555282">PubMed 20555282</a></li>
+  <li>Mouratoglou on Djokovic’s return (coaching description). <a href="https://www.thetennisgazette.com/news/patrick-mouratoglou-names-the-four-reasons-why-novak-djokovic-is-the-greatest-returner-of-all-time/">thetennisgazette.com</a></li>
+  <li>Sinner’s Roland Garros 2025 return-stance change (player quote). <a href="https://WWW.TENNIS.COM/news/articles/jannik-sinner-new-return-position-more-rhythm-roland-garros-nishikori">tennis.com</a></li>
+  <li>ATP 2024 return leaders (via Tennis Gazette) — ratings and return points won for Djokovic, Sinner, Alcaraz. <a href="https://www.thetennisgazette.com/news/one-player-on-the-atp-tour-has-returned-better-than-carlos-alcaraz-jannik-sinner-and-novak-djokovic-in-2024/">thetennisgazette.com</a></li>
+</ol>
+
+<footer>
+  <p>Guide 06 — Elite Return Mechanics, deep-research edition. Replaces the previous return-of-serve guide. Companion research: <a href="../research/alcaraz-pattern-play-research.html">Alcaraz pattern play</a> · <a href="../research/split-step-neurology.html">Split-step neurology</a> · <a href="../research/feedforward-feedback-control.html">Feedforward &amp; feedback control</a></p>
+  <p>All figures verified against the cited sources on 28 November 2026. Coaching descriptions are labelled as such; unmeasured claims from the previous guide were removed, not repeated.</p>
+</footer>
+
+</main>
+<nav class="post-nav"><a href="05_one_handed_bh.html">← #05 5 Masterclasses in the One-Handed Backhand</a><a href="../index.html#stroke-guides">All Stroke Guides</a><a href="07_volley_net_play.html">#07 Stop Swinging at Volleys: Pro Net Mechanics →</a></nav>
+<footer class="tu-footer">
+<p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
+<p class="meta">Tennis Unified Library · Tennis Future Lab · Research Index</p>
+</footer>
 </body>
 </html>
