@@ -1,125 +1,896 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>The Serve Under Pressure: What Changes, What Should Stay Stable · Tennis Unified Library</title>
-  <meta name="description" content="An evidence-informed comparison of tennis serve biomechanics under relaxed and pressured conditions, covering toss, loading, sequencing, variability, and practical training.">
-  <link rel="canonical" href="https://protennis-player.github.io/research/serve-pressure-biomechanics.html">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="The Serve Under Pressure: What Changes, What Should Stay Stable">
-  <meta property="og:description" content="An evidence-informed comparison of tennis serve biomechanics under relaxed and pressured conditions, covering toss, loading, sequencing, variability, and practical training.">
-  <meta property="og:url" content="https://protennis-player.github.io/research/serve-pressure-biomechanics.html">
-  <meta property="og:site_name" content="Tennis Unified Library">
-  <meta property="og:image" content="https://protennis-player.github.io/assets/tfl_logo.png">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="The Serve Under Pressure: What Changes, What Should Stay Stable">
-  <meta name="twitter:description" content="An evidence-informed comparison of tennis serve biomechanics under relaxed and pressured conditions, covering toss, loading, sequencing, variability, and practical training.">
-  <meta name="twitter:image" content="https://protennis-player.github.io/assets/tfl_logo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>The Serve Under Pressure: What Changes, What Should Stay Stable</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #fbfbfa;
+        --surface: #ffffff;
+        --surface-2: #f1f3f0;
+        --ink: #182420;
+        --ink-soft: #43524b;
+        --ink-faint: #6b7a72;
+        --line: #dde3dd;
+        --clay: #b04a24;
+        --clay-soft: #f7e8e1;
+        --court: #1d5c43;
+        --court-soft: #e2efe8;
+        --amber: #8a6414;
+        --amber-soft: #f6eed3;
+        --red: #a02c22;
+        --red-soft: #f9e7e4;
+        --radius: 14px;
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1412;
+          --surface: #171e1a;
+          --surface-2: #1e2721;
+          --ink: #e9edea;
+          --ink-soft: #b7c2ba;
+          --ink-faint: #8b9a90;
+          --line: #2c3831;
+          --clay: #e07f52;
+          --clay-soft: #33231c;
+          --court: #6fc79e;
+          --court-soft: #1c2f26;
+          --amber: #e3bc55;
+          --amber-soft: #322b18;
+          --red: #ef9a8f;
+          --red-soft: #35201d;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16.5px;
+        line-height: 1.62;
+      }
+      button, [role="button"], select, summary, a.btn, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px 72px; }
+      h1, h2, h3 { font-family: "Newsreader", Georgia, serif; line-height: 1.15; margin: 0; }
+      h2 { font-size: clamp(1.55rem, 3.4vw, 2.05rem); font-weight: 600; margin-bottom: 10px; }
+      h3 { font-size: 1.22rem; font-weight: 600; }
+      p { margin: 0 0 14px; }
+      section { margin-top: 56px; }
+      .section-intro { color: var(--ink-soft); max-width: 46em; }
+      a { color: var(--court); }
+      .num { font-variant-numeric: tabular-nums; }
+
+      /* ---------- header ---------- */
+      header.hero { padding: 44px 0 8px; }
+      .kicker {
+        font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em;
+        text-transform: uppercase; color: var(--clay); margin-bottom: 14px;
+      }
+      h1 { font-size: clamp(2rem, 5.6vw, 3.1rem); font-weight: 600; max-width: 19em; }
+      .standfirst { font-size: 1.13rem; color: var(--ink-soft); max-width: 44em; margin-top: 16px; }
+      .hero-meta {
+        display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 20px;
+        font-size: 0.9rem; color: var(--ink-faint);
+        border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+        padding: 12px 0;
+      }
+      .hero-meta strong { color: var(--ink-soft); font-weight: 600; }
+      nav.toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+      nav.toc a {
+        display: inline-flex; align-items: center; min-height: 2.25rem;
+        padding: 4px 14px; border: 1px solid var(--line); border-radius: 999px;
+        color: var(--ink-soft); text-decoration: none; font-size: 0.9rem; font-weight: 500;
+        background: var(--surface);
+      }
+      nav.toc a:hover { border-color: var(--court); color: var(--court); }
+
+      /* ---------- evidence labels ---------- */
+      .tag {
+        display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em;
+        text-transform: uppercase; padding: 2px 9px; border-radius: 999px; vertical-align: middle;
+        white-space: nowrap;
+      }
+      .tag-peer { background: var(--court-soft); color: var(--court); }
+      .tag-match { background: var(--clay-soft); color: var(--clay); }
+      .tag-coach { background: var(--amber-soft); color: var(--amber); }
+      .tag-unval { background: var(--red-soft); color: var(--red); }
+      .tag-note { background: var(--surface-2); color: var(--ink-soft); }
+
+      /* ---------- video ---------- */
+      .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 8px; }
+      @media (max-width: 720px) { .video-grid { grid-template-columns: 1fr; } }
+      .video-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+      .video-frame {
+        aspect-ratio: 9 / 16; max-height: 560px; margin: 0 auto;
+        background: #000; border-radius: 10px; overflow: hidden;
+      }
+      .video-frame video { width: 100%; height: 100%; object-fit: contain; display: block; }
+      .video-card h3 { margin: 14px 0 4px; }
+      .video-card p { color: var(--ink-soft); font-size: 0.94rem; margin-bottom: 10px; }
+      .dl-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      a.btn {
+        display: inline-flex; align-items: center; padding: 6px 16px; border-radius: 8px;
+        background: var(--court); color: #fff; text-decoration: none; font-weight: 600; font-size: 0.92rem;
+      }
+      @media (prefers-color-scheme: dark) { a.btn { color: #0d1512; background: var(--court); } }
+      a.btn-ghost { background: transparent; color: var(--court); border: 1px solid var(--court); }
+      figure.sheet { margin: 22px 0 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+      figure.sheet img { width: 100%; height: auto; display: block; border-radius: 8px; }
+      figcaption { color: var(--ink-soft); font-size: 0.92rem; margin-top: 12px; }
+      .limit-box {
+        margin-top: 22px; border: 1px solid var(--amber); background: var(--amber-soft);
+        border-radius: var(--radius); padding: 18px 20px;
+      }
+      .limit-box h3 { margin-bottom: 8px; }
+      .limit-box ul { margin: 0; padding-left: 20px; }
+      .limit-box li { margin-bottom: 6px; }
+
+      /* ---------- takeaways ---------- */
+      ol.takeaways { list-style: none; margin: 18px 0 0; padding: 0; counter-reset: tk; display: grid; gap: 14px; }
+      ol.takeaways li {
+        counter-increment: tk; background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 18px 20px 8px 64px; position: relative;
+      }
+      ol.takeaways li::before {
+        content: counter(tk); position: absolute; left: 18px; top: 16px;
+        font-family: "Newsreader", Georgia, serif; font-size: 1.7rem; font-weight: 700; color: var(--clay);
+      }
+      ol.takeaways strong.lead { display: block; font-size: 1.04rem; margin-bottom: 4px; }
+      ol.takeaways p { color: var(--ink-soft); font-size: 0.97rem; }
+
+      /* ---------- phase tabs ---------- */
+      .phase-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; }
+      .phase-tabs button {
+        font: inherit; font-weight: 600; font-size: 0.95rem; cursor: pointer;
+        padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line);
+        background: var(--surface); color: var(--ink-soft);
+      }
+      .phase-tabs button[aria-selected="true"] { background: var(--court); border-color: var(--court); color: #fff; }
+      @media (prefers-color-scheme: dark) { .phase-tabs button[aria-selected="true"] { color: #0d1512; } }
+      .phase-panel {
+        margin-top: 16px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 22px;
+      }
+      .phase-panel h3 { margin-bottom: 6px; }
+      .phase-panel .phase-sub { color: var(--ink-faint); font-size: 0.92rem; margin-bottom: 16px; }
+      .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      @media (max-width: 720px) { .vs-grid { grid-template-columns: 1fr; } }
+      .vs-col { border-radius: 10px; padding: 16px 18px 6px; }
+      .vs-changes { background: var(--red-soft); }
+      .vs-stable { background: var(--court-soft); }
+      .vs-col h4 {
+        margin: 0 0 10px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;
+      }
+      .vs-changes h4 { color: var(--red); }
+      .vs-stable h4 { color: var(--court); }
+      .vs-col ul { margin: 0; padding-left: 18px; }
+      .vs-col li { margin-bottom: 10px; font-size: 0.96rem; }
+      .vs-col .tag { margin-left: 4px; }
+
+      /* ---------- tables & charts ---------- */
+      .table-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin-top: 20px; }
+      .table-card h3 { margin-bottom: 4px; }
+      .table-card .tbl-sub { color: var(--ink-soft); font-size: 0.93rem; margin-bottom: 14px; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+      th, td { text-align: left; padding: 10px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+      thead th { border-top: none; font-size: 0.78rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-faint); }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .chart-wrap { margin-top: 8px; }
+      .chart-wrap svg { width: 100%; height: auto; display: block; }
+      .chart-cap { color: var(--ink-faint); font-size: 0.88rem; margin-top: 8px; }
+      @media (max-width: 640px) {
+        table, thead, tbody, tr, th, td { display: block; }
+        thead { position: absolute; left: -9999px; }
+        tr { border-top: 1px solid var(--line); padding: 8px 0; }
+        tr:first-child { border-top: none; }
+        td { border-top: none; padding: 4px 12px; }
+        td.num { text-align: left; white-space: normal; }
+        td::before {
+          content: attr(data-label); display: block; font-size: 0.72rem; font-weight: 700;
+          letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 2px;
+        }
+        td.rowhead { font-weight: 700; }
+        td.rowhead::before { content: none; }
+      }
+
+      /* ---------- corrections / mechanisms / drills ---------- */
+      .corr-list { display: grid; gap: 14px; margin-top: 18px; }
+      .corr {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px 6px;
+      }
+      .corr .was { color: var(--red); font-weight: 600; }
+      .corr .now { color: var(--court); font-weight: 600; }
+      .mech-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
+      @media (max-width: 860px) { .mech-grid { grid-template-columns: 1fr; } }
+      .mech { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px 8px; }
+      .mech h3 { margin-bottom: 8px; }
+      .mech p { color: var(--ink-soft); font-size: 0.95rem; }
+      .mech .fix { color: var(--ink); }
+      .drill-list { display: grid; gap: 14px; margin-top: 18px; }
+      .drill { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px 8px; }
+      .drill-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline; margin-bottom: 6px; }
+      .drill-head h3 { flex: 1 1 auto; }
+      .drill p { color: var(--ink-soft); font-size: 0.96rem; }
+      .drill p strong { color: var(--ink); }
+      .plain-list { margin: 14px 0 0; padding-left: 22px; }
+      .plain-list li { margin-bottom: 9px; }
+      .sources-list { margin: 14px 0 0; padding-left: 22px; }
+      .sources-list li { margin-bottom: 10px; overflow-wrap: anywhere; }
+      .sources-list .src-note { color: var(--ink-faint); font-size: 0.9rem; }
+      footer.page-foot {
+        margin-top: 64px; border-top: 1px solid var(--line); padding-top: 18px;
+        color: var(--ink-faint); font-size: 0.9rem;
+      }
+    </style>
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../styles.css">
+  <link rel="canonical" href="https://protennis-player.github.io/research/serve-pressure-biomechanics.html">
 </head>
-<body>
-  <header class="site-top"><a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a><nav class="site-nav" aria-label="Sections"><a href="https://protennis-player.github.io/index.html">Home</a><a class="active" href="../index.html#tennis-research">Tennis Research</a><a href="../index.html#stroke-guides">Stroke Guides</a><a href="../blog/index.html">Blog (107)</a><a href="https://rss.com/podcasts/the-power-of-now/" target="_blank" rel="noopener">Podcast</a><a href="https://tenniskb.github.io/" target="_blank" rel="noopener">Tennis Unified Library</a><a href="https://tenniskb.github.io/books/" target="_blank" rel="noopener">Books</a></nav></header>
+  <body>
+  <header class="site-top">
+    <a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../index.html">Tennis Research</a>
+      <a class="active" href="index.html">Research Index</a>
+      <a href="../index.html#stroke-guides">Stroke Guides</a>
+      <a href="taichi-volley.html">Taichi Volley</a>
+      <a href="manus-artifacts.html">Archive</a>
+    </nav>
+    <div class="site-right">Tennis Unified Library</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / The Serve Under Pressure: What Changes, What Should Stay Stable</div>
+  </div>
 
-  <main class="wrap">
-    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Serve Under Pressure</div>
-    <header class="post-head">
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow">Biomechanics &amp; Psychology · Research Article</div>
-          <h1>The Serve Under Pressure: What Changes, What Should Stay Stable</h1>
-          <p class="muted">A phase-by-phase comparison of the serve when the score is quiet versus when the outcome feels expensive.</p>
+    <div class="wrap">
+
+      <header class="hero">
+        <div class="kicker">Deep Research · Serve Biomechanics &amp; Psychology</div>
+        <h1>The Serve Under Pressure: What Changes, What Should Stay Stable</h1>
+        <p class="standfirst">
+          What actually happens to a tennis serve on break point, in a tie-break, at match point — verified
+          against the peer-reviewed literature and point-level match data, with every number sourced and
+          every coaching claim labelled. The short version: accuracy wobbles, speed does not, and the pros
+          protect their second serve instead of chasing it.
+        </p>
+        <div class="hero-meta">
+          <span><strong>Audience:</strong> club players 3.0–5.0 NTRP, juniors, coaches</span>
+          <span><strong>Evidence checked:</strong> 28 November 2026</span>
+          <span><strong>Video:</strong> Lorenzo Musetti, Mutua Madrid Open (Tennis TV reel)</span>
         </div>
-        <img class="site-logo" src="../assets/tfl_logo.png" alt="TFL Tennis Future Lab logo">
-      </div>
-    </header>
+        <nav class="toc" aria-label="On this page">
+          <a href="#watch">Watch the serve</a>
+          <a href="#takeaways">Takeaways</a>
+          <a href="#phases">Phase by phase</a>
+          <a href="#numbers">The numbers</a>
+          <a href="#corrections">Corrections</a>
+          <a href="#mechanisms">Why players miss</a>
+          <a href="#drills">Club-player drills</a>
+          <a href="#limits">Frame-reading limits</a>
+          <a href="#unverified">Could not verify</a>
+          <a href="#sources">Sources</a>
+        </nav>
+      </header>
 
-    <div class="notice"><strong>Working principle:</strong> Pressure should change your decision process and arousal management—not force you to rebuild the serve in the moment.</div>
+      <!-- ================= WATCH ================= -->
+      <section id="watch">
+        <h2>Watch first: Musetti's routine, not his scoreboard</h2>
+        <p class="section-intro">
+          This Tennis TV reel from the Mutua Madrid Open shows Lorenzo Musetti serving on red clay — an
+          unhurried routine, a compact repeatable motion, and a loose, composed walk back between serves.
+          The broadcaster's on-screen theme is literally “AURA”: composure. Use it as a visual anchor for
+          what a stable routine <em>looks</em> like. What it cannot do is prove anything about pressure —
+          read the limits box under the videos before drawing conclusions.
+        </p>
 
-    <article class="research-article">
-      <p class="lead">A relaxed serve is not necessarily slow, loose, or casual. It is a serve in which the player can allocate attention to the target and rhythm while the practiced coordination runs with limited conscious interference. A pressure serve is not a separate stroke. It is the same coordination system operating while the score, consequences, opponent, and previous errors compete for attention.</p>
+        <div class="video-grid">
+          <div class="video-card">
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" src="../media/serve-under-pressure-research/serve_reel.mp4"></video>
+            </div>
+            <h3>Original reel · 14 s</h3>
+            <p>Tennis TV highlight, Mutua Madrid Open. The 212&nbsp;km/h figure on screen is a broadcaster graphic for one serve, not a measured dataset.</p>
+            <div class="dl-row">
+              <a class="btn" href="../media/serve-under-pressure-research/serve_reel.mp4" download>Download original</a>
+              <a class="btn btn-ghost" href="https://www.facebook.com/reel/1672853001000811/" target="_blank" rel="noopener">Source reel</a>
+            </div>
+          </div>
+          <div class="video-card">
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" src="../media/serve-under-pressure-research/serve_slowmotion.mp4"></video>
+            </div>
+            <h3>Slow motion · 0.5× · 28 s</h3>
+            <p>The same clip at half speed. Watch the set position, the even walking pace back to the line, and how little changes between serves.</p>
+            <div class="dl-row">
+              <a class="btn" href="../media/serve-under-pressure-research/serve_slowmotion.mp4" download>Download slow motion</a>
+            </div>
+          </div>
+        </div>
 
-      <h2>What the evidence actually shows</h2>
-      <p>In a study of highly skilled junior players, serve accuracy fell when athletes served under competitive pressure. The group that used a dynamic left-hand squeeze before serving maintained accuracy, while a right-hand control group declined. This is evidence that a brief pre-performance action may help stabilize performance; it is not evidence that every player needs the same handgrip or that one squeeze fixes serve mechanics. <a href="https://doi.org/10.1371/journal.pone.0255060">Beckmann, Fimpel, and Wergin (2021)</a> measured accuracy directly, not a complete three-dimensional pressure biomechanics profile.</p>
-      <p>A separate study found that anxious tennis players were more likely to serve into a direction they had been instructed to avoid, supporting an ironic mental-control effect. That result matters biomechanically because a negative instruction can keep the unwanted target active during the toss and swing. “Do not double-fault wide” can be a worse control signal than “high first serve to the body.” <a href="https://doi.org/10.3390/bs9020021">Gorgulu (2019)</a> studied manipulated instructions in 32 experienced players, so the practical lesson should be tested rather than treated as a universal law.</p>
+        <figure class="sheet">
+          <img src="../media/serve-under-pressure-research/contact_sheet.jpg" alt="Contact sheet of 28 frames from the Musetti serve reel, showing his pre-serve routine, toss, contact and recovery on the Madrid clay" width="900" height="960" />
+          <figcaption>
+            Contact sheet — 28 frames at 2 fps. Observed, not inferred: ball bounced on the strings before
+            serving, an even-paced walk to the line, relaxed shoulders and a loose racket arm between serves,
+            the same set position each time, a balanced landing inside the baseline, and an immediate recovery
+            to a ready position. Player identified from the frames (ASICS kit, white sleeve on the left arm,
+            hair in a bun); the reel caption does not name him.
+          </figcaption>
+        </figure>
 
-      <h2>Phase 1: Set position and toss</h2>
-      <div class="research-callout"><strong>Relaxed condition:</strong> The player can establish the same stance, breathing rhythm, grip transition, and toss window used in practice. The ball is released from a repeatable location, giving the lower body and hitting arm time to organize around it.</div>
-      <div class="research-callout"><strong>Pressure condition:</strong> The common failure is not necessarily a dramatic technical collapse. It may be a shorter routine, a rushed release, a toss that drifts into a less comfortable zone, or an extra correction that moves attention from the target to the consequence.</div>
-      <p><strong>Coaching observation:</strong> Film the toss location and the time from release to racquet acceleration. If pressure serves show a lower or more lateral toss and a shorter preparation window, start the intervention there. Do not immediately prescribe more knee bend or more shoulder rotation.</p>
+        <div class="limit-box">
+          <h3>What this reel can and cannot show</h3>
+          <ul>
+            <li><strong>It is an edited highlight, not a pressure sequence.</strong> The score state and the importance of the points are not shown, so nothing here proves Musetti's mechanics hold up under pressure. The reel anchors the routine-and-composure theme only — it is not pressure evidence.</li>
+            <li><strong>212 km/h is a broadcast graphic</strong> for a single serve, not an independent measurement and not a dataset.</li>
+            <li><strong>No frame-accurate numbers</strong> — no toss heights, joint angles, or timings can be derived from 25 fps broadcast footage.</li>
+            <li>Every pressure claim on this page comes from the studies and match data below, never from this video.</li>
+          </ul>
+        </div>
+      </section>
 
-      <h2>Phase 2: Loading and separation</h2>
-      <div class="research-callout"><strong>Relaxed condition:</strong> The legs, pelvis, trunk, and hitting arm contribute in sequence. The player can load without forcing the trophy pose, allowing the racquet drop and trunk rotation to emerge from the practiced rhythm.</div>
-      <div class="research-callout"><strong>Pressure condition:</strong> A player may over-control the visible positions. That can create an early push from the arm, a reduced lower-body contribution, or a rushed transition from loading to upward drive. These are plausible pressure responses, not automatic signatures in every athlete.</div>
-      <p>Serve speed depends on coordinated joint angles and angular velocities, not a single “snap” cue. In a 2024 inertial-measurement study, higher-serve-speed players differed from lower-speed players across impact angles and maximum angular velocities in the wrist, thorax, and hips. The comparison was between performance groups rather than relaxed and pressure states, but it reinforces a useful baseline: evaluate the sequence as a system. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11504545/">Brito and colleagues (2024)</a>.</p>
+      <!-- ================= TAKEAWAYS ================= -->
+      <section id="takeaways">
+        <h2>Executive takeaways</h2>
+        <ol class="takeaways">
+          <li>
+            <strong class="lead">Accuracy is the reliable casualty of pressure. Speed is not.</strong>
+            <p>In the cleanest lab test, control players' serves landed about 7&nbsp;cm farther from the target under pressure (27.10 → 34.39&nbsp;cm). In a 2024 second-serve replication, ball and racket speed <em>rose</em> under pressure and total scores did not fall. There is no peer-reviewed basis for “serve speed drops X km/h on break point.” <span class="tag tag-peer">Peer-reviewed</span></p>
+          </li>
+          <li>
+            <strong class="lead">Pros double-fault less, not more, on the biggest points.</strong>
+            <p>Point-by-point data from the 2012 Grand Slams show double-fault rates, adjusted for server quality, 19.1% below average on break point and 45.2% below when facing set point — consistent with servers choosing safer second serves. <span class="tag tag-match">Match data · not peer-reviewed</span></p>
+          </li>
+          <li>
+            <strong class="lead">“Don't double fault” is the worst instruction you can give an anxious server.</strong>
+            <p>Experienced players told to avoid the net and the out zone served into it significantly more often when anxious — 4.46 → 5.37 ironic errors per 20 serves — with no general collapse in accuracy. Name a positive target instead. <span class="tag tag-peer">Peer-reviewed</span></p>
+          </li>
+          <li>
+            <strong class="lead">Routines help on average — but no specific routine wins.</strong>
+            <p>A meta-analysis of 112 effect sizes found a moderate-to-large benefit of pre-performance routines under pressure (g&nbsp;=&nbsp;0.70), with no advantage for complex routines over simple ones. Bounce counts, breathing ratios, and quiet-eye durations for the serve remain unvalidated prescriptions. <span class="tag tag-peer">Peer-reviewed</span></p>
+          </li>
+          <li>
+            <strong class="lead">In tennis, anxiety hurt accuracy through distraction — not through conscious movement control.</strong>
+            <p>The one direct test in semi-professional servers found the anxiety–accuracy link was fully mediated by self-reported distraction, not skill-focus. That disagrees with classic reinvestment theory, and it changes what a coach should cue at match point. <span class="tag tag-peer">Peer-reviewed</span></p>
+          </li>
+          <li>
+            <strong class="lead">One widely cited study on this topic is not about pressure at all.</strong>
+            <p>Brito et al. (2024) compared faster vs slower servers with inertial sensors. It never manipulated pressure, so it cannot support any claim that pressure changes knee, trunk, or wrist mechanics. See the corrections section. <span class="tag tag-peer">Peer-reviewed</span></p>
+          </li>
+        </ol>
+      </section>
 
-      <h2>Phase 3: Acceleration and contact</h2>
-      <div class="research-callout"><strong>Relaxed condition:</strong> The player commits to the intended contact height and target while the proximal-to-distal sequence transfers energy toward the racquet. The hitting arm is fast, but the player is not trying to consciously manufacture every joint action.</div>
-      <div class="research-callout"><strong>Pressure condition:</strong> Attention can narrow around the ball or the feared error. The player may accelerate earlier, steer the racquet face, or alter the intended target. The result can be a slower or less accurate serve even when the player reports trying harder.</div>
-      <p>Pressure also interacts with the previous point. In a point-by-point analysis of more than 658,000 Grand Slam points, both situational pressure and a prior error predicted subsequent performance errors, with a compounded effect. That finding supports a reset between points: the serve routine is not just preparation for the next ball; it is a way to prevent the previous ball from changing the next movement problem. <a href="https://doi.org/10.1016/j.psychsport.2021.101987">Harris and colleagues (2021)</a>.</p>
+      <!-- ================= PHASES ================= -->
+      <section id="phases">
+        <h2>Phase by phase: what pressure changes vs what should stay stable</h2>
+        <p class="section-intro">
+          Walk the serve in five phases. The left column holds only what studies or match data actually
+          show changing under pressure or anxiety; the right column holds what the evidence says to protect.
+          Where no pressure study exists, the panel says so — an unmeasured effect is not a proven one.
+        </p>
 
-      <h2>Phase 4: Landing and recovery</h2>
-      <div class="research-callout"><strong>Relaxed condition:</strong> The landing is an outcome of the upward drive and contact direction. The player can recover into a balanced position rather than treating the landing as a separate pose.</div>
-      <div class="research-callout"><strong>Pressure condition:</strong> A player who is trying to place the ball or avoid a fault may land short, sideways, or late into recovery. That is not proof that the landing caused the error; it may be the visible end of an earlier toss, timing, or commitment change.</div>
-      <p>Use the landing as a diagnostic window. Ask whether the player can recover with the same first step after a pressure serve. If not, compare the video backward through contact, trunk rotation, loading, and toss instead of correcting the final position in isolation.</p>
+        <div class="phase-tabs" role="tablist" aria-label="Serve phases">
+          <button role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1" data-phase="1">1 · Routine &amp; set</button>
+          <button role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" data-phase="2" tabindex="-1">2 · Toss</button>
+          <button role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" data-phase="3" tabindex="-1">3 · Loading</button>
+          <button role="tab" id="tab-4" aria-selected="false" aria-controls="panel-4" data-phase="4" tabindex="-1">4 · Acceleration &amp; contact</button>
+          <button role="tab" id="tab-5" aria-selected="false" aria-controls="panel-5" data-phase="5" tabindex="-1">5 · Recovery &amp; the next point</button>
+        </div>
 
-      <h2>What should remain stable?</h2>
-      <p>The exact joint angles will vary between players, serve types, and tactical targets. The more useful stability targets are the relationships that organize the motion: a repeatable toss window, a clear target decision, a familiar tempo, upward contact intent, and a balanced recovery that leaves the player ready for the next ball.</p>
-      <p>A four-week intervention using a nonautomated pre-performance routine reduced the high-pressure performance drop in the intervention group, even though subjective stress still increased and cortisol did not show the same change. This is a useful distinction: the routine may stabilize behavior without making the athlete feel completely relaxed. <a href="https://doi.org/10.1080/10413200.2014.957364">Lautenbach and colleagues (2014)</a>.</p>
+        <div class="phase-panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+          <h3>Routine &amp; set — the 25 seconds before the motion</h3>
+          <p class="phase-sub">Ball bounces, breath, target pick, set position. This is the phase the Musetti reel shows best: same walk, same set, every time.</p>
+          <div class="vs-grid">
+            <div class="vs-col vs-changes">
+              <h4>What pressure changes</h4>
+              <ul>
+                <li>Anxiety itself rises sharply and measurably. In Beckmann's pressure protocol, cognitive anxiety roughly doubled in both groups (e.g. left-hand group 7.00 → 11.80 on the WAI-S). <span class="tag tag-peer">Peer-reviewed</span></li>
+                <li>Attention gets pulled toward the score, the opponent, and the consequences — in semi-pro servers, distraction, not mechanics-monitoring, is what tracked worse accuracy. <span class="tag tag-peer">Peer-reviewed</span></li>
+                <li>Players start naming the error to avoid (“just don't double fault”) — which primes exactly that error (see Phase 4). <span class="tag tag-peer">Peer-reviewed</span></li>
+              </ul>
+            </div>
+            <div class="vs-col vs-stable">
+              <h4>What should stay stable</h4>
+              <ul>
+                <li>The same short sequence, in the same order, every point. Pre-performance routines show a moderate-to-large benefit under pressure (g = 0.70, 95% CI [0.24, 1.16]); routine type and complexity did not matter. <span class="tag tag-peer">Peer-reviewed</span></li>
+                <li>One positive target, picked before the toss (“wide to the backhand”, “body, deep”). <span class="tag tag-peer">Peer-reviewed</span></li>
+                <li>Keep it inside the clock: elite men averaged 21.6 s between points at the 2018 US Open (2,135 points) — a tour average for pacing context, not a pressure contrast. <span class="tag tag-note">Context</span></li>
+                <li>Honest gap: there is <em>no</em> tennis-serve evidence that pressure lengthens or shortens a player's natural routine. Anyone quoting one is guessing. <span class="tag tag-unval">Unmeasured</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
 
-      <h2>Pressure-specific serve assessment</h2>
-      <p>Use two blocks rather than one dramatic “pressure test.” In Block A, hit 12 first serves to a defined target with normal scoring. In Block B, hit 12 first serves after a consequence is agreed in advance, such as a short tie-break or a visible team score. Keep the same target and serve type.</p>
-      <p>Record five observations: toss location, time from release to contact, contact height, target result, and recovery balance. Add a sixth note for attention: write the one cue used before the point. Compare the patterns, not just the percentage. If accuracy falls while toss and timing remain stable, the target or racquet-face control may need attention. If toss and timing shift first, train the routine and release window before changing the swing.</p>
+        <div class="phase-panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+          <h3>Toss — the phase pressure research hasn't measured</h3>
+          <p class="phase-sub">Coaching folklore says the toss falls apart first under pressure. The literature, checked carefully, does not say that — because nobody has run the study.</p>
+          <div class="vs-grid">
+            <div class="vs-col vs-changes">
+              <h4>What pressure changes</h4>
+              <ul>
+                <li>No direct pressure study of ball-toss variability was found. There are no anxious-vs-calm toss standard deviations in tennis to quote. <span class="tag tag-unval">Unmeasured</span></li>
+                <li>Baseline (relaxed) toss science only: in 8 professional women, impact height was the most consistent toss variable, and lateral / front-back variability was smaller at the toss zenith than at impact. <span class="tag tag-peer">Peer-reviewed</span></li>
+              </ul>
+            </div>
+            <div class="vs-col vs-stable">
+              <h4>What should stay stable</h4>
+              <ul>
+                <li>Impact height. In the one lab study that measured it under pressure, impact height stayed at ~2.46–2.51 m — unchanged. <span class="tag tag-peer">Peer-reviewed</span></li>
+                <li>Judge the toss by whether you can hit your normal contact point, not by an identical-spot standard — the baseline research says that demand is too stringent even for pros. <span class="tag tag-coach">Coaching consensus</span></li>
+                <li>Practise the toss <em>with</em> the swing, not as an isolated ritual; in matches, play most tosses unless one is truly unhittable. <span class="tag tag-coach">Coaching consensus</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
 
-      <h2>Trophy phase: what may change under pressure</h2>
-      <p>The evidence does not establish one universal “pressure trophy position.” The more defensible conclusion is that pressure can disrupt the timing and coordination of the trophy phase, which then changes how stable the position looks.</p>
-      <div class="research-callout"><strong>Relaxed condition:</strong> The toss rises into a predictable window while the legs and trunk load progressively. The elbow and racquet arm organize for the drop, the pelvis and trunk separate, and the trophy phase passes into upward drive without a deliberate stop.</div>
-      <div class="research-callout"><strong>Pressure condition:</strong> The toss may be rushed, too low, or displaced laterally. Lower-body contribution may be reduced or abandoned early, trunk rotation may become less synchronized with leg drive, and protective tension may shorten or delay the transition into the racquet drop. A player may also pause at, or over-control, an otherwise familiar trophy shape.</div>
-      <p>These are possible pressure adaptations, not universal laws. A player can show the same elbow height and knee bend yet lose performance because the toss, loading, trunk rotation, and racquet drop are no longer synchronized. Diagnose the phase as a timed transition rather than a static pose.</p>
-      <p>On video, compare three intervals: ball release to trophy position, trophy position to racquet drop, and racquet drop to contact. A shorter first interval suggests rushed loading; a visible pause in the second suggests conscious control; a changed third interval with a similar trophy shape suggests disrupted sequencing or increased arm tension.</p>
+        <div class="phase-panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+          <h3>Loading — knees, coil, and the numbers that are not about pressure</h3>
+          <p class="phase-sub">This is where the old version of this page went wrong: it used a faster-vs-slower study as if it were a pressure study. The correction matters, so the real numbers are shown — labelled for what they are.</p>
+          <div class="vs-grid">
+            <div class="vs-col vs-changes">
+              <h4>What pressure changes</h4>
+              <ul>
+                <li>No tennis study with exact pressure-vs-calm joint angles (knee flexion, trunk rotation) could be verified. Reduced-amplitude kinematics under pressure come from golf putting — a different movement, not serve data. <span class="tag tag-unval">Unmeasured</span></li>
+                <li>What <em>does</em> separate faster from slower servers (relaxed serving, 18 competitive males, Xsens inertial sensors): wrist sagittal angular velocity 427.0 vs 308.3 °/s and thorax frontal angular velocity 162.4 vs 81.1 °/s, both higher in the faster group. Slower servers showed <em>higher</em> back-hip angular velocities — read by the authors as less efficient kinetic-chain transfer. <span class="tag tag-note">Not a pressure study</span></li>
+              </ul>
+            </div>
+            <div class="vs-col vs-stable">
+              <h4>What should stay stable</h4>
+              <ul>
+                <li>Your loaded positions from practice. “Bend the knees more / rotate the trunk more” is unvalidated <em>as a pressure fix</em> — those angles describe speed differences between players, not changes within a player under pressure. <span class="tag tag-unval">Unvalidated as pressure fix</span></li>
+                <li>Technical work belongs in practice blocks. On pressure points, the evidence supports target and routine cues, not mechanical checklists. <span class="tag tag-peer">Peer-reviewed</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
 
-      <h2>Training the rhythm under match pressure</h2>
-      <p>Players maintain rhythm by training the routine and timing, not by trying to consciously hold a perfect trophy pose. Use the same short sequence before every serve: turn away or bounce the ball consistently, exhale once, select one external target, picture the toss window, and begin the motion with the same personal rhythm.</p>
-      <p>Choose one cue such as “smooth up,” “release and rise,” or “same tempo.” Avoid a technical checklist during the motion. In practice, a quiet count such as “set—release—up” can organize timing, but gradually remove the count so the rhythm becomes internal rather than dependent on an external device.</p>
-      <p>Add consequence progressively. Start with 10 target serves without a penalty, then score the result, add an observer or camera, introduce a pre-agreed consequence, and finally use the routine in a first-to-seven tiebreak. Keep the serve type and target consistent long enough to identify whether pressure changes the toss, tempo, or contact.</p>
-      <p>Train the response to a poor toss as well. Catch or let the toss go, step back, exhale, re-select the target, and restart the routine. This prevents one bad release from becoming a rushed trophy phase. Use positive external cues such as “high first serve to the backhand” rather than “don’t double-fault.”</p>
-      <p>The practical match cue is: <strong>exhale, choose the target, release into the same upward rhythm.</strong> After practice, record toss location, release-to-contact time, whether the trophy phase flowed or paused, contact quality, target result, and recovery balance. A serve can miss while the rhythm remains good, so evaluate process stability as well as outcome.</p>
+        <div class="phase-panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden>
+          <h3>Acceleration &amp; contact — where the evidence is strongest</h3>
+          <p class="phase-sub">Three lab studies measured what actually comes off the racket under pressure. Their results point the same way: placement suffers, pace doesn't.</p>
+          <div class="vs-grid">
+            <div class="vs-col vs-changes">
+              <h4>What pressure changes</h4>
+              <ul>
+                <li>Accuracy: control servers went from 27.10 cm to 34.39 cm mean distance from target — about 7.3 cm (≈27%) worse — while the left-hand-squeeze group held exactly at 29.74 cm. <span class="tag tag-peer">Peer-reviewed</span></li>
+                <li>The avoided error specifically: ironic errors (net / out, the zones players were told to avoid) rose from 4.46 to 5.37 per 20 serves under high anxiety; target hits barely moved (10.34 → 9.90, not significant). <span class="tag tag-peer">Peer-reviewed</span></li>
+                <li>Confidence falls with anxiety: in the same study, self-confidence dropped 7.43 → 4.25 while cognitive anxiety rose 5.00 → 7.87. <span class="tag tag-peer">Peer-reviewed</span></li>
+              </ul>
+            </div>
+            <div class="vs-col vs-stable">
+              <h4>What should stay stable</h4>
+              <ul>
+                <li>Ball speed: in the 2024 second-serve study it <em>rose</em> under pressure, ~112 → ~116 km/h in both groups (F = 33.49, p &lt; .001). Racket speed rose too (F = 6.76, p = .013). Total scores did not change. <span class="tag tag-peer">Peer-reviewed</span></li>
+                <li>Landing variability: unchanged under pressure (ball landing variability ~1.05–1.17 m, all non-significant). <span class="tag tag-peer">Peer-reviewed</span></li>
+                <li>Where speed genuinely drops, the cause in the literature is fatigue, not nerves: 141.7 → 134.9 km/h across a prolonged simulated game; at Wimbledon, set 1 vs set 5 first-serve speed was 177.0 vs 176.1 km/h — no significant drop. <span class="tag tag-peer">Peer-reviewed</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
 
-      <h2>How elite players separate first- and second-serve pressure</h2>
-      <p>Elite servers generally do not solve second-serve pressure by making a timid version of the first serve. They preserve the same broad kinetic chain—ground force, trunk rotation, shoulder external rotation, and racquet acceleration—but change the task constraints at impact. The first serve prioritizes ball speed and immediate reward; the second serve trades some horizontal speed for a larger spin and height margin over the net.</p>
-      <p>In elite male players, measured mean spin rates were approximately 127 rad/s for a flat serve, 232 rad/s for a slice, and 337 rad/s for a kick serve. Horizontal ball velocity moved in the opposite direction, from approximately 52.0 m/s for flat, to 46.4 m/s for slice, and 40.8 m/s for kick. These values describe serve types, not a rule that every professional uses identical numbers, but they quantify the speed–spin tradeoff that makes a second serve safer without making it passive. <a href="https://doi.org/10.1080/14763141.2012.671355">Sakurai, Reid, and Elliott (2013)</a>.</p>
-      <div class="research-callout"><strong>First serve under pressure:</strong> The elite player can use a more direct, higher-velocity racquet path and a flatter or slice-biased trajectory, while accepting a smaller net and service-box margin. Lower-body drive remains important because the legs and trunk create the proximal base for distal racquet speed. The tactical pressure is managed by committing to the selected target rather than steering the racquet at the last moment.</div>
-      <div class="research-callout"><strong>Second serve under pressure:</strong> The player usually preserves upward acceleration and contact height but changes the racquet path and contact objective to create more topspin or slice. The ball is sent higher over the net and allowed to curve or dip into the box. The serve is safer because spin and trajectory increase margin, not because the player stops using the legs or slows the whole motion into a push.</div>
-      <p>Lower-body loading can also differ measurably. In competitive players, first serves produced higher mean and peak pressure and higher maximal force under the lateral forefoot of the front foot than second serves. That is consistent with a more forceful first-serve drive, but it should not be turned into a prescription to jump harder on every first serve. The correct comparison is whether the player can create enough force for the intended ball without losing balance or changing the toss. <a href="https://doi.org/10.1080/02640411003792695">Girard and colleagues (2010)</a>.</p>
-      <p>At the shoulder, the distinction is also about intent and load rather than a wholly different arm action. The serve model identifies the legs and trunk as the proximal base and the arm as the distal speed segment; reducing the trunk contribution forces the arm to compensate. Under second-serve pressure, the professional goal is therefore not to “protect” the shoulder by decelerating the arm. It is to use a repeatable upward sequence while directing racquet-head speed into spin and height. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3445225/">Kovacs and Ellenbecker (2011)</a>.</p>
-      <p>The evidence base has an important limitation: a 2024 scoping review found that most serve biomechanics studies analyzed flat serves, while relatively few examined kick or slice serves. There is even less direct laboratory evidence comparing first- and second-serve mechanics during actual match pressure. Therefore, coaches should treat the following as an elite-performance pattern to test: <strong>same preparation and kinetic-chain rhythm, different contact intention, racquet path, spin, and safety margin.</strong> <a href="https://doi.org/10.1016/j.jsams.2023.10.018">Brito and colleagues (2024)</a>.</p>
+        <div class="phase-panel" role="tabpanel" id="panel-5" aria-labelledby="tab-5" hidden>
+          <h3>Recovery &amp; the next point — what the pros actually do differently</h3>
+          <p class="phase-sub">The clearest pressure behaviour in real matches is not mechanical at all. It is a selection decision, made between points: how much risk to take with the second serve.</p>
+          <div class="vs-grid">
+            <div class="vs-col vs-changes">
+              <h4>What pressure changes</h4>
+              <ul>
+                <li>Second-serve risk selection. Adjusted double-fault rates fall as points get bigger: −19.1% on break point, −22.2% on set point for the server, −45.2% when facing set point (2012 Grand Slam point-by-point data). The analyst's interpretation — servers hit more conservative second serves — fits a weak decline in second-serve points won as volatility rises (r = −0.282). <span class="tag tag-match">Match data · not peer-reviewed</span></li>
+                <li>At game level, men underperformed in high-stakes vs low-stakes games across the 2010 Grand Slams (first sets; 4,153 men's games); the women's drop was mixed and about half as large. That blends serve, return and rally — it is not a serve statistic. <span class="tag tag-peer">Peer-reviewed</span></li>
+              </ul>
+            </div>
+            <div class="vs-col vs-stable">
+              <h4>What should stay stable</h4>
+              <ul>
+                <li>The routine restarts identically after a fault, a double fault, or an ace. Routine consistency — not routine content — is the supported ingredient. <span class="tag tag-peer">Peer-reviewed</span></li>
+                <li>One cue word, trained in practice. Instructional self-talk beats motivational self-talk for fine-motor tasks (meta-analytic effect size 0.48 across 32 studies) — but keep it to one cue. <span class="tag tag-peer">Peer-reviewed · cross-sport</span></li>
+                <li>The club-level translation of the pro data: on break point down, add margin (spin, target size) to the second serve rather than chasing first-serve pace. <span class="tag tag-match">Match data</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <h2>Club-player takeaway</h2>
-      <p>Build a pressure version of your normal serve routine, not a new serve. Turn away, exhale once, choose one external target, picture the toss window, and begin with the same rhythm you use when the score is neutral. Never use a negative cue such as “don’t miss wide.” Replace it with a positive target and let the trained sequence execute.</p>
+      <!-- ================= NUMBERS ================= -->
+      <section id="numbers">
+        <h2>The numbers, with their sources</h2>
+        <p class="section-intro">
+          Every figure below was verified against the original publication or dataset on 28 November 2026.
+          Populations are stated because a result in elite juniors is not automatically a result in club adults.
+        </p>
 
-      <h2>Limitations</h2>
-      <p>The studies cited here use different populations, pressure manipulations, outcome measures, and serve tasks. Accuracy findings should not be converted into a universal claim that pressure changes one specific joint angle in every player. The correct coaching response is individual comparison: identify which observable phase changes for this athlete, then train that phase under gradually increasing consequence.</p>
+        <div class="table-card">
+          <h3>Serve accuracy under pressure — and the left-hand squeeze</h3>
+          <p class="tbl-sub">Beckmann, Fimpel &amp; Wergin (2021), <em>PLoS ONE</em>. N = 20 right-handed highly skilled junior males, 17–18 years old, split into two groups of 10. Eight serves at a target at the T, before and under a pressure protocol (team competition, announced distances, prizes, 28 spectators, cameras). Mean absolute distance from target to ball mark, valid serves only. Before each pressure serve, the left-hand group dynamically squeezed a tennis ball with the left hand for 10–15 s; the control group squeezed the racket grip with the right hand. <span class="tag tag-peer">Peer-reviewed · full text verified</span></p>
+          <div class="chart-wrap">
+            <svg viewBox="0 0 640 300" role="img" aria-label="Bar chart: left-hand squeeze group accuracy unchanged at 29.74 centimetres before and under pressure; right-hand control group worsened from 27.10 to 34.39 centimetres.">
+              <line x1="70" y1="252" x2="610" y2="252" stroke="var(--line)" stroke-width="1.5"/>
+              <!-- scale: 40cm -> 200px, baseline y=252, 5px per cm -->
+              <rect x="120" y="103.3" width="70" height="148.7" fill="var(--court)" opacity="0.45"/>
+              <rect x="205" y="103.3" width="70" height="148.7" fill="var(--court)"/>
+              <rect x="370" y="116.5" width="70" height="135.5" fill="var(--clay)" opacity="0.45"/>
+              <rect x="455" y="80.05" width="70" height="171.95" fill="var(--clay)"/>
+              <text x="155" y="92" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">29.74</text>
+              <text x="240" y="92" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">29.74</text>
+              <text x="405" y="105" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">27.10</text>
+              <text x="490" y="69" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">34.39</text>
+              <text x="155" y="272" text-anchor="middle" font-size="13" fill="var(--ink-soft)">No pressure</text>
+              <text x="240" y="272" text-anchor="middle" font-size="13" fill="var(--ink-soft)">Pressure</text>
+              <text x="405" y="272" text-anchor="middle" font-size="13" fill="var(--ink-soft)">No pressure</text>
+              <text x="490" y="272" text-anchor="middle" font-size="13" fill="var(--ink-soft)">Pressure</text>
+              <text x="197" y="294" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">Left-hand squeeze (n = 10)</text>
+              <text x="447" y="294" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">Right-hand control (n = 10)</text>
+              <text x="70" y="30" font-size="13" fill="var(--ink-faint)">Mean distance from target (cm)</text>
+            </svg>
+          </div>
+          <p class="chart-cap">Lower is more accurate. Group × Phase interaction F(1,18) = 11.88, p = .003, ηp² = .40. Limits: small sample, juniors only, middle serves only, faults excluded — so this study says nothing about first-serve percentage or double faults. A 2024 replication attempt on second serves (Mizuno &amp; Masaki, n = 40 university players, 20 s foam squeeze) found neither group deteriorated — choking was not induced — though the squeeze group increased maximum-score hits (0.60 → 1.25, p = .021).</p>
+        </div>
 
-      <h2>References</h2>
-      <ol class="references">
-        <li><a href="https://doi.org/10.1371/journal.pone.0255060">Beckmann, J., Fimpel, L., &amp; Wergin, V. V. (2021). Preventing a loss of accuracy of the tennis serve under pressure.</a> <em>PLOS ONE</em>.</li>
-        <li><a href="https://doi.org/10.3390/bs9020021">Gorgulu, R. (2019). Ironic or Overcompensation Effects of Motor Behaviour: An Examination of a Tennis Serving Task Under Pressure.</a> <em>Behavioral Sciences</em>, 9(2), 21.</li>
-        <li><a href="https://doi.org/10.1080/10413200.2014.957364">Lautenbach, F., et al. (2014). Nonautomated pre-performance routine in tennis: An intervention study.</a> <em>Journal of Applied Sport Psychology</em>.</li>
-        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11504545/">Brito, A. V., et al. (2024). The Influence of Kinematics on Tennis Serve Speed: An In-Depth Analysis Using Xsens MVN Biomech Link Technology.</a> <em>Sensors</em>.</li>
-        <li><a href="https://doi.org/10.1016/j.psychsport.2021.101987">Harris, D. J., Vine, S. J., Eysenck, M. W., &amp; Wilson, M. R. (2021). Psychological pressure and compounded errors during elite-level tennis.</a> <em>Psychology of Sport and Exercise</em>.</li>
-        <li><a href="https://doi.org/10.1080/14763141.2012.671355">Sakurai, S., Reid, M., &amp; Elliott, B. (2013). Ball spin in the tennis serve: spin rate and axis of rotation.</a> <em>Sports Biomechanics</em>, 12(1), 23–29.</li>
-        <li><a href="https://doi.org/10.1080/02640411003792695">Girard, O., Eicher, F., Micallef, J.-P., &amp; Millet, G. (2010). Plantar pressures in the tennis serve.</a> <em>Journal of Sports Sciences</em>, 28(8), 873–880.</li>
-        <li><a href="https://doi.org/10.1016/j.jsams.2023.10.018">Brito, A. V., et al. (2024). Biophysical characterization of the tennis serve: a systematic scoping review.</a> <em>Journal of Science and Medicine in Sport</em>, 27(2).</li>
-      </ol>
-    </article>
+        <div class="table-card">
+          <h3>What the lab studies measured</h3>
+          <p class="tbl-sub">Three peer-reviewed pressure experiments on the serve, side by side. Note what each protocol's “pressure” actually was — none of them is a real match. <span class="tag tag-peer">Peer-reviewed</span></p>
+          <table>
+            <thead>
+              <tr><th>Study &amp; sample</th><th>Pressure protocol</th><th>Key result</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="rowhead">Beckmann et al. (2021) — 20 elite junior males, 17–18</td>
+                <td data-label="Protocol">Team competition, announced scores, prizes, 28 spectators, cameras</td>
+                <td data-label="Result">Accuracy: squeeze group stable 29.74 → 29.74 cm; control 27.10 → 34.39 cm</td>
+              </tr>
+              <tr>
+                <td class="rowhead">Gorgulu (2019) — 32 experienced players (20 men, 12 women; ~8.4 yrs experience)</td>
+                <td data-label="Protocol">Competition framing, racket prize (~$150), video evaluation emphasised</td>
+                <td data-label="Result">Ironic errors 4.46 → 5.37 per 20 serves (p &lt; .001); target hits 10.34 → 9.90 (ns)</td>
+              </tr>
+              <tr>
+                <td class="rowhead">Mizuno &amp; Masaki (2024) — 40 skilled university players, second serves</td>
+                <td data-label="Protocol">Money loss (up to ¥3,000), coach evaluation, results disclosed to club</td>
+                <td data-label="Result">Ball speed rose ~112 → ~116 km/h in both groups; scores unchanged; cognitive anxiety did not rise (p = .120) — authors state choking induction failed</td>
+              </tr>
+              <tr>
+                <td class="rowhead">Englert &amp; Oudejans (2014) — semi-pro second serves (anxiety n = 25, neutral n = 28)</td>
+                <td data-label="Protocol">Between-subjects anxiety vs neutral conditions</td>
+                <td data-label="Result">Anxiety related negatively to accuracy; relationship fully mediated by distraction, not skill-focus</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-card">
+          <h3>Double faults by score — the biggest points are the safest</h3>
+          <p class="tbl-sub">Tennis Abstract point-by-point analysis of the 2012 Grand Slam main draws (Sackmann, 2013). Rates are adjusted for each server's season-expected double-fault rate, so +/− is relative to that player's own average. Raw rates tell the same story: 3.0% of points at the nine least volatile scores vs 2.7% at the nine most volatile. <span class="tag tag-match">Match data · not peer-reviewed, dataset transparent</span></p>
+          <div class="chart-wrap">
+            <svg viewBox="0 0 640 330" role="img" aria-label="Diverging bar chart of adjusted double-fault rates by score: 30-0 plus 26.7 percent; break point minus 19.1 percent; set point for the server minus 22.2 percent; 30-40 minus 28.6 percent; facing set point minus 45.2 percent.">
+              <line x1="350" y1="16" x2="350" y2="300" stroke="var(--ink-faint)" stroke-width="1.5"/>
+              <!-- scale: 5.2 px per percent; zero at x=350 -->
+              <rect x="350" y="30" width="138.84" height="34" fill="var(--clay)"/>
+              <rect x="250.68" y="84" width="99.32" height="34" fill="var(--court)"/>
+              <rect x="234.56" y="138" width="115.44" height="34" fill="var(--court)"/>
+              <rect x="201.28" y="192" width="148.72" height="34" fill="var(--court)"/>
+              <rect x="114.96" y="246" width="235.04" height="34" fill="var(--court)"/>
+              <text x="496" y="52" font-size="15" font-weight="700" fill="var(--ink)">+26.7%</text>
+              <text x="243" y="106" text-anchor="end" font-size="15" font-weight="700" fill="var(--ink)">−19.1%</text>
+              <text x="227" y="160" text-anchor="end" font-size="15" font-weight="700" fill="var(--ink)">−22.2%</text>
+              <text x="194" y="214" text-anchor="end" font-size="15" font-weight="700" fill="var(--ink)">−28.6%</text>
+              <text x="108" y="268" text-anchor="end" font-size="15" font-weight="700" fill="var(--ink)">−45.2%</text>
+              <text x="350" y="52" dx="-8" text-anchor="end" font-size="13.5" fill="var(--ink)">30–0 (server cruising)</text>
+              <text x="350" y="106" dx="8" font-size="13.5" fill="var(--ink)">Break point</text>
+              <text x="350" y="160" dx="8" font-size="13.5" fill="var(--ink)">Set point (server)</text>
+              <text x="350" y="214" dx="8" font-size="13.5" fill="var(--ink)">30–40</text>
+              <text x="350" y="268" dx="8" font-size="13.5" fill="var(--ink)">Facing set point</text>
+              <text x="350" y="322" text-anchor="middle" font-size="13" fill="var(--ink-faint)">Adjusted double-fault rate vs the server's own average</text>
+            </svg>
+          </div>
+          <p class="chart-cap">Also from the same dataset: match point 4 double faults in 296 points (1.4%); facing match point 4 in 191 (2.2%). Raw double-fault rate by score: 40–0 = 3.0%, 30–0 = 4.2%, ad-out = 2.8%. The “safer second serve” reading is the analyst's interpretation, supported by a weak decline in second-serve points won as volatility rises (r = −0.282) — a plausible mechanism, not a proven one.</p>
+        </div>
+
+        <div class="table-card">
+          <h3>Faster vs slower servers — speed correlates, not pressure effects</h3>
+          <p class="tbl-sub">Brito et al. (2024), <em>Bioengineering</em>. N = 18 male competitive players (17.8 ± 2.6 yrs), Xsens system with 17 inertial units at 100 Hz, outdoor grass. Split at the sample mean serve speed of 139.4 ± 15.7 km/h: Group A (faster) 155.0 ± 9.4 km/h, Group B (slower) 129.5 ± 10.6 km/h. Values below are table-verified cocking-phase maxima. <span class="tag tag-note">Not a pressure study</span></p>
+          <table>
+            <thead>
+              <tr><th>Variable</th><th class="num">Faster (A)</th><th class="num">Slower (B)</th><th>Reading</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="rowhead">Wrist sagittal angular velocity</td>
+                <td class="num" data-label="Faster (A)">427.0 ± 99.8 °/s</td>
+                <td class="num" data-label="Slower (B)">308.3 ± 111.7 °/s</td>
+                <td data-label="Reading">Faster servers higher (p = .03, d = 1.05)</td>
+              </tr>
+              <tr>
+                <td class="rowhead">Thorax frontal angular velocity</td>
+                <td class="num" data-label="Faster (A)">162.4 ± 81.7 °/s</td>
+                <td class="num" data-label="Slower (B)">81.1 ± 49.7 °/s</td>
+                <td data-label="Reading">Faster servers higher (p = .01, d = 1.27)</td>
+              </tr>
+              <tr>
+                <td class="rowhead">Back-hip sagittal angular velocity</td>
+                <td class="num" data-label="Faster (A)">193.5 ± 43.8 °/s</td>
+                <td class="num" data-label="Slower (B)">240.8 ± 99.8 °/s</td>
+                <td data-label="Reading">Slower servers higher — authors read this as less efficient kinetic-chain transfer</td>
+              </tr>
+              <tr>
+                <td class="rowhead">Back-hip frontal angular velocity</td>
+                <td class="num" data-label="Faster (A)">205.4 ± 9.7 °/s</td>
+                <td class="num" data-label="Slower (B)">227.8 ± 77.0 °/s</td>
+                <td data-label="Reading">Slower servers higher</td>
+              </tr>
+              <tr>
+                <td class="rowhead">Back-knee flexion at impact</td>
+                <td class="num" data-label="Faster (A)">—</td>
+                <td class="num" data-label="Slower (B)">Higher in B</td>
+                <td data-label="Reading">Group difference p = .04, d = 1.04; late-cocking centre-of-mass height higher in A (p = .04, d = −0.89)</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="chart-cap">What this supports: among competitive juniors and young adults, higher serve speed is associated with higher wrist and thorax angular velocities and different hip/knee angles at impact. What it cannot support: any claim that pressure <em>causes</em> those angles or velocities to change. Caution: the paper's abstract duplicates some values across variables; the figures above come from its tables.</p>
+        </div>
+
+        <div class="table-card">
+          <h3>Routines, focus, breathing, gaze — the intervention evidence</h3>
+          <p class="tbl-sub">Aggregate effect sizes, with the scope warnings that decide how far each one travels to a club serve. <span class="tag tag-peer">Peer-reviewed</span></p>
+          <table>
+            <thead>
+              <tr><th>Intervention</th><th>Effect</th><th>Scope warning</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="rowhead">Pre-performance routines (meta-analysis, 112 effect sizes, 61 samples, 15 sports)</td>
+                <td data-label="Effect">Under pressure g = 0.70 [0.24, 1.16]; low pressure g = 0.64; pre–post change 0.31 [0.18, 0.44]</td>
+                <td data-label="Scope">No advantage by routine type, age, gender, or skill. Pressure subset rests largely on lab pressure; wide confidence interval = imprecise.</td>
+              </tr>
+              <tr>
+                <td class="rowhead">Instructional self-talk (meta-analysis, 32 studies, 62 effect sizes)</td>
+                <td data-label="Effect">Overall effect size 0.48; instructional &gt; motivational for fine-motor tasks</td>
+                <td data-label="Scope">Cross-sport, not serve-under-pressure specific. Supports one short cue word, not a checklist.</td>
+              </tr>
+              <tr>
+                <td class="rowhead">Quiet eye (meta-analysis, Lebeau et al. 2016)</td>
+                <td data-label="Effect">Experts vs novices d = 1.04; successful vs unsuccessful trials d = 0.58; training studies: quiet-eye duration d = 1.53, performance d = 0.84</td>
+                <td data-label="Scope">Dominated by aiming tasks (golf putt, shooting, free throw). Tennis quiet-eye evidence is strongest for return and volley, not the serve. The often-quoted “100 ms” is a minimum fixation coding criterion, not a target.</td>
+              </tr>
+              <tr>
+                <td class="rowhead">External vs internal focus (Wulf et al. 2002)</td>
+                <td data-label="Effect">External-focus feedback beat internal-focus for accuracy in practice and retention, at both expertise levels (N = 48)</td>
+                <td data-label="Scope">These were <em>volleyball</em> players hitting volleyball “tennis” serves — frequently miscited as tennis evidence. Directionally consistent with tennis imagery work, but label the transfer.</td>
+              </tr>
+              <tr>
+                <td class="rowhead">Diaphragmatic breathing (Moffat &amp; McCarthy 2023)</td>
+                <td data-label="Effect">First-serve % 55.22 ± 4.12 → 59.13 ± 3.40 (+3.91 points), F(2,44) = 13.61, p &lt; .001</td>
+                <td data-label="Scope">Single-case design, n = 4 county-level juniors (mean age 14.9), no parallel control. Promising, not proven for club adults.</td>
+              </tr>
+              <tr>
+                <td class="rowhead">Motor imagery + breathing (2025)</td>
+                <td data-label="Effect">Imagery alone improved accuracy/success; breathing (inhale on toss, forced exhale on hit) increased speed; combined condition best overall</td>
+                <td data-label="Scope">N = 20 skilled males, non-randomised, <em>no pressure manipulation</em>. Specific breathing ratios (4-in/6-out, box breathing) remain untested in serve trials.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= CORRECTIONS ================= -->
+      <section id="corrections">
+        <h2>Corrections to the previous version of this page</h2>
+        <p class="section-intro">
+          The earlier page had a reasonable skeleton — the right three studies — but no figures and two
+          claims the evidence does not support. Deep research verified each citation against the original
+          publication. Here is what changed, and why.
+        </p>
+        <div class="corr-list">
+          <div class="corr">
+            <p><span class="was">Before:</span> Brito et al. (2024) cited alongside the pressure studies, implying its knee, trunk and wrist numbers describe what pressure does to a serve.</p>
+            <p><span class="now">Corrected:</span> Brito et al. is an inertial-sensor comparison of faster vs slower servers in relaxed serving. It did not manipulate pressure at all. Its numbers now appear only as speed correlates, explicitly labelled “not a pressure study,” and quoted from the paper's tables — its abstract duplicates values across variables and is unreliable for quotation.</p>
+          </div>
+          <div class="corr">
+            <p><span class="was">Before:</span> The folk claim that first-serve percentage drops on break point, stated as established fact.</p>
+            <p><span class="now">Corrected:</span> No peer-reviewed source with a point-specific first-serve figure could be found, for the ATP or the WTA. The claim is moved to “Could not verify.” What the best point-level data do show runs the other way for double faults: pros fault <em>less</em> on the biggest points.</p>
+          </div>
+          <div class="corr">
+            <p><span class="was">Before:</span> Serve speed treated as a pressure casualty.</p>
+            <p><span class="now">Corrected:</span> The one study that measured speed under pressure found it increased (~112 → ~116 km/h), with racket speed and impact height preserved. Documented speed drops in the literature are fatigue effects across long matches or simulated games, not anxiety effects.</p>
+          </div>
+          <div class="corr">
+            <p><span class="was">Before:</span> Game-level choking findings (Cohen-Zada et al. 2017) readable as serve statistics.</p>
+            <p><span class="now">Corrected:</span> That study's outcome is holding or losing the <em>game</em> — serve, return and rally blended — across first sets of the 2010 Grand Slams (4,127 women's and 4,153 men's games). It cannot be quoted as a first-serve or serve-speed effect, and this page no longer does so.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MECHANISMS ================= -->
+      <section id="mechanisms">
+        <h2>Why players miss: three mechanisms, no single winner</h2>
+        <p class="section-intro">
+          Sports psychology offers three competing explanations for the pressure miss. Tennis data do not
+          crown one of them — and the right intervention depends on which one is happening, so labelling
+          every miss “reinvestment” overstates the evidence.
+        </p>
+        <div class="mech-grid">
+          <div class="mech">
+            <h3>Distraction</h3>
+            <p>Anxiety consumes working memory with worry — the score, the opponent, the last double fault — pulling attention off task-relevant cues. The strongest tennis-specific result supports this one: in semi-pro servers, the anxiety–accuracy link was fully mediated by self-reported distraction, not by skill-focus (Englert &amp; Oudejans 2014).</p>
+            <p class="fix"><strong>The fix it implies:</strong> a routine that re-anchors attention, and one external target.</p>
+          </div>
+          <div class="mech">
+            <h3>Skill-focus / reinvestment</h3>
+            <p>Pressure prompts conscious, rule-based control of an automatised movement — “paralysis by analysis” (Masters &amp; Maxwell 2008). Tennis support is mostly correlational: in 160 collegiate players, movement self-consciousness and low self-efficacy predicted <em>perceived</em> choking on questionnaires, with no serve kinematics measured (Iwatsuki et al. 2018). The classic explicit-monitoring experiments used golf putting and soccer dribbling, not serves.</p>
+            <p class="fix"><strong>The fix it implies:</strong> fewer mechanics, one external cue — the rationale behind the left-hand squeeze, whose proposed mechanism (hemisphere switch vs cortical “reset”) its own authors still debate.</p>
+          </div>
+          <div class="mech">
+            <h3>Ironic processes</h3>
+            <p>Trying <em>not</em> to do something primes a mental monitor for that very error; under anxiety, the monitor wins (Wegner 1994). Gorgulu (2019) is the direct serve demonstration: the avoided zone got hit more, with no general accuracy collapse. A 25-year systematic review (24 studies) found most results supportive but flagged small samples and lab stressors.</p>
+            <p class="fix"><strong>The fix it implies:</strong> replace every negative instruction with a positive target. Never coach “don't.”</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= DRILLS ================= -->
+      <section id="drills">
+        <h2>Club-player drills, labelled by evidence</h2>
+        <p class="section-intro">
+          For 3.0–5.0 players. Each drill carries the same evidence label as the research behind it —
+          including the ones that are sensible practice design rather than proven therapy.
+        </p>
+        <div class="drill-list">
+          <div class="drill">
+            <div class="drill-head"><h3>1 · The identical-routine block</h3><span class="tag tag-peer">Supported</span></div>
+            <p><strong>How:</strong> 20 serves. Before every one, run the exact same sequence — same bounce count, one slow exhale, target named out loud, then toss. Score two things: serves in, and routines completed without variation. Use the identical sequence in matches.</p>
+            <p><strong>Why:</strong> Pre-performance routines under pressure, g = 0.70 across 112 effect sizes; routine type and complexity did not matter. Consistency, not content, is the supported ingredient.</p>
+          </div>
+          <div class="drill">
+            <div class="drill-head"><h3>2 · Positive-target serving — ban the word “don't”</h3><span class="tag tag-peer">Supported</span></div>
+            <p><strong>How:</strong> Call a target before each serve (“wide to backhand”, “body, deep”, “T, at the hip”). Points only for the called zone. If a serve misses, the next call is still a target — never an avoidance (“not the net”).</p>
+            <p><strong>Why:</strong> Under anxiety, players served into the avoided zone significantly more (4.46 → 5.37 of 20) while target hits held. External, target-based instructions are the evidence-consistent alternative.</p>
+          </div>
+          <div class="drill">
+            <div class="drill-head"><h3>3 · Break-point simulation sets</h3><span class="tag tag-coach">Plausible / extrapolated</span></div>
+            <p><strong>How:</strong> Serve games that start at 30–40. A double fault loses the game on the spot; a hold wins the block. Keep the routine and target call identical to Drill 1. Log your first-serve % and double faults here vs your no-stakes blocks — your own gap is the number that matters.</p>
+            <p><strong>Why:</strong> Pressure-training logic plus the routine-under-pressure effects. No tennis RCT with this exact protocol was verified, so treat it as practice design, keep consequences manageable, and track your own data.</p>
+          </div>
+          <div class="drill">
+            <div class="drill-head"><h3>4 · The margin second serve</h3><span class="tag tag-match">Supported by match data</span></div>
+            <p><strong>How:</strong> In simulation games, on break point down the second serve gets more spin and a bigger target — aim a full ball inside the lines, not at them. Track double faults by score in real matches for a month before changing any technique.</p>
+            <p><strong>Why:</strong> Grand Slam servers double-fault 19.1% less than their own average on break point and 45.2% less facing set point — they protect the second serve, at the cost of slightly fewer second-serve points won. For club players whose second serve is already attackable, the adjustment is margin, not pace.</p>
+          </div>
+          <div class="drill">
+            <div class="drill-head"><h3>5 · Left-hand squeeze add-on (right-handers)</h3><span class="tag tag-peer">Supported · narrow</span></div>
+            <p><strong>How:</strong> Inside your routine, dynamically squeeze a ball in your left (non-racket) hand for 10–15 s, then serve within a few seconds. Try it for two weeks of practice before judging it.</p>
+            <p><strong>Why:</strong> Accuracy held exactly (29.74 → 29.74 cm) in elite juniors while controls worsened; a university replication found more maximum-score hits but induced no choking to prevent. Right-handers only — untested in left-handers, club adults, and real matches.</p>
+          </div>
+          <div class="drill">
+            <div class="drill-head"><h3>6 · One cue word, trained in practice</h3><span class="tag tag-peer">Supported · cross-sport</span></div>
+            <p><strong>How:</strong> Pick a single short instructional cue (“up and through”, “wide”) and use it — only it — in practice for a month before it earns a place in matches. Multi-step mechanical checklists at match point are untested and crowd out the target.</p>
+            <p><strong>Why:</strong> Self-talk meta-analysis: effect size 0.48, instructional beats motivational for fine-motor tasks, and effects are larger when the self-talk is trained.</p>
+          </div>
+          <div class="drill">
+            <div class="drill-head"><h3>Not drills — common cues with no evidence behind them</h3><span class="tag tag-unval">Unvalidated</span></div>
+            <p>An exact bounce count (“exactly five”) sold as a performance enhancer; specific breathing ratios (4-in/6-out, box breathing); HRV thresholds or “cure for choking” products; “bend the knees more / rotate the trunk more” delivered <em>during</em> pressure points; and toss drills demanding an identical toss spot. Harmless if consistent and inside 25 seconds — but none has a verified dose–response trial behind it.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= LIMITS ================= -->
+      <section id="limits">
+        <h2>Frame-reading limits</h2>
+        <p class="section-intro">What can honestly be read from the reel at the top of this page, and what cannot.</p>
+        <ul class="plain-list">
+          <li><strong>Edited highlight, not a pressure sequence.</strong> The score state and point importance are not shown. The reel supports qualitative observations about routine and demeanour only; it is not evidence about serving under pressure.</li>
+          <li><strong>The 212 km/h figure is a broadcaster graphic</strong> for one serve — not radar data collected for analysis, and not a sample of Musetti's serving.</li>
+          <li><strong>25 fps broadcast footage</strong> cannot yield frame-accurate toss heights, joint angles, contact timing, or routine durations. Nothing on this page derives a number from the video.</li>
+          <li><strong>Player identification is from the frames</strong> (kit, sleeve, hair), not from a caption. The observations listed under the contact sheet are what the frames show, not inferences about Musetti's internal state.</li>
+          <li><strong>The lab studies have their own limits:</strong> spectators, prizes and cameras raise anxiety scores, but there is no scoreboard, no returner, no fatigue, and no consequence beyond small prizes. Mizuno's protocol didn't even raise cognitive anxiety. Read every lab number through that filter before applying it to a third set.</li>
+        </ul>
+      </section>
+
+      <!-- ================= COULD NOT VERIFY ================= -->
+      <section id="unverified">
+        <h2>Could not verify</h2>
+        <p class="section-intro">
+          Popular claims that were searched for and could not be sourced. They are listed so they stop
+          travelling — none of them should appear anywhere as a fact about serving under pressure.
+        </p>
+        <ul class="plain-list">
+          <li>“First-serve % drops X% on break point / in tie-breaks” (ATP or WTA) — no verified point-specific peer-reviewed figure exists.</li>
+          <li>“Serve speed drops Y km/h under pressure / on match point” — lab data show preserved or increased speed; match speed-by-score splits are not published in verifiable form.</li>
+          <li>“Ball-toss variability increases Z cm under pressure” — no anxious-vs-calm toss study in tennis was found.</li>
+          <li>“Knee flexion / trunk rotation / racket-head speed fall by [specific amount] on break point” — no tennis pressure-kinematics study reports those numbers; Brito et al. is not a pressure study.</li>
+          <li>“Routines lengthen or shorten by N seconds under pressure” — no tennis-serve routine-duration pressure contrast was verified. (Context only: elite men averaged 21.6 s between points at the 2018 US Open.)</li>
+          <li>“X ball bounces / a Y-second routine / a Z-ms quiet eye is optimal for serving” — no dose–response trial exists for any of them.</li>
+          <li>“Breathing ratio [4–6, box breathing, etc.] improves first-serve % by N%” — the only serve-specific breathing result is an n = 4 junior single-case study (+3.91 points); ratios are untested.</li>
+          <li>“Consistent routines raise first-serve success by 4–11%” (a circulating social-media citation) — no source could be traced; the routine meta-analysis reports standardised effects, not serve-percentage points.</li>
+          <li>HRV cut-offs predicting double faults, “27% fewer errors” breathing claims, and similar commercial statistics — no peer-reviewed tennis source.</li>
+          <li>Exact tie-break first-serve percentages from Wang et al. (2024; 535 tie-breaks, 6,380 points, US Open 2016–2021) — the abstract confirms winners outperformed losers on first serve, serve width and net approach, but carries no quotable numbers, so none are quoted here.</li>
+        </ul>
+      </section>
+
+      <!-- ================= SOURCES ================= -->
+      <section id="sources">
+        <h2>Sources</h2>
+        <p class="section-intro">All links checked live on 28 November 2026. “Full text verified” means the complete paper was read, including its tables; “abstract / index” means the claim rests on the abstract or indexed summary, and the page hedges accordingly.</p>
+        <h3 style="margin-top:22px;">Full text verified</h3>
+        <ul class="sources-list">
+          <li>Beckmann, J., Fimpel, L., &amp; Wergin, V. V. (2021). Preventing a loss of accuracy of the tennis serve under pressure. <em>PLoS ONE</em>, 16(7), e0255060. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8312934/" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov/articles/PMC8312934</a></li>
+          <li>Gorgulu, R. (2019). Ironic or overcompensation effects of motor behaviour: An examination of a tennis serving task under pressure. <em>Behavioral Sciences</em>, 9(2), 21. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6406542/" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov/articles/PMC6406542</a></li>
+          <li>Brito, A. V., et al. (2024). The influence of kinematics on tennis serve speed: An in-depth analysis using Xsens MVN Biomech Link Technology. <em>Bioengineering</em>, 11(10), 971. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11504545/" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov/articles/PMC11504545</a> <span class="src-note">— not a pressure study; table values used.</span></li>
+          <li>Mizuno &amp; Masaki (2024). Left-hand contraction and second-serve performance under pressure. <em>Frontiers in Psychology</em>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11157960/" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov/articles/PMC11157960</a></li>
+          <li>Sackmann, J. (2013). Avoiding double faults when it matters. <em>Tennis Abstract</em> (not peer-reviewed; 2012 Grand Slam point-by-point data). <a href="https://www.tennisabstract.com/blog/2013/04/24/avoiding-double-faults-when-it-matters/" target="_blank" rel="noopener">tennisabstract.com/blog/2013/04/24/avoiding-double-faults-when-it-matters</a></li>
+        </ul>
+        <h3 style="margin-top:22px;">Abstract / index level</h3>
+        <ul class="sources-list">
+          <li>Englert, C., &amp; Oudejans, R. R. D. (2014). Is choking under pressure in front of one's home crowd caused by distraction or skill focus? (semi-professional tennis serves). <a href="https://psycnet.apa.org/record/2014-39120-012" target="_blank" rel="noopener">psycnet.apa.org/record/2014-39120-012</a></li>
+          <li>Cohen-Zada, D., et al. (2017). Choking under pressure in front of a home crowd (game-level, 2010 Grand Slams). <em>Journal of Economic Psychology</em>. <a href="https://epflicht.ulb.uni-bonn.de/download/pdf/312473" target="_blank" rel="noopener">epflicht.ulb.uni-bonn.de/download/pdf/312473</a> · summary: <a href="https://hbr.org/2017/11/women-respond-better-than-men-to-competitive-pressure" target="_blank" rel="noopener">hbr.org/2017/11/women-respond-better-than-men-to-competitive-pressure</a></li>
+          <li>Rupprecht, Tran &amp; Gröpel. Pre-performance routines meta-analysis (112 effect sizes). <a href="https://uscholar.univie.ac.at/detail/o:1536713" target="_blank" rel="noopener">uscholar.univie.ac.at/detail/o:1536713</a></li>
+          <li>Lebeau, J.-C., et al. (2016). Quiet eye meta-analysis. <a href="https://pubmed.ncbi.nlm.nih.gov:443/27633956/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov/27633956</a></li>
+          <li>Wulf, G., et al. (2002). External-focus feedback in the volleyball “tennis” serve. <a href="https://pubmed.ncbi.nlm.nih.gov/12057890/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov/12057890</a></li>
+          <li>Iwatsuki, T., et al. (2018). Reinvestment and perceived choking in collegiate tennis players. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6341961/" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov/articles/PMC6341961</a></li>
+          <li>Whiteside, D., Giblin, G., &amp; Reid, M. (2014). Ball-toss consistency in professional female servers. <a href="https://ojs.ub.uni-konstanz.de/cpa/article/view/6097" target="_blank" rel="noopener">ojs.ub.uni-konstanz.de/cpa/article/view/6097</a></li>
+          <li>Moffat &amp; McCarthy (2023). Diaphragmatic breathing and first-serve percentage, single-case study. <a href="https://fileserver-az.core.ac.uk/download/567555734.pdf" target="_blank" rel="noopener">fileserver-az.core.ac.uk/download/567555734.pdf</a></li>
+          <li>Motor imagery + breathing and serve performance (2025). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12634397/" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov/articles/PMC12634397</a></li>
+        </ul>
+        <h3 style="margin-top:22px;">Video</h3>
+        <ul class="sources-list">
+          <li>Tennis TV reel, Lorenzo Musetti serving at the Mutua Madrid Open (posted 27 November 2026). <a href="https://www.facebook.com/reel/1672853001000811/" target="_blank" rel="noopener">facebook.com/reel/1672853001000811</a> <span class="src-note">— composure/routine visual anchor only; not pressure evidence.</span></li>
+        </ul>
+      </section>
+
+      <footer class="page-foot">
+        Deep-research rebuild, 28 November 2026. Every number on this page traces to the sources above;
+        claims that could not be sourced are listed under “Could not verify” rather than repeated.
+        Tour-average context (first serves in ≈ 60–63%; first-serve points won ATP ≈ 72–74% / WTA ≈ 64–67%)
+        comes from aggregator summaries of tour statistics and is not point-specific — it describes ordinary
+        points, not break points.
+      </footer>
+
+    </div>
+
+    <script>
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.phase-tabs [role="tab"]'));
+        function select(tab, focus) {
+          tabs.forEach(function (t) {
+            var on = t === tab;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            t.tabIndex = on ? 0 : -1;
+            document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+          });
+          if (focus) tab.focus();
+        }
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener('click', function () { select(tab, false); });
+          tab.addEventListener('keydown', function (e) {
+            var j = null;
+            if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+            else if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+            else if (e.key === 'Home') j = 0;
+            else if (e.key === 'End') j = tabs.length - 1;
+            if (j !== null) { e.preventDefault(); select(tabs[j], true); }
+          });
+        });
+      })();
+    </script>
+  
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Research navigation">
+      <a href="index.html">← Research Index</a>
+      <a href="index.html">All Research</a>
+      <a href="elite-serve-biomechanics.html">Elite Tennis Serve Biomechanics →</a>
+    </nav>
 
     <footer class="tu-footer">
       <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
-      <div class="tu-footer__meta">Tennis Unified Library · Serve Biomechanics &amp; Pressure Research</div>
+      <div class="tu-footer__meta">Tennis Unified Library · Tennis Future Lab · <a href="index.html">Research Index</a></div>
     </footer>
-  </main>
+  </div>
 </body>
 </html>
