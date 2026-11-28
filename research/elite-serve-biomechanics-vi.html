@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<link rel="stylesheet" href="../styles.css">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Cơ sinh học giao bóng quần vợt đỉnh cao: Tư thế trophy, Chuỗi động lực &amp; Sấp cẳng tay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#faf8f3; --surface:#ffffff; --surface2:#f1ede2; --ink:#1c2420; --ink2:#4c5a52;
+    --line:#ddd6c6; --accent:#175c33; --accent-ink:#ffffff; --clay:#b4551f; --clay-bg:#fbeee3;
+    --warn-bg:#fdf3e0; --warn-line:#e3c98a; --good-bg:#e7f2e9; --bad-bg:#fbe9e4; --bad:#9c2f16;
+    --radius:10px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#121613; --surface:#1b211d; --surface2:#232a25; --ink:#eceee9; --ink2:#a9b6ad;
+      --line:#39433b; --accent:#5cb87e; --accent-ink:#0d1a11; --clay:#e08a52; --clay-bg:#33231a;
+      --warn-bg:#332b17; --warn-line:#6b5a2c; --good-bg:#1d3323; --bad-bg:#3a1f18; --bad:#f0957d;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16.5px;line-height:1.62}
+  h1,h2,h3{font-family:"Newsreader",Georgia,serif;line-height:1.18;margin:0}
+  a{color:var(--accent);text-underline-offset:2px}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 64px}
+  button,[role="button"],select,summary{min-height:2.25rem}
+  /* header */
+  header{padding:44px 0 8px}
+  .kicker{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);margin:0 0 12px}
+  h1{font-size:clamp(1.9rem,5.2vw,2.9rem);font-weight:700;letter-spacing:-.01em}
+  .lede{font-size:1.13rem;color:var(--ink2);margin:16px 0 0;max-width:44rem}
+  .meta{margin-top:18px;font-size:.86rem;color:var(--ink2);display:flex;flex-wrap:wrap;gap:6px 18px}
+  .meta strong{color:var(--ink)}
+  section{margin-top:52px}
+  h2{font-size:1.65rem;font-weight:700;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:18px}
+  h3{font-size:1.18rem;font-weight:600;margin:26px 0 8px}
+  p{margin:0 0 14px}
+  ul,ol{margin:0 0 14px;padding-left:22px}
+  li{margin-bottom:7px}
+  .small{font-size:.88rem;color:var(--ink2)}
+  .pop{font-size:.8rem;font-weight:600;color:var(--clay);white-space:nowrap}
+  /* video */
+  .video-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:640px){.video-grid{grid-template-columns:1fr}}
+  figure{margin:0}
+  video{width:100%;aspect-ratio:3/4;object-fit:cover;background:#000;border-radius:var(--radius);display:block}
+  figcaption{font-size:.85rem;color:var(--ink2);margin-top:8px}
+  figcaption strong{color:var(--ink)}
+  .limits{margin-top:18px;background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--radius);padding:16px 18px}
+  .limits h3{margin:0 0 6px;font-size:1rem;font-family:"Public Sans",sans-serif;font-weight:700}
+  .limits p:last-child{margin-bottom:0}
+  .sheet{margin-top:18px}
+  .sheet img{width:100%;border-radius:var(--radius);display:block;border:1px solid var(--line)}
+  /* takeaways */
+  .takeaways{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:8px 22px 14px}
+  .takeaways li{margin-bottom:10px}
+  .headline-finding{background:var(--bad-bg);border-radius:8px;padding:12px 14px;margin:14px 0}
+  .headline-finding p{margin:0}
+  /* audit cards */
+  .audit{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:20px 22px;margin-bottom:16px}
+  .audit .claim{font-family:"Newsreader",Georgia,serif;font-size:1.12rem;font-style:italic;margin-bottom:10px}
+  .verdict{display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:12px}
+  .v-refuted{background:var(--bad-bg);color:var(--bad)}
+  .v-partial{background:var(--warn-bg);color:var(--ink)}
+  .v-cue{background:var(--good-bg);color:var(--ink)}
+  .audit p:last-child{margin-bottom:0}
+  .replacement{background:var(--surface2);border-radius:8px;padding:12px 14px;margin-top:12px}
+  .replacement p{margin:0;font-size:.95rem}
+  .replacement .lbl{font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--clay);display:block;margin-bottom:4px}
+  /* phase tabs */
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:0}
+  .tabs button{font:inherit;font-size:.9rem;font-weight:600;padding:8px 14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;cursor:pointer;min-height:2.5rem}
+  .tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:22px;margin-top:14px}
+  .panel h3{margin-top:0}
+  .panel[hidden]{display:none}
+  .stat-row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+  .stat{background:var(--surface2);border-radius:8px;padding:10px 14px;flex:1 1 150px}
+  .stat .n{font-family:"Newsreader",Georgia,serif;font-size:1.35rem;font-weight:700;display:block;line-height:1.1}
+  .stat .d{font-size:.8rem;color:var(--ink2);display:block;margin-top:2px}
+  /* tables */
+  .tbl{width:100%;border-collapse:collapse;font-size:.93rem;margin:6px 0 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .tbl caption{text-align:left;font-weight:600;padding:10px 12px 4px;font-size:.95rem}
+  .tbl th,.tbl td{padding:9px 12px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+  .tbl thead th{border-top:none;background:var(--surface2);font-size:.82rem;letter-spacing:.03em}
+  .tbl td.num,.tbl th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  /* charts */
+  .chart{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px 10px;margin:18px 0}
+  .chart h3{margin:0 0 4px;font-size:1.05rem}
+  .chart svg{width:100%;height:auto;display:block}
+  .bar-label{font-size:12.5px;fill:var(--ink)}
+  .bar-val{font-size:12.5px;font-weight:700;fill:var(--ink)}
+  .bar-track{fill:var(--surface2)}
+  .bar-fill{fill:var(--accent)}
+  .bar-fill-clay{fill:var(--clay)}
+  .caveat{font-size:.86rem;color:var(--ink2);border-left:3px solid var(--clay);padding:2px 0 2px 12px;margin:14px 0}
+  /* drills */
+  .drill{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:18px 20px;margin-bottom:14px}
+  .drill h3{margin:0 0 6px;font-size:1.05rem}
+  .ev{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--good-bg);margin-bottom:8px}
+  .ev.coach{background:var(--warn-bg)}
+  .dont{background:var(--bad-bg);border-radius:var(--radius);padding:18px 22px 8px}
+  .dont h3{margin-top:0}
+  /* sources */
+  .sources{font-size:.9rem}
+  .sources li{margin-bottom:9px;overflow-wrap:anywhere}
+  .tag{font-size:.74rem;font-weight:700;color:var(--clay)}
+  footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;font-size:.85rem;color:var(--ink2)}
+</style>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+
+<link rel="canonical" href="https://protennis-player.github.io/research/elite-serve-biomechanics-vi.html">
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/elite-serve-biomechanics.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/elite-serve-biomechanics-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/elite-serve-biomechanics.html">
+
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1{color:#14201a}}</style>
+</head>
+<body>
+<header class="site-top">
+  <a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a>
+  <nav class="site-nav" aria-label="Các mục">
+    <a href="../index-vi.html">Nghiên cứu quần vợt</a>
+    <a href="index-vi.html" class="active">Mục lục nghiên cứu</a>
+    <a href="../index-vi.html#stroke-guides">Hướng dẫn cú đánh</a>
+    <a href="taichi-volley-vi.html">Volley Thái Cực</a>
+    <span class="lang-toggle"><a href="elite-serve-biomechanics.html">EN</a> | <a href="elite-serve-biomechanics-vi.html" aria-current="page">VI</a></span>
+      </nav>
+  <div class="site-right">Tennis Unified Library</div>
+</header>
+<div class="breadcrumb"><a href="../index-vi.html">Nghiên cứu quần vợt</a> / <a href="index-vi.html">Mục lục nghiên cứu</a> / Cơ sinh học giao bóng quần vợt đỉnh cao: Tư thế trophy, Chuỗi động lực &amp; Sấp cẳng tay</div>
+
+<div class="wrap">
+
+<header>
+  <p class="kicker">Nghiên cứu chuyên sâu · Cơ sinh học giao bóng</p>
+  <h1>Cơ sinh học giao bóng quần vợt đỉnh cao: Tư thế trophy, Chuỗi động lực &amp; Sấp cẳng tay</h1>
+  <p class="lede">Một bản kiểm chứng và thay thế cho phiên bản trước của trang này. Bốn khẳng định của phiên bản cũ đã được đối chiếu với tài liệu khoa học bình duyệt — một trong số đó, khẳng định tiêu đề rằng tư thế trophy “quyết định khoảng 80% vận tốc giao bóng cuối cùng”, không đứng vững. Phần dưới đây là những gì bằng chứng thực sự ủng hộ, với mọi con số đều được ghi rõ quần thể mà nó được đo trên đó.</p>
+  <div class="meta">
+    <span><strong>Đối tượng:</strong> tay vợt phong trào (3.0–5.0 NTRP), tay vợt trẻ, huấn luyện viên</span>
+    <span><strong>Ngày nghiên cứu:</strong> ngày 28 tháng mười một năm 2026</span>
+    <span><strong>Phương pháp:</strong> nguồn bình duyệt được tách khỏi các khẳng định huấn luyện trong toàn bài</span>
+  </div>
+</header>
+
+<!-- ============ 2. VIDEOS FIRST ============ -->
+<section aria-labelledby="film-h">
+  <h2 id="film-h">Xem đoạn phim trước</h2>
+  <p>Alexander Zverev giao bóng trước Ben Shelton tại Nitto ATP Finals ở Torino (sân cứng trong nhà), từ một reel của Tennis TV đăng ngày 17 tháng mười một năm 2026. Bộ đếm của chương trình truyền hình ghi nhận Zverev thắng 29 trong 31 điểm giao bóng vào cuối đoạn tổng hợp — một màn trình diễn giao bóng áp đảo, được trình bày ở đây như điểm neo hình ảnh cho các cơ chế mà nghiên cứu bên dưới định lượng.</p>
+  <div class="video-grid">
+    <figure>
+      <video controls playsinline preload="metadata" poster="../media/elite-serve-biomechanics-research/contact_sheet_crop.jpg" src="../media/elite-serve-biomechanics-research/serve_crop.mp4"></video>
+      <figcaption><strong>Tốc độ gốc</strong> — 32 giây đầu của reel: các động tác giao bóng đầy đủ lặp lại từ góc máy truyền hình phía sau đường biên cuối sân.</figcaption>
+    </figure>
+    <figure>
+      <video controls playsinline preload="metadata" poster="../media/elite-serve-biomechanics-research/contact_sheet_crop.jpg" src="../media/elite-serve-biomechanics-research/serve_crop_slowmotion_0.5x.mp4"></video>
+      <figcaption><strong>Chuyển động chậm 0.5×</strong> — cùng đoạn cắt ở nửa tốc độ. Hãy quan sát chuỗi động tác: tung bóng cao, gập gối sâu, duỗi người lên trên hoàn toàn, tiếp xúc bóng khi đang trên không, đáp xuống bên trong đường biên cuối sân, thu hồi vị trí bằng bước nhảy tách chân ngay lập tức.</figcaption>
+    </figure>
+  </div>
+  <figure class="sheet">
+    <img src="../media/elite-serve-biomechanics-research/contact_sheet_crop.jpg" alt="Bảng khung hình tĩnh từ reel giao bóng Zverev–Shelton, cho thấy các động tác giao bóng lặp lại từ góc máy truyền hình rộng" loading="lazy" />
+    <figcaption>Bảng khung hình từ đoạn cắt. Nguồn: <a href="https://www.facebook.com/reel/1147591504588274/">Reel Tennis TV, facebook.com/reel/1147591504588274</a> (đăng ngày 2026-11-17).</figcaption>
+  </figure>
+  <div class="limits">
+    <h3>Đoạn phim này cho thấy được gì và không cho thấy được gì</h3>
+    <p>Đây là một <strong>đoạn tổng hợp đã biên tập</strong> qua nhiều game giao bóng, được quay từ góc máy truyền hình rộng. Góc khớp ở tư thế trophy, độ xoay ngoài của vai, vị trí khuỷu tay và động tác sấp cẳng tay <strong>không thể đo được</strong> từ các khung hình này. Reel chỉ là điểm neo hình ảnh — mọi con số cơ sinh học trên trang này đều đến từ nghiên cứu bình duyệt, không phải từ đoạn phim này. Không có tốc độ giao bóng nào được hiển thị trong các khung hình; và không con số nào được trích dẫn cho các cú giao bóng này. Con số 29/31 là đồ họa của chương trình truyền hình, không phải một phép đo độc lập.</p>
+  </div>
+</section>
+
+<!-- ============ 3. EXECUTIVE TAKEAWAYS ============ -->
+<section aria-labelledby="take-h">
+  <h2 id="take-h">Điểm rút ra chính</h2>
+  <div class="headline-finding">
+    <p><strong>Kết quả kiểm chứng tiêu đề:</strong> không có <strong>cơ sở bình duyệt nào</strong> cho khẳng định “tư thế trophy = 80% vận tốc”. Không nghiên cứu nào được tìm thấy gán bất kỳ tỷ lệ phần trăm nào của tốc độ bóng cho một tư thế trophy tĩnh. Tư thế trophy quan trọng vì nó thiết lập căn thời điểm, độ kéo giãn và sự căn chỉnh — không phải vì một tư thế nắm giữ một phần tốc độ.</p>
+  </div>
+  <div class="takeaways">
+    <ul>
+      <li><strong>Cú giao bóng là sự cộng dồn từ gần đến xa, không phải một cú đẩy bằng tay.</strong> Vận tốc góc đỉnh diễn ra theo trình tự từ thân người và khung chậu (≈280–870°/s) qua duỗi khuỷu tay (≈1,510°/s) và gập cổ tay (≈1,950°/s) đến xoay trong của vai (≈2,000–2,420°/s ở hầu hết các mẫu đỉnh cao). Chân và thân người truyền khoảng một nửa động năng tới bàn tay (mô hình Kibler, ~51–55%).</li>
+      <li><strong>Loại bỏ lực đẩy chân sẽ làm mất tốc độ thực sự.</strong> Ở nam tay vợt hiệu suất cao, giao bóng với lực đẩy chân tối thiểu làm tốc độ vợt đỉnh giảm từ 43.6 m/s (foot-up) xuống 39.4 m/s — khoảng 10% — mặc dù tải trọng lên vai vẫn tương tự. <span class="pop">Reid và cộng sự, n=12 nam hiệu suất cao</span></li>
+      <li><strong>“Sấp cẳng tay” như được huấn luyện chủ yếu là xoay trong của vai.</strong> Sấp cẳng tay chỉ đóng góp ~3–5% tốc độ vợt tại thời điểm chạm bóng trong các phân tích của Elliott/Tanabe, và trong chốc lát là <em>âm</em> trong nghiên cứu của Gordon &amp; Dapena. Nhiệm vụ chính của nó là định hướng mặt vợt. Các gợi ý chủ động “vẩy” để tạo lực đã gán sai đóng góp lớn nhất.</li>
+      <li><strong>Khay bồi bàn là cơ chế bệnh lý ở tay vợt trẻ: cùng tốc độ, tải trọng cao hơn.</strong> Ở 18 tay vợt trẻ đỉnh cao người Pháp (12–15 tuổi), nhóm giao bóng kiểu bồi bàn cho thấy mô-men xoắn xoay trong của vai, mô-men xoắn varus của khuỷu tay và lực cổ tay cao hơn, với <em>không có</em> lợi thế về vận tốc — và không có khác biệt về chấn thương trong 12 tháng. Tải trọng cao hơn chưa được chứng minh là nguyên nhân gây chấn thương.</li>
+      <li><strong>Tính nhất quán của tung bóng bị huấn luyện quá mức.</strong> Các tay vợt nữ chuyên nghiệp tiếp xúc bóng từ những vị trí cách nhau tới 30 cm theo chiều ngang và chiều trước–sau; chiều cao <em>chạm bóng</em> là đặc điểm nhất quán nhất (SD 3.5 cm). Các bài tập tung bóng lên vợt tách biệt còn khắt khe hơn thực tế đỉnh cao.</li>
+      <li><strong>Foot-up so với foot-back là sự đánh đổi giữa lực và thăng bằng, không phải bảo đảm tốc độ.</strong> Foot-up tạo ra lực phản hồi mặt đất theo chiều dọc cao hơn (≈2.1 so với 1.5× trọng lượng cơ thể), nhưng vận tốc bóng và vợt không khác biệt khi có lực đẩy chân.</li>
+      <li><strong>Hãy sao chép trình tự và các điểm kiểm tra — không phải các cực đoan.</strong> Đừng theo đuổi 172° xoay ngoài, gập gối tối đa hay tung bóng thật cao. Hãy theo đuổi cách cầm vợt continental với vợt dựng cạnh ở tư thế trophy, khuỷu tay gần chiều cao vai, lực đẩy chân liên tục không dừng ở điểm thấp nhất, và tiếp xúc bóng gần duỗi hoàn toàn ở ~1.45–1.50× chiều cao đứng.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 4. CLAIM AUDIT ============ -->
+<section aria-labelledby="audit-h">
+  <h2 id="audit-h">Kiểm chứng từng khẳng định của trang cũ</h2>
+  <p>Phiên bản trước của trang này (một bản tổng hợp Manus) đưa ra bốn khẳng định. Mỗi khẳng định đã được tra cứu đối chiếu với tài liệu gốc vào ngày 28 tháng mười một năm 2026. Kết luận và cách diễn đạt thay thế ở bên dưới.</p>
+
+  <article class="audit">
+    <p class="claim">“Tư thế trophy quyết định khoảng 80% vận tốc giao bóng cuối cùng.”</p>
+    <span class="verdict v-refuted">Bác bỏ — không có cơ sở bình duyệt</span>
+    <p>Các tìm kiếm về một tỷ lệ phần trăm của tư thế trophy trả về các blog huấn luyện và hệ sinh thái của chính trang này, chứ không phải một nghiên cứu gốc. Không bài tổng quan nào được xem xét (Elliott 2006; Kovacs &amp; Ellenbecker 2011; Martin 2014; Jacquier-Bret &amp; Gorce 2024; Gorce &amp; Jacquier-Bret 2024) gán một tỷ lệ phần trăm của vận tốc giao bóng cho tư thế trophy <em></em>. Các tỷ lệ phần trăm thực sự tồn tại đo những thứ khác: chân + thân người ≈51–55% động năng/lực truyền tới bàn tay (mô hình Kibler 1995), và phần đóng góp của chi trên vào tốc độ vợt <em>tại thời điểm chạm bóng</em> — xoay trong ~40%, gập bàn tay ~30%, gập ngang ~15%, vai ~10%, sấp cẳng tay ~5% (Elliott 2006) — những con số này loại trừ rõ ràng lực đẩy chân và mô tả tốc độ đến từ đâu tại thời điểm chạm bóng, chứ không phải tầm quan trọng của một tư thế. Động học tư thế trophy <em>có tương quan</em> với vận tốc vợt trong các mẫu nhỏ (r = 0.71–0.83, Gorce 2024, n=4 tay vợt có thứ hạng), nhưng tương quan ở bốn tay vợt không phải là sự quyết định nhân quả 80%, và các tác giả trình bày nó như kết quả sơ bộ.</p>
+    <div class="replacement"><span class="lbl">Cách diễn đạt thay thế</span><p>“Tư thế trophy/nạp lực thiết lập độ kéo giãn, sự căn chỉnh và căn thời điểm giúp chân và thân người truyền năng lượng tới cánh tay. Không nghiên cứu nào cho thấy một tỷ lệ phần trăm cố định của tốc độ bóng đến từ chính tư thế.”</p></div>
+  </article>
+
+  <article class="audit">
+    <p class="claim">“Giữ khuỷu tay đánh thẳng hàng với mặt phẳng vai tạo ra độ ngả sau xoay ngoài một cách thụ động khi chân và thân người đẩy lên trên.”</p>
+    <span class="verdict v-partial">Được ủng hộ một phần — gây hiểu lầm ở từ “thụ động”</span>
+    <p>Hướng đi là đúng: một lực đẩy chân mạnh mẽ được căn thời điểm cùng lúc chuẩn bị vợt sẽ tối đa hóa độ kéo giãn lệch tâm và tiền căng của các cơ xoay trong phía trước vai, đồng thời đưa vợt xuống phía sau và xa khỏi thắt lưng (Elliott 2006; Kovacs &amp; Ellenbecker 2011). Tư thế ngả sau đo được tại xoay ngoài tối đa ở các tay vợt chuyên nghiệp là: góc dạng vai 101±13°, khép ngang chỉ 7±13°, xoay ngoài 172±12°, gập khuỷu tay 104±12°, duỗi cổ tay 66±19° <span class="pop">dữ liệu Olympic của Fleisig qua Kovacs</span>. Nhưng giai đoạn lên cò không hề thụ động: hoạt động cơ được báo cáo bao gồm cơ trên gai 53%, cơ dưới gai 41% và cơ răng trước 70% mức tối đa, và xoay ngoài được làm chậm bởi co bóp lệch tâm của các cơ xoay trong trước khi đảo chiều. Một cú thả hoàn toàn thụ động cũng làm mất lợi ích của chu trình co giãn rút ngắn — tốc độ xoay trong cao hơn ~20% khi không dừng so với sau khi dừng 1.5 s. “Mặt phẳng vai” là ngôn ngữ huấn luyện, không phải một biến được đo trong các bài báo gốc; nó có thể chấp nhận được như một gợi ý nếu nó tạo ra ~90–100° góc dạng với khuỷu tay gần chiều cao vai, nhưng ở đây nó được ghi là gợi ý, không phải thuật ngữ cơ sinh học. Lưu ý về phát triển: trẻ em đạt điểm cao nhất của vợt sớm hơn (−0.54 s so với −0.36 s ở người lớn) với <em>cao hơn</em> xoay ngoài của vai và <em>thấp hơn</em> xoay thân người — ngả sau nhiều hơn từ sớm không tự động tốt hơn.</p>
+  </article>
+
+  <article class="audit">
+    <p class="claim">“Vị trí khuỷu tay thấp / khay bồi bàn làm sụp mặt phẳng vai sớm, buộc tay đánh phải đẩy bóng và làm tăng nguy cơ chèn ép vai.”</p>
+    <span class="verdict v-partial">Được ủng hộ một phần — chuỗi nhân quả bị phóng đại</span>
+    <p>Bằng chứng về khay bồi bàn là có thật. Giao bóng kiểu bồi bàn — mặt vợt song song với mặt đất trong giai đoạn đưa vợt ra sau/lên cò — cho thấy góc dạng vai thấp hơn đáng kể và duỗi cổ tay cao hơn trong giai đoạn lên cò, mô-men xoắn xoay trong của vai, mô-men xoắn varus của khuỷu tay và lực cổ tay cao hơn đáng kể, và <strong>không có khác biệt về vận tốc giao bóng</strong> <span class="pop">Touzard và cộng sự, 18 tay vợt trẻ đỉnh cao, 12–15 tuổi</span>. Đó là “cùng tốc độ với tải trọng nhiều hơn”. Nhưng không bài báo gốc nào tách riêng “khuỷu tay thấp” như một biến đơn lẻ với quan hệ liều–đáp ứng về tốc độ hay chèn ép, và “buộc tay phải đẩy” không phải một thuật ngữ được đo — phiên bản đo được là tải trọng khớp cao hơn trên mỗi km/h: một nhóm gập gối trước thấp cho thấy mô-men xoắn xoay trong đỉnh 63.9 Nm so với 55.6 Nm ở nhóm gập cao tại tốc độ tương tự (Elliott 2003), và lực đẩy chân kém liên quan đến +15% mô-men xoắn xoay trong của vai và +18% varus khuỷu tay (tổng quan của Martin). Về chèn ép: hạ tay tung bóng sớm cộng với xoay thân người sớm có thể tạo ra dạng ngang quá mức (“tay bị trễ”), làm tải lên bao khớp trước và gây nguy cơ chèn ép phía sau, và tung bóng quá gần đầu có thể làm tăng góc dạng — những tuyên bố nguy cơ mang tính cơ chế, dựa trên thông tin tử thi, không phải bằng chứng tiến cứu. Touzard phát hiện <strong>không có khác biệt về chấn thương trong 12 tháng</strong> mặc dù tải trọng cao hơn.</p>
+    <div class="replacement"><span class="lbl">Cách diễn đạt trung thực</span><p>“Liên quan đến tải trọng khớp đo được cao hơn và với các vị trí liên quan đến cơ chế chèn ép” — không phải “làm tăng nguy cơ chèn ép” như một kết quả đã được chứng minh ở tay vợt phong trào.</p></div>
+  </article>
+
+  <article class="audit">
+    <p class="claim">Điểm rút ra cho huấn luyện: “Hãy để tay tung bóng giữ căn chỉnh thẳng đứng cho đến khi chân nạp lực xong, để vợt rơi thụ động vào giai đoạn gãi lưng.”</p>
+    <span class="verdict v-cue">Gợi ý hợp lý — không phải can thiệp đã được kiểm chứng</span>
+    <p>Các yếu tố được ủng hộ: không hạ tay tung bóng sớm (Kovacs liên kết việc hạ sớm cộng xoay thân người sớm với tay bị trễ và tải trọng vai); căn thời điểm lực đẩy chân với chuẩn bị vợt và tránh dừng lâu ở gập gối tối đa (dữ liệu căn thời điểm co giãn–rút ngắn của Elliott); giữ tay tung bóng lên cao trong suốt quá trình nạp lực giúp duy trì độ nghiêng vai cho xoay vai qua vai. Giới hạn: không nghiên cứu nào kiểm chứng chính gợi ý này so với các lựa chọn khác về tốc độ hay chấn thương. “Chân nạp lực xong” là không chính xác — nạp lực và đẩy chồng lấp với giai đoạn lên cò, và xoay ngoài tối đa xảy ra ~0.09 s trước khi chạm bóng khi lực đẩy chân gần hoàn tất. Vợt không rơi “thụ động” (xem khẳng định b), và đối với nhiều tay vợt phong trào, việc giữ quá lâu tạo ra chính khoảng dừng mà Elliott cảnh báo.</p>
+    <div class="replacement"><span class="lbl">Cách diễn đạt an toàn hơn</span><p>“Giữ tay tung bóng lên cao trong suốt quá trình nạp lực để bạn vẫn nghiêng và xoay ngang; sau đó đẩy lên mà không dừng ở điểm thấp nhất và để vợt rơi ra sau khi thân người xoay — đừng giật nó xuống hay giữ nguyên tư thế trophy.”</p></div>
+  </article>
+</section>
+
+<!-- ============ 5. PHASE BREAKDOWN ============ -->
+<section aria-labelledby="phase-h">
+  <h2 id="phase-h">Từng giai đoạn, với các con số đo được</h2>
+  <p>Định nghĩa rất quan trọng, vì tài liệu dùng “trophy” theo hai cách. Trophy trong huấn luyện ≈ điểm cao nhất của vợt. Trong các nghiên cứu cơ sinh học gần đây (Gorce 2024; Jacquier-Bret 2024), tư thế trophy là <strong>gập gối tối đa / vị trí khuỷu tay thấp nhất theo chiều dọc</strong>, và giai đoạn lên cò sau đó tiếp tục tới điểm thấp nhất của vợt (xoay ngoài tối đa, đầu vợt hướng xuống). Mô hình 8 giai đoạn của Kovacs gọi chúng là “nạp lực” (giai đoạn 3) và “lên cò” (giai đoạn 4). Nhầm lẫn trophy với xoay ngoài tối đa là lỗi phổ biến nhất trong viết về giao bóng — các giai đoạn bên dưới giữ chúng tách biệt. Chọn một giai đoạn:</p>
+
+  <div class="tabs" role="tablist" aria-label="Các giai đoạn giao bóng">
+    <button role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1" data-tab="1">1 · Tư thế đứng &amp; nạp lực</button>
+    <button role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" data-tab="2">2 · Tung bóng</button>
+    <button role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" data-tab="3">3 · Trophy</button>
+    <button role="tab" id="tab-4" aria-selected="false" aria-controls="panel-4" data-tab="4">4 · Thả vợt / lên cò</button>
+    <button role="tab" id="tab-5" aria-selected="false" aria-controls="panel-5" data-tab="5">5 · Tăng tốc</button>
+    <button role="tab" id="tab-6" aria-selected="false" aria-controls="panel-6" data-tab="6">6 · Chạm bóng</button>
+    <button role="tab" id="tab-7" aria-selected="false" aria-controls="panel-7" data-tab="7">7 · Kết thúc động tác</button>
+  </div>
+
+  <div class="panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+    <h3>Tư thế đứng &amp; nạp lực — năng lượng được tạo ra ở đây</h3>
+    <p>Chuỗi bắt đầu từ mặt đất. Chân và thân người tạo ra khoảng <strong>51–55% động năng và lực truyền tới bàn tay</strong> (mô hình Kibler 1995, qua Kovacs &amp; Ellenbecker 2011 và bài tổng quan Kibler Aspetar) — một ước tính mô hình, không phải phép đo trực tiếp. Giảm 20% động năng thân người sẽ đòi hỏi vận tốc vai cao hơn ~33–34% (hoặc khối lượng nhiều hơn ~70%) để truyền cùng năng lượng tới bàn tay, đó là lý do các cú giao bóng thiếu thân người làm tải lên cánh tay.</p>
+    <p>Lực phản hồi mặt đất theo chiều dọc nằm trong khoảng <strong>1.68–2.12× trọng lượng cơ thể</strong> qua các trình độ trong bản tổng hợp của Kovacs — hai đầu của khoảng đó phụ thuộc vào trình độ: <strong>đỉnh cao 2.12±0.36× so với người mới 1.68±0.33×</strong> trọng lượng cơ thể <span class="pop">Girard 2005, n=32 qua các trình độ</span>. Kovacs khuyến nghị gập gối trước hơn 15° trong quá trình nạp lực; các tay vợt có lực đẩy chân tối ưu cho thấy tải trọng vai trước và khuỷu tay trong thấp hơn. Nạp lực phải chuyển thành đẩy mà không dừng: năng lượng đàn hồi tích trữ suy giảm nhanh, và tốc độ xoay trong cao hơn ~20% khi không dừng so với sau khi dừng 1.5 s ở điểm thấp nhất (Elliott, trích dẫn nghiên cứu co giãn–rút ngắn trong phòng thí nghiệm).</p>
+    <div class="stat-row">
+      <div class="stat"><span class="n">51–55%</span><span class="d">động năng/lực tới bàn tay từ chân + thân người (mô hình Kibler)</span></div>
+      <div class="stat"><span class="n">1.68–2.12×</span><span class="d">trọng lượng cơ thể, GRF theo chiều dọc — người mới 1.68× đến đỉnh cao 2.12× (Girard)</span></div>
+      <div class="stat"><span class="n">−10%</span><span class="d">tốc độ vợt khi loại bỏ lực đẩy chân: 43.6 → 39.4 m/s (Reid, nam hiệu suất cao)</span></div>
+    </div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+    <h3>Tung bóng — nhất quán về chiều cao, không phải về vị trí</h3>
+    <p>Dữ liệu tung bóng tốt nhất đến từ 8 tay vợt nữ chuyên nghiệp đánh giao bóng một phẳng vào chữ T trong nhà <span class="pop">Whiteside, Giblin &amp; Reid</span>. Tại đỉnh tung bóng, quả bóng nằm trong một hộp khoảng 13×14×12 cm (các SD: ngang 6.6 cm, trước–sau 7.2 cm, dọc 6.0 cm). Đến lúc chạm bóng, biến thiên ngang và trước–sau đã <em>tăng lên</em> (các SD 10.3 và 11.7 cm) trong khi biến thiên theo chiều dọc <em>giảm xuống</em> còn 3.5 cm — <strong>chiều cao chạm bóng là đặc điểm nhất quán nhất của cú tung bóng đỉnh cao</strong>, và các cú giao bóng thành công đến từ các vị trí chạm bóng cách nhau tới ~30 cm trong mặt phẳng ngang. Các điểm rơi ngoại suy sẽ không nhất quán trúng một mục tiêu mặt vợt trên mặt đất: bài tập phổ biến “để bóng rơi lên vợt” còn khắt khe hơn thực tế chuyên nghiệp.</p>
+    <p>Chiều cao chạm bóng là sản phẩm của lực đẩy chân, không phải của chiều cao tung bóng: các tay vợt đỉnh cao tiếp xúc ở <strong>149.2±2.7% chiều cao đứng</strong> so với 142.6±4.7% ở người mới <span class="pop">Girard 2005</span>, và trong nhóm đỉnh cao, chiều cao chạm bóng tương quan với lực phản hồi mặt đất theo chiều dọc đỉnh (r = 0.85). Whiteside phát hiện chiều cao đỉnh tung bóng không quyết định tính nhất quán của chiều cao chạm bóng — các tay vợt điều chỉnh theo các đỉnh tung bóng khác nhau để đạt chiều cao chạm bóng nhất quán. Không có “chiều cao tung bóng tối ưu tính bằng cm trên tầm với” nào được bình duyệt được xác minh; các con số huấn luyện như 12–24 inches trên tầm với là kinh nghiệm ước lượng.</p>
+    <div class="stat-row">
+      <div class="stat"><span class="n">3.5 cm</span><span class="d">SD của chiều cao chạm bóng — chiều tung bóng nhất quán nhất (nữ chuyên nghiệp)</span></div>
+      <div class="stat"><span class="n">~30 cm</span><span class="d">độ phân tán của các vị trí chạm bóng thành công, ngang / trước–sau (nữ chuyên nghiệp)</span></div>
+      <div class="stat"><span class="n">1.49×</span><span class="d">chiều cao đứng tại lúc chạm bóng, đỉnh cao (so với 1.43× người mới)</span></div>
+    </div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+    <h3>Trophy — một điểm kiểm tra đã nạp lực, không phải tư thế nắm giữ tốc độ</h3>
+    <p>Các khoảng tổng hợp tại trophy/nạp lực (tổng hợp tài liệu Jacquier-Bret &amp; Gorce 2024; Tubez và cộng sự qua bài tổng quan):</p>
+    <div class="stat-row">
+      <div class="stat"><span class="n">67–88°</span><span class="d">góc dạng vai (67±24° đến 88±16°)</span></div>
+      <div class="stat"><span class="n">85–107°</span><span class="d">gập khuỷu tay (85±17° đến 107±30°)</span></div>
+      <div class="stat"><span class="n">47–81°</span><span class="d">gập gối đỉnh qua các loại giao bóng và độ tuổi</span></div>
+      <div class="stat"><span class="n">17–34°</span><span class="d">độ tách vai–khung chậu theo gập bên</span></div>
+    </div>
+    <p>Độ tách hông–vai trong giao bóng được báo cáo là độ tách theo gập bên ~17–34° và xoay ngược thân trên 50.9±16.1° — không có khác biệt giữa giao bóng phẳng và giao bóng xoáy nảy (31.5±7.3° so với 31.6±7.5°) hay giữa các tư thế đứng. Một phân tích tổng hợp năm 2024 phát hiện các giá trị trophy được nghiên cứu nhiều nhất là gập gối trước 64.5±9.7° và độ nghiêng thân người 25.0±7.1°. Căn thời điểm khác nhau theo phát triển: điểm cao nhất của vợt đến ở −0.36±0.11 s trước khi chạm bóng ở người lớn (ITN 1), −0.33±0.05 s ở thanh thiếu niên (ITN 3), và −0.54±0.10 s ở trẻ em (ITN 5–6) <span class="pop">Tubez và cộng sự</span>, với trẻ em cho thấy xoay thân người ít hơn và xoay ngoài của vai nhiều hơn tại điểm đó — và vận tốc vợt thấp hơn. Không nghiên cứu nào cho thấy “góc trophy lớn hơn = tốc độ cao hơn” như một quan hệ liều–đáp ứng đơn giản; các liên kết được ủng hộ là tương quan (ví dụ: gập gối trong giai đoạn lên cò so với vận tốc vợt, r = 0.83, Gorce n=4 — sơ bộ).</p>
+  </div>
+
+  <div class="panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden>
+    <h3>Thả vợt / lên cò — tới xoay ngoài tối đa</h3>
+    <p>Giai đoạn lên cò kết thúc tại điểm thấp nhất của vợt, ~0.090±0.014 s trước khi chạm bóng ở các tay vợt chuyên nghiệp, với lực đẩy chân gần hoàn tất. Tư thế đo được tại xoay ngoài tối đa (MER):</p>
+    <div class="stat-row">
+      <div class="stat"><span class="n">172±12°</span><span class="d">xoay ngoài của vai — dữ liệu Olympic của Fleisig (định nghĩa dựa trên cẳng tay; xem lưu ý)</span></div>
+      <div class="stat"><span class="n">101±13°</span><span class="d">góc dạng vai tại MER (vận động viên Olympic)</span></div>
+      <div class="stat"><span class="n">104±12°</span><span class="d">gập khuỷu tay tại MER (vận động viên Olympic)</span></div>
+      <div class="stat"><span class="n">66±19°</span><span class="d">duỗi cổ tay tại MER (vận động viên Olympic)</span></div>
+    </div>
+    <p class="caveat"><strong>Cảnh báo về định nghĩa:</strong> các bản tổng hợp khác báo cáo xoay ngoài 102±18° đến 130±20° tại điểm thấp nhất của vợt, và một phân tích tổng hợp năm 2024 cho ra 130.1±26.5°. Độ phân tán phản ánh các định nghĩa góc khác nhau (dựa trên cẳng tay so với dựa trên xương cánh tay, và liệu chuyển động thân người/xương bả vai có được tính vào hay không). 172° không phải mục tiêu phổ quát — xem “Những gì không nên sao chép”.</p>
+    <p>Vai đang làm việc cật lực ở đây, không thả lỏng theo cú thả: hoạt động cơ trong giai đoạn lên cò bao gồm cơ trên gai 53%, cơ dưới gai 41%, cơ dưới vai 25%, cơ nhị đầu 39% và cơ răng trước 70% mức tối đa (Kovacs). Lực đẩy chân hiệu quả ép vợt xuống dưới, ra xa lưng, nạp tải lệch tâm lên các cơ xoay trong — độ kéo giãn mà giai đoạn tăng tốc sau đó bật lại. Mẫu lỗi ở giai đoạn này là khay bồi bàn (mặt vợt hướng lên trời): góc dạng vai thấp hơn, duỗi cổ tay cao hơn, tải trọng khớp cao hơn, không có thêm tốc độ (Touzard, tay vợt trẻ đỉnh cao).</p>
+  </div>
+
+  <div class="panel" role="tabpanel" id="panel-5" aria-labelledby="tab-5" hidden>
+    <h3>Tăng tốc — cú quất, theo thứ tự</h3>
+    <p>Nguyên lý cộng dồn vận tốc: mỗi đoạn gần tăng tốc, rồi giảm tốc, làm tăng đoạn xa tiếp theo. Vận tốc góc đỉnh ở các tay vợt giao bóng đẳng cấp thế giới (Fleisig và cộng sự, Sydney 2000, n=20, video 200 Hz) diễn ra theo trình tự: nghiêng thân người 280°/s → xoay khung chậu 440°/s → xoay thân trên 870°/s → duỗi khuỷu tay 1,510±310°/s → gập cổ tay 1,950±510°/s → xoay trong của vai cuối cùng và nhanh nhất, 2,420±590°/s ở nam (1,370°/s ở nữ). Duỗi gối dẫn đạt đỉnh ở 800±400°/s, 0.180±0.065 s trước khi chạm bóng. Xoay thân người quanh trục vai qua vai (trước–sau) và trục ngang — không phải xoay ngang đơn giản — phân biệt những tay vợt giao bóng nhanh nhất (Bahamonde, qua Martin).</p>
+    <p>Trong một mẫu nhỏ có thứ hạng (Gorce 2024, n=4), các cú giao bóng nhanh nhất được đánh khi trọng tâm vẫn đang di chuyển <em>lên trên</em> (+0.3 m/s tại lúc chạm bóng so với −0.3 m/s đang đi xuống ở các cú giao bóng chậm), với vận tốc xoay trong của vai tại lúc chạm bóng cao hơn (1,604 so với 1,311°/s) và khuỷu tay thẳng hơn (gập 24.2° so với 37.6°). Sơ bộ, nhưng nó khớp với hình ảnh huấn luyện: đẩy lên và xuyên qua, đừng ngã ra sau.</p>
+    <div class="stat-row">
+      <div class="stat"><span class="n">2,420°/s</span><span class="d">xoay trong của vai đỉnh, nam Olympic (Fleisig)</span></div>
+      <div class="stat"><span class="n">1,950°/s</span><span class="d">gập cổ tay đỉnh (Fleisig)</span></div>
+      <div class="stat"><span class="n">870°/s</span><span class="d">xoay thân trên đỉnh (Fleisig)</span></div>
+    </div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="panel-6" aria-labelledby="tab-6" hidden>
+    <h3>Chạm bóng — xoay trong làm việc, sấp cẳng tay ngắm mặt vợt</h3>
+    <p>Tại lúc chạm bóng ở vận động viên Olympic: thân người nghiêng ~48° trên mặt phẳng ngang, tay dạng ~101°, khuỷu tay gần duỗi thẳng (gập 20±4° trong tập con chạm bóng của Kovacs; các bản tổng hợp cho ra 27±8° đến 44±12° theo các định nghĩa khác), gập gối trước 24±14°, vận tốc vợt 38–47 m/s. Chiều cao chạm bóng ~1.45–1.50× chiều cao đứng, hơi ở phía trước cơ thể.</p>
+    <p><strong>Sấp cẳng tay so với xoay trong.</strong> Với khuỷu tay gần duỗi thẳng, xoay trong của xương cánh tay và sấp cẳng tay xoay mặt vợt tương tự nhau, đó là lý do huấn luyện nhầm lẫn chúng; các nhà cơ sinh học nhóm chúng thành <em>xoay quanh trục dài</em>. Các phân tích tách chúng ra: xoay trong của vai là đóng góp đơn lẻ lớn nhất vào tốc độ vợt tại lúc chạm bóng (~40–54% tùy phương pháp), sấp cẳng tay ~3–5%, và gập cổ tay/bàn tay đứng thứ hai ở ~30%. Elliott (2006): sấp cẳng tay chủ yếu chịu trách nhiệm về <em>định hướng</em> của vợt; duỗi khuỷu tay chịu trách nhiệm về chiều cao <em>chạm bóng</em>. Khác biệt giữa các loại giao bóng là khác biệt về vận tốc và góc mặt vợt, không phải khác biệt về độ ngả sau — các tay vợt NCAA Division I cho thấy vận tốc xoay trong của vai cao hơn ở giao bóng phẳng so với giao bóng cắt/xoáy nảy, không có khác biệt về góc xoay ngoài tối đa giữa các loại giao bóng (Abrams, n=7).</p>
+    <div class="stat-row">
+      <div class="stat"><span class="n">~40%</span><span class="d">tốc độ vợt tại lúc chạm bóng từ xoay trong của vai (Elliott 2006)</span></div>
+      <div class="stat"><span class="n">~5%</span><span class="d">từ sấp cẳng tay — định hướng, không phải lực (Elliott 2006)</span></div>
+      <div class="stat"><span class="n">~101°</span><span class="d">góc dạng tay tại lúc chạm bóng (vận động viên Olympic)</span></div>
+    </div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="panel-7" aria-labelledby="tab-7" hidden>
+    <h3>Kết thúc động tác &amp; giảm tốc — nơi hóa đơn đến</h3>
+    <p>Sau khi chạm bóng, cánh tay phải được giảm tốc bởi vai sau và thân người. Bản tổng hợp của Kovacs đặt lực kéo giãn khi giảm tốc ở <strong>0.5–0.75× trọng lượng cơ thể</strong> qua vai. Xoay quanh trục dài tiếp tục xuyên suốt phần kết thúc — xoay trong cộng sấp cẳng tay mang vợt qua cơ thể — đó là lý do phần kết thúc nên là sự lật qua của toàn bộ cánh tay, không phải một cú vẩy cổ tay dừng ngắn. Đáp xuống bằng chân trước bên trong đường biên cuối sân là dấu hiệu nhìn thấy được của lực đẩy lên và về trước; đáp trở lại bằng chân sau cho thấy một cú giao bóng thiên về tay (suy luận huấn luyện từ nghiên cứu lực phản hồi mặt đất và mô-men động lượng góc).</p>
+    <p>Sự lặp lại là hệ số nhân tải trọng: 50–150 cú giao bóng mỗi trận qua ~60 trận đơn một mùa cộng đánh đôi và tập luyện (Martin 2013). Tải trọng trên mỗi cú giao bóng là ước tính phòng thí nghiệm (phần tiếp theo); điều biến chúng thành vấn đề là khối lượng cộng thêm trên cơ chế kém hiệu quả — các tay vợt nâng cao tạo ra <em>nhiều</em> tải trọng hơn cho <em>ít</em> vận tốc hơn các tay vợt chuyên nghiệp.</p>
+  </div>
+
+  <div class="chart" role="img" aria-label="Biểu đồ cột vận tốc góc đỉnh trong trình tự giao bóng, Fleisig Sydney 2000: nghiêng thân người 280 độ mỗi giây, xoay khung chậu 440, xoay thân trên 870, duỗi gối dẫn 800, duỗi khuỷu tay 1510, gập cổ tay 1950, xoay trong của vai 2420.">
+    <h3>Trình tự tăng tốc — vận tốc góc đỉnh</h3>
+    <p class="small">Fleisig và cộng sự, vận động viên Olympic Sydney 2000 (n=20). Thứ tự nhất quán qua các nghiên cứu ngay cả khi độ lớn thay đổi theo phương pháp.</p>
+    <svg viewBox="0 0 640 252" aria-hidden="true">
+      <!-- rows: label x=0 w=150, track x=160 w=380, value x=548 -->
+      <g>
+        <text class="bar-label" x="0" y="22">Nghiêng thân người</text><rect class="bar-track" x="160" y="8" width="380" height="18" rx="3"/><rect class="bar-fill" x="160" y="8" width="44" height="18" rx="3"/><text class="bar-val" x="548" y="22">280°/s</text>
+        <text class="bar-label" x="0" y="58">Xoay khung chậu</text><rect class="bar-track" x="160" y="44" width="380" height="18" rx="3"/><rect class="bar-fill" x="160" y="44" width="69" height="18" rx="3"/><text class="bar-val" x="548" y="58">440°/s</text>
+        <text class="bar-label" x="0" y="94">Duỗi gối</text><rect class="bar-track" x="160" y="80" width="380" height="18" rx="3"/><rect class="bar-fill" x="160" y="80" width="126" height="18" rx="3"/><text class="bar-val" x="548" y="94">800°/s</text>
+        <text class="bar-label" x="0" y="130">Thân trên</text><rect class="bar-track" x="160" y="116" width="380" height="18" rx="3"/><rect class="bar-fill" x="160" y="116" width="137" height="18" rx="3"/><text class="bar-val" x="548" y="130">870°/s</text>
+        <text class="bar-label" x="0" y="166">Duỗi khuỷu tay</text><rect class="bar-track" x="160" y="152" width="380" height="18" rx="3"/><rect class="bar-fill" x="160" y="152" width="237" height="18" rx="3"/><text class="bar-val" x="548" y="166">1,510°/s</text>
+        <text class="bar-label" x="0" y="202">Gập cổ tay</text><rect class="bar-track" x="160" y="188" width="380" height="18" rx="3"/><rect class="bar-fill" x="160" y="188" width="306" height="18" rx="3"/><text class="bar-val" x="548" y="202">1,950°/s</text>
+        <text class="bar-label" x="0" y="238">Xoay trong vai</text><rect class="bar-track" x="160" y="224" width="380" height="18" rx="3"/><rect class="bar-fill-clay" x="160" y="224" width="380" height="18" rx="3"/><text class="bar-val" x="548" y="238">2,420°/s</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="chart" role="img" aria-label="Biểu đồ cột đóng góp vào tốc độ vợt tại lúc chạm bóng, Elliott 2006: xoay trong của vai khoảng 40 phần trăm, gập bàn tay khoảng 30 phần trăm, gập ngang cánh tay trên khoảng 15 phần trăm, vai khoảng 10 phần trăm, sấp cẳng tay khoảng 5 phần trăm.">
+    <h3>Tốc độ vợt tại lúc chạm bóng đến từ đâu — chỉ chi trên</h3>
+    <p class="small">Elliott 2006 (giá trị tổng quan đã làm tròn, hướng về trước). Các phần này <em>loại trừ lực đẩy chân</em> và mô tả khoảnh khắc chạm bóng — chúng không xếp hạng tầm quan trọng của các chuyển động.</p>
+    <svg viewBox="0 0 640 180" aria-hidden="true">
+      <g>
+        <text class="bar-label" x="0" y="22">Xoay trong vai</text><rect class="bar-track" x="200" y="8" width="340" height="18" rx="3"/><rect class="bar-fill-clay" x="200" y="8" width="136" height="18" rx="3"/><text class="bar-val" x="552" y="22">~40%</text>
+        <text class="bar-label" x="0" y="58">Gập bàn tay</text><rect class="bar-track" x="200" y="44" width="340" height="18" rx="3"/><rect class="bar-fill" x="200" y="44" width="102" height="18" rx="3"/><text class="bar-val" x="552" y="58">~30%</text>
+        <text class="bar-label" x="0" y="94">Gập ngang</text><rect class="bar-track" x="200" y="80" width="340" height="18" rx="3"/><rect class="bar-fill" x="200" y="80" width="51" height="18" rx="3"/><text class="bar-val" x="552" y="94">~15%</text>
+        <text class="bar-label" x="0" y="130">Vai</text><rect class="bar-track" x="200" y="116" width="340" height="18" rx="3"/><rect class="bar-fill" x="200" y="116" width="34" height="18" rx="3"/><text class="bar-val" x="552" y="130">~10%</text>
+        <text class="bar-label" x="0" y="166">Sấp cẳng tay</text><rect class="bar-track" x="200" y="152" width="340" height="18" rx="3"/><rect class="bar-fill" x="200" y="152" width="17" height="18" rx="3"/><text class="bar-val" x="552" y="166">~5%</text>
+      </g>
+    </svg>
+    <p class="caveat"><strong>Lưu ý về phương pháp (Gordon &amp; Dapena 2006, n=9 nam có kinh nghiệm):</strong> độ xoắn cánh tay trên không thể đo chính xác bằng điểm đánh dấu trên da — sai số vượt quá 20° trong 0.03 s cuối trước khi chạm bóng. Trong sai số chấp nhận được, các đóng góp lớn trước chạm bóng ở đó là duỗi khuỷu tay và gập cổ tay, với sấp cẳng tay trong chốc lát là <em>âm</em>. Ba phân tích đặt xoay trong ở 54.2% (Elliott, n=11), 41.1% (Tanabe, n=66) và 30% (Sprigings, n=1). Hãy đọc biểu đồ như “xoay trong và gập bàn tay chiếm ưu thế; sấp cẳng tay là nhỏ” — không phải như các tỷ lệ phần trăm chính xác.</p>
+  </div>
+</section>
+
+<!-- ============ 6. BENCHMARKS ============ -->
+<section aria-labelledby="bench-h">
+  <h2 id="bench-h">Mốc tốc độ &amp; độ xoáy</h2>
+  <table class="tbl">
+    <caption>Tốc độ bóng theo loại giao bóng — phòng thí nghiệm, nỗ lực tối đa</caption>
+    <thead><tr><th>Giao bóng</th><th class="num">Tốc độ bóng</th><th class="num">Độ xoáy</th></tr></thead>
+    <tbody>
+      <tr><td>Phẳng</td><td class="num">51±3 m/s (~184 km/h)</td><td class="num">1,240 rpm</td></tr>
+      <tr><td>Cắt</td><td class="num">46±3 m/s (~166 km/h)</td><td class="num">2,300 rpm</td></tr>
+      <tr><td>Xoáy nảy</td><td class="num">40±3 m/s (~144 km/h)</td><td class="num">3,400 rpm</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Sakurai và cộng sự 2007 — 7 nam hiệu suất cao, điểm đánh dấu bóng 500 Hz, giao bóng vào chữ T. Không cú giao bóng nào không có xoáy; sự đánh đổi tốc độ–xoáy là rõ ràng. Các bản tóm tắt Hawk-Eye thứ cấp (xoáy nảy 2,500–3,500 rpm, cắt 1,500–2,500 rpm) nhất quán trong khoảng nhưng chỉ được tìm thấy trên các trang máy tính/blog, không phải bản phát hành gốc của ATP/TennisViz — Sakurai là điểm neo đã xác minh.</p>
+
+  <table class="tbl">
+    <caption>Tốc độ bóng theo trình độ — mẫu phòng thí nghiệm và thi đấu</caption>
+    <thead><tr><th>Mẫu</th><th class="num">Tốc độ</th></tr></thead>
+    <tbody>
+      <tr><td>Vận động viên Olympic Sydney, nam / nữ <span class="pop">Fleisig 2003</span></td><td class="num">183 / 149 km/h</td></tr>
+      <tr><td>Chuyên nghiệp, có thứ hạng ATP, ITN 1 <span class="pop">Martin</span></td><td class="num">177.8±17.3 km/h</td></tr>
+      <tr><td>Nâng cao, ITN 3–4 <span class="pop">Martin</span></td><td class="num">143.3±14.4 km/h</td></tr>
+      <tr><td>Đỉnh cao <span class="pop">Girard 2005</span></td><td class="num">169.4±11.3 km/h</td></tr>
+      <tr><td>Người mới <span class="pop">Girard 2005</span></td><td class="num">107.2±6.1 km/h</td></tr>
+    </tbody>
+  </table>
+  <p>Các nhóm của Girard có sức bật nhảy tương tự — khoảng cách 62 km/h giữa đỉnh cao và người mới là khác biệt về phối hợp, không phải khác biệt về sức mạnh chân. Tốc độ vợt kể cùng câu chuyện theo loại giao bóng: phẳng 43.2±3.1 m/s so với xoáy nảy 40.3±2.9 m/s ở nam hiệu suất cao (Reid, qua Gorce).</p>
+
+  <h3>Trung bình và kỷ lục của tour — nguồn thứ cấp, được ghi rõ như vậy</h3>
+  <p>Trung bình ATP 2024 do Sackmann tổng hợp (qua TennisCompanion): giao bóng một <strong>186.5 km/h</strong>, giao bóng hai <strong>152.6 km/h</strong> — giao bóng hai chạy chậm hơn ~34 km/h với độ xoáy cao hơn, ưu tiên biên an toàn; cực đại xoáy nảy trong phòng thí nghiệm (144 km/h ở nỗ lực tối đa) không đánh giá thấp điều gì ở đây, chúng chỉ đơn giản đo một ý định khác. Nhanh nhất được ghi nhận: Sam Groth 263.4 km/h (Busan Challenger 2012) — <strong>không được ATP công nhận</strong>; cú nhanh nhất được ATP công nhận là của John Isner, 253.0 km/h (Davis Cup 2016). ATP không chính thức công nhận kỷ lục tốc độ vì sai khác về vị trí đặt radar và hiệu chuẩn. Dữ liệu Hawk-Eye đầy đủ không được công khai.</p>
+</section>
+
+<!-- ============ 7. LOADS ============ -->
+<section aria-labelledby="load-h">
+  <h2 id="load-h">Tải trọng &amp; bằng chứng chấn thương</h2>
+  <p class="caveat"><strong>Hãy đọc mọi con số trong phần này như một ước tính phòng thí nghiệm.</strong> Lực và mô-men xoắn khớp đến từ động lực học ngược — khối lượng đoạn cơ thể từ bảng tử thi, quán tính vợt từ trọng lượng vung, động học đã lọc. Chúng không phải phép đo mô trực tiếp, và độ xoắn cánh tay trên mang sai số phương pháp lớn nhất (Gordon &amp; Dapena). Mọi giá trị đều từ các tay vợt đỉnh cao trừ khi được ghi khác.</p>
+  <table class="tbl">
+    <caption>Tải trọng khớp đỉnh, giao bóng đỉnh cao (ước tính động lực học ngược)</caption>
+    <thead><tr><th>Tải trọng</th><th class="num">Nam</th><th class="num">Nữ</th></tr></thead>
+    <tbody>
+      <tr><td>Mô-men xoắn xoay trong của vai tại MER</td><td class="num">~65 Nm</td><td class="num">~38 Nm</td></tr>
+      <tr><td>Mô-men xoắn varus của khuỷu tay tại MER</td><td class="num">~68 Nm</td><td class="num">~41 Nm</td></tr>
+      <tr><td>Lực nén / lực gần của vai</td><td class="num">608±110 N</td><td class="num">~364 N</td></tr>
+      <tr><td>Mô-men xoắn khép ngang của vai</td><td class="num">108±25 Nm</td><td class="num">—</td></tr>
+      <tr><td>Mô-men xoắn varus của khuỷu tay đỉnh</td><td class="num">78±12 Nm</td><td class="num">—</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Các mẫu Olympic / chuyên nghiệp qua Elliott 2003, Martin 2014 Bảng 3, Kovacs 2011. Một tập con đỉnh cao của Reid báo cáo các giá trị thấp hơn nhiều (mô-men xoắn xoay trong 23±8 Nm) theo một định nghĩa khác — một bất đồng thực sự trong tài liệu, được đánh dấu thay vì lấy trung bình cho qua. Độ lớn nhìn chung tương đương với ném bóng chày đỉnh cao (mô-men xoắn xoay trong khi ném 67–68 Nm, varus 64 Nm, Martin Bảng 3).</p>
+  <h3>Liên kết kỹ thuật–tải trọng (tương quan, không phải bằng chứng nhân quả)</h3>
+  <ul>
+    <li><strong>Gập gối ít hơn → mô-men xoắn cao hơn ở cùng tốc độ.</strong> Nhóm gập gối trước thấp: mô-men xoắn xoay trong đỉnh 63.9 Nm so với 55.6 Nm ở nhóm gập cao; đỉnh varus 6.3% so với 5.2% đã chuẩn hóa (Elliott 2003, vận động viên Olympic).</li>
+    <li><strong>Lực đẩy chân kém → +15% mô-men xoắn xoay trong của vai, +18% varus khuỷu tay</strong> (tổng quan của Martin về Elliott/Girard).</li>
+    <li><strong>Giao bóng kiểu bồi bàn → tải trọng cao hơn, cùng vận tốc, không khác biệt chấn thương trong 12 tháng</strong> (Touzard, 18 tay vợt trẻ đỉnh cao). Bệnh lý theo tải trọng, chưa được chứng minh là nguyên nhân chấn thương.</li>
+    <li><strong>Lỗi căn thời điểm làm tải lên cánh tay.</strong> Căn thời điểm xoay thân người muộn hơn cộng dạng ngang kéo dài trong khi xoay ngoài → động lực học cao hơn, vận tốc thấp hơn; các tay vợt bị chấn thương cho thấy mẫu này (Martin 2013, bệnh–chứng).</li>
+    <li><strong>Giao bóng xoáy nảy làm tải lên lưng và vai nhiều hơn</strong> — lực lưng/vai cao hơn và lực vai sau lớn hơn so với phẳng/cắt trong một nghiên cứu NCAA không điểm đánh dấu (Abrams/Sheets, n=7); giao bóng cắt cho thấy động lực học tổng thể thấp nhất. Duỗi quá mức thắt lưng + gập bên + xoay trong nạp lực/lên cò làm tải lên các diện khớp; thoái hóa cột sống là mối lo ở các tay vợt đỉnh cao đang phát triển (Kovacs) — nguyên nhân lặp lại, không phải một cú giao bóng đơn lẻ.</li>
+    <li><strong>Khoảng cách hiệu quả:</strong> các tay vợt nâng cao (ITN 3–4) tạo ra lực vai dưới/trước, mô-men xoắn dạng ngang và lực khuỷu tay trong cao hơn đáng kể so với các tay vợt chuyên nghiệp trong khi giao bóng chậm hơn 34 km/h (Martin 2013) — nhiều tải trọng hơn trên mỗi km/h là phiên bản đo được của “dùng tay đánh bóng”.</li>
+  </ul>
+  <p><strong>Những gì chưa được biết:</strong> không nghiên cứu tiến cứu nào trong tập này chứng minh rằng một góc trophy hay chiều cao khuỷu tay cụ thể <em>gây ra</em> chèn ép, rách sụn viền hay chấn thương UCL ở tay vợt phong trào. Tải trọng → chấn thương được ủng hộ ở các tay ném bóng chày và được giả định theo tương tự trong quần vợt. Đừng chẩn đoán cơn đau từ góc video.</p>
+</section>
+
+<!-- ============ 8. STANCE ============ -->
+<section aria-labelledby="stance-h">
+  <h2 id="stance-h">Foot-up so với foot-back (pinpoint so với platform)</h2>
+  <p>Các bài báo dùng <strong>foot-up</strong> (= pinpoint: chân sau bước lên cạnh chân trước) và <strong>foot-back</strong> (= platform: hai chân giữ cách nhau). Kết quả:</p>
+  <ul>
+    <li><strong>Lực:</strong> GRF theo chiều dọc đỉnh của foot-up ≈2.1× trọng lượng cơ thể so với foot-back ≈1.5× (Bahamonde &amp; Knudson, n=9 nam nâng cao); foot-up cũng cho thấy lực hãm ngang cao hơn khi đáp xuống. Về lực đẩy về trước, các nguồn chia rẽ: Bahamonde không tìm thấy khác biệt, trong khi một tập dữ liệu Elliott &amp; Wood / Martin ITF báo cáo di chuyển về trước lớn hơn cho foot-back (60 cm so với 46 cm vào sân) và lực đẩy 0.20 so với 0.16× trọng lượng cơ thể. Cả hai đều được báo cáo; phương pháp và mẫu khác nhau.</li>
+    <li><strong>Động học:</strong> biên độ duỗi gối sau của foot-up lớn hơn (59.4° so với 44.8°) với vận tốc duỗi gối sau đỉnh cao hơn (9.3 so với 7.2 rad/s); biên độ duỗi gối trước của foot-back lớn hơn (65.5° so với 54.1°) từ đế rộng hơn và ngồi xổm sâu hơn của nó (Reid/Kovacs). Động học vai — vận tốc xoay trong đỉnh, góc xoay ngoài — không khác biệt theo tư thế đứng.</li>
+    <li><strong>Tốc độ:</strong> vận tốc bóng không khác biệt giữa các tư thế đứng (tổng hợp của Kovacs; Elliott &amp; Wood; tốc độ vợt của Reid: foot-up 43.6 so với foot-back 42.6 m/s, cả hai đều cao hơn hẳn điều kiện không có lực đẩy chân 39.4 m/s). Một mục trong tổng quan phạm vi báo cáo vận tốc bóng sau chạm cao hơn cho foot-up trong một nghiên cứu đơn lẻ — không nhất quán với đa số, được đánh dấu là bất đồng.</li>
+    <li><strong>Thăng bằng/thu hồi vị trí:</strong> xung lực dọc cao hơn và sự dịch chuyển khối tâm về trước của foot-up đòi hỏi hãm khi đáp xuống nhiều hơn và có thể làm chậm thu hồi vị trí lên lưới (Kovacs; Martin ITF) — một suy luận huấn luyện. Không nghiên cứu bàn thăng bằng nào định lượng “platform = thăng bằng hơn” ở tay vợt phong trào được xác minh.</li>
+  </ul>
+  <p><strong>Kết luận:</strong> chọn tư thế đứng theo sở thích và căn thời điểm. Cả hai đều không mua được tốc độ; cả hai đều hơn giao bóng không có lực đẩy chân.</p>
+</section>
+
+<!-- ============ 9. CLUB TRANSLATION ============ -->
+<section aria-labelledby="club-h">
+  <h2 id="club-h">Chuyển hóa cho tay vợt phong trào</h2>
+  <h3>Các điểm kiểm tra có ủng hộ cơ sinh học</h3>
+  <p>Các khoảng rút ra từ đỉnh cao — áp dụng chúng như khoảng, không phải tuyệt đối:</p>
+  <ul>
+    <li><strong>Cách cầm vợt continental, vợt dựng cạnh ở tư thế trophy</strong> (mặt lưới hướng về hàng rào bên). <em>Đồng thuận huấn luyện</em> giúp xoay quanh trục dài; mẫu lỗi đo được là khay bồi bàn mặt vợt hướng lên trời (Touzard). Bản thân cách cầm vợt không phải một biến trong các nghiên cứu đóng góp.</li>
+    <li><strong>Trophy:</strong> tay tung bóng lên cao; khuỷu tay đánh gập ~85–105° và gần chiều cao vai; góc dạng vai khoảng 70–90° ở tư thế trophy, tăng lên ~100° tại xoay ngoài tối đa và lúc chạm bóng; gối gập (khoảng gối trước ~50–80° qua các nghiên cứu; tối thiểu >15° cho lực đẩy chân theo Kovacs). <em>Các khoảng bình duyệt, biến thiên cá nhân rộng.</em></li>
+    <li><strong>Nạp lực đến đẩy liên tục, không dừng ở điểm thấp nhất.</strong> <em>Bằng chứng co giãn–rút ngắn</em> (Elliott).</li>
+    <li><strong>Chạm bóng ở duỗi hoàn toàn:</strong> khuỷu tay gần thẳng (gập ~20–40°), góc dạng tay ~100–110°, chiều cao chạm bóng ~1.45–1.50× chiều cao đứng, hơi ở phía trước. <em>Mốc đỉnh cao</em> — hãy nhắm tới “cao nhất ở duỗi hoàn toàn thoải mái”, không phải theo đuổi một tỷ lệ số.</li>
+    <li><strong>Đáp xuống bằng chân trước bên trong đường biên cuối sân.</strong> <em>Suy luận huấn luyện</em> từ nghiên cứu GRF/mô-men động lượng góc — một dấu hiệu thay thế cho lực đẩy lên và về trước.</li>
+  </ul>
+
+  <h3>Bài tập, có ghi bằng chứng</h3>
+  <div class="drill">
+    <span class="ev">Bằng chứng: trực tiếp (nữ chuyên nghiệp)</span>
+    <h3>Tung + đánh — không bao giờ chỉ tung</h3>
+    <p>Khuyến nghị của Whiteside: giữ chạm bóng–vợt trong luyện tung bóng và dùng mục tiêu rộng rãi (~13×14 cm tại đỉnh; lớn hơn tại điểm rơi/chạm bóng). Các tay vợt chuyên nghiệp thành công từ các vị trí chạm bóng cách nhau ~30 cm; chiều cao chạm bóng là thứ họ ổn định. Chỉ dùng bài tập “rơi lên vợt” trong thời gian ngắn để lấy nhịp — như một bài kiểm tra đạt/không đạt, chúng khắt khe hơn thực tế đỉnh cao.</p>
+  </div>
+  <div class="drill">
+    <span class="ev coach">Bằng chứng: tiến trình huấn luyện — chưa được thử nghiệm</span>
+    <h3>Giao bóng bắt đầu từ trophy</h3>
+    <p>Bắt đầu từ tư thế trophy loại bỏ tải căn thời điểm tung bóng trong khi học lực đẩy chân và thả vợt. Hữu ích cho tay vợt trẻ và tay vợt phong trào dùng tay đánh bóng. Tiến dần trở lại động tác đầy đủ để khôi phục căn thời điểm co giãn–rút ngắn — một khoảng dừng vĩnh viễn ở trophy là điều bằng chứng căn thời điểm cảnh báo. Chưa được thử nghiệm về kết quả tốc độ hay chấn thương.</p>
+  </div>
+  <div class="drill">
+    <span class="ev">Bằng chứng: so sánh động học trực tiếp</span>
+    <h3>Tiến trình ném — phối hợp, không phải bản sao</h3>
+    <p>Ném qua đầu kích hoạt xoay thân người, nhưng so sánh ném so với giao bóng (Reid/Giblin/Whiteside) cho thấy giao bóng có vận tốc xoay trong của vai và gập cổ tay cao hơn với các đỉnh sớm hơn. Dùng ném cho phối hợp chung; đừng coi một cú ném tốt là một cú giao bóng hoàn chỉnh.</p>
+  </div>
+  <div class="drill">
+    <span class="ev">Bằng chứng: trực tiếp về tốc độ/tải trọng ở đỉnh cao</span>
+    <h3>Nhấn mạnh lực đẩy chân — đẩy mặt đất ra xa, đáp vào trong</h3>
+    <p>Được ủng hộ bởi Reid (tốc độ vợt 43.6 so với 39.4 m/s khi không có lực đẩy chân), Girard (chiều cao chạm bóng theo sát lực dọc, r = 0.85 ở đỉnh cao) và Elliott (gập–duỗi gối tốt hơn, tải trọng vai/khuỷu tay thấp hơn). Việc chuyển hóa thành tăng tốc độ ở cấp phong trào là hợp lý nhưng chưa được định lượng — không nghiên cứu nào đo một tay vợt 4.0 tăng được bao nhiêu km/h.</p>
+  </div>
+
+  <div class="dont">
+    <h3>Những gì tay vợt phong trào KHÔNG nên sao chép</h3>
+    <ul>
+      <li><strong>Ngả sau cực đoan (172° xoay ngoài).</strong> Một sự thích nghi vai đỉnh cao được xây dựng qua nhiều năm, kèm mất 10–15° xoay trong/tổng. Ép biên độ gây nguy cơ cơ chế bao khớp trước và chèn ép phía sau. Hãy nhắm tới xoay ngoài tối đa thoải mái với khuỷu tay gập ~90–105°.</li>
+      <li><strong>Gập gối tối đa / trophy ngồi xổm sâu.</strong> Lợi ích gập gối lớn hơn là +3.33 km/h vận tốc vợt ở các tay vợt đã tập luyện (Hornestam, qua Jacquier-Bret &amp; Gorce); không bằng chứng nào nói sâu hơn là tốt hơn cho tay vợt 3.0–5.0, và một cú gập sâu có dừng làm mất năng lượng đàn hồi.</li>
+      <li><strong>Tung bóng thật cao.</strong> Không tồn tại mức tối ưu đã xác minh; tung bóng cao làm tăng biến thiên căn thời điểm và gió mà không nâng chiều cao chạm bóng (Whiteside). Hãy tung tới điểm chạm bóng duỗi hoàn toàn của <em>bạn</em> , đạt đỉnh ngay phía trên nó.</li>
+      <li><strong>Chủ động “sấp/vẩy” để tạo lực.</strong> Nó gán sai đóng góp của xoay trong. Thay vào đó hãy gợi ý lật quanh trục dài: “lật cánh tay qua như một chuyển động xoay và kết thúc qua cơ thể”.</li>
+      <li><strong>Giao bóng xoáy nảy với khối lượng chuyên nghiệp.</strong> Giao bóng xoáy nảy cho thấy lực lưng/vai cao hơn (Abrams). Các tay vợt có tiền sử lưng hay vai nên xây dựng giao bóng hai xoáy cuộn dần dần, từ đóng góp của thân người và chân — không phải duỗi quá mức thắt lưng.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 10. FRAME LIMITS ============ -->
+<section aria-labelledby="limits-h">
+  <h2 id="limits-h">Giới hạn đọc khung hình</h2>
+  <ul>
+    <li>Đoạn phim Zverev là một bản tổng hợp đã biên tập ở góc máy truyền hình rộng: <strong>không góc khớp nào trên trang này được đo từ nó</strong>. Tư thế trophy, xoay ngoài, chiều cao khuỷu tay và sấp cẳng tay không thể đọc được từ các khung hình này, và không tốc độ nào được trích dẫn cho bất kỳ cú giao bóng nào trong reel.</li>
+    <li>Con số 29/31 điểm giao bóng là đồ họa truyền hình từ reel, không phải phép đo độc lập.</li>
+    <li>Cơ sinh học phòng thí nghiệm có giới hạn riêng: ước tính độ xoắn cánh tay trên bằng điểm đánh dấu trên da sai số >20° trong 0.03 s cuối trước khi chạm bóng (Gordon &amp; Dapena); tải trọng động lực học ngược phụ thuộc vào thông số đoạn cơ thể tử thi; một số tương quan tiêu đề dựa trên n=4 tay vợt có thứ hạng (Gorce/Jacquier-Bret) và được các tác giả ghi là sơ bộ.</li>
+    <li>Các giá trị góc phụ thuộc vào định nghĩa. Xoay ngoài 172° (dựa trên cẳng tay, vận động viên Olympic) và 102–130° (các bản tổng hợp dựa trên xương cánh tay) đều có thể “đúng” — bất kỳ trang nào in một con số mà không có định nghĩa của nó đều đang che giấu bất đồng.</li>
+  </ul>
+</section>
+
+<!-- ============ 11. COULD NOT VERIFY ============ -->
+<section aria-labelledby="cnv-h">
+  <h2 id="cnv-h">Không thể xác minh</h2>
+  <p>Các câu hỏi mở từ nghiên cứu, được nêu rõ ràng thay vì lấp đầy:</p>
+  <ul>
+    <li>Bất kỳ nguồn bình duyệt nào cho “tư thế trophy = 80% vận tốc” — đã tìm kiếm; không tìm thấy. Được coi là khẳng định huấn luyện đã bị bác bỏ.</li>
+    <li>Tốc độ và độ xoáy giao bóng Hawk-Eye chính xác của ATP/TennisViz theo loại giao bóng (phẳng/cắt/xoáy nảy, một/hai) từ bản phát hành gốc của tour. Dữ liệu Hawk-Eye đầy đủ không công khai; các bản tổng hợp thứ cấp đã được dùng và ghi rõ.</li>
+    <li>Biến thiên chiều cao/vị trí tung bóng ở các tay vợt đang phát triển/phong trào (3.0–5.0 NTRP) với phương pháp tương đương nghiên cứu chuyên nghiệp của Whiteside. Không tìm thấy nghiên cứu tương ứng.</li>
+    <li>Nguyên nhân chấn thương tiến cứu cho khuỷu tay thấp, khay bồi bàn hay căn thời điểm tay tung bóng ở tay vợt phong trào. Các liên kết tải trọng tồn tại; kết quả chấn thương thì không (kết quả không khác biệt trong 12 tháng của Touzard là gần nhất).</li>
+    <li>Các thử nghiệm ngẫu nhiên hoặc có đối chứng về các gợi ý cụ thể “giữ tay tung bóng cho đến khi chân nạp lực xong”, “khuỷu tay thẳng hàng với mặt phẳng vai” hay “sấp cẳng tay” — về tốc độ hay chấn thương, ở bất kỳ quần thể nào.</li>
+    <li>Một chiều cao tung bóng tối ưu (cm trên tầm với) hay góc gập gối tối ưu cho tay vợt phong trào. Các khoảng đỉnh cao tồn tại; mức tối ưu cho tay vợt 3.0–5.0 thì không.</li>
+    <li>Định lượng thăng bằng cho pinpoint so với platform ở tay vợt phong trào.</li>
+    <li>Tỷ lệ xoáy giao bóng hai từ theo dõi gốc ở quy mô tour (xoáy nảy 3,400 rpm của Sakurai là dữ liệu phòng thí nghiệm nỗ lực tối đa, không phải trung bình giao bóng hai trong trận).</li>
+  </ul>
+</section>
+
+<!-- ============ 12. SOURCES ============ -->
+<section aria-labelledby="src-h">
+  <h2 id="src-h">Nguồn</h2>
+  <p class="small">Mọi nguồn được đọc trực tiếp vào ngày 28 tháng mười một năm 2026. “Đã xác minh trực tiếp” = đã đọc toàn văn hoặc tóm tắt; “chỉ mục” = chỉ tóm tắt kết quả tìm kiếm; “thứ cấp” = bản tổng hợp, không phải bản phát hành gốc.</p>
+  <ol class="sources">
+    <li>Kovacs M, Ellenbecker T. An 8-Stage Model for Evaluating the Tennis Serve. <em>Sports Health</em> 2011. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3445225/">pmc.ncbi.nlm.nih.gov/articles/PMC3445225</a> <span class="tag">đã xác minh trực tiếp</span></li>
+    <li>Elliott B. Biomechanics and tennis. <em>Br J Sports Med</em> 2006;40:392–396. <a href="https://web.as.uky.edu/biology/faculty/cooper/Physics%20in%20sports-movement%20and%20health/Biomechanics%20and%20tennis.pdf">web.as.uky.edu (PDF)</a> <span class="tag">đã xác minh trực tiếp</span></li>
+    <li>Fleisig G et al. Kinematics used by world class tennis players to produce high-velocity serves. <em>Sports Biomech</em> 2003. <a href="https://pubmed.ncbi.nlm.nih.gov/14658245/">pubmed.ncbi.nlm.nih.gov/14658245</a> <span class="tag">đã xác minh trực tiếp</span></li>
+    <li>Martin C. Tennis Serve Biomechanics in Relation to Ball Velocity and Upper Limb Joint Injuries. <em>J Med Sci Tennis</em> 2014. <a href="https://www.caromartin-tennis.com/wp-content/uploads/2023/04/Blessures04-martin.pdf">caromartin-tennis.com (PDF)</a> <span class="tag">đã xác minh trực tiếp</span></li>
+    <li>Gordon BJ, Dapena J. Contributions of joint rotations to racquet speed in the tennis serve. <em>J Sports Sci</em> 2006. <a href="https://pubmed.ncbi.nlm.nih.gov/16368612/">pubmed.ncbi.nlm.nih.gov/16368612</a> <span class="tag">đã xác minh trực tiếp</span></li>
+    <li>Jacquier-Bret J, Gorce P. Kinematics of the Tennis Serve Using an Optoelectronic Motion Capture System. <em>Sensors</em> 2024. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11175047/">pmc.ncbi.nlm.nih.gov/articles/PMC11175047</a> <span class="tag">đã xác minh trực tiếp</span></li>
+    <li>Gorce P, Jacquier-Bret J. Are there kinematic and kinetic parameters correlated with racket velocity during the tennis serve? <em>Front Sports Act Living</em> 2024. <a href="https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2024.1451174/full">frontiersin.org</a> <span class="tag">đã xác minh trực tiếp</span></li>
+    <li>Touzard P et al. Biomechanical analysis of the “waiter’s serve” on upper limb loads in young elite tennis players. 2019. <a href="https://www.caromartin-tennis.com/wp-content/uploads/2023/05/Touzard-et-al.-2019-Waiters-serve-not-for-review.pdf">caromartin-tennis.com (PDF)</a> <span class="tag">đã xác minh trực tiếp</span></li>
+    <li>Elliott B et al. Technique effects on upper limb loading in the tennis serve. <em>J Sci Med Sport</em> 2003. <a href="https://www.academia.edu/80369022/Technique_effects_on_upper_limb_loading_in_the_tennis_serve">academia.edu</a> <span class="tag">đã xác minh trực tiếp</span></li>
+    <li>Whiteside D, Giblin G, Reid M. Redefining spatial consistency in the ball toss of the professional female tennis serve. ISBS. <a href="https://ojs.ub.uni-konstanz.de/cpa/article/download/6097/5577/0">ojs.ub.uni-konstanz.de (PDF)</a> <span class="tag">đã xác minh trực tiếp</span></li>
+    <li>Sakurai S et al. Direction of spin axis and spin rate of the ball in tennis service. ISB 2007. <a href="https://isbweb.org/images/conf/2007/ISB/0790.pdf">isbweb.org (PDF)</a> <span class="tag">đã xác minh trực tiếp</span></li>
+    <li>Girard O, Micallef JP, Millet GP. Lower-limb activity during the power serve in tennis: effects of performance level. <em>Med Sci Sports Exerc</em> 2005. <a href="https://pubmed.ncbi.nlm.nih.gov/15947729/">pubmed.ncbi.nlm.nih.gov/15947729</a> <span class="tag">đã xác minh trực tiếp</span></li>
+    <li>Reid M, Elliott B, Alderson J. Lower-Limb Coordination and Shoulder Joint Mechanics in the Tennis Serve. <em>Med Sci Sports Exerc</em> 2008. <a href="https://www.researchgate.net/profile/Bruce-Elliott-2/publication/5648176_Lower-Limb_Coordination_and_Shoulder_Joint_Mechanics_in_the_Tennis_Serve/links/59e1d134aca2724cbfdfdc2c/Lower-Limb-Coordination-and-Shoulder-Joint-Mechanics-in-the-Tennis-Serve.pdf">researchgate.net (PDF)</a> <span class="tag">đã xác minh trực tiếp</span></li>
+    <li>Martin C et al. Upper limb joint kinetic analysis during tennis serve: Assessment of competitive level on efficiency and injury risks. <em>Scand J Med Sci Sports</em> 2013. <a href="https://www.caromartin-tennis.com/wp-content/uploads/2023/04/Blessures03-Martin-et-al.-SJMSS-2013.pdf">caromartin-tennis.com (PDF)</a> <span class="tag">đã xác minh trực tiếp</span></li>
+    <li>Kibler WB. The kinetic chain in tennis: Do you push or pull? <em>Aspetar Sports Med J</em>. <a href="https://journal.aspetar.com/en/journals/volume-1-issue-1/the-kinetic-chain-in-tennis-do-you-push-or-pull">journal.aspetar.com</a> <span class="tag">đã xác minh trực tiếp</span></li>
+    <li>Wong FK et al. Effects of Body Mass Index and Full Body Kinematics on Tennis Serve Speed. <em>J Hum Kinet</em> 2014. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4096092/">pmc.ncbi.nlm.nih.gov/articles/PMC4096092</a> <span class="tag">đã xác minh trực tiếp</span></li>
+    <li>Lambrich J, Muehlbauer T. Biomechanical analyses of different serve and groundstroke techniques in tennis: A systematic scoping review. <em>PLOS ONE</em> 2023. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10434869/">pmc.ncbi.nlm.nih.gov/articles/PMC10434869</a> <span class="tag">đã xác minh trực tiếp</span></li>
+    <li>Tubez F et al. Evolution of the trophy position along the tennis serve player’s development. <em>Sports Biomech</em> 2021. <a href="https://openurl.ebsco.com/contentitem/doi%3A10.1080%2F14763141.2018.1560493?sid=ebsco%3Aocu_results%3Asitemap&amp;id=ebsco%3Adoi%3A10.1080%2F14763141.2018.1560493&amp;bquery=DE%20%22THROWING%20%28Sports%29%22&amp;page=1&amp;link_origin=none&amp;searchDescription=">openurl.ebsco.com</a> <span class="tag">chỉ mục (tóm tắt)</span></li>
+    <li>TennisCompanion. Fastest Tennis Serves Ever Recorded (Sackmann 2024 averages compilation). <a href="https://tenniscompanion.org/fastest-tennis-serves/">tenniscompanion.org/fastest-tennis-serves</a> <span class="tag">đã xác minh trực tiếp · thứ cấp</span></li>
+    <li>Jacquier-Bret et al. Kinematics characteristics of key point of interest during tennis serve: systematic review and meta-analysis. <em>Front Sports Act Living</em> 2024. <a href="https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2024.1432030/abstract">frontiersin.org</a> <span class="tag">chỉ mục (tóm tắt)</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>Trang thay thế nghiên cứu chuyên sâu, được xây dựng ngày 28 tháng mười một năm 2026 từ các nguồn bình duyệt được đọc trực tiếp hôm đó. Các con số mang theo quần thể mà chúng được đo trên đó; tải trọng phòng thí nghiệm là ước tính động lực học ngược; các gợi ý huấn luyện được ghi là gợi ý, không phải can thiệp đã kiểm chứng. Phim: reel Tennis TV (Zverev so với Shelton, Nitto ATP Finals, Torino) — chỉ là điểm neo hình ảnh.</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function select(tab){
+    tabs.forEach(function(t){
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      var panel = document.getElementById(t.getAttribute('aria-controls'));
+      if(panel){ panel.hidden = !on; }
+    });
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ select(t); });
+    t.addEventListener('keydown', function(e){
+      var j = null;
+      if(e.key === 'ArrowRight'){ j = (i + 1) % tabs.length; }
+      if(e.key === 'ArrowLeft'){ j = (i - 1 + tabs.length) % tabs.length; }
+      if(j !== null){ e.preventDefault(); select(tabs[j]); tabs[j].focus(); }
+    });
+  });
+})();
+</script>
+<nav class="post-nav">
+  <a href="index-vi.html">← Mục lục nghiên cứu</a>
+  <a href="index-vi.html">Tất cả nghiên cứu</a>
+  <a href="forehand-force-engines-vi.html">Động cơ lực cú thuận tay →</a>
+</nav>
+<footer class="tu-footer">
+  <p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
+  <p class="meta">Tennis Unified Library · Tennis Future Lab · Mục lục nghiên cứu</p>
+</footer>
+</body>
+</html>
