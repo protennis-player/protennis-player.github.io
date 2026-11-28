@@ -1,90 +1,379 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Wave Generation &amp; Neurological Control: Yin-Yang Mechanics in Tennis — Tennis Unified Library</title>
-  <meta name="description" content="Integrating Yin-Yang wave mechanics (compression and release), Dantian, Mingmen, and Center of Gravity with modern kinetic-chain biomechanics.">
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="canonical" href="https://protennis-player.github.io/research/wave-generation-control.html">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Wave Generation &amp; Neurological Control: Yin-Yang Mechanics in Tennis — Tennis Unified Library">
-  <meta property="og:description" content="Integrating Yin-Yang wave mechanics (compression and release), Dantian, Mingmen, and Center of Gravity with modern kinetic-chain biomechanics.">
-  <meta property="og:url" content="https://protennis-player.github.io/research/wave-generation-control.html">
-  <meta property="og:site_name" content="Tennis Unified Library">
-  <meta property="og:image" content="https://protennis-player.github.io/media/manus/wave-generation-control/fig-01.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Wave Generation &amp; Neurological Control: Yin-Yang Mechanics in Tennis — Tennis Unified Library">
-  <meta name="twitter:description" content="Integrating Yin-Yang wave mechanics (compression and release), Dantian, Mingmen, and Center of Gravity with modern kinetic-chain biomechanics.">
-  <meta name="twitter:image" content="https://protennis-player.github.io/media/manus/wave-generation-control/fig-01.png">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="canonical" href="https://protennis-player.github.io/research/wave-generation-control.html">
+<style>
+.breadcrumb,.breadcrumb a,.tu-footer,.tu-footer p,.tu-footer a{color:#54656f}
+h1{color:#14201a}
+@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a,.tu-footer,.tu-footer p,.tu-footer a{color:#a7b7c2}h1{color:#edf4f7}}
+</style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Wave Generation &amp; Neurological Control — Deep Research</title>
+<style>
+  :root{
+    --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece4; --ink:#1c1a15; --ink2:#4c473c;
+    --line:#d9d3c4; --accent:#1d5c3f; --accent-ink:#ffffff; --accent-soft:#e2efe7;
+    --warn:#8a4b12; --warn-bg:#fbeedd; --bad:#93331f; --bad-bg:#f9e6e1;
+    --good:#1d5c3f; --good-bg:#e2efe7; --mid:#6b5410; --mid-bg:#f5ecc9;
+    --code:#efece4;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#141511; --surface:#1e1f1a; --surface2:#26271f; --ink:#ece9df; --ink2:#b8b3a4;
+      --line:#3a3b31; --accent:#7cc79b; --accent-ink:#10231a; --accent-soft:#22392c;
+      --warn:#e0a35c; --warn-bg:#3a2a14; --bad:#e08a76; --bad-bg:#3a2019;
+      --good:#7cc79b; --good-bg:#22392c; --mid:#d9bc6a; --mid-bg:#38300f;
+      --code:#26271f;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 72px}
+  h1,h2,h3{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;line-height:1.2;color:var(--ink)}
+  h1{font-size:clamp(30px,6vw,44px);margin:0 0 14px;font-weight:700;letter-spacing:-.01em}
+  h2{font-size:clamp(23px,4.5vw,29px);margin:52px 0 8px;padding-top:28px;border-top:2px solid var(--line)}
+  h3{font-size:19px;margin:26px 0 6px}
+  p{margin:10px 0}
+  a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+  .lede{font-size:19px;color:var(--ink2);margin:0 0 18px}
+  .kicker{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:34px 0 10px}
+  .meta{font-size:14px;color:var(--ink2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin:18px 0 6px}
+  .verdict{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.04em;padding:3px 10px;border-radius:999px;vertical-align:middle}
+  .v-refute{background:var(--bad-bg);color:var(--bad)}
+  .v-part{background:var(--mid-bg);color:var(--mid)}
+  .v-ok{background:var(--good-bg);color:var(--good)}
+  .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.05em;padding:2px 8px;border-radius:4px;background:var(--accent-soft);color:var(--accent);text-transform:uppercase}
+  .tag.inf{background:var(--mid-bg);color:var(--mid)}
+  .tag.gen{background:var(--surface2);color:var(--ink2)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:16px 0}
+  .card h3{margin-top:0}
+  blockquote{margin:14px 0;padding:12px 16px;background:var(--surface2);border-radius:8px;font-style:italic;color:var(--ink)}
+  blockquote p{margin:0}
+  .videos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+  @media (max-width:640px){.videos{grid-template-columns:1fr}}
+  figure{margin:0}
+  video{width:100%;border-radius:10px;background:#000;display:block;aspect-ratio:9/16;max-height:560px;object-fit:contain}
+  figcaption{font-size:13.5px;color:var(--ink2);margin-top:8px;line-height:1.5}
+  .sheet{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+  .limits{background:var(--warn-bg);border-radius:10px;padding:16px 20px;margin:16px 0;font-size:15.5px}
+  .limits strong{color:var(--warn)}
+  ul.tight li{margin:6px 0}
+  .takeaways{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:18px 22px;margin:16px 0}
+  .takeaways li{margin:9px 0}
+  .claim{border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0;background:var(--surface)}
+  .claim .q{font-style:italic;color:var(--ink2);margin:8px 0}
+  .dtable{width:100%;border-collapse:collapse;margin:14px 0;font-size:15.5px;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .dtable th,.dtable td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  .dtable th{background:var(--surface2);font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2)}
+  .dtable tr:last-child td{border-bottom:none}
+  .dtable td.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+  @media (max-width:640px){
+    .dtable,.dtable tbody,.dtable tr,.dtable td{display:block;width:100%}
+    .dtable thead{display:none}
+    .dtable tr{border-bottom:2px solid var(--line);padding:8px 0}
+    .dtable td{border-bottom:none;padding:4px 14px}
+    .dtable td.num{white-space:normal}
+    .dtable td:first-child{font-weight:700}
+  }
+  .bars{margin:16px 0}
+  .bar-row{display:grid;grid-template-columns:110px 1fr 92px;gap:10px;align-items:center;margin:8px 0;font-size:14.5px}
+  .bar-track{background:var(--surface2);border-radius:6px;height:22px;overflow:hidden}
+  .bar-fill{background:var(--accent);height:100%;border-radius:6px}
+  .bar-val{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+  @media (max-width:520px){.bar-row{grid-template-columns:84px 1fr 78px;font-size:13px}}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+  .tabs button{min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+  .tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-top:12px}
+  .panel h3{margin-top:0}
+  .donot li{margin:8px 0}
+  .sources{font-size:14.5px}
+  .sources li{margin:9px 0;word-break:break-word}
+  .small{font-size:14px;color:var(--ink2)}
+  .fence{border:2px dashed var(--warn);border-radius:10px;padding:18px 20px;margin:16px 0;background:var(--surface)}
+  .fence h3{margin-top:0;color:var(--warn)}
+  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--ink2)}
+  button,[role="button"]{min-height:44px}
+</style>
 </head>
 <body>
-  <header class="site-top"><a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a><nav class="site-nav" aria-label="Sections"><a href="https://protennis-player.github.io/index.html">Home</a><a class="active" href="../index.html#tennis-research">Tennis Research</a><a href="../index.html#stroke-guides">Stroke Guides</a><a href="../blog/index.html">Blog (107)</a><a href="https://rss.com/podcasts/the-power-of-now/" target="_blank" rel="noopener">Podcast</a><a href="https://tenniskb.github.io/" target="_blank" rel="noopener">Tennis Unified Library</a><a href="https://tenniskb.github.io/books/" target="_blank" rel="noopener">Books</a></nav></header>
+<header class="site-top">
+<a class="site-brand" href="https://tenniskb.github.io/"><img src="../assets/tfl_logo.png" alt="Tennis Unified Library logo"><span>Tennis Unified</span></a>
+<nav class="site-nav" aria-label="Primary">
+<a href="../index.html">Tennis Research</a>
+<a href="index.html" class="active">Research Index</a>
+<a href="../index.html#stroke-guides">Stroke Guides</a>
+<a href="taichi-volley.html">Taichi Volley</a>
+</nav>
+<div class="site-right">Tennis Unified Library</div>
+</header>
+<nav class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Wave Generation &amp; Neurological Control</nav>
+<div class="wrap">
 
-  <main class="wrap">
-    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Wave Generation &amp; Neurological Control: Yin-Yang Mechanics in Tennis</div>
+<p class="kicker">Deep Research · Tennis Biomechanics</p>
+<h1>Wave Generation &amp; Neurological Control</h1>
+<p class="lede">What the load-and-release cycle actually is in measured tennis biomechanics — elastic pre-stretch, proximal-to-distal sequencing, and grip timing — and what it is not: a Yin/Yang wave system, a Dantian/Mingmen power source, or a poised “Standing Wave” pause. Every number on this page comes from the sources listed at the end — peer-reviewed studies and reviews, plus Faneker’s MSc thesis where labelled as such — with its study population labelled.</p>
+<div class="meta">Replaces the earlier synthesis page on this topic. Research read live 28 November 2026. Audience: club players (3.0–5.0 NTRP), juniors, and coaches. Companion pages: <a href="https://protennis-player.github.io/research/alcaraz-forehand-research.html">Alcaraz Forehand Research</a> · <a href="https://protennis-player.github.io/research/modern-2026-kinetic-chain.html">Modern Kinetic Chain</a> (same reel source).</div>
 
-    <header class="post-head">
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow">Research Synthesis · Internal Arts &amp; Biomechanics</div>
-          <h1>Wave Generation &amp; Neurological Control: Yin-Yang Mechanics in Tennis</h1>
-          <p class="muted">Psychology &amp; Internal Arts · Synthesized from Manus Research Corpus</p>
-        </div>
-        <img class="site-logo" src="../assets/tfl_logo.png" alt="TFL Tennis Future Lab logo">
-      </div>
-    </header>
+<h2 style="border-top:none;padding-top:0;margin-top:36px">Watch first: the coil–load–release, in one forehand</h2>
+<p>The clearest visual anchor for loading and release is the same Tennis TV reel used on the Alcaraz forehand page: Carlos Alcaraz’s forehand at the Nitto ATP Finals — unit turn, shoulder–hip separation, continuous swing with no stop at the top, and a firm finish. Watch it at full speed, then at half speed, and look for three things only: the turn, the lack of a pause, and the timing of the arm relative to the trunk.</p>
+<div class="videos">
+  <figure>
+    <video controls playsinline preload="metadata" src="../media/wave-generation-control-research/forehand_reel.mp4"></video>
+    <figcaption><strong>Full speed (11.4 s).</strong> Tennis TV reel via Facebook, Alcaraz forehand, Nitto ATP Finals. <a href="https://www.facebook.com/reel/1143704481917163">Original reel</a>.</figcaption>
+  </figure>
+  <figure>
+    <video controls playsinline preload="metadata" src="../media/wave-generation-control-research/forehand_slowmotion_0.5x.mp4"></video>
+    <figcaption><strong>0.5× slow motion.</strong> Note the continuous transition from backswing to forward swing — there is no held “poised” position, consistent with the pause-penalty evidence below.</figcaption>
+  </figure>
+</div>
+<figure>
+  <img class="sheet" src="../media/wave-generation-control-research/contact_sheet.jpg" alt="Contact sheet of frames from the Alcaraz forehand reel, showing preparation, coil, contact, and follow-through positions" />
+  <figcaption class="small" style="margin-top:8px">Contact sheet from the same reel: preparation → coil → contact → follow-through.</figcaption>
+</figure>
+<div class="limits">
+  <strong>Frame-reading limits — read before the claims.</strong> This is an edited highlight at broadcast frame rate. Elastic energy storage, muscle activation (EMG), and neural timing <em>cannot</em> be measured from these frames. The reel is a visual anchor only; every mechanism claim on this page comes from the laboratory research cited below, not from the video.
+</div>
 
-    <div class="pdf-bar">
-      <div class="pdf-bar__info"><strong>Full Research Paper (PDF):</strong> Download the complete source report (6.71 MB)</div>
-      <a class="pdf-btn" href="../pdfs/wave-generation-control.pdf" download>Download PDF ↓</a>
-    </div>
+<h2>Executive takeaways</h2>
+<ol class="takeaways">
+  <li><strong>The load-and-release cycle is real; the Yin/Yang wave division is not a measured entity.</strong> Tennis biomechanics describes eccentric pre-stretch, pre-tension, and a short coupling time before concentric acceleration (Elliott 2006). No peer-reviewed tennis source found divides strokes into a Yin Wave and a Yang Wave, measures a “Standing Wave,” or uses Dantian/Mingmen as variables.</li>
+  <li><strong>Elastic energy in tennis is inferred from kinematics, never directly quantified.</strong> Reviews state that separation angles and racquet-drop positions “place muscles on stretch.” No study found reports joules stored, tendon recoil velocity, or a percentage of racquet speed from elastic recoil for the serve or forehand.</li>
+  <li><strong>Proximal-to-distal sequencing is a tendency, not a fixed wave.</strong> Legs and trunk contribute roughly half the force/energy in the serve, and peak angular velocities generally increase toward the hand — but long-axis rotations break the order, and one elite dataset found the trunk peaking <em>before</em> the pelvis by ~36 ms (Faneker 2020).</li>
+  <li><strong>There is no measured “poised pause” — delay is penalised.</strong> About 55% of stored energy was lost after a ~1 s pause in a bench-press model, and upper-arm internal rotation was ~20% slower after a 1.5 s pause (Elliott 2006). Elite strokes are continuous.</li>
+  <li><strong>“Relaxed upper extremities” is only partly measured.</strong> Grip force is low through much of the swing and rises in the 50 ms before impact; skilled topspin can be produced without extra shoulder EMG (Rogowski 2011). But forearm muscles reach very high activation near impact, and no validated “relaxed arm” co-contraction target exists. “Power without muscular tension” is false as physiology: force requires muscle activation.</li>
+  <li><strong>Tai Chi evidence is about balance in older adults, not tennis power.</strong> A 24-RCT meta-analysis (age ≥60) found fall-risk RR 0.76. Push-hands biomechanics shows weight shift and low upper-body EMG with <em>high</em> leg EMG — redistribution of effort, not its absence. No tennis-transfer RCT was found.</li>
+  <li><strong>For club players:</strong> coil, ground pressure, and continuous-timing cues are defensible. Yin/Yang language is defensible only when explicitly labelled “metaphor, not measurement.”</li>
+</ol>
 
-    <article class="research-article">
-      <p class="lead">Wave Generation (Tạo Sóng) bridges internal martial-arts mechanics with modern biomechanics, dividing every stroke into a Yin Wave (energy absorption and compression) and a Yang Wave (elastic amplification and release).</p>
+<h2>Audit: the five claims this page replaces</h2>
+<p>The previous version of this page presented a synthesis of internal martial-arts mechanics and biomechanics as if the two were one measured system. Each claim was checked against the literature. Verdicts:</p>
 
-      <h2>1. Yin Wave, Yang Wave &amp; Standing Wave</h2>
-      <div class="phase-grid">
-        <div class="phase-card"><h3>The Yin Wave (Compression)</h3><p>Loading into the ground and coiling the torso stores potential elastic energy while keeping the upper extremities relaxed.</p></div>
-        <div class="phase-card"><h3>The Yang Wave (Release) &amp; Standing Wave</h3><p>Sequential expansion from the core releases energy distally, while the Standing Wave (Đứng Sóng) marks the poised transition between load and release.</p></div>
-      </div>
-      <h2>2. Dantian, Mingmen &amp; Center of Gravity</h2>
-      <div class="phase-grid">
-        <div class="phase-card"><h3>Triple Compression Model</h3><p>Synchronizing the Lower Dantian (movement hub), Mingmen (lumbar elastic gate), and Center of Gravity produces internal power without muscular tension.</p></div>
-      </div>
+<div class="claim">
+  <span class="verdict v-refute">Refuted as measurement — metaphor only</span>
+  <p class="q">“Wave Generation bridges internal martial-arts mechanics with modern biomechanics, dividing every stroke into a Yin Wave (energy absorption and compression) and a Yang Wave (elastic amplification and release).”</p>
+  <p>No peer-reviewed tennis biomechanics source found uses Yin Wave / Yang Wave, energy-absorption/compression phases, or “elastic amplification” as defined stroke phases. The measured vocabulary is eccentric/concentric, pre-stretch/pre-tension, cocking/acceleration, and proximal-to-distal sequencing (Elliott 2006; Reid 2013; Ellenbecker &amp; Aoki 2020). “Bridges” implies a validated mapping that does not exist in the literature searched.</p>
+</div>
 
-      <h2>Extracted Biomechanical Figures</h2>
-      <div class="figure-grid">
-        <figure class="figure-card"><img src="../media/manus/wave-generation-control/fig-01.png" alt="Wave Generation &amp; Neurological Control: Yin-Yang Mechanics in Tennis diagram 1" loading="lazy"><figcaption>Figure 1: Extracted biomechanical analysis visual from the Wave Generation &amp; Neurological Control: Yin-Yang Mechanics in Tennis study.</figcaption></figure>
-        <figure class="figure-card"><img src="../media/manus/wave-generation-control/fig-02.png" alt="Wave Generation &amp; Neurological Control: Yin-Yang Mechanics in Tennis diagram 2" loading="lazy"><figcaption>Figure 2: Extracted biomechanical analysis visual from the Wave Generation &amp; Neurological Control: Yin-Yang Mechanics in Tennis study.</figcaption></figure>
-        <figure class="figure-card"><img src="../media/manus/wave-generation-control/fig-03.png" alt="Wave Generation &amp; Neurological Control: Yin-Yang Mechanics in Tennis diagram 3" loading="lazy"><figcaption>Figure 3: Extracted biomechanical analysis visual from the Wave Generation &amp; Neurological Control: Yin-Yang Mechanics in Tennis study.</figcaption></figure>
-      </div>
+<div class="claim">
+  <span class="verdict v-part">Partly correct — corrected</span>
+  <p class="q">“Loading into the ground and coiling the torso stores potential elastic energy while keeping the upper extremities relaxed.”</p>
+  <p>Loading, coiling, and stretch are supported: leg drive, knee flexion, and shoulder–hip separation place muscles on stretch (Elliott 2006; Reid 2013). But “stores potential elastic energy” is <em>inferred, not quantified</em> in tennis — no study found measures the stored amount. And “keeping the upper extremities relaxed” overstates the EMG evidence: grip force rises 50 ms before impact and forearm EMG is high near impact, so “relaxed” can only mean <em>relatively lower activation early, firming late</em> — not relaxed throughout.</p>
+</div>
 
-      <div class="research-callout">
-        <strong>Coaching &amp; Practice Takeaway:</strong> Treat loading as an inward Yin compression rather than a rigid backswing—power emerges naturally when the core expands into the Yang release.
-      </div>
-    </article>
+<div class="claim">
+  <span class="verdict v-refute">First clause oversimplified · “Standing Wave” refuted</span>
+  <p class="q">“Sequential expansion from the core releases energy distally, while the Standing Wave marks the poised transition between load and release.”</p>
+  <p>Proximal-to-distal sequencing is a real tendency (see measured data below), but it is not a simple core-expansion wave and it is not strictly ordered. No “Standing Wave” phase exists in tennis biomechanics: the measured transition is a brief coupling interval, and delay is penalised — a coached pause at the trophy position or the top of the backswing contradicts the timing evidence.</p>
+</div>
 
-    <aside class="related-links" aria-label="Related research">
-      <strong>Related studies</strong>
-      <a href="taichi-volley.html">Taichi Principles in the Volley →</a>
-      <a href="modern-2026-kinetic-chain.html">Modern 2026 Kinetic Chain →</a>
-    </aside>
+<div class="claim">
+  <span class="verdict v-refute">Refuted</span>
+  <p class="q">“Synchronizing the Lower Dantian (movement hub), Mingmen (lumbar elastic gate), and Center of Gravity produces internal power without muscular tension.”</p>
+  <p>Dantian and Mingmen do not appear as variables in the tennis biomechanics literature searched. Centre of mass/gravity <em>is</em> measured (COM/COP studies), but no study synchronises it with Dantian/Mingmen. “Without muscular tension” contradicts basic physiology and EMG data — including forearm activity cited at ~100% of maximum voluntary contraction in the forehand. Tai Chi push-hands defence shows low <em>upper-body</em> EMG but very high leg EMG (Chen 2010): redistribution, not absence of tension.</p>
+</div>
 
-    <nav class="post-nav" aria-label="Research navigation">
-      <a href="contact-point-architecture.html">← Contact Point Architecture: A Neurological…</a>
-      <a href="index.html">All Research</a>
-      <a href="feedforward-feedback-control.html">Feedforward &amp; Feedback Control Systems in … →</a>
-    </nav>
+<div class="claim">
+  <span class="verdict v-refute">Refuted as instruction — replaced below</span>
+  <p class="q">Takeaway: “Treat loading as an inward Yin compression rather than a rigid backswing — power emerges naturally when the core expands into the Yang release.”</p>
+  <p>“Inward Yin compression” and “core expands” have no operational definition a player can verify on video. “Power emerges naturally” hides the measured requirements: leg drive, trunk rotation velocity, shoulder internal-rotation velocity, and a short coupling time. A non-rigid, continuous backswing <em>is</em> good advice — but for timing and pre-stretch reasons, not Yin/Yang reasons. Evidence-labelled replacement cues are in the club-player section.</p>
+</div>
 
-    <footer class="tu-footer">
-      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
-      <div class="tu-footer__meta">Tennis Unified Library · Tennis Future Lab · <a href="index.html">Research Index</a></div>
-    </footer>
-  </main>
+<p class="small">Companion findings carried into this audit were each re-verified: stretch-shortening-cycle pre-stretch in the forehand is inferred from kinematics, never directly quantified — <strong>confirmed</strong>; grip firms ~50 ms before impact — <strong>confirmed</strong> (Reid 2013, citing Knudson &amp; White 1989); skilled topspin uses radial deviation without extra shoulder EMG — <strong>confirmed</strong> (Rogowski 2011); Dantian/Mingmen absent from tennis biomechanics literature — <strong>confirmed within the searches performed</strong>; no quantified “relaxed arm” co-contraction target — <strong>confirmed</strong>; Tai Chi evidence limited to general balance/proprioception gains in older adults, no tennis-transfer RCT — <strong>confirmed</strong>.</p>
+
+<h2>What is actually measured: load and sequence</h2>
+<p>Strip the metaphor away and three measurable things remain: <strong>positions that imply stretch</strong>, <strong>the order and speed of segment peaks</strong>, and <strong>a short, unforgiving transition</strong> between the two.</p>
+
+<div class="tabs" role="tablist" aria-label="Stroke phases">
+  <button role="tab" id="tab-load" aria-selected="true" aria-controls="panel-load">1 · Load</button>
+  <button role="tab" id="tab-trans" aria-selected="false" aria-controls="panel-trans">2 · Transition</button>
+  <button role="tab" id="tab-rel" aria-selected="false" aria-controls="panel-rel">3 · Release</button>
+</div>
+<div class="panel" role="tabpanel" id="panel-load" aria-labelledby="tab-load">
+  <h3>Load — pre-stretch positions, measured in degrees</h3>
+  <p><span class="tag">Measured</span> Forehand backswing endpoint: hips rotated ~90° and shoulders ~110° from the baseline, giving a shoulder–pelvis separation of <strong>20–30°</strong> (Reid 2013, citing Takahashi 1996). Backhand separation: ~30° one-handed, ~20° two-handed (Elliott 2006). Serve trophy-position literature ranges: shoulder–pelvis separation 17±11° to 34±7°, counter upper-torso rotation 50.9±16.1°, peak knee flexion 47±21° to 81±8° (MDPI 2024 review; primary study n=4 French first-series ranked juniors/young adults, 17.8±2.2 y).</p>
+  <p><span class="tag inf">Inferred</span> These positions “place muscles on stretch” and trunk rotation “assists in pre-stretching” the shoulder internal rotators — the reviews’ own wording. The stretch is measured as joint angles; the elastic energy it supposedly stores is not (see below).</p>
+</div>
+<div class="panel" role="tabpanel" id="panel-trans" aria-labelledby="tab-trans" hidden>
+  <h3>Transition — brief, and costly to extend</h3>
+  <p><span class="tag">Measured</span> In the stretch-shortening cycle, the interval between stretch and shortening (amortisation/coupling) must be brief. Elliott 2006, citing a bench-press model: <strong>~55% of stored energy lost after a ~1 s pause</strong>; upper-arm internal rotation <strong>~20% slower</strong> with a 1.5 s pause versus no pause. The coaching conclusion drawn for tennis: allow only a short pause between backswing and forward swing, or at maximum knee flexion.</p>
+  <p><span class="tag gen">General, not tennis</span> General plyometric literature classifies fast stretch-shortening cycles as under 250 ms ground contact and slow ones as over 250 ms. Those thresholds come from jumping, not strokes — do not quote them as tennis numbers.</p>
+  <p>There is no “Standing Wave” hold in Kovacs’ serve phase model (preparation: start / release / loading / cocking; then acceleration; then follow-through) or anywhere else in the sources. The transition is something you pass through, not somewhere you pose.</p>
+</div>
+<div class="panel" role="tabpanel" id="panel-rel" aria-labelledby="tab-rel" hidden>
+  <h3>Release — peaks generally grow toward the hand</h3>
+  <p><span class="tag">Measured</span> Elite serve, IMU study (Faneker 2020, MSc thesis — not journal peer-reviewed; n=8 professionals, 347 serves): mean peak angular velocities pelvis <strong>632.3±92.4 °/s</strong>, trunk <strong>919.4±169.2 °/s</strong>, upper arm <strong>3013.0±834.0 °/s</strong>; mean first-serve ball velocity 174.3±15.8 km/h. Serve literature values: shoulder internal rotation ~1907–2368 °/s by serve type; elbow extension ~1510–1564 °/s (via MDPI 2024).</p>
+  <p><span class="tag inf">Inferred</span> Peak order alone does not prove energy flows from segment to segment — modern reviews caution that sequencing is demonstrated via speeds, velocities, and moments, not direct energy-transfer measurement.</p>
+</div>
+
+<h3>How much do the legs and trunk contribute?</h3>
+<p>Model-based accounting from the kinetic-chain reviews — treat these as estimates with definitions attached, not direct measurements from one cohort:</p>
+<table class="dtable">
+  <thead><tr><th>Figure</th><th>Value</th><th>Source &amp; definition</th></tr></thead>
+  <tbody>
+    <tr><td>Legs + trunk share of kinetic energy, serve</td><td class="num">~51%</td><td>Kibler accounting via reviews (shoulder 13%, elbow 21%, wrist 15%)</td></tr>
+    <tr><td>Legs + trunk share of force, serve</td><td class="num">54%</td><td>Ellenbecker &amp; Aoki 2020 (elbow/wrist 25%)</td></tr>
+    <tr><td>Cost of losing hip/trunk energy</td><td class="num">+34%</td><td>A 20% drop in hip/trunk energy requires a 34% increase in shoulder rotational velocity for the same hand force (Kibler, via Ellenbecker 2020)</td></tr>
+    <tr><td>Leg drive and joint load</td><td class="num">7.6° vs 14.7°</td><td>Sydney Olympics comparison: minimal leg drive (7.6° knee flexion) vs optimal (14.7°) came with larger shoulder/elbow loads</td></tr>
+  </tbody>
+</table>
+<p class="small">Disagreement on record: a 2025 lower-limb synergy paper’s background cites “70–75% of stroke energy from lower limbs.” Different definitions (energy vs force vs racquet velocity) and secondary citations explain the spread — the figures are not interchangeable and are not averaged here.</p>
+
+<h3>Contributions to racquet speed at impact — kinematics, not elastic energy</h3>
+<p>Elliott 2006 (Table 2) decomposes racquet velocity at impact. These are <em>kinematic contributions at impact</em>, explicitly <strong>not</strong> elastic-recoil shares, and Elliott’s table excludes leg drive:</p>
+<table class="dtable">
+  <thead><tr><th>Segment action</th><th>Power serve</th><th>Topspin forehand</th></tr></thead>
+  <tbody>
+    <tr><td>Shoulder (forward speed / rotation)</td><td class="num">10%</td><td class="num">15%</td></tr>
+    <tr><td>Upper-arm horizontal flexion</td><td class="num">15%</td><td class="num">25%</td></tr>
+    <tr><td>Internal rotation</td><td class="num">40%</td><td class="num">40%</td></tr>
+    <tr><td>Pronation (serve) / hand palmar–radial (forehand)</td><td class="num">5%</td><td class="num">20%</td></tr>
+    <tr><td>Hand flexion</td><td class="num">30%</td><td class="num">—</td></tr>
+  </tbody>
+</table>
+<p>Reid 2013 gives a different forehand decomposition for a slow feed — internal rotation ~35%, hand ~25%, shoulder forward speed ~10% — and notes internal rotation peaks in the final milliseconds, <em>out of</em> the classical proximal-to-distal order. Two decompositions, two tasks: another reason not to treat any single percentage as a law.</p>
+
+<h3>The sequence is a tendency — the trunk can peak first</h3>
+<p>Faneker’s elite IMU data (n=8 professionals, 347 serves) is the strongest direct timing evidence found, and it complicates the textbook picture:</p>
+<div class="bars" aria-label="Peak angular velocities in the elite serve">
+  <div class="bar-row"><span>Pelvis</span><div class="bar-track"><div class="bar-fill" style="width:21%"></div></div><span class="bar-val">632 °/s</span></div>
+  <div class="bar-row"><span>Trunk</span><div class="bar-track"><div class="bar-fill" style="width:31%"></div></div><span class="bar-val">919 °/s</span></div>
+  <div class="bar-row"><span>Upper arm</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-val">3,013 °/s</span></div>
+</div>
+<table class="dtable">
+  <thead><tr><th>Peak separation</th><th>Timing</th><th>Reading</th></tr></thead>
+  <tbody>
+    <tr><td>Pelvis → trunk</td><td class="num">−36.0 ± 41.7 ms</td><td>Trunk peaked <em>before</em> pelvis on average — contrary to strict proximal-to-distal order</td></tr>
+    <tr><td>Pelvis → upper arm</td><td class="num">91.9 ± 40.6 ms</td><td>Arm peak follows pelvis by ~92 ms</td></tr>
+    <tr><td>Trunk → upper arm</td><td class="num">127.9 ± 19.1 ms</td><td>The longest, most consistent gap in the chain</td></tr>
+  </tbody>
+</table>
+<p>Trunk peak timing was associated with the velocity–accuracy index on first serves (p=0.013); upper-arm peak with ball velocity (p=0.001 first serves, p=0.013 second). Method matters — IMU resultant norms versus 3D motion capture, segment definitions, and filtering likely contribute to the disagreement with textbook order. Ellenbecker &amp; Aoki note the same exception from the other direction: shoulder internal rotation peaks <em>after</em> wrist/hand peaks, and pronation peaks just before contact. Present sequencing as a general tendency with task and method variation — not a wave that must crest in order.</p>
+
+<h3>The elastic-energy gap, stated plainly</h3>
+<div class="card">
+  <p style="margin-top:0"><strong>No tennis-specific percentage, joule value, or recoil timing for elastic energy was found in the peer-reviewed sources searched.</strong> What exists:</p>
+  <ul class="tight">
+    <li><span class="tag">Measured</span> Pre-stretch <em>positions</em> (angles above) and the <em>penalty for pausing</em> (~55% loss at ~1 s; ~20% slower internal rotation at 1.5 s — bench-press/upper-arm models cited by Elliott 2006).</li>
+    <li><span class="tag gen">General only</span> In-vivo jump work (Finni, Komi &amp; Lepola 2000) shows tendon stretch-shortening <em>can</em> occur in countermovement jumps. Countermovement-jump elastic-energy estimates (~183±69 J, one force-plate modelling study, n=30 male students) are jump-specific. Neither quantifies a forehand or serve.</li>
+    <li><span class="tag inf">Inferred</span> The honest sentence for coaching: <em>pre-stretch positions are measured; the elastic benefit is inferred from general stretch-shortening physiology plus pause-penalty experiments; its magnitude in tennis strokes is unquantified.</em></li>
+  </ul>
+  <p style="margin-bottom:0">Mechanism is also unresolved in the general literature: elastic recoil vs pre-tension vs reflex potentiation vs longer time for force development. Tennis reviews emphasise pre-tension. Any page quoting an elastic percentage for tennis is inventing it.</p>
+</div>
+
+<h2>Relaxation vs tension: what EMG actually shows</h2>
+<p>The nervous system’s real strategy is not “stay relaxed.” It is <em>low early, firm late, and no wasted effort in between</em> — and even that summary has hard edges:</p>
+<ul>
+  <li><strong>Grip firms ~50 ms before impact.</strong> Grip forces vary by hand region through the stroke and increase in the 50 ms prior to impact (Knudson &amp; White 1989, via Reid 2013). Whether players can consciously control that timing is stated as unknown. During the flat serve, handgrip force is cited at ~31–44% of maximum (elite-junior context) — firming is submaximal, not a maximal clench, but it is not “relaxed.” A firm grip may reduce trajectory deviation on off-centre hits (Choppin 2010, partial support); clamped-racquet work found little rebound-velocity effect, so “firmer is better” is not established.</li>
+  <li><strong>Skilled topspin is a geometry solution, not extra shoulder effort.</strong> Rogowski 2011 (young players): those who could raise vertical racquet velocity by &gt;150% from flat to topspin showed <em>no rise in shoulder EMG</em> and <em>reduced forearm EMG</em>; those who could not raised shoulder EMG. Radial deviation contributed more to vertical velocity than shoulder abduction. Skilled ≠ zero activation — it means no <em>extra</em> activation for the same job.</li>
+  <li><strong>High performance is not broadly higher EMG.</strong> Pedro et al. 2026 (n=18 males: 9 high-performance vs 9 intermediate, forehand drive): activation was broadly comparable; high-performance players were higher only in biceps brachii (mid-to-late swing) and triceps (late swing), with no significant differences for deltoid, pectoralis major, latissimus dorsi, or the forearm muscles measured. The same literature cites flexor carpi radialis reaching ~100% MVC and extensor carpi radialis ~80% during the forehand — the forearm works very hard near impact. The high-performance advantage was attributed to coordination and segment velocities, not more muscle.</li>
+  <li><strong>Elites co-activate <em>more</em>, proximally.</strong> A 2025 open-stance forehand synergy study (n=30: 15 elite vs 15 amateur) found more optimised, stable lower-limb synergies in elites, citing a vastus medialis–transversus abdominis co-activation index of 0.82 (elite) vs 0.51 (amateur) — a secondary citation within that paper, so treat it cautiously. The direction still matters: coordinated proximal co-activation goes <em>up</em> with skill, opposite to “relax everything.”</li>
+  <li><strong>No “relaxed arm” target exists.</strong> No co-contraction percentage, ratio, or EMG threshold for a correctly relaxed arm was found anywhere in the sources. Studies report patterns; none prescribes a number. Any cue with a relaxation percentage attached is fabricated.</li>
+</ul>
+
+<h3>Neurological control of loading — what is and isn’t tennis evidence</h3>
+<p><strong>Anticipatory postural adjustments (APAs)</strong> — feedforward trunk/leg commands issued before the prime movers to stabilise against the predicted disturbance — are well established in general neuroscience. Tennis-specific evidence is thin: Shen et al. 2025 (n=16: 8 skilled, 8 non-skilled, forehand volleys) found skilled players produced greater forward centre-of-mass displacement, velocity, and acceleration with a <em>smaller</em> forward centre-of-pressure shift from backswing to impact — interpreted as anticipatory, economical postural control. That is COM–COP coordination, not EMG onset timing: <strong>no tennis study found reports APA latencies (ms) for trunk/leg muscles during serve or forehand loading.</strong></p>
+<p><strong>Feedforward grip tuning</strong> is demonstrated in laboratory manipulation tasks — preparatory grip-force increases ~150 ms before an expected impact in a drop-catch task; pre-programmed grip peaks ~65 ms after peak load in tapping. The tennis grip rise at 50 ms pre-impact is <em>consistent with</em> feedforward tuning, but the tennis study does not separate central pre-programming from reflex contribution. Likewise, stretch-reflex potentiation is part of general stretch-shortening physiology from jump research; tennis-specific reflex (H-reflex / short-latency) quantification during stroke loading was <strong>not found</strong>. Claims that elite strokes are “fully reflex-based cascades” appear in non-peer-reviewed tennis-theory books, not in EMG or reflex measurements.</p>
+
+<h2>The metaphor, fenced</h2>
+<div class="fence">
+  <h3>Yin/Yang, Dantian, Mingmen — coaching language only</h3>
+  <p>Nothing in this box is a measurement. No peer-reviewed tennis biomechanics paper found uses Dantian, Mingmen, or Yin/Yang waves as measured variables, interventions, or models. Searches returned three kinds of source: traditional Tai Chi teaching texts; non-peer-reviewed tennis–Tai Chi crossover pages that <em>assert</em> mappings (Dantian ≈ centre-of-mass hub; Mingmen at L2–L3 as an “elastic gate/trigger”); and one attentional-focus study that used “lower dantian” purely as an attention instruction in single-leg stance (24 students) — and found <em>greater</em> sway with dantian/sole focus than with external fixation, with no muscle-activity difference. That study tests attention, not Dantian physiology, and its result argues against prescribing internal dantian focus for balance.</p>
+  <p>Mingmen’s traditional location between L2–L3 (point GV4) is consistent across traditional Chinese medicine sources, but no biomechanical study found measures a lumbar “elastic gate,” thoracolumbar-fascia recoil attributable to Mingmen, or synchronisation with centre of mass. The thoracolumbar fascia is real anatomy discussed in trunk biomechanics; equating it with Mingmen is an analogy asserted by crossover authors, not a tested identity.</p>
+  <p style="margin-bottom:0"><strong>The honest way to keep the language, if a coach wants it:</strong> one sentence, labelled — “Some coaches call loading ‘Yin’ and release ‘Yang’ as a <em>memory aid</em>. Those are not measured phases; the measured phases are backswing/cocking and forward swing/acceleration.” The same applies to “wave”: in motor control, the kinetic-link / summation-of-speed principle (Bunn 1972; Putnam 1993) describes distal segments beginning as proximal segments peak, with interaction torques doing much of the work. No model found describes strokes as standing waves or oscillatory energy waves with wavelength, frequency, or amplification ratios. “Whip” survives as a descriptive analogy; “wave physics” does not.</p>
+</div>
+
+<h3>What Tai Chi research actually shows</h3>
+<ul>
+  <li><strong>Balance and falls in older adults.</strong> Meta-analysis of 24 RCTs, age ≥60 (Frontiers in Public Health 2023): fall risk RR <strong>0.76</strong> (95% CI 0.71–0.82), falls mean difference −0.26, timed-up-and-go −0.69 s, functional reach +2.69 (units as reported); Yang style outperformed Sun style in subgroup analysis. Populations included healthy older adults and high-fall-risk groups. This is genuine, useful evidence — for older-adult balance, not for stroke power.</li>
+  <li><strong>Push-hands biomechanics.</strong> Chen 2010 (case study: one experienced master vs 4 opponents; EMG of 10 muscle groups, force plates): defence worked by weight shift from front to rear foot and mediolateral centre-of-gravity displacement, with low upper-body EMG but high right and very high left rectus femoris (leg) activity. No Dantian/Mingmen variables were measured. It is a slow, defensive balance strategy — evidence for <em>redistributing</em> effort to the legs, not for tension-free power, and not a striking or racquet-speed mechanism.</li>
+  <li><strong>Scope of the field.</strong> Hong &amp; Li 2007 review Tai Chi biomechanics across balance, kinematics, kinetics, strength, and neuromuscular activity — a health and fall-prevention framing throughout.</li>
+  <li><strong>No tennis transfer.</strong> No RCT of Tai Chi or push-hands improving tennis stroke velocity, accuracy, or injury rates was found. Tennis–Tai Chi books and podcasts located are advocacy, not trials.</li>
+</ul>
+<p class="small">One further figure circulates for push-hands ground-reaction force (vertical GRF ≤88%±6.1% of body weight per foot, summed ~103%±1.4%, stationary stance, 10 male practitioners). It was available only as a search-index summary and was not opened live — it is flagged provisional and is not used for any claim on this page.</p>
+
+<h2>Club-player loading cues — evidence-labelled</h2>
+<p>For 3.0–5.0 NTRP players, juniors, and coaches. Each cue carries its evidence status; check positions on video rather than chasing sensations.</p>
+<div class="card">
+  <p><span class="tag">Measured</span> <strong>“Turn shoulders past hips, then swing without stopping.”</strong> Target a visible hip-line vs shoulder-line difference at the end of the backswing (forehand separation 20–30° in the elite literature). The “without stopping” half matters as much as the turn: pausing bleeds the benefit.</p>
+  <p><span class="tag">Measured</span> <strong>“Push the ground away — bend, then drive up and through.”</strong> Knee flexion and leg drive are linked to racquet velocity and to lower shoulder/elbow loads; one comparison via the MDPI 2024 review found higher knee-flexion groups gained +3.33 km/h racquet velocity. Cue ground <em>pressure</em> — not “loading energy into the earth.”</p>
+  <p><span class="tag">Measured</span> <strong>“Soft hands early, firm at contact — don’t clench through the swing.”</strong> Grip rises in the final 50 ms on its own in skilled play, and conscious millisecond timing is unproven — so coach a low baseline grip (“hold it like a bird, firm to hit”) rather than a timed squeeze drill.</p>
+  <p><span class="tag">Measured</span> <strong>“For topspin, brush up with the wrist and forearm — don’t lift with the shoulder.”</strong> Rogowski 2011: skilled young players created topspin through radial deviation without extra shoulder EMG.</p>
+  <p style="margin-bottom:0"><span class="tag inf">Inferred</span> <strong>“Coil like a spring”</strong> — acceptable only with its gloss attached: “spring = pre-stretch plus a short transition; nobody can measure your stored energy.” Never attach a percentage to it.</p>
+</div>
+
+<h3>Do not do these</h3>
+<ul class="donot">
+  <li><strong>Do not pause at the top</strong> — no trophy hold, backswing freeze, or “standing wave” gather. Delay loses elastic benefit (~55% at ~1 s in the model Elliott cites) and breaks timing.</li>
+  <li><strong>Do not collapse into limp relaxation.</strong> Elites show coordinated proximal co-activation and very high forearm activation near impact. “Relaxed arm” means <em>no extra</em> tension, not no tension — a limp wrist and arm cannot stabilise the racquet face at contact.</li>
+  <li><strong>Do not chase internal sensations</strong> (Dantian warmth, Mingmen “opening,” wave feelings) over measurable positions: separation angle, knee bend, contact point, racquet path. The one internal-focus experiment found (dantian attention) <em>increased</em> sway.</li>
+  <li><strong>Do not quote elastic percentages or wave physics</strong> — wavelength, amplification ratios, “% power from elastic recoil.” None exist for tennis.</li>
+  <li><strong>Juniors:</strong> prioritise positions, timing, and scaled equipment (Reid 2013) over internal-arts vocabulary; abstract metaphors without a visible motor referent risk confusion.</li>
+</ul>
+
+<h2>Could not verify</h2>
+<p>These were searched for and not found. Their absence is the finding — the page makes no claim where an item appears here:</p>
+<ul>
+  <li>Any direct measurement of elastic energy stored or released (joules, %, recoil velocity) in the tennis serve or forehand.</li>
+  <li>Any quantified “relaxed arm” co-contraction target (%, ratio, or EMG threshold) for tennis.</li>
+  <li>Any peer-reviewed Dantian / Mingmen / Yin-Yang wave model, measurement, or intervention in tennis or comparable striking sports.</li>
+  <li>Any RCT of Tai Chi (or push-hands) improving tennis stroke velocity, accuracy, or injury rates.</li>
+  <li>Tennis-specific anticipatory-postural-adjustment latencies, H-reflex / short-latency reflex contributions, or electromechanical-delay values during stroke loading.</li>
+  <li>A measurable “Standing Wave” pause duration or benefit — the evidence found contradicts a pause.</li>
+  <li>Push-hands ground-reaction-force percentages beyond a search-index summary (provisional only).</li>
+  <li>Club-level (3.0–5.0 NTRP) biomechanical norms for separation, velocities, or EMG. The literature is elite / high-performance / collegiate / young-player based; applying it to club players is extrapolation, and this page labels it as such.</li>
+</ul>
+
+<h2>Sources</h2>
+<ol class="sources">
+  <li>Elliott B. Biomechanics and tennis. <em>British Journal of Sports Medicine</em> 2006. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2577481/">pmc.ncbi.nlm.nih.gov/articles/PMC2577481</a></li>
+  <li>Reid M, Elliott B, Crespo M. Mechanics and learning practices associated with the tennis forehand: a review. <em>Journal of Sports Sciences / J Sports Sci Med</em> 2013. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3761830/">pmc.ncbi.nlm.nih.gov/articles/PMC3761830</a></li>
+  <li>Ellenbecker TS, Aoki R. Step by step guide to understanding the kinetic chain concept in the overhead athlete. 2020. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7174497/">pmc.ncbi.nlm.nih.gov/articles/PMC7174497</a></li>
+  <li>Rogowski I et al. Trunk and upper limb muscle activation during flat and topspin forehand drives in young tennis players. <em>Journal of Applied Biomechanics</em> 2011. <a href="https://pubmed.ncbi.nlm.nih.gov/21451178/">pubmed.ncbi.nlm.nih.gov/21451178</a></li>
+  <li>Faneker E. The kinetic chain and serve performance in elite tennis players. MSc thesis, VU Amsterdam, 2020 (thesis, not journal peer-reviewed). <a href="https://erikfaneker.nl/wp-content/uploads/2024/02/MRP_Kinetic_chain_Erik_Faneker_2603277_Oct_2020-1.pdf">erikfaneker.nl — thesis PDF</a></li>
+  <li>Kinematics of the tennis serve using an optoelectronic motion capture system. <em>Sensors</em> 2024. <a href="https://www.mdpi.com/1424-8220/24/11/3292">mdpi.com/1424-8220/24/11/3292</a></li>
+  <li>Pedro B et al. Kinematic and muscle activation differences between high-performance and intermediate tennis players during the forehand drive. <em>Sensors</em> 2026. <a href="https://www.mdpi.com/1424-8220/26/7/2244/pdf">mdpi.com/1424-8220/26/7/2244</a></li>
+  <li>Chen HC et al. The defence technique in Tai Chi Push Hands: a case study. <em>Journal of Sports Sciences</em> 2010. <a href="https://pubmed.ncbi.nlm.nih.gov/21104521/">pubmed.ncbi.nlm.nih.gov/21104521</a></li>
+  <li>Hong Y, Li JX. Biomechanics of Tai Chi: a review. <em>Sports Biomechanics</em> 2007. <a href="https://pubmed.ncbi.nlm.nih.gov/17933204/">pubmed.ncbi.nlm.nih.gov/17933204</a></li>
+  <li>Tai Chi for fall prevention and balance improvement in older adults: systematic review and meta-analysis of RCTs. <em>Frontiers in Public Health</em> 2023. <a href="https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2023.1236050/full">frontiersin.org — 10.3389/fpubh.2023.1236050</a></li>
+  <li>Shen B et al. Anticipatory COM-COP coordination as a determinant of forehand volley performance. <em>Medicina dello Sport</em> 2025. <a href="https://www.sportsmedicinejournal.com/r.php?v=4692&a=47064&l=363495&f=allegati%2F04692_2025_04%2Ffulltext%2F05+OA+Anticipatory+COM-COP+coordination+as+a+determinant.pdf">sportsmedicinejournal.com — full text PDF</a></li>
+  <li>Finni T, Komi PV, Lepola V. In vivo human triceps surae and quadriceps femoris muscle function in squat jump and countermovement jump. <em>European Journal of Applied Physiology</em> 2000. <a href="https://pubmed.ncbi.nlm.nih.gov/11138584/">pubmed.ncbi.nlm.nih.gov/11138584</a></li>
+  <li>Skill-level dependent lower limb muscle synergy patterns during open-stance forehand strokes. <em>Applied Sciences</em> 2025. <a href="https://www.mdpi.com/2076-3417/15/9/4831">mdpi.com/2076-3417/15/9/4831</a></li>
+  <li>Putnam CA. Sequential motions of body segments in striking and throwing skills. 1993 (consulted via secondary summaries). <a href="https://journals.biologists.com/jeb/article-split/224/20/jeb227207/272482/Time-varying-motor-control-strategy-for-proximal">journals.biologists.com — citing review</a></li>
+</ol>
+<p class="small">Non-peer-reviewed crossover sources were consulted only to document the metaphor claims being audited, and are not evidence: taichinow.github.io (EN-092, EN-093) and the Tennis Future Lab Handbook at tenniskb.github.io. Video: Tennis TV reel via Facebook (reel 1143704481917163), shared with the Alcaraz forehand and Modern Kinetic Chain research pages.</p>
+
+<footer>
+  Deep research page — Wave Generation &amp; Neurological Control. All figures read from the sources above on 28 November 2026; population labels are carried with each figure. Where the literature is silent, this page says so rather than filling the gap.
+</footer>
+
+</div>
+<script>
+(function(){
+  var tabs = document.querySelectorAll('[role="tab"]');
+  function select(tab){
+    tabs.forEach(function(t){
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach(function(t){ t.addEventListener('click', function(){ select(t); }); });
+})();
+</script>
+<nav class="post-nav"><a href="contact-point-architecture.html">← Contact Point Architecture</a><a href="index.html">All Research</a><a href="head-position-balance.html">Head Position &amp; The Balance Control System →</a></nav>
+<footer class="tu-footer">
+<p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
+<p class="meta">Tennis Unified Library · Tennis Future Lab · Research Index</p>
+</footer>
 </body>
 </html>
