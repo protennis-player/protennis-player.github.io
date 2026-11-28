@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<link rel="stylesheet" href="../styles.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Zverev Two-Handed Backhand Research: The Compact Cannon</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+
+      :root {
+        --bg: #f3f4ef;
+        --surface: #ffffff;
+        --surface-2: #e9ece3;
+        --ink: #16211b;
+        --ink-soft: #3d4a42;
+        --muted: #5c6a61;
+        --line: #d4d9cd;
+        --accent: #166b45;
+        --accent-ink: #0c4a2d;
+        --accent-soft: #dcefe2;
+        --bar-other: #8fa398;
+        --bar-track: #e3e7dc;
+        --warn-bg: #fdf1dc;
+        --warn-ink: #6e420e;
+        --warn-line: #e4c184;
+        --bad-bg: #fbe9e6;
+        --bad-ink: #7e2a20;
+        --bad-line: #e2a79e;
+        --info-bg: #e6edf5;
+        --info-ink: #2c4a73;
+        --info-line: #b3c6dd;
+        --shadow: 0 1px 3px rgba(22, 33, 27, .10), 0 8px 24px rgba(22, 33, 27, .06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0c120e;
+          --surface: #151e17;
+          --surface-2: #1c2820;
+          --ink: #eaf1ea;
+          --ink-soft: #c9d4ca;
+          --muted: #9fb0a2;
+          --line: #2c3a30;
+          --accent: #57c78d;
+          --accent-ink: #a9e6c6;
+          --accent-soft: #1d3325;
+          --bar-other: #66796c;
+          --bar-track: #263329;
+          --warn-bg: #3a2c12;
+          --warn-ink: #f0cf95;
+          --warn-line: #6d5426;
+          --bad-bg: #3c1f1a;
+          --bad-ink: #f2b3a7;
+          --bad-line: #6e3a31;
+          --info-bg: #1d2c40;
+          --info-ink: #b9d2f2;
+          --info-line: #3a5478;
+          --shadow: 0 1px 3px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .3);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Barlow", "Segoe UI", system-ui, -apple-system, sans-serif;
+        font-size: 1.0625rem;
+        line-height: 1.6;
+      }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px 72px; }
+      h1, h2, h3 { font-family: "Barlow Semi Condensed", "Barlow", sans-serif; line-height: 1.12; margin: 0; }
+      h2 { font-size: 1.9rem; font-weight: 700; letter-spacing: .01em; }
+      h3 { font-size: 1.3rem; font-weight: 600; }
+      p { margin: 0 0 1em; }
+      a { color: var(--accent-ink); text-decoration-thickness: 1px; text-underline-offset: 2px; overflow-wrap: anywhere; }
+      @media (prefers-color-scheme: dark) { a { color: var(--accent); } }
+      strong { font-weight: 650; }
+
+      /* ---------- header ---------- */
+      header.hero { padding: 44px 0 8px; }
+      .kicker {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: .78rem; letter-spacing: .14em; text-transform: uppercase;
+        color: var(--accent-ink); margin: 0 0 14px; font-weight: 600;
+      }
+      @media (prefers-color-scheme: dark) { .kicker { color: var(--accent); } }
+      h1 { font-size: clamp(2.6rem, 7vw, 4.2rem); font-weight: 700; text-transform: uppercase; letter-spacing: .005em; }
+      h1 .thin { display: block; font-size: .42em; font-weight: 600; letter-spacing: .06em; color: var(--ink-soft); text-transform: none; margin-top: 10px; }
+      .lede { font-size: 1.16rem; color: var(--ink-soft); max-width: 46em; margin-top: 18px; }
+      .frame-facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 20px; font-size: .95rem; color: var(--muted); }
+      .frame-facts b { color: var(--ink); font-weight: 650; }
+
+      /* ---------- sections ---------- */
+      section { margin-top: 56px; }
+      .sec-head { display: flex; align-items: baseline; gap: 14px; border-bottom: 2px solid var(--ink); padding-bottom: 10px; margin-bottom: 22px; }
+      .sec-num { font-family: "IBM Plex Mono", monospace; font-size: .85rem; font-weight: 600; color: var(--accent-ink); }
+      @media (prefers-color-scheme: dark) { .sec-num { color: var(--accent); } }
+      .sec-note { color: var(--muted); font-size: .95rem; margin: -8px 0 20px; max-width: 48em; }
+
+      /* ---------- tags ---------- */
+      .tag {
+        display: inline-block; font-family: "IBM Plex Mono", monospace; font-size: .68rem; font-weight: 600;
+        letter-spacing: .05em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px;
+        border: 1px solid var(--line); color: var(--ink-soft); background: var(--surface-2);
+        vertical-align: middle; white-space: nowrap;
+      }
+      .tag.primary { background: var(--accent-soft); color: var(--accent-ink); border-color: var(--accent); }
+      @media (prefers-color-scheme: dark) { .tag.primary { color: var(--accent-ink); } }
+      .tag.coach { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-line); }
+      .tag.analyst { background: var(--info-bg); color: var(--info-ink); border-color: var(--info-line); }
+      .tag.unverified { background: var(--bad-bg); color: var(--bad-ink); border-color: var(--bad-line); }
+
+      /* ---------- video ---------- */
+      .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+      @media (max-width: 640px) { .video-grid { grid-template-columns: 1fr; } }
+      figure.vid { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; box-shadow: var(--shadow); }
+      figure.vid video { width: 100%; max-height: 520px; aspect-ratio: 9 / 16; object-fit: contain; background: #000; border-radius: 6px; display: block; }
+      figcaption { font-size: .92rem; color: var(--ink-soft); margin-top: 12px; }
+      figcaption .vtitle { font-weight: 650; color: var(--ink); display: block; font-size: 1rem; margin-bottom: 2px; }
+      .limits { margin-top: 22px; background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 10px; padding: 16px 20px; color: var(--warn-ink); }
+      .limits h3 { color: var(--warn-ink); font-size: 1.05rem; margin-bottom: 6px; }
+      .limits p { margin-bottom: 0; font-size: .97rem; }
+      figure.sheet { margin: 22px 0 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; box-shadow: var(--shadow); }
+      figure.sheet img { width: 100%; max-width: 460px; display: block; margin: 0 auto; border-radius: 6px; }
+
+      /* ---------- takeaways ---------- */
+      ol.takeaways { list-style: none; counter-reset: tk; margin: 0; padding: 0; display: grid; gap: 12px; }
+      ol.takeaways li {
+        counter-increment: tk; background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 16px 18px 16px 58px; position: relative; box-shadow: var(--shadow);
+      }
+      ol.takeaways li::before {
+        content: counter(tk); position: absolute; left: 16px; top: 14px;
+        font-family: "Barlow Semi Condensed", sans-serif; font-weight: 700; font-size: 1.5rem; color: var(--accent-ink);
+      }
+      @media (prefers-color-scheme: dark) { ol.takeaways li::before { color: var(--accent); } }
+      ol.takeaways p { margin: 0; }
+      ol.takeaways .tag { margin-left: 6px; }
+
+      /* ---------- phase tabs ---------- */
+      .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 0; }
+      .tabs button {
+        font: inherit; font-weight: 600; font-size: .98rem; cursor: pointer;
+        background: var(--surface); color: var(--ink-soft); border: 1px solid var(--line);
+        border-radius: 8px 8px 0 0; padding: 10px 16px; border-bottom: none; min-height: 2.75rem;
+      }
+      .tabs button[aria-selected="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+      @media (prefers-color-scheme: dark) { .tabs button[aria-selected="true"] { color: #0c120e; } }
+      .tabs button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .panel {
+        background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent);
+        border-radius: 0 10px 10px 10px; padding: 22px; box-shadow: var(--shadow);
+      }
+      .panel[hidden] { display: none; }
+      .panel h3 { margin-bottom: 10px; }
+      .panel ul { margin: 0; padding-left: 1.25em; }
+      .panel li { margin-bottom: .55em; }
+      .panel li:last-child { margin-bottom: 0; }
+
+      /* ---------- stat cards & bars ---------- */
+      .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 26px; }
+      .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .stat .big { font-family: "Barlow Semi Condensed", sans-serif; font-size: 2.3rem; font-weight: 700; line-height: 1; color: var(--accent-ink); }
+      @media (prefers-color-scheme: dark) { .stat .big { color: var(--accent); } }
+      .stat .lbl { font-weight: 650; margin-top: 6px; }
+      .stat .sub { font-size: .9rem; color: var(--muted); }
+      .chart { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; box-shadow: var(--shadow); margin-bottom: 22px; }
+      .chart h3 { margin-bottom: 4px; }
+      .chart .csub { font-size: .92rem; color: var(--muted); margin-bottom: 16px; }
+      .bar-row { display: grid; grid-template-columns: 168px 1fr 58px; align-items: center; gap: 10px; margin-bottom: 9px; }
+      .bar-row .bl { font-size: .95rem; font-weight: 550; text-align: right; }
+      .bar-row .bl small { display: block; font-weight: 400; color: var(--muted); font-size: .8rem; }
+      .bar-track { background: var(--bar-track); border-radius: 4px; height: 20px; overflow: hidden; }
+      .bar-fill { height: 100%; background: var(--bar-other); border-radius: 4px; }
+      .bar-fill.zv { background: var(--accent); }
+      .bar-row .bv { font-family: "IBM Plex Mono", monospace; font-size: .92rem; font-weight: 600; }
+      @media (max-width: 560px) {
+        .bar-row { grid-template-columns: 108px 1fr 50px; gap: 8px; }
+        .bar-row .bl { font-size: .86rem; }
+      }
+      .axis-note { font-size: .85rem; color: var(--muted); margin-top: 6px; }
+
+      /* ---------- tables ---------- */
+      .tbl { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); margin-bottom: 22px; font-size: .97rem; }
+      .tbl caption { text-align: left; font-weight: 650; padding: 14px 16px 4px; font-size: 1.02rem; }
+      .tbl caption .cap-sub { display: block; font-weight: 400; font-size: .88rem; color: var(--muted); margin-top: 2px; }
+      .tbl th, .tbl td { padding: 10px 14px; text-align: left; vertical-align: top; }
+      .tbl thead th { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom: 2px solid var(--line); }
+      .tbl tbody tr + tr td, .tbl tbody tr + tr th { border-top: 1px solid var(--line); }
+      .tbl td.num, .tbl th.num { text-align: right; font-variant-numeric: tabular-nums; }
+      .tbl tr.hl td, .tbl tr.hl th { background: var(--accent-soft); font-weight: 600; }
+      @media (max-width: 560px) { .tbl { font-size: .88rem; } .tbl th, .tbl td { padding: 8px 9px; } }
+
+      .callout { border-radius: 10px; padding: 16px 20px; margin-bottom: 22px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); }
+      .callout.warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-ink); }
+      .callout.bad { background: var(--bad-bg); border-color: var(--bad-line); color: var(--bad-ink); }
+      .callout p:last-child { margin-bottom: 0; }
+      .callout h3 { margin-bottom: 6px; font-size: 1.1rem; }
+
+      /* ---------- tactics / drills ---------- */
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+      .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; box-shadow: var(--shadow); }
+      .card h3 { margin-bottom: 8px; }
+      .card p:last-child { margin-bottom: 0; }
+      ul.plain { margin: 0; padding-left: 1.25em; }
+      ul.plain li { margin-bottom: .8em; }
+      ul.plain li:last-child { margin-bottom: 0; }
+      .dont { background: var(--bad-bg); border: 1px solid var(--bad-line); border-radius: 10px; padding: 18px 20px; color: var(--bad-ink); margin-top: 14px; }
+      .dont h3 { color: var(--bad-ink); margin-bottom: 10px; }
+      .dont ol { margin: 0; padding-left: 1.3em; }
+      .dont li { margin-bottom: .7em; }
+      .dont li:last-child { margin-bottom: 0; }
+
+      ul.verify { margin: 0; padding-left: 1.25em; columns: 1; }
+      ul.verify li { margin-bottom: .6em; }
+      .sources { font-size: .95rem; }
+      .sources h3 { margin: 22px 0 8px; }
+      .sources ol { margin: 0; padding-left: 1.4em; }
+      .sources li { margin-bottom: .55em; }
+      footer { margin-top: 64px; border-top: 1px solid var(--line); padding-top: 18px; color: var(--muted); font-size: .9rem; }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="canonical" href="https://protennis-player.github.io/research/zverev-two-handed-backhand-research.html">
+</head>
+  <body>
+<header class="site-top">
+  <a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a>
+  <nav class="site-nav" aria-label="Sections">
+    <a href="../index.html">Tennis Research</a>
+    <a href="index.html" class="active">Research Index</a>
+    <a href="../index.html#stroke-guides">Stroke Guides</a>
+    <a href="taichi-volley.html">Taichi Volley</a>
+    <a href="manus-artifacts.html">Archive</a>
+  </nav>
+  <div class="site-right">Tennis Unified Library</div>
+</header>
+<div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Zverev Two-Handed Backhand Research: The Compact Cannon</div>
+
+    <div class="wrap">
+      <header class="hero">
+        <p class="kicker">Deep Research · Two-Handed Backhand</p>
+        <h1>The Compact Cannon
+          <span class="thin">Alexander Zverev's two-handed backhand — what the tracking data, the coaching analysis, and the biomechanics literature actually say</span>
+        </h1>
+        <p class="lede">Zverev's backhand is the anchor of his game: a top-two tour shot by Shot Quality in 2024, hit harder than almost anyone's, and built on an unusual straight-top-arm structure. This page separates what is measured from what is merely coached, claimed, or guessed — every figure carries its source type, and the gaps are listed as plainly as the findings.</p>
+        <div class="frame-facts">
+          <span><b>Player:</b> Alexander Zverev</span>
+          <span><b>Height:</b> 198 cm / 6′6″ — several features below are height-dependent</span>
+          <span><b>Plays:</b> right-handed, two-handed backhand</span>
+          <span><b>Research date:</b> 28 November 2026</span>
+        </div>
+      </header>
+
+      <!-- ============ 1 · VIDEO ============ -->
+      <section aria-labelledby="s-video">
+        <div class="sec-head"><span class="sec-num">01</span><h2 id="s-video">Watch first: the reel</h2></div>
+        <p class="sec-note">ATP Tour's "satisfying hitting" reel from the Nitto ATP Finals in Torino — Zverev (near end, white shirt) trading backhands with Carlos Alcaraz on indoor hard. Watch the rally version, then the half-speed cut, then read the limits before drawing any technique conclusions.</p>
+        <div class="video-grid">
+          <figure class="vid">
+            <video controls playsinline preload="metadata" src="../media/zverev-two-handed-backhand-research/backhand_reel.mp4"></video>
+            <figcaption>
+              <span class="vtitle">The rally reel — full speed</span>
+              Repeated two-handed backhands in a baseline rally: early shoulder turn with both hands on the racket, contact in front of the body, full two-handed finish across the body, immediate recovery steps. Several backhands come from a semi-open stance while moving laterally, and at least one from a deep defensive position near the back fence, still driven with two hands.
+              <br /><span class="tag analyst">Source</span> ATP Tour official Facebook reel, posted 12 Nov 2026 · Nitto ATP Finals, Torino
+            </figcaption>
+          </figure>
+          <figure class="vid">
+            <video controls playsinline preload="metadata" src="../media/zverev-two-handed-backhand-research/backhand_slowmotion_720p.mp4"></video>
+            <figcaption>
+              <span class="vtitle">The same rally at 0.5× speed</span>
+              Use the slow cut to watch the sequence the research describes: shoulders start the turn, hands stay up, the racket drops into the slot, contact happens in front, and the finish carries over the opposite shoulder. What you cannot do with this footage is listed in the limits box below.
+              <br /><span class="tag analyst">Source</span> Same ATP Tour reel, slowed to half speed
+            </figcaption>
+          </figure>
+        </div>
+        <figure class="sheet">
+          <img src="../media/zverev-two-handed-backhand-research/contact_sheet.jpg" alt="Contact sheet of frames from the ATP Tour reel showing Zverev hitting two-handed backhands from behind the baseline in Torino" />
+          <figcaption><span class="vtitle">Contact sheet — frames at 2 fps</span> The full rally at a glance: crosscourt backhand exchanges, redirections down the line, and recovery steps between shots.</figcaption>
+        </figure>
+        <div class="limits">
+          <h3>Frame-reading limits — read before citing the video</h3>
+          <p>This is a single behind-baseline camera angle at 30 fps, edited as a highlight compilation with no score, serve, or return context. Grip bevels for either hand, the exact contact point relative to the body, elbow angles, and racket-face angle <strong>cannot be measured</strong> from these frames. The reel is a visual anchor only — every technique claim on this page comes from the sourced research below, not from measuring the video.</p>
+        </div>
+      </section>
+
+      <!-- ============ 2 · TAKEAWAYS ============ -->
+      <section aria-labelledby="s-take">
+        <div class="sec-head"><span class="sec-num">02</span><h2 id="s-take">Executive takeaways</h2></div>
+        <ol class="takeaways">
+          <li><p><strong>Grip: Continental bottom hand, conservative Eastern top hand.</strong> Two independent 2017 coaching analyses agree (Yandell, Tennis.com; Baldissera, UbiTennis). No credible source gives bevel numbers for Zverev — none exist. A forum-reported claim that Zverev described his right hand as "completely eastern" conflicts with this and could not be verified. <span class="tag coach">Coaching photo-analysis</span> <span class="tag unverified">Conflict flagged</span></p></li>
+          <li><p><strong>The signature is the straight top arm.</strong> Where many two-handers contact with both elbows bent 45° or more, Zverev is described as contacting with the top (left) arm straight or near-straight: an initial front-arm pull, then a back-arm push, with contact well in front of the body (Yandell). That is the opposite of the bent-elbow model recommended to club players — copy with care. <span class="tag coach">Coaching analysis</span></p></li>
+          <li><p><strong>The pace is elite and verified.</strong> TDI tracking over three years to October 2024: Zverev's average backhand is <strong>73 mph on clay and 72 mph indoor hard</strong>, against a Top-10 average of 68 mph — behind only Sinner among the fastest surface averages. At Monte Carlo 2022 he averaged <strong>75 mph</strong> (Sinner 76). <span class="tag primary">Primary · ATP/TDI</span></p></li>
+          <li><p><strong>Shot Quality puts him in a three-man top tier.</strong> Full-season 2024 Backhand Shot Quality (TennisViz/TDI, 1–10): Sinner 8.46, <strong>Zverev 8.13</strong>, Djokovic 8.12 — Zverev second, effectively tied with Djokovic, clear of the rest. <span class="tag primary">Primary · TDI/TennisViz</span></p></li>
+          <li><p><strong>Spin is the one headline number that does not exist.</strong> No primary Zverev backhand spin figure is published in the sources found. Secondary reports put him flatter than Sinner (~1,820 rpm vs Sinner's verified 2,235 rpm), but the Zverev figure could not be traced to a Hawk-Eye/TDI page. Treat it as indicative only. <span class="tag unverified">Secondary · Unverified</span></p></li>
+          <li><p><strong>Down the line is a selective weapon, not a default.</strong> Match Charting Project data (to 2019): Zverev changes direction down the line on only 15.3% of backhands from the backhand corner (ATP average 17.4%) — but wins 56.1% of those points, with 32.5% outright winners, the highest winner rate in the 25-player table. <span class="tag analyst">Charting · to 2019</span></p></li>
+          <li><p><strong>He returns from very deep — and still produces elite output.</strong> Analyst/TennisViz graphics place his second-serve return contact around 5 metres behind the baseline. His verified 2024 return output: first-serve returns 67 mph at 66% in; second-serve returns 77 mph at 85% in — both well above tour averages. The position works because of a 6′6″ reach and pro timing; do not copy it without them. <span class="tag primary">Primary · output</span> <span class="tag analyst">Analyst · position</span></p></li>
+        </ol>
+      </section>
+
+      <!-- ============ 3 · PHASES ============ -->
+      <section aria-labelledby="s-phases">
+        <div class="sec-head"><span class="sec-num">03</span><h2 id="s-phases">Phase by phase</h2></div>
+        <p class="sec-note">Everything in this section is coaching or analyst attribution unless a tag says otherwise — no peer-reviewed kinematic study of Zverev himself was found. Where sources disagree, both sides are shown.</p>
+        <div class="tabs" role="tablist" aria-label="Backhand phases">
+          <button role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true">1 · Ready &amp; grip</button>
+          <button role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">2 · Unit turn</button>
+          <button role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">3 · Backswing</button>
+          <button role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1">4 · Forward swing</button>
+          <button role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false" tabindex="-1">5 · Contact</button>
+          <button role="tab" id="tab-6" aria-controls="panel-6" aria-selected="false" tabindex="-1">6 · Finish &amp; recovery</button>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+          <h3>Ready position &amp; grip <span class="tag coach">Coaching photo-analysis</span></h3>
+          <ul>
+            <li><strong>Bottom (right) hand: Continental.</strong> Top (left) hand: <strong>conservative Eastern</strong>, a forehand-style hold. Yandell (Tennis.com "Freeze Frame", 2017) and Baldissera (UbiTennis, 2017) agree, both from freeze-frame/photo-sequence analysis — no bevel numbers, no instrumented measurement.</li>
+            <li>Yandell argues the Continental bottom hand is <em>necessary</em> for Zverev's straight-back-arm hitting position and suits taking the ball early with contact pushed in front. That is a coaching inference from photos, not a measurement.</li>
+            <li><strong>No Zverev bevel numbers exist in any credible source.</strong> The generic teaching equivalent of this pairing — bottom-hand index knuckle on bevel 2, top-hand index knuckle on bevel 7 counting for the left hand — is a teaching convention, not "Zverev's measured grip." Bevel numbering conventions differ between guides.</li>
+            <li><strong>Unresolved conflict:</strong> a Tennis Warehouse forum thread (2022) reports Zverev describing his right hand in a video as "completely eastern," with the left hand primary and the right a guide. Posters split on what he meant; the original video was not located. <span class="tag unverified">Hearsay — unverified</span></li>
+            <li>Context: his reported pairing is the tour-standard combination at its conservative end — Eng &amp; Hagler (2014) found top-100 two-handers used Eastern forehand grips with the non-dominant hand, and a coach survey (Busuttil et al.) found Continental/Eastern-forehand the most-taught combination (54.6%).</li>
+          </ul>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+          <h3>Unit turn <span class="tag coach">Player's own cues + coaching</span></h3>
+          <ul>
+            <li>Zverev's own cue (HEAD tips clip, 2026): start the backswing <strong>with the shoulders</strong>, keeping the racket in front of the chest; open the hip to make space; then turn the shoulders fully before swinging freely.</li>
+            <li>Coach breakdowns similarly emphasise shoulders turning more than hips in the unit turn, with the racket then dropping into a "slot" for an in-to-out path and contact slightly away from and in front of the body (social-media coach summaries — low-tier sources, but consistent with Yandell).</li>
+            <li>Baldissera claims a "precise 90° shoulder rotation" from photo sequences — an analyst's visual estimate, not a measurement. It sits just above the measured elite/collegiate two-hander range of ~80–87° at the end of the backswing (see the biomechanics section), so it is plausible but unverified for Zverev.</li>
+          </ul>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+          <h3>Backswing — is it actually compact? <span class="tag analyst">Analyst disagreement</span></h3>
+          <ul>
+            <li>The "notably compact for his height" premise is <strong>only partly supported</strong>. What is supported: preparation is early and shoulder-led, and he does not point the racket tip at the back fence (coach observation).</li>
+            <li>One coach analysis (Aleks Coach, 2026) argues the opposite of "small": Zverev <em>holds</em> his hands high in the takeback longer than club players before dropping — patient rather than compact.</li>
+            <li>Hugh Clarke's visual comparison against Ben Shelton describes Zverev as having a <em>longer</em> backswing and more extension than Shelton's double-bend backhand.</li>
+            <li>No source quantifies Zverev's takeback (e.g., racket-head displacement in metres) against tour norms. <strong>Do not teach "Zverev = compact takeback" as a measured fact.</strong></li>
+            <li><strong>Stance:</strong> no primary stance-frequency data exists for Zverev. Baldissera describes left-foot rotation with powerful right-foot support and horizontal weight transfer. A 2026 coach reel (Laver Cup 2025 footage) shows high-quality backhands from open, neutral, and highly closed stances. Verdict: stance preference unquantified — he demonstrably uses all of them, as the Torino reel also shows.</li>
+          </ul>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden>
+          <h3>Forward swing <span class="tag coach">Coaching analysis</span></h3>
+          <ul>
+            <li>Yandell's sequence: an initial <strong>front-arm pull</strong> (like a one-hander's start), then a <strong>back-arm push</strong> just before contact. The top arm must stay straight through this phase.</li>
+            <li>The engine underneath is trunk rotation, per the general biomechanics frame: the two-hander's pelvis angular velocity (~539 °/s benchmark) is roughly double the one-hander's, compensating for a shorter hitting radius, and the stroke is driven by a large hip-extension moment from the back leg. <span class="tag analyst">General benchmark — not Zverev</span></li>
+            <li>Swing time is shorter for the two-hander (~0.4 s vs ~0.5 s in the general literature), one reason opponents get less time to read direction. The review's own sentence ordering on these two figures is ambiguous; the "shorter two-hander" reading matches its tactical discussion.</li>
+          </ul>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-5" aria-labelledby="tab-5" hidden>
+          <h3>Contact — the distinctive part <span class="tag coach">Coaching analysis</span></h3>
+          <ul>
+            <li><strong>Top (back/left) arm straight or very close to it at contact</strong> (Yandell) — the most distinctive claim about this stroke. Many two-handers contact with both elbows bent 45°+; Clarke echoes the contrast: Zverev has extension where Shelton has a double-bend, with the elbow farther from the body.</li>
+            <li><strong>Contact well in front of the body</strong> — pushed "further out in front" by the grip/arm combination (Yandell), and farther in front than Shelton's (Clarke). No Zverev-specific contact coordinates (centimetres in front, contact height) are published.</li>
+            <li>General frame: two-hander contact is <em>less</em> far forward than one-hander contact relative to the hip midpoint (Reid &amp; Elliott 2002) — Zverev sits at the forward end of the two-hander pattern, per coaching analysis.</li>
+            <li><strong>Tension to flag:</strong> Loushin et al. (2022) found <em>junior</em> two-handers characterised by bilaterally flexed elbows. Different population, likely different angle definitions — it doesn't refute the Zverev observation, but it blocks any universal "correct elbow angle" claim.</li>
+          </ul>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-6" aria-labelledby="tab-6" hidden>
+          <h3>Follow-through &amp; recovery <span class="tag coach">Coaching analysis</span></h3>
+          <ul>
+            <li>Baldissera: the butt cap finishes pointing in the direction of the shot, with weight transferred horizontally "from the knee to the ball."</li>
+            <li>Coach breakdowns describe full hip rotation with the racket finishing around shoulder height over the opposite (right) shoulder — the finish visible throughout the Torino reel.</li>
+            <li>Recovery is immediate: the reel shows Zverev re-splitting and re-centring between backhands even when the previous shot came from a deep defensive position.</li>
+            <li>No measured follow-through kinematics for Zverev exist in the sources found.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ 4 · TRACKING ============ -->
+      <section aria-labelledby="s-track">
+        <div class="sec-head"><span class="sec-num">04</span><h2 id="s-track">Tracking data — the primary numbers</h2></div>
+        <p class="sec-note">This section is ATP / Tennis Data Innovations (TDI) / TennisViz tracking, verified live during the research. Where a figure is secondary or single-match, it is labelled and kept out of the headline stats.</p>
+
+        <div class="stat-row">
+          <div class="stat"><div class="big">73 mph</div><div class="lbl">Average backhand — clay</div><div class="sub">Top-10 average, all surfaces: 68 mph <span class="tag primary">Primary</span></div></div>
+          <div class="stat"><div class="big">72 mph</div><div class="lbl">Average backhand — indoor hard</div><div class="sub">Three-year TDI window to Oct 2024 <span class="tag primary">Primary</span></div></div>
+          <div class="stat"><div class="big">8.13</div><div class="lbl">Backhand Shot Quality 2024</div><div class="sub">2nd on tour, behind Sinner (8.46) <span class="tag primary">Primary</span></div></div>
+          <div class="stat"><div class="big">37.2%</div><div class="lbl">Steal rate 2024</div><div class="sub">Points won from defensive positions <span class="tag primary">Primary</span></div></div>
+        </div>
+
+        <div class="chart" role="img" aria-label="Bar chart of average backhand speed: Sinner 75 mph on clay, 73 on outdoor hard and 73 indoor; Zverev 73 on clay and 72 indoor; Top-10 average 68 mph.">
+          <h3>Average backhand speed by surface <span class="tag primary">Primary · TDI</span></h3>
+          <p class="csub">Current Top 10 at ATP events, three years to 30 Oct 2024 — ATP Infosys Beyond The Numbers. Zverev's two figures are the 4th/5th fastest surface averages in the Top 10.</p>
+          <div class="bar-row"><span class="bl">Sinner <small>clay</small></span><div class="bar-track"><div class="bar-fill" style="width:93.8%"></div></div><span class="bv">75 mph</span></div>
+          <div class="bar-row"><span class="bl">Zverev <small>clay</small></span><div class="bar-track"><div class="bar-fill zv" style="width:91.3%"></div></div><span class="bv">73 mph</span></div>
+          <div class="bar-row"><span class="bl">Sinner <small>outdoor hard</small></span><div class="bar-track"><div class="bar-fill" style="width:91.3%"></div></div><span class="bv">73 mph</span></div>
+          <div class="bar-row"><span class="bl">Sinner <small>indoor hard</small></span><div class="bar-track"><div class="bar-fill" style="width:91.3%"></div></div><span class="bv">73 mph</span></div>
+          <div class="bar-row"><span class="bl">Zverev <small>indoor hard</small></span><div class="bar-track"><div class="bar-fill zv" style="width:90%"></div></div><span class="bv">72 mph</span></div>
+          <div class="bar-row"><span class="bl">Top-10 average <small>all surfaces</small></span><div class="bar-track"><div class="bar-fill" style="width:85%"></div></div><span class="bv">68 mph</span></div>
+          <p class="axis-note">Scale 0–80 mph. Slowest Top-10 surface average in the same dataset: Hurkacz on grass, 59 mph. Head-to-head sample — Monte Carlo 2022 quarter-final (clay): Sinner 76 mph, Zverev 75 mph.</p>
+        </div>
+
+        <div class="chart" role="img" aria-label="Bar chart of 2024 Backhand Shot Quality: Sinner 8.46, Zverev 8.13, Djokovic 8.12, Alcaraz 8.08, Medvedev 7.96.">
+          <h3>Backhand Shot Quality — full season 2024 <span class="tag primary">Primary · TDI/TennisViz</span></h3>
+          <p class="csub">1–10 scale combining speed, spin, depth, width and opponent impact. Published 6 Dec 2024.</p>
+          <div class="bar-row"><span class="bl">Sinner</span><div class="bar-track"><div class="bar-fill" style="width:84.6%"></div></div><span class="bv">8.46</span></div>
+          <div class="bar-row"><span class="bl">Zverev</span><div class="bar-track"><div class="bar-fill zv" style="width:81.3%"></div></div><span class="bv">8.13</span></div>
+          <div class="bar-row"><span class="bl">Djokovic</span><div class="bar-track"><div class="bar-fill" style="width:81.2%"></div></div><span class="bv">8.12</span></div>
+          <div class="bar-row"><span class="bl">Alcaraz</span><div class="bar-track"><div class="bar-fill" style="width:80.8%"></div></div><span class="bv">8.08</span></div>
+          <div class="bar-row"><span class="bl">Medvedev</span><div class="bar-track"><div class="bar-fill" style="width:79.6%"></div></div><span class="bv">7.96</span></div>
+          <p class="axis-note">Scale 0–10. Date-sensitive: a mid-season snapshot (13 Sep 2024) had Zverev 4th at 8.12, behind Alcaraz 8.24 and Djokovic 8.16. The score (~8.12–8.13) is stable; the rank moved as the season completed.</p>
+        </div>
+
+        <table class="tbl">
+          <caption>Return of serve — 2024 season <span class="tag primary">Primary · ATP TDI Insights, 11 Sep 2024</span>
+            <span class="cap-sub">All returns combined — ATP does not publish a backhand-side-only split. Return Shot Quality 7.49 (Top 5).</span></caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col" class="num">Zverev</th><th scope="col" class="num">Tour average</th></tr></thead>
+          <tbody>
+            <tr><td>1st-serve returns in</td><td class="num">66%</td><td class="num">62%</td></tr>
+            <tr><td>1st-serve return speed</td><td class="num">67 mph</td><td class="num">59 mph</td></tr>
+            <tr><td>1st-serve return spin</td><td class="num">1,735 rpm</td><td class="num">1,677 rpm</td></tr>
+            <tr><td>2nd-serve returns in</td><td class="num">85%</td><td class="num">82%</td></tr>
+            <tr><td>2nd-serve return speed</td><td class="num">77 mph</td><td class="num">69 mph</td></tr>
+            <tr><td>2nd-serve return spin</td><td class="num">2,078 rpm</td><td class="num">1,778 rpm</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout">
+          <h3>Return position: ~5 metres deep <span class="tag analyst">Analyst-sourced</span></h3>
+          <p>Hugh Clarke (Sep 2026), citing TennisViz / Courtside Advantage graphics, places Zverev's second-serve return contact at about <strong>5 metres behind the baseline</strong> (2025 ATP Finals vs Shelton), with rally positions 3–4 m behind the baseline in examples. Counterpoint (Patrick Mouratoglou, Nov 2026): Zverev's <em>rally</em> position moved from ~2 m behind the baseline in 2025 to just behind or on the line in 2026. Both can be true — deep <em>return</em> position, progressively less deep <em>rally</em> position. Do not collapse them into one number.</p>
+        </div>
+
+        <table class="tbl">
+          <caption>Down-the-line backhand — from the backhand corner <span class="tag analyst">Match Charting Project · to 2019</span>
+            <span class="cap-sub">Slices and returns excluded; ~100,000 DTL backhands charted from the 2010s. Caveats: pre-2020 sample, volunteer charting, and DTL is usually chosen on weaker incoming balls, which inflates success rates.</span></caption>
+          <thead><tr><th scope="col">Player</th><th scope="col" class="num">DTL share</th><th scope="col" class="num">Winners</th><th scope="col" class="num">Unforced errors</th><th scope="col" class="num">Points won</th></tr></thead>
+          <tbody>
+            <tr class="hl"><th scope="row">Zverev</th><td class="num">15.3%</td><td class="num">32.5%</td><td class="num">19.0%</td><td class="num">56.1%</td></tr>
+            <tr><th scope="row">Djokovic</th><td class="num">21.2%</td><td class="num">16.7%</td><td class="num">16.1%</td><td class="num">54.2%</td></tr>
+            <tr><th scope="row">ATP average</th><td class="num">17.4%</td><td class="num">22.1%</td><td class="num">18.1%</td><td class="num">51.6%</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout warn">
+          <h3>Spin: no primary Zverev figure <span class="tag unverified">Do not quote as measured</span></h3>
+          <p>The October 2024 Beyond The Numbers piece lists the seven heaviest average backhands in the Top 10 — all Dimitrov/Ruud, 2,399–2,681 rpm. Zverev is absent, so his three-year surface averages fall below ~2,399 rpm in that dataset; no exact value is given and none is invented here. A forum citation of "US Open averages" puts Zverev at ~1,820 rpm (tour 1,935; Sinner 2,235 — Sinner's figure is primary, ATP Sep 2024, tour average 1,977 rpm) but it could not be traced to a primary page: <strong>reported, unverified</strong>. Direction is consistent across sources — Zverev is flatter than Sinner — the exact number is not established. A 2019 UbiTennis roundup places most backhands, including one sampled Zverev match, in a broad 1,800–2,300 rpm band.</p>
+        </div>
+
+        <div class="callout">
+          <h3>Single-match samples — labelled, not norms</h3>
+          <p><strong>Roland-Garros 2024 final (ATP Brain Game):</strong> Zverev's backhand produced 14 winners / 38 total errors (−24) against Alcaraz's 13 / 41 (−28) — marginally the better backhand wing in that final; the match was separated by forehands (Alcaraz 39 winners vs 24). <strong>Montreal 2017 final (ATP Brain Game, relayed):</strong> Zverev averaged 121 km/h (75 mph) on the topspin backhand coming into the final and 124 km/h (77 mph) early in it — a 2017 match sample, not a current norm. <strong>Australian Open 2021 (organiser stats via a stats site, second-hand):</strong> average backhand 107.8 km/h (67.0 mph), fastest single backhand 153.9 km/h (95.6 mph), 6th fastest of the men's draw — the lower tournament average likely reflects different inclusion rules; do not average these datasets together.</p>
+        </div>
+      </section>
+
+      <!-- ============ 5 · BIOMECHANICS ============ -->
+      <section aria-labelledby="s-biomech">
+        <div class="sec-head"><span class="sec-num">05</span><h2 id="s-biomech">The biomechanics frame</h2></div>
+        <div class="callout warn">
+          <h3>General two-hander benchmarks — these are NOT measurements of Zverev</h3>
+          <p>Populations are male collegiate players, experienced coaches, sub-elite players and juniors, mostly in lab or controlled on-court conditions. They describe how elite-style two-handers work mechanically. Zverev is assumed to sit inside this frame, but no study has measured him. Primary review: Genevois, Reid, Rogowski &amp; Crespo, <em>Journal of Sports Sciences and Medicine</em> (61 directly relevant articles).</p>
+        </div>
+
+        <table class="tbl">
+          <caption>Shoulder &amp; hip alignment at end of backswing — Reid &amp; Elliott 2002
+            <span class="cap-sub">18 male collegiate players, on-court. 0° = parallel to the baseline, 90° = perpendicular. The two-hander turns <em>less</em> than the one-hander — shoulders roughly perpendicular to the net, not beyond — and turns more for down-the-line than crosscourt. Coaching translation: turn early, not further.</span></caption>
+          <thead><tr><th scope="col">Alignment</th><th scope="col" class="num">2BH crosscourt</th><th scope="col" class="num">2BH down-line</th><th scope="col" class="num">1BH crosscourt</th><th scope="col" class="num">1BH down-line</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Shoulders</th><td class="num">79.5 ± 11.5°</td><td class="num">87.2 ± 9.5°</td><td class="num">117.2 ± 7.0°</td><td class="num">120.9 ± 6.8°</td></tr>
+            <tr><th scope="row">Hips</th><td class="num">58.0 ± 8.8°</td><td class="num">68.8 ± 10.8°</td><td class="num">90.1 ± 15.8°</td><td class="num">88.5 ± 9.4°</td></tr>
+          </tbody>
+        </table>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Trunk twist &amp; separation</h3>
+            <p><strong>Trunk twist</strong> (shoulder–hip angular difference, Fanchiang et al. 2013): two-hander <strong>29.4°</strong> vs one-hander 20.1°. <strong>Separation angle at contact</strong> (Stępień et al. 2011, 10 coaches): two-hander <strong>−6.4 ± 4.3°</strong> vs one-hander +9.2 ± 7.2° — negative means the two-hander's shoulders have rotated <em>past</em> the hips by contact; the one-hander's have not.</p>
+          </div>
+          <div class="card">
+            <h3>Pelvis speed is the engine</h3>
+            <p><strong>Pelvis angular velocity</strong> in the forward swing (Akutagawa &amp; Kojima 2005, 14 male collegiate players): two-hander <strong>538.5 ± 194.8 °/s</strong> vs one-hander 280.7 ± 108.8 °/s. The two-hander is a trunk-rotation stroke: pelvic/trunk speed compensates for a shorter hitting radius. Fanchiang also found the two-hander required 12% more shoulder rotation than the one-hander during acceleration.</p>
+          </div>
+          <div class="card">
+            <h3>Stępień 2011: structure &amp; arm roles</h3>
+            <p>The two-hander is a <strong>closed kinetic chain with 8 degrees of freedom</strong> (one-hander: open chain, 7) — more DOF but higher rigidity, because both arms connect to the trunk. Racket-handle velocity from trunk rotation at contact: <strong>2.09 ± 0.50 m/s</strong> (2BH) vs 0.94 ± 0.61 m/s (1BH). Non-dominant-side segment velocities peak at the wrist (6.85 m/s) at 96–100% of the acceleration phase. The authors' conclusion: <strong>the left (top) arm generates racket velocity; the right (bottom) arm stabilises and guides</strong> — the same division of labour as the (unverified) Zverev cue "left hand primary, right hand guide." Limits: 10 coaches, sponge ball, laboratory, closed stance, flat backhands — do not quote these velocities as tour-level values.</p>
+          </div>
+          <div class="card">
+            <h3>Impact position &amp; elbows</h3>
+            <p>Relative to the hip midpoint, one-hander impact is significantly <strong>further forward</strong> than two-hander impact, and crosscourt impacts are further forward than down-the-line (Reid &amp; Elliott 2002; the review cautions the hip-midpoint reference may shrink the true gap). The dominant arm is more flexed and the wrist more extended in the two-hander at impact. One-hander reference elbow angles: ~170° (backspin) / ~164° (topspin) — near-straight, not locked. The review gives <strong>no single canonical two-hander elbow angle</strong>; anyone quoting one is overreaching.</p>
+          </div>
+        </div>
+
+        <div class="callout" style="margin-top:22px">
+          <h3>Why the Eastern top hand wins — Busuttil et al. 2020/2022 <span class="tag analyst">Peer-reviewed · sub-elite sample</span></h3>
+          <p>In 16 sub-elite right-handers (Vicon, 250 Hz), an Eastern top-hand grip produced significantly faster horizontal racket-head velocity and post-impact ball speed than a Continental top-hand grip, with <strong>no difference in accuracy or spin rate</strong>. At impact, the Continental top hand showed a more extended elbow (46.8 ± 20.1° vs 60.9 ± 20.3°) and wrist (−43.0 ± 16.7° vs −34.7 ± 16.0°) — flagged as potentially more vulnerable for ulnar-side wrist load. This supports the tour-standard Eastern top hand, and Zverev's reported conservative-Eastern choice. Newer work (Loushin et al. 2022, juniors; Ruiz-Malagón et al. 2022) reinforces the trunk-vs-arm division of labour; neither measured Zverev.</p>
+        </div>
+      </section>
+
+      <!-- ============ 6 · COMPARISON ============ -->
+      <section aria-labelledby="s-compare">
+        <div class="sec-head"><span class="sec-num">06</span><h2 id="s-compare">Zverev vs Djokovic vs Sinner</h2></div>
+        <p class="sec-note">Only comparisons the sources actually make. On speed, Zverev ≈ Sinner (within 1–2 mph by surface); on spin, Sinner is heavier while Zverev is flatter — same pace, different ball flight: Zverev penetrates, Sinner dips and angles. On direction change, Djokovic goes down the line more often with disguise; Zverev goes less often but finishes more.</p>
+        <table class="tbl">
+          <caption>Head-to-head, as sourced
+            <span class="cap-sub">Grip head-to-head claims are <strong>not substantiated</strong>: no measurement-based source compares the three grips. All three sit inside the Continental-bottom / Eastern-top family per coaching literature.</span></caption>
+          <thead><tr><th scope="col">Dimension</th><th scope="col">Zverev</th><th scope="col">Djokovic</th><th scope="col">Sinner</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">BH Shot Quality 2024 <span class="tag primary">Primary</span></th><td><strong>8.13 (2nd)</strong></td><td>8.12 (3rd)</td><td>8.46 (1st)</td></tr>
+            <tr><th scope="row">Avg BH speed, 3-yr by surface <span class="tag primary">Primary</span></th><td>73 clay / 72 indoor</td><td>Not in the top-5 list (below 72)</td><td>75 clay / 73 outdoor / 73 indoor</td></tr>
+            <tr><th scope="row">BH spin</th><td>~1,820 rpm <span class="tag unverified">Unverified</span>; below the 2,399 rpm top-7 band</td><td>—</td><td>2,235 rpm (tour 1,977) <span class="tag primary">Primary</span></td></tr>
+            <tr><th scope="row">DTL frequency / winner % <span class="tag analyst">MCP to 2019</span></th><td>15.3% / 32.5%</td><td>21.2% / 16.7%</td><td>Not in the 2019 table</td></tr>
+            <tr><th scope="row">Top-hand grip</th><td>Conservative Eastern (reported)</td><td>Eastern forehand-style (generic tour-standard descriptions)</td><td>Eastern forehand-style (same generic sources)</td></tr>
+            <tr><th scope="row">Contact &amp; shape <span class="tag analyst">Analyst</span></th><td>Contact far in front, straight top arm, longer extension (vs Shelton); historically deeper court position</td><td>Redirect-at-the-last-moment DTL disguise is the coaching reference point</td><td>Takes the ball early on the baseline, flatter trajectory (5 cm lower net clearance, ATP), more spin at the same speed</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ============ 7 · TACTICS ============ -->
+      <section aria-labelledby="s-tactics">
+        <div class="sec-head"><span class="sec-num">07</span><h2 id="s-tactics">How the backhand is used tactically</h2></div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>The selective DTL weapon</h3>
+            <p>The pattern: hold crosscourt until the opponent leans, then change direction flat and early — enabled by contact in front and the straight top arm. MCP charting (to 2019) shows the low frequency / high finish profile (15.3% / 32.5% winners / 56.1% points won). ATP's Roland-Garros 2024 final analysis noted "several spectacular backhands down the line" for winners or to force running forehand errors, alongside ad-court dominance.</p>
+          </div>
+          <div class="card">
+            <h3>The backhand-to-backhand anchor</h3>
+            <p>Zverev's crosscourt backhand is the rally anchor opponents try to break up — in the Roland-Garros 2024 final, Alcaraz used 20 drop shots specifically to stop Zverev controlling rallies from the back with it. Clarke's assessment: getting into backhand exchanges in big moments favours Zverev. Against left-handers the matchup is extreme — 92–32 career, 45–1 since May 2023 (TennisAbstract via Clarke) — because the lefty crosscourt forehand feeds his backhand and his height and reach neutralise wide swinging serves.</p>
+          </div>
+          <div class="card">
+            <h3>Deep return + defensive conversion</h3>
+            <p>The ~5 m return position buys time against big servers and lets his frame drive returns at 67–77 mph with above-average spin (verified 2024 output, section 04). The trade-off, per analysts: it concedes angle — wide serves, serve-and-volley, drop shots — and lengthens recovery. The <strong>Steal rate of 37.2%</strong> (points won from defensive positions, 2024, primary) shows the deep game is backed by genuine defensive conversion, not just blocking.</p>
+          </div>
+          <div class="card">
+            <h3>Backhand over run-around</h3>
+            <p>Zverev's forehand has historically been the less reliable wing: ATP (Sep 2024) had his forehand Shot Quality reaching only 5th in 2024 after ranking 13th in 2023, while the backhand held 4th → 2nd. Analysts describe him hitting backhands from positions where most right-handers would run around to the forehand; opponents' counter-blueprint is width to the forehand to open the backhand side. <strong>No published inside-out forehand frequency for Zverev was found — none is quoted here.</strong></p>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:22px">
+          <h3>A reported shift — secondary only <span class="tag unverified">Secondary reporting</span></h3>
+          <p>A 2026 Tennis Majors data piece reports a season-level shift at Roland-Garros 2026: backhand winners per match up from 5.4 to 9.7 year-on-year, points decided in ≤4 shots up from 58% to 69%, average rally length down from 5.0 to 3.9 shots. Plausible, but not verified to a primary ATP page in this research — and a single-match secondary figure from the same piece (his backhand "pinned 73% cross-court" in the 2025 Australian Open final) should not be generalised.</p>
+        </div>
+      </section>
+
+      <!-- ============ 8 · CLUB TRANSLATION ============ -->
+      <section aria-labelledby="s-club">
+        <div class="sec-head"><span class="sec-num">08</span><h2 id="s-club">Club-player translation (3.0–5.0 NTRP, juniors)</h2></div>
+        <p class="sec-note">Labels: <span class="tag primary">E</span> supported by the biomechanics/tracking above · <span class="tag coach">C</span> coach consensus or drill, not trial-tested · <span class="tag unverified">X</span> do not copy.</p>
+        <div class="card">
+          <h3>Copy these</h3>
+          <ul class="plain">
+            <li><strong>Grip setup <span class="tag primary">E</span> <span class="tag coach">C</span></strong> — Bottom hand Continental (bevel 2), top hand Eastern-forehand hold (bevel 7 counting for the left hand), hands adjacent, set during the unit turn with the non-dominant hand on the throat. Busuttil et al. support Eastern (not Continental) for the top hand: faster racket head, same accuracy, less wrist extension. Check: pause at imagined waist-high contact — the strings should face the target without a wrist twist.</li>
+            <li><strong>Early unit turn <span class="tag primary">E</span></strong> — Shoulders and racket turn together as one piece on recognition, looking over the dominant (right) shoulder. Reid &amp; Elliott's numbers say the turn need only reach ~80–90° of shoulder alignment — <em>early beats big</em>. Drill <span class="tag coach">C</span>: partner feeds; film from the side and check the turn starts <em>before</em> the bounce — most club players start after it.</li>
+            <li><strong>Contact in front, with space <span class="tag primary">E</span></strong> — Meet the ball slightly forward of the body and to the backhand side, in front of the front hip — but not one-hander-far. Drill <span class="tag coach">C</span>: drop-feeds with a pause at contact (freeze; check elbow-to-body distance), then continuous feeds. Target: 7/10 controlled balls into the opposite service box before adding pace.</li>
+            <li><strong>Top hand as engine, bottom hand as guide <span class="tag primary">E</span></strong> — Stępień's velocities and the EMG literature say the non-dominant side drives. Drill <span class="tag coach">C</span>: left-hand-only (top-hand) forehand feeds from the service line to groove the "lefty forehand" feel, then re-add the bottom hand as stabiliser. Cue: "Hit a left-handed forehand; let the right hand ride."</li>
+            <li><strong>Trunk, not arms <span class="tag primary">E</span></strong> — Pelvis/trunk rotation is the power source (539 °/s benchmark; back-leg hip extension). Drill <span class="tag coach">C</span>: medicine-ball rotational throws, or shadow swings emphasising back-leg drive and shoulders rotating past the hips to a finish facing the net, elbows high over the right shoulder.</li>
+            <li><strong>Hold-then-drop timing <span class="tag coach">C</span></strong> — The Zverev-modelled cue "hold it, then drop it": hands up in the takeback, a brief hold, then a gravity drop into the swing. Drills: pause-at-top shadow swings (15 reps); drop-feed with pause (20 balls). A coach drill consistent with the early-preparation evidence — not experimentally validated.</li>
+          </ul>
+        </div>
+        <div class="dont">
+          <h3>Do NOT copy these <span class="tag unverified">X</span></h3>
+          <ol>
+            <li><strong>The straight top arm as a locked position.</strong> Zverev's straight-back-arm contact is an elite, height-and-timing-dependent solution. The club model (both elbows slightly bent, per Tennis.com) is safer at 3.0–5.0; forcing a locked straight arm typically jams contact and stresses the elbow and wrist. Aim for <em>extended through</em> contact, not <em>locked at</em> contact.</li>
+            <li><strong>Zverev's contact height.</strong> At 6′6″, his comfortable strike zone — and his ability to drive shoulder-high balls flat — is not yours. Shorter players must take high balls earlier, with more shape, or retreat; copying his flat drive from shoulder height produces net errors.</li>
+            <li><strong>The 5-metre return position.</strong> It works with pro serve speeds, a 198 cm reach, and elite recovery speed. At club level it concedes the wide serve, the drop shot, and the short angle, and turns every return into a defensive sprint. Return from ~0.5–1.5 m behind the baseline (adjust by server) and step in on second serves.</li>
+            <li><strong>Flat, low-spin trajectory at full pace.</strong> Zverev's ~73 mph flat backhand is backed by pro timing and a deep court position. Club players need net clearance and topspin margin first; add pace only when 7/10 balls land deep with shape.</li>
+            <li><strong>Backhand over forehand by default.</strong> Zverev can camp on the backhand because his is a top-two tour shot. Club players who avoid the forehand stunt both wings — run around <em>some</em> backhands to build the forehand, per normal development practice.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ 9 · COULD NOT VERIFY ============ -->
+      <section aria-labelledby="s-cnv">
+        <div class="sec-head"><span class="sec-num">09</span><h2 id="s-cnv">Could not verify — the open questions</h2></div>
+        <p class="sec-note">Stated plainly, because a research page that hides its gaps teaches false confidence. Each item below was searched for and not found in a credible source.</p>
+        <div class="card">
+          <ul class="verify">
+            <li><strong>Zverev bevel numbers</strong> for either hand, from any primary or measured source.</li>
+            <li><strong>Zverev's original grip self-description video</strong> — its existence is reported via forum only; wording, date and context unverified.</li>
+            <li><strong>Zverev-specific backhand spin (rpm), net clearance, contact height/coordinates, stance frequencies, and takeback displacement</strong> — not published in the ATP/TDI articles found; Hawk-Eye point-level data are not public.</li>
+            <li><strong>Backhand-side-only return stats</strong> (in %, speed, spin split by wing) — ATP publishes combined return figures only.</li>
+            <li><strong>Recent-season (2023–2026) crosscourt vs down-the-line percentages</strong> from primary tracking — only pre-2020 Match Charting Project charting and single-match secondary figures were found.</li>
+            <li><strong>Inside-out forehand frequency / run-around rate</strong> for Zverev — discussed qualitatively by analysts, never quantified in the sources found.</li>
+            <li><strong>Any peer-reviewed kinematic measurement of Zverev himself</strong> (joint angles, segment velocities, EMG) — none found; all biomechanics numbers on this page are general-population benchmarks.</li>
+            <li><strong>2026 season tracking</strong> — the most recent full TDI leaderboards located are from 2024; 2025–2026 figures come from analyst/secondary reporting.</li>
+          </ul>
+        </div>
+        <div class="callout warn" style="margin-top:22px">
+          <h3>Disagreements on record</h3>
+          <p><strong>Grip:</strong> Continental bottom (Yandell + Baldissera, coaching consensus) vs the forum-reported "completely eastern" self-description — unresolved. <strong>Takeback:</strong> "compact" vs Clarke's "longer than Shelton's" vs Aleks Coach's "held high" — unquantified; no label is taught as fact here. <strong>Arm structure:</strong> straight top arm (Zverev, per Yandell/Clarke) vs bilaterally flexed elbows (Loushin 2022 juniors) — a population difference, not a true contradiction, but it blocks any universal elbow-angle claim. <strong>Court position:</strong> "always deep" vs "moved up in 2026" — reconciled by separating return position from rally position; both claims are analyst-level. <strong>Shot Quality rank:</strong> 4th (Sep 2024) vs 2nd (Dec 2024) at the same ~8.12–8.13 score — date-sensitive snapshot, not a data conflict.</p>
+        </div>
+      </section>
+
+      <!-- ============ 10 · SOURCES ============ -->
+      <section aria-labelledby="s-sources" class="sources">
+        <div class="sec-head"><span class="sec-num">10</span><h2 id="s-sources">Sources</h2></div>
+        <p class="sec-note">Every figure on this page traces to one of these. All were read live on 28 November 2026 during the research.</p>
+
+        <h3>Primary — tracking (ATP / TDI / TennisViz)</h3>
+        <ol>
+          <li>ATP Infosys Beyond The Numbers, "Dimitrov's damaging forehand tops the charts", 30 Oct 2024 — <a href="https://www.atptour.com/en/news/dimitrov-infosys-atp-beyond-the-numbers-october-2024/">atptour.com</a></li>
+          <li>ATP TDI Insights, "Top 5 on serve &amp; return, Zverev is double trouble", 11 Sep 2024 — <a href="https://www.atptour.com/en/news/zverev-2024-insights/">atptour.com</a></li>
+          <li>ATP TDI 2024 leaderboards, "Sinner Supremacy", 6 Dec 2024 — <a href="https://www.atptour.com/en/news/sinner-insights-2024-december">atptour.com</a></li>
+          <li>ATP TDI Insights, Sinner 2024 (backhand speed/spin/clearance frame) — <a href="https://www.atptour.com/en/news/sinner-2024-insights/">atptour.com</a></li>
+          <li>ATP Brain Game, Roland-Garros 2024 final, 9 Jun 2024 — <a href="http://www.atptour.com/en/news/alcaraz-zverev-roland-garros-2024-final-brain-game/">atptour.com</a></li>
+        </ol>
+
+        <h3>Primary — peer-reviewed biomechanics</h3>
+        <ol start="6">
+          <li>Genevois, Reid, Rogowski &amp; Crespo, "Performance Factors Related to the Different Tennis Backhand Groundstrokes: A Review", <em>Journal of Sports Sciences and Medicine</em> — <a href="https://www.jssm.org/reviewjssm-14-194.xml.xml">review</a> · <a href="https://www.jssm.org/mobile/ShowTable.php?jid=jssm-14-194.xml&TableId=table001">Table 1</a> · <a href="https://www.jssm.org/mobile/ShowTable.php?jid=jssm-14-194.xml&TableId=table002">Table 2</a></li>
+          <li>Stępień, Bober &amp; Zawadzki (2011), <em>Journal of Human Kinetics</em> 30:37–47 — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3588639/">PMC full text</a></li>
+          <li>Busuttil et al. (2020/2022) grip kinematics; Busuttil et al. (2021) coach survey — <a href="https://vuir.vu.edu.au/49064/7/ISBS2021_PERSPECTIVES%20AND%20PRACTICES%20OF%20ACCREDITED%20TENNIS%20COACHES%20WHEN%20DEVELOPING%20STROKE%20TECHNIQUE.pdf">ISBS 2021 paper (PDF)</a></li>
+          <li>Loushin et al. (2022), <em>Applied Sciences</em> 12:4638 — <a href="https://mdpi-res.com/d_attachment/applsci/applsci-12-04638/article_deploy/applsci-12-04638.pdf">article (PDF)</a></li>
+          <li>Ruiz-Malagón et al. (2022), <em>International Journal of Racket Sports Science</em> 4(1) — <a href="https://journal.racketsportscience.org/index.php/ijrss/article/download/64/105/">article</a></li>
+        </ol>
+
+        <h3>Coaching / analyst (labelled, not primary)</h3>
+        <ol start="11">
+          <li>Yandell, Tennis.com, "Freeze Frame: Alexander Zverev's backhand", 30 Mar 2017 — <a href="https://www.tennis.com/news/articles/freeze-frame-alexander-zverev-s-backhand">tennis.com</a></li>
+          <li>Baldissera, UbiTennis technical analysis, 8 Jan 2017 — <a href="https://www.ubitennis.net/2017/01/technical-analysis-alexander-zverev-the-shot-making-ability-of-a-future-world-no-1/">ubitennis.net</a></li>
+          <li>Sackmann, Tennis Abstract / Match Charting Project, "A First Look at the Down-the-Line Backhand", 13 Dec 2019 — <a href="https://www.tennisabstract.com/blog/2019/12/13/a-first-look-at-the-down-the-line-backhand/">tennisabstract.com</a></li>
+          <li>Clarke, Hugh Clarke Substack, Shelton vs Zverev preview, 13 Sep 2026 — <a href="https://hughclarke.substack.com/p/shelton-vs-zverev-us-open-final-preview">hughclarke.substack.com</a></li>
+          <li>Tennis.com, "Six Steps to the Perfect Two-Handed Backhand" — <a href="https://www.tennis.com/news/articles/six-steps-to-the-perfect-two-handed-backhand">tennis.com</a></li>
+          <li>USTA grips &amp; preparation brochure — <a href="http://s3.amazonaws.com/usta../media/zverev-two-handed-backhand-research/../media/zverev-two-handed-backhand-research/576/15/grips_preparation_serve_brochure_8_5x11.pdf">ustaassets (PDF)</a></li>
+          <li>Aleks Coach, "Two-Handed Backhand: Stop Dropping the Racket Too Early" — <a href="https://www.alekscoach.com/blog/two-handed-backhand-racket-drop">alekscoach.com</a></li>
+        </ol>
+
+        <h3>Secondary / unverified (used only with explicit caveats)</h3>
+        <ol start="18">
+          <li>Tennis Warehouse forum, "Zverev Backhand Grip?", 2022 — <a href="https://tt.tennis-warehouse.com/index.php?threads/zverev-backhand-grip.727933/">tt.tennis-warehouse.com</a></li>
+          <li>Tennis Warehouse forum, "Best backhand – 2024" (US Open spin citation) — <a href="https://tt.tennis-warehouse.com/index.php?threads/best-backhand-2024-atp-top-50-under-30.778185/">tt.tennis-warehouse.com</a></li>
+          <li>UbiTennis, "Topspin Rate: What The 2019 Stats Tell Us" — <a href="https://www.ubitennis.net/2020/02/topspin-rate-2019-stats-tell-us/">ubitennis.net</a></li>
+          <li>Tennis Majors, Zverev attacking data piece (2026) — <a href="https://www.tennismajors.com/atp/yes-zverev-is-attacking-more-than-ever-you-wouldnt-know-it-but-the-data-does-852774.html">tennismajors.com</a></li>
+          <li>TooManyRackets, backhand speeds (Australian Open 2021 relay) — <a href="https://toomanyrackets.com/backhand-speeds-in-pro-tennis/">toomanyrackets.com</a></li>
+        </ol>
+        <p style="margin-top:18px">Video: ATP Tour Facebook reel (Zverev vs Alcaraz, Nitto ATP Finals, Torino), posted 12 Nov 2026 — <a href="https://www.facebook.com/reel/2601551740351941/">facebook.com/reel/2601551740351941</a>. Also referenced: ATP Brain Game, Montreal 2017 final (relayed) — <a href="https://www.tenniscourtsmap.com/brain-game-zverev-starts-aggressive-doesnt-look-back-against-federer/">tenniscourtsmap.com</a>; HEAD/Zverev tips clip — <a href="https://www.instagram.com/reel/Dc8UKeVzRsd/">instagram.com</a>.</p>
+      </section>
+
+      <footer>
+        Deep research compiled 28 November 2026 from the sources above. Primary tracking figures are ATP/TDI/TennisViz; biomechanics figures are general two-handed-backhand benchmarks from peer-reviewed studies of collegiate players, coaches, sub-elite players and juniors — not measurements of Alexander Zverev. Coaching and analyst claims are labelled as such throughout.
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+        function select(tab, focus) {
+          tabs.forEach(function (t) {
+            var on = t === tab;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            t.tabIndex = on ? 0 : -1;
+            document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+          });
+          if (focus) tab.focus();
+        }
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener('click', function () { select(tab, false); });
+          tab.addEventListener('keydown', function (e) {
+            var j = null;
+            if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+            else if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+            else if (e.key === 'Home') j = 0;
+            else if (e.key === 'End') j = tabs.length - 1;
+            if (j !== null) { e.preventDefault(); select(tabs[j], true); }
+          });
+        });
+      })();
+    </script>
+  <nav class="post-nav">
+  <a href="index.html">&larr; Research Index</a>
+  <a href="index.html">All Research</a>
+  <a href="musetti-one-handed-backhand-research.html">Musetti One-Handed Backhand Research &rarr;</a>
+</nav>
+<footer class="tu-footer">
+  <p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
+  <p class="meta">Tennis Unified Library · Tennis Future Lab · Research Index</p>
+</footer>
+</body>
+</html>
