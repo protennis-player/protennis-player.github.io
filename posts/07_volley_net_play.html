@@ -1,112 +1,345 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Stop Swinging at Volleys: Pro Net Mechanics — Tennis Unified Library</title>
-  <meta name="description" content="Elite volley biomechanics: sudden deceleration, keeping the racquet head above the wrist (L-position), and diagonal footwork into contact.">
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="canonical" href="https://protennis-player.github.io/posts/07_volley_net_play.html">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Stop Swinging at Volleys: Pro Net Mechanics — Tennis Unified Library">
-  <meta property="og:description" content="Elite volley biomechanics: sudden deceleration, keeping the racquet head above the wrist (L-position), and diagonal footwork into contact.">
-  <meta property="og:url" content="https://protennis-player.github.io/posts/07_volley_net_play.html">
-  <meta property="og:site_name" content="Tennis Unified Library">
-  <meta property="og:image" content="https://protennis-player.github.io/media/swing-plane-diagram.webp">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Stop Swinging at Volleys: Pro Net Mechanics — Tennis Unified Library">
-  <meta name="twitter:description" content="Elite volley biomechanics: sudden deceleration, keeping the racquet head above the wrist (L-position), and diagonal footwork into contact.">
-  <meta name="twitter:image" content="https://protennis-player.github.io/media/swing-plane-diagram.webp">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="canonical" href="https://protennis-player.github.io/posts/07_volley_net_play.html">
+<style>
+.breadcrumb{max-width:880px;margin:0 auto;padding:22px 20px 0}
+.breadcrumb,.breadcrumb a{color:#54656f}
+.hero p,.section-head p,.meta{color:#44503f}
+.eyebrow{color:#17573a}
+.site-top .site-brand,.site-top .brand{color:#d4ff14}
+.site-top .site-nav a.active{color:#d4ff14}
+.post-nav{max-width:880px;margin-left:auto;margin-right:auto;padding-left:20px;padding-right:20px}
+.tu-footer,.tu-footer p,.tu-footer a{color:#54656f}
+h1{color:#14201a}
+@media (prefers-color-scheme: dark){
+.breadcrumb,.breadcrumb a{color:#a7b7c2}
+.hero p,.section-head p,.meta{color:#c3ccb8}
+.eyebrow{color:#8fd0a8}
+.tu-footer,.tu-footer p,.tu-footer a{color:#a7b7c2}
+h1{color:#edf4f7}
+}
+</style>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Guide 07 — Pro Net Mechanics: Deep Research</title>
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#eef2e9; --ink:#1c2318; --muted:#5a6652;
+  --line:#d8ddd0; --accent:#1e5c2e; --accent-ink:#ffffff; --warn:#8a5a00; --warn-bg:#fdf3d7;
+  --bad:#8f1d1d; --bad-bg:#fbe9e7; --good:#1e5c2e; --good-bg:#e6f0e4; --mid:#6b4e00; --mid-bg:#f7ecd0;
+  --chip:#eef2e9;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#12160f; --surface:#1c2118; --surface2:#232a1e; --ink:#eef2e6; --muted:#b3bfa6;
+    --line:#394233; --accent:#7bc98a; --accent-ink:#10160e; --warn:#f0c96a; --warn-bg:#3a3013;
+    --bad:#ff9d94; --bad-bg:#3d1a16; --good:#8fd69a; --good-bg:#1d3320; --mid:#f0c96a; --mid-bg:#3a3013;
+    --chip:#232a1e;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.65;font-size:17px}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px 64px}
+header.hero{padding:36px 0 8px}
+.kicker{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 10px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.9rem,5.5vw,2.9rem);line-height:1.12;margin:0 0 14px;font-weight:700;color:var(--ink)}
+h2{font-family:Georgia,serif;font-size:1.55rem;line-height:1.25;margin:44px 0 12px;color:var(--ink)}
+h3{font-size:1.12rem;margin:26px 0 8px;color:var(--ink)}
+p{margin:0 0 14px}
+.lede{font-size:1.08rem;color:var(--ink)}
+.meta{color:var(--muted);font-size:.9rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0}
+.soft{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:16px 0}
+video{width:100%;border-radius:10px;background:#000;display:block}
+figure{margin:16px 0}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
+.vidgrid{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:760px){.vidgrid{grid-template-columns:1fr 1fr}}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin-bottom:7px}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--ink);border:1px solid var(--line);vertical-align:middle}
+.tag.primary{background:var(--good-bg);color:var(--good);border-color:var(--line)}
+.tag.secondary{background:var(--mid-bg);color:var(--mid);border-color:var(--line)}
+.verdict{display:inline-block;font-weight:800;font-size:.82rem;padding:3px 10px;border-radius:6px;margin-bottom:6px}
+.v-good{background:var(--good-bg);color:var(--good)}
+.v-mid{background:var(--mid-bg);color:var(--mid)}
+.v-bad{background:var(--bad-bg);color:var(--bad)}
+.claim{border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:14px 0;background:var(--surface)}
+.claim p:last-child{margin-bottom:0}
+.claim .old{font-style:italic;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin:12px 0 18px;background:var(--surface)}
+caption{text-align:left;font-weight:700;padding:6px 0;color:var(--ink)}
+th,td{border:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
+th{background:var(--surface2);color:var(--ink);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.small{font-size:.88rem;color:var(--muted)}
+.warnbox{background:var(--warn-bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:16px 0}
+.player{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0;background:var(--surface)}
+.player h3{margin-top:0}
+.statline{font-weight:700}
+footer{border-top:1px solid var(--line);margin-top:48px;padding-top:18px;color:var(--muted);font-size:.9rem}
+.sources{font-size:.92rem;word-break:break-word}
+.sources li{margin-bottom:9px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <header class="site-top"><a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a><nav class="site-nav" aria-label="Sections"><a href="https://protennis-player.github.io/index.html">Home</a><a href="../index.html#tennis-research">Tennis Research</a><a class="active" href="../index.html#stroke-guides">Stroke Guides</a><a href="../blog/index.html">Blog (107)</a><a href="https://rss.com/podcasts/the-power-of-now/" target="_blank" rel="noopener">Podcast</a><a href="https://tenniskb.github.io/" target="_blank" rel="noopener">Tennis Unified Library</a><a href="https://tenniskb.github.io/books/" target="_blank" rel="noopener">Books</a></nav></header>
+<header class="site-top">
+<a class="site-brand" href="https://tenniskb.github.io/"><img src="../assets/tfl_logo.png" alt="Tennis Unified Library logo"><span>Tennis Unified</span></a>
+<nav class="site-nav" aria-label="Primary">
+<a href="../index.html">Tennis Research</a>
+<a href="../research/index.html">Research Index</a>
+<a href="../index.html#stroke-guides" class="active">Stroke Guides</a>
+<a href="../research/taichi-volley.html">Taichi Volley</a>
+</nav>
+<div class="site-right">Tennis Unified Library</div>
+</header>
+<nav class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="../index.html#stroke-guides">Stroke Guides</a> / #07 Stop Swinging at Volleys: Pro Net Mechanics</nav>
+<div class="wrap">
 
-  <main class="wrap">
-    <div class="breadcrumb"><a href="https://tenniskb.github.io/">Home</a> / <a href="../index.html">Tennis Research</a> / <a href="../index.html#stroke-guides">Stroke Guides</a> / Stop Swinging at Volleys: Pro Net Mechanics</div>
+<header class="hero">
+<p class="kicker">Guide 07 · Deep Research Edition</p>
+<h1>Stop Swinging at Volleys: Pro Net Mechanics</h1>
+<p class="lede">The old guide got the core idea right — a volley is a redirect, not a groundstroke — then buried it under absolutes: a “locked” wrist, “no backswing,” “always step with the opposite foot,” and passing shots arriving at “90+ mph.” This rebuild keeps what the evidence supports, corrects what it refutes, and labels everything else honestly. No peer-reviewed biomechanics exists for any of the five named players; every player-specific technique claim below is coaching description or tracking data, and is labelled as such.</p>
+<p class="meta">Research read 28 November 2026. Evidence labels: <span class="tag primary">Peer-reviewed / primary</span> <span class="tag secondary">Secondary / crowdsourced</span> <span class="tag">Coaching description</span></p>
+</header>
 
-    <header class="post-head">
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow">Biomechanics Guide #07 · Volley &amp; Net Play</div>
-          <h1>Stop Swinging at Volleys: Pro Net Mechanics</h1>
-          <p class="muted">Net Play Models · Carlos Alcaraz, Jannik Sinner, Roger Federer, Novak Djokovic, Aryna Sabalenka</p>
-        </div>
-        <img class="site-logo" src="../assets/tfl_logo.png" alt="TFL Tennis Future Lab logo">
-      </div>
-    </header>
+<h2>Watch first: the reel</h2>
+<p>Carlos Alcaraz’s low drop volley against Casper Ruud at the Rolex Paris Masters, from Tennis TV — the same source reel used in the companion <a href="../research/taichi-volley.html">Taichi volley research</a> and <a href="../research/volley-direction-carving.html">volley direction-carving research</a>. Alcaraz is model #1 in this guide, so the clip is a deliberate visual anchor.</p>
 
-    <article class="article-body">
-      <p class="article-lead">At the elite level, finishing at the net is all about braking momentum, keeping the racquet head above the wrist, and absorbing or redirecting pace with minimal joint motion.</p>
+<div class="vidgrid">
+<figure>
+<video controls playsinline preload="metadata" poster="../media/guide-07-pro-net-mechanics-research/contact_sheet.jpg" src="../media/guide-07-pro-net-mechanics-research/volley_reel.mp4"></video>
+<figcaption>Original speed — Tennis TV reel via Facebook (reel 988079243776455).</figcaption>
+</figure>
+<figure>
+<video controls playsinline preload="metadata" poster="../media/guide-07-pro-net-mechanics-research/contact_sheet.jpg" src="../media/guide-07-pro-net-mechanics-research/volley_slowmotion_0.5x.mp4"></video>
+<figcaption>0.5× slow motion — same point, for watching the frame and the feet.</figcaption>
+</figure>
+</div>
+<figure>
+<img src="../media/guide-07-pro-net-mechanics-research/contact_sheet.jpg" alt="Contact sheet of frames from the Alcaraz drop volley point against Ruud" style="width:100%;border-radius:10px;display:block"/>
+<figcaption>Contact sheet from the same point.</figcaption>
+</figure>
 
-      <div class="phase-grid">
-        <div class="phase-card"><h3>1. Carlos Alcaraz — Explosive First-Step Burst &amp; Soft-Hand Deceleration</h3><p>Alcaraz transitions to the net behind heavy forehands using rapid acceleration, then executes a crisp, wide split-step just before his opponent makes contact. His secret is sudden deceleration: his lower body anchors low to the court while his Continental grip and relaxed fingers absorb 90+ mph passing shots into feathered drop volleys.</p></div>
-        <div class="phase-card"><h3>2. Jannik Sinner — Linear Forward Momentum &amp; Compact Shoulder Block</h3><p>Sinner follows deep, heavy baseline strikes that pin opponents behind the court. At the net, he keeps his elbows tucked well in front of his torso with a locked wrist angle, using a short, linear forward step with the opposite foot to punch deep, skidding volleys into the open court without any backswing.</p></div>
-        <div class="phase-card"><h3>3. Roger Federer — Quiet Head, Diagonal Step &amp; L-Position Stability</h3><p>The textbook model of net biomechanics. Federer&#x27;s head stays completely still from split-step to follow-through while his racquet head stays above his wrist (the &quot;L-position&quot;). Instead of lunging straight at the ball, he steps diagonally toward the contact point—creating natural underspin slice and pinpoint placement.</p></div>
-        <div class="phase-card"><h3>4. Novak Djokovic — Low Center of Gravity &amp; Defensive Absorption</h3><p>Djokovic excels at handling low, dipping passing shots below net height. Rather than bending at the waist (which drops the racquet head), he drops his hips vertically into a deep squat, keeping his spine upright and the racquet face slightly open so he can lift low balls cleanly over the tape.</p></div>
-        <div class="phase-card"><h3>5. Aryna Sabalenka — Aggressive Court-Closing &amp; High-Contact Put-Aways</h3><p>Sabalenka uses her massive baseline weight to force short replies, closing the net quickly to cut off angles. On high and mid-height volleys, she keeps her non-hitting arm engaged for balance and drives her body weight linearly through a firm Continental grip.</p></div>
-      </div>
+<div class="warnbox">
+<strong>What this reel cannot tell you.</strong> It is an edited highlight of a single point. Reaction times, grip force, wrist angle, and step patterns <em>cannot</em> be measured from these frames. Treat it as a picture of the finished product — every mechanical claim on this page comes from the research below, not from reading the video.
+</div>
 
-      <div class="callout-grid">
-        <div class="callout-box mistake">
-          <div class="callout-label">#1 Club Player Mistake</div>
-          <p>Swinging back or breaking the wrist downward (&quot;chopping&quot;) on volleys, which pops the ball up or sends it straight into the bottom of the net.</p>
-        </div>
-        <div class="callout-box cue">
-          <div class="callout-label">On-Court Feel Cue</div>
-          <p>Keep your elbows in front of your ribs, keep the racquet head higher than your wrist, and step diagonally into the ball with your opposite foot as you make contact.</p>
-        </div>
-        <div class="callout-box question">
-          <div class="callout-label">Self-Check Question</div>
-          <p>Which net skill gives you the biggest challenge on court—timing your split-step during the transition, or handling low volleys below the net?</p>
-        </div>
-      </div>
+<h2>Executive takeaways</h2>
+<div class="card">
+<ul>
+<li><strong>The physics is right; the absolutes are wrong.</strong> Volleys are redirect/punch shots with a stable ~90° forearm–racket frame, a position-dependent backswing, and mixed step patterns — not “no backswing,” not a “locked wrist,” not “always the opposite foot.”</li>
+<li><strong>Drop volleys are soft because the racket barely moves.</strong> In Furuya et al. 2021, drop volleys returned ~40% of incoming speed versus ~100%+ for standard volleys — because pre-impact racket speed is low and the racket gets pushed <em>back</em> after impact, not because muscles suddenly relax at contact. Muscle activity gradually <em>increases</em> toward impact in both shot types.</li>
+<li><strong>Net success is remarkably even; net frequency is not.</strong> In crowdsourced Match Charting Project (MCP) career data, all five players won ~70–73% of net points — but Federer came in on 15.3% of points and Sabalenka on just 8.5%. The models differ in <em>when</em> they come in, not in how well it works when they do.</li>
+<li><strong>“90+ mph passing shots” is not the norm.</strong> ATP Top-10 average groundstroke speeds are 75 mph forehand / 68 mph backhand (Infosys/TDI, via ATP). You are training to redirect tour-average pace, not rockets.</li>
+<li><strong>The step rule is refuted.</strong> Two skilled-player studies disagree sharply on how often the same-side (ipsilateral) step is used — Chow et al.: forehand 45% / backhand 34%; Chao et al.: forehand 67% / backhand 86% — but both agree it is common. No universal opposite-foot rule survives.</li>
+<li><strong>There are no magic numbers for the volley itself.</strong> No measured volley face-angle degrees and no volley spin rates exist in the peer-reviewed literature. Any guide quoting them invented them.</li>
+<li><strong>Copy selectivity before technique.</strong> Sinner’s profile — in on only 9.8% of points, winning 72.7% of them — is the most transferable club model: come in behind a ball that is already hurting your opponent.</li>
+</ul>
+</div>
 
-      <div class="tag-row">
-        <span class="tag-pill">#TennisBiomechanics</span>
-        <span class="tag-pill">#TennisVolley</span>
-        <span class="tag-pill">#NetPlay</span>
-        <span class="tag-pill">#TaichiVolley</span>
-        <span class="tag-pill">#TennisCoaching</span>
-      </div>
-    </article>
+<h2>Claim audit: the old guide, claim by claim</h2>
+<p>Each claim from the guide this page replaces, with its verdict from the research.</p>
 
-    <section class="media-shelf" aria-label="Biomechanics media resources">
-      <div class="media-card">
-        <div class="media-kicker">Conceptual biomechanics visual</div>
-        <h2>Volley Structure, Contact &amp; Recovery</h2>
-        <img class="media-visual" src="../media/07-volley-net-play.svg" alt="Conceptual biomechanics diagram for volley structure, contact, and recovery">
-        <p>Movement relationship diagram illustrating key kinetic-chain timing and structural alignment.</p>
-      </div>
-      <div class="media-card">
-        <div class="media-kicker">Visual study + video reference</div>
-        <img class="media-photo" src="../media/swing-plane-diagram.webp" alt="Swing plane, stance, and contact geometry diagram">
-        <p class="media-credit">Contact plane and structural frame alignment from the Tennis Unified Library.</p>
-        <p>Explore slow-motion pro footage and coaching breakdowns for <strong>volley structure, contact, and recovery</strong>.</p>
-        <a class="media-video-link" href="https://www.youtube.com/results?search_query=tennis+volley+net+play+technique" target="_blank" rel="noopener">Watch video breakdowns →</a>
-      </div>
-    </section>
+<div class="claim">
+<span class="verdict v-mid">(a) Mostly supported, overstated</span>
+<p class="old">“Finishing at the net is all about braking momentum, keeping the racquet head above the wrist, and absorbing or redirecting pace with minimal joint motion.”</p>
+<p>Redirect/punch mechanics and a stable frame are measured (see MDPI 2026 below). But “minimal joint motion” is false: Elliott et al. 1988 found movement at the shoulder, elbow <em>and</em> wrist, with the limb and racket moving as a unit. “Braking momentum” is a metaphor — it has never been quantified. Keep the idea, drop the absolutes.</p>
+</div>
 
-    <aside class="related-links" aria-label="Related research">
-      <strong>Continue reading</strong>
-      <a href="../research/taichi-volley.html">Taichi Principles in the Tennis Volley →</a>
-      <a href="https://tenniskb.github.io/drills/">Tennis Unified: Drill Studio →</a>
-      <a href="08_overhead_footwork.html">Guide #08: Overhead &amp; Lob Recovery →</a>
-    </aside>
+<div class="claim">
+<span class="verdict v-mid">(b) Partly refuted</span>
+<p class="old">Alcaraz — “crisp, wide split-step just before his opponent makes contact… relaxed fingers absorb 90+ mph passing shots into feathered drop volleys.”</p>
+<p>Alcaraz’s net excellence is real (72.2% of net points won, MCP). But split-step timing is generic elite behaviour, not an Alcaraz-specific measured trait; 90+ mph is not the norm for passing shots (Top-10 averages: 75 mph forehand, 68 mph backhand); and the drop-volley softness mechanism is misdescribed — softness comes from low pre-impact racket speed and a compliant grip set <em>before</em> impact, not fingers relaxing during a ~5 ms contact (Furuya 2021; Brody).</p>
+</div>
 
-    <nav class="post-nav" aria-label="Guide navigation">
-      <a href="06_return_of_serve.html">← #06 0.45 Seconds to React: Elite Return Mechanics</a>
-      <a href="../index.html#stroke-guides">All 8 Guides</a>
-      <a href="08_overhead_footwork.html">#08 Stop Backpedaling on Lobs: Pro Overhead Mechanics →</a>
-    </nav>
+<div class="claim">
+<span class="verdict v-bad">(c) Refuted as written</span>
+<p class="old">Sinner — “elbows tucked well in front of his torso with a locked wrist angle, using a short, linear forward step with the opposite foot to punch deep, skidding volleys… without any backswing.”</p>
+<p>No player-specific biomechanics for Sinner exists. “Locked wrist” contradicts Elliott 1988 and MDPI 2026 (the frame is stable, the joint is not frozen). “Opposite foot, always” contradicts Chao and Chow. “No backswing” contradicts Elliott’s service-line data. What <em>is</em> real: Sinner’s selectivity and compactness — 9.8% net frequency, 72.7% won (MCP), supported by tracking and commentary.</p>
+</div>
 
-    <footer class="tu-footer">
-      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
-      <div class="tu-footer__meta">Tennis Unified Library · Tennis Future Lab · <a href="../research/index.html">Research Index</a></div>
-    </footer>
-  </main>
+<div class="claim">
+<span class="verdict v-mid">(d) Coaching-supported, unmeasured</span>
+<p class="old">Federer — “head stays completely still from split-step to follow-through while his racquet head stays above his wrist (the ‘L-position’)… steps diagonally toward the contact point — creating natural underspin slice.”</p>
+<p>A still head and racket-above-wrist are the standard Federer coaching description (Tennis.com), with an explicit exception: on ankle-high balls the racket head must go <em>below</em> the ball. “Completely still” is an absolute no measurement supports, and there is no measured spin data linking a diagonal step to underspin. Keep it as coaching description; drop the absolutes.</p>
+</div>
+
+<div class="claim">
+<span class="verdict v-mid">(e) Coaching consensus — not Djokovic-measured</span>
+<p class="old">Djokovic — “drops his hips vertically into a deep squat, keeping his spine upright and the racquet face slightly open so he can lift low balls cleanly over the tape.”</p>
+<p>Lowering with knees and hips rather than bending at the waist is unanimous coaching (Bollettieri via Tennis.com): waist-bending drops the racket head and forces wrist compensation. But no kinematic study of low volleys — and no Djokovic-specific data — exists. This is general technique, not a measured Djokovic signature. Contact below net height does require a slightly open face to lift the ball; that is universally taught and never quantified in degrees.</p>
+</div>
+
+<div class="claim">
+<span class="verdict v-mid">(f) Plausible coaching description</span>
+<p class="old">Sabalenka — “closing the net quickly to cut off angles… keeps her non-hitting arm engaged for balance and drives her body weight linearly through a firm Continental grip.”</p>
+<p>Closing behind power and an improved first volley are supported by commentary (Laura Robson via TNT/Tennis Gazette). The grip and non-hitting-arm details are unmeasured. And her MCP profile — net frequency just 8.5% — shows <em>selective</em> closing behind already-forcing balls, not constant net-rushing.</p>
+</div>
+
+<div class="claim">
+<span class="verdict v-bad">(g) No evidence base for “#1”</span>
+<p class="old">“#1 Club Player Mistake: swinging back or breaking the wrist downward (‘chopping’) on volleys.”</p>
+<p>Swinging back from close to net and flexing the wrist are genuine, commonly taught faults — wrist flexion drops the racket head and makes the face unpredictable, popping the ball up or netting it (coaching description; no peer-reviewed outcome study quantifies it). But the “#1” ranking is invented. No evidence ranks club volley faults. The fault stays; the superlative goes.</p>
+</div>
+
+<div class="claim">
+<span class="verdict v-mid">(h) Mixed — step part refuted</span>
+<p class="old">Feel cue: “Keep your elbows in front of your ribs, keep the racquet head higher than your wrist, and step diagonally into the ball with your opposite foot as you make contact.”</p>
+<p>Elbows in front and racket head above the wrist are standard coaching, consistent with the measured stable frame. The universal diagonal opposite-foot step is refuted: same-side steps occur in 34–86% of volleys depending on study and side. Rewrite: <strong>step toward the ball — diagonal when you can, same-side when you are stretched.</strong></p>
+</div>
+
+<h2>The five net players, measured</h2>
+<p>The only systematic career net data available is the Match Charting Project (MCP) — volunteer-charted, not official ATP/WTA data, updated 23 November 2026. Official “net points won” stats exist per match, but no official career leaderboard was found. Treat MCP as the best available <span class="tag secondary">secondary</span> source.</p>
+
+<table>
+<caption>Career net data — Match Charting Project (crowdsourced, secondary)</caption>
+<thead><tr><th>Player</th><th class="num">Charted matches</th><th class="num">Serve-&amp;-volley freq / won</th><th class="num">Net freq / won</th></tr></thead>
+<tbody>
+<tr><td><strong>Federer</strong></td><td class="num">819</td><td class="num">10.8% / 69.2%</td><td class="num"><strong>15.3% / 70.7%</strong></td></tr>
+<tr><td><strong>Alcaraz</strong></td><td class="num">285</td><td class="num">5.9% / 75.0%</td><td class="num"><strong>12.4% / 72.2%</strong></td></tr>
+<tr><td><strong>Djokovic</strong></td><td class="num">676</td><td class="num">2.5% / 70.8%</td><td class="num"><strong>11.2% / 70.5%</strong></td></tr>
+<tr><td><strong>Sinner</strong></td><td class="num">336</td><td class="num">1.8% / 70.6%</td><td class="num"><strong>9.8% / 72.7%</strong></td></tr>
+<tr><td><strong>Sabalenka</strong></td><td class="num">515</td><td class="num">0.8% / 62.6%</td><td class="num"><strong>8.5% / 71.5%</strong></td></tr>
+</tbody>
+</table>
+<p class="small">Reading it: Federer is the volume net player; Alcaraz is the modern high-frequency, high-success hybrid; Sinner and Sabalenka are selective finishers — low frequency, high conversion, arriving behind points that are already won. Serve-and-volley is a genuine Federer/Alcaraz weapon and a rarity for Sinner and Sabalenka.</p>
+
+<div class="player">
+<h3>Carlos Alcaraz — the all-court closer <span class="tag secondary">MCP tracking</span> <span class="tag">Coaching description</span></h3>
+<p class="statline">Net 12.4% of points · won 72.2% · Serve-and-volley 5.9% / 75.0% (285 charted matches)</p>
+<p>The reel at the top of this page is his game in miniature: arrive early, get low, and let a quiet racket turn a hard ball into a drop volley. Supporting colour: at Indian Wells 2023 he won 9 of 10 serve-and-volley points in the final (Tennishead / Craig O’Shannessy, secondary). His drop-volley touch is real — but its mechanism is Furuya’s, not “relaxed fingers at impact”: low racket speed before contact, racket pushed back after it.</p>
+</div>
+
+<div class="player">
+<h3>Jannik Sinner — the selective finisher <span class="tag secondary">MCP tracking</span></h3>
+<p class="statline">Net 9.8% of points · won 72.7% · Serve-and-volley 1.8% / 70.6% (336 charted matches)</p>
+<p>The highest net-points won% of the five, on the second-lowest frequency. That is the whole story: Sinner volleys when the rally has already tilted. One TennisViz snippet (secondary, single match — Sinner vs Svrcina, 2026) had him at net on 25% of points against a ~13% tour average, winning 92% after a volley against a ~70% usual rate — treat single-match snippets as colour, not profile. No Sinner-specific volley biomechanics exists; “locked wrist / no backswing” descriptions of him are refuted as written in claim (c).</p>
+</div>
+
+<div class="player">
+<h3>Roger Federer — the volume net player <span class="tag secondary">MCP tracking</span> <span class="tag">Coaching description</span></h3>
+<p class="statline">Net 15.3% of points · won 70.7% · Serve-and-volley 10.8% / 69.2% (819 charted matches)</p>
+<p>By far the most frequent net player of the five, and the only one for whom serve-and-volley was a core tactic. The coaching portrait — still head, contact in front, racket head above the wrist in an “L” for chest-high balls — is consistent across coaching sources (Tennis.com) and consistent with the measured stable ~90° frame. It remains a description: head stillness has never been measured, and the low-ball exception (head below the ball) is part of the same coaching source.</p>
+</div>
+
+<div class="player">
+<h3>Novak Djokovic — the balanced redirect <span class="tag secondary">MCP tracking</span> <span class="tag">Coaching description</span></h3>
+<p class="statline">Net 11.2% of points · won 70.5% · Serve-and-volley 2.5% / 70.8% (676 charted matches)</p>
+<p>A mid-frequency, high-efficiency net game built on balance: a low, wide base, knees bent, spine fairly upright — the general low-volley technique coaching teaches, executed by the game’s great counterpuncher. None of it is Djokovic-measured; there is no kinematic dataset with his name on it. What the data does say: when he comes in, it works at the same ~70% rate as everyone else on this page.</p>
+</div>
+
+<div class="player">
+<h3>Aryna Sabalenka — power first, then close <span class="tag secondary">MCP tracking</span> <span class="tag">Coaching description</span></h3>
+<p class="statline">Net 8.5% of points · won 71.5% · Serve-and-volley 0.8% / 62.6% (515 charted matches)</p>
+<p>The lowest net frequency of the five — and still a 71.5% conversion rate. Sabalenka’s net game is the end of a power rally, not a tactic in itself: heavy groundstroke, short ball, close, finish — including drive/swing volleys against floaters. Commentary (Robson via Tennis Gazette) credits an improved first volley; the “firm Continental, non-hitting arm engaged” details are plausible coaching description, unmeasured.</p>
+</div>
+
+<h2>What the evidence actually says</h2>
+
+<h3>1. The frame: a stable ~90°, not a locked wrist <span class="tag primary">Peer-reviewed</span></h3>
+<p>MDPI 2026 (12 skilled varsity players + 8 novices; 50–60 km/h feeds) measured the forearm–racket angle directly. Skilled players: forehand volley 91.2 ± 3.1° at backswing → 90.9 ± 2.1° at impact; backhand volley 89.6 ± 1.6° → 91.9 ± 1.6°. The angle is <em>maintained</em>, changing by roughly 2° — a stable frame, not a frozen joint. A J-STAGE forehand-volley study found the angle held from 97.9 ± 9.9° to 108.5 ± 12.2° across takeback to impact in both groups. Note the disagreement in absolute value (~90° vs ~98–109°) — different definitions and populations — but both agree on the point that matters: the angle does not collapse. Elliott et al. 1988 completes the picture: the limb and racket move as a unit, but movement occurs at shoulder, elbow and wrist. The honest cue is “quiet wrist, stable frame.”</p>
+
+<h3>2. Backswing depends on where you are standing <span class="tag primary">Peer-reviewed</span></h3>
+<p>Elliott et al. 1988 (via the ITF Coaches Review summary): high-level players put the racket <em>behind the hitting shoulder</em> when volleying from the service line; closer to the net, the racket stayed nearer the shoulder. Backhand takeback travelled further back than forehand. Pre-impact ball speed in that study was 15.7 m/s. The J-STAGE study agrees in shape: experts finished takeback at −47.2 ± 15.0° versus −66.8 ± 10.0° for the unskilled — skilled takeback is <em>shorter</em>, but it exists. MDPI 2026 measured shoulder rotation at backswing of about −46° on the skilled forehand volley — a real unit turn. “No backswing” is close-net shorthand only. Your first volley, from the service line, needs a takeback.</p>
+
+<h3>3. Steps: the studies disagree — and that kills the universal cue <span class="tag primary">Peer-reviewed</span></h3>
+<p>Chow et al. 1999 (7 skilled collegiate players) found same-side (ipsilateral) steps on 45% of forehand and 34% of backhand volleys. Chao et al. 2008 (15 skilled players, five lateral locations, 21.3 m/s machine feeds) found ipsilateral steps on 67% of forehands and 86% of backhands. The disagreement is explainable — Chow varied height, speed and location; Chao varied lateral position against a fixed fast feed; the step windows were defined differently — but the shared conclusion is decisive: ipsilateral steps are <em>common</em>, which is the opposite of “always step with the opposite foot.” The coaching diagonal step describes the closing step on balls in front of you; same-side steps dominate when you are stretched wide.</p>
+<p>Timing from the same literature (Chow 1999): reaction time forehand 226 ms / backhand 205 ms; stroke time 381 ms against fast balls to 803 ms against slow ones. Flag: Andrew et al. 2003 found the reverse ordering — forehand 14 ms faster — in novice-intermediate players, so the forehand/backhand ordering appears to interact with skill level.</p>
+
+<h3>4. The drop volley: slow racket, pushed back, muscles ramping up <span class="tag primary">Peer-reviewed</span></h3>
+<p>Furuya et al. 2021 (PLOS ONE; 11 male college players, five of them Japanese national-level university players; 300 Hz video + EMG) is the best drop-volley study available:</p>
+<ul>
+<li><strong>Returned ÷ incoming speed:</strong> drop volley forehand 39 ± 4% / backhand 40 ± 3%, versus standard volley forehand 104 ± 9% / backhand 101 ± 10% (p &lt; 0.001).</li>
+<li><strong>Racket head:</strong> on standard volleys it moves forward through impact; on drop volleys it barely moves forward and is <em>pushed backward</em> after impact — the “flip.”</li>
+<li><strong>Muscle activity:</strong> lower for drop volleys than standard, but <em>gradually increasing toward impact in both</em>. The authors’ own hypothesis of sudden deactivation was refuted by their data.</li>
+<li><strong>Grip physics:</strong> grip firmness has approximately no effect on rebound velocity (Brody; Grabiner et al. 1983), and ball dwell time is ~5 ms (3–5 ms range) — far too short to “loosen during contact” and change the ball. Softness is set <em>before</em> impact: low racket speed plus a compliant grip preset.</li>
+</ul>
+<p>So “soft hands” is half right: preset a softer grip, yes; relax at the moment of impact, no — by then the ball is already leaving.</p>
+
+<h3>5. The pace you actually face <span class="tag secondary">Tracking data</span></h3>
+<p>ATP/Infosys Top-10 averages: forehand 75 mph, backhand 68 mph. Passing shots at 90+ mph happen, but they are the tail, not the norm the old guide implied. Train the redirect against realistic pace and the exceptional ball becomes manageable rather than mythical.</p>
+
+<h2>Club-player translation</h2>
+<h3>Which model suits you?</h3>
+<ul>
+<li><strong>Sinner model — the default for 3.0–4.5.</strong> Selective finisher, compact punch. Come in only behind a forcing ball, volley deep, expect a second volley. His 9.8% frequency / 72.7% conversion is the template.</li>
+<li><strong>Alcaraz model — athletic 4.0–5.0 all-courters</strong> who already construct points. Do not copy his serve-and-volley volume without a serve that earns weak returns.</li>
+<li><strong>Federer model — one-handers and touch players.</strong> Copy the still head and contact in front, not the ankle-high digs.</li>
+<li><strong>Djokovic model — two-handers and counterpunchers.</strong> Copy the low, balanced base and the redirect mindset; add the swing volley against floaters.</li>
+<li><strong>Sabalenka model — big hitters.</strong> Close behind a heavy groundstroke and drive the volley; do not net-rush neutral balls.</li>
+</ul>
+
+<h3>Drills (evidence-labelled)</h3>
+<ul>
+<li><strong>Split-step timing:</strong> land your split-step as your opponent makes contact. Lab evidence (Uzu 2009, collegiate players — directional only) found a split step worth roughly 100 ms on step-and-reach.</li>
+<li><strong>Frame-stability feeds:</strong> catch the ball on the strings and hold the ~90° forearm–racket frame without it collapsing — training exactly what MDPI 2026 measured in skilled players.</li>
+<li><strong>Two-position volleys:</strong> volley from the service line <em>with</em> a takeback, then from close net compact — training Elliott’s position-dependent backswing instead of one rule for both.</li>
+<li><strong>Low-volley knee-bend ladder:</strong> progressively lower feeds, lowering with knees and hips, spine fairly upright, eyes down at ball level — coaching consensus, honestly labelled as unmeasured.</li>
+<li><strong>Step to the ball, both ways:</strong> diagonal closing step on balls in front; same-side step when stretched — because the research says both happen, constantly.</li>
+</ul>
+
+<div class="warnbox">
+<strong>Do-not-do list.</strong> Do not lock your wrist (stable frame ≠ frozen joint). Do not ban the backswing from the service line. Do not force an opposite-foot step on a wide ball. Do not try to loosen your grip during contact — 5 ms is not enough time to change anything; preset it softer instead.
+</div>
+
+<h2>Frame-reading limits</h2>
+<div class="soft">
+<p>The reel on this page shows one edited point. From frames like these you can see positioning, approximate contact height, and the outcome. You cannot measure reaction time, grip force, wrist angle, forearm–racket angle to degree precision, muscle activation, or step-pattern frequencies — and a highlight is selected <em>because</em> it worked. Every number on this page comes from the cited studies and charting data, none from the video. Where this page and the video seem to disagree, the studies win.</p>
+</div>
+
+<h2>Could not verify</h2>
+<div class="card">
+<ul>
+<li>Any peer-reviewed volley face-angle degrees or volley spin rates — none exist in the literature searched.</li>
+<li>Player-specific joint kinematics for any of the five players — none exists.</li>
+<li>Measured head stillness for Federer; squat depth for Djokovic; elbow position for Sinner.</li>
+<li>An official ATP/WTA career net-points leaderboard — only MCP (secondary, crowdsourced) plus per-match official stats were found.</li>
+<li>Any evidence base for a “#1 club mistake” ranking.</li>
+<li>Any quantification of “braking momentum.”</li>
+<li>A peer-reviewed outcome study linking wrist-flexion degrees to volley outcomes — the “chopping” fault is coaching description, plausible but unquantified.</li>
+</ul>
+<p class="small">Known disagreements carried, not hidden: forearm–racket absolute angle ~90° (MDPI 2026) vs ~98–109° (J-STAGE); reaction-time ordering forehand vs backhand (Chow 1999 vs Andrew et al. 2003); ipsilateral step frequencies (Chow vs Chao); grip-firmness physics — an older Hatze model claimed a tight grip adds impulse, against the Brody/Grabiner consensus that it does not.</p>
+</div>
+
+<h2>Sources</h2>
+<ol class="sources">
+<li>Furuya et al. 2021, PLOS ONE — drop vs standard volley (verified live): <a href="https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0257295">journals.plos.org/plosone/article?id=10.1371/journal.pone.0257295</a></li>
+<li>MDPI 2026 — volley kinematics, forearm–racket angle (verified live): <a href="https://www.mdpi.com/2411-5142/11/2/203">mdpi.com/2411-5142/11/2/203</a></li>
+<li>J-STAGE — forehand volley study (index): <a href="https://www.jstage.jst.go.jp/article/tennis/29/0/29_1/_article/-char/en">jstage.jst.go.jp/article/tennis/29/0/29_1</a></li>
+<li>Chao et al. 2008, ISBS — step patterns (index): <a href="https://ojs.ub.uni-konstanz.de/cpa/article/download/1922/1790">ojs.ub.uni-konstanz.de/cpa/article/download/1922/1790</a></li>
+<li>Elliott et al. 1988, via ITF Coaches Review summary (index): <a href="http://miguelcrespo.net/wp-content/uploads/2020/01/1998-Crespo-What-research-ITF-CSSR-17.pdf">miguelcrespo.net — 1998 Crespo, What research says, ITF CSSR 17 (PDF)</a></li>
+<li>Brody — grip tightness (index): <a href="https://www.tennisserver.com/wildcards/wildcards_06_06.html">tennisserver.com/wildcards/wildcards_06_06</a>; Grabiner et al. 1983 (index): <a href="https://pubmed.ncbi.nlm.nih.gov/6656566/">pubmed.ncbi.nlm.nih.gov/6656566</a></li>
+<li>ATP Infosys groundstroke speeds, via mirror of ATP article (index): <a href="https://m.ru24.net/english/390768186/">m.ru24.net/english/390768186</a></li>
+<li>Match Charting Project — men’s career tactics (verified live): <a href="https://tennisabstract.com/reports/mcp_leaders_tactics_men_career.html">tennisabstract.com/reports/mcp_leaders_tactics_men_career</a></li>
+<li>Match Charting Project — women’s career tactics (index): <a href="https://tennisabstract.com/reports/mcp_leaders_tactics_women_career.html">tennisabstract.com/reports/mcp_leaders_tactics_women_career</a></li>
+<li>Federer’s volley — Tennis.com (index): <a href="https://www.tennis.com/news/articles/roger-federer-s-volley">tennis.com/news/articles/roger-federer-s-volley</a></li>
+<li>Bollettieri on the low volley — Tennis.com (index): <a href="https://www.tennis.com/news/articles/nick-s-notes-how-bollettieri-turned-students-volleys-into-an-intimidating-shot">tennis.com — Nick’s Notes: Bollettieri on volleys</a></li>
+<li>Sabalenka’s improved shots — Tennis Gazette / Robson (index): <a href="https://www.thetennisgazette.com/news/the-two-shots-aryna-sabalenka-has-definitely-improved-have-already-been-noticed-in-her-australian-open-first-round-win/">thetennisgazette.com — Sabalenka’s two improved shots</a></li>
+<li>Alcaraz and the value of variation — Tennishead / O’Shannessy (index): <a href="https://tennishead.net/analysis-carlos-alcaraz-indian-wells-win-proves-value-of-variation/">tennishead.net — Alcaraz Indian Wells analysis</a></li>
+<li>Sinner on grass, with Annacone — ATP (index): <a href="https://www.atptour.com/en/news/sinner-annacone-grass-halle-2024-feature/">atptour.com — Sinner/Annacone, Halle 2024</a></li>
+<li>Source reel — Tennis TV via Facebook: <a href="https://www.facebook.com/reel/988079243776455">facebook.com/reel/988079243776455</a></li>
+</ol>
+<p>Companion research: <a href="../research/taichi-volley.html">The Taichi Volley</a> · <a href="../research/volley-direction-carving.html">Volley Direction Carving</a></p>
+
+<footer>
+Guide 07 · Pro Net Mechanics — deep research edition, built 28 November 2026, replacing the previous Guide 07 volley/net-play article. All figures are drawn from the sources above with their populations and evidence labels; open questions are listed under “Could not verify” rather than filled in.
+</footer>
+
+</div>
+<nav class="post-nav"><a href="06_return_of_serve.html">← #06 0.45 Seconds to React: Elite Return Mechanics</a><a href="../index.html#stroke-guides">All Stroke Guides</a><a href="08_overhead_footwork.html">#08 Stop Backpedaling on Lobs: Pro Overhead Mechanics →</a></nav>
+<footer class="tu-footer">
+<p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
+<p class="meta">Tennis Unified Library · Tennis Future Lab · Research Index</p>
+</footer>
 </body>
 </html>
