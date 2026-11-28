@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<link rel="stylesheet" href="../styles.css">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Góc đánh sắc &amp; hình học sân của Alcaraz — Chiến thắng ở lưới</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#f4f6f2;
+    --surface:#ffffff;
+    --surface-2:#e9efe7;
+    --ink:#182119;
+    --ink-soft:#3d4a3f;
+    --muted:#5c6b5e;
+    --line:#d3dbd0;
+    --accent:#1c6b41;
+    --accent-ink:#ffffff;
+    --accent-soft:#dcefe2;
+    --clay:#a34d24;
+    --clay-soft:#f6e3d6;
+    --warn-bg:#fdf3e3;
+    --warn-line:#e3c98f;
+    --warn-ink:#5f4510;
+    --court:#2e7d4f;
+    --court-line:#ffffff;
+    --bar-a:#1c6b41;
+    --bar-t:#9db3a2;
+    --shadow:0 1px 3px rgba(20,35,24,.10),0 6px 18px rgba(20,35,24,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0f1410;
+      --surface:#1a211b;
+      --surface-2:#232d24;
+      --ink:#e9efe9;
+      --ink-soft:#c6d2c7;
+      --muted:#9fb0a1;
+      --line:#33402f;
+      --accent:#63c98c;
+      --accent-ink:#0d1a10;
+      --accent-soft:#1e3527;
+      --clay:#e59a6b;
+      --clay-soft:#3a2718;
+      --warn-bg:#33290f;
+      --warn-line:#6b551f;
+      --warn-ink:#f0d48a;
+      --court:#256b41;
+      --court-line:#e9f2ea;
+      --bar-a:#63c98c;
+      --bar-t:#5d7263;
+      --shadow:0 1px 3px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;line-height:1.62;
+  }
+  button,[role="button"],select,summary{ min-height:2.25rem; }
+  a{color:var(--accent);text-underline-offset:2px}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 72px}
+  header.masthead{padding:44px 0 8px}
+  .kicker{
+    font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--clay);margin:0 0 12px;
+  }
+  h1{
+    font-family:"Spectral",Georgia,serif;font-weight:700;
+    font-size:clamp(1.9rem,5.2vw,2.9rem);line-height:1.14;margin:0 0 14px;letter-spacing:-.01em;
+  }
+  .lede{font-size:1.13rem;color:var(--ink-soft);margin:0 0 10px;max-width:46em}
+  .meta{font-size:.9rem;color:var(--muted);margin:0}
+  h2{
+    font-family:"Spectral",Georgia,serif;font-weight:600;
+    font-size:clamp(1.45rem,3.6vw,1.9rem);line-height:1.22;
+    margin:52px 0 6px;padding-top:26px;border-top:2px solid var(--line);
+  }
+  h2 .no{color:var(--clay);font-size:.72em;margin-right:.45em}
+  h3{font-size:1.08rem;font-weight:700;margin:26px 0 6px}
+  p{margin:10px 0}
+  .sub{color:var(--muted);margin:0 0 14px;font-size:.98rem}
+  ul,ol{margin:10px 0 10px 1.25em;padding:0}
+  li{margin:7px 0}
+  strong{font-weight:700}
+  .tag{
+    display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    padding:2px 8px;border-radius:999px;vertical-align:middle;margin-left:6px;white-space:nowrap;
+  }
+  .tag-primary{background:var(--accent-soft);color:var(--accent)}
+  .tag-peer{background:var(--accent-soft);color:var(--accent)}
+  .tag-unofficial{background:var(--clay-soft);color:var(--clay)}
+  .tag-secondary{background:var(--surface-2);color:var(--ink-soft)}
+  .tag-coach{background:var(--surface-2);color:var(--ink-soft)}
+  /* Videos */
+  .video-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0 6px}
+  @media (max-width:640px){ .video-grid{grid-template-columns:1fr} }
+  figure.vid{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:var(--shadow)}
+  figure.vid video{width:100%;display:block;background:#000;aspect-ratio:9/16;max-height:560px;object-fit:contain}
+  figure.vid figcaption{padding:10px 14px 12px;font-size:.92rem;color:var(--ink-soft)}
+  figure.vid figcaption b{color:var(--ink)}
+  .limits{
+    background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink);
+    border-radius:10px;padding:14px 18px;margin:16px 0;font-size:.96rem;
+  }
+  .limits b{color:inherit}
+  .limits p{margin:4px 0}
+  /* Takeaways */
+  .takeaways{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:8px 24px 14px;margin:18px 0}
+  .takeaways li{margin:11px 0}
+  /* Stat cards */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+  @media (max-width:640px){ .stats{grid-template-columns:1fr} }
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;box-shadow:var(--shadow)}
+  .stat .big{font-family:"Spectral",Georgia,serif;font-size:2rem;font-weight:700;line-height:1.05;color:var(--accent)}
+  .stat .lbl{font-size:.92rem;color:var(--ink-soft);margin-top:6px}
+  /* Tables */
+  .tbl{width:100%;border-collapse:collapse;margin:16px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:.97rem}
+  .tbl caption{text-align:left;font-weight:700;padding:12px 14px 4px;background:var(--surface)}
+  .tbl th,.tbl td{padding:9px 14px;text-align:left;border-top:1px solid var(--line);vertical-align:top}
+  .tbl thead th{border-top:none;background:var(--surface-2);font-size:.85rem;letter-spacing:.03em}
+  .tbl td.num,.tbl th.num{text-align:right;font-variant-numeric:tabular-nums}
+  @media (max-width:560px){
+    .tbl thead{display:none}
+    .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+    .tbl tr{border-top:1px solid var(--line);padding:6px 0}
+    .tbl tr:first-child{border-top:none}
+    .tbl td{border-top:none;padding:4px 14px;display:flex;justify-content:space-between;gap:16px}
+    .tbl td::before{content:attr(data-l);font-weight:600;color:var(--muted);font-size:.88rem}
+    .tbl td.num{text-align:right}
+    .tbl td:first-child{font-weight:700}
+    .tbl td:first-child::before{content:""}
+  }
+  /* Court diagram */
+  .court-box{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:18px;margin:18px 0}
+  .court-box svg{width:100%;height:auto;display:block;max-width:430px;margin:0 auto}
+  .toggles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0 4px}
+  .toggles button{
+    font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;
+    padding:8px 16px;border-radius:999px;border:1.5px solid var(--accent);
+    background:var(--surface);color:var(--accent);
+  }
+  .toggles button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+  .toggles button:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+  .court-note{text-align:center;color:var(--muted);font-size:.9rem;margin:8px 0 2px}
+  /* Bars */
+  .bars{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:18px 20px 10px;margin:18px 0}
+  .bars h3{margin-top:0}
+  .bar-row{margin:0 0 16px}
+  .bar-row .bl{display:flex;justify-content:space-between;font-size:.94rem;margin-bottom:4px;gap:12px}
+  .bar-row .bl b{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .track{height:14px;background:var(--surface-2);border-radius:7px;overflow:hidden}
+  .fill{height:100%;border-radius:7px}
+  .fill-a{background:var(--bar-a)} .fill-t{background:var(--bar-t)}
+  .legend{display:flex;gap:20px;font-size:.88rem;color:var(--muted);margin:2px 0 10px;flex-wrap:wrap}
+  .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  /* Two-col panels */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+  @media (max-width:640px){ .duo{grid-template-columns:1fr} }
+  .panel{border:1px solid var(--line);border-radius:10px;padding:6px 20px 14px;background:var(--surface);box-shadow:var(--shadow)}
+  .panel.works{border-top:5px solid var(--accent)}
+  .panel.fails{border-top:5px solid var(--clay)}
+  .panel h3{margin-top:14px}
+  .notcopy{background:var(--clay-soft);border:1px solid var(--line);border-radius:10px;padding:6px 20px 14px;margin:18px 0}
+  .notcopy h3{color:var(--clay)}
+  .callout{background:var(--accent-soft);border-radius:10px;padding:14px 18px;margin:16px 0}
+  .callout p{margin:4px 0}
+  .sheet{margin:18px 0}
+  .sheet img{width:100%;max-width:430px;display:block;margin:0 auto;border-radius:10px;border:1px solid var(--line)}
+  .sheet figcaption{text-align:center;color:var(--muted);font-size:.9rem;margin-top:8px}
+  .sources{font-size:.93rem}
+  .sources li{margin:9px 0;word-break:break-word}
+  .src-note{color:var(--muted)}
+  footer{margin-top:56px;padding-top:20px;border-top:2px solid var(--line);color:var(--muted);font-size:.9rem}
+  .flag{font-weight:700;color:var(--clay)}
+</style>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="canonical" href="https://protennis-player.github.io/research/alcaraz-sharp-angle-research-vi.html">
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/alcaraz-sharp-angle-research.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/alcaraz-sharp-angle-research-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/alcaraz-sharp-angle-research.html">
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1{color:#14201a}}</style>
+</head>
+<body>
+<header class="site-top">
+  <a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a>
+  <nav class="site-nav" aria-label="Các mục">
+    <a href="../index-vi.html">Nghiên cứu quần vợt</a>
+    <a href="index-vi.html" class="active">Mục lục nghiên cứu</a>
+    <a href="../index-vi.html#stroke-guides">Hướng dẫn cú đánh</a>
+    <a href="taichi-volley-vi.html">Volley Thái Cực</a>
+    <span class="lang-toggle"><a href="alcaraz-sharp-angle-research.html">EN</a> | <a href="alcaraz-sharp-angle-research-vi.html" aria-current="page">VI</a></span>
+      </nav>
+  <div class="site-right">Tennis Unified Library</div>
+</header>
+<div class="breadcrumb"><a href="../index-vi.html">Nghiên cứu quần vợt</a> / <a href="index-vi.html">Mục lục nghiên cứu</a> / Nghiên cứu góc đánh sắc &amp; hình học sân của Alcaraz: Chiến thắng ở lưới</div>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="kicker">Nghiên cứu chuyên sâu · Chiến thuật &amp; Hình học sân</p>
+  <h1>Góc đánh sắc của Alcaraz: Thắng điểm khó ở lưới</h1>
+  <p class="lede">Cách Carlos Alcaraz biến hình học sân thành vũ khí — quả bóng nặng đẩy bạn lùi lại, cú bỏ nhỏ chết ngay trước mặt bạn, và cú volley ngắn, có góc độ kết thúc cuộc tranh luận. Mọi con số dưới đây đều được gắn nhãn theo cấp nguồn: dữ liệu theo dõi ATP/Infosys, ghi chép tình nguyện không chính thức, nghiên cứu đã qua bình duyệt, hoặc khung huấn luyện.</p>
+  <p class="meta">Nghiên cứu đọc ngày 28 tháng Mười Một năm 2026 · Dành cho tay vợt câu lạc bộ (3.0–5.0 NTRP), tay vợt trẻ và huấn luyện viên · Bài đi kèm với <a href="https://protennis-player.github.io/research/taichi-volley-vi.html">nghiên cứu volley Thái Cực</a>, bài bao quát cơ chế volley của chính điểm Paris này — trang này nói về hình học và các con số đằng sau nó.</p>
+</header>
+
+<h2><span class="no">01</span>Xem điểm bóng trước</h2>
+<p class="sub">Đoạn reel của Tennis TV, Rolex Paris Masters (sân cứng trong nhà): Alcaraz lao vào, vươn người hết cỡ dưới chiều cao lưới, và đánh cú chạm bóng mềm, góc độ sắc, chết ngắn ở phía bên kia.</p>
+
+<div class="video-grid">
+  <figure class="vid">
+    <video controls playsinline preload="metadata" poster="../media/alcaraz-sharp-angle-research/contact_sheet.jpg" src="../media/alcaraz-sharp-angle-research/angle_reel.mp4"></video>
+    <figcaption><b>Reel gốc</b> — Tennis TV, đăng ngày 7 tháng Mười Một năm 2026, chú thích “His talent knows no bounds.” Đồ họa trên màn hình: “CINEMA.” Nguồn: <a href="https://www.facebook.com/reel/1098959576337535/">facebook.com/reel/1098959576337535</a></figcaption>
+  </figure>
+  <figure class="vid">
+    <video controls playsinline preload="metadata" src="../media/alcaraz-sharp-angle-research/angle_slowmotion_0.5x.mp4"></video>
+    <figcaption><b>Chuyển động chậm 0.5×</b> — hãy xem cây vợt được đặt sẵn, gần như bất động và quả bóng rơi ngay qua lưới trong góc nhìn cận bên. Cùng nguồn, làm chậm để nghiên cứu.</figcaption>
+  </figure>
+</div>
+
+<div class="limits" role="note">
+  <p><b>Đoạn reel này cho thấy được gì và không cho thấy được gì — hãy đọc trước các con số.</b> Đây là <b>một điểm bóng duy nhất</b>, được biên tập với các pha phát lại từ nhiều góc quay truyền hình ở mức 25 fps. Tốc độ bóng, chiều cao tiếp xúc chính xác, góc độ mặt vợt và tọa độ điểm rơi <b>không thể đo được</b> từ các khung hình này. Hãy coi đoạn reel là điểm neo hình ảnh cho các khái niệm hình học dưới đây — mọi khẳng định chiến thuật và số liệu trên trang này đều đến từ dữ liệu theo dõi và các nghiên cứu được trích dẫn, không phải từ video.</p>
+</div>
+
+<figure class="sheet">
+  <img src="../media/alcaraz-sharp-angle-research/contact_sheet.jpg" alt="Bảng khung hình gồm 29 khung hình từ đoạn reel của Tennis TV: Alcaraz lao về phía trước, vươn người thấp ở lưới, và quả bóng rơi ngắn ở phía bên kia, được hiển thị từ nhiều góc quay truyền hình" />
+  <figcaption>Bảng khung hình — 29 khung hình ở mức 2 fps. Cú lao vào, pha vươn người hết cỡ dưới chiều cao lưới, và quả bóng chết ngắn, qua các góc phát lại.</figcaption>
+</figure>
+
+<h2><span class="no">02</span>Kết luận chính</h2>
+<div class="takeaways">
+  <ul>
+    <li><strong>Cú bỏ nhỏ là cú đánh dọn đường, không phải cú đánh mẹo.</strong> Dữ liệu theo dõi ATP/Golden Set cho thấy Alcaraz chỉ đánh cú bỏ nhỏ thuận tay sau khi một cú đánh trong đường bóng <strong>134 km/h</strong> (so với mức thường lệ 113–115 km/h của anh) đã đẩy đối thủ tới vị trí <strong>cách lưới 14.5 m</strong> (so với 12.9 m thông thường). Đối thủ khi đó có <strong>2.1 giây để bao phủ 10.9 m</strong> — sau ~1.0 s để nhận diện và dừng lại, điều đó đòi hỏi khoảng 9.9 m/s. Hãy sao chép khâu dọn đường, không chỉ đôi tay mềm.</li>
+    <li><strong>Alcaraz là một trường hợp ngoại lệ ở cả tần suất lẫn thành công — hầu hết những người bắt chước đều thua điểm.</strong> Cú bỏ nhỏ thuận tay: <strong>2.83 cú mỗi trận ở mức 67.7%</strong> so với trung bình tour là 0.85 ở mức 51.5%. Các tay vợt sao chép cú bỏ nhỏ thuận tay sau bước thăng tiến năm 2021 của anh đã thấy tỉ lệ thắng của chính họ <em>giảm</em> xuống 48.2%.</li>
+    <li><strong>Hình học làm phần việc.</strong> Vạch giao bóng chỉ cách lưới <strong>6.40 m</strong>; vạch cuối sân cách 11.89 m. Một quả bóng rơi ngắn và rộng gần giao điểm vạch giao bóng/đường biên dọc buộc đối thủ phải lao về phía trước cộng sang ngang, kết thúc ở ngoài đường biên dọc đánh đơn, với quãng thu hồi vị trí dài. Nhưng góc độ chỉ tồn tại nếu bạn có độ rộng hoặc một quả bóng ngắn — từ sâu ở giữa sân trước một quả bóng sâu, về mặt hình học nó đã bị đóng kín.</li>
+    <li><strong>Đôi tay mềm = đặt sẵn, không phải thả lỏng lúc va chạm.</strong> Nghiên cứu EMG đã qua bình duyệt về cú <em>volley</em> bỏ nhỏ cho thấy tốc độ bóng trả lại ở mức ~<strong>40%</strong> tốc độ bóng đến (so với ~100% đối với cú volley tiêu chuẩn), được tạo ra bằng cách di chuyển vợt ít hơn <em>trước</em> va chạm với hoạt động cơ thấp hơn — nhưng dần dần <em>tăng lên</em>. Không có sự thả lỏng đột ngột lúc tiếp xúc.</li>
+    <li><strong>Lối chơi trên lưới hiện đại là tiến lên trước, volley sau.</strong> Trong trận chung kết Beijing 2024, Alcaraz tiến lên 66 lần; <strong>58% kết thúc mà không hề có cú volley nào được đánh</strong>. Cú volley ngắn/có góc độ quan trọng nhất trước những tay vợt đỡ giao bóng đứng sâu — giao bóng lên lưới 9/10 trước Medvedev tại Indian Wells 2023 — chứ không phải như một cú đấm sâu mặc định vào một tay vợt phòng thủ đã sẵn sàng.</li>
+    <li><strong><span class="flag">Cờ trung thực:</span> không tồn tại ở bất cứ đâu bảng tách tỉ lệ thắng volley có góc độ so với volley sâu.</strong> Không nguồn nào công bố tần suất cú volley có góc độ của Alcaraz thắng các cú volley sâu của anh. Bất kỳ ai trích dẫn một con số như vậy đều đang bịa ra nó. Thứ tồn tại là dữ liệu thống kê các lần tiến lên và quan sát của phân tích viên — được gắn nhãn như vậy ở dưới.</li>
+    <li><strong>Đối với tay vợt câu lạc bộ, thứ đáng sao chép nhất là khâu lựa chọn:</strong> chỉ bỏ nhỏ từ vị trí ở vạch cuối sân hoặc trong sân trước một đối thủ đứng sâu hoặc đang lùi lại, nhắm tới lần nảy thứ hai ở trong vạch giao bóng, và theo cú đánh tiến vào với kỳ vọng sẽ có bóng trả lại. Các cú bỏ nhỏ trên tour chỉ thắng ~54% số điểm và hỏng hẳn 19% số lần — ngay cả các tay vợt chuyên nghiệp cũng kỳ vọng bóng sẽ trở lại.</li>
+  </ul>
+</div>
+
+<h2><span class="no">03</span>Hình học: vì sao ngắn và rộng lại khó với tới đến vậy</h2>
+<p>Các kích thước này không phải là xấp xỉ — chúng là Điều 1 của ITF, tiêu chuẩn pháp lý mà mọi sân đều được xây dựng theo.<span class="tag tag-primary">ITF · Tiêu chuẩn gốc</span></p>
+
+<table class="tbl">
+  <caption>Kích thước sân — Luật Quần vợt của ITF, Điều 1</caption>
+  <thead><tr><th>Kích thước</th><th class="num">Hệ Anh</th><th class="num">Hệ mét</th></tr></thead>
+  <tbody>
+    <tr><td data-l="">Chiều dài (từ vạch cuối sân đến vạch cuối sân)</td><td class="num" data-l="Hệ Anh">78 ft</td><td class="num" data-l="Hệ mét">23.77 m</td></tr>
+    <tr><td data-l="">Chiều rộng đánh đơn</td><td class="num" data-l="Hệ Anh">27 ft</td><td class="num" data-l="Hệ mét">8.23 m</td></tr>
+    <tr><td data-l="">Chiều rộng đánh đôi</td><td class="num" data-l="Hệ Anh">36 ft</td><td class="num" data-l="Hệ mét">10.97 m</td></tr>
+    <tr><td data-l="">Vạch giao bóng tính từ lưới</td><td class="num" data-l="Hệ Anh">21 ft</td><td class="num" data-l="Hệ mét">6.40 m</td></tr>
+    <tr><td data-l="">Chiều cao lưới tại cột</td><td class="num" data-l="Hệ Anh">3 ft 6 in</td><td class="num" data-l="Hệ mét">1.07 m</td></tr>
+    <tr><td data-l="">Chiều cao lưới tại tâm</td><td class="num" data-l="Hệ Anh">3 ft</td><td class="num" data-l="Hệ mét">0.914 m</td></tr>
+    <tr><td data-l="">Từ lưới đến vạch cuối sân (suy ra)</td><td class="num" data-l="Hệ Anh">39 ft</td><td class="num" data-l="Hệ mét">11.89 m</td></tr>
+    <tr><td data-l="">Ô giao bóng (suy ra)</td><td class="num" data-l="Hệ Anh">21 × 13.5 ft</td><td class="num" data-l="Hệ mét">6.40 × 4.11 m</td></tr>
+  </tbody>
+</table>
+<p class="sub">Các số đo tính tới mép ngoài của các đường kẻ. Các hàng suy ra là phép tính số học từ Điều 1: đường chéo từ góc này tới góc kia (≈82.5 ft) dài hơn ~5.8% so với hướng dọc biên và băng qua lưới gần tâm thấp 0.914 m của lưới hơn — một lý do khiến hướng chéo sân là hướng có tỉ lệ thành công cao hơn.</p>
+
+<div class="court-box">
+  <svg viewBox="0 0 340 580" role="img" aria-label="Sơ đồ sân quần vợt, nhìn từ trên xuống, với các lớp phủ có thể bật tắt cho vùng mục tiêu ngắn-rộng, đường phân giác góc độ ở lưới, và đường rượt đuổi của đối thủ">
+    <!-- surround -->
+    <rect x="8" y="8" width="324" height="564" rx="10" fill="var(--surface-2)"/>
+    <!-- doubles court -->
+    <rect x="49" y="28" width="242" height="524" fill="var(--court)"/>
+    <!-- singles sidelines -->
+    <line x1="79" y1="28" x2="79" y2="552" stroke="var(--court-line)" stroke-width="2"/>
+    <line x1="261" y1="28" x2="261" y2="552" stroke="var(--court-line)" stroke-width="2"/>
+    <!-- outer lines -->
+    <rect x="49" y="28" width="242" height="524" fill="none" stroke="var(--court-line)" stroke-width="2.5"/>
+    <!-- service lines -->
+    <line x1="79" y1="149" x2="261" y2="149" stroke="var(--court-line)" stroke-width="2"/>
+    <line x1="79" y1="431" x2="261" y2="431" stroke="var(--court-line)" stroke-width="2"/>
+    <!-- centre service line -->
+    <line x1="170" y1="149" x2="170" y2="431" stroke="var(--court-line)" stroke-width="2"/>
+    <!-- centre marks -->
+    <line x1="170" y1="28" x2="170" y2="40" stroke="var(--court-line)" stroke-width="2.5"/>
+    <line x1="170" y1="540" x2="170" y2="552" stroke="var(--court-line)" stroke-width="2.5"/>
+    <!-- net -->
+    <line x1="38" y1="290" x2="302" y2="290" stroke="var(--ink)" stroke-width="4"/>
+    <circle cx="38" cy="290" r="4" fill="var(--ink)"/><circle cx="302" cy="290" r="4" fill="var(--ink)"/>
+
+    <!-- Overlay: target zones -->
+    <g id="ov-targets">
+      <rect x="79" y="128" width="34" height="42" fill="#f2b134" opacity="0.9"/>
+      <rect x="227" y="128" width="34" height="42" fill="#f2b134" opacity="0.9"/>
+      <rect x="79" y="410" width="34" height="42" fill="#f2b134" opacity="0.9"/>
+      <rect x="227" y="410" width="34" height="42" fill="#f2b134" opacity="0.9"/>
+      <ellipse cx="128" cy="268" rx="26" ry="13" fill="#f2b134" opacity="0.95"/>
+      <path d="M196 356 Q150 300 130 272" fill="none" stroke="#f2b134" stroke-width="3.5" stroke-dasharray="7 5"/>
+      <circle cx="196" cy="356" r="6" fill="#f2b134" stroke="var(--ink)" stroke-width="1.5"/>
+    </g>
+
+    <!-- Overlay: bisector -->
+    <g id="ov-bisector" style="display:none">
+      <line x1="170" y1="252" x2="79" y2="28" stroke="var(--clay)" stroke-width="2.5" stroke-dasharray="8 5"/>
+      <line x1="170" y1="252" x2="261" y2="28" stroke="var(--clay)" stroke-width="2.5" stroke-dasharray="8 5"/>
+      <line x1="170" y1="252" x2="170" y2="60" stroke="var(--clay)" stroke-width="3.5"/>
+      <circle cx="170" cy="252" r="7" fill="var(--clay)" stroke="var(--surface)" stroke-width="2"/>
+    </g>
+
+    <!-- Overlay: chase -->
+    <g id="ov-chase" style="display:none">
+      <circle cx="170" cy="20" r="7" fill="var(--clay)" stroke="var(--surface)" stroke-width="2"/>
+      <path d="M170 26 Q120 120 104 158" fill="none" stroke="var(--clay)" stroke-width="3.5" stroke-dasharray="8 5"/>
+      <circle cx="97" cy="170" r="6" fill="none" stroke="var(--clay)" stroke-width="3"/>
+      <path d="M97 178 Q88 240 96 300" fill="none" stroke="var(--clay)" stroke-width="2.5" stroke-dasharray="4 5" opacity="0.75"/>
+    </g>
+
+    <!-- labels -->
+    <text x="170" y="284" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">LƯỚI · 0.914 m ở tâm / 1.07 m ở cột</text>
+    <text x="170" y="143" text-anchor="middle" font-size="10.5" fill="var(--court-line)">vạch giao bóng · cách lưới 6.40 m</text>
+    <text x="170" y="568" text-anchor="middle" font-size="10.5" fill="var(--muted)">vạch cuối sân · cách lưới 11.89 m</text>
+    <text id="lbl-targets" x="170" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">mục tiêu ngắn-rộng · vùng bỏ nhỏ ở lưới</text>
+    <text id="lbl-bisector" x="170" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff" style="display:none">ở lưới: đứng trên đường phân giác của hai làn đánh qua người</text>
+    <text id="lbl-chase" x="170" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff" style="display:none">đối thủ bắt đầu cách ~14.5 m — cuộc rượt đuổi kết thúc ngoài sân</text>
+  </svg>
+  <div class="toggles" role="group" aria-label="Các lớp phủ sơ đồ">
+    <button type="button" data-ov="targets" aria-pressed="true">Vùng mục tiêu</button>
+    <button type="button" data-ov="bisector" aria-pressed="false">Phân giác ở lưới</button>
+    <button type="button" data-ov="chase" aria-pressed="false">Đối thủ rượt đuổi</button>
+  </div>
+  <p class="court-note">Sơ đồ được vẽ theo tỉ lệ ITF (sân đánh đơn). Bật từng lớp phủ một.</p>
+</div>
+
+<h3>Vì sao cú chéo sân ngắn kéo đối thủ ra khỏi sân</h3>
+<p>Một quả bóng nảy gần vạch giao bóng (cách lưới 6.40 m) và rộng tiếp tục di chuyển theo đường chéo sau khi nảy. Một đối thủ bắt đầu gần tâm vạch cuối sân — cách lưới 11.89 m, và tới <strong>14.5 m</strong> trong các đường bóng bỏ nhỏ của Alcaraz — phải bao phủ cả khoảng trống tiến lên ~5.5 m tới vạch giao bóng <em>lẫn</em> khoảng trống sang ngang tới đường biên dọc, gặp bóng tại hoặc ngoài đường biên dọc đánh đơn trong khi vẫn đang di chuyển về phía trước. Tiếp xúc ở đó để toàn bộ phía đối diện trống và đòi hỏi một quãng chạy thu hồi vị trí dài trở lại. Lần nảy càng ngắn và càng rộng, vectơ rượt đuổi càng hướng ra ngoài sân; đối thủ bắt đầu càng sâu, tình hình càng tệ.</p>
+<p>Điều ngược lại cũng quan trọng không kém: từ sâu ở giữa sân trước một quả bóng đến sâu, không có góc độ nào để khai thác — quả bóng vẫn phải vượt qua lưới và rơi vào trong một ô giao bóng chỉ sâu 21 ft ở phía bên kia. Góc độ sắc được <em>tạo ra</em> bởi các cú đánh trước đó, không bao giờ tự xuất hiện từ một vị trí phòng thủ trung lập.</p>
+
+<h3>Chia đôi góc độ — và các hướng Wardlaw</h3>
+<p><strong>Định vị theo đường phân giác</strong><span class="tag tag-coach">Khung huấn luyện</span> nghĩa là thu hồi vị trí về đường phân giác của hai cú trả bóng cực đoan có thể có của đối thủ — và ở lưới, đứng trên đường phân giác của hai làn đánh qua người trong khi áp sát về phía trước. Nó cân bằng khoảng cách của bạn tới hai phía; bước lệch khỏi nó và bạn mở ra một làn.</p>
+<p><strong>Wardlaw Directionals</strong><span class="tag tag-coach">Khung huấn luyện</span> (Paul Wardlaw, <em>Pressure Tennis</em>) đưa ra các quy tắc đổi hướng kinh điển: bóng ở ngoài (băng qua cơ thể) được đánh trả lại chéo sân/sâu; bóng ở trong có thể đổi hướng tới phần sân trống; bóng ngắn ở ngoài thực hiện đổi hướng 90° — vuông góc qua vạch cuối sân của đối thủ — và bạn theo vào. Lý do được nêu là độ lệch hướng vợt–bóng gần 90°, sân dài nhất, và phần thấp nhất của lưới. <span class="flag">Không tìm thấy xác thực tỉ lệ thắng đã qua bình duyệt nào cho Wardlaw Directionals.</span> Hãy coi cả hai khung này là các heuristic ra quyết định nhất quán với các kích thước ở trên — không phải dữ liệu đã đo, và chúng không mang theo kích thước hiệu ứng nào.</p>
+<p>Trong ngôn ngữ này, “mở sân” nghĩa là trước tiên di chuyển đối thủ ra rộng và sâu — một phía của góc độ — rồi đánh vào phía vừa bị bỏ trống. Đó chính là chuỗi bóng nặng → bóng ngắn của Alcaraz, được định lượng trong phần tiếp theo.</p>
+
+<h2><span class="no">04</span>Cú bỏ nhỏ, qua các con số</h2>
+<p>Bộ dữ liệu chính là của Golden Set Analytics cho Tennis Data Innovations, được ATP Tour công bố ngày 16 tháng Hai năm 2023 — các cú bỏ nhỏ kết thúc đường bóng mỗi trận.<span class="tag tag-primary">ATP / Golden Set · Nguồn gốc</span></p>
+
+<div class="bars" aria-label="Biểu đồ: điểm thắng bằng cú bỏ nhỏ, Alcaraz so với trung bình tour">
+  <h3>Điểm thắng bằng cú bỏ nhỏ — Alcaraz so với trung bình tour</h3>
+  <div class="legend"><span><span class="sw" style="background:var(--bar-a)"></span>Alcaraz</span><span><span class="sw" style="background:var(--bar-t)"></span>Trung bình tour</span><span>ATP / Golden Set, định nghĩa kết thúc đường bóng</span></div>
+  <div class="bar-row"><div class="bl"><span>Cú thuận tay — Alcaraz</span><b>67.7%</b></div><div class="track"><div class="fill fill-a" style="width:67.7%"></div></div></div>
+  <div class="bar-row"><div class="bl"><span>Cú thuận tay — tour</span><b>51.5%</b></div><div class="track"><div class="fill fill-t" style="width:51.5%"></div></div></div>
+  <div class="bar-row"><div class="bl"><span>Cú trái tay — Alcaraz</span><b>52.1%</b></div><div class="track"><div class="fill fill-a" style="width:52.1%"></div></div></div>
+  <div class="bar-row"><div class="bl"><span>Cú trái tay — tour</span><b>39.7%</b></div><div class="track"><div class="fill fill-t" style="width:39.7%"></div></div></div>
+</div>
+
+<table class="tbl">
+  <caption>Tần suất và thành công — ATP / Golden Set (cú bỏ nhỏ kết thúc đường bóng)</caption>
+  <thead><tr><th>Chỉ số</th><th class="num">Tour</th><th class="num">Alcaraz</th><th class="num">Alcaraz, đất nện</th></tr></thead>
+  <tbody>
+    <tr><td data-l="">Cú bỏ nhỏ thuận tay / trận</td><td class="num" data-l="Tour">0.85</td><td class="num" data-l="Alcaraz"><strong>2.83</strong></td><td class="num" data-l="Đất nện"><strong>3.81</strong></td></tr>
+    <tr><td data-l="">Điểm thắng bằng cú bỏ nhỏ thuận tay</td><td class="num" data-l="Tour">51.5%</td><td class="num" data-l="Alcaraz"><strong>67.7%</strong></td><td class="num" data-l="Đất nện">không được đưa ra</td></tr>
+    <tr><td data-l="">Cú bỏ nhỏ trái tay / trận</td><td class="num" data-l="Tour">1.05</td><td class="num" data-l="Alcaraz"><strong>1.34</strong></td><td class="num" data-l="Đất nện"><strong>1.84</strong></td></tr>
+    <tr><td data-l="">Điểm thắng bằng cú bỏ nhỏ trái tay</td><td class="num" data-l="Tour">39.7%</td><td class="num" data-l="Alcaraz"><strong>52.1%</strong></td><td class="num" data-l="Đất nện">không được đưa ra</td></tr>
+  </tbody>
+</table>
+
+<div class="stats">
+  <div class="stat"><div class="big">71.4%</div><div class="lbl">Tỉ lệ thắng cú bỏ nhỏ thuận tay của Alcaraz ở các điểm break (và các điểm có thể dẫn tới điểm break) — 1 trong 6 cú bỏ nhỏ thuận tay của anh đến ở những điểm đó. ATP / Golden Set.</div></div>
+  <div class="stat"><div class="big">14.5 m</div><div class="lbl">Khoảng cách trung bình của đối thủ tới lưới trước cú bỏ nhỏ thuận tay — so với 12.9 m trong các đường bóng khác của anh (≈2.6 m sau vạch cuối sân). Dữ liệu theo dõi ATP / Golden Set.</div></div>
+  <div class="stat"><div class="big">134 km/h</div><div class="lbl">Tốc độ của quả bóng trong đường bóng ngay trước cú bỏ nhỏ của Alcaraz — so với mức thường lệ 113–115 km/h của anh. Quả bóng nặng mua lấy góc độ. ATP / Golden Set.</div></div>
+</div>
+
+<p><strong>Cuộc rượt đuổi, trong một dòng:</strong> đối thủ phải bao phủ <strong>10.9 m trong 2.1 s</strong>; trừ đi ~1.0 s để nhận diện cú bỏ nhỏ, dừng lại và đánh, phần chạy thuần túy cần ~9.9 m/s. Dữ liệu theo dõi cũng cho thấy đối thủ trung bình di chuyển <em>lùi lại</em> khi Alcaraz nâng vợt lên — chuẩn bị đón một quả bóng nặng nữa — điều này cộng thêm độ trễ chết người. Vị trí điển hình: ngay trước lưới, thường ở phía ad. Các nguồn bao gồm cú thuận tay phía deuce, cú thuận tay chạy vòng và cú bỏ nhỏ giao bóng+1.<span class="tag tag-primary">ATP / Golden Set</span></p>
+
+<p><strong>Kiểm chứng độc lập, định nghĩa khác:</strong> ghi chép tình nguyện từ Tennis Abstract Match Charting Project (tháng Ba năm 2024; chỉ các cú bỏ nhỏ từ vạch cuối sân, ~35,000 cú bỏ nhỏ trong hơn 4,600 trận kể từ năm 2015) cho thấy Alcaraz bỏ nhỏ ở 5.4% số điểm và thắng <strong>62.1%</strong> so với 53.8% của tour — đáng giá +6.5 điểm trên 1,000 so với một mức nền trung lập, tốt nhất trong số 60 tay vợt thi đấu thường xuyên.<span class="tag tag-unofficial">MCP · Không chính thức</span> <span class="flag">Đừng lấy trung bình con số này với con số của ATP</span> — định nghĩa kết thúc đường bóng và định nghĩa cú bỏ nhỏ đầu tiên từ vạch cuối sân khác nhau. Cả hai đều chỉ cùng một hướng: đẳng cấp đỉnh cao, và cú thuận tay vượt xa cú trái tay (các bản tóm tắt suy ra từ MCP đặt tỉ lệ phân chia ở khoảng 66% cú thuận tay so với 53% cú trái tay — tóm tắt thứ cấp, xấp xỉ).</p>
+
+<h3>Miami 2022: giải đấu đã chứng minh điều đó — và lời cảnh báo của nó</h3>
+<p>Infosys ATP <em>Beyond The Numbers</em> đã ghi chép cả sáu trận Miami 2022 của Alcaraz: <strong>50 cú bỏ nhỏ, 35 cú thắng = 70%</strong>.<span class="tag tag-primary">Infosys ATP · Phân tích gốc</span></p>
+<table class="tbl">
+  <caption>Các cú bỏ nhỏ tại Miami 2022 theo đối thủ (Infosys ATP)</caption>
+  <thead><tr><th>Trận</th><th class="num">Cú bỏ nhỏ thắng / đã đánh</th></tr></thead>
+  <tbody>
+    <tr><td data-l="">Fucsovics</td><td class="num" data-l="Thắng / đã đánh">3 / 4</td></tr>
+    <tr><td data-l="">Cilic</td><td class="num" data-l="Thắng / đã đánh">5 / 5</td></tr>
+    <tr><td data-l="">Tsitsipas</td><td class="num" data-l="Thắng / đã đánh">7 / 7</td></tr>
+    <tr><td data-l="">Kecmanovic</td><td class="num" data-l="Thắng / đã đánh">11 / 16</td></tr>
+    <tr><td data-l="">Hurkacz (bán kết)</td><td class="num" data-l="Thắng / đã đánh">5 / 7</td></tr>
+    <tr><td data-l="">Ruud (chung kết)</td><td class="num" data-l="Thắng / đã đánh"><strong>4 / 11 — 36%</strong></td></tr>
+  </tbody>
+</table>
+<ul>
+  <li><strong>Phân chia:</strong> cú thuận tay 30 cú bỏ nhỏ, 22 cú thắng (73%); cú trái tay 20 cú bỏ nhỏ, 13 cú thắng (65%). Cú thắng điểm sạch: 18 (13 cú thuận tay). Lỗi chạm lưới: 7 (5 cú trái tay, 2 cú thuận tay).</li>
+  <li><strong>Theo vai trò:</strong> khi giao bóng — 34 cú bỏ nhỏ, 25 cú thắng (74%); khi đỡ giao bóng — 16 cú bỏ nhỏ, 10 cú thắng (63%).</li>
+  <li><strong>Chuỗi thắng và sự sụp đổ:</strong> anh thắng 18 trong 19 cú đầu tiên (16 cú liên tiếp) và đạt mức 79% (31/39) qua năm trận — rồi <strong>36% trong trận chung kết</strong> một khi Ruud đã dự đoán và điều chỉnh. Lặp lại mà không có yếu tố bất ngờ là một vụ trao đổi thua lỗ, ngay cả đối với Alcaraz.</li>
+  <li><strong>Bất đồng trong cách đếm, được gắn cờ:</strong> một bài của Golden Set qua The Racquet đếm được 51/59 cho cùng giải đấu. Các định nghĩa không được nêu rõ và không thể hòa giải nếu không có nhật ký cú đánh; trang này dùng con số 35/50 của Infosys làm con số của giải đấu.</li>
+</ul>
+<p>Một mẫu Golden Set thứ hai (42 trận, 2021–22) cho thấy bằng chứng lỗi sạch nhất cho chính Alcaraz: 64 cú bỏ nhỏ thuận tay tạo ra 32 cú thắng điểm, 8 lỗi bị ép, chỉ <strong>3 lỗi tự đánh hỏng</strong> — nhưng 21 trong số 64 cú <em>tiếp tục</em> đường bóng. Riêng cú bỏ nhỏ không kết thúc những điểm đó; cú đánh tiếp nối mới kết thúc.</p>
+
+<h2><span class="no">05</span>Ở lưới: cú tiến lên làm phần kết thúc</h2>
+
+<h3>Chung kết Beijing 2024 — một cuộc thống kê đầy đủ các lần tiến lên</h3>
+<p>Ghi chép của phân tích viên ATP về trận chung kết Beijing trước Sinner đếm được <strong>66 lần kết thúc bằng cách tiến lên</strong> của Alcaraz: 40 lần tiến lên bằng cú thuận tay, 9 lần tiến lên bằng cú trái tay, 10 lần tiến lên sau cú đỡ giao bóng trái tay, 1 lần tiến lên sau cú đỡ giao bóng thuận tay, 6 lần giao bóng lên lưới.<span class="tag tag-primary">Ghi chép của phân tích viên ATP</span></p>
+<div class="stats">
+  <div class="stat"><div class="big">58%</div><div class="lbl">Trong số 66 lần kết thúc bằng cách tiến lên của Alcaraz (38/66) kết thúc mà <strong>không hề có cú volley nào được đánh</strong> — cú đánh tiến lên, lỗi mà nó ép ra, hoặc cú đánh qua người không bao giờ đến đã làm phần việc. Cả hai tay vợt cộng lại: 64% không có cú volley, 28% một cú volley, 8% hai cú volley; 22 cú thắng điểm khi tiến lên của cả hai.</div></div>
+  <div class="stat"><div class="big">8 / 11</div><div class="lbl">Số lần tiến lên sau cú đỡ giao bóng thắng — tổng cộng 11 lần, 10 lần trong số đó từ cú đỡ giao bóng trái tay. Bước vào trong khi đỡ giao bóng là một phần của cùng hình học đó: đánh sớm, lấy đi sân của đối thủ.</div></div>
+  <div class="stat"><div class="big">9 / 10</div><div class="lbl">Số lần giao bóng lên lưới thắng trước Medvedev, chung kết Indian Wells 2023 — điểm tiếp xúc đỡ giao bóng của Medvedev ở vị trí &gt;6 m sau vạch cuối sân, nên Alcaraz áp sát để đánh các <strong>cú volley ngắn</strong>. Cùng trận: các cú bỏ nhỏ thắng 7/11, 9 cú thuận tay, 5 cú thắng điểm sạch bằng cú thuận tay. (Ghi chép của O'Shannessy.)</div></div>
+</div>
+<p>Bài học cho dòng thống kê “cú volley thắng điểm”: đếm các cú volley thắng điểm đánh giá thấp nghiêm trọng áp lực trên lưới. Hầu hết các lần kết thúc bằng cách tiến lên không bao giờ cần tới một cú volley — đó chính là lý do vì sao <em>mối đe dọa</em> của cú volley ngắn, có góc độ lại quan trọng: tay vợt phòng thủ phải tôn trọng khả năng bóng rơi ngắn và không thể đơn giản đóng trại ở sâu.</p>
+
+<h3>Con số của mùa giải — hãy xử lý cẩn thận</h3>
+<div class="limits" role="note">
+  <p><b>~75% điểm trên lưới thắng — nguồn tổng hợp thứ cấp, khoảng thời gian không ghi nhãn.</b> Một nguồn tổng hợp thống kê mùa giải liệt kê Alcaraz ở mức 75% điểm trên lưới thắng (562/748 trong một khối 52 trận; một khối song song cho thấy 539/715 trong 48 trận), hàm ý khoảng 14–15 điểm trên lưới mỗi trận. Khoảng thời gian <b>không được ghi nhãn</b> và không có bảng tách cú volley thắng điểm hay góc độ nào được công bố ở đó. Hãy dùng nó như một chỉ số xấp xỉ, không phải một con số mùa giải ATP chính thức.<span class="tag tag-secondary">Thứ cấp · Khoảng thời gian không ghi nhãn</span></p>
+</div>
+<p><span class="flag">Bảng tách còn thiếu, nói thẳng:</span> không nguồn nào được tìm thấy công bố tần suất hay tỉ lệ thắng volley có góc độ so với volley sâu của Alcaraz. Công việc phân tích video của phân tích viên (Clarke / TennisViz) lập luận xu hướng của tour là hướng tới các cú volley ngắn/chạm bóng vì các cú volley sâu nuôi các cú đánh qua người xoáy cuộn đẳng cấp đỉnh cao — và trong một trận ATP Finals, Sinner đạt 6/6 ở các cú volley, tất cả đều được thử đánh ngắn (Sinner, không phải Alcaraz — chỉ là minh họa xu hướng). Các ghi chú kỹ thuật về Alcaraz mà bạn sẽ thấy trong nội dung huấn luyện — thoát bước nhảy tách chân với thân quay ngang, tiếp xúc bên cạnh cơ thể, cú volley ngắn buộc một cuộc rượt đuổi bắc–nam — là <em>các khẳng định của phân tích viên có ghi nguồn</em>, không phải các số liệu tổng hợp từ dữ liệu theo dõi.</p>
+
+<h2><span class="no">06</span>Vật lý: triệt tiêu tốc độ bóng, một cách trung thực</h2>
+
+<h3>~40% so với ~100% — đúng, nhưng chỉ đối với cú volley bỏ nhỏ</h3>
+<p>Furuya và cộng sự (2021, <em>PLOS ONE</em>; 11 tay vợt nam đại học có kinh nghiệm, bóng được máy bắn gần lưới) đã đo tốc độ bóng trả lại theo tỉ lệ tốc độ bóng đến: cú volley tiêu chuẩn ≈ <strong>100%</strong> (cú thuận tay 104±9%, cú trái tay 101±10%) so với cú volley bỏ nhỏ ≈ <strong>40%</strong> (cú thuận tay 39±4%, cú trái tay 40±3%), p&lt;0.001.<span class="tag tag-peer">Đã qua bình duyệt</span> <span class="flag">Điều chỉnh phạm vi:</span> đây là cú <em>volley</em> bỏ nhỏ ở lưới. Tốc độ phóng của một cú bỏ nhỏ từ vạch cuối sân không được đo trong bất kỳ nguồn nào được tìm thấy — đừng trích dẫn con số 40% cho các cú bỏ nhỏ từ vạch cuối sân.</p>
+
+<h3>Đôi tay mềm được đặt sẵn — kết luận từ EMG</h3>
+<p>Cùng nghiên cứu đó cho thấy <em>cách</em> tốc độ bị triệt tiêu: vợt di chuyển về phía trước ít hơn <em>trước</em> va chạm (rồi lật ngược lại sau đó), và hoạt động cơ cẳng tay thấp hơn so với cú volley tiêu chuẩn nhưng <strong>tăng dần</strong> về phía va chạm — nó không bao giờ giảm. Sự co đồng thời của cẳng tay ở gần mức 100% (cơ gấp/cơ duỗi cân bằng). Mẹo kinh điển “thả lỏng cách cầm vợt ngay trước va chạm” <strong>không được ủng hộ</strong>: với thời gian tiếp xúc bóng–vợt kéo dài ~5 ms, dù sao cũng không thay đổi tự nguyện nào có thể xảy ra trong lúc tiếp xúc. Chuyển thành thực hành: đặt cách cầm vợt mềm hơn và một cây vợt gần như bất động <em>trước khi</em> bóng đến, giữ sự ổn định cổ tay rõ ràng, và lái bóng vừa qua lưới.</p>
+
+<h3>Độ xoáy và ngân sách phản ứng</h3>
+<ul>
+  <li><strong>Xoáy ngược</strong> tạo ra lực nâng Magnus hướng lên (bóng bay lơ lửng, thấp qua lưới) và, khi nảy, ma sát mặt sân tác động ngược lại lên quả bóng đang xoáy — tốc độ ngang chết đi và bóng giữ thấp. Xoáy cuộn làm điều ngược lại: lực Magnus hướng xuống, bóng cắm xuống, nảy vọt, tốc độ được giữ lại. Xoáy cuộn đẳng cấp đỉnh cao có thể vượt 50 rev/s (Nadal, &gt;3,000 rpm, là ví dụ tiêu chuẩn).<span class="tag tag-peer">Mốc tham chiếu chung</span> <span class="flag">Không thể xác minh được tốc độ xoáy, tốc độ phóng, góc phóng hay phân bố độ cao qua lưới của cú bỏ nhỏ của Alcaraz</span> — bất kỳ con số nào như vậy trong nội dung huấn luyện đều là bịa ra trừ khi nó trích dẫn dữ liệu theo dõi.</li>
+  <li><strong>Phản ứng:</strong> các đối thủ của Alcaraz có tổng ngân sách 2.1 s (ở trên). Nói chung, mã hóa video đã qua bình duyệt (Triolet và cộng sự 2013) cho thấy việc lựa chọn phía đáng tin cậy chỉ bắt đầu <strong>140–160 ms</strong> sau tiếp xúc của đối thủ; chuyển động sớm hơn là dự đoán với độ chính xác dưới 100%, được thấy trong 6–13% các tình huống đã mã hóa, hầu như luôn luôn khi bất lợi về chiến thuật. Sự ngụy trang cố ý đẩy đối thủ vào vùng dự đoán đó — hoặc, trước Alcaraz, vào việc di chuyển hoàn toàn sai hướng.</li>
+</ul>
+
+<h3>Cách Alcaraz tạo ra góc độ — chuỗi trình tự, có ghi nguồn</h3>
+<ol>
+  <li><strong>Bóng nặng trước.</strong> Dữ liệu theo dõi ATP cộng với phân tích viên Willis: các cú thuận tay tốc độ cao lặp đi lặp lại (trung bình cú thuận tay tại US Open 78 mph, +3 mph so với mặt bằng chung; 82 mph trước Tsitsipas, theo Willis) buộc đối thủ lùi lại và dồn trọng lượng về chân sau, chuẩn bị đón tốc độ.</li>
+  <li><strong>Cùng một sự chuẩn bị, thay đổi muộn.</strong> O'Shannessy và Willis đều mô tả sự chuẩn bị giống hệt nhau với một thay đổi cách cầm vợt/mặt vợt vào giây cuối; các ảnh tĩnh cho thấy sự chuẩn bị cho cú đánh mạnh so với cú bỏ nhỏ gần như giống hệt nhau. Hệ quả đo lường được, từ dữ liệu theo dõi ATP: đối thủ lùi lại khi vợt được nâng lên.</li>
+  <li><strong>Vị trí tới cực đoan xa nhất.</strong> Thường ở phía ad, ngay trước lưới (ATP). Willis bổ sung hình học làm đối thủ lỡ nhịp chân: bị đẩy ra rộng trước, đối thủ đang thu hồi vị trí sâu về phía tâm phải chặn đà sang ngang và chạy theo một đường cong tới cú bỏ nhỏ phía ad.</li>
+  <li><strong>Các biến thể giao bóng+1 và chạy vòng</strong> giữ cho việc đọc bóng mơ hồ ở mọi giai đoạn của đường bóng.</li>
+  <li><strong>Khi bị kéo vào:</strong> các cú volley ngắn và có góc độ trước các đối thủ đứng sâu (Indian Wells, ở trên). Ví dụ ngược cũng quan trọng — một cú volley sâu vào giữa sân tới một tay vợt phòng thủ đẳng cấp đỉnh cao đã sẵn sàng bị các phân tích viên phê bình là một lỗi quyết định. Lợi thế của Alcaraz là <em>lựa chọn</em> ngắn so với sâu, không phải volley mọi thứ đều ngắn.</li>
+</ol>
+
+<h2><span class="no">07</span>Khi nó hiệu quả — và khi nó thất bại</h2>
+<div class="duo">
+  <div class="panel works">
+    <h3>Nó hiệu quả khi…</h3>
+    <ul>
+      <li>Đối thủ đứng sâu (cách lưới 14.5 m) hoặc đang lùi lại sau một quả bóng nặng (khâu dọn đường 134 km/h).<span class="tag tag-primary">ATP</span></li>
+      <li>Trên đất nện hơn hết — 3.81 cú bỏ nhỏ thuận tay/trận; lần nảy chậm hơn, vị trí đỡ giao bóng sâu hơn.<span class="tag tag-primary">ATP</span></li>
+      <li>Khi giao bóng / dưới dạng giao bóng+1 — Miami: thắng 74% khi giao bóng so với 63% khi đỡ giao bóng; trên toàn tour ~2/3 số cú bỏ nhỏ được đánh bởi người giao bóng.<span class="tag tag-primary">Infosys</span><span class="tag tag-unofficial">MCP</span></li>
+      <li>Trước một tay vợt đỡ giao bóng đứng sâu ở lưới — các cú volley ngắn sau giao bóng lên lưới, 9/10 trước Medvedev.<span class="tag tag-primary">Ghi chép của phân tích viên</span></li>
+    </ul>
+  </div>
+  <div class="panel fails">
+    <h3>Nó thất bại khi…</h3>
+    <ul>
+      <li>Nó trở thành một thói quen: chính Alcaraz đã đi từ 79% → <strong>36%</strong> trong vòng một giải đấu Miami một khi Ruud đã dự đoán được.<span class="tag tag-primary">Infosys</span></li>
+      <li>Nó được sao chép mà không có khâu dọn đường: tỉ lệ thắng cú bỏ nhỏ thuận tay của những người bắt chước sau năm 2021 đã giảm xuống <strong>48.2%</strong>.<span class="tag tag-primary">ATP</span></li>
+      <li>Tần suất thay thế khâu lựa chọn: Bublik bỏ nhỏ ở 7.2% số điểm với 45.4% thắng; Paire 5.4% với 41.7% — cả hai đều có giá trị âm ròng. Các cú bỏ nhỏ tuyệt vọng cuối đường bóng là cực đoan: các cú bỏ nhỏ trái tay của Bublik từ cú đánh thứ 7 trở đi trong các điểm giao bóng một của chính anh đã đạt 0/8.<span class="tag tag-unofficial">MCP</span></li>
+      <li>Nó được coi như một cú kết thúc điểm: trên toàn tour, <strong>19%</strong> số cú bỏ nhỏ từ vạch cuối sân là lỗi tự đánh hỏng và người đánh chỉ thắng 53.8% số điểm; cú bỏ nhỏ kết thúc điểm ngay lập tức chỉ ~1/3 số lần.<span class="tag tag-unofficial">MCP</span></li>
+    </ul>
+  </div>
+</div>
+<p><strong>Một lưu ý nữa:</strong> câu chuyện “nó còn thắng cả điểm tiếp theo” là yếu và lẫn lộn. Ghi chép cho thấy không có phần thưởng ở điểm tiếp theo khi người giao bóng bỏ nhỏ (Alcaraz 62.0% ở điểm tiếp theo so với 65.0% trong các trường hợp khác); một hiệu ứng hậu kỳ ở người đỡ giao bóng tồn tại (44.0% so với 40.1%) nhưng tác giả cảnh báo cơ chế không rõ ràng và không được chứng minh là nhân quả. Đừng bán cú bỏ nhỏ như một vũ khí hai đổi một được bảo đảm.<span class="tag tag-unofficial">MCP · Không chính thức</span></p>
+
+<h2><span class="no">08</span>Bài tập cho tay vợt câu lạc bộ — theo cấp bằng chứng</h2>
+
+<h3>Cấp A — được hỗ trợ trực tiếp bởi dữ liệu đã đo ở trên</h3>
+<ul>
+  <li><strong>Quy tắc lựa chọn (toàn bộ trò chơi).</strong> Chỉ bỏ nhỏ khi đối thủ ở sau vạch cuối sân hoặc đang lùi lại <em>và</em> bạn ở vạch cuối sân hoặc trong sân, thăng bằng. Nếu một trong hai điều kiện không thỏa, hãy đánh lại quả bóng nặng. (Các khoảng cách dọn đường của ATP; tỉ lệ lỗi/thắng của MCP.)</li>
+  <li><strong>Đôi tay mềm đặt sẵn, cú volley bỏ nhỏ.</strong> Cách cầm vợt được đặt mềm hơn <em>trước khi</em> bóng được đưa tới, vợt gần như bất động, để nó lật ngược lại sau tiếp xúc. Bài tập: luân phiên sâu-tới-ngắn ở vạch giao bóng — đấm một cú volley sâu, triệt tiêu cú tiếp theo xuống ~40% tốc độ để nó vừa qua lưới. (Các phát hiện EMG/tốc độ của PLOS ONE.)</li>
+  <li><strong>Theo cú bỏ nhỏ tiến vào.</strong> Sau bất kỳ cú bỏ nhỏ nào, hãy di chuyển tới ngay sau vạch giao bóng ở phía của bóng và kỳ vọng bóng trả lại — các cú bỏ nhỏ trên tour chỉ thắng ~54%, nên điểm bóng thường vẫn còn sống. (MCP.)</li>
+</ul>
+
+<h3>Cấp B — đồng thuận huấn luyện (hướng dẫn thực hành, không có bằng chứng thử nghiệm)</h3>
+<ul>
+  <li><strong>Các điểm kiểm tra của cú bỏ nhỏ:</strong> cách cầm vợt continental, cú vung gọn, độ cao qua lưới 6–12 in, lần nảy đầu tiên cách lưới 2–6 ft trong ô giao bóng, và bài kiểm tra quan trọng — <strong>lần nảy thứ hai ở trong vạch giao bóng (6.40 m)</strong>. Bắt đầu với quần vợt mini từ vạch giao bóng; chỉ lùi dần về phía vạch cuối sân trong khi bài kiểm tra lần nảy thứ hai vẫn đạt.</li>
+  <li><strong>Cú thuận tay góc ngắn:</strong> nhắm vào một ~<strong>vùng 4×4 ft</strong> (hoặc một vòng tròn 5 ft) tại giao điểm vạch giao bóng/đường biên dọc — các vùng màu hổ phách trên sơ đồ. Xoáy cuộn nặng, tiếp xúc ở mặt ngoài của bóng, ở phía trước. Chỉ thử nó khi bóng đến có độ rộng hoặc độ ngắn và tiếp xúc ở vạch cuối sân/trong sân; di chuyển mục tiêu gần lưới hơn khi khả năng kiểm soát cải thiện.</li>
+  <li><strong>Cú volley có góc độ:</strong> đặt các chóp nón tại giao điểm vạch giao bóng/đường biên dọc và ở giữa ô giao bóng; đánh cú chéo sân ngắn trong ô, rộng. Luân phiên với các góc sâu để góc độ vẫn được ngụy trang; ~20 lần lặp mỗi cánh ở tốc độ có kiểm soát trước khi tăng tốc độ.</li>
+</ul>
+
+<div class="notcopy">
+  <h3>Những điều KHÔNG nên sao chép</h3>
+  <ul>
+    <li>Các cú bỏ nhỏ từ sau vạch cuối sân, khi vươn người, hoặc dưới áp lực — mẫu tuyệt vọng 0/8, và lời cảnh báo huấn luyện kinh điển.</li>
+    <li>Các góc độ sắc từ sâu ở giữa sân trước một quả bóng sâu — về mặt hình học, không có góc độ nào tồn tại ở đó.</li>
+    <li>Tần suất vì chính nó — mẫu phá hủy giá trị của Paire/Bublik, và mức 48.2% của những người bắt chước.</li>
+    <li>Các cú volley sâu vào giữa sân tới một tay vợt phòng thủ đã sẵn sàng có thể đánh qua người bằng xoáy cuộn.</li>
+    <li>Đứng lại ở vạch cuối sân để ngắm cú bỏ nhỏ của bạn. Hãy theo nó tiến vào.</li>
+  </ul>
+</div>
+
+<h2><span class="no">09</span>Giới hạn khi đọc khung hình</h2>
+<ul>
+  <li>Đoạn reel Paris là <strong>một điểm bóng</strong>, được phát lại từ nhiều góc quay truyền hình và được biên tập — nó không phải là một mẫu đường bóng, và không điều gì về tần suất hay thành công có thể được đọc ra từ nó.</li>
+  <li>Ở mức <strong>25 fps</strong> với nén truyền hình, tốc độ bóng, chiều cao tiếp xúc chính xác, góc độ mặt vợt lúc tiếp xúc, và tọa độ điểm rơi <strong>không thể đo được</strong> từ các khung hình này. Bất kỳ trang nào trích dẫn chúng từ đoạn quay này đều đang đoán.</li>
+  <li>Tệp chuyển động chậm là một bản chuyển đổi tốc độ khung hình của cùng nguồn 25 fps — nó hỗ trợ mắt nhìn; nó không thêm thông tin mới nào.</li>
+  <li>Những gì các khung hình <em>thực sự</em> hỗ trợ: cú lao tiến lên, pha vươn người hết cỡ với tiếp xúc dưới chiều cao lưới, cây vợt mềm được đặt sẵn, và quả bóng chết ngắn — bức tranh định tính mà dữ liệu theo dõi định lượng.</li>
+  <li>Về cơ chế volley của chính điểm bóng này (bước nhảy tách chân, tiếp xúc bên cạnh cơ thể, sự bất động), hãy xem bài đi kèm <a href="https://protennis-player.github.io/research/taichi-volley-vi.html">nghiên cứu volley Thái Cực</a> thay vì lặp lại ở đây.</li>
+</ul>
+
+<h2><span class="no">10</span>Không thể xác minh</h2>
+<ul>
+  <li><strong>Độ xoáy</strong> của cú bỏ nhỏ của Alcaraz (rpm / tỉ lệ xoáy ngang), <strong>tốc độ hoặc góc phóng</strong>, và các phân bố độ cao qua lưới — không tìm thấy ấn phẩm dữ liệu theo dõi nào.</li>
+  <li>Tần suất hoặc tỉ lệ thắng <strong>volley có góc độ so với volley sâu</strong> của Alcaraz — không nguồn nào công bố nó; cuộc thống kê Beijing chỉ đưa ra các bảng tách tiến lên/không volley.</li>
+  <li>Một <strong>tỉ lệ % điểm trên lưới chính thức của mùa giải ATP</strong> với khoảng thời gian được ghi nhãn — con số ~75% của nguồn tổng hợp là con số tốt nhất hiện có và được gắn cờ là thứ cấp ở mọi nơi nó được dùng tại đây.</li>
+  <li>Một khẳng định trên podcast về <strong>80% điểm trên lưới tại Paris</strong> (56/70) — chỉ được tìm thấy trong các đoạn trích tìm kiếm, không có thống kê ATP nào xác nhận; bị loại khỏi mọi con số chính.</li>
+  <li><strong>Xác thực đã qua bình duyệt về các kích thước hiệu ứng của Wardlaw Directionals</strong>, và bất kỳ thử nghiệm ngẫu nhiên nào cho thấy một bài tập câu lạc bộ cụ thể cải thiện tỉ lệ thắng cú bỏ nhỏ cho các tay vợt 3.0–5.0 — các bài tập Cấp B ở trên là đồng thuận huấn luyện, được gắn nhãn như vậy.</li>
+  <li>Một khẳng định về Barcelona 2023 về <strong>9 cú bỏ nhỏ thắng điểm</strong> trước Tsitsipas (Fault Tolerant Tennis) — chỉ là đoạn trích của phân tích viên; không có nhật ký ghi chép nào được mở ra.</li>
+  <li>Xung đột trong cách đếm tại Miami 2022 (Infosys 35/50 so với The Racquet/Golden Set 51/59) không thể được hòa giải nếu không có nhật ký cú đánh gốc.</li>
+</ul>
+
+<h2><span class="no">11</span>Nguồn</h2>
+<ol class="sources">
+  <li><strong>[S1] Golden Set Analytics cho Tennis Data Innovations, ATP Tour, ngày 16 tháng Hai năm 2023</strong> — tần suất, thành công, các khoảng cách dọn đường và tốc độ của cú bỏ nhỏ. <a href="https://www.atptour.com/en/news/forehand-drop-shot-success-alcaraz-2023">atptour.com/en/news/forehand-drop-shot-success-alcaraz-2023</a> <span class="src-note">(đã xác minh đang hoạt động)</span></li>
+  <li><strong>[S2] Infosys ATP, Beyond The Numbers — Miami 2022</strong> — 50 cú bỏ nhỏ, thắng 70%, bảng tách theo từng trận. Bản đọc gương: <a href="https://www.tenniscourtsmap.com/dual-threat-why-carlos-alcarazs-drop-shot-is-so-devastating/">tenniscourtsmap.com/dual-threat-why-carlos-alcarazs-drop-shot-is-so-devastating</a>; tiêu đề được xác nhận tại <a href="https://www.atptour.com/en/news/coria-alcaraz-drop-shot-miami-2023">atptour.com/en/news/coria-alcaraz-drop-shot-miami-2023</a></li>
+  <li><strong>[S3] Jeff Sackmann, Tennis Abstract / Heavy Topspin, tháng Ba năm 2024</strong> — Match Charting Project (ghi chép tình nguyện không chính thức). <a href="https://www.tennisabstract.com/blog/category/match-charting/page/2/">tennisabstract.com/blog/category/match-charting/page/2</a> và bài đi kèm <a href="https://www.tennisabstract.com/blog/author/jsackmann/page/8/">tennisabstract.com/blog/author/jsackmann/page/8</a></li>
+  <li><strong>[S4] Luật Quần vợt của ITF, Điều 1</strong> — kích thước sân và chiều cao lưới. <a href="https://mtftennis.mk/wp-content/uploads/cfiles/2022-rules-of-tennis-english.pdf">mtftennis.mk — 2022 Rules of Tennis (English PDF)</a></li>
+  <li><strong>[S5] Furuya và cộng sự (2021), PLOS ONE 16(9):e0257295</strong> — tỉ lệ tốc độ cú volley bỏ nhỏ và EMG cẳng tay. <a href="https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0257295">journals.plos.org/plosone — journal.pone.0257295</a> <span class="src-note">(đã xác minh đang hoạt động)</span></li>
+  <li><strong>[S6] Bài của phân tích viên ATP (O'Shannessy) — chung kết Beijing 2024</strong> — thống kê 66 lần kết thúc bằng cách tiến lên. Bản gương: <a href="https://www.tenniscourtsmap.com/how-the-alcaraz-sinner-beijing-final-showed-the-evolution-of-tennis/">tenniscourtsmap.com/how-the-alcaraz-sinner-beijing-final-showed-the-evolution-of-tennis</a></li>
+  <li><strong>[S7] Craig O'Shannessy, Tennishead — Indian Wells 2023</strong> — giao bóng lên lưới 9/10 trước Medvedev, các cú bỏ nhỏ 7/11. <a href="https://tennishead.net/analysis-carlos-alcaraz-indian-wells-win-proves-value-of-variation/">tennishead.net/analysis-carlos-alcaraz-indian-wells-win-proves-value-of-variation</a></li>
+  <li><strong>[S8] Các bài giải thích vật lý</strong> — độ xoáy, hiệu ứng Magnus, thời gian tiếp xúc. <a href="https://phys.org/news/2025-01-modern-day-tennis-physics.html">phys.org/news/2025-01-modern-day-tennis-physics</a>; <a href="https://www.scientificamerican.com/article/experts-tennis-topspin-ball/?print=true">scientificamerican.com/article/experts-tennis-topspin-ball</a></li>
+  <li><strong>[S9] Triolet và cộng sự (2013), Journal of Sports Sciences</strong> — thời điểm dự đoán/phản ứng. <a href="https://pubmed.ncbi.nlm.nih.gov/23362917/">pubmed.ncbi.nlm.nih.gov/23362917</a></li>
+  <li><strong>[S10] Các khung huấn luyện Wardlaw / đường phân giác</strong> — <a href="https://www.scribd.com/document/293115017/Wardlaw-Directionals1">scribd.com — Wardlaw Directionals</a>; <a href="https://godrakebulldogs.com/news/2013/2/27/206538477.aspx">godrakebulldogs.com</a>; <a href="https://www.tacticaltennis.com/how-to-position-yourself-at-the-net-in-singles/">tacticaltennis.com — định vị trên lưới trong đánh đơn</a>; <a href="https://tennis-unified.github.io/books/court_diagrams.html">tennis-unified.github.io/books/court_diagrams</a></li>
+  <li><strong>[S11] Các mẫu của phân tích viên</strong> — <a href="https://theracquet.substack.com/p/never-let-em-know-your-next-move?utm_source=substack&utm_campaign=post_embed&utm_medium=web">The Racquet — “Never let 'em know your next move”</a>; <a href="https://hughclarke.substack.com/p/sinner-vs-alcaraz-atp-finals-recap">Hugh Clarke — Sinner so với Alcaraz, tóm tắt ATP Finals</a>; <a href="https://faulttoleranttennis.com/alcarize-your-dropshot/">Fault Tolerant Tennis — “Alcarize your dropshot”</a></li>
+  <li><strong>[S12] Huấn luyện câu lạc bộ / bài tập</strong> — <a href="https://www.playyourcourt.com/news/how-to-hit-dropshot/?amp=1">playyourcourt.com — cách đánh cú bỏ nhỏ</a>; <a href="https://www.tennisnerd.net/tennisinstruction/how-to-hit-an-effective-drop-shot-with-coach-adri/61267">tennisnerd.net — cú bỏ nhỏ hiệu quả cùng Huấn luyện viên Adri</a>; <a href="https://www.mytennislife.co.uk/tennis-volley-drills/">mytennislife.co.uk — bài tập volley</a>; <a href="https://www.thefreelibrary.com/Getting+a+lift+for+your+drop+shots.-a0144751461">thefreelibrary.com — “Getting a lift for your drop shots”</a></li>
+  <li><strong>[S13] Tennis Majors — thống kê mùa giải của Alcaraz (nguồn tổng hợp thứ cấp)</strong> — ~75% điểm trên lưới, khoảng thời gian không ghi nhãn. <a href="https://www.tennismajors.com/people/carlos-alcaraz/page/42">tennismajors.com/people/carlos-alcaraz/page/42</a></li>
+  <li><strong>Nguồn video</strong> — đoạn reel của Tennis TV, Rolex Paris Masters, đăng ngày 7 tháng Mười Một năm 2026: <a href="https://www.facebook.com/reel/1098959576337535/">facebook.com/reel/1098959576337535</a> (liên kết chia sẻ: <a href="https://www.facebook.com/share/r/1KRtbnAH8G/">facebook.com/share/r/1KRtbnAH8G</a>)</li>
+</ol>
+
+<footer>
+  <p>Nghiên cứu chuyên sâu được biên soạn ngày 28 tháng Mười Một năm 2026. Mọi con số đều được gắn nhãn theo cấp nguồn — nguồn gốc ATP/Infosys, MCP không chính thức, đã qua bình duyệt, thứ cấp, hoặc khung huấn luyện — và các bất đồng được gắn cờ tại chỗ thay vì bị lấy trung bình cho biến mất. Nơi không tồn tại nguồn nào (tỉ lệ thắng volley có góc độ so với volley sâu, độ xoáy cú bỏ nhỏ của Alcaraz), trang này nói rõ như vậy.</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  var map = { targets:['ov-targets','lbl-targets'], bisector:['ov-bisector','lbl-bisector'], chase:['ov-chase','lbl-chase'] };
+  var btns = document.querySelectorAll('.toggles button');
+  function show(key){
+    Object.keys(map).forEach(function(k){
+      var on = (k === key);
+      map[k].forEach(function(id){
+        var el = document.getElementById(id);
+        if(el) el.style.display = on ? '' : 'none';
+      });
+    });
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-ov') === key ? 'true' : 'false'); });
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.getAttribute('data-ov')); }); });
+  show('targets');
+})();
+</script>
+<nav class="post-nav">
+  <a href="index-vi.html">&larr; Mục lục nghiên cứu</a>
+  <a href="index-vi.html">Tất cả nghiên cứu</a>
+  <a href="alcaraz-pattern-play-research-vi.html">Nghiên cứu lối chơi theo mẫu của Alcaraz &rarr;</a>
+</nav>
+<footer class="tu-footer">
+  <p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
+  <p class="meta">Tennis Unified Library · Tennis Future Lab · Mục lục nghiên cứu</p>
+</footer>
+</body>
+</html>
