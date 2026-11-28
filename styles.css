@@ -400,3 +400,7 @@ a:hover { color: #f0ff8d; text-decoration: underline; }
   outline: none;
   border-color: var(--accent);
 }
+
+/* Muse research pages: keep header logo small */
+.site-brand{display:inline-flex;align-items:center;gap:10px}
+.site-brand img{width:34px;height:34px;object-fit:contain}
