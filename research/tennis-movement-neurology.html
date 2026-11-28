@@ -1,89 +1,370 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Biomechanics of Tennis Movement: Knee &#x27;Green Zone&#x27; &amp; Joint Protection — Tennis Unified Library</title>
-  <meta name="description" content="Comparative locomotion analysis identifying the 50–80° knee flexion &#x27;Green Zone&#x27; and proximal hip engagement to protect the elbow and wrist.">
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="canonical" href="https://protennis-player.github.io/research/tennis-movement-neurology.html">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Biomechanics of Tennis Movement: Knee &#x27;Green Zone&#x27; &amp; Joint Protection — Tennis Unified Library">
-  <meta property="og:description" content="Comparative locomotion analysis identifying the 50–80° knee flexion &#x27;Green Zone&#x27; and proximal hip engagement to protect the elbow and wrist.">
-  <meta property="og:url" content="https://protennis-player.github.io/research/tennis-movement-neurology.html">
-  <meta property="og:site_name" content="Tennis Unified Library">
-  <meta property="og:image" content="https://protennis-player.github.io/media/manus/tennis-movement-neurology/fig-01.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Biomechanics of Tennis Movement: Knee &#x27;Green Zone&#x27; &amp; Joint Protection — Tennis Unified Library">
-  <meta name="twitter:description" content="Comparative locomotion analysis identifying the 50–80° knee flexion &#x27;Green Zone&#x27; and proximal hip engagement to protect the elbow and wrist.">
-  <meta name="twitter:image" content="https://protennis-player.github.io/media/manus/tennis-movement-neurology/fig-01.png">
-</head>
-<body>
-  <header class="site-top"><a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a><nav class="site-nav" aria-label="Sections"><a href="https://protennis-player.github.io/index.html">Home</a><a class="active" href="../index.html#tennis-research">Tennis Research</a><a href="../index.html#stroke-guides">Stroke Guides</a><a href="../blog/index.html">Blog (107)</a><a href="https://rss.com/podcasts/the-power-of-now/" target="_blank" rel="noopener">Podcast</a><a href="https://tenniskb.github.io/" target="_blank" rel="noopener">Tennis Unified Library</a><a href="https://tenniskb.github.io/books/" target="_blank" rel="noopener">Books</a></nav></header>
+  <head>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="canonical" href="https://protennis-player.github.io/research/tennis-movement-neurology.html">
+<style>
+.breadcrumb,.breadcrumb a,.tu-footer,.tu-footer p,.tu-footer a{color:#54656f}
+h1{color:#14201a}
+@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a,.tu-footer,.tu-footer p,.tu-footer a{color:#a7b7c2}h1{color:#edf4f7}}
+</style>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Tennis Movement Research: Knee Loading &amp; Joint Protection</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      :root {
+        --bg: #f3f5f1;
+        --surface: #ffffff;
+        --surface-2: #eaf0ea;
+        --ink: #16211a;
+        --muted: #47564c;
+        --line: #d3dcd2;
+        --accent: #14532d;
+        --accent-soft: #dcebe0;
+        --clay: #a34a24;
+        --refuted-bg: #f9e7e0; --refuted-ink: #8a2a12;
+        --over-bg: #f8eed2;    --over-ink: #6f4d0c;
+        --part-bg: #e6efe4;    --part-ink: #2c5226;
+        --untested-bg: #e8e6f2; --untested-ink: #403a75;
+        --shadow: 0 1px 3px rgba(20, 40, 25, .08);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1411;
+          --surface: #1a211c;
+          --surface-2: #222b24;
+          --ink: #e9eee9;
+          --muted: #a9b6ab;
+          --line: #31402f;
+          --accent: #7ed79f;
+          --accent-soft: #24382a;
+          --clay: #e59a72;
+          --refuted-bg: #452318; --refuted-ink: #ffb59d;
+          --over-bg: #453a16;    --over-ink: #f2d98c;
+          --part-bg: #263d24;    --part-ink: #b7e0ae;
+          --untested-bg: #2f2c4d; --untested-ink: #c9c3f5;
+          --shadow: 0 1px 3px rgba(0,0,0,.4);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0; background: var(--bg); color: var(--ink);
+        font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+        font-size: 17px; line-height: 1.62;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px 64px; }
+      h1, h2, h3 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; line-height: 1.2; color: var(--ink); }
+      h1 { font-size: clamp(1.9rem, 5.4vw, 2.9rem); margin: 0 0 14px; letter-spacing: -.01em; }
+      h2 { font-size: clamp(1.35rem, 3.6vw, 1.75rem); margin: 52px 0 14px; padding-top: 26px; border-top: 2px solid var(--accent); }
+      h3 { font-size: 1.12rem; margin: 26px 0 8px; }
+      p { margin: 0 0 14px; }
+      a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+      .kicker { font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--clay); margin: 34px 0 10px; }
+      .lede { font-size: 1.13rem; color: var(--ink); }
+      .muted { color: var(--muted); }
+      .small { font-size: .88rem; }
+      .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; box-shadow: var(--shadow); margin: 0 0 18px; }
+      .callout { background: var(--accent-soft); border-radius: 10px; padding: 16px 20px; margin: 0 0 18px; }
+      .callout p:last-child { margin-bottom: 0; }
+      figure { margin: 0 0 20px; }
+      figure img, figure video { width: 100%; height: auto; display: block; border-radius: 10px; background: #000; }
+      figcaption { font-size: .88rem; color: var(--muted); margin-top: 8px; }
+      .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      @media (max-width: 640px) { .video-grid { grid-template-columns: 1fr; } }
+      ul, ol { margin: 0 0 14px; padding-left: 22px; }
+      li { margin-bottom: 8px; }
+      li::marker { color: var(--accent); font-weight: 700; }
+      .badge { display: inline-block; font-size: .74rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; vertical-align: 2px; margin-left: 8px; white-space: nowrap; }
+      .b-refuted { background: var(--refuted-bg); color: var(--refuted-ink); }
+      .b-over { background: var(--over-bg); color: var(--over-ink); }
+      .b-part { background: var(--part-bg); color: var(--part-ink); }
+      .b-untested { background: var(--untested-bg); color: var(--untested-ink); }
+      .claim-quote { font-family: Georgia, serif; font-style: italic; font-size: 1.05rem; margin: 0 0 10px; }
+      .replacement { border-left: 4px solid var(--accent); padding: 4px 0 4px 14px; margin: 12px 0 4px; }
+      .replacement .lbl { display: block; font-size: .76rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; font-style: normal; font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+      table { width: 100%; border-collapse: collapse; font-size: .92rem; margin: 0 0 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+      th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: break-word; }
+      th { background: var(--surface-2); font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; }
+      tr:last-child td { border-bottom: none; }
+      td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+      @media (max-width: 560px) {
+        table { font-size: .84rem; }
+        th, td { padding: 8px 9px; }
+        td.num { white-space: normal; }
+      }
+      .tag { display: inline-block; font-size: .74rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--surface-2); color: var(--muted); margin-left: 6px; vertical-align: 2px; }
+      .dont li::marker { color: var(--clay); }
+      .sources { font-size: .9rem; }
+      .sources li { margin-bottom: 10px; overflow-wrap: break-word; }
+      footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+    </style>
+  </head>
+  <body>
+<header class="site-top">
+<a class="site-brand" href="https://tenniskb.github.io/"><img src="../assets/tfl_logo.png" alt="Tennis Unified Library logo"><span>Tennis Unified</span></a>
+<nav class="site-nav" aria-label="Primary">
+<a href="../index.html">Tennis Research</a>
+<a href="index.html" class="active">Research Index</a>
+<a href="../index.html#stroke-guides">Stroke Guides</a>
+<a href="taichi-volley.html">Taichi Volley</a>
+<a href="manus-artifacts.html">Archive</a>
+</nav>
+<div class="site-right">Tennis Unified Library</div>
+</header>
+<nav class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Biomechanics of Tennis Movement: Knee 'Green Zone' &amp; Joint Protection</nav>
+    <main class="wrap">
+      <p class="kicker">Deep Research · Movement Biomechanics</p>
+      <h1>Knee Loading &amp; Joint Protection: What the Measurements Actually Show</h1>
+      <p class="lede">An earlier version of this page taught a simple rule: keep your knees inside a 50–80° “Knee Green Zone” and your hips — not your elbow — will supply the power. It sounded precise. It was not supported. This page replaces that framework with what the peer-reviewed literature actually measured: knee flexion angles on serves, groundstrokes and braking steps; how braking changes between hard courts and clay; how much of the serve the hips and trunk really supply; and what is genuinely known about tennis elbow.</p>
+      <p>The short version: there is no recognized 50–80° knee-flexion zone in tennis or jumping science. The band loosely describes serve trophy positions, but groundstrokes and braking load at much shallower angles, elite servers routinely exceed 80°, and neither the 40° “too shallow” line nor the 90° “too deep” line exists in the data. What survives the audit is more useful: bend enough to drive, sequence the hips first, contact in front with a firm wrist, and brake over steps.</p>
 
-  <main class="wrap">
-    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Biomechanics of Tennis Movement: Knee &#x27;Green Zone&#x27; &amp; Joint Protection</div>
-
-    <header class="post-head">
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow">Research Synthesis · Movement &amp; Injury Prevention</div>
-          <h1>Biomechanics of Tennis Movement: Knee &#x27;Green Zone&#x27; &amp; Joint Protection</h1>
-          <p class="muted">Biomechanics &amp; Motor Control · Synthesized from Manus Research Corpus</p>
-        </div>
-        <img class="site-logo" src="../assets/tfl_logo.png" alt="TFL Tennis Future Lab logo">
+      <h2>Watch first: the rally this page is anchored to</h2>
+      <div class="video-grid">
+        <figure>
+          <video controls preload="metadata" poster="../media/tennis-movement-research/contact_sheet.jpg" playsinline>
+            <source src="../media/tennis-movement-research/musetti_davis_cup_reel.mp4" type="video/mp4" />
+          </video>
+          <figcaption>Davis Cup rally reel — Lorenzo Musetti’s footwork on indoor hard court: repeated loading, braking and recovery steps. Source: <a href="https://www.facebook.com/reel/1196936172757682">facebook.com/reel/1196936172757682</a>.</figcaption>
+        </figure>
+        <figure>
+          <video controls preload="metadata" poster="../media/tennis-movement-research/contact_sheet.jpg" playsinline>
+            <source src="../media/tennis-movement-research/musetti_slowmotion_0.5x.mp4" type="video/mp4" />
+          </video>
+          <figcaption>The same rally at 0.5× speed. Watch the outside-leg load and the multi-step braking — not a single deep “zone” the knees stay inside.</figcaption>
+        </figure>
       </div>
-    </header>
-
-    <div class="pdf-bar">
-      <div class="pdf-bar__info"><strong>Full Research Paper (PDF):</strong> Download the complete source report (1.33 MB)</div>
-      <a class="pdf-btn" href="../pdfs/tennis-movement-neurology.pdf" download>Download PDF ↓</a>
-    </div>
-
-    <article class="research-article">
-      <p class="lead">Integrating comparative locomotion data with the Neurological Control Framework reveals that elite tennis movement relies on keeping knee flexion within a 50–80° &quot;Green Zone&quot; during loading—maximizing ground reaction force without over-flexing.</p>
-
-      <h2>1. The Knee &#x27;Green Zone&#x27; (50–80°)</h2>
-      <div class="phase-grid">
-        <div class="phase-card"><h3>Optimal Elastic Loading</h3><p>Shallow knee bend (&lt;40°) starves the kinetic chain of vertical drive, while excessive squat (&gt;90°) slows recovery and strains patellar tendons.</p></div>
-        <div class="phase-card"><h3>Hip-Driven Force Transmission</h3><p>Active hip engagement transfers lower-body power upward so the arm never has to compensate.</p></div>
-      </div>
-      <h2>2. Preventing Tennis Elbow</h2>
-      <div class="phase-grid">
-        <div class="phase-card"><h3>The &#x27;Leading Elbow&#x27; Fallacy</h3><p>When lower-body loading fails, players lead with a tense elbow or late wrist flick, overloading the lateral epicondyle.</p></div>
+      <figure>
+        <img src="../media/tennis-movement-research/contact_sheet.jpg" alt="Contact sheet of frames from the Musetti Davis Cup rally reel, showing loading, braking and recovery steps" />
+        <figcaption>Frame contact sheet from the reel.</figcaption>
+      </figure>
+      <div class="callout">
+        <p><strong>What this footage can and cannot show.</strong> This is an edited highlight at broadcast frame rate. Knee flexion angles, joint loads and ground reaction forces <strong>cannot</strong> be measured from these frames — the reel is a visual anchor only. Every biomechanics claim on this page comes from the laboratory and tracking studies cited below. The same rally is analysed for footwork in <a href="https://protennis-player.github.io/research/musetti-footwork-research.html">Musetti Footwork Research</a> and for split-step timing in <a href="https://protennis-player.github.io/research/split-step-neurology.html">The Elite Split Step</a>.</p>
       </div>
 
-      <h2>Extracted Biomechanical Figures</h2>
-      <div class="figure-grid">
-        <figure class="figure-card"><img src="../media/manus/tennis-movement-neurology/fig-01.png" alt="Biomechanics of Tennis Movement: Knee &#x27;Green Zone&#x27; &amp; Joint Protection diagram 1" loading="lazy"><figcaption>Figure 1: Extracted biomechanical analysis visual from the Biomechanics of Tennis Movement: Knee &#x27;Green Zone&#x27; &amp; Joint Protection study.</figcaption></figure>
-        <figure class="figure-card"><img src="../media/manus/tennis-movement-neurology/fig-02.png" alt="Biomechanics of Tennis Movement: Knee &#x27;Green Zone&#x27; &amp; Joint Protection diagram 2" loading="lazy"><figcaption>Figure 2: Extracted biomechanical analysis visual from the Biomechanics of Tennis Movement: Knee &#x27;Green Zone&#x27; &amp; Joint Protection study.</figcaption></figure>
+      <h2>Executive takeaways</h2>
+      <ul>
+        <li><strong>There is no 50–80° “Green Zone.”</strong> No study in tennis, jumping or landing science prescribes it. The band overlaps <em>descriptive</em> serve trophy data (pooled front knee 64.5±9.7°, back knee 67.4±16.4°), but groundstrokes and braking measure mostly 20–60°, and elite serves exceed 80°.</li>
+        <li><strong>More serve knee bend helps a little — with no arm penalty.</strong> Junior servers split at 55.6° vs 74.7° of trophy flexion differed by +3.33 km/h racket velocity; training juniors to bend +31° more added +1.38 km/h with no increase in shoulder or elbow velocity. Real, small, and junior-specific. No 40° cliff and no 90° penalty were demonstrated in tennis.</li>
+        <li><strong>Hips and trunk supply roughly half the serve’s energy — the arm supplies the rest.</strong> Model estimates: legs + trunk ~50–54%, elbow + wrist ~25%, with shoulder internal rotation the single largest arm contributor (~41% in one decomposition). A modelled 20% hip/trunk shortfall requires ~34% more shoulder rotational velocity. “Hips <em>and</em> arm, sequenced” is correct; “hips <em>not</em> elbow” is not.</li>
+        <li><strong>The defensive open-stance forehand is the highest-load common pattern.</strong> In eight advanced males, hip abduction torque was 3.6±0.8 Nm/kg vs ~1.3–1.4 in attacking stances, with vertical ground reaction force of 32.9±7.1 N/kg. That is a hip/knee risk finding, not a power cue to chase.</li>
+        <li><strong>Tennis-elbow technique links are real but narrower than claimed.</strong> A leading elbow, wrist extension, open face and low-string contact accompany higher wrist-extensor activity in injured players, and off-centre hits roughly triple arm vibration. But the often-quoted 330 N vs 181 N figures are ball–racket <em>impact force</em>, not elbow load — and the adjusted 2026 Cureus analysis found <strong>no independent association</strong> between the one-handed backhand and elbow pain (PR 1.08, p=.625).</li>
+        <li><strong>Braking is surface- and task-dependent.</strong> Running forehands flexed the knee more on hard courts than clay (Damm 2013), while 180° turns showed <em>greater initial</em> flexion on clay (32.5° vs 20.8° on acrylic, Starbuck 2016). There is no single surface rule to teach.</li>
+      </ul>
+
+      <h2>Claim audit: the old page, checked</h2>
+      <p>The previous version of this page made five claims. Here is each one, its verdict, and the wording that replaces it.</p>
+
+      <div class="card">
+        <h3>(a) The “Knee Green Zone” <span class="badge b-refuted">Refuted as stated</span></h3>
+        <p class="claim-quote">“Elite tennis movement relies on keeping knee flexion within a 50–80° ‘Green Zone’ during loading — maximizing ground reaction force without over-flexing.”</p>
+        <p>No “Green Zone” framework exists in the peer-reviewed tennis, jumping or landing literature. In tennis coaching the term refers to contact height or court position, not knee angle. The 50–80° band does <em>describe</em> much serve loading — cross-study trophy-position peak flexion means run from 47±21° to 81±8° — but elite flat-serve data exceed it (rear leg 89.1±11.4°, front 74.0±12.5° at backswing in one elite study; normal and arabesque serves reach ~79–101° in the meta-analysis tables). A band elite servers routinely exceed cannot be an elite requirement. Groundstroke and braking loading sits largely <em>below</em> the band: closed-stance forehand rear knee ~31–39°, front ~58°; 180°-turn initial flexion 20.8° (acrylic) and 32.5° (clay). And “maximizing GRF” is not an angle effect alone — stance choice changes peak vertical GRF and braking force at similar angles, while knee extension velocity and timing (no pause at the bottom) drive racket velocity. No study maps GRF against a 50–80° window.</p>
+        <div class="replacement"><span class="lbl">Replacement wording</span>“On the serve, advanced players typically load to roughly 55–75° of knee flexion at the trophy position (study means range wider). Groundstrokes and braking use shallower, task-specific bends. Bend enough to drive up and rotate without pausing — depth alone does not create force.”</div>
       </div>
 
-      <div class="research-callout">
-        <strong>Coaching &amp; Practice Takeaway:</strong> Load into the 50–80° knee Green Zone on groundstrokes and serves so your hips—not your elbow—supply the primary acceleration.
+      <div class="card">
+        <h3>(b) The 40° and 90° thresholds <span class="badge b-over">Thresholds invented</span></h3>
+        <p class="claim-quote">“Shallow knee bend (&lt;40°) starves the kinetic chain of vertical drive, while excessive squat (&gt;90°) slows recovery and strains patellar tendons.”</p>
+        <p><em>Shallow side:</em> less leg drive does reduce serve output and shift load to the shoulder and elbow — but the comparison groups in the junior data were 55.6° vs 74.7°, both inside or near the alleged zone, and no tennis study identifies 40° as a threshold. Forehand loading at 30–40° on the rear leg is normal and effective. “Starves” overstates a graded, small effect (+1.4 to +3.3 km/h racket velocity in juniors).</p>
+        <p><em>Deep side:</em> patellofemoral stress rises with flexion to a peak near 90°, then <em>falls</em> in deeper flexion as contact area and the wrapping effect increase (Wallace 2002; Hartmann 2013 synthesis). Patellar tendon force in landing tracks knee flexion <em>at initial contact</em> and the knee extensor moment, not countermovement depth — and players with patellar tendinopathy actually land with <em>less</em> peak flexion (74.8° vs 82.5° in controls). No tennis study shows flexion beyond 90° slows recovery; in general jumping, peak flexion of 100–130° can maximize jump height, with the cost being longer time to produce force — a timing trade-off, not tendon damage.</p>
+        <div class="replacement"><span class="lbl">Replacement wording</span>“A very upright serve leaves speed on the table and asks more of the shoulder. A deep, paused squat wastes time. Neither 40° nor 90° is a proven danger line in tennis; manage total load, landing stiffness, and recovery steps instead.”</div>
       </div>
-    </article>
 
-    <aside class="related-links" aria-label="Related research">
-      <strong>Related studies</strong>
-      <a href="split-step-neurology.html">The Elite Split Step →</a>
-      <a href="tennis-stances-biomechanics.html">Tennis Stances Biomechanics →</a>
-    </aside>
+      <div class="card">
+        <h3>(c) “Hips, so the arm never compensates” <span class="badge b-over">Overstated</span></h3>
+        <p class="claim-quote">“Active hip engagement transfers lower-body power upward so the arm never has to compensate.”</p>
+        <p>The direction is right: proximal-to-distal sequencing is real, hips/trunk supply ~50% of throwing energy, the serve model partitions 54% to legs + trunk vs 25% to elbow + wrist, and a 20% hip/trunk energy shortfall requires ~34% more shoulder rotational velocity in modelling. Reduced leg drive on the serve coincides with larger anterior shoulder force and elbow varus torque. But “never” is false: shoulder internal rotation (~41% contribution in the Tanabe decomposition), elbow extension and wrist action remain essential and large. Compensation is graded and multifactorial — strength, mobility, timing, fatigue, equipment — not switched off by hip engagement. Hip <em>over</em>-engagement in the defensive open stance is itself the highest hip-loading pattern measured.</p>
+        <div class="replacement"><span class="lbl">Replacement wording</span>“Drive from the legs and turn the hips first so the arm can stay loose and late. The arm still does major work — good leg drive reduces its share, it does not eliminate it.”</div>
+      </div>
 
-    <nav class="post-nav" aria-label="Research navigation">
-      <a href="head-position-balance.html">← Head Position &amp; The Balance Control System…</a>
-      <a href="index.html">All Research</a>
-      <a href="modern-2026-kinetic-chain.html">Modern 2026 Kinetic Chain Research: Discus… →</a>
-    </nav>
+      <div class="card">
+        <h3>(d) The knee-to-elbow causal chain <span class="badge b-untested">Parts supported · chain untested</span></h3>
+        <p class="claim-quote">“When lower-body loading fails, players lead with a tense elbow or late wrist flick, overloading the lateral epicondyle.”</p>
+        <p>Supported pieces: injured players show a leading-elbow pattern with wrist extension, an open face and low-string contact alongside higher wrist-extensor activity; novice backhand mechanics produce eccentric extensor carpi radialis brevis loading in simulation; short-backswing one-handers show higher ball–racket impact force; off-centre impacts raise arm vibration ~3×. Not supported: no study manipulates lower-body loading and measures consequent elbow-leading, wrist flick, or lateral epicondyle load — the chain itself has never been tested. “Late wrist flick” also conflates strokes: wrist flexion velocity is a normal, desirable forehand and serve contributor, while the risky backhand pattern is wrist <em>position</em> at impact (extended/flexed with a leading elbow). Lateral epicondylalgia is multifactorial — load volume, age 35–54 peak, grip and equipment, strength deficits — and, per Cureus 2026, not independently tied to one-handed backhand use after adjustment.</p>
+        <div class="replacement"><span class="lbl">Replacement wording</span>“Late, cramped contact — elbow leading, wrist bent, ball low on the strings — makes the forearm extensors absorb the hit. Arrive early, contact in front with a firm wrist, and let the legs and trunk turn you through. That protects the elbow more honestly than any knee-angle rule.”</div>
+      </div>
 
-    <footer class="tu-footer">
-      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
-      <div class="tu-footer__meta">Tennis Unified Library · Tennis Future Lab · <a href="index.html">Research Index</a></div>
-    </footer>
-  </main>
+      <div class="card">
+        <h3>(e) The old takeaway <span class="badge b-refuted">Refuted · replaced</span></h3>
+        <p class="claim-quote">“Load into the 50–80° knee Green Zone on groundstrokes and serves so your hips — not your elbow — supply the primary acceleration.”</p>
+        <p>Wrong on three counts: the zone is not recognized; groundstrokes do not load to 50–80°; and hips do not replace the elbow and arm. The replacement takeaway is at the end of this page, in the club-player section.</p>
+      </div>
+
+      <h2>Knee flexion: what was actually measured</h2>
+      <p>Angles below are as reported in each study, with the population attached. Note how wide the serve range is — and how far groundstroke and braking values sit below the old “zone.”</p>
+      <table>
+        <thead><tr><th>Situation</th><th>Measured knee flexion</th><th>Population / method</th></tr></thead>
+        <tbody>
+          <tr><td>Serve trophy (max load)</td><td class="num">Front 64.5±9.7°, back 67.4±16.4° (pooled); study means 47±21° to 81±8°</td><td>Meta-analysis of 27 studies, mixed levels/ages (Jacquier-Bret &amp; Gorce 2024)</td></tr>
+          <tr><td>Serve trophy, juniors</td><td class="num">Smaller-flexion group 55.64±8.66°; greater-flexion group 74.72±5.88°</td><td>n=32, age 13–17, inertial sensors (Hornestam 2021)</td></tr>
+          <tr><td>Serve backswing, elite flat serve</td><td class="num">Rear 89.1±11.4°, front 74.0±12.5°</td><td>Elite players, 3D reconstruction (via meta-analysis tables)</td></tr>
+          <tr><td>Serve racket low point</td><td class="num">69±15° to 75±17° (cited range)</td><td>Literature synthesis (Jacquier-Bret &amp; Gorce 2024, Sensors)</td></tr>
+          <tr><td>Serve ball impact</td><td class="num">6±3° to 29±10° (near extension)</td><td>Literature synthesis</td></tr>
+          <tr><td>Forehand, closed stance</td><td class="num">Rear ~31–39°, front ~58°</td><td>Most-skilled subject, JSSM 2008 knee-position study</td></tr>
+          <tr><td>Forehand stance comparison</td><td class="num">Defensive open stance &gt; attacking open / neutral stance in max knee flexion (exact table values paywalled; direction only)</td><td>n=8 advanced males (Martin 2021)</td></tr>
+          <tr><td>180° turn, initial contact</td><td class="num">Acrylic 20.8±11.2°, clay 32.5±9.4°</td><td>n=10 (Starbuck 2016)</td></tr>
+          <tr><td>Running forehand / side jump</td><td class="num">More flexed on hard court than clay at impact and peak (p&lt;.05)</td><td>Damm 2013</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Does more bend actually add speed?</strong> In juniors, yes — modestly. The greater-flexion group (74.7°) produced +3.33 km/h more racket velocity than the smaller-flexion group (55.6°). A junior training study that increased knee flexion by +31° gained +1.38 km/h racket velocity with <em>no</em> rise in shoulder or elbow velocity — the cleanest causal evidence that leg drive adds speed without arm cost. A forehand study of 12 highly skilled players shows the lower body scaling with intent rather than sitting at fixed angles: as ball speed rose from slow to fast, peak hip flexion rose +38%, knee flexion +27%, hip extension velocity +143% and knee extension velocity +56%.</p>
+      <p class="small muted">Where could 50–80° have come from? Most likely by rounding the serve trophy descriptive cluster (means ~55–75°, cross-study 47–81°) into a prescriptive “zone,” borrowing traffic-light language from rehab and contact-height coaching, then extending it to groundstrokes and braking where it does not apply. The &lt;40° / &gt;90° bookends mirror generic squat patellofemoral-stress splits (0–50° lower, 60–90° higher) misread as performance thresholds. For comparison, general jumping research finds its (higher, broader) optimum elsewhere: 87–107° for vertical jump height in one study (mean peak 97.2±10.5°), and 100–130° peak knee flexion for countermovement jump height in another.</p>
+
+      <h2>Braking by surface: hard court vs clay</h2>
+      <p>Two good studies appear to disagree — because they measured different tasks at different phases of the step. Both can be true, and the page should not teach one surface rule.</p>
+      <div class="card">
+        <h3>Damm 2013 — running forehand &amp; side jump: hard &gt; clay</h3>
+        <p>In the running forehand and the side jump, the knee was <strong>more flexed on hard court than clay</strong> at impact and at peak (p&lt;.05), while the ankle inverted more on clay. Interpretation: high friction demands more knee flexion to brake in place; clay permits a slide with a straighter leg and an inverted ankle. Side-jump forces on acrylic reached ~1,150 N peak normal force at impact and ~650 N at push-off.</p>
+      </div>
+      <div class="card">
+        <h3>Starbuck 2016 — 180° turn: clay &gt; acrylic at first contact</h3>
+        <p>In the 180° turn, the direction reverses for <em>initial</em> flexion: clay 32.5±9.4° vs acrylic 20.8±11.2°, with a more upright trunk on clay, and clay-experienced players peaking later. Interpretation: players pre-flex for stability on the slippery surface, then brake for longer. A separate clay-friction manipulation (n=16, turns at 3.9 m/s) found flexion <em>magnitude</em> unchanged across friction levels; the lowest friction produced a longer slide and a later peak flexion — load spread over time, at the cost of prolonged muscular braking and fatigue.</p>
+      </div>
+      <p><strong>Recovery implication:</strong> later peak flexion means longer braking and a later push-off. On clay, accept the slide and recover during it; on hard courts, brake earlier with hip + knee + ankle flexion shared over 2–3 steps rather than one straight-leg plant. No study quantifies a recovery-time cost per degree of flexion — anyone quoting one is inventing it.</p>
+
+      <h2>Hip-driven transmission: half the engine, not the whole engine</h2>
+      <p>The strongest hip data come from Martin’s stance studies of eight advanced male players. The defensive open stance (DOS) — the wide, stretched forehand hit under pressure — dwarfs the attacking stances at the hip:</p>
+      <table>
+        <thead><tr><th>Hip measure (Martin 2020, n=8)</th><th>Defensive open stance</th><th>Attacking stances</th></tr></thead>
+        <tbody>
+          <tr><td>Hip abduction torque</td><td class="num">3.6±0.8 Nm/kg</td><td class="num">Neutral 1.4±0.3 · Open 1.3±0.8 Nm/kg</td></tr>
+          <tr><td>Hip extension torque</td><td class="num">1.8±0.4 Nm/kg</td><td class="num">—</td></tr>
+          <tr><td>Hip external rotation torque</td><td class="num">2.1±0.4 Nm/kg</td><td class="num">—</td></tr>
+          <tr><td>Hip flexion torque</td><td class="num">7.6±2.9 Nm/kg (not significant across stances)</td><td class="num">—</td></tr>
+          <tr><td>Vertical ground reaction force</td><td class="num">32.9±7.1 N/kg</td><td class="num">—</td></tr>
+          <tr><td>Lateral ground reaction force</td><td class="num">21.1±2.8 N/kg (~2.1× body-weight equivalent)</td><td class="num">—</td></tr>
+          <tr><td>Max hip angles</td><td class="num">Flexion 68±8°, abduction 34±7°, external rotation 24±14°</td><td class="num">—</td></tr>
+        </tbody>
+      </table>
+      <p>That max-angle combination — flexion + abduction + external rotation — is a FABER-like end-range position the authors link to hip impingement risk. The same study programme found the defensive open stance also raises knee compressive, distractive and medial forces and abduction/external-rotation torques versus attacking stances. Read correctly, this is a <strong>load warning</strong>: the stretched defensive forehand is where hip and knee stress concentrates.</p>
+      <h3>Where the serve’s energy comes from</h3>
+      <ul>
+        <li><strong>Hips/trunk ≈ 50%</strong> of kinetic energy in throwing/serve reviews; the Kibler serve model partitions <strong>54% legs + trunk vs 25% elbow + wrist</strong>.</li>
+        <li><strong>Shoulder internal rotation ≈ 41%</strong> in the Tanabe decomposition — the single largest arm contributor. The arm is a major engine, not a passenger.</li>
+        <li><strong>Deficit modelling:</strong> a 20% hip/trunk energy shortfall requires ~34% more shoulder rotational velocity to produce equal hand force.</li>
+        <li><strong>Minimal-leg-drive servers</strong> show larger anterior shoulder force and elbow varus torque at maximal external rotation (Sydney serve analysis, as summarized by Ellenbecker &amp; Aoki 2020).</li>
+      </ul>
+      <p class="small muted">One caution when comparing sources: leg-drive “share” is quoted as energy share (~50–54%), force share, and ball-speed share (~10–15% loss without legs in player/coaching reports) in different places. These are different quantities and must not be converted into one another. Likewise, one review’s leg-drive split (7.6° vs 14.7°) plainly uses a different angle definition than the 55–90° trophy values elsewhere — the direction agrees (more drive → less arm load); the numbers must not be combined.</p>
+
+      <h2>Tennis elbow, done honestly</h2>
+      <p>The technique story is real — but it is about <em>contact quality</em>, not about your knees.</p>
+      <h3>What accompanies elbow trouble</h3>
+      <ul>
+        <li><strong>Leading elbow, wrist extension at impact, open racket face, contact low on the strings</strong> — the pattern seen in injured players, alongside higher wrist-extensor and pronator activity (1994 EMG/cinematography study: 8 injured + 14 healthy players).</li>
+        <li><strong>Novice backhand mechanics</strong> — wrist-flexed impact loads the extensor carpi radialis brevis eccentrically in simulation.</li>
+        <li><strong>Off-centre impacts</strong> produce ~3× the wrist/elbow acceleration of centred hits (Hennig 1992, n=24); less-skilled players show higher arm vibration overall.</li>
+        <li><strong>Context factors</strong> (review-level, mostly non-randomized): undersized grip, high string tension, heavy or wet balls, weak shoulder/wrist, age 35–54, and repetitive forceful gripping or wrist extension.</li>
+      </ul>
+      <h3>The 330 N figure — labelled correctly</h3>
+      <div class="callout">
+        <p>A short-backswing one-handed backhand produced a peak <strong>ball–racket impact force</strong> of <strong>330.0±140.7 N</strong> (contact time 0.008 s) vs <strong>180.8±49.1 N</strong> for a long backswing (0.016 s) — JOSPT 2001. This is the force between ball and racket. It is <strong>not</strong> elbow tendon load, and no in-vivo lateral epicondyle tendon force in Newtons has been measured for tennis strokes. The old page’s framing of these numbers as elbow load was wrong.</p>
+      </div>
+      <h3>Does the one-handed backhand itself cause elbow pain?</h3>
+      <p>The 2026 Cureus cross-sectional study (Colonna et al.) shows why adjustment matters. Crude dominant-arm elbow pain was 56.5% in one-handed backhand players vs 32.9% in two-handers (p&lt;.001) — but after adjusting for age, sex, training volume, level and years of practice, the association vanished: <strong>PR 1.08 (95% CI 0.80–1.46, p=.625)</strong> — no independent association. Caveats: the outcome was self-reported pain (64.7% lateral among reporters), not clinician-diagnosed epicondylalgia, and a cross-sectional design cannot prove causation either way. A small 2026 clinical-exam study (n=48) likewise found no significant one-hand vs two-hand difference unadjusted (47.8% vs 52.0%, p=.777), with heavy age/sex imbalance. Confounding by age, sex and exposure explains the crude gap.</p>
+
+      <h2>Injury context</h2>
+      <ul>
+        <li><strong>Overall tennis injury incidence:</strong> 0.04–3.0 per 1,000 hours across levels (Pluim meta-analysis); under-18 high-level players run higher, at 2–20 per 1,000 hours.</li>
+        <li><strong>Lower extremity</strong> accounts for 31–67% of tennis injuries; the knee roughly 5–19% across studies.</li>
+        <li><strong>Patellofemoral joint:</strong> reaction force and stress rise with flexion and peak near 90° in squat studies (tested 0–90°), then fall in deeper flexion as contact area grows. Adding 35% body-weight load raises stress at 45–90°. Rehab guidance to limit squats to 0–50° comes from exercise studies, not tennis loading.</li>
+        <li><strong>Patellar tendon:</strong> in landing models, peak tendon force rises with knee flexion <em>at initial contact</em> and falls with greater knee range of motion. Jumper’s knee affects ~14% of elite athletes across sports at a given time (Lian 2005) — that figure is <em>not</em> tennis-specific, and no verified tennis-specific patellar tendinopathy prevalence was found.</li>
+      </ul>
+
+      <h2>Club-player guidance</h2>
+      <p>Each cue below is labelled with the strength of evidence behind it, as graded in the research.</p>
+      <h3>Loading cues</h3>
+      <ul>
+        <li><strong>Serve — “Bend, then go: one motion, no pause.”</strong> Aim for a visible bend you can drive out of. Most advanced servers land in the ~55–75° neighbourhood at the trophy, but coach the <em>drive and the landing inside the baseline</em>, not the angle. <span class="tag">Measured + RCT-supported in juniors</span></li>
+        <li><strong>Groundstrokes — “Turn early, load the outside leg, push the court away.”</strong> Rear-leg bend will look shallow (~30–40°); that is normal. Judge balance and contact in front, not depth. <span class="tag">Measured</span></li>
+        <li><strong>Braking — “Hips back, chest tall, quiet feet.”</strong> Lower before the plant, share the work across ankle–knee–hip, brake over steps on hard courts, and let the slide finish on clay. <span class="tag">Measured surface studies + coaching synthesis</span></li>
+      </ul>
+      <h3>Knee-friendly guidance</h3>
+      <ul>
+        <li>Prefer attacking neutral or semi-open stances when time allows. Treat repeated defensive open-stance lunges as high hip/knee load — build hip strength and mobility, and limit volume if hip, groin or knee pain appears. <span class="tag">Martin n=8, lab</span></li>
+        <li>Land the serve on the front leg with the knee tracking over the toes, then recover. Avoid stiff straight-leg landings and repeated maximal deep lunges under fatigue. Manage weekly jump and serve counts — tendon pain that warms up, then stiffens the next morning, is a load-management flag, not a cue to bend deeper. <span class="tag">Landing literature + tendinopathy principles</span></li>
+        <li>Strength work 2–3×/week: progressive quad and hip work — sit-to-stands, reverse lunges to a comfortable depth, bridges, calf raises. Deep squats under load are a gym progression choice, not a tennis requirement; patellofemoral stress peaks near 90°, so dose depth to symptoms. <span class="tag">Exercise biomechanics</span></li>
+      </ul>
+      <h3>Elbow protection</h3>
+      <ul>
+        <li>Contact in front, firm wrist, full backswing preparation — avoid short, jabbed one-handers — and centre the ball on the strings. <span class="tag">EMG + impact-force + vibration studies</span></li>
+        <li>Check grip size, string tension and ball condition; strengthen wrist extensors, pronators/supinators, and shoulder/scapular muscles. <span class="tag">Review-level</span></li>
+        <li>Do not switch backhand type solely out of elbow fear: adjusted 2026 data show no independent one-handed-backhand association. Technique quality and load matter more than handedness. <span class="tag">Cureus 2026</span></li>
+      </ul>
+      <h3>What not to do</h3>
+      <ul class="dont">
+        <li>Do not chase a goniometer number (50–80°) on groundstrokes, returns or braking steps.</li>
+        <li>Do not pause in a deep squat to “load more,” and do not brake on hard courts with a locked straight leg planted far ahead.</li>
+        <li>Do not “arm” the ball with a leading elbow and flicky wrist when late — shorten the swing, slice or block, or concede position and recover.</li>
+        <li>Do not add serve volume, deep-lunge drills and hard-court sliding in the same week when introducing leg drive; progress one load at a time.</li>
+      </ul>
+      <div class="callout">
+        <p><strong>The replacement takeaway:</strong> “Bend enough to drive — on the serve that’s usually a clear, continuous dip; on groundstrokes a shallower outside-leg load. Turn the hips first, contact in front with a firm wrist, and brake over steps. Your legs and trunk supply about half the power; a loose, sequenced arm supplies the rest.”</p>
+      </div>
+
+      <h2>Frame-reading limits</h2>
+      <ul>
+        <li>The Davis Cup reel at the top of this page is an edited highlight at broadcast frame rate. Knee angles, joint loads and ground reaction forces cannot be measured from it; it illustrates movement patterns only. All numbers here come from the cited laboratory and tracking studies.</li>
+        <li>Serve <em>landing</em> knee flexion was not retrieved as a pooled tennis value. General single-leg landing peak flexion (~75–83° in drop-jump studies) is not tennis serve landing and is not presented as such anywhere on this page.</li>
+        <li>Martin 2021’s exact knee-angle, knee-torque and knee-force tables by stance sit behind a paywall; only the abstract was retrieved. Directions are reported; magnitudes are not quoted.</li>
+        <li>Angle definitions differ between studies (see the 7.6°/14.7° leg-drive split vs 55–90° trophy values). Cross-study numbers are reported side by side, never merged.</li>
+        <li>Several key samples are small and specific: Martin’s stance work is n=8 advanced males; the knee-flexion speed effects are from juniors aged 13–17. Neither automatically transfers to adult club players.</li>
+      </ul>
+
+      <h2>Could not verify</h2>
+      <ul>
+        <li>Exact knee flexion angles, knee torques (Nm/kg) and knee forces by stance from Martin et al., J Sports Sci 2021 full text (abstract only retrieved; paywall). Direction verified, magnitudes not quoted.</li>
+        <li>Pooled tennis serve <em>landing</em> knee flexion and force values (no systematic source retrieved; general landing data used and labelled).</li>
+        <li>Primary Bahamonde &amp; Knudson 2001 GRF magnitudes in ×body-weight (conference abstract; the 1.5 vs 2.1×BW figures are secondary-source only).</li>
+        <li>In-vivo patellar tendon force (N) or lateral epicondyle tendon force (N) during tennis strokes (only models, impact forces and joint torques exist in the retrieved sources).</li>
+        <li>Any prospective study linking a knee-flexion target to injury reduction or recovery time in tennis (none found).</li>
+        <li>Tennis-specific patellar tendinopathy prevalence % (only multi-sport figures and secondary ATP summaries found).</li>
+        <li>Cureus 2026 full-text tables beyond the abstract/results excerpts (publisher page rendered as a sign-in shell; PDF text via search index used).</li>
+      </ul>
+
+      <h2>Sources</h2>
+      <ol class="sources">
+        <li>Jacquier-Bret J, Gorce P. Kinematics of the Tennis Serve Using an Optoelectronic Motion Capture System. Sensors 2024. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11175047/">pmc.ncbi.nlm.nih.gov/articles/PMC11175047</a></li>
+        <li>Jacquier-Bret J, Gorce P. Kinematics characteristics of key point of interest during tennis serve: systematic review and meta-analysis. Front Sports Act Living 2024. <a href="https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2024.1432030/full">frontiersin.org</a></li>
+        <li>Hornestam JF et al. The Effects of Knee Flexion on Tennis Serve Performance of Intermediate Level Tennis Players. Sensors 2021. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8398391/">pmc.ncbi.nlm.nih.gov/articles/PMC8398391</a></li>
+        <li>Hornestam JF et al. Training junior tennis players to increase knee flexion improves their service performance. Sports Biomech 2026. <a href="https://pubmed.ncbi.nlm.nih.gov/41065038/">pubmed.ncbi.nlm.nih.gov/41065038</a></li>
+        <li>Martin C et al. Can the Open Stance Forehand Increase the Risk of Hip Injuries in Tennis Players? Orthop J Sports Med 2020. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7734511/">pmc.ncbi.nlm.nih.gov/articles/PMC7734511</a></li>
+        <li>Martin C et al. Influence of the forehand stance on knee biomechanics. J Sports Sci 2021. <a href="https://pubmed.ncbi.nlm.nih.gov/33283656/">pubmed.ncbi.nlm.nih.gov/33283656</a></li>
+        <li>Damm L et al. The effects of surface traction characteristics on frictional demand and kinematics in tennis. Sports Biomech 2013;12(4):389–402. DOI 10.1080/14763141.2013.784799. <a href="https://www.researchgate.net/figure/Ensemble-averages-SD-of-A-ankle-inversion-and-B-knee-flexion-during-the-running_fig3_259933354">ResearchGate figure context</a></li>
+        <li>Starbuck C et al. The influence of tennis court surfaces on player perceptions and biomechanical response. J Sports Sci 2016. <a href="https://eprints.whiterose.ac.uk/id/eprint/97527/3/Starbuck%2520et%2520al%25202016%2520-%2520Accepted%2520Manuscript%2520-%2520THE%2520INFLUENCE%2520OF%2520TENNIS%2520COURT%2520SURFACES%2520ON%2520PLAYER%2520PERCEPTIONS%2520AND%2520BIOMECHANICAL%2520RESPONSE.pdf">Accepted manuscript (PDF)</a></li>
+        <li>Starbuck C et al. Biomechanical responses to changes in friction on a clay court surface (JSAMS manuscript). <a href="https://salford-repository.worktribe.com/preview/1493604/Manuscript_JSAMS_Starbuck_Accepted_Manuscript.pdf">Accepted manuscript (PDF)</a></li>
+        <li>Ellenbecker TS, Aoki R. Step by Step Guide to Understanding the Kinetic Chain Concept in the Overhead Athlete. Curr Rev Musculoskelet Med 2020. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7174497/">pmc.ncbi.nlm.nih.gov/articles/PMC7174497</a></li>
+        <li>Lambrich J, Muehlbauer T. Biomechanical analyses of different serve and groundstroke techniques in tennis: systematic scoping review. PLoS One 2023. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10434869/">pmc.ncbi.nlm.nih.gov/articles/PMC10434869</a></li>
+        <li>Comparison of Ball-and-Racquet Impact Force Between Two Tennis Backhand Stroke Techniques. J Orthop Sports Phys Ther 2001. <a href="https://www.jospt.org/doi/10.2519/jospt.2001.31.5.247">jospt.org/doi/10.2519/jospt.2001.31.5.247</a></li>
+        <li>Electromyographic and cinematographic analysis of elbow function in tennis players with lateral epicondylitis. Am J Sports Med 1994. <a href="https://pubmed.ncbi.nlm.nih.gov/8037277/">pubmed.ncbi.nlm.nih.gov/8037277</a></li>
+        <li>A simulation of muscle force and internal kinematics of extensor carpi radialis brevis during backhand tennis stroke. Clin Biomech 1999. <a href="https://pubmed.ncbi.nlm.nih.gov/10521631/">pubmed.ncbi.nlm.nih.gov/10521631</a></li>
+        <li>Colonna S et al. Association Between the Backhand Technique and the Prevalence of Dominant-Arm Elbow Pain and Low Back Pain in Tennis Players. Cureus 2026. <a href="https://www.cureus.com/articles/475475-association-between-the-backhand-technique-and-the-prevalence-of-dominant-arm-elbow-pain-and-low-back-pain-in-tennis-players-a-cross-sectional-study#!/">cureus.com</a> · <a href="https://sports_medicine.cureus.com/articles/475475-association-between-the-backhand-technique-and-the-prevalence-of-dominant-arm-elbow-pain-and-low-back-pain-in-tennis-players-a-cross-sectional-study.pdf">PDF</a></li>
+        <li>Eygendaal D et al. Biomechanics of the elbow joint in tennis players and relation to pathology. Br J Sports Med 2007. <a href="https://pubmed.ncbi.nlm.nih.gov/17638843/">pubmed.ncbi.nlm.nih.gov/17638843</a></li>
+        <li>Wallace DA et al. Patellofemoral joint kinetics while squatting with and without an external load. J Orthop Sports Phys Ther 2002. <a href="https://pubmed.ncbi.nlm.nih.gov:443/11949662/">pubmed.ncbi.nlm.nih.gov/11949662</a></li>
+        <li>Patellofemoral joint stress during weight-bearing and non-weight-bearing quadriceps exercises. <a href="https://pubmed.ncbi.nlm.nih.gov/24673446/">pubmed.ncbi.nlm.nih.gov/24673446</a></li>
+        <li>Dynamic simulation of knee joint mechanics: patellar tendon stress during landing. <a href="https://pubmed.ncbi.nlm.nih.gov/40294548/">pubmed.ncbi.nlm.nih.gov/40294548</a></li>
+        <li>Christensen C et al. Optimal Knee Angle for Maximum Vertical Jump Height. Int J Exerc Sci 2020. <a href="https://digitalcommons.wku.edu/ijesab/vol8/iss8/45/">digitalcommons.wku.edu</a></li>
+        <li>Changes in lower limb joint range of motion on countermovement vertical jumping. <a href="https://ojs.ub.uni-konstanz.de/cpa/article/download/4599/4286">ojs.ub.uni-konstanz.de</a></li>
+        <li>Bobbert MF et al. Eccentric loading and range of knee joint motion effects on performance enhancement in vertical jumping. <a href="https://pubmed.ncbi.nlm.nih.gov/17928080/">pubmed.ncbi.nlm.nih.gov/17928080</a></li>
+        <li>Abrams GD et al. Epidemiology of musculoskeletal injury in the tennis player. Br J Sports Med 2012. <a href="https://www.researchgate.net/profile/Per-Renstroem-3/publication/224896188_Epidemiology_of_musculoskeletal_injury_in_the_tennis_player/links/5665865108ae418a786f0461/Epidemiology-of-musculoskeletal-injury-in-the-tennis_player.pdf">ResearchGate (PDF)</a></li>
+        <li>Nesbit SM et al. The Role of Knee Positioning and Range-of-Motion on the Closed-Stance Forehand Tennis Swing. J Sports Sci Med 2008 (Table 7). <a href="https://www.jssm.org/mobile/ShowTable.php?jid=jssm-07-114.xml&amp;TableId=table007">jssm.org</a></li>
+        <li>Seeley MK et al. Tennis forehand kinematics change as post-impact ball speed is altered. Sports Biomech 2011. <a href="https://pubmed.ncbi.nlm.nih.gov/22303791/">pubmed.ncbi.nlm.nih.gov/22303791</a></li>
+        <li>Rosen AB et al. Lower Extremity Kinematics During a Drop Jump in Individuals With Patellar Tendinopathy. Orthop J Sports Med 2015. <a href="https://journals.sagepub.com/doi/10.1177/2325967115576100?icid=int.sj-abstract.citing-articles.50&amp;cookieSet=1">journals.sagepub.com</a></li>
+        <li>Xuan B et al. Optimizing landing mechanics to modulate patellar tendon loading. iScience 2026. <a href="http://ira.lib.polyu.edu.hk/handle/10397/120713">ira.lib.polyu.edu.hk</a></li>
+        <li>Hennig EM et al. Transfer of tennis racket vibrations onto the human forearm. Med Sci Sports Exerc 1992. <a href="https://www.ovid.com/jnls/acsm-msse/abstract/00005768-199210000-00011~transfer-of-tennis-racket-vibrations-onto-the-human-forearm">ovid.com</a></li>
+        <li>De Smedt T et al. Lateral epicondylitis in tennis: update on aetiology, biomechanics and treatment. Br J Sports Med 2007. <a href="https://www.researchgate.net/publication/6220456_Lateral_epicondylitis_in_tennis_Update_on_aetiology_biomechanics_and_treatment">ResearchGate</a></li>
+      </ol>
+
+      <footer>
+        <p>Deep-research page built 2026-11-28 from a claim-by-claim audit of the previous version of this article. All values were read from the cited sources on 2026-11-28; populations and methods are stated with each figure, and items that could not be verified are listed openly above rather than filled in. Companion research: <a href="https://protennis-player.github.io/research/musetti-footwork-research.html">Musetti Footwork</a> · <a href="https://protennis-player.github.io/research/split-step-neurology.html">The Elite Split Step</a>.</p>
+      </footer>
+    </main>
+  <nav class="post-nav"><a href="momentum-control-theory.html">← Momentum &amp; Angular Impulse</a><a href="index.html">All Research</a><a href="modern-2026-kinetic-chain.html">Modern 2026 Kinetic Chain Research →</a></nav>
+<footer class="tu-footer">
+<p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
+<p class="meta">Tennis Unified Library · Tennis Future Lab · Research Index</p>
+</footer>
 </body>
 </html>
