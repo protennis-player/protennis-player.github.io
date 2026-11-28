@@ -404,3 +404,7 @@ a:hover { color: #f0ff8d; text-decoration: underline; }
 /* Muse research pages: keep header logo small */
 .site-brand{display:inline-flex;align-items:center;gap:10px}
 .site-brand img{width:34px;height:34px;object-fit:contain}
+
+/* Research index cover thumbnails */
+.index-thumb { width: 200px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); float: right; margin: 0 0 10px 16px; background: #0c131a; }
+@media (max-width: 640px) { .index-thumb { float: none; width: 100%; margin: 0 0 12px; } }
