@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="canonical" href="https://protennis-player.github.io/research/contact-point-architecture-vi.html">
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/contact-point-architecture.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/contact-point-architecture-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/contact-point-architecture.html">
+<style>
+.breadcrumb,.breadcrumb a,.tu-footer,.tu-footer p,.tu-footer a{color:#54656f}
+h1{color:#14201a}
+@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a,.tu-footer,.tu-footer p,.tu-footer a{color:#a7b7c2}h1{color:#edf4f7}}
+</style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Kiến trúc điểm tiếp xúc — Nghiên cứu chuyên sâu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,600;0,700;1,500&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f4f6f2; --surface:#ffffff; --surface2:#e9eee4;
+    --ink:#17211a; --ink2:#43514a; --line:#ccd6c6;
+    --accent:#1d5c33; --accent-ink:#ffffff;
+    --clay:#a34d1f; --clay-bg:#f7e9df;
+    --warn-bg:#f7e9df; --warn-ink:#7a3410;
+    --good-bg:#e2efe3; --good-ink:#1d5c33;
+    --mid-bg:#fdf3d7; --mid-ink:#6b5200;
+    --bad-bg:#f9e3e0; --bad-ink:#8c2418;
+    --chip:#e9eee4;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#10160f; --surface:#1a221a; --surface2:#232d23;
+      --ink:#e8eee6; --ink2:#a9b8ab; --line:#354335;
+      --accent:#7cc491; --accent-ink:#0d1a10;
+      --clay:#e09a6a; --clay-bg:#33231a;
+      --warn-bg:#33231a; --warn-ink:#e8b08a;
+      --good-bg:#1e3524; --good-ink:#9fd8ab;
+      --mid-bg:#38300f; --mid-ink:#ecd27a;
+      --bad-bg:#3a1e1a; --bad-ink:#f0a79b;
+      --chip:#232d23;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16.5px;line-height:1.62;}
+  h1,h2,h3{font-family:"Spectral",Georgia,serif;line-height:1.2;margin:0}
+  a{color:var(--accent)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px 64px}
+  header.hero{padding:44px 0 8px}
+  .kicker{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);margin:0 0 10px}
+  h1{font-size:clamp(2rem,6vw,3.1rem);font-weight:700}
+  .lede{font-size:1.13rem;color:var(--ink2);margin:14px 0 0;max-width:44em}
+  .meta{margin-top:16px;font-size:.86rem;color:var(--ink2)}
+  section{margin-top:44px}
+  h2{font-size:1.65rem;font-weight:700;border-bottom:2px solid var(--accent);padding-bottom:8px;margin-bottom:16px}
+  h3{font-size:1.18rem;font-weight:600;margin:26px 0 8px}
+  p{margin:10px 0}
+  ul,ol{margin:10px 0;padding-left:22px}
+  li{margin:6px 0}
+  .small{font-size:.88rem;color:var(--ink2)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+  .video-grid{display:grid;gap:16px}
+  @media(min-width:700px){.video-grid{grid-template-columns:1fr 1fr}}
+  figure{margin:0}
+  video{width:100%;border-radius:10px;background:#000;display:block}
+  figcaption{font-size:.86rem;color:var(--ink2);margin-top:6px}
+  img.sheet{width:100%;border-radius:10px;display:block;border:1px solid var(--line)}
+  .limits{background:var(--warn-bg);color:var(--warn-ink);border-radius:10px;padding:14px 18px;margin:16px 0;font-size:.95rem}
+  .limits strong{color:inherit}
+  .verdict{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    padding:3px 10px;border-radius:999px;vertical-align:middle;margin-left:8px;white-space:nowrap}
+  .v-good{background:var(--good-bg);color:var(--good-ink)}
+  .v-mid{background:var(--mid-bg);color:var(--mid-ink)}
+  .v-bad{background:var(--bad-bg);color:var(--bad-ink)}
+  .claim{font-style:italic;color:var(--ink2)}
+  .replacement{background:var(--surface2);border-radius:8px;padding:12px 16px;margin:10px 0;font-size:.97rem}
+  .replacement strong{color:var(--accent)}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;margin:14px 0;background:var(--surface)}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+  th{background:var(--surface2);font-weight:700}
+  td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+  @media(max-width:560px){
+    table{font-size:.82rem}
+    th,td{padding:6px 7px}
+    td.num{white-space:normal}
+    .verdict{white-space:normal;margin-left:0;margin-top:4px}
+  }
+  .tag{display:inline-block;font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--ink);margin-right:4px;white-space:nowrap}
+  .tag-m{background:var(--good-bg);color:var(--good-ink)}
+  .tag-i{background:var(--mid-bg);color:var(--mid-ink)}
+  .tag-c{background:var(--warn-bg);color:var(--warn-ink)}
+  .stat-row{display:grid;gap:12px;margin:14px 0}
+  @media(min-width:640px){.stat-row{grid-template-columns:repeat(3,1fr)}}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .stat .big{font-family:"Spectral",Georgia,serif;font-size:1.55rem;font-weight:700;color:var(--accent);line-height:1.15}
+  .stat .lab{font-size:.85rem;color:var(--ink2);margin-top:4px}
+  .dont{border-left:4px solid var(--bad-ink);background:var(--surface);border-radius:0 10px 10px 0;padding:12px 16px;margin:12px 0}
+  .sources{font-size:.9rem}
+  .sources li{margin:8px 0;overflow-wrap:anywhere}
+  footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:.86rem;color:var(--ink2)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+</style>
+</head>
+<body>
+<header class="site-top">
+<a class="site-brand" href="https://tenniskb.github.io/"><img src="../assets/tfl_logo.png" alt="Tennis Unified Library logo"><span>Tennis Unified</span></a>
+<nav class="site-nav" aria-label="Chính">
+<a href="../index-vi.html">Nghiên cứu quần vợt</a>
+<a href="index-vi.html" class="active">Mục lục nghiên cứu</a>
+<a href="../index-vi.html#stroke-guides">Hướng dẫn cú đánh</a>
+<a href="taichi-volley-vi.html">Volley Thái Cực</a>
+<span class="lang-toggle"><a href="contact-point-architecture.html">EN</a> | <a href="contact-point-architecture-vi.html" aria-current="page">VI</a></span>
+</nav>
+<div class="site-right">Tennis Unified Library</div>
+</header>
+<nav class="breadcrumb"><a href="../index-vi.html">Nghiên cứu quần vợt</a> / <a href="index-vi.html">Mục lục nghiên cứu</a> / Kiến trúc điểm tiếp xúc</nav>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">Nghiên cứu chuyên sâu · Cơ sinh học quần vợt</p>
+  <h1>Kiến trúc điểm tiếp xúc</h1>
+  <p class="lede">Điểm tiếp xúc thực sự xảy ra ở đâu đối với từng cú đánh, cách cầm vợt đặt ra chi phí như thế nào cho việc đưa mặt vợt vào vị trí, và vì sao không tồn tại một chiều cao đánh “tối ưu” duy nhất. Mọi số liệu dưới đây đều lấy từ báo cáo nghiên cứu chuyên sâu ngày 2026-11-28 — cơ sinh học được bình duyệt và dữ liệu theo dõi gốc khi có, với các bản tóm tắt thứ cấp và tổng hợp huấn luyện được ghi nhãn rõ ràng khi được dùng — và mọi tuyên bố từ phiên bản trước của trang này đều được kiểm chứng dựa trên báo cáo đó.</p>
+  <p class="meta">Đối tượng: tay vợt phong trào (3.0–5.0 NTRP), tay vợt trẻ, huấn luyện viên. Trang đi kèm: <a href="https://protennis-player.github.io/research/sinner-forehand-research-vi.html">nghiên cứu cú thuận tay của Sinner</a> — đoạn reel dưới đây dùng cùng nguồn Tennis TV.</p>
+</header>
+
+<section id="videos">
+  <h2>Xem trước: điểm tiếp xúc của Sinner</h2>
+  <p>Điểm tiếp xúc sớm, ở phía trước với cánh tay gập đôi ổn định của Jannik Sinner là ví dụ rõ ràng nhất về điểm tiếp xúc trên tour. Đoạn tổng hợp của Tennis TV này (đường bóng Sinner gặp Michelsen) được dùng chung với trang nghiên cứu cú thuận tay của Sinner.</p>
+  <div class="video-grid">
+    <figure>
+      <video controls preload="metadata" playsinline src="../media/contact-point-architecture-research/sinner_forehand_crop.mp4"></video>
+      <figcaption>Đoạn cắt thời gian thực — đoạn đường bóng 20 s. Nguồn: reel của Tennis TV qua Facebook.</figcaption>
+    </figure>
+    <figure>
+      <video controls preload="metadata" playsinline src="../media/contact-point-architecture-research/sinner_forehand_crop_slowmotion_0.5x.mp4"></video>
+      <figcaption>Quay chậm 0.5× — hãy xem điểm tiếp xúc xảy ra sớm đến mức nào và ở phía trước bao xa, với cổ tay vẫn ngửa ra sau.</figcaption>
+    </figure>
+  </div>
+  <figure style="margin-top:16px">
+    <img class="sheet" src="../media/contact-point-architecture-research/contact_sheet.jpg" alt="Bảng khung hình từ reel cú thuận tay của Sinner, cho thấy các tư thế chuẩn bị, tiếp xúc và kết thúc" loading="lazy" />
+    <figcaption>Bảng khung hình từ cùng một đường bóng.</figcaption>
+  </figure>
+  <div class="limits">
+    <strong>Video này không thể cho thấy điều gì:</strong> đây là đoạn nổi bật đã chỉnh sửa ở tốc độ khung hình phát sóng. Tọa độ tiếp xúc, góc mặt vợt và hướng mặt lưới <strong>không thể đo được</strong> từ các khung hình này. Đoạn reel chỉ là điểm neo trực quan — mọi tuyên bố về điểm tiếp xúc trên trang này đều lấy từ nghiên cứu trong phòng thí nghiệm và nghiên cứu theo dõi dưới đây, không phải từ việc đọc video.
+  </div>
+</section>
+
+<section id="takeaways">
+  <h2>Điểm chính cần nhớ</h2>
+  <ol>
+    <li><strong>Tiếp xúc có thể lặp lại ở điểm cuối, nhưng thay đổi trên đường đi tới đó.</strong> Ở các cú thuận tay thành thạo, <em>vị trí</em> khuỷu tay và cổ tay lúc chạm bóng tương đối ổn định trong khi vận tốc và gia tốc của chúng thay đổi nhiều (Knudson 1990, được tóm tắt trong Reid et al. 2013). Hãy huấn luyện một cấu hình chạm bóng có thể lặp lại — khoảng cách, cách cầm vợt, tư thế — chứ không phải một quỹ đạo vung vợt giống hệt nhau.</li>
+    <li><strong>Xoáy cuộn không phải là “quét mạnh hơn bằng cổ tay”.</strong> Trong Kwon et al. 2017 (13 tay vợt nam NCAA Division I), chỉ có hai biến gần lúc chạm bóng tương quan với xoáy cuộn: mặt vợt đóng hơn và vận tốc vợt <em>theo chiều dọc</em> cao hơn. Vận tốc theo chiều ngang và độ dài vùng đánh không tương quan — và không biến nào trong năm biến tương quan với độ chính xác.</li>
+    <li><strong>Cách cầm vợt tạo xu hướng cho điểm tiếp xúc; nó không khóa chặt điểm tiếp xúc.</strong> Điểm tiếp xúc của cú thuận tay eastern thấp hơn semi-western/western, và góc khuỷu tay khác nhau (≈130° so với ≈100°) — vậy mà tay vợt vẫn hướng vợt gần như vuông góc lúc chạm bóng bất kể cách cầm vợt, và việc ép dùng cách cầm vợt semi-western chỉ làm thay đổi độ nghiêng mặt vợt ~4° vì cánh tay đã bù trừ (Busuttil et al. 2023).</li>
+    <li><strong>Không tồn tại một “chiều cao đánh tối ưu” duy nhất đã được đo.</strong> Điểm tiếp xúc của cú đánh cuối sân đẳng cấp đỉnh cao theo Hawk-Eye tập trung gần chiều cao thắt lưng (≈0.94–0.96 m), nhưng các cú đỡ giao bóng được chạm cao hơn nhiều (≈1.17–1.50 m), các cú volley ở khoảng 1.07–1.23 m trong phòng thí nghiệm, và các cú giao bóng ở ~149% chiều cao khi đứng. Chiều cao là do lựa chọn — theo cách cầm vợt, mặt sân, chiến thuật và quả bóng đến.</li>
+    <li><strong>Cú trái tay một tay thực sự chạm bóng xa hơn về phía trước so với cú trái tay hai tay</strong> (Genevois et al. 2015, tổng quan Reid &amp; Elliott 2002). Sự đánh đổi: tay vợt đánh hai tay tạo tốc độ nhiều hơn từ độ xoay thân người; tay vợt đánh một tay tạo tốc độ nhiều hơn từ các chuyển động xoay của chi trên, với bán kính đánh dài hơn.</li>
+    <li><strong>Cổ tay lúc chạm bóng của cú thuận tay ở trạng thái duỗi (“ngửa ra sau”), không phải hất về phía trước.</strong> Gập bàn tay đóng góp ~25% tốc độ vợt của cú thuận tay, nhưng xoay sấp cẳng tay đóng góp rất ít và phần lớn là hệ quả của các mô-men xoắn ở gần thân. Ở cú giao bóng, bức tranh đảo ngược — gập bàn tay là yếu tố đóng góp chính (~31%). “Cổ tay thụ động” phụ thuộc vào từng cú đánh, không phải là quy luật phổ quát.</li>
+    <li><strong>Tiếp xúc lệch tâm chủ yếu làm mất hướng và tăng tải lên cánh tay, không phải lúc nào cũng làm mất tốc độ bóng.</strong> Quả bóng rời đi trong ~4–5 ms; “điểm ngọt” cho cảm giác tốt nhất là một vùng nằm giữa nút rung động và tâm va chạm — không nhất thiết là nơi bóng rời đi nhanh nhất.</li>
+  </ol>
+</section>
+
+<section id="audit">
+  <h2>Kiểm chứng trang cũ, từng tuyên bố một</h2>
+  <p>Phiên bản trước của trang này đưa ra năm tuyên bố. Dưới đây là những gì bằng chứng cho thấy về từng tuyên bố.</p>
+
+  <h3>(a) “Mọi cú đánh đều là một bài toán kỹ thuật về điểm tiếp xúc” <span class="verdict v-mid">Được ủng hộ một phần</span></h3>
+  <p class="claim">“Mọi cú đánh quần vợt về cơ bản đều là một bài toán kỹ thuật về điểm tiếp xúc. Toàn bộ chuỗi động lực tồn tại để đưa mặt lưới tới một điểm chính xác trong không gian, ở một góc chính xác, với vận tốc được kiểm soát.”</p>
+  <p>Trình tự từ gần thân đến xa thân đã được ghi nhận rõ ràng, và khả năng lặp lại ở điểm cuối rất quan trọng. Nhưng chuỗi động lực không tồn tại <em>chỉ</em> để đặt mặt lưới vào vị trí — nó còn tạo ra vận tốc vợt, độ xoáy, sự ngụy trang, thăng bằng, thu hồi vị trí và phân bổ tải. Và cụm từ “điểm chính xác” gây hiểu lầm: các tay vợt thành thạo cho thấy sự thay đổi có thể đo được (hệ số biến thiên động học vợt ở các cú đánh thành công &lt;6.3%; khác biệt có ý nghĩa ≈3° / 2 m/s — Knudson &amp; Blackwell 2005), và vùng đánh của Kwon chỉ dài 79.8 ± 8.6 mm di chuyển gần như tuyến tính. Các cú giao bóng, cú volley và cú đỡ giao bóng đều vi phạm mô hình đơn nhất “đưa tới một điểm” theo những cách khác nhau.</p>
+  <div class="replacement"><strong>Cách diễn đạt thay thế:</strong> “Mọi cú đánh đều có thể được <em>phân tích</em> như một bài toán tiếp xúc — nơi mặt lưới gặp bóng, ở góc nào, di chuyển nhanh bao nhiêu — nhưng cơ thể giải bài toán đó dưới các ràng buộc về tri giác, chiến thuật và thể chất. Nhiệm vụ của chuỗi động lực là làm cho một cấu hình chạm bóng có thể lặp lại trở nên khả thi, chứ không phải đánh trúng một điểm phổ quát duy nhất.”</div>
+
+  <h3>(b) “Cách cầm vợt đặt ra hướng mặt vợt tự nhiên” <span class="verdict v-mid">Được xác nhận một phần</span></h3>
+  <p class="claim">“Cách cầm vợt thiết lập mối quan hệ nghỉ giữa lòng bàn tay/cổ tay và mặt lưới, đặt ra hướng mặt vợt tự nhiên mà không cần thao tác cổ tay giữa chừng trong lúc vung.”</p>
+  <p>Cách cầm vợt thực sự ảnh hưởng đến động học vung vợt, chiều cao chạm bóng, góc khuỷu tay, độ lệch cổ tay và hồ sơ chấn thương. Điểm cần sửa: tác động lúc chạm bóng là nhỏ vì tay vợt bù trừ. Việc ràng buộc cách cầm vợt ở semi-western chỉ tạo ra độ nghiêng mặt vợt đóng hơn ~4° lúc chạm bóng (Busuttil et al. 2023, n=11, hệ thống Vicon 22 máy quay), và tay vợt hướng vợt vuông góc lúc chạm bóng bất kể cách cầm vợt (Reid et al. 2013). Cách cầm vợt đặt ra một <em>xu hướng và một chi phí</em>, chứ không phải một mặt vợt nghỉ cố định. Và cổ tay <em>thực sự</em> di chuyển trong suốt cú vung về phía trước — điều mà dữ liệu đẳng cấp đỉnh cao bác bỏ là một cú hất muộn, có ý thức, tách biệt, chứ không phải bản thân chuyển động cổ tay.</p>
+  <div class="replacement"><strong>Cách diễn đạt thay thế:</strong> “Cách cầm vợt đặt ra hình học khởi đầu giữa bàn tay và mặt lưới, điều này tạo xu hướng cho góc mặt vợt mà bạn có thể đưa ra ở mỗi chiều cao tiếp xúc và những động tác cổ tay/cẳng tay nào là rẻ hay đắt về chi phí. Các tay vợt thành thạo vẫn điều chỉnh góc mặt vợt trong suốt cú vung — chủ yếu qua độ xoay cẳng tay được dẫn dắt bởi vai và thân người.”</div>
+
+  <h3>(c) “Tiếp xúc ở phía trước, ở chiều cao đánh tối ưu” <span class="verdict v-mid">Ở phía trước: đã xác nhận · Chiều cao tối ưu: đã bác bỏ</span></h3>
+  <p class="claim">“Tư thế đứng, góc cột sống và độ duỗi khuỷu tay đặt điểm tiếp xúc ở phía trước cơ thể ở chiều cao đánh tối ưu.”</p>
+  <p>Điểm tiếp xúc của cú đánh cuối sân ở phía trước cơ thể trong mọi cú đánh đã đo. Nhưng không nghiên cứu nào thiết lập một dải chiều cao tối ưu duy nhất: dữ liệu Hawk-Eye cho thấy chiều cao tiếp xúc <em>không</em> phân biệt các tay vợt nam xếp hạng cao với các tay vợt xếp hạng thấp hơn. “Góc cột sống” với tư cách một yếu tố quyết định được đặt tên chưa bao giờ được định lượng như vậy, và “độ duỗi khuỷu tay” không phù hợp gọn gàng với cú đánh nào — khuỷu tay của cú thuận tay gập lúc chạm bóng (~100–130° tùy cách cầm vợt), cú trái tay một tay gần như thẳng (~164–170°), và độ gập khuỷu tay khi giao bóng trung bình ~30° tính từ vị trí thẳng.</p>
+  <div class="replacement"><strong>Cách diễn đạt thay thế:</strong> “Tư thế đứng, độ xoay và độ nghiêng thân người, cùng cấu hình cánh tay quyết định <em>ở đâu phía trước</em> điểm tiếp xúc có thể xảy ra và ở chiều cao nào — nhưng chiều cao ‘đúng’ thay đổi theo cách cầm vợt, độ nảy, mặt sân và ý đồ. Hãy rèn luyện một chiều cao <em>ưa thích</em> cho từng cách cầm vợt và từng cú đánh, cộng với các điều chỉnh cho bóng cao và bóng thấp.”</div>
+
+  <h3>(d) “Năm lăng kính phân tích” <span class="verdict v-bad">Khung chưa được kiểm chứng</span></h3>
+  <p class="claim">Chẩn đoán bất kỳ cú đánh nào qua Hình học tiếp xúc, Tính tương thích giữa cách cầm vợt và điểm tiếp xúc, Tính toàn vẹn của chuỗi động lực, Quỹ đạo vung vợt và Kiến trúc biên an toàn.</p>
+  <p>Không nguồn được bình duyệt nào kiểm chứng năm lăng kính được đặt tên này như một mô hình chẩn đoán, kiểm tra độ tin cậy của chúng, hay cho thấy việc chấm điểm chúng dự đoán được kết quả. Các thành phần tương ứng với những hiện tượng có thật — vị trí chạm bóng và góc mặt vợt đã đo; cách cầm vợt × chiều cao × chi phí khớp; trình tự từ gần thân đến xa thân; quỹ đạo trên mặt phẳng dọc; biên an toàn cho sai số — nhưng bản thân khung này là một kinh nghiệm huấn luyện được bịa ra cho trang cũ, và năm lăng kính không được bằng chứng ủng hộ ngang nhau. Nếu bạn dùng chúng, hãy ghi nhãn như vậy.</p>
+
+  <h3>(e) “Đừng bao giờ sửa một triệu chứng bằng cách xoắn cổ tay” <span class="verdict v-good">Được ủng hộ về hướng</span></h3>
+  <p class="claim">“Đừng bao giờ sửa một triệu chứng về điểm tiếp xúc bằng cách xoắn cổ tay giữa chừng trong lúc vung — hãy căn chỉnh lựa chọn cách cầm vợt và khoảng cách để điểm tiếp xúc sạch xảy ra một cách tự nhiên.”</p>
+  <p>Hướng đi là đúng: vị trí cổ tay lúc chạm bóng thường duỗi và ổn định, xoay sấp đóng góp rất ít vào tốc độ cú thuận tay, và việc ép gập cổ tay lúc chạm bóng của cú trái tay có liên quan đến các cơ chế gây viêm lồi cầu ngoài xương cánh tay. Nhưng “đừng bao giờ” và “một cách tự nhiên” nói quá mức — các tay vợt đẳng cấp đỉnh cao <em>thực sự</em> điều chỉnh góc mặt vợt muộn qua độ xoay cẳng tay và vai tích hợp, và không điều gì về thay đổi cách cầm vợt hay khoảng cách là tự động nếu không luyện tập.</p>
+  <div class="replacement"><strong>Cách diễn đạt thay thế:</strong> “Đừng cứu một điểm tiếp xúc muộn hoặc bị kẹt bằng một cú hất cổ tay ở khoảnh khắc cuối cùng. Hãy sửa nguyên nhân — đặt cách cầm vợt sớm, bàn chân tạo khoảng trống, chiều cao tiếp xúc khớp với cách cầm vợt. Độ xoay cẳng tay tích hợp trong suốt cú vung là bình thường; một cú hất tách biệt vào bóng mới là lỗi.”</div>
+</section>
+
+<section id="location">
+  <h2>Vị trí tiếp xúc theo từng cú đánh</h2>
+
+  <div class="stat-row">
+    <div class="stat"><div class="big">0.94–0.96 m</div><div class="lab">Chiều cao tiếp xúc điển hình của cú đánh cuối sân đẳng cấp đỉnh cao — nam 0.96 m, nữ 0.94 m (Hawk-Eye, Australian Open 2012–14, tóm tắt thứ cấp)</div></div>
+    <div class="stat"><div class="big">149.2 ± 2.7%</div><div class="lab">Chiều cao tiếp xúc khi giao bóng đẳng cấp đỉnh cao tính theo % chiều cao khi đứng, so với 142.6 ± 4.7% ở người mới bắt đầu (Girard et al. 2005, các cú giao bóng mạnh, n=32)</div></div>
+    <div class="stat"><div class="big">1.17–1.50 m</div><div class="lab">Chiều cao tiếp xúc khi đỡ giao bóng (Hawk-Eye, tóm tắt thứ cấp) — cao hơn nhiều so với các cú đánh cuối sân trong đường bóng</div></div>
+  </div>
+
+  <h3>Cú thuận tay</h3>
+  <ul>
+    <li><strong>Chiều cao phụ thuộc vào cách cầm vợt</strong> (các tình huống ưa thích, sân cứng): eastern ≈4 cm <em>dưới</em> chiều cao hông; semi-western/western ≥6 cm <em>trên</em> chiều cao hông (Elliott et al. 1989, qua Reid et al. 2013; các tay vợt hiệu suất cao).</li>
+    <li><strong>Khoảng cách về phía trước:</strong> ~26 cm phía trước bàn chân trước đối với các cú thuận tay xoáy cuộn trình độ cao (Elliott &amp; Marsh 1989 — được báo cáo trong một bản tóm tắt huấn luyện thứ cấp; bảng gốc không được lấy lại, vì vậy hãy coi là <em>đã báo cáo</em>, không phải đã đo lại độc lập).</li>
+    <li><strong>Quy tắc ngực thất bại:</strong> câu phổ biến “tiếp xúc 1–1.5 ft phía trước ngực” không thể được kiểm chứng trong bất kỳ nguồn được bình duyệt nào. Một mốc tham chiếu theo bàn chân trước không thể chuyển thành mốc tham chiếu theo ngực nếu không có hình học tư thế đứng. Hãy coi đó là một gợi ý huấn luyện, đừng bao giờ coi là sự thật đã đo.</li>
+    <li><strong>Bối cảnh tốc độ vợt:</strong> tay vợt chuyên nghiệp ~33 m/s (đẳng cấp đỉnh cao 33.1 ± 2.4 m/s, Landlinger et al. 2010), tay vợt trẻ hiệu suất cao 31.1 ± 1.9 m/s, tay vợt phong trào 21–24 m/s (Blackwell &amp; Knudson 2005, qua Reid). Chỉ so sánh trong cùng một nghiên cứu — các phương pháp làm mịn khác nhau.</li>
+  </ul>
+
+  <h3>Cú trái tay: một tay vươn xa hơn về phía trước</h3>
+  <ul>
+    <li>Cú trái tay một tay chạm bóng <strong>xa hơn đáng kể về phía trước</strong> so với cú trái tay hai tay tính theo điểm giữa hông (Reid &amp; Elliott 2002, qua Genevois et al. 2015). Báo cáo thứ cấp đặt nó ở <strong>0.59 m (1BH) so với 0.40 m (2BH)</strong> phía trước hông, với độ lệch sang ngang tương tự (0.75 m so với 0.70 m) — hãy ghi nhãn những mét đó là thứ cấp, không phải gốc. Quần thể: 18 tay vợt nam đại học (6 tay vợt đánh một tay, 12 tay vợt đánh hai tay — các tay vợt khác nhau, không phải cùng một tay vợt đánh cả hai).</li>
+    <li>Các điểm tiếp xúc chéo sân ở phía trước xa hơn so với dọc biên đối với cả hai cú đánh. Các tay vợt đánh một tay xoáy cuộn chạm bóng xa hơn về phía trước so với các tay vợt đánh một tay cắt bóng (cách cầm vợt eastern/western cho xoáy cuộn so với continental cho cú cắt).</li>
+    <li>Cánh tay lúc chạm bóng: khuỷu tay một tay gần như thẳng (~164° xoáy cuộn, ~170° cú cắt); khuỷu tay thuận của cú hai tay gập nhiều hơn, cổ tay duỗi nhiều hơn. Không tồn tại bộ dữ liệu khoảng cách tiếp xúc của cú trái tay cho tay vợt phong trào — đây chỉ là dữ liệu đại học/đẳng cấp đỉnh cao.</li>
+  </ul>
+
+  <h3>Giao bóng</h3>
+  <ul>
+    <li>Tiếp xúc đẳng cấp đỉnh cao ở 149.2 ± 2.7% chiều cao khi đứng so với người mới bắt đầu 142.6 ± 4.7% (Girard et al. 2005). Đối với một tay vợt 180 cm, đó là ≈268 cm so với ≈257 cm — lợi thế ~11 cm từ lực đẩy chân và độ duỗi, không phải từ tầm vóc. Chiều cao chạm bóng đẳng cấp đỉnh cao tương quan mạnh với lực phản ứng mặt đất theo chiều dọc (r = 0.85).</li>
+    <li>Cánh tay lúc chạm bóng (phân tích tổng hợp, 27 nghiên cứu; Jacquier-Bret &amp; Gorce 2024): độ nâng vai 110.7 ± 16.9°, độ gập khuỷu tay 30.1 ± 15.9° — cánh tay cao nhưng không thẳng đứng, khuỷu tay gần như thẳng nhưng không khóa. Độ nghiêng thân người ở tư thế trophy 25.0 ± 7.1°.</li>
+    <li>Khoảng cách từ lúc tung bóng đến lúc tiếp xúc thay đổi theo loại giao bóng (phẳng ở phía trước nhiều hơn, xoáy nảy ở trên đầu nhiều hơn) — đồng thuận huấn luyện, <em>không</em> được định lượng bằng một khoảng cách được bình duyệt duy nhất. Không có một con số “cm phía trước” trung thực duy nhất cho cú giao bóng để công bố.</li>
+  </ul>
+
+  <h3>Cú volley</h3>
+  <ul>
+    <li>Chiều cao bóng lúc chạm bóng trong phòng thí nghiệm (Chao et al. 2008, 15 tay vợt nam thành thạo, máy bắn bóng): các trung bình theo điều kiện là <strong>106.8–122.5 cm</strong> trên năm vị trí sang ngang — nhưng độ lệch chuẩn chạy từ 18.6–42.5 cm và <em>không có khác biệt có ý nghĩa</em> giữa các vị trí. Đây là các trung bình theo điều kiện, không phải một “dải tối ưu”.</li>
+    <li>Vận tốc bóng đến lúc chạm bóng là 14.63–18.95 m/s. Chiều cao tiếp xúc của cú volley phần lớn <em>do quả bóng đến quyết định</em>, không phải do lựa chọn — điểm khác biệt chính so với các cú đánh cuối sân và các cú giao bóng.</li>
+    <li>Không tồn tại phép đo “khoảng cách phía trước cơ thể” cho cú volley được bình duyệt. “Tiếp xúc ở phía trước” ở lưới là học thuyết huấn luyện, được ủng hộ gián tiếp bởi dữ liệu thời gian phản ứng và bộ chân (bước cùng bên; cách cầm vợt chỉ siết chặt ngay trước lúc chạm bóng — Chow et al. 1999).</li>
+  </ul>
+
+  <h3>Đỡ giao bóng</h3>
+  <ul>
+    <li>Chiều cao trong trận đấu theo Hawk-Eye (tóm tắt thứ cấp): đỡ giao bóng một — nam 1.27 m, nữ 1.17 m; đỡ giao bóng hai — nam 1.50 m, nữ 1.37 m. Cao hơn đáng kể so với các cú đánh cuối sân trong đường bóng, phản ánh việc đánh sớm và cao hơn, cùng độ nảy của giao bóng hai.</li>
+    <li>Không tồn tại “khoảng cách phía trước” đã đo cho các cú đỡ giao bóng trong các nguồn được bình duyệt; sự chuẩn bị gọn gàng dưới áp lực thời gian nghiêm trọng là đặc điểm đã được ghi nhận.</li>
+  </ul>
+
+  <h3>Điều thực sự phân biệt đẳng cấp đỉnh cao với phong trào</h3>
+  <p>Không phải chiều cao tiếp xúc — Hawk-Eye không tìm thấy khác biệt giữa các tay vợt nam xếp hạng cao và xếp hạng thấp hơn. Các khác biệt là tốc độ vợt, căn thời điểm khung chậu/thân người (đẳng cấp đỉnh cao đạt đỉnh <em>muộn hơn</em>: khung chậu −0.075 ± 0.008 s so với −0.093 ± 0.012 s trước lúc chạm bóng; thân người −0.057 ± 0.004 s so với −0.075 ± 0.011 s — Landlinger et al. 2010), khả năng dự đoán và tính nhất quán trong đặt bàn chân, cùng độ chính xác tiếp xúc so với đỉnh điểm của bóng (nghiên cứu thị giác máy tính: các tay vợt trình độ cao nhất cho thấy tỷ lệ chồng lấp cao hơn và độ lệch theo chiều dọc nhỏ hơn, p &lt; 0.001). Hãy theo đuổi <em>khả năng lặp lại</em> đẳng cấp đỉnh cao, không phải chiều cao đẳng cấp đỉnh cao.</p>
+</section>
+
+<section id="grip">
+  <h2>Cách cầm vợt → góc mặt vợt: một xu hướng, không phải một khóa</h2>
+  <div class="stat-row">
+    <div class="stat"><div class="big">80.4 ± 3.6°</div><div class="lab">Góc mặt vợt của cú thuận tay so với mặt đất lúc chạm bóng — ≈9.6° đóng tính từ phương thẳng đứng (Kwon et al. 2017, 13 tay vợt nam NCAA Division I)</div></div>
+    <div class="stat"><div class="big">~130° vs ~100°</div><div class="lab">Góc khuỷu tay lúc chạm bóng của cú thuận tay — cách cầm vợt eastern so với western (Elliott et al., qua Reid et al. 2013; 180° = thẳng)</div></div>
+    <div class="stat"><div class="big">~4°</div><div class="lab">Độ đóng mặt vợt tăng thêm khi cách cầm vợt bị ép thành semi-western so với cách ưa thích — cánh tay bù trừ (Busuttil et al. 2023)</div></div>
+  </div>
+  <ul>
+    <li><strong>Kwon 2017 chi tiết:</strong> góc mặt vợt dao động 70–85° so với mặt đất (đóng 5–20°). Chỉ góc mặt vợt và vận tốc vợt <em>theo chiều dọc</em> tương quan với xoáy cuộn (p &lt; 0.01). Xoáy cuộn trong phòng thí nghiệm trung bình 969 ± 375 rpm — khiêm tốn so với độ xoáy trên tour, vì vậy hãy coi nghiên cứu này là bằng chứng về cơ chế, không phải số liệu tour.</li>
+    <li><strong>Định nghĩa không thống nhất, nên số liệu không thống nhất.</strong> Elliott &amp; Marsh báo cáo ~7° đóng; Choppin (vòng loại Wimbledon) báo cáo trung bình 21° — nhưng đo so với phương thẳng đứng với các điểm đánh dấu khác nhau. Đừng bao giờ gộp các số liệu góc mặt vợt mà không nêu mốc tham chiếu (so với mặt đất so với phương thẳng đứng).</li>
+    <li><strong>Không tồn tại bảng góc mặt vợt gọn gàng theo từng cách cầm vợt.</strong> Không nghiên cứu nào báo cáo “eastern = X°, semi-western = Y°, western = Z°” trong các điều kiện tương xứng. Điều tồn tại là: cách cầm vợt thay đổi <em>những</em> động tác nào tạo ra tốc độ vợt (eastern: gập cổ tay nhiều hơn; western: lệch trụ nhiều hơn cộng với xoay trong vai — Elliott et al. 1997), và sự thay đổi trong cùng một cách cầm vợt vượt quá khác biệt trung bình giữa các cách cầm vợt một khi tay vợt bù trừ.</li>
+    <li><strong>Các cách cầm vợt của cú trái tay:</strong> các cách cầm vợt xoáy cuộn (eastern/western) so với continental (cú cắt) làm thay đổi vị trí tiếp xúc và các động tác vai, trong khi các mẫu cổ tay/khuỷu tay tương đương trong các điều kiện chạm bóng tương xứng (King et al. 2011, qua Genevois). Ở cú trái tay hai tay, một cách cầm vợt eastern ở tay không thuận tạo ra tốc độ vợt/bóng nhanh hơn continental ở độ chính xác tương tự (Busuttil et al. 2020, dưới đẳng cấp đỉnh cao).</li>
+    <li><strong>Giao bóng:</strong> không tìm thấy góc mặt vợt trung bình lúc chạm bóng khi giao bóng được bình duyệt. Cơ chế đã được ghi nhận — đi lên dẫn bằng cạnh vợt, độ xoay cẳng tay/vai làm vuông mặt vợt — và các đóng góp của từng đoạn đã được định lượng (xoay trong 54.2%, gập bàn tay 31.0% vận tốc đầu vợt; Elliott et al. 1995), nhưng một con số “continental = X°” sẽ là bịa đặt.</li>
+    <li><strong>Hành vi cổ tay:</strong> cổ tay của cú thuận tay gập muộn trong cú vung về phía trước nhưng đến lúc chạm bóng ở trạng thái <em>duỗi</em>. Lực cầm vợt tăng trong 50 ms trước lúc chạm bóng (Knudson &amp; White 1989, qua Reid) — độ chắc chắn liên quan đến sự ổn định trước lúc chạm bóng, không phải siết chặt trong lúc tiếp xúc. Một nghiên cứu nhỏ gần đây (Wang 2025) cho thấy các tay vợt nâng cao cho thấy biên độ gập/duỗi cổ tay <em>nhỏ hơn</em> (45.96 ± 4.39° so với 63.77 ± 6.24°) nhưng độ lệch quay/trụ <em>lớn hơn</em> (44.87 ± 6.50° so với 23.72 ± 8.67°) so với các tay vợt trung cấp — linh hoạt có chọn lọc, không phải cứng nhắc. Sơ bộ; một nghiên cứu duy nhất.</li>
+  </ul>
+</section>
+
+<section id="strike-zone">
+  <h2>Vùng đánh, một cách trung thực</h2>
+  <p>Không tồn tại <strong>dải chiều cao tối ưu phổ quát đã được đo</strong> trong tài liệu. Điều tồn tại là các chiều cao <em>ưa thích</em> theo cách cầm vợt và các chiều cao <em>điển hình</em> trong trận đấu. Không cái nào là một mức tối ưu suy ra từ dữ liệu kết quả — và chiều cao tiếp xúc theo Hawk-Eye không phân biệt các tay vợt nam xếp hạng cao với xếp hạng thấp hơn, điều này bác bỏ mọi câu chuyện đơn giản kiểu “tay vợt chuyên nghiệp chạm bóng cao hơn” đối với các cú đánh cuối sân. (Chiều cao giao bóng <em>thực sự</em> khác nhau theo trình độ — Girard — vì vậy điều này phụ thuộc vào từng cú đánh.)</p>
+  <ul>
+    <li><strong>Tương tác cách cầm vợt × chiều cao là có thật.</strong> Các cách cầm vợt western có lợi thế ở nơi độ nảy cao hơn (sân đất nện) và thách thức hơn trong các điều kiện thấp, nhanh (sân cỏ): với bàn tay ở dưới cán vợt nhiều hơn, việc đưa ra một mặt vợt vuông trên một quả bóng thấp đòi hỏi bù trừ cổ tay/cẳng tay nhiều hơn; trên một quả bóng cao, cùng hình học đó lại rẻ. Các cách cầm vợt eastern đảo ngược hồ sơ — thoải mái ở thấp, đắt ở cao (Reid et al. 2013).</li>
+    <li><strong>Tư thế đứng tác động qua độ xoay, không phải chiều cao.</strong> Các tư thế đứng mở/bán mở đi cùng các cú thuận tay xoay (western); tư thế vuông/trung lập đi cùng các cú thuận tay tuyến tính hơn (eastern). Không nghiên cứu nào định lượng “tư thế đứng X nâng điểm tiếp xúc lên Y cm”.</li>
+    <li><strong>Các tay vợt thành thạo điều chỉnh theo chiều cao một cách rõ ràng.</strong> Các tay vợt đánh cú trái tay hai tay có độ chính xác cao điều chỉnh tuyến tính các vận tốc vợt <em>và</em> góc mặt vợt khi chiều cao chạm bóng tăng (R² 0.36–0.66); các tay vợt có độ chính xác thấp chỉ điều chỉnh góc mặt vợt. Hãy dạy các điều chỉnh phụ thuộc vào chiều cao — không phải một cú vung cho mọi chiều cao.</li>
+  </ul>
+  <div class="card">
+    <strong>Chuyển đổi cho phong trào — được ghi nhãn là tổng hợp huấn luyện, không phải các mức tối ưu đã đo.</strong> Hãy dạy vùng đánh theo cách cầm vợt: eastern — thoải mái từ đùi đến thắt lưng; semi-western — từ thắt lưng đến ngực dưới; western — từ thắt lưng đến ngực, gặp khó khăn dưới đầu gối. Điều này được tổng hợp từ dữ liệu tương đối theo hông của Elliott cộng với các chiều cao trong trận đấu. Bất kỳ dải centimet nào được công bố mà không có nhãn đó đều nói quá bằng chứng.
+  </div>
+</section>
+
+<section id="quality">
+  <h2>Chất lượng tiếp xúc: thời gian lưu, điểm ngọt, các cú đánh lệch tâm</h2>
+  <div class="stat-row">
+    <div class="stat"><div class="big">4–5 ms</div><div class="lab">Thời gian lưu bóng–lưới (Cross 1999; Brody/Cross/Lindsey) — quả bóng đã rời đi trước bất kỳ sửa chữa có ý thức nào</div></div>
+    <div class="stat"><div class="big">+33.7 mm</div><div class="lab">Độ lệch chạm bóng trung bình phía trên trục ở các cú thuận tay trung cấp — góc phóng và tải cổ tay thay đổi; tốc độ bóng và độ xoáy không thay đổi (Ikenaga et al.)</div></div>
+    <div class="stat"><div class="big">79.8 ± 8.6 mm</div><div class="lab">Độ dài vùng đánh đã đo của Kwon — và nó không tương quan với xoáy cuộn cũng như độ chính xác</div></div>
+  </div>
+  <ul>
+    <li><strong>Ba “điểm ngọt” khác nhau.</strong> Nút rung động (rung khung ít nhất), tâm va chạm (giật ròng lên bàn tay ít nhất) và điểm nảy tối đa (bóng nhanh nhất) là những nơi khác nhau. Vùng cho <em>cảm giác</em> tốt nhất nằm giữa nút rung động và COP, gần tâm mặt lưới, rộng vài centimet. Các tay vợt đẳng cấp đỉnh cao nhắm vào nút rung động ở các cú thuận tay (Choppin 2011: 106 cú đánh, 16 tay vợt có thứ hạng). “Giữ bóng trên mặt lưới” là ngôn ngữ cảm giác, không phải một khoảng thời gian có thể kiểm soát.</li>
+    <li><strong>Tác động lệch tâm (Ikenaga et al., các cú thuận tay trung cấp):</strong> các điểm chạm trung bình +33.7 mm phía trên trục dọc (lên tới 92.4 mm) so với tâm cho thấy không có thay đổi có ý nghĩa về tốc độ bóng hay độ xoáy — nhưng góc phóng thấp hơn đáng kể, mặt vợt mở ra vài độ <em>sau</em> lúc chạm bóng (quá muộn để ảnh hưởng quả bóng đó), hoạt động cơ duỗi cổ tay cao hơn, và độ dịch chuyển qua lưới sang phải ~30 cm (không có ý nghĩa). Các điểm chạm lệch trục làm xoắn vợt và tăng mạnh chấn động lên cánh tay (gia tốc cánh tay ~3× trong Hennig et al. 1992, qua tóm tắt thứ cấp).</li>
+    <li><strong>Một mối liên hệ chẩn đoán:</strong> căn thời điểm bị trễ có xu hướng tạo ra điểm tiếp xúc phía trên trục cộng với cú phóng sang phải (cú thuận tay tay phải) — muộn → cao trên mặt lưới → bị đẩy sang phải. Từ một nghiên cứu nhỏ (n=8), vì vậy hãy dùng nó như một gợi ý để kiểm tra căn thời điểm, không phải một định luật.</li>
+    <li><strong>Dữ liệu mặt lưới đẳng cấp đỉnh cao:</strong> các cú thuận tay ở vòng loại Wimbledon của Choppin tạo ra độ xoáy ra là 800–2,200 rpm và vận tốc bóng 25–40 m/s (13 tay vợt đẳng cấp đỉnh cao). Các tuyên bố về độ xoáy trên tour trên 3,000 rpm không được kiểm chứng trong các nguồn được bình duyệt.</li>
+  </ul>
+</section>
+
+<section id="club">
+  <h2>Chẩn đoán và giáo án bài tập cho tay vợt phong trào</h2>
+  <p>Nhãn: <span class="tag tag-m">Đã đo</span> được ủng hộ trực tiếp bởi nghiên cứu trên · <span class="tag tag-i">Suy luận</span> nhất quán với các cơ chế đã đo, chưa được kiểm tra như một can thiệp · <span class="tag tag-c">Kinh nghiệm huấn luyện</span> thực hành phổ biến, không tìm thấy bằng chứng trực tiếp.</p>
+
+  <h3>Chẩn đoán theo thứ tự — nguyên nhân trước triệu chứng</h3>
+  <ol>
+    <li><span class="tag tag-m">Đã đo</span> <strong>Quay khung hình tiếp xúc từ phía bên.</strong> Điểm tiếp xúc có ở phía trước bàn chân trước/hông, gần chiều cao hông (cú thuận tay), với cổ tay duỗi và khuỷu tay gập nhưng không sụp không? Hãy so sánh với các khoảng trên trang này — không phải với một quy tắc khoảng cách theo ngực.</li>
+    <li><span class="tag tag-m">Đã đo</span> <strong>Kiểm tra cách cầm vợt trước cú vung</strong> — các cạnh vát bằng cảm giác, tay không thuận ở cổ vợt. Cách cầm vợt phải được đặt trong lúc xoay người đồng bộ; một cách cầm vợt muộn ép buộc bù trừ cổ tay. Sự bù trừ ~4° của Busuttil cho thấy vì sao “cùng mặt vợt, sai cách cầm vợt” vẫn tốn tải.</li>
+    <li><span class="tag tag-i">Suy luận</span> <strong>Lập biểu đồ chiều cao tiếp xúc so với loại lỗi cho 20 quả bóng.</strong> Các lỗi dưới áp lực thời gian cao lệch vào lưới; các lỗi khi có thời gian lệch dài (Pieper/Weber, qua Reid). Mẫu đó chỉ ra khoảng cách và thời gian, không phải hất mặt vợt. Bối cảnh: ~70% các cú đánh cuối sân đẳng cấp đỉnh cao liên quan đến việc di chuyển ~3–4 m, và ~45% được đánh dưới áp lực thời gian trên sân cứng so với ~30% trên sân đất nện.</li>
+    <li><span class="tag tag-m">Đã đo</span> <strong>Kiểm tra mặt lưới.</strong> Dùng băng dính chạm bóng hoặc các vết lông bóng. Điểm tiếp xúc phía trên trục lặp lại với các cú trượt sang phải gợi ý căn thời điểm muộn (mẫu Ikenaga); điểm tiếp xúc thấp lặp lại ở cú trái tay một tay với các triệu chứng khuỷu tay cần một đợt xem xét kỹ thuật, không phải cầm vợt mạnh hơn.</li>
+  </ol>
+
+  <h3>Giáo án bài tập</h3>
+  <ul>
+    <li><span class="tag tag-i">Suy luận</span> <strong>Khoảng cách và dự đoán:</strong> các đường bóng đưa vào có chiều cao thay đổi ép buộc điều chỉnh bước cuối cùng (các đường bóng đưa vào cùng chiều cao theo khối trước cho người mới, theo tổng hợp thực hành của Reid). Tiêu chí thành công = khả năng lặp lại chiều cao tiếp xúc, không phải hình dạng cú vung. Các tay vợt trung cấp dự đoán sớm hơn và cho thấy sự thay đổi đặt bàn chân thấp hơn người mới — khoảng cách đó có thể rèn luyện được.</li>
+    <li><span class="tag tag-i">Suy luận</span> <strong>Khớp cách cầm vợt với chiều cao:</strong> đưa vào các quả bóng thấp, trung bình và cao; tay vợt gọi điểm tiếp xúc phù hợp với cách cầm vợt — đánh trên đường lên hoặc lùi lại — thay vì ép một chiều cao. Điều này rèn luyện trực tiếp tương tác cách cầm vợt × chiều cao.</li>
+    <li><span class="tag tag-c">Kinh nghiệm huấn luyện</span> <strong>Đóng băng điểm tiếp xúc tưởng tượng:</strong> vung tới điểm tiếp xúc dự kiến, đóng băng, và kiểm tra mặt vợt, cổ tay và khuỷu tay so với các cấu hình đã đo. Hữu ích cho nhận thức; không tìm thấy bằng chứng thử nghiệm.</li>
+    <li><span class="tag tag-m">Cơ sở đã đo</span> <strong>Tập chiều cao giao bóng:</strong> tung bóng cộng với tập lực đẩy chân để nâng điểm tiếp xúc tới độ duỗi hoàn toàn (Girard: chiều cao đi theo lực theo chiều dọc, r = 0.85). Trên video, kiểm tra khuỷu tay gần như thẳng (gập ~30°) và độ nâng cánh tay (~111°) — các trung bình phân tích tổng hợp, không phải ngưỡng đạt/không đạt.</li>
+  </ul>
+
+  <h3>Những điều không nên làm</h3>
+  <div class="dont"><span class="tag tag-m">Đã đo</span> <strong>Đừng hất cổ tay về phía trước vào bóng</strong> để đóng hoặc mở mặt vợt — ở cú thuận tay hay cú trái tay. Cổ tay nên đến ở trạng thái duỗi; góc mặt vợt được đặt bởi cách cầm vợt cộng với độ xoay cẳng tay trong suốt cú vung. Hất cổ tay tương quan với các cơ chế viêm lồi cầu ngoài xương cánh tay và cộng thêm tốc độ không đáng kể.</div>
+  <div class="dont"><span class="tag tag-i">Suy luận</span> <strong>Đừng vươn tới điểm tiếp xúc muộn</strong> bằng cách duỗi thẳng hoặc khóa khuỷu tay, hoặc nghiêng người. Vươn người làm hình học khuỷu tay và cổ tay rời xa mọi cấu hình chạm bóng đã đo. Hãy di chuyển bàn chân, hoặc nhượng chiều cao — lùi lại, hoặc đánh trên đường lên.</div>
+  <div class="dont"><span class="tag tag-c">Kinh nghiệm huấn luyện</span> <strong>Đừng thay đổi cách cầm vợt trong lúc vung về phía trước hoặc giữa đường bóng</strong> mà không có thời gian chuẩn bị. Thay đổi cách cầm vợt thuộc về thu hồi vị trí và xoay người đồng bộ, qua tay không thuận. Ở lưới, mặc định dùng continental thay vì đổi theo từng cú volley dưới áp lực thời gian. (Không nghiên cứu nào đo chi phí của một lần thay đổi cách cầm vợt tính bằng mili giây — đừng trích dẫn một con số.)</div>
+  <div class="dont"><span class="tag tag-m">Đã đo</span> <strong>Đừng siết mạnh hơn lúc tiếp xúc</strong> để “giữ” bóng. Nó rời đi trong ~5 ms. Hãy siết chặt <em>trước</em> lúc chạm bóng để ổn định — đặc biệt ở các cú volley và các cú đánh lệch tâm.</div>
+  <p class="small">Một lưu ý trung thực cho toàn bộ phần này: gần như tất cả các mẫu cơ sinh học đều là đại học, đẳng cấp đỉnh cao hoặc trẻ hiệu suất cao. Các phân bổ điểm tiếp xúc của tay vợt phong trào (3.0–5.0) về cơ bản chưa bao giờ được đo — mọi chuyển đổi cho phong trào ở đây đều là ngoại suy, được ghi nhãn như vậy.</p>
+</section>
+
+<section id="limits">
+  <h2>Giới hạn của việc đọc khung hình</h2>
+  <ul>
+    <li>Đoạn reel của Sinner là một đoạn nổi bật phát sóng đã chỉnh sửa. Tọa độ tiếp xúc, góc mặt vợt và vị trí mặt lưới không thể trích xuất từ nó — nó minh họa <em>rằng</em> điểm tiếp xúc sớm và ở phía trước, không bao giờ minh họa <em>bao nhiêu centimet</em>.</li>
+    <li>Các số liệu góc mặt vợt nhạy cảm với định nghĩa: đo so với mặt đất so với phương thẳng đứng, với các bộ điểm đánh dấu khác nhau, các nghiên cứu khác nhau nhiều hơn các tác động mà chúng báo cáo. Luôn mang theo mốc tham chiếu cùng với con số.</li>
+    <li>Một số số liệu chính là báo cáo thứ cấp (khoảng cách cú trái tay 0.59 so với 0.40 m; số liệu ~26 cm theo bàn chân trước; chiều cao đỡ giao bóng theo Hawk-Eye) vì các bảng gốc không có sẵn công khai. Chúng được ghi nhãn thứ cấp ở bất cứ nơi nào chúng xuất hiện.</li>
+    <li>Các mẫu nhỏ chiếm ưu thế trong tài liệu này (Kwon n=13; Busuttil n=11; Ikenaga n=8; nghiên cứu dự đoán 5 so với 4). Các hướng nhất quán; các giá trị chính xác không nên được coi là hằng số quần thể.</li>
+  </ul>
+</section>
+
+<section id="unverified">
+  <h2>Không thể kiểm chứng</h2>
+  <ul>
+    <li>Bất kỳ kiểm chứng được bình duyệt nào về “1–1.5 ft phía trước ngực”, hoặc bất kỳ khoảng cách tiếp xúc tham chiếu theo ngực nào. Chỉ tồn tại các nguồn huấn luyện và diễn đàn.</li>
+    <li>Khung năm lăng kính như một mô hình đã kiểm tra — không tìm thấy nghiên cứu về độ tin cậy, tính hợp lệ hay kết quả.</li>
+    <li>Một dải chiều cao tiếp xúc tối ưu duy nhất cho cú đánh cuối sân (tính bằng cm) suy ra từ tối ưu hóa kết quả.</li>
+    <li>Góc mặt vợt lúc chạm bóng khi giao bóng theo loại giao bóng; một bảng góc mặt vợt cú thuận tay/cú trái tay theo cách cầm vợt trong các điều kiện tương xứng.</li>
+    <li>Khoảng cách tiếp xúc của cú thuận tay phía trước <em>cơ thể</em> (so với bàn chân trước) từ các bảng gốc; khoảng cách sang ngang từ tay vợt đến bóng cho cú thuận tay.</li>
+    <li>Khoảng cách tiếp xúc của cú volley phía trước cơ thể (cm); khoảng cách tiếp xúc khi đỡ giao bóng.</li>
+    <li>Một dòng thời gian trễ/giải phóng tính bằng mili giây cho cổ tay cú thuận tay từ các nguồn được bình duyệt; số liệu đang lưu hành “cổ tay đóng góp ~1%” (quy cho diễn đàn; nguồn gốc không được lấy lại).</li>
+    <li>Số bước điều chỉnh, thời lượng thay đổi cách cầm vợt tính bằng mili giây, và các thử nghiệm ngẫu nhiên về giáo án bài tập khoảng cách cho tay vợt phong trào.</li>
+    <li>Tốc độ xoáy trong trận đấu trên tour trên 3,000 rpm từ theo dõi được bình duyệt — các khoảng trong phòng thí nghiệm/vòng loại đã kiểm chứng thấp hơn (800–2,200 rpm).</li>
+    <li>Các giá trị góc cột sống mang tính quy định (gập thân người) cho điểm tiếp xúc của cú đánh cuối sân. Độ nghiêng thân người khi giao bóng đã được kiểm chứng; một quy tắc cột sống cho cú đánh cuối sân thì không.</li>
+    <li>Các phân bổ điểm tiếp xúc của tay vợt phong trào (3.0–5.0 NTRP) — quần thể mà trang này được viết cho là quần thể chưa được đo.</li>
+  </ul>
+</section>
+
+<section id="sources">
+  <h2>Nguồn</h2>
+  <p class="small">Tất cả đã đọc ngày 2026-11-28. Ưu tiên các nguồn được bình duyệt; các bản tóm tắt thứ cấp được đánh dấu.</p>
+  <ol class="sources">
+    <li>Kwon et al. 2017 — động học vợt của cú thuận tay &amp; xoáy cuộn. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5721180/">pmc.ncbi.nlm.nih.gov/articles/PMC5721180</a></li>
+    <li>Reid, Elliott &amp; Crespo 2013 — tổng quan cơ học cú thuận tay. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3761830/">pmc.ncbi.nlm.nih.gov/articles/PMC3761830</a></li>
+    <li>Genevois et al. 2015 — tổng quan các cú đánh cuối sân trái tay. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4306773/">pmc.ncbi.nlm.nih.gov/articles/PMC4306773</a></li>
+    <li>Landlinger et al. 2010 — các yếu tố chính của cú thuận tay theo trình độ. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3761808/">pmc.ncbi.nlm.nih.gov/articles/PMC3761808</a></li>
+    <li>Girard, Micallef &amp; Millet 2005 — hoạt động chi dưới, giao bóng mạnh. <a href="https://pubmed.ncbi.nlm.nih.gov/15947729/">pubmed.ncbi.nlm.nih.gov/15947729</a></li>
+    <li>Jacquier-Bret &amp; Gorce 2024 — tổng quan hệ thống / phân tích tổng hợp động học giao bóng (Frontiers). <a href="https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2024.1432030/pdf">frontiersin.org — 10.3389/fspor.2024.1432030</a></li>
+    <li>Chao et al. 2008 (ISBS) — phân tích động học của cú volley quần vợt. <a href="https://ojs.ub.uni-konstanz.de/cpa/article/download/1922/1790">ojs.ub.uni-konstanz.de/cpa/article/download/1922/1790</a></li>
+    <li>Ikenaga et al. — vị trí chạm bóng, cú thuận tay (MDPI Proceedings). <a href="https://www.mdpi.com/2504-3900/49/1/89">mdpi.com/2504-3900/49/1/89</a></li>
+    <li>Cross — các điểm ngọt của một cây vợt quần vợt. <a href="https://www.physics.sydney.edu.au/~cross/PUBLICATIONS/4. RacquetSweetSpot.PDF">physics.sydney.edu.au — RacquetSweetSpot</a></li>
+    <li>Cross 1999 — va chạm của một quả bóng với gậy hoặc vợt (Am J Phys). <a href="http://www.physics.usyd.edu.au/~cross/PUBLICATIONS/9.%20ImpactofBall.pdf">physics.usyd.edu.au — Impact of Ball</a></li>
+    <li>Choppin, Goodwill &amp; Haake 2011 — đặc điểm chạm bóng ở vòng loại Wimbledon (Sports Engineering). <a href="https://link.springer.com/article/10.1007/s12283-011-0062-7?error=cookies_not_supported&amp;code=94d8f773-e483-4cfc-90e2-7db9e584dcb3">link.springer.com/article/10.1007/s12283-011-0062-7</a></li>
+    <li>Busuttil et al. 2023 (ISBS) — công cụ ràng buộc cách cầm vợt, các cú thuận tay. <a href="https://shura.shu.ac.uk/32134/1/THE ACUTE EFFECTS OF A GRIP-CONSTRAINT TOOL ON UPPER BODY AND RAC.pdf">shura.shu.ac.uk/32134</a></li>
+    <li>Whiteside et al. 2015 (ISBS) — Hawk-Eye, xếp hạng cao so với thấp hơn, Australian Open. <a href="https://ojs.ub.uni-konstanz.de/cpa/article/view/6659/6018">ojs.ub.uni-konstanz.de/cpa/article/view/6659/6018</a></li>
+    <li>Sách điện tử Tennis Match KPIs (tóm tắt thứ cấp, gồm chiều cao tiếp xúc theo Hawk-Eye). <a href="https://athleticperformanceacademy.co.uk/wp-content/uploads/woocommerce_uploads/2022/09/Tennis-Match-KPIs-rqbwcp.pdf">athleticperformanceacademy.co.uk — Tennis Match KPIs</a></li>
+    <li>Elliott, Takahashi &amp; Noffal 1997 — vị trí cách cầm vợt &amp; các đóng góp của chi trên (tóm tắt). <a href="https://www.researchgate.net/publication/287167307_The_Influence_of_Grip_Position_on_Upper_Limb_Contributions_to_Racket_Head_Velocity_in_a_Tennis_Forehand">researchgate.net/publication/287167307</a></li>
+    <li>Elliott, Marshall &amp; Noffal 1995 — các đóng góp của từng đoạn khi giao bóng (hồ sơ CiNii). <a href="https://cir.nii.ac.jp/crid/1363951795398818816">cir.nii.ac.jp/crid/1363951795398818816</a></li>
+    <li>Knudson &amp; Blackwell 2005 — sự thay đổi của động học chạm bóng. <a href="https://www.researchgate.net/publication/225748153_Variability_of_impact_kinematics_and_margin_for_error_in_the_tennis_forehand_of_advanced_players">researchgate.net/publication/225748153</a></li>
+    <li>Khoảng cách cú trái tay của Reid &amp; Elliott 2002 — báo cáo thứ cấp (MyTennis). <a href="https://mytennis.uk/tactics/backhand/one-handed-contact/">mytennis.uk/tactics/backhand/one-handed-contact</a></li>
+    <li>Khoảng cách cú trái tay của Reid &amp; Elliott 2002 — báo cáo thứ cấp (SoCal Adult Tennis). <a href="https://socaladulttennis.com/technique/one-vs-two-handed-backhand/">socaladulttennis.com/technique/one-vs-two-handed-backhand</a></li>
+    <li>Hướng dẫn cú thuận tay của TennisIA (thứ cấp: số liệu 26 cm của Elliott &amp; Marsh). <a href="https://tennis-ia.com/en/guide/dritto-topspin/">tennis-ia.com/en/guide/dritto-topspin</a></li>
+    <li>Huang et al. — đặc điểm điểm tiếp xúc bằng thị giác máy tính (J Hum Kinet). <a href="https://jhk.termedia.pl/pdf-221547-142194?filename=Computer-Vision-Based-Ana.pdf">jhk.termedia.pl — Computer-Vision-Based Analysis</a></li>
+    <li>Wang 2025 — cơ sinh học cổ tay theo trình độ (APJCRI). <a href="http://apjcriweb.org/content/vol11no9/32.pdf">apjcriweb.org/content/vol11no9/32.pdf</a></li>
+    <li>Nguồn video: reel của Tennis TV (tổng hợp Sinner), Facebook. <a href="https://www.facebook.com/reel/969511942679473">facebook.com/reel/969511942679473</a></li>
+  </ol>
+</section>
+
+<footer>
+  <p>Bản thay thế nghiên cứu chuyên sâu cho trang tổng hợp trước đây về kiến trúc điểm tiếp xúc. Các số liệu được tái hiện cùng với quần thể nghiên cứu và nhãn bằng chứng của chúng; các số liệu thứ cấp được đánh dấu là thứ cấp. Nghiên cứu được biên soạn ngày 2026-11-28.</p>
+</footer>
+
+</div>
+<nav class="post-nav"><a href="tiebreak-pressure-vi.html">← Áp lực tie-break</a><a href="index-vi.html">Tất cả nghiên cứu</a><a href="wave-generation-control-vi.html">Tạo sóng &amp; Điều khiển thần kinh học →</a></nav>
+<footer class="tu-footer">
+<p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
+<p class="meta">Tennis Unified Library · Tennis Future Lab · Mục lục nghiên cứu</p>
+</footer>
+</body>
+</html>
