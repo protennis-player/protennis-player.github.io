@@ -1,93 +1,467 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>The Elite Split Step: Biomechanics, SSC &amp; Neurological Timing — Tennis Unified Library</title>
-  <meta name="description" content="How the split step synchronizes visual cues, anticipatory postural adjustments (APAs), and the stretch-shortening cycle (SSC) for explosive first steps.">
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="canonical" href="https://protennis-player.github.io/research/split-step-neurology.html">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="The Elite Split Step: Biomechanics, SSC &amp; Neurological Timing — Tennis Unified Library">
-  <meta property="og:description" content="How the split step synchronizes visual cues, anticipatory postural adjustments (APAs), and the stretch-shortening cycle (SSC) for explosive first steps.">
-  <meta property="og:url" content="https://protennis-player.github.io/research/split-step-neurology.html">
-  <meta property="og:site_name" content="Tennis Unified Library">
-  <meta property="og:image" content="https://protennis-player.github.io/media/manus/split-step-neurology/fig-01.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="The Elite Split Step: Biomechanics, SSC &amp; Neurological Timing — Tennis Unified Library">
-  <meta name="twitter:description" content="How the split step synchronizes visual cues, anticipatory postural adjustments (APAs), and the stretch-shortening cycle (SSC) for explosive first steps.">
-  <meta name="twitter:image" content="https://protennis-player.github.io/media/manus/split-step-neurology/fig-01.png">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="canonical" href="https://protennis-player.github.io/research/split-step-neurology.html">
+<style>
+.breadcrumb,.breadcrumb a,.tu-footer,.tu-footer p,.tu-footer a{color:#54656f}
+h1{color:#14201a}
+@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a,.tu-footer,.tu-footer p,.tu-footer a{color:#a7b7c2}h1{color:#edf4f7}}
+</style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Elite Split Step Research: Biomechanics, SSC &amp; Neurological Timing</title>
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+  :root{
+    --bg:#f7f7f4; --surface:#ffffff; --surface2:#eef2ee; --ink:#17211b; --ink2:#43524a;
+    --line:#d5ddd6; --accent:#1d5c3f; --accent-ink:#ffffff; --clay:#a34a24; --clay-bg:#fbeee6;
+    --ok:#1d5c3f; --ok-bg:#e6f1ea; --warn:#8a5a00; --warn-bg:#fbf0d3; --bad:#9c2b1e; --bad-bg:#fbe9e6;
+    --chip:#eef2ee; --video-bg:#101613;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#10140f; --surface:#1a201a; --surface2:#232b23; --ink:#eef3ee; --ink2:#b9c6ba;
+      --line:#39443a; --accent:#7cc79b; --accent-ink:#0d1a12; --clay:#f0a37c; --clay-bg:#33231a;
+      --ok:#7cc79b; --ok-bg:#1c2f23; --warn:#eec25e; --warn-bg:#332b14; --bad:#f0957f; --bad-bg:#331c17;
+      --chip:#232b23; --video-bg:#000000;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    font-size:1.0625rem;line-height:1.65;}
+  .sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+  main{max-width:880px;margin:0 auto;padding:0 20px 72px}
+  header.hero{padding:44px 0 8px}
+  .kicker{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 10px}
+  h1{font-size:clamp(1.9rem,5.2vw,2.9rem);line-height:1.12;margin:0 0 14px;font-weight:700}
+  .lede{font-size:1.16rem;color:var(--ink2);margin:0 0 18px;max-width:46em}
+  .meta{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    font-size:.85rem;color:var(--ink2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:10px 0;display:flex;flex-wrap:wrap;gap:6px 22px}
+  h2{font-size:1.55rem;line-height:1.25;margin:52px 0 6px}
+  h2 .no{color:var(--accent);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:.95rem;display:block;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+  h3{font-size:1.15rem;margin:28px 0 4px}
+  p{margin:10px 0}
+  a{color:var(--accent);text-underline-offset:2px}
+  section{scroll-margin-top:16px}
+  .videos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0 8px}
+  @media (max-width:640px){.videos{grid-template-columns:1fr}}
+  figure{margin:0}
+  .vwrap{background:var(--video-bg);border-radius:10px;overflow:hidden}
+  video{display:block;width:100%;aspect-ratio:9/16;max-height:520px;object-fit:contain;background:var(--video-bg)}
+  figcaption{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    font-size:.85rem;color:var(--ink2);margin-top:8px;line-height:1.5}
+  figcaption strong{color:var(--ink)}
+  .limits{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:16px 0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:.92rem;color:var(--ink)}
+  .limits strong{color:var(--clay)}
+  ul.takeaways{list-style:none;padding:0;margin:14px 0}
+  ul.takeaways li{background:var(--surface);border:1px solid var(--line);border-radius:10px;
+    padding:14px 18px 14px 52px;margin:0 0 10px;position:relative}
+  ul.takeaways li::before{content:attr(data-n);position:absolute;left:16px;top:13px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:700;color:var(--accent);font-size:1.05rem}
+  .audit{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:18px 20px;margin:0 0 14px}
+  .audit blockquote{margin:0 0 10px;padding:0;font-style:italic;font-size:1.05rem}
+  .verdict{display:inline-block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    padding:4px 10px;border-radius:999px;margin-bottom:8px}
+  .v-bad{background:var(--bad-bg);color:var(--bad)}
+  .v-warn{background:var(--warn-bg);color:var(--warn)}
+  .v-ok{background:var(--ok-bg);color:var(--ok)}
+  .audit p{margin:6px 0}
+  .audit .fix{background:var(--surface2);border-radius:8px;padding:10px 14px;margin-top:10px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:.93rem}
+  .fix strong{color:var(--accent)}
+  .tblwrap{margin:16px 0;overflow:visible}
+  table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:.92rem}
+  th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  th{background:var(--surface2);color:var(--ink);font-size:.82rem;letter-spacing:.04em;text-transform:uppercase}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  tr:last-child td{border-bottom:none}
+  @media (max-width:640px){
+    table,thead,tbody,tr,th,td{display:block}
+    thead{display:none}
+    tr{border-bottom:1px solid var(--line);padding:8px 0}
+    tr:last-child{border-bottom:none}
+    td{border-bottom:none;padding:4px 14px}
+    td.num{text-align:left}
+    td::before{content:attr(data-l);display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;
+      text-transform:uppercase;color:var(--ink2)}
+    td:first-child::before{content:none}
+    td:first-child{font-weight:700}
+  }
+  .chartbox{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;margin:18px 0}
+  .chartbox svg{width:100%;height:auto;display:block}
+  .scrub{display:flex;align-items:center;gap:14px;margin-top:12px;flex-wrap:wrap}
+  .scrub input[type=range]{flex:1 1 220px;accent-color:var(--accent);min-height:2.25rem}
+  .readout{background:var(--surface2);border-radius:8px;padding:12px 16px;margin-top:12px;min-height:4.2em;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:.95rem}
+  .readout .t{font-weight:700;color:var(--accent)}
+  .statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:16px 0}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .stat .big{font-size:1.7rem;font-weight:700;line-height:1.1;color:var(--ink)}
+  .stat .lbl{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:.82rem;color:var(--ink2);margin-top:4px;line-height:1.45}
+  .tag{display:inline-block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;
+    background:var(--chip);color:var(--ink2);margin-right:6px;vertical-align:middle}
+  .tag.measured{background:var(--ok-bg);color:var(--ok)}
+  .tag.limited{background:var(--warn-bg);color:var(--warn)}
+  .tag.hyp{background:var(--clay-bg);color:var(--clay)}
+  .drill{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:0 0 12px}
+  .drill h3{margin-top:0}
+  .dont{background:var(--bad-bg);border-radius:10px;padding:16px 20px;margin:16px 0;color:var(--ink)}
+  .dont h3{margin-top:0;color:var(--bad)}
+  .dont ul,.oklist{margin:8px 0;padding-left:22px}
+  li{margin:5px 0}
+  .sheet{margin:18px 0}
+  .sheet img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block}
+  ol.sources{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    font-size:.9rem;padding-left:22px}
+  ol.sources li{margin:9px 0;overflow-wrap:anywhere}
+  .note{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    font-size:.9rem;color:var(--ink2)}
+  footer{border-top:1px solid var(--line);margin-top:56px;padding-top:18px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:.88rem;color:var(--ink2)}
+</style>
 </head>
 <body>
-  <header class="site-top"><a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a><nav class="site-nav" aria-label="Sections"><a href="https://protennis-player.github.io/index.html">Home</a><a class="active" href="../index.html#tennis-research">Tennis Research</a><a href="../index.html#stroke-guides">Stroke Guides</a><a href="../blog/index.html">Blog (107)</a><a href="https://rss.com/podcasts/the-power-of-now/" target="_blank" rel="noopener">Podcast</a><a href="https://tenniskb.github.io/" target="_blank" rel="noopener">Tennis Unified Library</a><a href="https://tenniskb.github.io/books/" target="_blank" rel="noopener">Books</a></nav></header>
+<header class="site-top">
+<a class="site-brand" href="https://tenniskb.github.io/"><img src="../assets/tfl_logo.png" alt="Tennis Unified Library logo"><span>Tennis Unified</span></a>
+<nav class="site-nav" aria-label="Primary">
+<a href="../index.html">Tennis Research</a>
+<a href="index.html" class="active">Research Index</a>
+<a href="../index.html#stroke-guides">Stroke Guides</a>
+<a href="taichi-volley.html">Taichi Volley</a>
+<a href="manus-artifacts.html">Archive</a>
+</nav>
+<div class="site-right">Tennis Unified Library</div>
+</header>
+<nav class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / The Elite Split Step: Biomechanics, SSC &amp; Neurological Timing</nav>
+<main>
+<header class="hero">
+  <p class="kicker">Deep Research · Footwork Biomechanics</p>
+  <h1>The Elite Split Step: What the Measurements Actually Say</h1>
+  <p class="lede">The split step is usually taught as a jump timed so the player is airborne when the opponent hits the ball. The two best on-court studies of elite serve returns say something different — and more useful: players leave the ground <em>at</em> contact, land 131–152&nbsp;ms <em>after</em> it, and only then read the direction. This page audits the claims on the page it replaces, claim by claim, against the primary literature.</p>
+  <div class="meta">
+    <span>Research compiled 28 November 2026</span>
+    <span>For club players (3.0–5.0 NTRP), juniors &amp; coaches</span>
+    <span>Replaces: Split-Step Neurology</span>
+  </div>
+</header>
 
-  <main class="wrap">
-    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / The Elite Split Step: Biomechanics, SSC &amp; Neurological Timing</div>
+<section id="watch">
+  <h2><span class="no">Watch first</span>The movement, in a real rally</h2>
+  <p>Lorenzo Musetti, Davis Cup rally footwork on indoor hard court. Watch the small hop before each opponent contact: he lands from a two-foot hop into a low base as the opponent strikes, then pushes laterally toward the ball — and the pattern repeats on every shot. The same reel anchors the <a href="musetti-footwork-research.html">Musetti footwork research page</a>.</p>
+  <div class="videos">
+    <figure>
+      <div class="vwrap"><video controls preload="metadata" playsinline poster="../media/elite-split-step-research/contact_sheet.jpg" src="../media/elite-split-step-research/musetti_davis_cup_reel.mp4"></video></div>
+      <figcaption><strong>Full speed.</strong> Davis Cup reel via the official Davis Cup Facebook page, posted 25 November 2026. <a href="https://www.facebook.com/reel/1196936172757682/">Source reel</a>.</figcaption>
+    </figure>
+    <figure>
+      <div class="vwrap"><video controls preload="metadata" playsinline poster="../media/elite-split-step-research/contact_sheet.jpg" src="../media/elite-split-step-research/musetti_slowmotion_0.5x.mp4"></video></div>
+      <figcaption><strong>0.5× slow motion.</strong> The same rally at half speed — the hop, the sequential foot landing, and the lateral push are easier to follow.</figcaption>
+    </figure>
+  </div>
+  <div class="limits"><strong>What this video cannot show:</strong> it is an edited highlight at broadcast frame rate. Split-step timing relative to opponent contact in milliseconds, hop height, ground contact time, and elastic (stretch-shortening cycle) contribution <em>cannot</em> be measured from these frames. The reel is a visual anchor only — every timing and biomechanics figure on this page comes from the peer-reviewed studies below, not from the video.</div>
+  <figure class="sheet">
+    <img src="../media/elite-split-step-research/contact_sheet.jpg" alt="Contact sheet of frames from the Musetti Davis Cup rally reel, showing his split-step landings and lateral pushes across the rally" loading="lazy" />
+    <figcaption>Frame contact sheet from the reel — the repeated land-and-push pattern across one rally.</figcaption>
+  </figure>
+</section>
 
-    <header class="post-head">
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow">Research Synthesis · Movement &amp; Footwork</div>
-          <h1>The Elite Split Step: Biomechanics, SSC &amp; Neurological Timing</h1>
-          <p class="muted">Biomechanics &amp; Motor Control · Synthesized from Manus Research Corpus</p>
-        </div>
-        <img class="site-logo" src="../assets/tfl_logo.png" alt="TFL Tennis Future Lab logo">
-      </div>
-    </header>
+<section id="takeaways">
+  <h2><span class="no">Summary</span>Executive takeaways</h2>
+  <ul class="takeaways">
+    <li data-n="1"><strong>Elite returners are not airborne well before contact, and they do not land at contact.</strong> The last foot leaves the ground essentially <em>at</em> server contact (+5&nbsp;ms, Navia 2022; +9&nbsp;ms, Mecheri 2019) and the first foot lands <strong>131–152&nbsp;ms after</strong> contact. Landing after contact — when early ball-flight information exists — is the measured pattern, not a flaw.</li>
+    <li data-n="2"><strong>The hop is tiny.</strong> Measured flight times of 117–142&nbsp;ms imply a centre-of-mass rise of only ~2&nbsp;cm (calculated, not directly measured). Height is a by-product of timing, not a target. Any cue implying a visible jump is wrong.</li>
+    <li data-n="3"><strong>In lab tasks the split step shortens time to force onset.</strong> Split vs no-split: ~104&nbsp;ms faster to a target (Uzu 2009) and 13.1% faster over 2.70&nbsp;m with 43.6% faster signal-to-force onset (Nieminen 2014). Both are simulated tasks without a live opponent — on-court landings (131–152&nbsp;ms) are earlier than lab optima (180–208&nbsp;ms), likely because live kinematic information is available.</li>
+    <li data-n="4"><strong>Stiffer legs go with waiting longer, not moving earlier.</strong> World-class men showed hopping leg stiffness ~63&nbsp;kN/m vs ~37–40&nbsp;kN/m in skilled and less-skilled men (Mecheri 2019), and higher normalised stiffness correlated with <em>later</em> initial foot movement (r²&nbsp;=&nbsp;0.54, n&nbsp;=&nbsp;10 — the authors warn the small sample can inflate correlations).</li>
+    <li data-n="5"><strong>Elites rarely move sideways before contact in real matches.</strong> Anticipatory lateral moves occur in only ~6–13% of coded pro situations (Triolet 2013), mostly when already in trouble, and a 2019 systematic review found no evidence of pre-contact lateral movement on first-serve returns under representative conditions (Avilés 2019).</li>
+    <li data-n="6"><strong>The neurology on the old page was general motor-control theory dressed as tennis fact.</strong> Anticipatory postural adjustments, spinal central pattern generators, and basal-ganglia/cerebellar timing are real concepts in gait and posture literature — but no tennis study measures them during a split step, and there is no recognised “four neurological control layers” framework for the split step.</li>
+    <li data-n="7"><strong>The honest club cue is about landing time, not airtime:</strong> start the small hop on the opponent's forward swing so you <em>land just after</em> their contact, on the forefoot, and go. Splitting so early you land before contact, jumping high, or landing flat and heavy are the documented error modes.</li>
+  </ul>
+</section>
 
-    <div class="pdf-bar">
-      <div class="pdf-bar__info"><strong>Full Research Paper (PDF):</strong> Download the complete source report (0.95 MB)</div>
-      <a class="pdf-btn" href="../pdfs/split-step-neurology.pdf" download>Download PDF ↓</a>
+<section id="audit">
+  <h2><span class="no">Audit</span>Claim by claim: the page this replaces</h2>
+  <p>The previous version of this page (a synthesis, not a research page) made six claims. Each is audited against the primary sources. Two survive in corrected form; the rest are refuted, misleading, or inverted.</p>
+
+  <div class="audit">
+    <span class="verdict v-bad">Refuted as written</span>
+    <blockquote>“Initiated roughly 0.08 seconds before opponent contact, it places the player airborne at impact so landing coincides with early ball-flight perception.”</blockquote>
+    <p>No primary study reports take-off at −80&nbsp;ms. Navia et al. (2022) code preparatory heel lift from −253/−228&nbsp;ms and front-heel lift at −117&nbsp;ms, but the split step itself — front-foot take-off — at <strong>+5&nbsp;ms</strong> (median 0). Mecheri et al. (2019): take-off <strong>+9&nbsp;ms</strong>. Earlier technical reports cited inside Mecheri give −40&nbsp;ms (Avilés 2002, lower-level players) and +34&nbsp;ms (Avilés 2014, juniors). The −80&nbsp;ms figure matches none of these; it likely conflates heel-lift preparation with take-off. Because take-off is at ~0&nbsp;ms and flight lasts ~126–142&nbsp;ms, the player is only just leaving the ground at impact. The second half is right in spirit: landing at +131 to +152&nbsp;ms does coincide with early ball-flight information — Mecheri's own wording is that players landed “when early ball-flight information was available.”</p>
+    <div class="fix"><strong>Replacement:</strong> Elite returners leave the ground around the moment of opponent contact and land roughly 0.13–0.15&nbsp;s later, as the first ball-flight information arrives.</div>
+  </div>
+
+  <div class="audit">
+    <span class="verdict v-warn">Partly true, materially misleading</span>
+    <blockquote>“Leaving the ground just before opponent contact ensures both feet land into a wide, low athletic base the instant trajectory direction is decoded.”</blockquote>
+    <p>“Just before” — on average, take-off is at or just after contact. “Both feet land… the instant direction is decoded” is false on two counts. First, the feet land <em>sequentially</em>: first foot at 131&nbsp;ms, second at 156&nbsp;ms (Navia), more often contralateral-foot-first (60%). Second, direction is not decoded at landing: trunk/lateral onset is at 177&nbsp;ms (Navia); racket onset 187&nbsp;ms and foot onset 266&nbsp;ms or later (Mecheri). Landing precedes the directional move by ~45–100+&nbsp;ms — that gap is the perception–decision window the split step buys. “Wide, low athletic base” was not measured in any primary study here; it is a coaching description, not a measured value.</p>
+    <div class="fix"><strong>Replacement:</strong> You land forefoot-first, one foot then the other, just after contact — then read and push. The landing does not decode direction; it buys the ~50–100&nbsp;ms in which you do.</div>
+  </div>
+
+  <div class="audit">
+    <span class="verdict v-warn">Directionally supported, overstated</span>
+    <blockquote>“Landing on the balls of the feet loads the Achilles-calf complex elastically, converting gravity into immediate lateral push-off.”</blockquote>
+    <p>The primary literature does describe the split step as exploiting pre-stretch of the lower-limb extensors to increase ground-reaction force and energy restitution, and Nieminen (2014) measured higher vertical forces with a split step (+15.7% mean, +60% peak) and faster force onset. Forefoot (“toe contact”) landing is how Navia coded landings. But: the stored energy comes from the eccentric landing load (body mass decelerated), not “gravity” as a free input, and the hop itself costs concentric work. No tennis split-step study has measured Achilles strain or calf fascicle behaviour — leg stiffness is a whole-leg spring-mass proxy, and Mecheri explicitly note it “does not measure directly the return of energy in a stretch shortening cycle.” And push-off is not “immediate”: it follows the perception–decision gap above. For scale, in general one-legged hopping (not tennis), Achilles recoil returned ~16% of total hop work (Lichtwark &amp; Wilson 2005).</p>
+    <div class="fix"><strong>Replacement:</strong> Landing on the forefoot pre-loads the leg extensors, which is associated with higher and faster force production — but the elastic contribution has never been quantified in a tennis split step.</div>
+  </div>
+
+  <div class="audit">
+    <span class="verdict v-bad">Refuted / unsupported — removed</span>
+    <blockquote>“Prefrontal/motor cortex intent pairs with basal ganglia and cerebellar timing to calibrate hop height.”</blockquote>
+    <p>No study measures prefrontal activity, basal-ganglia or cerebellar function during tennis split steps, and none links them to hop-height calibration. Hop height is not even directly reported in the on-court studies — only flight time, which players regulate behaviourally (Navia: later take-off → shorter flight, slope −0.55) to protect a consistent landing time. That is perception–action scaling, not evidence for a named cortical–subcortical circuit setting centimetres of hop. Basal ganglia (action selection) and cerebellum (timing, error correction) do have those broad roles in general motor-control textbooks, but assigning them this specific job in this specific movement is invention. “Prefrontal intent” is not a term of art for a largely automatic preparatory hop in experts.</p>
+  </div>
+
+  <div class="audit">
+    <span class="verdict v-bad">First half analogy only · second half wrong</span>
+    <blockquote>“Anticipatory Postural Adjustments stabilize the trunk before foot contact, while spinal CPGs trigger automatic directional push-off.”</blockquote>
+    <p>Anticipatory postural adjustments (APAs) — postural muscle activity preceding a voluntary movement — are well established in general gait and posture neuroscience. But no tennis study has recorded trunk EMG to show an APA before split-step landing; presenting it as measured tennis neurology is false precision. The second half is simply wrong: central pattern generators (CPGs) are spinal networks that generate <em>rhythmic</em> locomotor patterns — alternating flexor/extensor activity for stepping. A single directional push-off after a split step is a discrete, goal-directed, visually guided action, the opposite of what CPGs explain. Nothing in the tennis literature attributes push-off triggering to CPGs.</p>
+  </div>
+
+  <div class="audit">
+    <span class="verdict v-warn">Usable as a cue only after correction</span>
+    <blockquote>Takeaway: “Time your split step to the opponent's swing — be airborne as their strings meet the ball, and land wide to explode immediately.”</blockquote>
+    <p>“Time to the swing” is fine coaching language — preparation starts during the swing (heel lift ~−250&nbsp;ms on serve return). But elites are at take-off (~0&nbsp;ms) at contact, not established in the air; aiming to be <em>already airborne</em> at contact encourages jumping early and high, which lengthens flight and delays landing past the useful window. Landing too early relative to the direction signal raises errors roughly tenfold in lab data (7.8% vs 0.8%, Uzu 2009), and pre-contact directional splits produced far more wrong-way moves on court (12 of 36 vs 2 of 313, Navia 2022). “Land wide” is unmeasured; “explode immediately” skips the read.</p>
+    <div class="fix"><strong>Safer takeaway:</strong> Hop small on their forward swing, land on your forefoot just after their contact, then push to the ball. Land early and you're guessing; land late and the ball is gone.</div>
+  </div>
+</section>
+
+<section id="timeline">
+  <h2><span class="no">The measured sequence</span>Timeline: from heel lift to first move</h2>
+  <p>All times are relative to opponent racket–ball contact (0&nbsp;ms), returning first serves on hard court. Drag the slider to walk the sequence; the chart plots the Navia et al. (2022) events.</p>
+  <div class="chartbox">
+    <svg id="tlSvg" viewBox="0 0 860 190" role="img" aria-label="Split-step timeline chart from 300 milliseconds before opponent contact to 750 milliseconds after">
+      <g id="tlAxis"></g>
+      <g id="tlEvents"></g>
+      <line id="tlPlay" x1="0" y1="18" x2="0" y2="150" stroke="var(--clay)" stroke-width="2.5" />
+      <circle id="tlDot" cx="0" cy="86" r="6" fill="var(--clay)" />
+    </svg>
+    <div class="scrub sans">
+      <label for="tlRange"><strong>Time:</strong> <span id="tlVal">0 ms</span></label>
+      <input type="range" id="tlRange" min="-300" max="750" step="1" value="0" aria-label="Scrub the split-step timeline in milliseconds relative to opponent contact" />
+      <button type="button" id="tlPlayBtn" class="sans" style="padding:6px 16px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);cursor:pointer;font-weight:600">▶ Play</button>
     </div>
+    <div class="readout" id="tlReadout" aria-live="polite"></div>
+  </div>
 
-    <article class="research-article">
-      <p class="lead">Far from a simple hop, the elite split step is a neuro-biomechanical synchronization mechanism. Initiated roughly 0.08 seconds before opponent contact, it places the player airborne at impact so landing coincides with early ball-flight perception.</p>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Study</th><th>Population / method</th><th class="num">Take-off</th><th class="num">Landing (1st foot)</th><th>First lateral move</th></tr></thead>
+      <tbody>
+        <tr><td>Navia et al. 2022</td><td data-l="Population">12 male experts (ITN 1–2; two top-10 ATP), hard court, 300&nbsp;Hz, serves averaging 176&nbsp;km/h</td><td class="num" data-l="Take-off">+5&nbsp;ms (median 0, SD 53)</td><td class="num" data-l="Landing">+131&nbsp;ms (median 133, SD 27); 2nd foot +156&nbsp;ms</td><td data-l="First move">Trunk onset +177&nbsp;ms (SD 42); return stroke +692&nbsp;ms</td></tr>
+        <tr><td>Mecheri et al. 2019, Exp. 1</td><td data-l="Population">22 world-class players (ATP/WTA seniors + ITF juniors), hard court, 100&nbsp;Hz</td><td class="num" data-l="Take-off">+9&nbsp;ms (±36)</td><td class="num" data-l="Landing">+152&nbsp;ms (±25)</td><td data-l="First move">Racket +187&nbsp;ms; foot +266&nbsp;ms (seniors), +311&nbsp;ms (juniors)</td></tr>
+        <tr><td>Avilés et al. 2002 (cited in Mecheri)</td><td data-l="Population">National/regional French seniors, technical report</td><td class="num" data-l="Take-off">−40&nbsp;ms</td><td class="num" data-l="Landing">+160&nbsp;ms</td><td data-l="First move">—</td></tr>
+        <tr><td>Avilés et al. 2014 (cited in Mecheri)</td><td data-l="Population">High-ranked juniors</td><td class="num" data-l="Take-off">+34&nbsp;ms</td><td class="num" data-l="Landing">+151&nbsp;ms</td><td data-l="First move">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Definitions of “first move” differ between studies (trunk onset vs racket onset vs foot onset) — do not subtract across studies. Serve speed did not change split timing in Navia: timing is scaled to the server's action, not ball speed. Players regulate flight time to protect landing time (later take-off → shorter flight, slope −0.55, p&lt;.001), and landing time has the smallest variability of any event (Mecheri).</p>
 
-      <h2>1. Timing &amp; Elastic Foundation</h2>
-      <div class="phase-grid">
-        <div class="phase-card"><h3>0.08s Pre-Contact Window</h3><p>Leaving the ground just before opponent contact ensures both feet land into a wide, low athletic base the instant trajectory direction is decoded.</p></div>
-        <div class="phase-card"><h3>Stretch-Shortening Cycle (SSC)</h3><p>Landing on the balls of the feet loads the Achilles-calf complex elastically, converting gravity into immediate lateral push-off.</p></div>
-      </div>
-      <h2>2. Four Neurological Control Layers</h2>
-      <div class="phase-grid">
-        <div class="phase-card"><h3>Intent &amp; Refinement</h3><p>Prefrontal/motor cortex intent pairs with basal ganglia and cerebellar timing to calibrate hop height.</p></div>
-        <div class="phase-card"><h3>APAs &amp; CPGs</h3><p>Anticipatory Postural Adjustments stabilize the trunk before foot contact, while spinal CPGs trigger automatic directional push-off.</p></div>
-      </div>
+  <h3>Leg stiffness: higher level, later step</h3>
+  <div class="statgrid">
+    <div class="stat"><div class="big">63.3 kN/m</div><div class="lbl">World-class men, hopping test (±15.4) — Mecheri 2019, Exp. 2, Myotest accelerometer</div></div>
+    <div class="stat"><div class="big">37–40 kN/m</div><div class="lbl">Skilled (37.0) and less-skilled (39.5) men, same test; highly-skilled 55.0 kN/m</div></div>
+    <div class="stat"><div class="big">r² = 0.54</div><div class="lbl">Normalised stiffness vs <em>later</em> initial foot movement, n = 10 world-class males. Authors warn the small, non-random sample can inflate the correlation</div></div>
+    <div class="stat"><div class="big">~2 cm</div><div class="lbl">Implied centre-of-mass rise from flight times of 117–142 ms (calculated: h = g·t²/8). Hop height was never measured directly on court</div></div>
+  </div>
+  <p>Two cautions. First, method matters enormously: Maquirriain (2013), using an optical method in 10 competitive players averaging 17.6 years, found ~18–19&nbsp;kN/m — roughly a third of Mecheri's values, and the Myotest device itself overestimates by ~+7.8&nbsp;kN/m. Never quote a stiffness value without its method and population. Second, stiffness is a whole-leg spring-mass proxy from a hopping test — it does not measure Achilles behaviour or elastic energy return in a split step. On surface: Maquirriain found clay 18.25&nbsp;±&nbsp;5.8 vs acrylic 19.27&nbsp;±&nbsp;4.9&nbsp;kN/m, <strong>p&nbsp;=&nbsp;0.28, not significant</strong>, with no significant differences in flight time, contact time, or jump height. A secondary summary calls the ~5% clay reduction “practically significant” — the primary result is no significant difference, and no study has measured split-step <em>timing</em> on clay vs hard.</p>
 
-      <h2>Extracted Biomechanical Figures</h2>
-      <div class="figure-grid">
-        <figure class="figure-card"><img src="../media/manus/split-step-neurology/fig-01.png" alt="The Elite Split Step: Biomechanics, SSC &amp; Neurological Timing diagram 1" loading="lazy"><figcaption>Figure 1: Extracted biomechanical analysis visual from the The Elite Split Step: Biomechanics, SSC &amp; Neurological Timing study.</figcaption></figure>
-        <figure class="figure-card"><img src="../media/manus/split-step-neurology/fig-02.png" alt="The Elite Split Step: Biomechanics, SSC &amp; Neurological Timing diagram 2" loading="lazy"><figcaption>Figure 2: Extracted biomechanical analysis visual from the The Elite Split Step: Biomechanics, SSC &amp; Neurological Timing study.</figcaption></figure>
-        <figure class="figure-card"><img src="../media/manus/split-step-neurology/fig-03.png" alt="The Elite Split Step: Biomechanics, SSC &amp; Neurological Timing diagram 3" loading="lazy"><figcaption>Figure 3: Extracted biomechanical analysis visual from the The Elite Split Step: Biomechanics, SSC &amp; Neurological Timing study.</figcaption></figure>
-        <figure class="figure-card"><img src="../media/manus/split-step-neurology/fig-04.png" alt="The Elite Split Step: Biomechanics, SSC &amp; Neurological Timing diagram 4" loading="lazy"><figcaption>Figure 4: Extracted biomechanical analysis visual from the The Elite Split Step: Biomechanics, SSC &amp; Neurological Timing study.</figcaption></figure>
-        <figure class="figure-card"><img src="../media/manus/split-step-neurology/fig-05.png" alt="The Elite Split Step: Biomechanics, SSC &amp; Neurological Timing diagram 5" loading="lazy"><figcaption>Figure 5: Extracted biomechanical analysis visual from the The Elite Split Step: Biomechanics, SSC &amp; Neurological Timing study.</figcaption></figure>
-      </div>
+  <h3>Match play at coarse resolution (Filipčič 2017)</h3>
+  <p>Filipčič et al. coded 8,545 split steps in tournament play (7 ATP men ranked 121–1020, plus 14&amp;U boys and girls; indoor hard, 25&nbsp;Hz video). Their “response time” — opponent impact to split-step event — averaged 0.306&nbsp;s for ATP players (girls 0.297&nbsp;s, boys 0.354&nbsp;s), shortest at net (forehand volley 0.242&nbsp;s, backhand volley 0.280&nbsp;s), with first serves 0.300&nbsp;s vs second serves 0.334&nbsp;s and baseline topspin ~0.315–0.333&nbsp;s. <strong>These values are roughly double the Navia/Mecheri landings because the operational definition and 25&nbsp;Hz sampling (one frame = 40&nbsp;ms) differ.</strong> Use them for relative ordering — net faster than serve return faster than baseline, and individual differences (η²&nbsp;=&nbsp;0.038) dwarfing stroke-group differences (η²&nbsp;=&nbsp;0.001) — never averaged with the 100–300&nbsp;Hz studies. A companion paper reports the split was performed in 82.9% of cases, with approach speeds of 0.55–1.2&nbsp;m/s (serve/return), 0.7–1.66&nbsp;m/s (baseline), and 0.78–1.9&nbsp;m/s (net).</p>
+</section>
 
-      <div class="research-callout">
-        <strong>Coaching &amp; Practice Takeaway:</strong> Time your split step to the opponent&#x27;s swing—be airborne as their strings meet the ball, and land wide to explode immediately.
-      </div>
-    </article>
+<section id="lab">
+  <h2><span class="no">Lab vs court</span>What the split step buys — and the lab/court gap</h2>
+  <div class="statgrid">
+    <div class="stat"><div class="big">−104 ms</div><div class="lbl">Uzu 2009: 764 ± 106 ms with split vs 868 ± 63 ms without, to a target in a choice-reaction step-and-reach task (10 collegiate men, light cue)</div></div>
+    <div class="stat"><div class="big">13.1% faster</div><div class="lbl">Nieminen 2014: over 2.70 m with a split step (9 skilled men, force plate); signal-to-force onset 43.6% faster; mean vertical force +15.7%, peak +60.0%</div></div>
+    <div class="stat"><div class="big">180–208 ms</div><div class="lbl">Optimal / observed landing time after the signal in the two lab studies</div></div>
+    <div class="stat"><div class="big">131–152 ms</div><div class="lbl">Landing time after contact on court against live servers (Navia; Mecheri)</div></div>
+  </div>
+  <p>Both lab studies used simulated tasks — a light cue or force-plate response, no live opponent. Their optimal landings (180–208&nbsp;ms after the signal) are <em>later</em> than on-court landings (131–152&nbsp;ms). Mecheri and colleagues attribute the gap to advance kinematic information from a live opponent: Shim et al. (2005) found skilled players responded significantly faster to a live hitter than to a cloaked ball machine (secondary summaries put it at ~129 vs ~179&nbsp;ms, a ~50&nbsp;ms advantage worth roughly 1.2&nbsp;m of coverage) — yet still did not move before contact. Live cues shorten the post-contact delay and synchronise the split step; they do not trigger early guesses. Light-cue numbers must not be prescribed for match play.</p>
+  <p>The split step sits plausibly in fast stretch-shortening-cycle territory — the general convention is ground contact under 250&nbsp;ms (Schmidtbleicher) — but that classification for tennis specifically is inference, not measurement: no on-court study has directly measured split-step ground contact time (landing to toe-off). The landing-to-trunk-onset gap is ~46&nbsp;ms in Navia and ~114–159&nbsp;ms to foot onset in Mecheri, but neither onset is toe-off.</p>
+  <h3>First step after landing</h3>
+  <p>The measured sequence is: land (131–152&nbsp;ms) → orient trunk/racket (177–187&nbsp;ms) → first foot move toward the ball (266&nbsp;ms seniors / 311&nbsp;ms juniors, Mecheri's definition) → return contact (692&nbsp;ms, Navia; movement time 519&nbsp;ms). One detail with practical weight: landing <strong>contralateral-foot-first</strong> — the foot opposite the ball's direction touching first, setting up the push — occurred in 60% of Navia's trials and predicted a 20&nbsp;ms earlier trunk onset (170 vs 190&nbsp;ms). It is the closest measured analogue to the coaching cue “push off the outside foot.”</p>
+  <p><span class="tag">Coaching practice, not measured</span> No peer-reviewed study in this set measured crossover-vs-shuffle kinematics, step lengths, or times after a split step, and none measured stance width or landing-height effects on push-off. The shuffle-for-short / crossover-for-wide rule and stance-width prescriptions come from coaching literature. They may be sound coaching — but they are not measured biomechanics, and the only dose-response evidence is temporal: land too early and wrong-way errors climb; land too late and there is no time.</p>
+</section>
 
-    <aside class="related-links" aria-label="Related research">
-      <strong>Related studies</strong>
-      <a href="../posts/06_return_of_serve.html">Guide #06: Elite Return Mechanics →</a>
-      <a href="tennis-movement-neurology.html">Tennis Movement Neurology →</a>
-    </aside>
+<section id="anticipation">
+  <h2><span class="no">Perception</span>Anticipation: two different things with the same name</h2>
+  <p><strong>On court, under representative conditions:</strong> Triolet et al. (2013), coding professional match video, found anticipatory lateral moves in only <strong>6.14–13.42%</strong> of situations, almost exclusively when the player was already tactically disadvantaged. The transition between reaction (100% correct side) and anticipation (less than 100%) sits at <strong>140–160&nbsp;ms after contact</strong>, with mean response ~183&nbsp;ms. Avilés et al. (2019), reviewing 62 studies (only 8 of 62, 13%, were highly representative), found <strong>no evidence</strong> that experts move laterally before contact when returning first serves in representative tasks — actions are guided by server kinematics plus the first moments of ball flight.</p>
+  <p><strong>In the lab, judging video:</strong> Jones &amp; Miles (1978) showed experts could predict serve landing above chance with film occluded 42&nbsp;ms <em>before</em> contact. Modern classification work (Jalali et al., Frontiers 2018/2019) finds usable information accrues mainly immediately before contact — only frames from roughly −50&nbsp;ms to +100&nbsp;ms support accurate responding, with torso and arm–racket cues mattering most and effects modest. These are <em>judgement</em> tasks, not on-court movement.</p>
+  <p>The popular “200–400&nbsp;ms pre-contact cue window” found on coaching and secondary sites is not supported as a window of usable <em>directional</em> information for movement. The distinction that matters: the split step is timed to <em>when</em> contact will occur — predictable from the swing and toss rhythm — while <em>where</em> is decided after landing, from early ball flight. Conflating “anticipate the moment” with “anticipate the direction” is the central error in much popular writing, and it has a measured cost: Navia's directional (guessing) splits — 10.2% of trials, initiated at −122&nbsp;ms — gained no trunk-onset advantage (182 vs 176&nbsp;ms, not significant) but went the wrong way 33% of the time vs 0.6% for neutral splits.</p>
+</section>
 
-    <nav class="post-nav" aria-label="Research navigation">
-      <a href="volley-direction-carving.html">← Modern Volley Control: Direction Change, C…</a>
-      <a href="index.html">All Research</a>
-      <a href="tennis-stances-biomechanics.html">Biomechanical Analysis of Tennis Stances: … →</a>
-    </nav>
+<section id="neurology">
+  <h2><span class="no">Neurology, honestly</span>What is known, and what was invented</h2>
+  <p><strong>Tennis-specific evidence: essentially none.</strong> No study found records EEG, EMG, or neuroimaging of anticipatory postural adjustments, central pattern generators, basal ganglia, or cerebellum during split steps. The tennis literature's own language is perception–action and affordance-based control (Fajen; Dicks; Navia; Mecheri), not neural-circuit anatomy.</p>
+  <p><span class="tag limited">General literature — plausible by analogy only</span> <strong>Anticipatory postural adjustments.</strong> In gait and posture neuroscience (Takakusaki's reviews), postural adjustments precede voluntary movement, programmed in premotor/supplementary motor areas and executed via cortico-reticular and ventromedial pathways immediately before the focal movement. Some preparatory postural activity plausibly accompanies a split step — but “APAs stabilise the trunk before foot contact” in tennis is untested.</p>
+  <p><span class="tag limited">General literature — true in general, not here</span> <strong>Basal ganglia and cerebellum.</strong> Broadly, the basal ganglia contribute to action selection and gating of initiation, and the cerebellum to feedforward/feedback timing and error correction, acting on both automatic (brainstem) and intentional (cortical) processes. True in general — with no basis for “calibrating hop height” or any split-step-specific claim.</p>
+  <p><span class="tag hyp">Wrong — do not use</span> <strong>Central pattern generators.</strong> CPGs are spinal interneuronal networks generating rhythmic locomotor patterns under brainstem drive and sensory feedback. They explain stepping cycles, not a single visually guided push-off.</p>
+  <p><span class="tag hyp">No such framework</span> <strong>“Four neurological control layers.”</strong> No framework by that name exists in the tennis or motor-control literature. Textbooks do describe hierarchical organisation — spinal/brainstem circuits, descending pathways, cerebellum, basal ganglia are sometimes summarised as “four systems” contributing to motor control in lecture material. A four-part diagram can be a teaching simplification, but each layer's tennis role would be hypothetical, and it must never be presented as an established framework.</p>
+</section>
 
-    <footer class="tu-footer">
-      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
-      <div class="tu-footer__meta">Tennis Unified Library · Tennis Future Lab · <a href="index.html">Research Index</a></div>
-    </footer>
-  </main>
+<section id="drills">
+  <h2><span class="no">On court</span>Club-player translation, evidence-labelled</h2>
+  <p>What transfers from the measured work: time the hop to the opponent's swing rhythm and land just <em>after</em> contact; keep it small (flight ~0.12–0.14&nbsp;s, ~2&nbsp;cm rise — higher means a later landing and a wasted SSC window); land forefoot-first and expect to decide direction <em>after</em> landing; and train against a live partner's swing, because live kinematics are what the timing is coupled to.</p>
+
+  <div class="drill">
+    <h3>Partner-swing timing drill <span class="tag measured">Targets a measured mechanism</span></h3>
+    <p>Partner feeds or shadow-swings from the baseline; you hop on their forward swing and check, on phone slow-motion, whether your landing falls just after their contact. This directly trains the measured coupling between the opponent's action and your landing time. No randomised trial validates the drill itself — the design is inferred from the measured mechanism.</p>
+  </div>
+  <div class="drill">
+    <h3>Randomised-direction feeds <span class="tag limited">Limited direct evidence</span></h3>
+    <p>After your split, a partner or coach feeds left or right unpredictably. One small study in 11–13-year-olds (6 weeks of a reactive-agility fan drill plus randomised feeds) improved hitting accuracy under uncertainty from 78.5% to 89.5% while controls stayed flat. Promising — but a single, youth, non-elite study. Do not oversell it.</p>
+  </div>
+  <div class="drill">
+    <h3>Low-amplitude pogo / hop stiffness work <span class="tag hyp">Hypothesis</span></h3>
+    <p>Leg stiffness discriminates playing levels and is trainable in principle — Mecheri's practical suggestion, backed by general plyometric literature. No tennis trial shows stiffness training improves return outcomes.</p>
+  </div>
+  <p class="note">Planned cone shuffles and crossovers teach movement patterns only; without an unpredictable cue they do not train split-step timing (general motor-learning principle).</p>
+
+  <div class="dont">
+    <h3>What not to copy</h3>
+    <ul>
+      <li><strong>A big visible jump, or “be airborne at contact” as a goal</strong> — it delays landing past the useful window.</li>
+      <li><strong>Splitting early to guess direction</strong> — the measured error cost is severe: 12 of 36 wrong-way moves on directional splits vs 2 of 313 on neutral splits (Navia); 7.8% vs 0.8% errors for too-early landings in the lab (Uzu).</li>
+      <li><strong>Landing flat-footed, heavy, or pausing after landing</strong> — it dissipates the stretch-shortening benefit (general SSC amortisation principle; Nieminen's force data are consistent).</li>
+      <li><strong>Chasing elite millisecond targets</strong> — 131&nbsp;ms and its neighbours are sample means from 12–22 world-class players on hard courts against first serves. Club ball speeds and timescales differ entirely. Copy the <em>sequence</em>, not the stopwatch.</li>
+      <li><strong>Unsourced commercial numbers</strong> — claims found on non-peer-reviewed sites (280&nbsp;ms pre-contact initiation, 5–10&nbsp;cm hops, 150–180&nbsp;ms elite ground contacts, a “0.3-second edge”) cite studies loosely or not at all and contradict the primary papers. None are used on this page.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="limits">
+  <h2><span class="no">Limits</span>Frame-reading limits</h2>
+  <ul class="oklist">
+    <li>The reel at the top is an edited Davis Cup highlight at broadcast frame rate. Millisecond timing, hop height, ground contact time, and elastic contribution cannot be extracted from it; it illustrates the pattern, nothing more.</li>
+    <li>The timing studies are first-serve returns on hard courts. No high-resolution study of rally (groundstroke-to-groundstroke) split-step take-off and landing was found — only Filipčič's coarse match-play response times.</li>
+    <li>Populations are small and elite: 12 experts (Navia), 22 world-class players (Mecheri Exp. 1), 10 world-class males in the stiffness–timing correlation. Treat the figures as elite reference points, not norms.</li>
+    <li>Cross-study comparisons are hazardous: event definitions differ (trunk vs racket vs foot onset), sampling ranges from 25&nbsp;Hz to 300&nbsp;Hz, and stiffness values differ ~3× by method.</li>
+  </ul>
+</section>
+
+<section id="unknown">
+  <h2><span class="no">Open questions</span>Could not verify</h2>
+  <ul class="oklist">
+    <li>Directly measured split-step <strong>ground contact time</strong> (landing to toe-off), <strong>hop height</strong>, <strong>stance width</strong>, knee/hip angles, or Achilles/calf loading in tennis players on court — not in any primary source found.</li>
+    <li>High-resolution <strong>rally groundstroke</strong> split-step take-off/landing times.</li>
+    <li><strong>Clay vs hard</strong> split-step timing or SSC differences (only hopping stiffness exists, and it was not significant).</li>
+    <li>Any <strong>neural measurement</strong> (APA EMG, CPG, basal ganglia, cerebellum, prefrontal) during tennis split steps; any recognised “four neurological control layers” framework; any link between named brain structures and hop-height calibration.</li>
+    <li><strong>Crossover vs shuffle</strong> comparative biomechanics or timing after a split step.</li>
+    <li>Randomised-trial evidence that any specific drill improves split-step timing or match return performance in club players (3.0–5.0) — one small youth reactive-agility study only.</li>
+    <li>The old page's <strong>“0.08 s before contact”</strong> initiation figure — no source found; contradicted by measured take-offs of +5/+9&nbsp;ms.</li>
+    <li>Female-specific timing beyond Mecheri's mixed groups (no significant sex effects reported there); second-serve return timing at high resolution.</li>
+  </ul>
+</section>
+
+<section id="sources">
+  <h2><span class="no">Sources</span>Full source list</h2>
+  <p class="note">Primary sources were read in full or abstract-verified via publisher/repository pages during the research (28 November 2026). Coaching and federation material is listed separately and was never used as evidence for a measured value.</p>
+  <ol class="sources">
+    <li>Navia, Avilés, Dicks &amp; Ruiz-Pérez (2022). The spatiotemporal control of expert tennis players when returning first serves. <em>Journal of Sports Sciences</em> 40(1):16–23. Accepted manuscript: <a href="https://pure.port.ac.uk/ws/portalfiles/portal/42805036/Navia_et_al._2021.pdf">pure.port.ac.uk</a></li>
+    <li>Mecheri et al. (2019). Relationship between split-step timing and leg stiffness in world-class tennis players when returning fast serves. <em>Journal of Sports Sciences</em> 37(17):1962–1971. Accepted manuscript: <a href="https://pure.port.ac.uk/ws/portalfiles/portal/13666713/Mecheri_et_al._Accepted.pdf">pure.port.ac.uk</a></li>
+    <li>Filipčič, Leskošek &amp; Filipčič (2017). Split-step timing of professional and junior tennis players. <em>Journal of Human Kinetics</em> 55:97–105. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5304278/">PMC5304278</a> · Companion (movement speed before/after a split step): <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5304280/">PMC5304280</a></li>
+    <li>Nieminen, Piirainen, Salmi &amp; Linnamo (2014). Effects of neuromuscular function and split step on reaction speed in simulated tennis response. <em>European Journal of Sport Science</em> 14(4):318–326. <a href="https://pubmed.ncbi.nlm.nih.gov/23600926/">PubMed 23600926</a></li>
+    <li>Uzu, Shinya &amp; Oda (2009). A split-step shortens the time to perform a choice reaction step-and-reach movement in a simulated tennis task. <em>Journal of Sports Sciences</em> 27(12):1233–1240. <a href="https://explore.openaire.eu/search/publication?articleId=doi_dedup___::7fb6a1347f964b0b46cbf27e5cd0b89f">OpenAIRE record</a> (full text paywalled; values cross-checked in Mecheri)</li>
+    <li>Triolet, Benguigui, Le Runigo &amp; Williams (2013). Quantifying the nature of anticipation in professional tennis. <em>Journal of Sports Sciences</em> 31(8):820–830. <a href="https://pubmed.ncbi.nlm.nih.gov/23362917/">PubMed 23362917</a></li>
+    <li>Avilés, Navia, Ruiz &amp; Martínez de Quel (2019). Do expert tennis players actually demonstrate anticipatory behavior when returning a first serve under representative conditions? <em>Psychology of Sport and Exercise</em> 43:16–26. <a href="http://zenodo.org/records/14650906/files/Avile%CC%81s,%20Navia,%20Ruiz%20&amp;%20Marti%CC%81nez%20de%20Quel%20(2019).pdf?download=1">Repository PDF (Zenodo)</a></li>
+    <li>Shim, Carlton, Chow &amp; Chae (2005). The use of anticipatory visual cues by highly skilled tennis players. <em>Journal of Motor Behavior</em> 37(2):164–175. (Read via abstract and secondary citations in Mecheri/Navia.)</li>
+    <li>Lichtwark &amp; Wilson (2005). In vivo mechanical properties of the human Achilles tendon during one-legged hopping. <em>Journal of Experimental Biology</em> 208:4715–4725. <a href="http://jeb.biologists.org/cgi/reprint/208/24/4715">jeb.biologists.org</a> — general hopping, not tennis.</li>
+    <li>Maquirriain (2013). The interaction between the tennis court and the player: how does surface affect leg stiffness? <em>Sports Biomechanics</em> 12(1):48–53. <a href="https://www.tib.eu/en/search/id/tandf:2bd4c062e50928bdcc9f328f18eac3a04c4aed69/The-interaction-between-the-tennis-court-and-the?cHash=7dbdcf0289fc9e5eace6cdf7ddf3ec40">Abstract via TIB</a></li>
+    <li>Jalali et al. (2018/2019). Classification videos / information accrual from the period preceding racket-ball contact. <em>Frontiers in Psychology</em>. <a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2019.01969/full">fpsyg.2019.01969</a> · <a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2018.02229/full">fpsyg.2018.02229</a></li>
+    <li>Takakusaki (2013). Neurophysiology of gait: from the spinal cord to the frontal lobe. <em>Movement Disorders</em> 28:1483–1491; and Takakusaki (2014) review via <a href="https://www.jstage.jst.go.jp/article/spinalsurg/27/3/27_208/_article/-char/en">J-STAGE</a> — general gait/posture neurophysiology, not tennis.</li>
+    <li>Fast vs slow stretch-shortening cycle convention (&lt;250&nbsp;ms ground contact; Schmidtbleicher), via review: <a href="https://www.scienceforsport.com/stretch-shortening-cycle/">Science for Sport</a></li>
+  </ol>
+  <p class="note">Coaching/federation context only (not evidence for measured values): LTA court surface guide — <a href="https://www.lta.org.uk/play/tennis-tips-and-techniques/hard-clay-grass-and-astroturf-tennis-court-surface-guide">lta.org.uk</a>. Video: Davis Cup Facebook reel — <a href="https://www.facebook.com/reel/1196936172757682/">facebook.com/reel/1196936172757682</a>. Related research: <a href="musetti-footwork-research.html">Musetti footwork research</a>.</p>
+</section>
+
+<footer>
+  <p>Deep-research replacement page. Every measured figure is tied to its study, population, and method in the text; calculated values (hop height) and coaching practice are labelled as such. Where the evidence runs out, the page says so.</p>
+</footer>
+</main>
+
+<script>
+(function(){
+  var events=[
+    {t:-253,label:"Back heel lift",desc:"Preparation begins: back heel lifts as the server's action unfolds (Navia 2022, mean −253 ms). This is preparation — not the split step itself."},
+    {t:-228,label:"Impulse begins",desc:"Preparatory impulse coded from −228 ms (Navia 2022)."},
+    {t:-122,label:"Directional split (guessing)",desc:"On 10.2% of Navia's trials players split directionally at −122 ms — and went the wrong way 12 of 36 times, vs 2 of 313 for neutral splits."},
+    {t:-117,label:"Front heel lift",desc:"Front heel lifts at −117 ms (Navia 2022), the last preparatory event before take-off."},
+    {t:0,label:"Opponent contact",desc:"The server strikes the ball. The old page claimed the split was initiated 80 ms before this moment and the player airborne at impact — the measured take-off is +5 to +9 ms, essentially at contact."},
+    {t:5,label:"Take-off (Navia)",desc:"Front-foot take-off at +5 ms (median 0, SD 53) — Navia 2022, 12 male experts returning first serves at 300 Hz. Mecheri 2019 measured +9 ms in 22 world-class players."},
+    {t:131,label:"First foot lands",desc:"First foot lands at +131 ms (median 133, SD 27) — Navia. Mecheri: +152 ms. Flight time ~126–142 ms implies a centre-of-mass rise of only ~2 cm."},
+    {t:156,label:"Second foot lands",desc:"Second foot lands at +156 ms (Navia) — the feet land sequentially, ~25 ms apart, contralateral-foot-first in 60% of trials."},
+    {t:177,label:"Lateral move begins",desc:"Trunk onset at +177 ms (SD 42) — Navia. Direction is read after landing, not at it. Mecheri: racket onset 187 ms, foot onset 266 ms (seniors) / 311 ms (juniors)."},
+    {t:692,label:"Return contact",desc:"The returner strikes the ball at +692 ms (Navia); movement time from trunk onset is 519 ms."}
+  ];
+  var svg=document.getElementById('tlSvg'),axis=document.getElementById('tlAxis'),evG=document.getElementById('tlEvents');
+  var play=document.getElementById('tlPlay'),dot=document.getElementById('tlDot');
+  var range=document.getElementById('tlRange'),val=document.getElementById('tlVal'),out=document.getElementById('tlReadout');
+  var X0=46,X1=836,T0=-300,T1=750,Y=86;
+  function X(t){return X0+(t-T0)/(T1-T0)*(X1-X0);}
+  var NS='http://www.w3.org/2000/svg';
+  function el(n,attrs){var e=document.createElementNS(NS,n);for(var k in attrs)e.setAttribute(k,attrs[k]);return e;}
+  // axis
+  axis.appendChild(el('line',{x1:X0,y1:Y,x2:X1,y2:Y,stroke:'var(--line)','stroke-width':2}));
+  [-300,-200,-100,0,100,200,300,400,500,600,700].forEach(function(t){
+    axis.appendChild(el('line',{x1:X(t),y1:Y-5,x2:X(t),y2:Y+5,stroke:'var(--ink2)','stroke-width':1}));
+    var tx=el('text',{x:X(t),y:Y+24,'text-anchor':'middle','font-size':'11',fill:'var(--ink2)','font-family':'sans-serif'});
+    tx.textContent=(t>0?'+':'')+t;axis.appendChild(tx);
+  });
+  var cap=el('text',{x:X0,y:Y+42,'font-size':'11',fill:'var(--ink2)','font-family':'sans-serif'});
+  cap.textContent='ms relative to opponent contact (0) — Navia et al. 2022 events';axis.appendChild(cap);
+  var zero=el('line',{x1:X(0),y1:22,x2:X(0),y2:Y+8,stroke:'var(--accent)','stroke-width':1.5,'stroke-dasharray':'4 3'});
+  axis.appendChild(zero);
+  var zt=el('text',{x:X(0),y:16,'text-anchor':'middle','font-size':'11','font-weight':'700',fill:'var(--accent)','font-family':'sans-serif'});
+  zt.textContent='CONTACT';axis.appendChild(zt);
+  events.forEach(function(ev,i){
+    var top=i%2===0;
+    var y1=top?Y-52:Y+34, y2=top?Y-8:Y+8;
+    evG.appendChild(el('line',{x1:X(ev.t),y1:y1,x2:X(ev.t),y2:y2,stroke:'var(--ink2)','stroke-width':1}));
+    var c=el('circle',{cx:X(ev.t),cy:Y,r:4.5,fill:'var(--surface)',stroke:'var(--accent)','stroke-width':2});
+    evG.appendChild(c);
+    var tx=el('text',{x:X(ev.t),y:top?Y-58:Y+52,'text-anchor':'middle','font-size':'10.5',fill:'var(--ink)','font-family':'sans-serif'});
+    tx.textContent=ev.label;evG.appendChild(tx);
+  });
+  function nearest(t){var b=events[0],bd=1e9;events.forEach(function(ev){var d=Math.abs(ev.t-t);if(d<bd){bd=d;b=ev;}});return b;}
+  function render(t){
+    var x=X(t);
+    play.setAttribute('x1',x);play.setAttribute('x2',x);dot.setAttribute('cx',x);
+    val.textContent=(t>0?'+':'')+Math.round(t)+' ms';
+    var ev=nearest(t);
+    out.innerHTML='<span class="t">'+(ev.t>0?'+':'')+ev.t+' ms — '+ev.label+'.</span> '+ev.desc;
+  }
+  range.addEventListener('input',function(){stop();render(parseFloat(range.value));});
+  var timer=null;
+  function stop(){if(timer){clearInterval(timer);timer=null;document.getElementById('tlPlayBtn').textContent='▶ Play';}}
+  document.getElementById('tlPlayBtn').addEventListener('click',function(){
+    if(timer){stop();return;}
+    var btn=this;btn.textContent='⏸ Pause';
+    if(parseFloat(range.value)>=740)range.value=-300;
+    timer=setInterval(function(){
+      var v=parseFloat(range.value)+7;
+      if(v>=750){v=750;stop();}
+      range.value=v;render(v);
+    },30);
+  });
+  render(0);
+})();
+</script>
+<nav class="post-nav"><a href="volley-direction-carving.html">← Modern Volley Control</a><a href="index.html">All Research</a><a href="tennis-stances-biomechanics.html">Biomechanical Analysis of Tennis Stances →</a></nav>
+<footer class="tu-footer">
+<p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
+<p class="meta">Tennis Unified Library · Tennis Future Lab · Research Index</p>
+</footer>
 </body>
 </html>
