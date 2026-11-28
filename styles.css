@@ -299,3 +299,43 @@ a:hover { color: #f0ff8d; text-decoration: underline; }
   font-weight: 600;
 }
 .data-table td { color: var(--ink-muted); }
+
+/* PDF download bar */
+.pdf-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 22px 0 0;
+  padding: 14px 18px;
+  background: var(--card-strong);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+.pdf-bar__info {
+  color: var(--ink-muted);
+  font-size: .92rem;
+}
+.pdf-bar__info strong {
+  color: var(--ink);
+}
+.pdf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  background: var(--accent);
+  color: #0c131a;
+  border-radius: 6px;
+  font: 700 .88rem/1 "DM Sans", sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.pdf-btn:hover {
+  background: #f0ff8d;
+  color: #0c131a;
+  text-decoration: none;
+}
