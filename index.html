@@ -297,6 +297,24 @@
       }
       bindFilter('research-filters', 'research-grid');
       bindFilter('guide-filters', 'guides-grid');
+
+      function syncHashNav() {
+        var h = window.location.hash;
+        var navLinks = document.querySelectorAll('.site-nav a');
+        navLinks.forEach(function (a) { a.classList.remove('active'); });
+        if (h === '#tennis-research') {
+          var r = document.querySelector('.site-nav a[href*="#tennis-research"]');
+          if (r) r.classList.add('active');
+        } else if (h === '#stroke-guides') {
+          var g = document.querySelector('.site-nav a[href*="#stroke-guides"]');
+          if (g) g.classList.add('active');
+        } else {
+          var home = document.querySelector('.site-nav a[href*="protennis-player.github.io/index.html"]');
+          if (home) home.classList.add('active');
+        }
+      }
+      window.addEventListener('hashchange', syncHashNav);
+      syncHashNav();
     })();
   </script>
 </body>
