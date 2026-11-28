@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="canonical" href="https://protennis-player.github.io/posts/06_return_of_serve-vi.html">
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/posts/06_return_of_serve.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/posts/06_return_of_serve-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/posts/06_return_of_serve.html">
+<style>
+.breadcrumb{max-width:880px;margin:0 auto;padding:22px 20px 0}
+.breadcrumb,.breadcrumb a{color:#54656f}
+.hero p,.section-head p,.meta{color:#44503f}
+.eyebrow{color:#17573a}
+.site-top .site-brand,.site-top .brand{color:#d4ff14}
+.site-top .site-nav a.active{color:#d4ff14}
+.post-nav{max-width:880px;margin-left:auto;margin-right:auto;padding-left:20px;padding-right:20px}
+.tu-footer,.tu-footer p,.tu-footer a{color:#54656f}
+h1{color:#14201a}
+@media (prefers-color-scheme: dark){
+.breadcrumb,.breadcrumb a{color:#a7b7c2}
+.hero p,.section-head p,.meta{color:#c3ccb8}
+.eyebrow{color:#8fd0a8}
+.tu-footer,.tu-footer p,.tu-footer a{color:#a7b7c2}
+h1{color:#edf4f7}
+}
+</style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Hướng dẫn 06 — Cơ chế đỡ giao bóng đỉnh cao: Nghiên cứu sâu</title>
+<style>
+  :root{
+    --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece4; --ink:#1c1a15; --muted:#5c574c;
+    --line:#d8d2c4; --accent:#8a5a12; --accent-ink:#7a4d0c;
+    --ok:#1e6b3a; --ok-bg:#e2f0e5; --bad:#9c2b1e; --bad-bg:#f7e3df;
+    --warn:#8a5a12; --warn-bg:#f3ead2; --info:#24507e; --info-bg:#e1ebf5;
+    --chip:#efece4;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#141311; --surface:#1e1c18; --surface2:#26231e; --ink:#ece7da; --muted:#b3ab99;
+      --line:#3a362c; --accent:#d9a441; --accent-ink:#e8b95a;
+      --ok:#7fce9a; --ok-bg:#1d3325; --bad:#f0927f; --bad-bg:#3d211c;
+      --warn:#e8b95a; --warn-bg:#38300f; --info:#8db8e8; --info-bg:#1d2f45;
+      --chip:#26231e;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:Georgia,'Iowan Old Style','Times New Roman',serif;
+    font-size:17px;line-height:1.62;-webkit-text-size-adjust:100%}
+  .sans{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
+  main{max-width:880px;margin:0 auto;padding:0 20px 64px}
+  h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;line-height:1.2;color:var(--ink)}
+  h1{font-size:clamp(28px,5.4vw,44px);margin:0 0 14px;letter-spacing:-.01em}
+  h2{font-size:clamp(22px,4vw,29px);margin:52px 0 14px;padding-top:26px;border-top:2px solid var(--line)}
+  h3{font-size:19px;margin:28px 0 8px}
+  p{margin:0 0 14px}
+  a{color:var(--accent-ink)}
+  .kicker{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+    font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);font-weight:700;margin:0 0 10px}
+  header.hero{padding:36px 0 8px}
+  .lede{font-size:19px;line-height:1.55;color:var(--ink)}
+  .lede strong{color:var(--accent-ink)}
+  .meta{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+    font-size:13px;color:var(--muted);margin-top:14px}
+  .callout{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:20px 0}
+  .callout p:last-child{margin-bottom:0}
+  .warnbox{background:var(--warn-bg);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:20px 0;color:var(--ink)}
+  figure{margin:20px 0}
+  video{width:100%;height:auto;border-radius:10px;background:#000;display:block}
+  img.sheet{width:100%;height:auto;border-radius:10px;display:block;border:1px solid var(--line)}
+  figcaption{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+    font-size:13px;color:var(--muted);margin-top:8px;line-height:1.5}
+  ul,ol{margin:0 0 14px;padding-left:22px}
+  li{margin-bottom:8px}
+  .takeaways{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 22px 8px 8px}
+  .takeaways li{margin-bottom:10px}
+  .verdict{display:inline-block;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+    font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    padding:3px 9px;border-radius:999px;vertical-align:2px;white-space:nowrap}
+  .v-ok{background:var(--ok-bg);color:var(--ok)}
+  .v-bad{background:var(--bad-bg);color:var(--bad)}
+  .v-warn{background:var(--warn-bg);color:var(--warn)}
+  .v-info{background:var(--info-bg);color:var(--info)}
+  .claim{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:14px 0}
+  .claim .old{font-style:italic;color:var(--muted);margin-bottom:8px}
+  .claim p:last-child{margin-bottom:0}
+  .tag{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+    font-size:11px;font-weight:600;letter-spacing:.04em;padding:2px 7px;border-radius:5px;
+    background:var(--chip);color:var(--muted);white-space:nowrap}
+  .player{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:16px 0}
+  .player h3{margin-top:0}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;margin:14px 0 20px;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .stack td:first-child{font-weight:600}
+  @media (max-width:560px){
+    table.stack-table thead{display:none}
+    table.stack-table tr{display:block;border-bottom:2px solid var(--line);padding:6px 0}
+    table.stack-table td{display:block;border-bottom:none;padding:3px 10px}
+    table.stack-table td.num{text-align:left}
+    table.stack-table td::before{content:attr(data-l);display:block;font-size:11px;
+      letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  }
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:640px){.grid2{grid-template-columns:1fr}}
+  .mini{background:var(--surface2);border-radius:10px;padding:16px 18px}
+  .mini h3{margin-top:0;font-size:16px}
+  .mini p:last-child,.mini ul:last-child{margin-bottom:0}
+  .donot li{margin-bottom:6px}
+  .sources{font-size:14.5px}
+  .sources li{margin-bottom:10px;word-break:break-word}
+  footer{margin-top:56px;padding-top:20px;border-top:2px solid var(--line);
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+    font-size:13.5px;color:var(--muted)}
+  footer a{min-height:32px;display:inline-block;padding:6px 2px}
+  .xlinks{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+  .xlinks a{background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    padding:8px 14px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+    font-size:13.5px;text-decoration:none;color:var(--ink);min-height:36px;display:inline-flex;align-items:center}
+  .num-big{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+    font-size:30px;font-weight:700;color:var(--accent-ink)}
+</style>
+</head>
+<body>
+<header class="site-top">
+<a class="site-brand" href="https://tenniskb.github.io/"><img src="../assets/tfl_logo.png" alt="Logo Thư Viện Tennis Unified"><span>Tennis Unified</span></a>
+<nav class="site-nav" aria-label="Chính">
+<a href="../index-vi.html">Nghiên cứu quần vợt</a>
+<a href="../research/index-vi.html">Mục lục nghiên cứu</a>
+<a href="../index-vi.html#stroke-guides" class="active">Hướng dẫn cú đánh</a>
+<a href="../research/taichi-volley-vi.html">Volley Thái Cực</a>
+<span class="lang-toggle"><a href="06_return_of_serve.html">EN</a> | <a href="06_return_of_serve-vi.html" aria-current="page">VI</a></span>
+</nav>
+<div class="site-right">Tennis Unified Library</div>
+</header>
+<nav class="breadcrumb"><a href="../index-vi.html">Nghiên cứu quần vợt</a> / <a href="../index-vi.html#stroke-guides">Hướng dẫn cú đánh</a> / #06 0.45 giây để phản ứng: Cơ chế đỡ giao bóng đỉnh cao</nav>
+<main>
+
+<header class="hero">
+  <p class="kicker">Hướng dẫn 06 · Ấn bản nghiên cứu sâu</p>
+  <h1>Cơ chế đỡ giao bóng đỉnh cao: Bạn có nhiều hơn 0.45 giây — và ít hơn bạn nghĩ</h1>
+  <p class="lede">Hướng dẫn cũ mở đầu bằng một con số gây sợ hãi: <em>“Trước một cú giao bóng 130 mph, bạn có khoảng 0.45 giây từ lúc chạm vợt đến lúc tiếp xúc.”</em> Dữ liệu đo được cho thấy điều ngược lại. Các tay vợt đỡ giao bóng chuyên gia đã tiếp xúc các cú giao bóng một 176&nbsp;km/h (109&nbsp;mph) ở mức <strong>692&nbsp;ms</strong> sau tiếp xúc giao bóng (Navia et al., 12 chuyên gia nam, sân cứng), và một cú giao bóng 200&nbsp;km/h vẫn cho phép <strong>chỉ dưới 600&nbsp;ms</strong>. Một cú giao bóng 130&nbsp;mph tới người đỡ giao bóng đứng trên hoặc ngay sau đường cuối sân tương đương khoảng <strong>0.55–0.65 giây</strong>, tùy thuộc vào vị trí — không phải 0.45. Kịch tính là có thật; con số đó đã sai. Trang này xây dựng lại hướng dẫn từ các nghiên cứu bước nhảy tách chân đã qua bình duyệt và dữ liệu theo dõi sơ cấp ATP/TennisViz, và kiểm chứng mọi khẳng định mà hướng dẫn cũ đưa ra về Djokovic, Sinner, Alcaraz, Zverev và Sabalenka.</p>
+  <p class="meta">Nghiên cứu được kiểm tra trên web trực tiếp, ngày 28 tháng mười một năm 2026. Mỗi số liệu đều kèm theo nhóm đối tượng của nó và cho biết đó là theo dõi sơ cấp, phép đo đã qua bình duyệt, hay mô tả huấn luyện. Khi không tồn tại phép đo nào, trang này sẽ nói rõ như vậy.</p>
+  <nav class="xlinks" aria-label="Nghiên cứu liên quan">
+    <a href="../research/alcaraz-pattern-play-research-vi.html">Lối chơi theo mẫu của Alcaraz — nghiên cứu sâu</a>
+    <a href="../research/split-step-neurology-vi.html">Thần kinh học bước nhảy tách chân</a>
+    <a href="../research/feedforward-feedback-control-vi.html">Điều khiển đón trước &amp; phản hồi</a>
+  </nav>
+</header>
+
+<h2>Xem trước: cú đỡ giao bóng ở tốc độ thực và ở tốc độ một nửa</h2>
+<p>Đoạn phim Tennis TV / ATP qua Baseline Highlights: Carlos Alcaraz gặp Frances Tiafoe tại Nitto ATP Finals. Alcaraz là mẫu số #3 trong hướng dẫn này, và đoạn phim cho thấy vị trí đỡ giao bóng và các mẫu tấn công đầu tiên của anh trong thi đấu. Hãy xem phiên bản tốc độ đầy đủ trước — đó là ngân sách thời gian thực tế mà trang này đề cập — sau đó xem phiên bản tốc độ một nửa để thấy động tác xoay thân người và bước đầu tiên.</p>
+
+<figure>
+  <video controls preload="metadata" playsinline src="../media/guide-06-elite-return-mechanics-research/pattern_reel.mp4"></video>
+  <figcaption>Tốc độ đầy đủ. Nguồn: Đoạn phim Tennis TV / ATP (Alcaraz gặp Tiafoe, Nitto ATP Finals), qua đoạn phim Baseline Highlights.</figcaption>
+</figure>
+<figure>
+  <video controls preload="metadata" playsinline src="../media/guide-06-elite-return-mechanics-research/pattern_slowmotion_0.5x.mp4"></video>
+  <figcaption>Tốc độ một nửa (0.5×). Cùng đoạn phim, được làm chậm để có thể đọc rõ bước nhảy tách chân, động tác xoay và bước di chuyển đầu tiên.</figcaption>
+</figure>
+<figure>
+  <img class="sheet" src="../media/guide-06-elite-return-mechanics-research/contact_sheet.jpg" alt="Bảng tiếp xúc các khung hình từ đoạn phim đỡ giao bóng Alcaraz gặp Tiafoe, cho thấy vị trí đỡ giao bóng và các mẫu tấn công đầu tiên qua nhiều điểm số" />
+  <figcaption>Bảng tiếp xúc khung hình từ cùng đoạn phim.</figcaption>
+</figure>
+<div class="warnbox">
+  <p><strong>Điều video này không thể cho bạn biết:</strong> đây là một bản tổng hợp đã chỉnh sửa qua nhiều điểm số. Thời gian phản ứng, căn thời điểm bước nhảy tách chân, vị trí đỡ giao bóng và điểm tiếp xúc <em>không thể đo được từ các khung hình này</em>. Hãy coi nó chỉ là một điểm neo trực quan — mọi khẳng định về đỡ giao bóng trên trang này đều đến từ nghiên cứu sâu bên dưới, không phải từ việc đọc khung hình.</p>
+</div>
+
+<h2>Kết luận điều hành</h2>
+<div class="takeaways">
+<ul>
+  <li><strong>Ngân sách là ~0.6 s, không phải 0.45 s.</strong> Tiếp xúc đỡ giao bóng đo được: 692&nbsp;ms trước các cú giao bóng 176&nbsp;km/h (Navia, chuyên gia); &lt;600&nbsp;ms khả dụng trước 200&nbsp;km/h (Abernethy &amp; Wollstein 1989, qua Mecheri). Một cú giao bóng 130&nbsp;mph cho người đỡ giao bóng ở đường cuối sân ~0.55–0.65&nbsp;s, tùy thuộc vào vị trí.</li>
+  <li><strong>Không ai đáp xuống bước nhảy tách chân tại thời điểm tiếp xúc giao bóng.</strong> Các chuyên gia rời mặt đất <em>tại</em> thời điểm tiếp xúc (+5&nbsp;ms Navia; +9&nbsp;ms Mecheri) và đáp xuống 131–156&nbsp;ms <em>sau</em> đó, cam kết di chuyển ngang ở mức ~177&nbsp;ms. Gợi ý cũ — đáp xuống tại thời điểm tiếp xúc — là ngược.</li>
+  <li><strong>Các tay vợt đỉnh cao không đoán hướng ngang.</strong> Avilés et al. (2019) không tìm thấy động tác di chuyển ngang nào trước tiếp xúc trong các cú đỡ giao bóng một; dự đoán công khai chỉ xuất hiện trong 6.14–13.42% tình huống chuyên nghiệp (Triolet 2013), và các bước nhảy tách chân đoán hướng đã tạo ra các động tác sai hướng trong 12 trên 36 lần thử so với 2 trên 313 đối với các bước nhảy tách chân trung lập (Navia).</li>
+  <li><strong>Vị trí là đòn bẩy bạn kiểm soát.</strong> Tiếp xúc giao bóng một của Alcaraz trung bình 1.49&nbsp;m sau đường cuối sân trên sân cỏ, 1.71&nbsp;m trên sân cứng, 4.84&nbsp;m trên sân đất nện (Infosys). Tiếp xúc giao bóng hai của Zverev nằm ~5&nbsp;m về sau (TennisViz). Mỗi mét thêm mua được khoảng 30–40&nbsp;ms — và tốn góc độ và khoảng cách thu hồi vị trí.</li>
+  <li><strong>Độ sâu thắng hướng.</strong> Match Charting Project: các cú đỡ giao bóng của nam rơi vào nửa sân sau thắng 50% so với 41.4% đối với các cú đỡ giao bóng rơi vào ô giao bóng; góc sâu so với giữa nông đáng giá ~20 điểm phần trăm. Tuy vậy chỉ ~24–27% cú đỡ giao bóng đỉnh cao thực sự rơi sâu.</li>
+  <li><strong>Trái bóng không di chuyển ở 130&nbsp;mph khi bạn đánh nó.</strong> Đến lúc tiếp xúc nó đã giảm xuống khoảng 55–65&nbsp;mph — và các tay vợt đỉnh cao vẫn <em>cộng thêm</em> tốc độ: các cú đỡ giao bóng một của Zverev trung bình 67&nbsp;mph vào năm 2024. Không có phép đo nào cho thấy “80% sức mạnh đến từ người giao bóng.”</li>
+  <li><strong>Không có cơ sinh học đã qua bình duyệt cho bất kỳ ai trong năm cá nhân.</strong> Điều được đo cho các cá nhân là kết quả theo dõi — tốc độ, % đỡ giao bóng vào sân, vị trí tiếp xúc, độ sâu, điểm số thắng. Mọi thứ khác là mô tả huấn luyện, và trang này gắn nhãn như vậy.</li>
+</ul>
+</div>
+
+<h2>Kiểm chứng khẳng định: điều hướng dẫn cũ đã nói, đã kiểm tra</h2>
+<p>Tám khẳng định từ hướng dẫn mà trang này thay thế, mỗi khẳng định kèm theo phán quyết của nó. “Bị bác bỏ” có nghĩa là dữ liệu đo được mâu thuẫn với nó; “chưa được xác minh” có nghĩa là không tìm thấy phép đo hoặc nguồn sơ cấp nào — không có nghĩa là nó nhất thiết sai, mà là nó không thể được công bố như sự thật.</p>
+
+<div class="claim">
+  <p class="old">(a) “Trước một cú giao bóng 130 mph, bạn có khoảng 0.45 giây từ lúc chạm vợt đến lúc tiếp xúc.”</p>
+  <p><span class="verdict v-bad">Bị bác bỏ</span> Các mốc đo được: 692&nbsp;ms đến lúc tiếp xúc trước các cú giao bóng 176&nbsp;km/h (Navia, 12 chuyên gia nam); &lt;600&nbsp;ms khả dụng trước 200&nbsp;km/h (Abernethy &amp; Wollstein qua Mecheri). Ở 130&nbsp;mph (209&nbsp;km/h), một người đỡ giao bóng trên đường cuối sân nhận được ~550–600&nbsp;ms; lùi 1.5–2&nbsp;m về sau, ~600–660&nbsp;ms. Con số 0.45&nbsp;s khoảng là thời gian đến lúc <em>nảy</em> đối với một cú giao bóng rất nhanh. Thời gian giao bóng cũ hơn của Kleinöder (sân đất nện 913/1158&nbsp;ms, sân thảm 720/868&nbsp;ms, qua Carboch 2014) không khớp với các số liệu hiện đại — tốc độ, thời kỳ và định nghĩa khác nhau; chúng được báo cáo riêng bên dưới và không bao giờ được tính trung bình.</p>
+</div>
+
+<div class="claim">
+  <p class="old">(b) Djokovic “đáp xuống bước nhảy tách chân rộng, thấp của anh ấy tại đúng mili giây người giao bóng đánh trái bóng… xoay vai như một khối thống nhất với đầu vợt ở phía trước ngực — chuyển hướng tốc độ 130+ mph sâu xuống giữa sân.”</p>
+  <p><span class="verdict v-bad">Thời điểm bị bác bỏ</span> <span class="verdict v-warn">Kỹ thuật: mô tả huấn luyện</span> Không có nhóm đối tượng đo được nào đáp xuống tại thời điểm tiếp xúc: rời mặt đất là +5&nbsp;ms (Navia) / +9&nbsp;ms (Mecheri); đáp xuống là +131/+156&nbsp;ms (Navia) và +152&nbsp;ms (Mecheri). Hướng dẫn đã nhầm lẫn rời mặt đất với đáp xuống, và “đúng mili giây” bỏ qua độ lệch chuẩn 25–53&nbsp;ms. Động tác chuyển hướng bằng xoay vai, đưa vợt về sau tối thiểu <em>được</em> ủng hộ dưới dạng mô tả huấn luyện (Mouratoglou: “không đưa vợt về sau… chỉ xoay vai… dẫn trái bóng sâu qua giữa sân”). Hai điểm sửa chữa: trái bóng đến ở ~55–65&nbsp;mph, không phải 130+; và các cú đỡ giao bóng của Djokovic rơi 26% sâu / 52% giữa / 22% ngắn (Big Four Tracker 2011–17) — sâu vào giữa là mặc định hợp lý, không phải điểm rơi điển hình của anh ấy.</p>
+</div>
+
+<div class="claim">
+  <p class="old">(c) Sinner: “tư thế đứng thể thao siêu rộng, bám đất giữ đầu hoàn toàn ngang bằng qua lúc tiếp xúc… bước nhảy tách chân đồng bộ với động tác đạp chân ngoài ngay lập tức… cú vung về trước gọn, như roi quất.”</p>
+  <p><span class="verdict v-warn">Hầu hết chưa được xác minh</span> <span class="verdict v-bad">“Gọn” bị mâu thuẫn</span> Không tồn tại dữ liệu đo được về độ rộng tư thế đứng, độ ổn định đầu hay tư thế đứng riêng cho đỡ giao bóng của Sinner; “hoàn toàn ngang bằng” là một khẳng định tuyệt đối mà không nghiên cứu nào ủng hộ cho bất kỳ ai. Mẫu bước nhảy tách chân đỉnh cao chung (rời mặt đất tại thời điểm tiếp xúc, đáp xuống ~150&nbsp;ms sau đó, cam kết ở ~177&nbsp;ms) là có thật nhưng không riêng cho Sinner — và động tác đạp “ngay lập tức” phóng đại một khoảng chờ có chủ đích 25–45&nbsp;ms để lấy thông tin đường bay. Về độ dài cú vung, so sánh khung hình của nhà phân tích (Hugh Clarke) cho thấy tay của Sinner di chuyển về sau <em>xa hơn</em> với đường đi <em>dài hơn</em> so với Alcaraz — cặp gọn/dữ dội của hướng dẫn đảo ngược so sánh tốt nhất hiện có. Điều đã được xác minh: Sinner đã thay đổi tư thế đỡ giao bóng tại Roland Garros 2025 (tư thế đứng xoay, đạp chân trước, chặn giao bóng một, thay đổi vị trí giao bóng hai — mô tả của chính anh ấy), và kết quả đỡ giao bóng năm 2024 của anh ấy là đỉnh cao (xếp hạng 158.4, hạng 3; 31.7% điểm đỡ giao bóng một và 56.1% điểm đỡ giao bóng hai đã thắng).</p>
+</div>
+
+<div class="claim">
+  <p class="old">(d) Alcaraz: “thay đổi độ sâu đỡ giao bóng của anh ấy — từ bước thẳng lên đường cuối sân đến lùi sâu sau nó để tung ra các cú vung đầy đủ… xoay thân người siêu ngắn… cú giật hông-vai dữ dội.”</p>
+  <p><span class="verdict v-ok">Vị trí được xác nhận</span> <span class="verdict v-warn">Cú vung chưa được xác minh</span> Dữ liệu Infosys sơ cấp: tiếp xúc giao bóng một trung bình 1.49&nbsp;m sau đường cuối sân trên sân cỏ (Queen’s), 1.71&nbsp;m trên sân cứng (Indian Wells), 4.84&nbsp;m trên sân đất nện (Madrid). Một sắc thái: ngay cả trung bình gần nhất của anh ấy cũng là ~1.5&nbsp;m <em>sau</em> vạch trên các cú giao bóng một — anh ấy không ở trên vạch. Không tồn tại phép đo độ dài cú vung hay cú giật hông cho các cú đỡ giao bóng của anh ấy; phân tích khung hình cho thấy cú trái tay của anh ấy là <em>cú “đẩy” gọn hơn, phẳng hơn</em> trong cặp Alcaraz–Sinner, điều này đi ngược lại “cú giật dữ dội” như đặc điểm phân biệt.</p>
+</div>
+
+<div class="claim">
+  <p class="old">(e) Zverev: “đứng vài feet sau đường cuối sân trên các cú giao bóng một để mua thêm thời gian phản ứng… đường vung đầy đủ hơn, nhịp nhàng — chuyển các cú giao bóng xoáy nảy và giao bóng cắt thành các trái bóng đường bóng chéo sân nặng, sâu.”</p>
+  <p><span class="verdict v-ok">Vị trí được xác nhận — và còn bị đánh giá thấp</span> <span class="verdict v-warn">Cú vung/hướng chưa được xác minh</span> Con số có nguồn là ~5&nbsp;m (≈16&nbsp;ft) — đối với tiếp xúc <em>giao bóng hai</em> trước Shelton (đồ họa TennisViz qua Hugh Clarke). “Vài feet” đánh giá thấp nó gấp ba đến bốn lần, và hướng dẫn đã gắn nó với cú giao bóng sai. Cơ chế theo nhà phân tích là sải tay cộng với sự suy giảm độ nảy — năng lượng của cú giao bóng xoáy nảy “bị khô cạn” ở 5&nbsp;m — không chỉ là thời gian phản ứng. Kết quả đo được năm 2024 của anh ấy ủng hộ “nặng” như một kết quả (đỡ giao bóng một 66% vào sân ở 67&nbsp;mph; giao bóng hai 85% vào sân ở 77&nbsp;mph, cả hai đều trên trung bình tour), nhưng các cú đỡ giao bóng hai của anh ấy chỉ rơi sâu 23.5% thời gian vào năm 2023, dưới trung bình Top-10 là 25.4% — “chéo sân sâu” như một xu hướng không được ủng hộ.</p>
+</div>
+
+<div class="claim">
+  <p class="old">(f) Sabalenka: “bước về trước qua bước nhảy tách chân của cô ấy để bắt trái bóng sớm ở đỉnh độ nảy, giữ khuỷu tay sát xương sườn cho một cú đấm thẳng, gọn gửi các cú đỡ giao bóng phẳng, nặng trượt sâu vào các góc sân.”</p>
+  <p><span class="verdict v-warn">Chưa được xác minh</span> Không tìm thấy dữ liệu WTA hay theo dõi sơ cấp nào — tốc độ đỡ giao bóng, vị trí tiếp xúc, phân bố độ sâu, động học khuỷu tay — cho Sabalenka. Nội dung huấn luyện thứ cấp mô tả một cú đỡ giao bóng trái tay gọn và bước vào trong trên các cú giao bóng hai, điều này nhất quán về hướng nhưng không chứng minh bất kỳ chi tiết cụ thể nào. Điều có thể xác minh chỉ là mức kết quả: cô ấy thắng khoảng 44–47% điểm đỡ giao bóng tổng thể trong các mùa gần đây trong các cơ sở dữ liệu thứ cấp (ví dụ, 46.6% trong một mẫu 63 trận năm 2025). Bức tranh cơ học trong hướng dẫn cũ là chi tiết cấp độ bịa đặt và bị cắt khỏi trang này.</p>
+</div>
+
+<div class="claim">
+  <p class="old">(g) “#1 Sai lầm của tay vợt phong trào: thực hiện đưa vợt về sau đầy đủ của cú đánh cuối sân trên các cú giao bóng một nhanh. Đến lúc vợt kết thúc vòng về sau, trái bóng đã qua vùng tiếp xúc của bạn.”</p>
+  <p><span class="verdict v-warn">Hướng được ủng hộ</span> <span class="verdict v-bad">“#1” bị bác bỏ</span> Tính toán thời gian là đúng đắn: một cú đỡ giao bóng bằng cú thuận tay vung đầy đủ theo hướng dẫn mất ~0.49&nbsp;s đưa vợt về sau cộng ~0.16&nbsp;s vung về trước (Carboch) — ~0.65&nbsp;s chỉ riêng cú vung, so với ngân sách giao bóng một ~0.6&nbsp;s cũng phải chứa phản ứng và di chuyển. Các tay vợt đỡ giao bóng tiên tiến rút ngắn có thể đo được thời lượng đưa vợt về sau khi tốc độ giao bóng tăng. Nhưng không có nghiên cứu nào xếp hạng các lỗi đỡ giao bóng của tay vợt phong trào, vì vậy “#1” không có cơ sở bằng chứng. Cách diễn đạt chính xác: sai lầm là <em>không khớp độ dài cú vung với vị trí và tốc độ giao bóng</em> — từ một vị trí sâu, một cú vung đầy đủ hơn thực sự vừa.</p>
+</div>
+
+<div class="claim">
+  <p class="old">(h) Gợi ý cảm giác: “Đáp xuống bước nhảy tách chân của bạn ngay khi người giao bóng tiếp xúc, xoay vai thay vì kéo tay về sau, và để tốc độ của chính người giao bóng cung cấp 80% sức mạnh của bạn.”</p>
+  <p><span class="verdict v-bad">Một phần ba sai</span> <span class="verdict v-ok">Một phần ba đúng</span> <span class="verdict v-bad">Một phần ba bịa đặt</span> “Đáp xuống tại thời điểm tiếp xúc” là sai — các tay vợt đỉnh cao rời mặt đất tại lúc đánh và đáp xuống vào đầu đường bay. “Xoay vai thay vì kéo tay về sau” là một cách dịch đúng đắn của bằng chứng đỡ giao bóng gọn; hãy giữ nó. “80% sức mạnh của bạn” là bịa đặt: không có nguồn nào định lượng đóng góp tốc độ theo cách đó, và dữ liệu chỉ theo hướng ngược lại — trái bóng đến ở ~55–65&nbsp;mph và các cú đỡ giao bóng một của Zverev rời vợt ở ~67&nbsp;mph. Người đỡ giao bóng cộng thêm tốc độ ngay cả khi chuyển hướng. Hãy mượn tốc độ; bạn vẫn phải vung qua nó.</p>
+</div>
+
+<h2>Năm người đỡ giao bóng, trên dữ liệu đo được</h2>
+<p>Hai loại bằng chứng, được giữ riêng biệt trong suốt: <span class="tag">THEO DÕI SƠ CẤP</span> kết quả ATP / Infosys / TennisViz, và <span class="tag">MÔ TẢ HUẤN LUYỆN</span> quan sát chuyên gia không có phép đo nào phía sau. Không tồn tại cơ sinh học đã qua bình duyệt cho cá nhân nào trong số năm người.</p>
+
+<div class="player">
+  <h3>Novak Djokovic — cú chuyển hướng gọn <span class="tag">THEO DÕI + HUẤN LUYỆN</span></h3>
+  <table class="stack-table">
+    <thead><tr><th>Chỉ số đo</th><th class="num">Giá trị</th><th>Nguồn / nhóm đối tượng</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Chỉ số đo">Xếp hạng đỡ giao bóng, 2024</td><td class="num" data-l="Giá trị">157.7 (hạng 4)</td><td data-l="Nguồn">Bảng dẫn đầu ATP, qua Tennis Gazette</td></tr>
+      <tr><td data-l="Chỉ số đo">Điểm đỡ giao bóng thắng, 2024</td><td class="num" data-l="Giá trị">32.6% vs giao bóng 1 · 54.7% vs giao bóng 2</td><td data-l="Nguồn">Bảng dẫn đầu ATP, qua Tennis Gazette</td></tr>
+      <tr><td data-l="Chỉ số đo">Ván đỡ giao bóng thắng, 2024</td><td class="num" data-l="Giá trị">29.0%</td><td data-l="Nguồn">Bảng dẫn đầu ATP, qua Tennis Gazette</td></tr>
+      <tr><td data-l="Chỉ số đo">Đỡ giao bóng 2, Tracker 2023</td><td class="num" data-l="Giá trị">61.5% thắng sâu · 55.4% thắng ngắn · 26.4% rơi sâu</td><td data-l="Nguồn">ATP Return Tracker, Top 10</td></tr>
+      <tr><td data-l="Chỉ số đo">Độ sâu đỡ giao bóng 1, 2011–17</td><td class="num" data-l="Giá trị">22% ngắn / 52% giữa / 26% sâu; thắng 46% / 51% / 58%</td><td data-l="Nguồn">Big Four Serve &amp; Return Tracker (dữ liệu ATP)</td></tr>
+      <tr><td data-l="Chỉ số đo">Vị trí giao bóng 2, chung kết AO 2021</td><td class="num" data-l="Giá trị">Tiếp xúc 0.5 m trong đường cuối sân; tốc độ đỡ giao bóng 112.9 km/h (70 mph)</td><td data-l="Nguồn">Infosys, Australian Open</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Mô tả huấn luyện (không phải phép đo):</strong> Phân tích của Mouratoglou — đưa vợt về sau gần như bằng không trước các cú giao bóng một, chỉ xoay vai, dẫn trái bóng sâu qua giữa sân — khớp với bằng chứng đỡ giao bóng gọn chung. Vị trí điển hình: ~2&nbsp;m về sau trên các cú giao bóng một, quanh đường cuối sân trên các cú giao bóng hai (AO 2021). Không có nghiên cứu căn thời điểm bước nhảy tách chân riêng cho Djokovic; căn thời điểm của anh ấy là mẫu chuyên gia trong phần bằng chứng, không phải phép đo cá nhân.</p>
+</div>
+
+<div class="player">
+  <h3>Jannik Sinner — sâu, nặng, và mới được trang bị lại <span class="tag">THEO DÕI + TRÍCH DẪN TAY VỢT</span></h3>
+  <table class="stack-table">
+    <thead><tr><th>Chỉ số đo</th><th class="num">Giá trị</th><th>Nguồn / nhóm đối tượng</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Chỉ số đo">Xếp hạng đỡ giao bóng, 2024</td><td class="num" data-l="Giá trị">158.4 (hạng 3)</td><td data-l="Nguồn">Bảng dẫn đầu ATP, qua Tennis Gazette</td></tr>
+      <tr><td data-l="Chỉ số đo">Điểm đỡ giao bóng thắng, 2024</td><td class="num" data-l="Giá trị">31.7% vs giao bóng 1 · 56.1% vs giao bóng 2</td><td data-l="Nguồn">Bảng dẫn đầu ATP, qua Tennis Gazette</td></tr>
+      <tr><td data-l="Chỉ số đo">Đỡ giao bóng 2, Tracker 2023</td><td class="num" data-l="Giá trị">58.3% thắng sâu · 55.1% thắng ngắn · 26.8% rơi sâu</td><td data-l="Nguồn">ATP Return Tracker, Top 10</td></tr>
+      <tr><td data-l="Chỉ số đo">Chung kết Cincinnati 2024 (một trận)</td><td class="num" data-l="Giá trị">59% đỡ giao bóng 1 vào sân · 89% giao bóng 2; 93% tiếp xúc giao bóng 1 sau 2 m</td><td data-l="Nguồn">ATP Brain Game (Craig O’Shannessy)</td></tr>
+      <tr><td data-l="Chỉ số đo">Tốc độ đỡ giao bóng 2, chung kết Madrid vs Zverev</td><td class="num" data-l="Giá trị">81 mph trung bình (một trận)</td><td data-l="Nguồn">TennisViz qua Hugh Clarke</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Thay đổi đã xác minh, bằng lời của chính anh ấy:</strong> tại Roland Garros 2025 Sinner đã mô tả một tư thế đỡ giao bóng mới — tư thế đứng xoay, đạp chân trước, chặn giao bóng một ở cả hai bên, thay đổi vị trí giao bóng hai. Điều đó ủng hộ một mô hình nhịp điệu và động lượng, không phải bức tranh cố định “tư thế đứng siêu rộng, đầu hoàn toàn ngang bằng” của hướng dẫn cũ, mà không có phép đo nào tồn tại. So sánh khung hình cũng mâu thuẫn với “gọn”: đường vung cú trái tay của anh ấy dài hơn của Alcaraz.</p>
+</div>
+
+<div class="player">
+  <h3>Carlos Alcaraz — vị trí như một nút xoay <span class="tag">THEO DÕI SƠ CẤP</span></h3>
+  <table class="stack-table">
+    <thead><tr><th>Chỉ số đo</th><th class="num">Giá trị</th><th>Nguồn / nhóm đối tượng</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Chỉ số đo">Tiếp xúc giao bóng 1 sau đường cuối sân — sân cỏ</td><td class="num" data-l="Giá trị">1.49 m</td><td data-l="Nguồn">Infosys, Queen’s 2023</td></tr>
+      <tr><td data-l="Chỉ số đo">Tiếp xúc giao bóng 1 sau đường cuối sân — sân cứng</td><td class="num" data-l="Giá trị">1.71 m</td><td data-l="Nguồn">Infosys, Indian Wells 2023</td></tr>
+      <tr><td data-l="Chỉ số đo">Tiếp xúc giao bóng 1 sau đường cuối sân — sân đất nện</td><td class="num" data-l="Giá trị">4.84 m</td><td data-l="Nguồn">Infosys, Madrid 2023</td></tr>
+      <tr><td data-l="Chỉ số đo">Xếp hạng đỡ giao bóng, 2024</td><td class="num" data-l="Giá trị">162.2 (hạng 2)</td><td data-l="Nguồn">Bảng dẫn đầu ATP, qua Tennis Gazette</td></tr>
+      <tr><td data-l="Chỉ số đo">Điểm đỡ giao bóng thắng, 2023 trước Toronto</td><td class="num" data-l="Giá trị">36.87% vs giao bóng 1 · 54.33% vs giao bóng 2</td><td data-l="Nguồn">Infosys qua ATP — con số giao bóng 1 cao nhất kể từ Nadal 2012</td></tr>
+      <tr><td data-l="Chỉ số đo">Đỡ giao bóng 2, Tracker 2023</td><td class="num" data-l="Giá trị">#1 sâu: 61.8% thắng · #1 ngắn: 58.8% thắng · chỉ 26.1% rơi sâu</td><td data-l="Nguồn">ATP Return Tracker, Top 10</td></tr>
+    </tbody>
+  </table>
+  <p>Tập dữ liệu vị trí sạch nhất trong số năm người: một khoảng dao động ~3.3&nbsp;m trong độ sâu tiếp xúc giữa sân cỏ và sân đất nện, được chọn theo mặt sân. Trong chung kết Madrid gặp Struff anh ấy chỉ tiếp xúc 3 cú đỡ giao bóng trong vòng 4&nbsp;m tính từ đường cuối sân, điển hình là 6&nbsp;m hoặc hơn về sau. Dòng Tracker là bài học: anh ấy là #1 trong việc <em>thắng</em> với các cú đỡ giao bóng hai sâu trong khi chỉ rơi khoảng một phần tư trong số chúng sâu — độ sâu là một vũ khí anh ấy triển khai, không phải điểm rơi mặc định của anh ấy.</p>
+</div>
+
+<div class="player">
+  <h3>Alexander Zverev — lối chơi đòn bẩy 5 mét <span class="tag">THEO DÕI SƠ CẤP</span></h3>
+  <table class="stack-table">
+    <thead><tr><th>Chỉ số đo</th><th class="num">Giá trị</th><th>Nguồn / nhóm đối tượng</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Chỉ số đo">Vị trí tiếp xúc giao bóng 2</td><td class="num" data-l="Giá trị">~5 m sau đường cuối sân</td><td data-l="Nguồn">Đồ họa TennisViz qua Hugh Clarke (vs Shelton)</td></tr>
+      <tr><td data-l="Chỉ số đo">Đỡ giao bóng 1, 2024</td><td class="num" data-l="Giá trị">66% vào sân · 67 mph · 1,735 rpm</td><td data-l="Nguồn">TDI / TennisViz qua ATP (trung bình tour: 62% · 59 mph)</td></tr>
+      <tr><td data-l="Chỉ số đo">Đỡ giao bóng 2, 2024</td><td class="num" data-l="Giá trị">85% vào sân · 77 mph · 2,078 rpm</td><td data-l="Nguồn">TDI / TennisViz qua ATP (trung bình tour: 82% · 69 mph)</td></tr>
+      <tr><td data-l="Chỉ số đo">Đỡ giao bóng 2, Tracker 2023</td><td class="num" data-l="Giá trị">57.4% thắng sâu · 52.4% thắng ngắn · 23.5% rơi sâu</td><td data-l="Nguồn">ATP Return Tracker, Top 10 (trung bình sâu Top-10: 25.4%)</td></tr>
+    </tbody>
+  </table>
+  <p>Năm mét về sau hiệu quả với Zverev vì con người anh ấy: sải tay 6′6″, với một cú trái tay hai tay giữ được đòn bẩy từ sâu. Cách đọc của nhà phân tích về đồ họa TennisViz là ở 5&nbsp;m năng lượng nảy của cú giao bóng xoáy nảy đã suy giảm — anh ấy đang vô hiệu hóa chiều cao nảy và độ xoáy, với thời gian bay thêm như một lợi ích phụ. Lưu ý sự không nhất trí được gắn cờ trong nghiên cứu: một trích dẫn của Roddick đặt Zverev “năm hoặc sáu feet sau đường cuối sân,” nhưng điều đó mô tả vùng thoải mái đường bóng của anh ấy, một cú đánh khác trong một ngữ cảnh khác. Con số 5&nbsp;m là riêng cho đỡ giao bóng và có nguồn từ đồ họa.</p>
+</div>
+
+<div class="player">
+  <h3>Aryna Sabalenka — chỉ kết quả, được gắn nhãn trung thực <span class="tag">KẾT QUẢ THỨ CẤP</span></h3>
+  <table class="stack-table">
+    <thead><tr><th>Chỉ số đo</th><th class="num">Giá trị</th><th>Nguồn / nhóm đối tượng</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Chỉ số đo">Điểm đỡ giao bóng thắng, 2025</td><td class="num" data-l="Giá trị">46.6%</td><td data-l="Nguồn">Cơ sở dữ liệu thứ cấp, mẫu 63 trận — không phải chính thức của WTA</td></tr>
+      <tr><td data-l="Chỉ số đo">Điểm đỡ giao bóng thắng, các ảnh chụp khác</td><td class="num" data-l="Giá trị">45.6% (2025) · 44.0% (2026)</td><td data-l="Nguồn">Bảng dẫn xuất từ Tennis Abstract — thứ cấp</td></tr>
+      <tr><td data-l="Chỉ số đo">Tốc độ / vị trí / độ sâu đỡ giao bóng</td><td class="num" data-l="Giá trị">Không tìm thấy dữ liệu sơ cấp</td><td data-l="Nguồn">Không xác định được theo dõi WTA / Infosys</td></tr>
+    </tbody>
+  </table>
+  <p>Sabalenka là một người đỡ giao bóng mạnh theo kết quả — khoảng 44–47% điểm đỡ giao bóng thắng trên các cơ sở dữ liệu thứ cấp mùa gần đây, với các phân tách một/hai thay đổi theo cơ sở dữ liệu (~35% / ~57% trong một ảnh chụp năm 2026). Đó là tất cả những gì trang này có thể nói một cách trung thực. Các chi tiết cụ thể của hướng dẫn cũ — khuỷu tay ghim vào xương sườn, tiếp xúc ở đỉnh độ nảy, các cú đỡ giao bóng “trượt sâu vào các góc sân” — không có nguồn và bị loại bỏ. Nếu theo dõi WTA cho các cú đỡ giao bóng của cô ấy được công bố, phần này nên được xây dựng lại quanh nó.</p>
+</div>
+
+<h2>Điều bằng chứng cho thấy</h2>
+
+<h3>Ngân sách thời gian bay, theo tốc độ và mặt sân</h3>
+<table class="stack-table">
+  <thead><tr><th>Nguồn (nhóm đối tượng)</th><th>Giao bóng</th><th class="num">Tiếp xúc giao bóng → tiếp xúc đỡ giao bóng</th></tr></thead>
+  <tbody>
+    <tr><td data-l="Nguồn">Navia et al. 2022 (12 chuyên gia nam, sân cứng, 300 Hz)</td><td data-l="Giao bóng">176 km/h giao bóng một, trung bình</td><td class="num" data-l="Thời gian">692 ms (trung vị 678)</td></tr>
+    <tr><td data-l="Nguồn">Abernethy &amp; Wollstein 1989, qua Mecheri 2019</td><td data-l="Giao bóng">200 km/h</td><td class="num" data-l="Thời gian">&lt;600 ms khả dụng</td></tr>
+    <tr><td data-l="Nguồn">Vaverka 2003, qua Navia</td><td data-l="Giao bóng">Giao bóng phẳng, nhanh</td><td class="num" data-l="Thời gian">~700 ms</td></tr>
+    <tr><td data-l="Nguồn">Kleinöder 2001, qua Carboch 2014 — sân đất nện</td><td data-l="Giao bóng">Một / hai</td><td class="num" data-l="Thời gian">913 / 1158 ms</td></tr>
+    <tr><td data-l="Nguồn">Kleinöder 2001, qua Carboch 2014 — sân thảm</td><td data-l="Giao bóng">Một / hai</td><td class="num" data-l="Thời gian">720 / 868 ms</td></tr>
+    <tr><td data-l="Nguồn">Takahashi 2006 (41 trận Slam, thời lượng cú đánh)</td><td data-l="Giao bóng">Giao bóng một</td><td class="num" data-l="Thời gian">Sân đất nện 0.91 s · sân cỏ 0.71 s · sân cứng 0.73 s</td></tr>
+    <tr><td data-l="Nguồn">Thí nghiệm Carboch 2014 (tay vợt cấp quốc gia Séc)</td><td data-l="Giao bóng">95–135 km/h</td><td class="num" data-l="Thời gian">960–1240 ms</td></tr>
+  </tbody>
+</table>
+<p><strong>Sự không nhất trí, được nêu rõ ràng:</strong> Con số sân đất nện của Kleinöder (913&nbsp;ms) và con số sân cứng của Navia (692&nbsp;ms) không khớp nhau — tốc độ giao bóng, mặt sân, thời kỳ và điểm cuối khác nhau (nảy so với tiếp xúc so với “thời lượng cú đánh”). Chúng là các mốc từ các thế giới khác nhau; trang này không bao giờ tính trung bình chúng. Đối với một cú giao bóng 130&nbsp;mph, việc tam giác hóa các mốc 109&nbsp;mph và 124&nbsp;mph cho ra ~550–600&nbsp;ms tới một người đỡ giao bóng ở đường cuối sân và ~600–660&nbsp;ms từ 1.5–2&nbsp;m về sau. Không có nghiên cứu nào đo chính xác 130&nbsp;mph đến lúc tiếp xúc — khoảng đó là một ước lượng được gắn nhãn, không phải một phép đo.</p>
+<p><strong>Vị trí mua thời gian ở một tỷ lệ đã biết.</strong> Sau khi nảy, trái bóng di chuyển ở khoảng 25–30&nbsp;m/s gần đường cuối sân, vì vậy mỗi mét về sau cộng thêm ~33–40&nbsp;ms (ước lượng vật lý). Năm mét về sau so với trên đường cuối sân đáng giá ~+150–180&nbsp;ms — trừ đi các góc rộng hơn bạn nhượng và khoảng cách thu hồi vị trí bạn nợ. Và trái bóng suy giảm mạnh trên đường đi: dữ liệu Sampras được số hóa cho thấy một cú giao bóng 120&nbsp;mph ở 87&nbsp;mph trước khi nảy, 62&nbsp;mph sau đó, ~55&nbsp;mph tại vợt. Dù súng radar nói gì, bạn đang đỡ một trái bóng ~55–65&nbsp;mph.</p>
+
+<h3>Bước nhảy tách chân, được đo — riêng trên các cú đỡ giao bóng</h3>
+<table class="stack-table">
+  <thead><tr><th>Sự kiện (giao bóng một, chuyên gia)</th><th class="num">Thời gian so với tiếp xúc giao bóng</th><th>Nguồn</th></tr></thead>
+  <tbody>
+    <tr><td data-l="Sự kiện">Bắt đầu nhấc gót chuẩn bị</td><td class="num" data-l="Thời gian">−253 ms</td><td data-l="Nguồn">Navia 2022</td></tr>
+    <tr><td data-l="Sự kiện">Rời mặt đất</td><td class="num" data-l="Thời gian">+5 ms / +9 ms</td><td data-l="Nguồn">Navia 2022 / Mecheri 2019</td></tr>
+    <tr><td data-l="Sự kiện">Đáp xuống chân đầu tiên</td><td class="num" data-l="Thời gian">+131 ms / +152 ms</td><td data-l="Nguồn">Navia (tiếp xúc ngón chân đầu tiên, 300 Hz) / Mecheri (chạm chân đầu tiên, 100 Hz)</td></tr>
+    <tr><td data-l="Sự kiện">Đáp xuống chân thứ hai</td><td class="num" data-l="Thời gian">+156 ms</td><td data-l="Nguồn">Navia 2022</td></tr>
+    <tr><td data-l="Sự kiện">Cam kết ngang — khởi phát thân người</td><td class="num" data-l="Thời gian">+177 ms</td><td data-l="Nguồn">Navia 2022</td></tr>
+    <tr><td data-l="Sự kiện">Chuyển động vợt ban đầu</td><td class="num" data-l="Thời gian">+187 ms</td><td data-l="Nguồn">Mecheri 2019</td></tr>
+    <tr><td data-l="Sự kiện">Tiếp xúc đỡ giao bóng</td><td class="num" data-l="Thời gian">+692 ms</td><td data-l="Nguồn">Navia 2022</td></tr>
+  </tbody>
+</table>
+<p>Khoảng cách đáp xuống 131 so với 152&nbsp;ms là một khác biệt phương pháp (tiếp xúc ngón chân ở 300&nbsp;Hz so với chạm chân ở 100&nbsp;Hz, độ đồng thuận của người mã hóa ±20&nbsp;ms) — cả hai phòng thí nghiệm đều đồng ý về điểm thực chất: <strong>đáp xuống là 130–160&nbsp;ms sau tiếp xúc, không bao giờ tại nó</strong>. Thời gian bay của bước nhảy là ~126–142&nbsp;ms, và đáp xuống là sự kiện nhất quán nhất được đo (SD ~25–27&nbsp;ms). Một phát hiện nữa đáng biết: độ cứng chân lớn hơn dự đoán cam kết <em>muộn hơn</em> (r²&nbsp;=&nbsp;0.54) — các vận động viên giỏi hơn chờ lâu hơn để có thông tin tốt hơn. Một số nguồn huấn luyện vẫn dạy “đáp xuống tại thời điểm tiếp xúc”; dữ liệu đo được từ hai phòng thí nghiệm độc lập có trọng lượng hơn truyền thống gợi ý, và trang này tuân theo phép đo.</p>
+
+<h3>Không đoán, và cú vung phải vừa với đồng hồ</h3>
+<p><strong>Dự đoán:</strong> Avilés et al. (2019, tổng quan hệ thống của 8 nghiên cứu tính đại diện cao) đã ghi nhận <em>không</em> có động tác di chuyển ngang nào trước tiếp xúc trong các cú đỡ giao bóng một dưới các điều kiện đại diện. Triolet et al. (2013) đã mã hóa các động tác dự đoán công khai chỉ trong 6.14–13.42% tình huống chuyên nghiệp, hầu như luôn luôn khi tay vợt đã gặp khó khăn. Dữ liệu lỗi của Navia là cảnh báo sắc bén nhất: các bước nhảy tách chân có hướng (đoán) đã tạo ra các động tác sai hướng trong 12 trên 36 lần thử, so với 2 trên 313 đối với các bước nhảy trung lập.</p>
+<p><strong>Đưa vợt về sau:</strong> không có nghiên cứu nào báo cáo <em>khoảng cách</em> đưa vợt về sau cho các cú đỡ giao bóng tour. Điều tồn tại: các cú đỡ giao bóng bằng cú thuận tay vung đầy đủ theo hướng dẫn của Carboch — chỉ trước các cú giao bóng 95–135&nbsp;km/h với 0.96–1.24&nbsp;s thời gian giao bóng — đã dùng ~0.49&nbsp;s đưa vợt về sau và ~0.16&nbsp;s vung về trước, ~0.65&nbsp;s chỉ riêng cú vung. Đặt điều đó so với ngân sách giao bóng một ~0.6&nbsp;s cũng phải chứa ~0.18–0.27&nbsp;s phản ứng và di chuyển đầu tiên, và một vòng đầy đủ về mặt số học không thể vừa. Một nghiên cứu so sánh động học xác nhận hướng: ở tốc độ giao bóng cao hơn, các cú đỡ giao bóng chất lượng cao hơn đi kèm với thời lượng đưa vợt về sau rút ngắn và xoay thân người nhanh hơn. “Rút ngắn khi tốc độ tăng” được ủng hộ; bất kỳ độ dài đưa vợt về sau cụ thể nào được gán cho một trong năm tay vợt đều không được đo.</p>
+<p><strong>Chặn so với đánh mạnh:</strong> không có bảng tần suất hay kết quả đã qua bình duyệt theo tốc độ giao bóng — không tìm thấy tập dữ liệu nào, và không có phân tách phần trăm nào được đưa ra ở đây vì bất kỳ phân tách nào cũng sẽ là bịa đặt. Bằng chứng gián tiếp hội tụ: Sinner mô tả chặn giao bóng một ở cả hai bên và bước vào trong trên các cú giao bóng hai; tốc độ đỡ giao bóng nhảy từ giao bóng một đến giao bóng hai (Zverev 67 → 77&nbsp;mph; tour 59 → 69&nbsp;mph), ngụ ý vung nhiều hơn khi thời gian cho phép; vị trí tiếp xúc di chuyển vào trong trên các cú giao bóng hai (Djokovic 0.5&nbsp;m trong đường cuối sân). Hãy coi chặn-trước-giao bóng một / đánh mạnh-trước-giao bóng hai như một thực đơn quyết định huấn luyện được gắn nhãn, không phải một tần suất đo được.</p>
+<p><strong>Độ sâu và hướng:</strong> Dữ liệu Match Charting Project (những năm 2020): các cú đỡ giao bóng của nam rơi vào nửa sân sau thắng 50% điểm so với 41.4% đối với các cú đỡ giao bóng rơi vào ô giao bóng, và góc sâu so với giữa nông đáng giá ~20 điểm phần trăm; hiệu ứng độ sâu kéo dài đến cú đánh 8 đối với nam. Về hướng, khoảng cách chéo sân so với giữa nhỏ hơn khoảng cách độ sâu đối với nam, và dọc biên tốt hơn một chút <em>nếu nó rơi vào sân</em>, với rủi ro cao hơn. Các cú đỡ giao bóng một của Big Four đi 62% về phía sân deuce. Cách đọc thực tế: sâu vào giữa trước — đó là mặc định tỷ lệ vào sân cao, không phải mục tiêu giá trị cao nhất — và các góc sân khi bạn cân bằng.</p>
+
+<h2>Chuyển đổi cho tay vợt phong trào</h2>
+<p>Sao chép các ràng buộc, không phải tọa độ. Mô hình đúng phụ thuộc vào tốc độ giao bóng bạn thực sự đối mặt và cơ thể bạn thực sự có.</p>
+
+<div class="grid2">
+  <div class="mini">
+    <h3>Mô hình Djokovic — chuyển hướng gọn</h3>
+    <p><strong>Sao chép:</strong> đưa vợt về sau bằng xoay vai, đạp chân ngoài về trước, mặc định sâu vào giữa trước các cú giao bóng một. <strong>Phù hợp:</strong> hầu hết tay vợt 3.5–5.0 đối mặt với tốc độ; đặc biệt là người dùng cú trái tay hai tay. <strong>Bỏ qua:</strong> kỳ vọng dự đoán cấp độ chuyên nghiệp, hoặc nhắm các góc sân khi bị kéo giãn.</p>
+  </div>
+  <div class="mini">
+    <h3>Mô hình Sinner — sâu và nặng</h3>
+    <p><strong>Sao chép:</strong> vị trí giao bóng một 1–2&nbsp;m về sau (không phải 4&nbsp;m), chặn giao bóng một, đánh mạnh giao bóng hai, bước nhảy nhịp điệu. <strong>Phù hợp:</strong> các tay vợt cuối sân mạnh thắng các đường bóng dài; các tay vợt trẻ cao. <strong>Bỏ qua:</strong> các vị trí giao bóng hai 4&nbsp;m trở lên mà không có tốc độ thu hồi vị trí để trả giá cho chúng.</p>
+  </div>
+  <div class="mini">
+    <h3>Mô hình Alcaraz — thay đổi vị trí</h3>
+    <p><strong>Sao chép:</strong> điều chỉnh độ sâu theo mặt sân và đối thủ; bước vào trong trước các cú giao bóng hai yếu. <strong>Phù hợp:</strong> các tay vợt toàn sân thể thao và tay vợt sân đất nện. <strong>Bỏ qua:</strong> nhập độ sâu sân đất nện 4.84&nbsp;m của anh ấy lên sân cứng, hoặc các cú vung đầy đủ trước các cú giao bóng một từ sâu mà không có tốc độ bộ chân đỉnh cao.</p>
+  </div>
+  <div class="mini">
+    <h3>Mô hình Zverev — chỉ nguyên tắc</h3>
+    <p><strong>Sao chép:</strong> cho các cú giao bóng xoáy nảy không gian để rơi và suy giảm, nếu bạn cao. <strong>Phù hợp:</strong> các tay vợt 6′2″+ với đòn bẩy dài đối mặt với các cú giao bóng hai xoáy nảy. <strong>Bỏ qua:</strong> vị trí 5&nbsp;m ở chiều cao và sải tay trung bình, và các cú vung đầy đủ hơn trước các cú giao bóng một.</p>
+  </div>
+  <div class="mini">
+    <h3>Mô hình Sabalenka — chỉ nguyên tắc</h3>
+    <p><strong>Sao chép:</strong> một cú đấm bằng cú trái tay gọn và bước vào trong trước các cú giao bóng hai — như các nguyên tắc huấn luyện, vì cơ chế của cô ấy chưa được đo. <strong>Phù hợp:</strong> các tay vợt cuối sân sức mạnh với một cú trái tay hai tay ổn định. <strong>Bỏ qua:</strong> tiếp xúc sớm trước các cú giao bóng một vượt quá căn thời điểm của bạn, và “khuỷu tay ghim vào xương sườn” như kỹ thuật theo nghĩa đen.</p>
+  </div>
+  <div class="mini">
+    <h3>Chọn vị trí của bạn</h3>
+    <p>Bắt đầu trên hoặc ngay sau đường cuối sân trước các cú giao bóng một ở tốc độ phong trào, lùi 1&nbsp;m về sau nếu người giao bóng thực sự nhanh, và bước vào trong trên các cú giao bóng hai. Chỉ di chuyển sâu hơn khi độ nảy — không phải con số radar — đang đánh bại bạn: mỗi mét về sau mua được ~30–40&nbsp;ms và tốn của bạn khả năng bao phủ góc.</p>
+  </div>
+</div>
+
+<h3>Bài tập, được gắn nhãn theo bằng chứng</h3>
+<ol>
+  <li><strong>Bài tập quay phim căn thời điểm bước nhảy tách chân</strong> — video điện thoại góc ngang với người giao bóng và bàn chân của bạn trong khung hình; 10 cú đỡ giao bóng; kiểm tra rằng rời mặt đất rơi tại thời điểm tiếp xúc của người giao bóng và bàn chân của bạn đáp xuống sau đó. Được điều chỉnh trực tiếp từ quy trình đo lường Navia/Mecheri.</li>
+  <li><strong>Ràng buộc xoay gọn</strong> — các cú vung vợt không bóng với một bức tường phía sau bạn, sau đó được mớm tốc độ giao bóng một: chỉ xoay vai, mục tiêu các nón sâu vào giữa. Một mô hình huấn luyện, được ủng hộ gián tiếp bởi bằng chứng ngân sách thời gian đưa vợt về sau.</li>
+  <li><strong>Thang vị trí</strong> — cùng một người giao bóng, ba vị trí (trên vạch, lùi 1&nbsp;m về sau, lùi 2&nbsp;m về sau); đếm các cú đỡ giao bóng vào sân và các cú đỡ giao bóng rơi qua vạch giao bóng. Được xây dựng trên logic độ sâu Tracker / Match Charting Project.</li>
+  <li><strong>Thực đơn chặn–đánh mạnh</strong> — người mớm bóng gọi tốc độ; bạn quyết định chặn hay đánh mạnh <em>trước</em> khi tung bóng. Thực hành huấn luyện với lý do ra quyết định; không tồn tại thử nghiệm ngẫu nhiên nào — được gắn nhãn như vậy.</li>
+</ol>
+
+<h3>Đừng làm điều này</h3>
+<ul class="donot">
+  <li><strong>Đừng tập “đáp xuống tại thời điểm tiếp xúc.”</strong> Rời mặt đất khi họ đánh; đáp xuống khi trái bóng tự lộ diện. Đáp xuống tại thời điểm tiếp xúc có nghĩa là rời mặt đất ~130&nbsp;ms <em>trước</em> lúc đánh — ngược lại với mẫu đo được.</li>
+  <li><strong>Đừng thực hiện một vòng đầy đủ trước các cú giao bóng một nhanh.</strong> ~0.65&nbsp;s cú vung không thể vừa với ngân sách ~0.6&nbsp;s. Rút ngắn động tác xoay; chỉ kéo dài nó khi tốc độ giảm hoặc vị trí của bạn sâu hơn.</li>
+  <li><strong>Đừng đứng lùi 5&nbsp;m về sau mà không có sải tay.</strong> Độ sâu của Zverev là một lối chơi đòn bẩy 6′6″ trước các cú giao bóng xoáy nảy. Ở chiều cao trung bình nó nhượng các góc mà bạn không thể thu hồi vị trí.</li>
+  <li><strong>Đừng đoán hướng trước tiếp xúc.</strong> Các bước nhảy tách chân đoán hướng đã đi sai hướng trong 12 trên 36 lần thử của Navia; các bước nhảy trung lập, 2 trên 313.</li>
+  <li><strong>Đừng nhắm các góc sâu trên các cú đỡ giao bóng một bị kéo giãn.</strong> Sâu vào giữa là mặc định tỷ lệ vào sân; các góc sân dành cho khi bạn cân bằng.</li>
+  <li><strong>Đừng chơi thụ động vì “người giao bóng cung cấp 80%.”</strong> Không tồn tại phép đo như vậy. Trái bóng đến ở ~55–65&nbsp;mph và các tay vợt đỉnh cao rời cú đỡ giao bóng <em>nhanh hơn</em> thế. Hãy mượn tốc độ — và vung qua nó.</li>
+</ul>
+
+<h2>Giới hạn đọc khung hình</h2>
+<p>Đoạn phim ở đầu trang này là một bản tổng hợp đã chỉnh sửa qua nhiều điểm số từ một trận đấu. Từ các khung hình như thế này bạn không thể đo thời gian phản ứng, căn thời điểm bước nhảy tách chân so với tiếp xúc giao bóng, vị trí đỡ giao bóng tính bằng mét, hay điểm tiếp xúc — các chỉnh sửa loại bỏ cơ sở thời gian liên tục mà cả bốn đều yêu cầu, và các góc phát sóng làm méo độ sâu. Bảng tiếp xúc là một tham chiếu trực quan cho hình dạng và trình tự mà thôi. Mọi số liệu căn thời điểm, vị trí và tốc độ trên trang này đều đến từ các nghiên cứu và nguồn theo dõi được trích dẫn, vốn đã dùng các máy quay tốc độ cao đã hiệu chuẩn (100–300&nbsp;Hz) hoặc các hệ thống theo dõi tour — không phải từ đoạn phim.</p>
+
+<h2>Không thể xác minh</h2>
+<ul>
+  <li>Bất kỳ cơ sinh học đã qua bình duyệt nào — góc khớp, lực, EMG, độ ổn định đầu, vị trí khuỷu tay — cho các cú đỡ giao bóng của Djokovic, Sinner, Alcaraz, Zverev hay Sabalenka. Không tìm thấy cái nào. (Dữ liệu khung xương Australian Open tồn tại cho <em>giao bóng</em>; chúng không phải cơ sinh học đỡ giao bóng và không được bình duyệt.)</li>
+  <li>Tốc độ đỡ giao bóng, vị trí tiếp xúc và phân bố độ sâu của Sabalenka từ WTA hoặc theo dõi sơ cấp khác. Không tìm thấy cái nào; chỉ các cơ sở dữ liệu kết quả thứ cấp.</li>
+  <li>Tốc độ đỡ giao bóng trung bình mùa cho Djokovic, Sinner và Alcaraz từ các nguồn sơ cấp — chỉ tồn tại các số liệu một trận hoặc giải đấu (ví dụ, Djokovic 112.9&nbsp;km/h trong chung kết AO 2021; trung bình giao bóng hai 81&nbsp;mph của Sinner trong một chung kết Madrid).</li>
+  <li>Tần suất chặn so với đánh mạnh hoặc tỷ lệ thắng theo tốc độ giao bóng. Không tìm thấy tập dữ liệu nào.</li>
+  <li><em>Khoảng cách</em> đưa vợt về sau trên các cú đỡ giao bóng so với các cú đánh cuối sân — chỉ thời lượng, và chỉ dưới các điều kiện vung đầy đủ theo hướng dẫn, giao bóng chậm.</li>
+  <li>Xếp hạng “#1 sai lầm phong trào”, “80% sức mạnh từ tốc độ của người giao bóng,” “đầu hoàn toàn ngang bằng,” “khuỷu tay sát xương sườn,” và căn thời điểm tiếp xúc “đỉnh độ nảy” cho Sabalenka. Không có nguồn; được coi là bịa đặt và bị loại bỏ.</li>
+  <li>Một thời gian giao bóng đến tiếp xúc 130&nbsp;mph đo được chính xác. Khoảng ~0.55–0.65&nbsp;s được tam giác hóa từ các mốc 109&nbsp;mph và 124&nbsp;mph.</li>
+  <li>Khoảng cách tiếp xúc <em>giao bóng một</em> của Zverev từ TennisViz — chỉ đồ họa giao bóng hai ~5&nbsp;m được xác minh.</li>
+  <li>Xếp hạng đỡ giao bóng năm 2024 của Zverev — không có trong bảng dẫn đầu top-5 được xác định; không được ước lượng ở đây.</li>
+</ul>
+
+<h2>Nguồn</h2>
+<ol class="sources">
+  <li>Navia et al. 2022, <em>Journal of Sports Sciences</em> — căn thời điểm bước nhảy tách chân và tiếp xúc đỡ giao bóng (692&nbsp;ms) ở 12 chuyên gia nam. <a href="https://pure.port.ac.uk/ws/portalfiles/portal/42805036/Navia_et_al._2021.pdf">pure.port.ac.uk (PDF)</a></li>
+  <li>Mecheri et al. 2019, <em>Journal of Sports Sciences</em> — rời mặt đất +9&nbsp;ms, đáp xuống +152&nbsp;ms; &lt;600&nbsp;ms trước 200&nbsp;km/h (Abernethy &amp; Wollstein 1989). <a href="https://pure.port.ac.uk/ws/portalfiles/portal/13666713/Mecheri_et_al._Accepted.pdf">pure.port.ac.uk (PDF)</a></li>
+  <li>Triolet et al. 2013 — dự đoán công khai trong 6.14–13.42% tình huống chuyên nghiệp. <a href="https://pubmed.ncbi.nlm.nih.gov/23362917/">PubMed 23362917</a></li>
+  <li>Avilés et al. 2019 — tổng quan hệ thống: không có động tác di chuyển ngang nào trước tiếp xúc trong các cú đỡ giao bóng một. <a href="http://zenodo.org/records/14650906/files/Avile%CC%81s,%20Navia,%20Ruiz%20&amp;%20Marti%CC%81nez%20de%20Quel%20(2019).pdf?download=1">Zenodo (PDF)</a></li>
+  <li>Carboch et al. 2014, PMC — thời gian giao bóng của Kleinöder (sân đất nện 913/1158&nbsp;ms; sân thảm 720/868&nbsp;ms); thời gian đỡ giao bóng vung đầy đủ. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3990883/">PMC3990883</a></li>
+  <li>ATP — Alcaraz Return Tracker, tháng mười hai năm 2023 (sâu 61.8%, ngắn 58.8%, 26.1% sâu). <a href="https://www.atptour.com/en/news/alcaraz-infosys-btn-december-2023">atptour.com</a></li>
+  <li>ATP — Alcaraz Infosys Beyond The Numbers, tháng tám năm 2023 (tiếp xúc 1.49 / 1.71 / 4.84&nbsp;m; 36.87% / 54.33%). <a href="https://www.atptour.com/en/news/alcaraz-infosys-beyond-the-numbers-august-2023">atptour.com</a></li>
+  <li>ATP — Zverev 2024 Insights, TDI/TennisViz (66% vào sân / 67&nbsp;mph giao bóng một; 85% / 77&nbsp;mph giao bóng hai). <a href="https://www.atptour.com/en/news/zverev-2024-insights/">atptour.com</a></li>
+  <li>ATP — Sinner gặp Tiafoe, chung kết Cincinnati 2024, Brain Game. <a href="https://www.Atptour.Com/en/news/sinner-tiafoe-cincinnati-2024-final-brain-game">atptour.com</a></li>
+  <li>Australian Open / Infosys — phân tích đỡ giao bóng của Djokovic, chung kết AO 2021 (0.5&nbsp;m trong; 112.9&nbsp;km/h). <a href="https://ausopen.com/articles/news/infosys-analysis-djokovic-ramps-returns-ao-2021-final">ausopen.com</a></li>
+  <li>Big Four Serve &amp; Return Tracker 2011–17 (dữ liệu ATP, được xuất bản lại) — độ sâu của Djokovic 22/52/26%, thắng 46/51/58%. <a href="https://www.tenniscourtsmap.com/the-best-returner-among-the-big-four/">tenniscourtsmap.com</a></li>
+  <li>Hugh Clarke — xem trước Shelton gặp Zverev, đồ họa TennisViz (tiếp xúc giao bóng hai ~5&nbsp;m của Zverev). <a href="https://hughclarke.substack.com/p/shelton-vs-zverev-us-open-final-preview">hughclarke.substack.com</a></li>
+  <li>Hugh Clarke — Alcaraz gặp Sinner, tóm tắt Monte Carlo (đường vung của Sinner dài hơn của Alcaraz). <a href="https://hughclarke.substack.com/p/alcaraz-vs-sinner-monte-carlo-recap">hughclarke.substack.com</a></li>
+  <li>Match Charting Project / Heavy Topspin — phân tích độ sâu đỡ giao bóng (nửa sân sau 50% so với trong ô 41.4%). <a href="https://www.tennisabstract.com/blog/category/match-charting/">tennisabstract.com</a></li>
+  <li>Nghiên cứu động học đỡ giao bóng bằng cú thuận tay — thời lượng đưa vợt về sau rút ngắn khi tốc độ giao bóng tăng. <a href="https://pubmed.ncbi.nlm.nih.gov/39496757/">PubMed 39496757</a></li>
+  <li>Gillet et al. 2010 — nghiên cứu trường hợp đỡ giao bóng của một tay vợt chuyên nghiệp. <a href="http://www.ncbi.nlm.nih.gov/pubmed/20555282">PubMed 20555282</a></li>
+  <li>Mouratoglou về cú đỡ giao bóng của Djokovic (mô tả huấn luyện). <a href="https://www.thetennisgazette.com/news/patrick-mouratoglou-names-the-four-reasons-why-novak-djokovic-is-the-greatest-returner-of-all-time/">thetennisgazette.com</a></li>
+  <li>Thay đổi tư thế đỡ giao bóng tại Roland Garros 2025 của Sinner (trích dẫn tay vợt). <a href="https://WWW.TENNIS.COM/news/articles/jannik-sinner-new-return-position-more-rhythm-roland-garros-nishikori">tennis.com</a></li>
+  <li>Bảng dẫn đầu đỡ giao bóng ATP 2024 (qua Tennis Gazette) — xếp hạng và điểm đỡ giao bóng thắng cho Djokovic, Sinner, Alcaraz. <a href="https://www.thetennisgazette.com/news/one-player-on-the-atp-tour-has-returned-better-than-carlos-alcaraz-jannik-sinner-and-novak-djokovic-in-2024/">thetennisgazette.com</a></li>
+</ol>
+
+<footer>
+  <p>Hướng dẫn 06 — Cơ chế đỡ giao bóng đỉnh cao, ấn bản nghiên cứu sâu. Thay thế hướng dẫn đỡ giao bóng trước đó. Nghiên cứu đồng hành: <a href="../research/alcaraz-pattern-play-research-vi.html">Lối chơi theo mẫu của Alcaraz</a> · <a href="../research/split-step-neurology-vi.html">Thần kinh học bước nhảy tách chân</a> · <a href="../research/feedforward-feedback-control-vi.html">Điều khiển đón trước &amp; phản hồi</a></p>
+  <p>Mọi số liệu được xác minh so với các nguồn được trích dẫn vào ngày 28 tháng mười một năm 2026. Các mô tả huấn luyện được gắn nhãn như vậy; các khẳng định chưa đo được từ hướng dẫn trước đó đã bị loại bỏ, không được lặp lại.</p>
+</footer>
+
+</main>
+<nav class="post-nav"><a href="05_one_handed_bh-vi.html">← #05 5 bài học chuyên sâu về cú trái tay một tay</a><a href="../index-vi.html#stroke-guides">Tất cả hướng dẫn cú đánh</a><a href="07_volley_net_play-vi.html">#07 Ngừng vung vợt khi volley: Cơ chế lên lưới chuyên nghiệp →</a></nav>
+<footer class="tu-footer">
+<p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
+<p class="meta">Tennis Unified Library · Tennis Future Lab · Mục lục nghiên cứu</p>
+</footer>
+</body>
+</html>
