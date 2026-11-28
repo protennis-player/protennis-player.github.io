@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="canonical" href="https://protennis-player.github.io/research/wave-generation-control-vi.html">
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/wave-generation-control.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/wave-generation-control-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/wave-generation-control.html">
+<style>
+.breadcrumb,.breadcrumb a,.tu-footer,.tu-footer p,.tu-footer a{color:#54656f}
+h1{color:#14201a}
+@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a,.tu-footer,.tu-footer p,.tu-footer a{color:#a7b7c2}h1{color:#edf4f7}}
+</style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Tạo sóng &amp; Kiểm soát thần kinh — Nghiên cứu chuyên sâu</title>
+<style>
+  :root{
+    --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece4; --ink:#1c1a15; --ink2:#4c473c;
+    --line:#d9d3c4; --accent:#1d5c3f; --accent-ink:#ffffff; --accent-soft:#e2efe7;
+    --warn:#8a4b12; --warn-bg:#fbeedd; --bad:#93331f; --bad-bg:#f9e6e1;
+    --good:#1d5c3f; --good-bg:#e2efe7; --mid:#6b5410; --mid-bg:#f5ecc9;
+    --code:#efece4;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#141511; --surface:#1e1f1a; --surface2:#26271f; --ink:#ece9df; --ink2:#b8b3a4;
+      --line:#3a3b31; --accent:#7cc79b; --accent-ink:#10231a; --accent-soft:#22392c;
+      --warn:#e0a35c; --warn-bg:#3a2a14; --bad:#e08a76; --bad-bg:#3a2019;
+      --good:#7cc79b; --good-bg:#22392c; --mid:#d9bc6a; --mid-bg:#38300f;
+      --code:#26271f;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 72px}
+  h1,h2,h3{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;line-height:1.2;color:var(--ink)}
+  h1{font-size:clamp(30px,6vw,44px);margin:0 0 14px;font-weight:700;letter-spacing:-.01em}
+  h2{font-size:clamp(23px,4.5vw,29px);margin:52px 0 8px;padding-top:28px;border-top:2px solid var(--line)}
+  h3{font-size:19px;margin:26px 0 6px}
+  p{margin:10px 0}
+  a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+  .lede{font-size:19px;color:var(--ink2);margin:0 0 18px}
+  .kicker{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:34px 0 10px}
+  .meta{font-size:14px;color:var(--ink2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin:18px 0 6px}
+  .verdict{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.04em;padding:3px 10px;border-radius:999px;vertical-align:middle}
+  .v-refute{background:var(--bad-bg);color:var(--bad)}
+  .v-part{background:var(--mid-bg);color:var(--mid)}
+  .v-ok{background:var(--good-bg);color:var(--good)}
+  .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.05em;padding:2px 8px;border-radius:4px;background:var(--accent-soft);color:var(--accent);text-transform:uppercase}
+  .tag.inf{background:var(--mid-bg);color:var(--mid)}
+  .tag.gen{background:var(--surface2);color:var(--ink2)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:16px 0}
+  .card h3{margin-top:0}
+  blockquote{margin:14px 0;padding:12px 16px;background:var(--surface2);border-radius:8px;font-style:italic;color:var(--ink)}
+  blockquote p{margin:0}
+  .videos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+  @media (max-width:640px){.videos{grid-template-columns:1fr}}
+  figure{margin:0}
+  video{width:100%;border-radius:10px;background:#000;display:block;aspect-ratio:9/16;max-height:560px;object-fit:contain}
+  figcaption{font-size:13.5px;color:var(--ink2);margin-top:8px;line-height:1.5}
+  .sheet{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+  .limits{background:var(--warn-bg);border-radius:10px;padding:16px 20px;margin:16px 0;font-size:15.5px}
+  .limits strong{color:var(--warn)}
+  ul.tight li{margin:6px 0}
+  .takeaways{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:18px 22px;margin:16px 0}
+  .takeaways li{margin:9px 0}
+  .claim{border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0;background:var(--surface)}
+  .claim .q{font-style:italic;color:var(--ink2);margin:8px 0}
+  .dtable{width:100%;border-collapse:collapse;margin:14px 0;font-size:15.5px;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .dtable th,.dtable td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  .dtable th{background:var(--surface2);font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2)}
+  .dtable tr:last-child td{border-bottom:none}
+  .dtable td.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+  @media (max-width:640px){
+    .dtable,.dtable tbody,.dtable tr,.dtable td{display:block;width:100%}
+    .dtable thead{display:none}
+    .dtable tr{border-bottom:2px solid var(--line);padding:8px 0}
+    .dtable td{border-bottom:none;padding:4px 14px}
+    .dtable td.num{white-space:normal}
+    .dtable td:first-child{font-weight:700}
+  }
+  .bars{margin:16px 0}
+  .bar-row{display:grid;grid-template-columns:110px 1fr 92px;gap:10px;align-items:center;margin:8px 0;font-size:14.5px}
+  .bar-track{background:var(--surface2);border-radius:6px;height:22px;overflow:hidden}
+  .bar-fill{background:var(--accent);height:100%;border-radius:6px}
+  .bar-val{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+  @media (max-width:520px){.bar-row{grid-template-columns:84px 1fr 78px;font-size:13px}}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+  .tabs button{min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+  .tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-top:12px}
+  .panel h3{margin-top:0}
+  .donot li{margin:8px 0}
+  .sources{font-size:14.5px}
+  .sources li{margin:9px 0;word-break:break-word}
+  .small{font-size:14px;color:var(--ink2)}
+  .fence{border:2px dashed var(--warn);border-radius:10px;padding:18px 20px;margin:16px 0;background:var(--surface)}
+  .fence h3{margin-top:0;color:var(--warn)}
+  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--ink2)}
+  button,[role="button"]{min-height:44px}
+</style>
+</head>
+<body>
+<header class="site-top">
+<a class="site-brand" href="https://tenniskb.github.io/"><img src="../assets/tfl_logo.png" alt="Logo Tennis Unified Library"><span>Tennis Unified</span></a>
+<nav class="site-nav" aria-label="Điều hướng chính">
+<a href="../index-vi.html">Nghiên cứu quần vợt</a>
+<a href="index-vi.html" class="active">Mục lục nghiên cứu</a>
+<a href="../index-vi.html#stroke-guides">Hướng dẫn cú đánh</a>
+<a href="taichi-volley-vi.html">Volley Thái Cực</a>
+<span class="lang-toggle"><a href="wave-generation-control.html">EN</a> | <a href="wave-generation-control-vi.html" aria-current="page">VI</a></span>
+</nav>
+<div class="site-right">Tennis Unified Library</div>
+</header>
+<nav class="breadcrumb"><a href="../index-vi.html">Nghiên cứu quần vợt</a> / <a href="index-vi.html">Mục lục nghiên cứu</a> / Tạo sóng &amp; Kiểm soát thần kinh</nav>
+<div class="wrap">
+
+<p class="kicker">Nghiên cứu chuyên sâu · Cơ sinh học quần vợt</p>
+<h1>Tạo sóng &amp; Kiểm soát thần kinh</h1>
+<p class="lede">Chu trình nạp–thả thực chất là gì trong cơ sinh học quần vợt đã được đo lường — tiền kéo giãn đàn hồi, trình tự từ gần đến xa, và thời điểm siết cách cầm vợt — và nó không phải là gì: một hệ thống sóng Âm/Dương, một nguồn lực Đan Điền/Mệnh Môn, hay một khoảng dừng “Sóng Đứng” sẵn sàng. Mọi con số trên trang này đều đến từ các nguồn liệt kê ở cuối — các nghiên cứu và bài tổng quan được bình duyệt ngang hàng, cộng với luận văn thạc sĩ của Faneker ở những nơi được ghi nhãn như vậy — kèm nhãn quần thể nghiên cứu của nó.</p>
+<div class="meta">Thay thế trang tổng hợp trước đây về chủ đề này. Nghiên cứu được đọc trực tiếp ngày 28 tháng mười một 2026. Đối tượng: tay vợt câu lạc bộ (3.0–5.0 NTRP), tay vợt trẻ, và huấn luyện viên. Các trang liên quan: <a href="https://protennis-player.github.io/research/alcaraz-forehand-research-vi.html">Nghiên cứu cú thuận tay của Alcaraz</a> · <a href="https://protennis-player.github.io/research/modern-2026-kinetic-chain-vi.html">Chuỗi động lực hiện đại</a> (cùng nguồn reel).</div>
+
+<h2 style="border-top:none;padding-top:0;margin-top:36px">Xem trước: cuộn–nạp–thả, trong một cú thuận tay</h2>
+<p>Điểm neo trực quan rõ ràng nhất cho việc nạp và thả là cùng một reel Tennis TV được dùng trên trang cú thuận tay của Alcaraz: cú thuận tay của Carlos Alcaraz tại Nitto ATP Finals — xoay thân thống nhất, tách vai–hông, vung liên tục không dừng ở đỉnh, và kết thúc chắc chắn. Hãy xem ở tốc độ đầy đủ, rồi ở nửa tốc độ, và chỉ tìm ba điều: động tác xoay, việc không có khoảng dừng, và thời điểm của cánh tay so với thân người.</p>
+<div class="videos">
+  <figure>
+    <video controls playsinline preload="metadata" src="../media/wave-generation-control-research/forehand_reel.mp4"></video>
+    <figcaption><strong>Tốc độ đầy đủ (11.4 s).</strong> Reel Tennis TV qua Facebook, cú thuận tay của Alcaraz, Nitto ATP Finals. <a href="https://www.facebook.com/reel/1143704481917163">Reel gốc</a>.</figcaption>
+  </figure>
+  <figure>
+    <video controls playsinline preload="metadata" src="../media/wave-generation-control-research/forehand_slowmotion_0.5x.mp4"></video>
+    <figcaption><strong>Chuyển động chậm 0.5×.</strong> Hãy lưu ý chuyển tiếp liên tục từ vung ra sau sang vung về trước — không có tư thế “sẵn sàng” được giữ, phù hợp với bằng chứng về hình phạt của việc dừng bên dưới.</figcaption>
+  </figure>
+</div>
+<figure>
+  <img class="sheet" src="../media/wave-generation-control-research/contact_sheet.jpg" alt="Bảng khung hình từ reel cú thuận tay của Alcaraz, cho thấy các tư thế chuẩn bị, cuộn, tiếp xúc, và kết thúc động tác" />
+  <figcaption class="small" style="margin-top:8px">Bảng khung hình từ cùng một reel: chuẩn bị → cuộn → tiếp xúc → kết thúc động tác.</figcaption>
+</figure>
+<div class="limits">
+  <strong>Giới hạn khi đọc khung hình — hãy đọc trước các khẳng định.</strong> Đây là một đoạn nổi bật đã được biên tập ở tốc độ khung hình phát sóng. Việc tích trữ năng lượng đàn hồi, kích hoạt cơ bắp (EMG), và thời điểm thần kinh <em>không thể</em> được đo từ các khung hình này. Reel chỉ là điểm neo trực quan; mọi khẳng định về cơ chế trên trang này đều đến từ nghiên cứu phòng thí nghiệm được trích dẫn bên dưới, không phải từ video.
+</div>
+
+<h2>Các điểm rút ra chính</h2>
+<ol class="takeaways">
+  <li><strong>Chu trình nạp–thả là có thật; sự phân chia sóng Âm/Dương không phải là một thực thể đã được đo lường.</strong> Cơ sinh học quần vợt mô tả tiền kéo giãn lệch tâm, tiền căng, và thời gian liên kết ngắn trước khi tăng tốc đồng tâm (Elliott 2006). Không nguồn quần vợt được bình duyệt ngang hàng nào được tìm thấy chia các cú đánh thành Sóng Âm và Sóng Dương, đo một “Sóng Đứng”, hay dùng Đan Điền/Mệnh Môn làm biến số.</li>
+  <li><strong>Năng lượng đàn hồi trong quần vợt được suy luận từ động học, không bao giờ được định lượng trực tiếp.</strong> Các bài tổng quan nêu rằng các góc tách và tư thế hạ vợt “đặt cơ bắp vào trạng thái kéo giãn”. Không nghiên cứu nào được tìm thấy báo cáo số joule được tích trữ, vận tốc bật lại của gân, hay tỷ lệ phần trăm của tốc độ vợt đến từ bật lại đàn hồi cho giao bóng hoặc cú thuận tay.</li>
+  <li><strong>Trình tự từ gần đến xa là một xu hướng, không phải một sóng cố định.</strong> Chân và thân người đóng góp khoảng một nửa lực/năng lượng trong giao bóng, và vận tốc góc đỉnh thường tăng dần về phía bàn tay — nhưng các chuyển động xoay theo trục dài phá vỡ thứ tự đó, và một bộ dữ liệu đỉnh cao cho thấy thân người đạt đỉnh <em>trước</em> khung chậu khoảng ~36 ms (Faneker 2020).</li>
+  <li><strong>Không có “khoảng dừng sẵn sàng” nào được đo lường — sự trì hoãn bị phạt.</strong> Khoảng 55% năng lượng tích trữ bị mất sau khoảng dừng ~1 s trong một mô hình đẩy tạ nằm, và xoay trong của cánh tay trên chậm hơn ~20% sau khoảng dừng 1.5 s (Elliott 2006). Các cú đánh đỉnh cao là liên tục.</li>
+  <li><strong>“Chi trên thả lỏng” chỉ được đo lường một phần.</strong> Lực siết vợt thấp trong phần lớn quá trình vung và tăng lên trong 50 ms trước khi chạm bóng; xoáy cuộn khéo léo có thể được tạo ra mà không cần thêm EMG vai (Rogowski 2011). Nhưng các cơ cẳng tay đạt mức kích hoạt rất cao gần thời điểm chạm bóng, và không tồn tại mục tiêu đồng co “cánh tay thả lỏng” nào đã được xác thực. “Sức mạnh không cần căng cơ” là sai về mặt sinh lý: lực đòi hỏi kích hoạt cơ bắp.</li>
+  <li><strong>Bằng chứng về Thái Cực là về thăng bằng ở người lớn tuổi, không phải sức mạnh quần vợt.</strong> Một phân tích tổng hợp 24 RCT (tuổi ≥60) cho thấy RR nguy cơ té ngã 0.76. Cơ sinh học đẩy tay cho thấy chuyển dịch trọng lượng và EMG thân trên thấp với EMG chân <em>cao</em> — phân phối lại nỗ lực, không phải sự vắng mặt của nỗ lực. Không tìm thấy RCT nào về chuyển giao sang quần vợt.</li>
+  <li><strong>Đối với tay vợt câu lạc bộ:</strong> các tín hiệu cuộn, áp lực mặt đất, và thời điểm liên tục là có thể bảo vệ được. Ngôn ngữ Âm/Dương chỉ có thể bảo vệ được khi được ghi nhãn rõ ràng là “ẩn dụ, không phải đo lường”.</li>
+</ol>
+
+<h2>Kiểm chứng: năm khẳng định mà trang này thay thế</h2>
+<p>Phiên bản trước của trang này trình bày một sự tổng hợp giữa cơ học võ thuật nội gia và cơ sinh học như thể hai thứ là một hệ thống đã được đo lường duy nhất. Mỗi khẳng định đã được kiểm tra đối chiếu với tài liệu. Các phán quyết:</p>
+
+<div class="claim">
+  <span class="verdict v-refute">Bị bác bỏ dưới dạng đo lường — chỉ là ẩn dụ</span>
+  <p class="q">“Tạo Sóng bắc cầu giữa cơ học võ thuật nội gia với cơ sinh học hiện đại, chia mọi cú đánh thành một Sóng Âm (hấp thụ và nén năng lượng) và một Sóng Dương (khuếch đại đàn hồi và thả).”</p>
+  <p>Không nguồn cơ sinh học quần vợt được bình duyệt ngang hàng nào được tìm thấy sử dụng Sóng Âm / Sóng Dương, các giai đoạn hấp thụ/nén năng lượng, hay “khuếch đại đàn hồi” làm các giai đoạn cú đánh đã được định nghĩa. Từ vựng đã được đo lường là lệch tâm/đồng tâm, tiền kéo giãn/tiền căng, kéo ra sau/tăng tốc, và trình tự từ gần đến xa (Elliott 2006; Reid 2013; Ellenbecker &amp; Aoki 2020). “Bắc cầu” hàm ý một sự ánh xạ đã được xác thực mà không tồn tại trong tài liệu đã tra cứu.</p>
+</div>
+
+<div class="claim">
+  <span class="verdict v-part">Đúng một phần — đã hiệu chỉnh</span>
+  <p class="q">“Nạp xuống mặt đất và cuộn thân người tích trữ năng lượng đàn hồi tiềm tàng trong khi giữ chi trên thả lỏng.”</p>
+  <p>Nạp, cuộn, và kéo giãn được ủng hộ: lực đẩy chân, độ gập gối, và tách vai–hông đặt cơ bắp vào trạng thái kéo giãn (Elliott 2006; Reid 2013). Nhưng “tích trữ năng lượng đàn hồi tiềm tàng” là <em>suy luận, không được định lượng</em> trong quần vợt — không nghiên cứu nào được tìm thấy đo lượng tích trữ. Và “giữ chi trên thả lỏng” nói quá bằng chứng EMG: lực siết vợt tăng 50 ms trước khi chạm bóng và EMG cẳng tay cao gần thời điểm chạm bóng, nên “thả lỏng” chỉ có thể có nghĩa là <em>kích hoạt tương đối thấp hơn ở giai đoạn đầu, siết chắc ở giai đoạn cuối</em> — không phải thả lỏng trong suốt quá trình.</p>
+</div>
+
+<div class="claim">
+  <span class="verdict v-refute">Mệnh đề đầu bị đơn giản hóa quá mức · “Sóng Đứng” bị bác bỏ</span>
+  <p class="q">“Sự mở rộng tuần tự từ nhóm cơ lõi giải phóng năng lượng ra phía xa, trong khi Sóng Đứng đánh dấu chuyển tiếp sẵn sàng giữa nạp và thả.”</p>
+  <p>Trình tự từ gần đến xa là một xu hướng có thật (xem dữ liệu đã đo bên dưới), nhưng nó không phải là một sóng mở rộng từ nhóm cơ lõi đơn giản và nó không có thứ tự nghiêm ngặt. Không có giai đoạn “Sóng Đứng” nào tồn tại trong cơ sinh học quần vợt: chuyển tiếp đã được đo là một khoảng liên kết ngắn, và sự trì hoãn bị phạt — một khoảng dừng được huấn luyện ở tư thế cúp hay ở đỉnh của cú vung ra sau mâu thuẫn với bằng chứng về thời điểm.</p>
+</div>
+
+<div class="claim">
+  <span class="verdict v-refute">Bị bác bỏ</span>
+  <p class="q">“Đồng bộ hóa Hạ Đan Điền (trung tâm vận động), Mệnh Môn (cổng đàn hồi thắt lưng), và Trọng Tâm tạo ra sức mạnh nội tại mà không cần căng cơ.”</p>
+  <p>Đan Điền và Mệnh Môn không xuất hiện dưới dạng biến số trong tài liệu cơ sinh học quần vợt đã tra cứu. Khối tâm/trọng tâm <em>được</em> đo (các nghiên cứu COM/COP), nhưng không nghiên cứu nào đồng bộ hóa nó với Đan Điền/Mệnh Môn. “Không cần căng cơ” mâu thuẫn với sinh lý học cơ bản và dữ liệu EMG — bao gồm hoạt động cẳng tay được trích dẫn ở mức ~100% co cơ tự nguyện tối đa trong cú thuận tay. Phòng thủ đẩy tay Thái Cực cho thấy EMG <em>thân trên</em> thấp nhưng EMG chân rất cao (Chen 2010): phân phối lại, không phải vắng mặt căng cơ.</p>
+</div>
+
+<div class="claim">
+  <span class="verdict v-refute">Bị bác bỏ dưới dạng chỉ dẫn — được thay thế bên dưới</span>
+  <p class="q">Điểm rút ra: “Hãy coi việc nạp là một sự nén Âm hướng vào trong thay vì một cú vung ra sau cứng nhắc — sức mạnh xuất hiện tự nhiên khi nhóm cơ lõi mở rộng thành sự thả Dương.”</p>
+  <p>“Nén Âm hướng vào trong” và “nhóm cơ lõi mở rộng” không có định nghĩa thao tác nào mà một tay vợt có thể kiểm chứng trên video. “Sức mạnh xuất hiện tự nhiên” che giấu các yêu cầu đã được đo: lực đẩy chân, vận tốc xoay thân người, vận tốc xoay trong của vai, và thời gian liên kết ngắn. Một cú vung ra sau không cứng nhắc, liên tục <em>là</em> lời khuyên tốt — nhưng vì lý do thời điểm và tiền kéo giãn, không phải vì lý do Âm/Dương. Các tín hiệu thay thế được ghi nhãn bằng chứng nằm trong phần dành cho tay vợt câu lạc bộ.</p>
+</div>
+
+<p class="small">Các phát hiện liên quan được đưa vào kiểm chứng này đều đã được kiểm chứng lại: tiền kéo giãn của chu trình co giãn rút ngắn trong cú thuận tay được suy luận từ động học, không bao giờ được định lượng trực tiếp — <strong>đã xác nhận</strong>; cách cầm vợt siết chắc ~50 ms trước khi chạm bóng — <strong>đã xác nhận</strong> (Reid 2013, trích dẫn Knudson &amp; White 1989); xoáy cuộn khéo léo sử dụng lệch về phía xương quay mà không cần thêm EMG vai — <strong>đã xác nhận</strong> (Rogowski 2011); Đan Điền/Mệnh Môn vắng mặt trong tài liệu cơ sinh học quần vợt — <strong>đã xác nhận trong phạm vi các tìm kiếm đã thực hiện</strong>; không có mục tiêu đồng co “cánh tay thả lỏng” được định lượng — <strong>đã xác nhận</strong>; bằng chứng Thái Cực giới hạn ở các cải thiện chung về thăng bằng/cảm thụ bản thể ở người lớn tuổi, không có RCT chuyển giao sang quần vợt — <strong>đã xác nhận</strong>.</p>
+
+<h2>Những gì thực sự được đo: nạp và trình tự</h2>
+<p>Bỏ đi ẩn dụ và ba điều có thể đo được còn lại: <strong>các tư thế hàm ý kéo giãn</strong>, <strong>thứ tự và tốc độ của các đỉnh phân đoạn</strong>, và <strong>một chuyển tiếp ngắn, không khoan nhượng</strong> giữa hai điều đó.</p>
+
+<div class="tabs" role="tablist" aria-label="Các giai đoạn cú đánh">
+  <button role="tab" id="tab-load" aria-selected="true" aria-controls="panel-load">1 · Nạp</button>
+  <button role="tab" id="tab-trans" aria-selected="false" aria-controls="panel-trans">2 · Chuyển tiếp</button>
+  <button role="tab" id="tab-rel" aria-selected="false" aria-controls="panel-rel">3 · Thả</button>
+</div>
+<div class="panel" role="tabpanel" id="panel-load" aria-labelledby="tab-load">
+  <h3>Nạp — các tư thế tiền kéo giãn, được đo bằng độ</h3>
+  <p><span class="tag">Đã đo lường</span> Điểm cuối của cú vung ra sau trong cú thuận tay: hông xoay ~90° và vai ~110° so với đường biên cuối sân, cho độ tách vai–khung chậu là <strong>20–30°</strong> (Reid 2013, trích dẫn Takahashi 1996). Độ tách của cú trái tay: ~30° một tay, ~20° hai tay (Elliott 2006). Các khoảng trong tài liệu về tư thế cúp của giao bóng: độ tách vai–khung chậu 17±11° đến 34±7°, xoay ngược thân trên 50.9±16.1°, độ gập gối đỉnh 47±21° đến 81±8° (bài tổng quan MDPI 2024; nghiên cứu gốc n=4 tay vợt trẻ/thanh niên xếp hạng loạt một của Pháp, 17.8±2.2 tuổi).</p>
+  <p><span class="tag inf">Suy luận</span> Các tư thế này “đặt cơ bắp vào trạng thái kéo giãn” và xoay thân người “hỗ trợ tiền kéo giãn” các cơ xoay trong của vai — cách diễn đạt của chính các bài tổng quan. Sự kéo giãn được đo dưới dạng góc khớp; năng lượng đàn hồi mà nó được cho là tích trữ thì không (xem bên dưới).</p>
+</div>
+<div class="panel" role="tabpanel" id="panel-trans" aria-labelledby="tab-trans" hidden>
+  <h3>Chuyển tiếp — ngắn, và tốn kém nếu kéo dài</h3>
+  <p><span class="tag">Đã đo lường</span> Trong chu trình co giãn rút ngắn, khoảng giữa kéo giãn và rút ngắn (giai đoạn chuyển tiếp/liên kết) phải ngắn. Elliott 2006, trích dẫn một mô hình đẩy tạ nằm: <strong>~55% năng lượng tích trữ bị mất sau khoảng dừng ~1 s</strong>; xoay trong của cánh tay trên <strong>chậm hơn ~20%</strong> với khoảng dừng 1.5 s so với không dừng. Kết luận huấn luyện rút ra cho quần vợt: chỉ cho phép một khoảng dừng ngắn giữa vung ra sau và vung về trước, hoặc ở độ gập gối tối đa.</p>
+  <p><span class="tag gen">Chung, không phải quần vợt</span> Tài liệu nhảy cóc nói chung phân loại các chu trình co giãn rút ngắn nhanh là dưới 250 ms tiếp xúc mặt đất và các chu trình chậm là trên 250 ms. Các ngưỡng đó đến từ nhảy, không phải từ các cú đánh — đừng trích dẫn chúng như các con số quần vợt.</p>
+  <p>Không có động tác giữ “Sóng Đứng” nào trong mô hình giai đoạn giao bóng của Kovacs (chuẩn bị: bắt đầu / thả bóng / nạp / kéo ra sau; rồi tăng tốc; rồi kết thúc động tác) hay ở bất kỳ đâu khác trong các nguồn. Chuyển tiếp là điều bạn đi qua, không phải nơi bạn tạo dáng.</p>
+</div>
+<div class="panel" role="tabpanel" id="panel-rel" aria-labelledby="tab-rel" hidden>
+  <h3>Thả — các đỉnh thường tăng dần về phía bàn tay</h3>
+  <p><span class="tag">Đã đo lường</span> Giao bóng đỉnh cao, nghiên cứu IMU (Faneker 2020, luận văn thạc sĩ — không được bình duyệt ngang hàng trên tạp chí; n=8 tay vợt chuyên nghiệp, 347 quả giao bóng): vận tốc góc đỉnh trung bình khung chậu <strong>632.3±92.4 °/s</strong>, thân người <strong>919.4±169.2 °/s</strong>, cánh tay trên <strong>3013.0±834.0 °/s</strong>; vận tốc bóng giao bóng một trung bình 174.3±15.8 km/h. Các giá trị trong tài liệu giao bóng: xoay trong của vai ~1907–2368 °/s theo loại giao bóng; duỗi khuỷu tay ~1510–1564 °/s (qua MDPI 2024).</p>
+  <p><span class="tag inf">Suy luận</span> Thứ tự đỉnh đơn thuần không chứng minh năng lượng chảy từ phân đoạn này sang phân đoạn khác — các bài tổng quan hiện đại cảnh báo rằng trình tự được chứng minh qua tốc độ, vận tốc, và mô-men, không phải qua đo lường truyền năng lượng trực tiếp.</p>
+</div>
+
+<h3>Chân và thân người đóng góp bao nhiêu?</h3>
+<p>Hạch toán dựa trên mô hình từ các bài tổng quan về chuỗi động lực — hãy coi đây là các ước tính kèm định nghĩa, không phải các phép đo trực tiếp từ một nhóm duy nhất:</p>
+<table class="dtable">
+  <thead><tr><th>Chỉ số</th><th>Giá trị</th><th>Nguồn &amp; định nghĩa</th></tr></thead>
+  <tbody>
+    <tr><td>Tỷ lệ năng lượng động học của chân + thân người, giao bóng</td><td class="num">~51%</td><td>Hạch toán của Kibler qua các bài tổng quan (vai 13%, khuỷu tay 21%, cổ tay 15%)</td></tr>
+    <tr><td>Tỷ lệ lực của chân + thân người, giao bóng</td><td class="num">54%</td><td>Ellenbecker &amp; Aoki 2020 (khuỷu tay/cổ tay 25%)</td></tr>
+    <tr><td>Chi phí của việc mất năng lượng hông/thân người</td><td class="num">+34%</td><td>Mức giảm 20% năng lượng hông/thân người đòi hỏi tăng 34% vận tốc xoay vai để có cùng lực bàn tay (Kibler, qua Ellenbecker 2020)</td></tr>
+    <tr><td>Lực đẩy chân và tải trọng khớp</td><td class="num">7.6° vs 14.7°</td><td>So sánh tại Olympic Sydney: lực đẩy chân tối thiểu (độ gập gối 7.6°) so với tối ưu (14.7°) đi kèm với tải trọng vai/khuỷu tay lớn hơn</td></tr>
+  </tbody>
+</table>
+<p class="small">Bất đồng được ghi nhận: phần nền của một bài báo về hiệp đồng chi dưới năm 2025 trích dẫn “70–75% năng lượng cú đánh đến từ chi dưới”. Các định nghĩa khác nhau (năng lượng so với lực so với tốc độ vợt) và các trích dẫn thứ cấp giải thích sự chênh lệch — các con số không thể hoán đổi cho nhau và không được lấy trung bình ở đây.</p>
+
+<h3>Đóng góp vào tốc độ vợt khi chạm bóng — động học, không phải năng lượng đàn hồi</h3>
+<p>Elliott 2006 (Bảng 2) phân tích vận tốc vợt khi chạm bóng. Đây là <em>các đóng góp động học khi chạm bóng</em>, rõ ràng <strong>không phải</strong> tỷ lệ bật lại đàn hồi, và bảng của Elliott loại trừ lực đẩy chân:</p>
+<table class="dtable">
+  <thead><tr><th>Hành động phân đoạn</th><th>Giao bóng mạnh</th><th>Cú thuận tay xoáy cuộn</th></tr></thead>
+  <tbody>
+    <tr><td>Vai (tốc độ về trước / xoay)</td><td class="num">10%</td><td class="num">15%</td></tr>
+    <tr><td>Gập ngang cánh tay trên</td><td class="num">15%</td><td class="num">25%</td></tr>
+    <tr><td>Xoay trong</td><td class="num">40%</td><td class="num">40%</td></tr>
+    <tr><td>Sấp cẳng tay (giao bóng) / bàn tay phía lòng–phía xương quay (cú thuận tay)</td><td class="num">5%</td><td class="num">20%</td></tr>
+    <tr><td>Gập bàn tay</td><td class="num">30%</td><td class="num">—</td></tr>
+  </tbody>
+</table>
+<p>Reid 2013 đưa ra một phân tích cú thuận tay khác cho một quả bóng được đưa chậm — xoay trong ~35%, bàn tay ~25%, tốc độ vai về trước ~10% — và lưu ý xoay trong đạt đỉnh trong những mili giây cuối cùng, <em>ngoài</em> thứ tự từ gần đến xa cổ điển. Hai phân tích, hai nhiệm vụ: thêm một lý do nữa để không coi bất kỳ tỷ lệ phần trăm đơn lẻ nào là một quy luật.</p>
+
+<h3>Trình tự là một xu hướng — thân người có thể đạt đỉnh trước</h3>
+<p>Dữ liệu IMU đỉnh cao của Faneker (n=8 tay vợt chuyên nghiệp, 347 quả giao bóng) là bằng chứng thời điểm trực tiếp mạnh nhất được tìm thấy, và nó làm phức tạp bức tranh trong sách giáo khoa:</p>
+<div class="bars" aria-label="Vận tốc góc đỉnh trong giao bóng đỉnh cao">
+  <div class="bar-row"><span>Khung chậu</span><div class="bar-track"><div class="bar-fill" style="width:21%"></div></div><span class="bar-val">632 °/s</span></div>
+  <div class="bar-row"><span>Thân người</span><div class="bar-track"><div class="bar-fill" style="width:31%"></div></div><span class="bar-val">919 °/s</span></div>
+  <div class="bar-row"><span>Cánh tay trên</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-val">3,013 °/s</span></div>
+</div>
+<table class="dtable">
+  <thead><tr><th>Độ tách đỉnh</th><th>Thời điểm</th><th>Cách đọc</th></tr></thead>
+  <tbody>
+    <tr><td>Khung chậu → thân người</td><td class="num">−36.0 ± 41.7 ms</td><td>Thân người đạt đỉnh <em>trước</em> khung chậu trung bình — trái ngược với thứ tự từ gần đến xa nghiêm ngặt</td></tr>
+    <tr><td>Khung chậu → cánh tay trên</td><td class="num">91.9 ± 40.6 ms</td><td>Đỉnh cánh tay theo sau khung chậu khoảng ~92 ms</td></tr>
+    <tr><td>Thân người → cánh tay trên</td><td class="num">127.9 ± 19.1 ms</td><td>Khoảng cách dài nhất, nhất quán nhất trong chuỗi</td></tr>
+  </tbody>
+</table>
+<p>Thời điểm đỉnh thân người có liên quan đến chỉ số vận tốc–độ chính xác ở các quả giao bóng một (p=0.013); đỉnh cánh tay trên với vận tốc bóng (p=0.001 giao bóng một, p=0.013 giao bóng hai). Phương pháp quan trọng — chuẩn hợp lực IMU so với ghi hình chuyển động 3D, định nghĩa phân đoạn, và lọc tín hiệu có khả năng đóng góp vào sự bất đồng với thứ tự trong sách giáo khoa. Ellenbecker &amp; Aoki lưu ý cùng một ngoại lệ theo hướng ngược lại: xoay trong của vai đạt đỉnh <em>sau</em> các đỉnh cổ tay/bàn tay, và sấp cẳng tay đạt đỉnh ngay trước khi tiếp xúc. Hãy trình bày trình tự như một xu hướng chung với sự biến thiên theo nhiệm vụ và phương pháp — không phải một sóng phải đạt đỉnh theo thứ tự.</p>
+
+<h3>Khoảng trống về năng lượng đàn hồi, nói thẳng ra</h3>
+<div class="card">
+  <p style="margin-top:0"><strong>Không tìm thấy tỷ lệ phần trăm, giá trị joule, hay thời điểm bật lại nào dành riêng cho quần vợt về năng lượng đàn hồi trong các nguồn được bình duyệt ngang hàng đã tra cứu.</strong> Những gì tồn tại:</p>
+  <ul class="tight">
+    <li><span class="tag">Đã đo lường</span> Các <em>tư thế</em> tiền kéo giãn (các góc ở trên) và <em>hình phạt khi dừng</em> (mất ~55% ở ~1 s; xoay trong chậm hơn ~20% ở 1.5 s — các mô hình đẩy tạ nằm/cánh tay trên được Elliott 2006 trích dẫn).</li>
+    <li><span class="tag gen">Chỉ chung chung</span> Nghiên cứu nhảy trên cơ thể sống (Finni, Komi &amp; Lepola 2000) cho thấy co giãn rút ngắn của gân <em>có thể</em> xảy ra trong các cú nhảy phản chuyển động. Các ước tính năng lượng đàn hồi của nhảy phản chuyển động (~183±69 J, một nghiên cứu mô hình hóa bằng bàn lực, n=30 sinh viên nam) là dành riêng cho nhảy. Cả hai đều không định lượng một cú thuận tay hay giao bóng.</li>
+    <li><span class="tag inf">Suy luận</span> Câu nói trung thực cho huấn luyện: <em>các tư thế tiền kéo giãn được đo lường; lợi ích đàn hồi được suy luận từ sinh lý co giãn rút ngắn nói chung cộng với các thí nghiệm về hình phạt khi dừng; độ lớn của nó trong các cú đánh quần vợt chưa được định lượng.</em></li>
+  </ul>
+  <p style="margin-bottom:0">Cơ chế cũng chưa được giải quyết trong tài liệu nói chung: bật lại đàn hồi so với tiền căng so với tăng cường phản xạ so với thời gian dài hơn để phát triển lực. Các bài tổng quan về quần vợt nhấn mạnh tiền căng. Bất kỳ trang nào trích dẫn một tỷ lệ phần trăm đàn hồi cho quần vợt đều đang bịa ra nó.</p>
+</div>
+
+<h2>Thả lỏng so với căng: EMG thực sự cho thấy điều gì</h2>
+<p>Chiến lược thực sự của hệ thần kinh không phải là “giữ thả lỏng”. Đó là <em>thấp ở giai đoạn đầu, siết chắc ở giai đoạn cuối, và không lãng phí nỗ lực ở giữa</em> — và ngay cả bản tóm tắt đó cũng có những giới hạn cứng:</p>
+<ul>
+  <li><strong>Cách cầm vợt siết chắc ~50 ms trước khi chạm bóng.</strong> Lực siết vợt thay đổi theo vùng bàn tay trong suốt cú đánh và tăng lên trong 50 ms trước khi chạm bóng (Knudson &amp; White 1989, qua Reid 2013). Việc tay vợt có thể kiểm soát có ý thức thời điểm đó hay không được nêu là chưa biết. Trong giao bóng phẳng, lực siết tay được trích dẫn ở mức ~31–44% mức tối đa (bối cảnh tay vợt trẻ đỉnh cao) — việc siết chắc là dưới tối đa, không phải nắm chặt tối đa, nhưng nó không phải là “thả lỏng”. Một cách cầm vợt chắc chắn có thể giảm độ lệch quỹ đạo ở các cú đánh lệch tâm (Choppin 2010, ủng hộ một phần); nghiên cứu kẹp cố định vợt cho thấy ít ảnh hưởng đến vận tốc bật lại, nên “chắc hơn là tốt hơn” chưa được thiết lập.</li>
+  <li><strong>Xoáy cuộn khéo léo là một giải pháp hình học, không phải nỗ lực vai thêm.</strong> Rogowski 2011 (tay vợt trẻ): những người có thể tăng vận tốc vợt theo chiều dọc lên &gt;150% từ phẳng sang xoáy cuộn cho thấy <em>không tăng EMG vai</em> và <em>giảm EMG cẳng tay</em>; những người không thể thì tăng EMG vai. Lệch về phía xương quay đóng góp nhiều hơn cho vận tốc theo chiều dọc so với dạng vai. Khéo léo ≠ kích hoạt bằng không — nó có nghĩa là không có kích hoạt <em>thêm</em> cho cùng một công việc.</li>
+  <li><strong>Hiệu suất cao không phải là EMG cao hơn trên diện rộng.</strong> Pedro và cộng sự 2026 (n=18 nam: 9 hiệu suất cao so với 9 trung cấp, cú thuận tay đánh thẳng): mức kích hoạt nhìn chung tương đương; các tay vợt hiệu suất cao chỉ cao hơn ở cơ nhị đầu cánh tay (giữa đến cuối cú vung) và cơ tam đầu (cuối cú vung), không có khác biệt đáng kể đối với cơ delta, cơ ngực lớn, cơ lưng rộng, hay các cơ cẳng tay được đo. Cùng tài liệu đó trích dẫn cơ gấp cổ tay phía xương quay đạt ~100% MVC và cơ duỗi cổ tay phía xương quay ~80% trong cú thuận tay — cẳng tay làm việc rất vất vả gần thời điểm chạm bóng. Lợi thế hiệu suất cao được quy cho sự phối hợp và vận tốc phân đoạn, không phải nhiều cơ hơn.</li>
+  <li><strong>Các tay vợt đỉnh cao đồng kích hoạt <em>nhiều hơn</em>, ở phía gần.</strong> Một nghiên cứu hiệp đồng cú thuận tay tư thế mở năm 2025 (n=30: 15 đỉnh cao so với 15 nghiệp dư) cho thấy các hiệp đồng chi dưới được tối ưu hóa và ổn định hơn ở các tay vợt đỉnh cao, trích dẫn chỉ số đồng kích hoạt cơ rộng trong–cơ ngang bụng là 0.82 (đỉnh cao) so với 0.51 (nghiệp dư) — một trích dẫn thứ cấp trong bài báo đó, nên hãy thận trọng. Hướng vẫn quan trọng: đồng kích hoạt phía gần có phối hợp <em>tăng lên</em> theo kỹ năng, trái ngược với “thả lỏng mọi thứ”.</li>
+  <li><strong>Không tồn tại mục tiêu “cánh tay thả lỏng” nào.</strong> Không tìm thấy tỷ lệ phần trăm đồng co, tỷ lệ, hay ngưỡng EMG nào cho một cánh tay thả lỏng đúng cách ở bất kỳ đâu trong các nguồn. Các nghiên cứu báo cáo các mẫu; không nghiên cứu nào quy định một con số. Bất kỳ tín hiệu nào kèm theo một tỷ lệ phần trăm thả lỏng đều là bịa đặt.</li>
+</ul>
+
+<h3>Kiểm soát thần kinh đối với việc nạp — điều gì là và không phải là bằng chứng quần vợt</h3>
+<p><strong>Các điều chỉnh tư thế dự đoán trước (APA)</strong> — các lệnh truyền thẳng cho thân người/chân được phát ra trước các cơ vận động chính để ổn định chống lại nhiễu loạn dự đoán — đã được thiết lập rõ trong khoa học thần kinh nói chung. Bằng chứng dành riêng cho quần vợt còn mỏng: Shen và cộng sự 2025 (n=16: 8 khéo léo, 8 không khéo léo, các cú volley thuận tay) cho thấy các tay vợt khéo léo tạo ra độ dịch chuyển, vận tốc, và gia tốc khối tâm về trước lớn hơn với độ dịch chuyển tâm áp lực về trước <em>nhỏ hơn</em> từ vung ra sau đến chạm bóng — được diễn giải là kiểm soát tư thế dự đoán trước, tiết kiệm. Đó là phối hợp COM–COP, không phải thời điểm khởi phát EMG: <strong>không nghiên cứu quần vợt nào được tìm thấy báo cáo độ trễ APA (ms) cho các cơ thân người/chân trong quá trình nạp của giao bóng hay cú thuận tay.</strong></p>
+<p><strong>Điều chỉnh cách cầm vợt theo kiểu truyền thẳng</strong> được chứng minh trong các nhiệm vụ thao tác trong phòng thí nghiệm — lực siết vợt chuẩn bị tăng ~150 ms trước một va chạm dự kiến trong nhiệm vụ thả–bắt; các đỉnh siết được lập trình trước ~65 ms sau tải đỉnh trong nhiệm vụ gõ. Sự tăng siết vợt trong quần vợt ở 50 ms trước khi chạm bóng <em>phù hợp với</em> điều chỉnh truyền thẳng, nhưng nghiên cứu quần vợt không tách biệt lập trình trước trung ương khỏi đóng góp phản xạ. Tương tự, tăng cường phản xạ kéo giãn là một phần của sinh lý co giãn rút ngắn nói chung từ nghiên cứu nhảy; định lượng phản xạ dành riêng cho quần vợt (phản xạ H / độ trễ ngắn) trong quá trình nạp của cú đánh <strong>không được tìm thấy</strong>. Các khẳng định rằng các cú đánh đỉnh cao là “chuỗi hoàn toàn dựa trên phản xạ” xuất hiện trong các cuốn sách lý thuyết quần vợt không được bình duyệt ngang hàng, không phải trong các phép đo EMG hay phản xạ.</p>
+
+<h2>Ẩn dụ, được rào lại</h2>
+<div class="fence">
+  <h3>Âm/Dương, Đan Điền, Mệnh Môn — chỉ là ngôn ngữ huấn luyện</h3>
+  <p>Không điều gì trong hộp này là một phép đo. Không bài báo cơ sinh học quần vợt được bình duyệt ngang hàng nào được tìm thấy sử dụng Đan Điền, Mệnh Môn, hay sóng Âm/Dương làm biến số đã đo, can thiệp, hay mô hình. Các tìm kiếm trả về ba loại nguồn: các văn bản giảng dạy Thái Cực truyền thống; các trang giao thoa quần vợt–Thái Cực không được bình duyệt ngang hàng <em>khẳng định</em> các ánh xạ (Đan Điền ≈ trung tâm khối tâm; Mệnh Môn ở L2–L3 như một “cổng/kích hoạt đàn hồi”); và một nghiên cứu về tập trung chú ý sử dụng “hạ đan điền” thuần túy như một chỉ dẫn chú ý trong tư thế đứng một chân (24 sinh viên) — và cho thấy độ lắc <em>lớn hơn</em> với tập trung vào đan điền/lòng bàn chân so với cố định bên ngoài, không có khác biệt về hoạt động cơ. Nghiên cứu đó kiểm tra sự chú ý, không phải sinh lý Đan Điền, và kết quả của nó lập luận chống lại việc quy định tập trung nội tại vào đan điền cho thăng bằng.</p>
+  <p>Vị trí truyền thống của Mệnh Môn giữa L2–L3 (huyệt GV4) nhất quán trong các nguồn y học cổ truyền Trung Quốc, nhưng không nghiên cứu cơ sinh học nào được tìm thấy đo một “cổng đàn hồi” thắt lưng, sự bật lại của mạc ngực-thắt lưng quy cho Mệnh Môn, hay sự đồng bộ hóa với khối tâm. Mạc ngực-thắt lưng là giải phẫu có thật được thảo luận trong cơ sinh học thân người; việc đồng nhất nó với Mệnh Môn là một phép tương tự được các tác giả giao thoa khẳng định, không phải một sự đồng nhất đã được kiểm tra.</p>
+  <p style="margin-bottom:0"><strong>Cách trung thực để giữ ngôn ngữ này, nếu một huấn luyện viên muốn:</strong> một câu, được ghi nhãn — “Một số huấn luyện viên gọi việc nạp là ‘Âm’ và thả là ‘Dương’ như một <em>công cụ hỗ trợ ghi nhớ</em>. Đó không phải là các giai đoạn đã đo; các giai đoạn đã đo là vung ra sau/kéo ra sau và vung về trước/tăng tốc.” Điều tương tự áp dụng cho “sóng”: trong kiểm soát vận động, nguyên lý liên kết động học / cộng dồn vận tốc (Bunn 1972; Putnam 1993) mô tả các phân đoạn xa bắt đầu khi các phân đoạn gần đạt đỉnh, với các mô-men tương tác thực hiện phần lớn công việc. Không mô hình nào được tìm thấy mô tả các cú đánh như sóng đứng hay sóng năng lượng dao động với bước sóng, tần số, hay tỷ lệ khuếch đại. “Roi” tồn tại như một phép tương tự mô tả; “vật lý sóng” thì không.</p>
+</div>
+
+<h3>Nghiên cứu Thái Cực thực sự cho thấy điều gì</h3>
+<ul>
+  <li><strong>Thăng bằng và té ngã ở người lớn tuổi.</strong> Phân tích tổng hợp 24 RCT, tuổi ≥60 (Frontiers in Public Health 2023): RR nguy cơ té ngã <strong>0.76</strong> (95% CI 0.71–0.82), chênh lệch trung bình số lần té ngã −0.26, đứng lên và đi có tính giờ −0.69 s, với tay chức năng +2.69 (đơn vị như được báo cáo); phong cách Yang vượt trội hơn phong cách Sun trong phân tích phân nhóm. Các quần thể bao gồm người lớn tuổi khỏe mạnh và các nhóm có nguy cơ té ngã cao. Đây là bằng chứng chân thực, hữu ích — cho thăng bằng của người lớn tuổi, không phải cho sức mạnh cú đánh.</li>
+  <li><strong>Cơ sinh học đẩy tay.</strong> Chen 2010 (nghiên cứu trường hợp: một bậc thầy giàu kinh nghiệm so với 4 đối thủ; EMG của 10 nhóm cơ, bàn lực): phòng thủ hoạt động bằng cách chuyển dịch trọng lượng từ chân trước sang chân sau và dịch chuyển trọng tâm theo chiều trong-ngoài, với EMG thân trên thấp nhưng hoạt động cơ thẳng đùi phải cao và trái rất cao (chân). Không biến số Đan Điền/Mệnh Môn nào được đo. Đó là một chiến lược thăng bằng phòng thủ chậm — bằng chứng cho việc <em>phân phối lại</em> nỗ lực cho chân, không phải cho sức mạnh không căng cơ, và không phải một cơ chế đánh hay tốc độ vợt.</li>
+  <li><strong>Phạm vi của lĩnh vực.</strong> Hong &amp; Li 2007 tổng quan cơ sinh học Thái Cực qua thăng bằng, động học, động lực học, sức mạnh, và hoạt động thần kinh cơ — một khung sức khỏe và phòng ngừa té ngã xuyên suốt.</li>
+  <li><strong>Không có chuyển giao sang quần vợt.</strong> Không tìm thấy RCT nào về Thái Cực hay đẩy tay cải thiện vận tốc cú đánh quần vợt, độ chính xác, hay tỷ lệ chấn thương. Các cuốn sách và podcast quần vợt–Thái Cực được tìm thấy là vận động ủng hộ, không phải thử nghiệm.</li>
+</ul>
+<p class="small">Một con số nữa lưu hành về lực phản ứng mặt đất khi đẩy tay (GRF dọc ≤88%±6.1% trọng lượng cơ thể mỗi bàn chân, tổng ~103%±1.4%, tư thế đứng yên, 10 người tập nam). Nó chỉ có sẵn dưới dạng tóm tắt chỉ mục tìm kiếm và không được mở trực tiếp — nó được gắn cờ là tạm thời và không được dùng cho bất kỳ khẳng định nào trên trang này.</p>
+
+<h2>Các tín hiệu nạp cho tay vợt câu lạc bộ — được ghi nhãn bằng chứng</h2>
+<p>Dành cho các tay vợt 3.0–5.0 NTRP, tay vợt trẻ, và huấn luyện viên. Mỗi tín hiệu mang trạng thái bằng chứng của nó; hãy kiểm tra các tư thế trên video thay vì đuổi theo cảm giác.</p>
+<div class="card">
+  <p><span class="tag">Đã đo lường</span> <strong>“Xoay vai vượt qua hông, rồi vung mà không dừng.”</strong> Hãy nhắm đến sự khác biệt rõ ràng giữa đường hông so với đường vai ở cuối cú vung ra sau (độ tách của cú thuận tay 20–30° trong tài liệu đỉnh cao). Nửa “không dừng” quan trọng ngang với động tác xoay: việc dừng làm hao hụt lợi ích.</p>
+  <p><span class="tag">Đã đo lường</span> <strong>“Đẩy mặt đất ra xa — gập xuống, rồi đạp lên và xuyên qua.”</strong> Độ gập gối và lực đẩy chân liên quan đến vận tốc vợt và tải trọng vai/khuỷu tay thấp hơn; một so sánh qua bài tổng quan MDPI 2024 cho thấy các nhóm có độ gập gối cao hơn đạt thêm +3.33 km/h vận tốc vợt. Hãy ra tín hiệu <em>áp lực</em> mặt đất — không phải “nạp năng lượng vào trái đất”.</p>
+  <p><span class="tag">Đã đo lường</span> <strong>“Tay mềm ở giai đoạn đầu, siết chắc khi tiếp xúc — đừng nắm chặt trong suốt cú vung.”</strong> Cách cầm vợt tự tăng lên trong 50 ms cuối cùng trong lối chơi khéo léo, và thời điểm mili giây có ý thức chưa được chứng minh — vì vậy hãy huấn luyện một cách cầm vợt nền thấp (“cầm như cầm một con chim, siết chắc để đánh”) thay vì một bài tập siết theo thời gian.</p>
+  <p><span class="tag">Đã đo lường</span> <strong>“Đối với xoáy cuộn, hãy quét lên bằng cổ tay và cẳng tay — đừng nâng bằng vai.”</strong> Rogowski 2011: các tay vợt trẻ khéo léo tạo ra xoáy cuộn qua lệch về phía xương quay mà không cần thêm EMG vai.</p>
+  <p style="margin-bottom:0"><span class="tag inf">Suy luận</span> <strong>“Cuộn như một lò xo”</strong> — chỉ chấp nhận được khi kèm theo lời giải thích của nó: “lò xo = tiền kéo giãn cộng với một chuyển tiếp ngắn; không ai có thể đo năng lượng tích trữ của bạn.” Đừng bao giờ gắn một tỷ lệ phần trăm vào nó.</p>
+</div>
+
+<h3>Đừng làm những điều này</h3>
+<ul class="donot">
+  <li><strong>Đừng dừng ở đỉnh</strong> — không giữ tư thế cúp, đóng băng cú vung ra sau, hay gom “sóng đứng”. Sự trì hoãn làm mất lợi ích đàn hồi (~55% ở ~1 s trong mô hình Elliott trích dẫn) và phá vỡ thời điểm.</li>
+  <li><strong>Đừng sụp xuống thành thả lỏng mềm nhũn.</strong> Các tay vợt đỉnh cao cho thấy đồng kích hoạt phía gần có phối hợp và kích hoạt cẳng tay rất cao gần thời điểm chạm bóng. “Cánh tay thả lỏng” có nghĩa là <em>không có</em> căng <em>thêm</em>, không phải không có căng — một cổ tay và cánh tay mềm nhũn không thể ổn định mặt vợt khi tiếp xúc.</li>
+  <li><strong>Đừng đuổi theo các cảm giác nội tại</strong> (hơi ấm Đan Điền, Mệnh Môn “mở ra”, cảm giác sóng) hơn các tư thế có thể đo được: góc tách, độ gập gối, điểm tiếp xúc, đường đi của vợt. Thí nghiệm tập trung nội tại duy nhất được tìm thấy (chú ý vào đan điền) <em>đã làm tăng</em> độ lắc.</li>
+  <li><strong>Đừng trích dẫn các tỷ lệ phần trăm đàn hồi hay vật lý sóng</strong> — bước sóng, tỷ lệ khuếch đại, “% sức mạnh từ bật lại đàn hồi”. Không điều nào tồn tại cho quần vợt.</li>
+  <li><strong>Tay vợt trẻ:</strong> hãy ưu tiên các tư thế, thời điểm, và thiết bị được điều chỉnh theo quy mô (Reid 2013) hơn từ vựng võ thuật nội gia; các ẩn dụ trừu tượng không có đối tượng vận động rõ ràng có nguy cơ gây nhầm lẫn.</li>
+</ul>
+
+<h2>Không thể kiểm chứng</h2>
+<p>Những điều này đã được tìm kiếm và không được tìm thấy. Sự vắng mặt của chúng là phát hiện — trang không đưa ra khẳng định nào ở nơi một mục xuất hiện ở đây:</p>
+<ul>
+  <li>Bất kỳ phép đo trực tiếp nào về năng lượng đàn hồi được tích trữ hay giải phóng (joule, %, vận tốc bật lại) trong giao bóng hay cú thuận tay quần vợt.</li>
+  <li>Bất kỳ mục tiêu đồng co “cánh tay thả lỏng” được định lượng nào (%, tỷ lệ, hay ngưỡng EMG) cho quần vợt.</li>
+  <li>Bất kỳ mô hình, phép đo, hay can thiệp sóng Đan Điền / Mệnh Môn / Âm-Dương được bình duyệt ngang hàng nào trong quần vợt hay các môn thể thao đánh tương đương.</li>
+  <li>Bất kỳ RCT nào về Thái Cực (hay đẩy tay) cải thiện vận tốc cú đánh quần vợt, độ chính xác, hay tỷ lệ chấn thương.</li>
+  <li>Độ trễ điều chỉnh tư thế dự đoán trước dành riêng cho quần vợt, đóng góp phản xạ H / phản xạ độ trễ ngắn, hay các giá trị độ trễ điện cơ trong quá trình nạp của cú đánh.</li>
+  <li>Một thời lượng dừng hay lợi ích “Sóng Đứng” có thể đo được — bằng chứng được tìm thấy mâu thuẫn với một khoảng dừng.</li>
+  <li>Các tỷ lệ phần trăm lực phản ứng mặt đất khi đẩy tay vượt quá một tóm tắt chỉ mục tìm kiếm (chỉ tạm thời).</li>
+  <li>Các chuẩn cơ sinh học ở cấp câu lạc bộ (3.0–5.0 NTRP) cho độ tách, vận tốc, hay EMG. Tài liệu dựa trên các tay vợt đỉnh cao / hiệu suất cao / đại học / trẻ; áp dụng nó cho các tay vợt câu lạc bộ là ngoại suy, và trang này ghi nhãn như vậy.</li>
+</ul>
+
+<h2>Nguồn</h2>
+<ol class="sources">
+  <li>Elliott B. Biomechanics and tennis. <em>British Journal of Sports Medicine</em> 2006. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2577481/">pmc.ncbi.nlm.nih.gov/articles/PMC2577481</a></li>
+  <li>Reid M, Elliott B, Crespo M. Mechanics and learning practices associated with the tennis forehand: a review. <em>Journal of Sports Sciences / J Sports Sci Med</em> 2013. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3761830/">pmc.ncbi.nlm.nih.gov/articles/PMC3761830</a></li>
+  <li>Ellenbecker TS, Aoki R. Step by step guide to understanding the kinetic chain concept in the overhead athlete. 2020. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7174497/">pmc.ncbi.nlm.nih.gov/articles/PMC7174497</a></li>
+  <li>Rogowski I et al. Trunk and upper limb muscle activation during flat and topspin forehand drives in young tennis players. <em>Journal of Applied Biomechanics</em> 2011. <a href="https://pubmed.ncbi.nlm.nih.gov/21451178/">pubmed.ncbi.nlm.nih.gov/21451178</a></li>
+  <li>Faneker E. The kinetic chain and serve performance in elite tennis players. Luận văn thạc sĩ, VU Amsterdam, 2020 (luận văn, không được bình duyệt ngang hàng trên tạp chí). <a href="https://erikfaneker.nl/wp-content/uploads/2024/02/MRP_Kinetic_chain_Erik_Faneker_2603277_Oct_2020-1.pdf">erikfaneker.nl — PDF luận văn</a></li>
+  <li>Kinematics of the tennis serve using an optoelectronic motion capture system. <em>Sensors</em> 2024. <a href="https://www.mdpi.com/1424-8220/24/11/3292">mdpi.com/1424-8220/24/11/3292</a></li>
+  <li>Pedro B et al. Kinematic and muscle activation differences between high-performance and intermediate tennis players during the forehand drive. <em>Sensors</em> 2026. <a href="https://www.mdpi.com/1424-8220/26/7/2244/pdf">mdpi.com/1424-8220/26/7/2244</a></li>
+  <li>Chen HC et al. The defence technique in Tai Chi Push Hands: a case study. <em>Journal of Sports Sciences</em> 2010. <a href="https://pubmed.ncbi.nlm.nih.gov/21104521/">pubmed.ncbi.nlm.nih.gov/21104521</a></li>
+  <li>Hong Y, Li JX. Biomechanics of Tai Chi: a review. <em>Sports Biomechanics</em> 2007. <a href="https://pubmed.ncbi.nlm.nih.gov/17933204/">pubmed.ncbi.nlm.nih.gov/17933204</a></li>
+  <li>Tai Chi for fall prevention and balance improvement in older adults: systematic review and meta-analysis of RCTs. <em>Frontiers in Public Health</em> 2023. <a href="https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2023.1236050/full">frontiersin.org — 10.3389/fpubh.2023.1236050</a></li>
+  <li>Shen B et al. Anticipatory COM-COP coordination as a determinant of forehand volley performance. <em>Medicina dello Sport</em> 2025. <a href="https://www.sportsmedicinejournal.com/r.php?v=4692&a=47064&l=363495&f=allegati%2F04692_2025_04%2Ffulltext%2F05+OA+Anticipatory+COM-COP+coordination+as+a+determinant.pdf">sportsmedicinejournal.com — PDF toàn văn</a></li>
+  <li>Finni T, Komi PV, Lepola V. In vivo human triceps surae and quadriceps femoris muscle function in squat jump and countermovement jump. <em>European Journal of Applied Physiology</em> 2000. <a href="https://pubmed.ncbi.nlm.nih.gov/11138584/">pubmed.ncbi.nlm.nih.gov/11138584</a></li>
+  <li>Skill-level dependent lower limb muscle synergy patterns during open-stance forehand strokes. <em>Applied Sciences</em> 2025. <a href="https://www.mdpi.com/2076-3417/15/9/4831">mdpi.com/2076-3417/15/9/4831</a></li>
+  <li>Putnam CA. Sequential motions of body segments in striking and throwing skills. 1993 (được tham khảo qua các tóm tắt thứ cấp). <a href="https://journals.biologists.com/jeb/article-split/224/20/jeb227207/272482/Time-varying-motor-control-strategy-for-proximal">journals.biologists.com — bài tổng quan trích dẫn</a></li>
+</ol>
+<p class="small">Các nguồn giao thoa không được bình duyệt ngang hàng chỉ được tham khảo để ghi lại các khẳng định ẩn dụ đang được kiểm chứng, và không phải là bằng chứng: taichinow.github.io (EN-092, EN-093) và Sổ tay Tennis Future Lab tại tenniskb.github.io. Video: reel Tennis TV qua Facebook (reel 1143704481917163), được chia sẻ với các trang nghiên cứu cú thuận tay của Alcaraz và Chuỗi động lực hiện đại.</p>
+
+<footer>
+  Trang nghiên cứu chuyên sâu — Tạo sóng &amp; Kiểm soát thần kinh. Mọi con số được đọc từ các nguồn ở trên vào ngày 28 tháng mười một 2026; các nhãn quần thể được mang theo mỗi con số. Ở nơi tài liệu im lặng, trang này nói như vậy thay vì lấp đầy khoảng trống.
+</footer>
+
+</div>
+<script>
+(function(){
+  var tabs = document.querySelectorAll('[role="tab"]');
+  function select(tab){
+    tabs.forEach(function(t){
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach(function(t){ t.addEventListener('click', function(){ select(t); }); });
+})();
+</script>
+<nav class="post-nav"><a href="contact-point-architecture-vi.html">← Kiến trúc điểm tiếp xúc</a><a href="index-vi.html">Tất cả nghiên cứu</a><a href="head-position-balance-vi.html">Vị trí đầu &amp; Hệ thống kiểm soát thăng bằng →</a></nav>
+<footer class="tu-footer">
+<p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
+<p class="meta">Tennis Unified Library · Tennis Future Lab · Mục lục nghiên cứu</p>
+</footer>
+</body>
+</html>
