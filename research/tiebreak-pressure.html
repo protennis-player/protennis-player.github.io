@@ -1,93 +1,344 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Tie-Break Pressure: Play the Next Point, Not the Score · Tennis Unified Library</title>
-  <meta name="description" content="An evidence-informed tennis psychology article on managing tie-break pressure through attention control, between-point routines, breathing, and pressure practice.">
-  <link rel="canonical" href="https://protennis-player.github.io/research/tiebreak-pressure.html">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Tie-Break Pressure: Play the Next Point, Not the Score">
-  <meta property="og:description" content="An evidence-informed tennis psychology article on managing tie-break pressure through attention control, between-point routines, breathing, and pressure practice.">
-  <meta property="og:url" content="https://protennis-player.github.io/research/tiebreak-pressure.html">
-  <meta property="og:site_name" content="Tennis Unified Library">
-  <meta property="og:image" content="https://protennis-player.github.io/assets/tfl_logo.png">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Tie-Break Pressure: Play the Next Point, Not the Score">
-  <meta name="twitter:description" content="An evidence-informed tennis psychology article on managing tie-break pressure through attention control, between-point routines, breathing, and pressure practice.">
-  <meta name="twitter:image" content="https://protennis-player.github.io/assets/tfl_logo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="canonical" href="https://protennis-player.github.io/research/tiebreak-pressure.html">
+<style>
+.breadcrumb,.breadcrumb a,.tu-footer,.tu-footer p,.tu-footer a{color:#54656f}
+h1{color:#14201a}
+@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a,.tu-footer,.tu-footer p,.tu-footer a{color:#a7b7c2}h1{color:#edf4f7}}
+</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Tie-Break Pressure Research — What Actually Changes Under Pressure</title>
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece4; --ink:#1a231c; --muted:#4b5a4f;
+  --line:#d8d2c4; --accent:#1d5c3a; --accent-ink:#ffffff; --warn:#8a5a12; --warn-bg:#fdf3dc;
+  --good:#1d5c3a; --good-bg:#e6f2e9; --bad:#8f2d23; --bad-bg:#fbeae7; --mid:#5b4a12; --mid-bg:#f7f0d4;
+  --tag-bg:#e9e5d8; --video-bg:#101511;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#121613; --surface:#1c221d; --surface2:#232a24; --ink:#eef2ec; --muted:#b9c4ba;
+    --line:#374238; --accent:#5ec98a; --accent-ink:#0d1f14; --warn:#f0c36a; --warn-bg:#332a14;
+    --good:#7ed6a0; --good-bg:#1a3324; --bad:#ff9d8f; --bad-bg:#3a1f1b; --mid:#e8d98a; --mid-bg:#33301c;
+    --tag-bg:#2c352d; --video-bg:#000;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.65;font-size:17px}
+.sans{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px 64px}
+header{padding:36px 0 8px}
+.kicker{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.08;margin:10px 0 12px;font-weight:700}
+.lede{font-size:19px;color:var(--muted);max-width:680px}
+h2{font-size:26px;line-height:1.2;margin:44px 0 12px;border-top:2px solid var(--ink);padding-top:22px}
+h3{font-size:19px;margin:24px 0 8px}
+p{margin:0 0 14px}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+small,.note{font-size:14px;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:16px 0}
+.callout{background:var(--warn-bg);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:16px 0;color:var(--ink)}
+.callout strong{color:var(--warn)}
+.videos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+@media(max-width:640px){.videos{grid-template-columns:1fr}}
+.vid{background:var(--video-bg);border-radius:10px;overflow:hidden}
+.vid video{width:100%;display:block;aspect-ratio:9/16;max-height:520px;object-fit:contain;background:#000}
+.vid figcaption{color:#e8ece8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;padding:10px 12px;line-height:1.5}
+figure{margin:16px 0}
+figure img{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+figcaption{font-size:13px;color:var(--muted);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;margin-top:6px}
+ul,ol{padding-left:22px;margin:0 0 14px}
+li{margin-bottom:8px}
+.verdict{display:inline-block;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:8px}
+.v-good{background:var(--good-bg);color:var(--good)} .v-bad{background:var(--bad-bg);color:var(--bad)} .v-mid{background:var(--mid-bg);color:var(--mid)}
+.tag{display:inline-block;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.04em;background:var(--tag-bg);color:var(--ink);border-radius:4px;padding:2px 7px;margin-right:4px;vertical-align:1px}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px}
+@media(max-width:640px){table{font-size:12.5px}th,td{padding:8px 7px}td.num,th.num{white-space:nowrap}}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--surface2);color:var(--ink);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:none}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+@media(max-width:640px){.statgrid{grid-template-columns:1fr}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.stat .big{font-size:30px;font-weight:700;line-height:1;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
+.stat .lbl{font-size:13px;color:var(--muted);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;margin-top:6px;line-height:1.45}
+.routine{counter-reset:step;list-style:none;padding:0}
+.routine li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px 8px;margin-bottom:12px;position:relative}
+.routine li::before{counter-increment:step;content:counter(step);display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-weight:700;font-size:14px;margin-right:8px;vertical-align:2px}
+.dont li{margin-bottom:10px}
+.sources{font-size:14px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
+.sources li{margin-bottom:10px;word-break:break-word}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--muted);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
+.toc{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:20px 0}
+.toc a{display:inline-block;padding:6px 4px;min-height:32px}
+button,[role="button"],summary{min-height:2rem}
+</style>
 </head>
 <body>
-  <header class="site-top"><a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a><nav class="site-nav" aria-label="Sections"><a href="https://protennis-player.github.io/index.html">Home</a><a class="active" href="../index.html#tennis-research">Tennis Research</a><a href="../index.html#stroke-guides">Stroke Guides</a><a href="../blog/index.html">Blog (107)</a><a href="https://rss.com/podcasts/the-power-of-now/" target="_blank" rel="noopener">Podcast</a><a href="https://tenniskb.github.io/" target="_blank" rel="noopener">Tennis Unified Library</a><a href="https://tenniskb.github.io/books/" target="_blank" rel="noopener">Books</a></nav></header>
+<header class="site-top">
+<a class="site-brand" href="https://tenniskb.github.io/"><img src="../assets/tfl_logo.png" alt="Tennis Unified Library logo"><span>Tennis Unified</span></a>
+<nav class="site-nav" aria-label="Primary">
+<a href="../index.html">Tennis Research</a>
+<a href="index.html" class="active">Research Index</a>
+<a href="../index.html#stroke-guides">Stroke Guides</a>
+<a href="taichi-volley.html">Taichi Volley</a>
+</nav>
+<div class="site-right">Tennis Unified Library</div>
+</header>
+<nav class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Tie-Break Pressure</nav>
+<div class="wrap">
+<header>
+  <div class="kicker">Deep Research · Tennis Knowledgebase</div>
+  <h1>Tie-Break Pressure: What Actually Changes — and What Doesn't</h1>
+  <p class="lede">Pressure predicts errors, and errors cluster. But tie-breaks themselves don't look like a collapse: at Wimbledon, elite men made <em>fewer</em> unforced errors in tie-breaks, not more. This page audits the old claims, separates elite match data from small lab studies, and builds a club routine only from what the evidence actually supports.</p>
+  <p class="note">Audience: club players 3.0–5.0 NTRP, juniors, coaches. Every figure is labelled by population and source type. Research read 28 November 2026. Companion page: <a href="https://protennis-player.github.io/research/serve-pressure-biomechanics.html">Serve Under Pressure</a>.</p>
+</header>
 
-  <main class="wrap">
-    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Tie-Break Pressure</div>
-    <header class="post-head">
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow">Psychology &amp; Motor Control · Research Article</div>
-          <h1>Tie-Break Pressure: Play the Next Point, Not the Score</h1>
-          <p class="muted">A practical framework for club players, juniors, and coaches managing attention and arousal when every point feels expensive.</p>
-        </div>
-        <img class="site-logo" src="../assets/tfl_logo.png" alt="TFL Tennis Future Lab logo">
-      </div>
-    </header>
+<nav class="toc" aria-label="Contents">
+  <strong>On this page:</strong>
+  <a href="#videos">Video</a> · <a href="#takeaways">Takeaways</a> · <a href="#audit">Claim audit</a> · <a href="#changes">What changes</a> · <a href="#importance">Importance</a> · <a href="#minibreak">Mini-breaks</a> · <a href="#attention">Attention</a> · <a href="#routines">Routines evidence</a> · <a href="#club">Club routine</a> · <a href="#limits">Limits</a> · <a href="#unverified">Could not verify</a> · <a href="#sources">Sources</a>
+</nav>
 
-    <div class="notice"><strong>Core idea:</strong> The goal is not to feel no pressure. The goal is to keep pressure from stealing the next controllable action.</div>
+<h2 id="videos">Watch first: a composure anchor, not pressure evidence</h2>
+<p>Lorenzo Musetti serving at the Mutua Madrid Open, from a Tennis TV reel — the same reel used on the <a href="https://protennis-player.github.io/research/serve-pressure-biomechanics.html">Serve Under Pressure</a> page. Watch the unhurried between-ball rhythm: ball bounces, stillness, toss. That visible calm is why the clip is here.</p>
+<div class="videos">
+  <figure class="vid">
+    <video controls playsinline preload="metadata" src="../media/tie-break-pressure-research/serve_reel.mp4"></video>
+    <figcaption><strong>Original reel (14 s).</strong> Tennis TV via Facebook. Broadcast graphic shows 212 km/h. Source: <a style="color:#9fd8b4" href="https://www.facebook.com/reel/1672853001000811">facebook.com/reel/1672853001000811</a></figcaption>
+  </figure>
+  <figure class="vid">
+    <video controls playsinline preload="metadata" src="../media/tie-break-pressure-research/serve_slowmotion_0.5x.mp4"></video>
+    <figcaption><strong>0.5× slow motion.</strong> Use it to read the routine's shape — pause, bounce rhythm, toss — not to time it. Slow motion distorts duration by design.</figcaption>
+  </figure>
+</div>
+<div class="callout">
+  <strong>Limits, stated plainly:</strong> this is an edited highlight. No tie-break score is shown, there is no pressure context, and no routine timing can be measured from it. It is a visual anchor for composure only — <em>not</em> pressure evidence. Every pressure claim below comes from the published research, not from this clip.
+</div>
+<figure>
+  <img src="../media/tie-break-pressure-research/contact_sheet.jpg" alt="Contact sheet of frames from the Musetti serve reel in Madrid, showing the serve motion sequence">
+  <figcaption>Contact sheet from the reel: the serve sequence frame by frame. Useful for the routine's visible structure; it carries no score or pressure information.</figcaption>
+</figure>
 
-    <article class="research-article">
-      <p class="lead">A tie-break does not require a different personality or a magical confidence state. It requires a reliable way to handle a smaller attention window. The score increases consequence, the opponent’s previous ball remains salient, and one rushed decision can become the mental headline for the next point.</p>
+<h2 id="takeaways">Executive takeaways</h2>
+<ul>
+  <li><strong>Pressure predicts errors, and errors cluster — at elite level.</strong> Across 658,068 Grand Slam points (2016–2019), higher situational pressure raised the probability of a double fault or unforced error; an error on the previous point raised the odds of another by about 20% (OR 1.2), and the combination was worse than either alone. Match winners were as susceptible as losers. [Harris et al. 2021, peer-reviewed, elite match data]</li>
+  <li><strong>Tie-break points themselves do not look like a collapse.</strong> At Wimbledon 2016 (men, 28,570 points), first-serve %, serve points won, aces and double faults were statistically unchanged in tie-breaks, unforced errors <em>fell</em> (25.6% → 20.6% of points), and rallies got slightly longer. Elite men, grass, one tournament — do not generalise, but do not claim "serves fall apart in tie-breaks" as an elite fact either. [Meffert et al. 2019, peer-reviewed]</li>
+  <li><strong>On the biggest single points, players protect the second serve rather than donate it.</strong> Double-fault rates were <em>lower</em> on high-volatility scores — break point −19.1% vs the player's average, facing set point −45.2% (2012 Grand Slams). The plausible mechanism is safer second serves, not heroics. [Tennis Abstract / Sackmann — non-peer-reviewed]</li>
+  <li><strong>"Who chokes" depends on what you measure.</strong> Game-level first-set data show men losing serve more under pressure, women about half as much [Cohen-Zada et al. 2017]. Point-level data show women's unforced-error share rising with importance (~36% → ~40%) while men's stays flat (~30–31%) [Paserman]. Different outcomes — they cannot be merged into one gender headline.</li>
+  <li><strong>Momentum is small, contested, and partly strategic.</strong> Point-to-point carry-over is on the order of a tenth of a percentage point in a 14-million-point modern re-analysis (non-peer-reviewed), concentrated at lower levels. Nothing here justifies "chasing momentum" — the actionable finding is the opposite: interrupt error sequences deliberately.</li>
+  <li><strong>Routines help under pressure on average; no branded routine wins.</strong> The pre-performance routine meta-analysis (112 effects) finds a moderate-to-large benefit under pressurised conditions (g = 0.70, 95% CI 0.24–1.16) with <em>no</em> advantage for any routine type. [Rupprecht et al.]</li>
+  <li><strong>The point after your error is the highest-risk point of the tie-break.</strong> Use the full time available, run the same short routine every point, cue one external task target in positive language, and expect a conservative second serve and longer rallies on big points.</li>
+</ul>
 
-      <h2>Why tie-break errors can cluster</h2>
-      <p>In a large point-by-point analysis of Grand Slam tennis, higher situational pressure increased the probability of a performance error. An error on the preceding point also increased the likelihood of another error, and the combination was worse than either factor alone. The authors interpreted this pattern as consistent with Attentional Control Theory Sport: pressure can make attention less efficient, while the previous mistake keeps competing for attention. <a href="https://doi.org/10.1016/j.psychsport.2021.101987">Harris, Vine, Eysenck, and Wilson (2021)</a> studied more than 658,000 points, so this is an elite-match pattern rather than a claim about one individual player.</p>
-      <p>The practical implication is important: “forget the last point” is not a complete instruction. A player needs a replacement target. Without one, the mind often replays the double fault, checks the scoreboard, or predicts the consequence of the next point.</p>
+<h2 id="audit">Claim audit: what the old page said, checked</h2>
+<p>The page this research replaces made four claims. Here is each one against the sources.</p>
 
-      <h2>Pressure is not only overthinking</h2>
-      <p>Research on a tennis-serve task found that anxiety was associated with lower serve accuracy, and that the relationship was mediated by self-reported distraction rather than by skill-focus alone. In other words, a player may not be choking because they are consciously inspecting every joint. They may be losing the relevant target while threat-related thoughts compete for attention. <a href="https://doi.org/10.4236/psych.2014.59116">Englert and Oudejans (2014)</a> tested semi-professional tennis players, so the result supports an attention-management hypothesis without proving that one cue works for every level.</p>
-      <p>That distinction changes the coaching question. Instead of asking, “How do I stop thinking?” ask, “What do I want my attention to return to when the score becomes loud?”</p>
+<div class="card">
+  <span class="verdict v-good">Confirmed — with caveats</span>
+  <h3>(a) Harris et al. 2021: pressure + previous error compound</h3>
+  <p><em>Old claim:</em> in a large point-by-point analysis of Grand Slam tennis, higher situational pressure increased the probability of a performance error; an error on the preceding point also increased the likelihood of another error, and the combination was worse than either factor alone.</p>
+  <p><em>Check:</em> the dataset is exact at <strong>658,068 points</strong> — 12 Grand Slam tournaments, 2016–2019, 3,552 matches, men's and women's singles. Pressure index 1–5 from match situation; errors = double faults + unforced errors. Prior-error effect: <strong>OR = 1.2, 95% CI [1.17, 1.23], p &lt; .001</strong>, with a multiplicative interaction — the prior-error effect is larger when pressure is already high, consistent with Attentional Control Theory: Sport. Two cautions: Harris is a <em>situational-pressure</em> study across all points, not a tie-break study — tie-breaks were not isolated. And a secondary summary paraphrases the combined effect as error probability "doubling" at high pressure after an error; that figure does not appear in the abstract and was not verified against the full-text tables, so it is <strong>not used on this page</strong>.</p>
+</div>
 
-      <h2>The 20-second tie-break reset</h2>
-      <p>This is a practical synthesis of the research, not a laboratory-validated universal routine. Keep the sequence short enough to use between every point and familiar enough that it does not become another performance test.</p>
-      <div class="research-callout"><strong>1. Release the previous point.</strong> Turn away from the court for one or two steps. Let the shoulders drop and make one longer, comfortable exhale. You are not trying to force calm; you are creating a physical boundary between points.</div>
-      <div class="research-callout"><strong>2. Name one controllable task.</strong> Use a brief external target such as “high crosscourt return,” “body serve,” or “first ball through the middle.” Avoid a result cue such as “I must win this point.”</div>
-      <div class="research-callout"><strong>3. Preview the first decision.</strong> See the serve location, return shape, or first movement you intend to make. Keep it to one image and one tactical choice, not a full movie of the point.</div>
-      <div class="research-callout"><strong>4. Start the familiar routine.</strong> Use the same number of racquet bounces, breath, visual check, and setup that you use in ordinary games. Consistency reduces the temptation to invent a special tie-break technique under stress.</div>
+<div class="card">
+  <span class="verdict v-good">Confirmed — with design limits</span>
+  <h3>(b) Englert &amp; Oudejans 2014: distraction, not skill-focus</h3>
+  <p><em>Old claim:</em> anxiety was associated with lower serve accuracy, mediated by self-reported distraction rather than by skill-focus alone.</p>
+  <p><em>Check:</em> confirmed as stated. Semi-professional players, anxiety group n = 25, neutral n = 28 (total 53), hitting second serves to target areas. Anxiety was negatively related to accuracy, and bootstrapped mediation showed the relationship was <strong>fully mediated by self-reported distraction, not by skill-focus</strong>. The caveats the page must carry: the mediators are post-performance self-reports (players may misattribute why they missed), attention was measured rather than manipulated, only second serves were tested, and anxiety was induced in a lab. It favours the distraction account <em>in this task</em> — it does not settle the theory debate generally.</p>
+</div>
 
-      <h2>Breathing is a cue, not a guarantee</h2>
-      <p>A small single-case study of young tennis players reported the greatest serving improvement when deep breathing was added to an existing preshot routine. However, the intervention did not clearly reduce cognitive anxiety. That finding is useful because it separates performance support from the demand to feel calm: a routine may help organize behavior even when anxious thoughts remain present. <a href="https://researchrepository.wvu.edu/cgi/viewcontent.cgi?article=12124&amp;context=etd">The West Virginia University study</a> should be interpreted cautiously because of its small sample and applied design.</p>
-      <p>Use the exhale to slow the transition between points, not to check whether anxiety has disappeared. If you evaluate the breath after every point—“Am I calm yet?”—the breathing exercise can become another source of monitoring.</p>
+<div class="card">
+  <span class="verdict v-bad">Not a tested intervention</span>
+  <h3>(c) "The 20-second tie-break reset"</h3>
+  <p><em>Old claim:</em> a 4-step reset — release the previous point, name one controllable task, preview the first decision, start a familiar routine — presented as a practical synthesis.</p>
+  <p><em>Check:</em> <strong>no trial of that exact 4-step, 20-second package was found.</strong> Its components each map to evidence (routine consistency at meta-analytic level; a single positive task cue consistent with the self-talk literature and the ironic-error warning; imagery preview from a lab serving study), but the package itself is untested, and no peer-reviewed trial validates 20 seconds — or any second-by-second split — as optimal. The rules frame is 25 seconds between points, and tie-break change-ends every 6 points allow no extra rest, so a 20-second routine <em>fits</em> the rules. That is a compliance statement, not an efficacy finding. On this page the reset appears only as explicitly labelled coaching synthesis.</p>
+</div>
 
-      <h2>Self-regulation without paralysis by analysis</h2>
-      <p>In a study of 180 collegiate tennis players, self-regulation was positively associated with conscious motor processing and negatively associated with perceived choking. The result does not mean that adding more technical instructions during a tie-break is helpful. It suggests that purposeful regulation and uncontrolled self-monitoring are not the same thing. <a href="https://doi.org/10.52383/itfcoaching.v24i68.172">Iwatsuki and colleagues (2016)</a> examined perceived choking and self-regulation, so the findings support a coaching direction rather than a guaranteed match outcome.</p>
-      <p>For competition, choose one task cue before the point and then let the trained movement run. If the serve breaks down, solve the next tactical problem during the changeover or after the match—not by adding three swing thoughts to the toss.</p>
+<div class="card">
+  <span class="verdict v-mid">Partially confirmed — softened</span>
+  <h3>(d) The small deep-breathing study in young players</h3>
+  <p><em>Old claim:</em> a small single-case study reported the greatest serving improvement when deep breathing was added to an existing preshot routine, and the intervention did not clearly reduce cognitive anxiety.</p>
+  <p><em>Check:</em> the study is Moffat &amp; McCarthy 2023 — <strong>n = 4</strong> county-level youth players (3 male, 1 female, mean age 14.9), a brief-contact CBT intervention involving diaphragmatic breathing, single-case withdrawal design, with <strong>first-serve % up 3.91 percentage points (p &lt; .05)</strong> and a suggestion that a minimum routine time over ~2 seconds may be needed. Those numbers are verified from the abstract. The two clauses about "greatest improvement when added to an existing routine" and cognitive anxiety do <strong>not</strong> appear in the abstract and could not be verified — they are removed from this page rather than repeated. Also keep the techniques separate: Robin et al.'s "breathing" is forced expiration at ball contact (a speed effect, no accuracy effect alone) — a different technique from Moffat's pre-serve diaphragmatic breathing.</p>
+</div>
 
-      <h2>How to train the skill</h2>
-      <p>Pressure management should be rehearsed in a pressure-shaped environment. Play a first-to-seven tie-break and give each player one timeout or reset card for the set. After every point, require the same three actions: turn away, exhale, and state one task cue. Score the tie-break normally, but also record whether the player completed the routine after a lost point.</p>
-      <p>For club players, the useful metric is not “Did I feel confident?” It is “Did I return my attention to the next task?” A player can lose a tie-break while executing the routine well. That is still valuable training because it separates process quality from the emotional verdict of one result.</p>
+<p class="note">All eight companion findings carried over from the Serve Under Pressure research also survived verification (Beckmann left-hand squeeze, Gorgulu ironic errors, Rupprecht g = 0.70, quiet-eye d = 1.04, Moffat n = 4, Englert n = 53, Cohen-Zada game-level choking, Tennis Abstract −19.1%). The corrections needed were about scope labels — population, outcome measure, technique type — not the headline numbers.</p>
 
-      <h2>Club-player takeaway</h2>
-      <p>Before your next practice tie-break, write one sentence on your racquet handle or water bottle: <strong>Turn away → exhale → name the target → start.</strong> Test it for the entire tie-break. Do not change the routine after a double fault; judge it only after the final point.</p>
+<h2 id="changes">What actually changes in tie-breaks</h2>
+<p>The best direct comparison is Meffert et al. 2019: Wimbledon 2016 men's singles, IBM data, 126 matches, 28,570 points (1,039 tie-break points; 27,531 non-tie-break). Peer-reviewed.</p>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>Measure (% of points)</th><th class="num">Non-tie-break</th><th class="num">Tie-break</th><th>Significance</th></tr></thead>
+  <tbody>
+    <tr><td>First serve in</td><td class="num">63.36%</td><td class="num">65.44%</td><td>ns (p = .50)</td></tr>
+    <tr><td>Points won on first serve</td><td class="num">73.73%</td><td class="num">75.00%</td><td>ns (p = .77)</td></tr>
+    <tr><td>Points won on second serve</td><td class="num">52.04%</td><td class="num">52.37%</td><td>ns (p = .95)</td></tr>
+    <tr><td>Double faults</td><td class="num">4.6%</td><td class="num">3.6%</td><td>ns (p = .24)</td></tr>
+    <tr><td>Aces</td><td class="num">12.5%</td><td class="num">13.6%</td><td>ns (p = .42)</td></tr>
+    <tr><td>Unforced errors (general strokes)</td><td class="num">25.59%</td><td class="num">20.60%</td><td>p &lt; .05 in Table 1; abstract reports p &lt; .1 — inconsistency in the source, noted</td></tr>
+    <tr><td>Winners</td><td class="num">28.6%</td><td class="num">29.6%</td><td>ns (p = .65)</td></tr>
+    <tr><td>Return unforced errors</td><td class="num">8.8%</td><td class="num">7.4%</td><td>ns (p = .53)</td></tr>
+    <tr><td>Rally length after 1st serve (shots)</td><td class="num">3.28</td><td class="num">3.70</td><td>p &lt; .1, effect f = 0.03 — tiny</td></tr>
+    <tr><td>Rally length after 2nd serve (shots)</td><td class="num">4.54</td><td class="num">4.79</td><td>ns (p = .38)</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The authors' reading: elite men raise concentration and level in tie-breaks; there are fewer giveaway points and no serve collapse. The limits matter: men only, grass only, one tournament, IBM error coding, very small effects — and a selection effect, because a set that reaches 6–6 means both players held serve all set, i.e. an evenly matched day.</p>
 
-      <h2>Discussion question</h2>
-      <p>When a tie-break starts to speed up for you, does your attention go first to the score, the last mistake, or the opponent’s next pattern—and which reset cue has actually helped you return to the point?</p>
+<h3>The apparent contradiction — and the reconciliation</h3>
+<p>Harris finds the error composite (double faults + unforced errors) rising with situational pressure across all points. Meffert finds unforced errors <em>falling</em> in tie-breaks, and Tennis Abstract finds double faults falling on the most volatile scores (3.0% on the 9 least volatile scores vs 2.7% on the 9 most volatile; break point −19.1% adjusted vs season average; facing set point −45.2%). These can all be true at once if players manage risk: <strong>safer second serves cut double faults while rally unforced errors rise under graded pressure</strong> — and the two studies also define "pressure" differently (a graded 1–5 index across every score vs a binary tie-break comparison on grass, with the 6–6 selection effect). This page reports both findings; it does not pick one as "the" tie-break truth.</p>
+<p>Two honest gaps: no peer-reviewed tour-wide figure for <strong>return points won</strong> in tie-breaks vs regular games was found (Meffert gives return-error splits only), and <strong>no club-level tie-break performance data exists</strong> in this literature — every match number above is elite. Club translation below is labelled extrapolation.</p>
 
-      <h2>References</h2>
-      <ol class="references">
-        <li><a href="https://doi.org/10.1016/j.psychsport.2021.101987">Harris, D. J., Vine, S. J., Eysenck, M. W., &amp; Wilson, M. R. (2021). Psychological pressure and compounded errors during elite-level tennis.</a> <em>Psychology of Sport and Exercise</em>.</li>
-        <li><a href="https://doi.org/10.4236/psych.2014.59116">Englert, C., &amp; Oudejans, R. R. D. (2014). Is choking under pressure a consequence of skill-focus or increased distractibility? Results from a tennis serve task.</a> <em>Psychology</em>, 5(9), 1035–1043.</li>
-        <li><a href="https://doi.org/10.52383/itfcoaching.v24i68.172">Iwatsuki, T., Van Raalte, J., Brewer, B., Petitpas, A., &amp; Takahashi, M. (2016). Psychological factors related to choking under pressure.</a> <em>ITF Coaching and Sport Science Review</em>, 24(68).</li>
-        <li><a href="https://researchrepository.wvu.edu/cgi/viewcontent.cgi?article=12124&amp;context=etd">The effects of utilizing a preshot routine and deep breathing on reducing performance anxiety and improving serving performance among youth tennis players.</a> West Virginia University research repository.</li>
-      </ol>
-    </article>
+<div class="statgrid">
+  <div class="stat"><div class="big">658,068</div><div class="lbl">Grand Slam points in Harris et al. 2021 — pressure raised error probability; prior error OR 1.2 [1.17, 1.23]</div></div>
+  <div class="stat"><div class="big">20.6%</div><div class="lbl">Unforced-error share in Wimbledon 2016 tie-breaks, down from 25.6% in non-tie-break points (men)</div></div>
+  <div class="stat"><div class="big">−19.1%</div><div class="lbl">Double-fault rate on break point vs season average, 2012 Slams — non-peer-reviewed (Tennis Abstract)</div></div>
+</div>
 
-    <footer class="tu-footer">
-      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
-      <div class="tu-footer__meta">Tennis Unified Library · Psychology &amp; Motor Control Research</div>
-    </footer>
-  </main>
+<h2 id="importance">Importance, leverage — and who suffers</h2>
+<p><strong>What "importance" means.</strong> Morris (1977): a point's importance = P(win match | win point) − P(win match | lose point). At game level, 30–40 is worth roughly 70 percentage points of hold probability at typical tour serve rates, vs ~3–4 points for 40–0. At match level, average importance is only ~0.028 (men) / 0.034 (women) — most points barely move match-win probability; a few move it enormously. Late tie-break points in a deciding set sit at the extreme end of that distribution, which is why "pressure" and "importance" are near-synonyms there.</p>
+<p><strong>Do players perform worse on important points?</strong> It depends on the outcome measured:</p>
+<ul>
+  <li>Error probability rises with situational pressure [Harris 2021, elite, both sexes].</li>
+  <li>The server wins less on important points, and higher-ranked players are less affected by importance than lower-ranked opponents [Klaassen &amp; Magnus 2001, Wimbledon 1992–95, ~90,000 points].</li>
+  <li>Women's unforced-error share rises with importance while men's stays flat [Paserman, 2006–07 Slam point data] — detail below.</li>
+  <li>Men lose service games more under pressure in first sets; women's drop is about half as large when present [Cohen-Zada et al. 2017, 8,280 first-set games, 2010 Slams; +1 SD of pressure ≈ +4.9 percentage points probability a man loses his service game — a snippet-level figure, used cautiously].</li>
+</ul>
+<h3>The gender disagreement — do not merge these</h3>
+<p><strong>Paserman (point level):</strong> points ending in unforced error — men ~30–31% across all importance quartiles (flat); women ~36% in the bottom quartile rising to ~40% in the top (model: +3.8 to +4.3 percentage points). Women also adapted strategically on important points: second serves ~3.5 mph slower in the top vs bottom importance quartile, first-serve % up (+3.5–4.5 points in Q3) without more points won, and rallies longer by +0.67 to +1.0 strokes. Men's rally length also rose with importance.</p>
+<p><strong>Cohen-Zada (game level):</strong> men choke consistently in first sets; women show a drop about 50% smaller when present. But a game-level study cannot separate server deterioration from returner improvement — a limitation acknowledged in the later literature — and it covers first sets only, 2010 only.</p>
+<p>Losing a service game and making an unforced error are not the same outcome. "Men choke, women don't" and the reverse are both unsupportable headlines from these data, and this page makes neither claim. Paserman's own versions also differ in emphasis (the working paper stresses women's UE rise and conservative adaptation; a later abstract stresses both sexes deteriorating in model terms) — figures here are cited to the version they came from.</p>
+<p><strong>Momentum, briefly:</strong> Klaassen &amp; Magnus found points are not fully independent — winning the previous point slightly raises next-point win probability — but the effect is small and independence remains a useful approximation. A modern re-analysis of 13,984,680 points (2023–26, non-peer-reviewed) puts the previous-point effect at +0.11 percentage points overall [0.07, 0.15], ~0 at ATP/WTA/Challenger level and +0.25–0.29 at ITF level. Page &amp; Coates (2017) found male winners of very long first-set tie-breaks (617 matches decided 11–9 or longer, near-equal players) won the second set ~60% of the time, with no effect for women; Gauriot &amp; Page (2019, Hawk-Eye quasi-experiment, 334,813 points) found winning a near-line point causally raised next-point success for men only, favouring a strategic (effort/incentive) reading over a purely psychological one.</p>
+
+<h2 id="minibreak">Mini-breaks, serve order, and super tie-breaks</h2>
+<h3>The first mini-break</h3>
+<p><strong>No peer-reviewed empirical figure for how often the first mini-break decides a tie-break was found.</strong> Coaching and SEO pages claim ~65%; those figures are unsourced and are excluded from this page. What models can say (labelled as models): under independence assumptions with equal players, an early 2–0 tie-break lead is worth roughly 9 percentage points of match-win probability in a first set and ~16 points in a deciding set (77tennis model settings) — illustrative of leverage, not observed frequencies. The verified danger after a mini-break is not the deficit itself; it is the compounded error risk on the next points (Harris).</p>
+<h3>Serving first in the tie-break: a genuine disagreement</h3>
+<ul>
+  <li><strong>Tennis Abstract (non-peer-reviewed):</strong> across 5,200+ ATP tie-breaks, the first server won 50.8% vs 48.8% expected from serve-win rates (+2 points). WTA: 49.7% vs 49.4% expected (~0). Challenger men: 48.1% vs 48.7% (~0).</li>
+  <li><strong>Peer-reviewed:</strong> 1,701 men's and 920 women's tie-breaks (2012–15) — <strong>no significant first-server effect for either gender</strong> after selection controls.</li>
+</ul>
+<p>This page weights the peer-reviewed null higher: do not build strategy around serving first. Serve/return splits inside tie-breaks come from Meffert (Section above): serve points won essentially unchanged (first serve 73.7% → 75.0%; second serve 52.0% → 52.4%, both ns).</p>
+<h3>Super (10-point) tie-breaks compress skill</h3>
+<p>Model illustration only (Tennis Abstract, independence model): if server A wins 70% of serve points and B 67%, then across a best-of-3 match A wins 63.9%; a deciding <em>set</em> alone gives A 59.3%; a 10-point tie-break instead gives A 56.0%; a 7-point tie-break 55.1% — a 26-point tie-break would be needed to preserve the set-level edge. Translation: super tie-breaks raise variance and shrink the better player's edge, which increases the value of low-variance choices — first-serve %, rally tolerance — over hero shots.</p>
+
+<h2 id="attention">Attention mechanisms: two theories, no crowned winner</h2>
+<p><strong>Attentional Control Theory: Sport (ACTS)</strong> holds that anxiety disrupts the balance between goal-directed (top-down) and stimulus-driven (bottom-up) attention, impairing inhibition and shifting. ACTS adds <em>origins</em>: anxiety arises from appraisals of the cost of failure ("what's at stake?") and the probability of failure ("how am I doing?"). Errors raise the perceived probability of failure; when the cost is already high — a tie-break, a break point — the interaction compounds. That is exactly the Harris pattern. Note the limit: Harris measures errors, not attention directly; the attentional mechanism is inferred.</p>
+<p><strong>Reinvestment / conscious processing</strong> holds the opposite emphasis: anxiety prompts step-by-step conscious control of automated skills, fragmenting them. Supporting strands include EEG work on choking and the original rationale for the handgrip intervention (shifting hemispheric balance; later reinterpreted as an alpha "reset" — the authors themselves note the mechanism is unsettled).</p>
+<p><strong>What tennis evidence supports:</strong> the only direct tennis mediation test (Englert &amp; Oudejans, n = 53) favours distraction — but it relies on self-report without manipulating attention. A third mechanism is specific and well-supported in its niche: <strong>ironic processes</strong> — under anxiety, "don't serve there" instructions increased exactly that error (Gorgulu 2019, n = 32 experienced players; Anxiety × Zone F(2,62) = 32.27, p &lt; .001). Interactionist findings elsewhere (worry hurts most in high movement-reinvestment performers) suggest both main routes can operate, in different players or at different moments.</p>
+<div class="card">
+  <h3>The practical convergence</h3>
+  <p>The theory contest is unresolved, but both accounts point the same way for a player standing at 5–5 in a tie-break: an <strong>external task cue plus a fixed routine</strong> reduces both distraction <em>and</em> conscious monitoring, while internal mechanics cues mid-tie-break are risky under both accounts. Build the routine on the convergence; don't wait for the theory verdict.</p>
+</div>
+
+<h2 id="routines">Between-point routines: the measured evidence</h2>
+<h3>Pre-performance routines (PPR) overall</h3>
+<p>Rupprecht, Tran &amp; Gröpel meta-analysis (online 2021, issue 2024): 112 effects. Pressurised conditions <strong>g = 0.70, 95% CI [0.24, 1.16]</strong> — a moderate-to-large average benefit with a wide interval — and <strong>no moderation by routine type</strong>, age, gender, skill, or intervention features. Consistency beats novelty; no branded routine beats another.</p>
+<h3>Tennis-specific pieces — each with its n</h3>
+<ul>
+  <li><strong>Left-hand ball squeeze (Beckmann, Fimpel &amp; Wergin 2021).</strong> N = 20 right-handed junior males, 17–18. Under induced pressure, serve accuracy (mean distance from target) stayed stable in the left-hand squeeze group (<strong>29.74 cm</strong>) while the right-hand group worsened (<strong>34.39 cm</strong>); interaction ηp² = .40. Target accuracy in a lab task, 8 serves — promising, small, and not match evidence.</li>
+  <li><strong>Trained non-automated routine (Lautenbach et al.).</strong> N = 29, second serves. The trained group dropped under pressure before training (p = .005) but not after (p = .161). Caveat: the control group did not drop pre-training either, which weakens the causal claim.</li>
+  <li><strong>Self-talk (Hatzigeorgiadis et al. 2011).</strong> 32 studies, 62 effects, <strong>ES = 0.48</strong> (moderate). Larger for fine-motor and novel tasks; instructional cues beat motivational cues for fine tasks; trained self-talk beats untrained. Mostly lab tasks.</li>
+  <li><strong>Imagery and breathing (Robin et al.).</strong> N = 20 skilled adult males (~NTRP 4.0–5.5 equivalent), lab serves. Imagery alone raised accuracy/success (<strong>58% success vs 35% control</strong>); forced expiration at contact raised serve <em>speed</em> only; combined was 52% — beating control but not imagery alone on accuracy.</li>
+  <li><strong>Pre-serve diaphragmatic breathing (Moffat &amp; McCarthy 2023).</strong> N = 4 juniors; first-serve % +3.91 percentage points. The entire tennis evidence base for this technique — quote it with its n or not at all.</li>
+  <li><strong>Quiet eye (Lebeau et al. 2016).</strong> Experts vs novices <strong>d = 1.04</strong> across 27 studies — in <em>aiming sports generally, not tennis</em>; QE-training performance d = 0.84 (k = 9, small). Tennis return gaze (Sáenz-Moncaleano et al. 2018, 40 returns) is observational: high-skill returners showed longer pre-bounce fixation and longer quiet eye, especially on high-quality returns — a marker, not a proven training lever for matches. The serve, a closed skill, is the more plausible application.</li>
+</ul>
+<h3>How much time is there, actually?</h3>
+<p>No peer-reviewed study measuring <em>tie-break-specific</em> routine durations was found. Descriptive elite between-point times from the pre-shot-clock era: ~25.1 s (SD 4.3) on hard courts vs ~17.2 s (SD 3.3) on clay [Hornery et al.]; time between serves ~11.7 s / 10.6 s. Journalistic stopwatch data (302 timings, 4 Wimbledon men) suggest ~+2 s before significant points and +0.4 s per extra rally stroke — illustrative only. The rules allowance is 25 seconds between points; in a tie-break, change-ends every 6 points bring no additional rest, so those 25 seconds are the entire recovery window.</p>
+
+<h2 id="club">The club-player tie-break routine — evidence-labelled</h2>
+<p class="note">Labels: <span class="tag">Meta</span> meta-analytic · <span class="tag">Tennis-lab</span> small tennis lab/task study · <span class="tag">Elite-data</span> elite match data · <span class="tag">Model</span> model illustration · <span class="tag">Synthesis</span> coaching synthesis, untested as a package. The familiar "20-second reset" appears below in corrected form: its steps map to evidence, but the 4-step/20-second package itself has no trial — treat it as a well-built guess, anchored to the 25 seconds the rules actually allow.</p>
+<ol class="routine">
+  <li><strong>Same routine, every point, full time.</strong> Use most of the 25 s allowed; do not rush after errors. <span class="tag">Meta</span> PPR g = 0.70 under pressure, no type advantage — consistency beats novelty. <span class="tag">Elite-data</span> between-point times run ~17–25 s by surface.</li>
+  <li><strong>After an error, slow down one notch.</strong> The next point carries ~20% higher error odds at elite level, worse when pressure is high. The reset exists <em>for that point</em>. <span class="tag">Elite-data</span> Harris OR 1.2 plus the pressure interaction.</li>
+  <li><strong>One positive, external task cue.</strong> A target ("wide, heavy") or a ball-flight cue — never "don't double-fault," never a body-mechanics checklist. <span class="tag">Tennis-lab</span> Gorgulu ironic errors, n = 32. <span class="tag">Meta</span> instructional self-talk ES = 0.48, trained &gt; untrained.</li>
+  <li><strong>Preview the first decision, briefly.</strong> One image of the serve target or return position before you start. <span class="tag">Tennis-lab</span> Robin imagery 58% vs 35% success, n = 20 skilled adults, lab serves.</li>
+  <li><strong>Optional: left-hand squeeze for right-handers.</strong> Squeeze the ball in the non-dominant hand ~10–15 s before serving — the only tennis-tested "reset" gesture. Try it in practice first; n = 20 juniors, target-accuracy outcome. <span class="tag">Tennis-lab</span> Beckmann.</li>
+  <li><strong>Breathe out on contact; keep pre-serve breathing simple.</strong> A slow exhale while bouncing the ball sits comfortably inside a routine. Do not promise yourself a first-serve % gain from it — that number rests on n = 4. <span class="tag">Tennis-lab — very weak</span> Moffat n = 4; Robin exhale = speed effect.</li>
+</ol>
+
+<h3>Tactical guidance <span class="note">(elite-data-informed, club-extrapolated — labelled as such)</span></h3>
+<ul>
+  <li><strong>Serve:</strong> your best tie-break serve is your <em>reliable</em> first serve, not your biggest. Elite tie-break first-serve % and win % do not collapse, and second serves get safer on big points (double faults down). At club level, prioritise first-serve % with a clear target over pace gambles. <span class="tag">Elite-data</span> Meffert; Tennis Abstract DF data; Paserman serve-speed shifts.</li>
+  <li><strong>Return:</strong> stand where you can make the return <em>in</em>. Elite tie-break return errors do not spike and rallies lengthen slightly — neutralise first, attack second balls. <span class="tag">Elite-data</span> Meffert return UE 8.8% → 7.4% (ns); rally length up.</li>
+  <li><strong>Rally tolerance:</strong> plan for one extra ball. Rallies lengthen on important points at elite level in both sexes, and at 3.0–5.0 most tie-breaks are decided by unforced errors — margin (height, depth, cross-court bias) is the percentage play until a genuine short ball appears. <span class="tag">Elite-data</span> Paserman; Harris UE mechanism.</li>
+  <li><strong>Mini-breaks:</strong> valuable, not decisive — no verified "decides X%" figure exists. The verified danger is the compounded error that can follow one. <span class="tag">Elite-data</span> Harris.</li>
+  <li><strong>Super tie-breaks (10-point):</strong> variance is higher and skill edges compress (model: 59.3% set edge → 56.0% in a 10-point tie-break). Low-variance choices gain value. <span class="tag">Model</span> Tennis Abstract.</li>
+</ul>
+
+<h3>What NOT to do</h3>
+<ul class="dont">
+  <li><strong>Do not change technique mid-tie-break.</strong> New grips, new toss thoughts, mechanical checklists invite conscious monitoring of automated skills. [Reinvestment account; Beckmann/Englert context]</li>
+  <li><strong>Do not use outcome or avoidant cues</strong> — "must hold," "don't miss," "don't double-fault." Avoidant instructions measurably increase the forbidden error under anxiety. [Gorgulu 2019, n = 32]</li>
+  <li><strong>Do not rush.</strong> Skipping the routine after an error plays directly into error clustering. Minimum routine engagement over ~2 s in the n = 4 study; practically, use the time you have. [Harris; Moffat — weak]</li>
+  <li><strong>Do not chase the previous point's winner.</strong> Momentum effects are ~0.1 percentage points at tour level. Reset to percentages. [Klaassen &amp; Magnus lineage; modern re-analysis]</li>
+  <li><strong>Do not strategise around serving first</strong> — peer-reviewed evidence says the effect is ~zero. [Peer-reviewed null vs blog +2 points]</li>
+</ul>
+
+<h2 id="limits">Frame-reading limits</h2>
+<ul>
+  <li>The Musetti reel is an edited highlight with no score context: it cannot show pressure, routine timing, or tie-break behaviour. It anchors what composure <em>looks like</em>; nothing on this page is inferred from it.</li>
+  <li>Slow motion doubles apparent duration — never read routine length or reaction time off the 0.5× clip.</li>
+  <li>Broadcast framing cuts away between points, so the between-point routine — the actual subject of this page — is mostly <em>not visible</em> in highlight footage. The evidence for routines comes from studies, not from watching reels.</li>
+  <li>All match data here are elite (Grand Slam / Wimbledon). All intervention data are lab, junior, or skilled-adult small-n. No club-level (3.0–5.0) tie-break dataset was found; club guidance is extrapolation and is labelled as such wherever it appears.</li>
+</ul>
+
+<h2 id="unverified">Could not verify</h2>
+<ol>
+  <li><strong>Moffat &amp; McCarthy claim-(d) details</strong> — "greatest improvement when breathing was added to an existing preshot routine" and "did not clearly reduce cognitive anxiety" are not in the abstract; the full manuscript was not opened. Those clauses are omitted from this page.</li>
+  <li><strong>Harris full-text interaction magnitude</strong> — exact odds ratios per pressure level (3/4/5) and the secondary "probability doubled" paraphrase. Abstract only. "Doubled" is not used on this page.</li>
+  <li><strong>First mini-break decides the tie-break (%)</strong> — empirical, any level, surface, or gender: no peer-reviewed or charting-project figure found. Coaching-site ~65% rejected as unsourced.</li>
+  <li><strong>Return points won, tie-break vs regular games, tour-wide</strong> — only Meffert's return-error splits (Wimbledon men) exist in this research.</li>
+  <li><strong>Tie-break-specific routine durations under pressure</strong> — only general between-point times (pre-shot-clock era) found.</li>
+  <li><strong>Club-level (3.0–5.0) tie-break performance data</strong> — none found.</li>
+  <li><strong>Klaassen &amp; Magnus exact effect sizes</strong> and the Jetter &amp; Walker "~8% more tie-breaks won at Slams" figure — secondary citations only; primary numbers not extracted.</li>
+  <li><strong>Lautenbach routine steps verbatim</strong> — abstract verified; the step list comes from a secondary summary.</li>
+  <li><strong>A newer self-talk meta-analysis (g = 0.52, 33 RCTs)</strong> — seen only via secondary summary; Hatzigeorgiadis ES = 0.48 is used instead.</li>
+  <li><strong>An independent tennis replication of Harris error-clustering</strong> on a different dataset — not found (replications exist in the NFL and professional football).</li>
+</ol>
+
+<h2 id="sources">Sources</h2>
+<p class="note">All read 28 November 2026. Peer-reviewed unless labelled. Population labels are in the sections above; figures from non-peer-reviewed charting analysis are flagged wherever used.</p>
+<ol class="sources">
+  <li>Harris, Vine, Eysenck &amp; Wilson (2021). Psychological pressure and compounded errors during elite-level tennis. <em>Psychology of Sport and Exercise</em> 56, 101987. <a href="https://www.sciencedirect.com/science/article/abs/pii/S1469029221001059">sciencedirect.com/science/article/abs/pii/S1469029221001059</a> — abstract read. 658,068 points; OR 1.2 [1.17, 1.23].</li>
+  <li>Englert &amp; Oudejans (2014). Skill-focus vs distractibility in a tennis serve task. <em>Psychology</em> 5(9), 1035–1043. DOI 10.4236/psych.2014.59116. <a href="https://psycnet.apa.org/record/2014-39120-012">psycnet.apa.org/record/2014-39120-012</a> — abstract read. n = 25 + 28.</li>
+  <li>Beckmann, Fimpel &amp; Wergin (2021). Left-hand dynamic handgrip and tennis serve accuracy under pressure. <em>PLoS ONE</em> 16(7): e0255060. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8312934/">pmc.ncbi.nlm.nih.gov/articles/PMC8312934</a> — full text. N = 20 juniors.</li>
+  <li>Gorgulu (2019). Ironic vs overcompensation errors in tennis serving. <em>Behavioral Sciences</em> 9(2): 21. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6406542/">pmc.ncbi.nlm.nih.gov/articles/PMC6406542</a> — full text. N = 32.</li>
+  <li>Rupprecht, Tran &amp; Gröpel (2021 online / 2024 issue). Pre-performance routines meta-analysis. <em>International Review of Sport and Exercise Psychology</em> 17(1), 39–64. DOI 10.1080/1750984X.2021.1944271. <a href="https://psycnet.apa.org/record/2022-02702-001">psycnet.apa.org/record/2022-02702-001</a> — abstract read. 112 effects; pressurised g = 0.70 [0.24, 1.16].</li>
+  <li>Lebeau et al. (2016). Quiet eye meta-analysis. <em>Journal of Sport and Exercise Psychology</em> 38(5), 441–457. DOI 10.1123/jsep.2015-0123. <a href="https://pubmed.ncbi.nlm.nih.gov:443/27633956/">pubmed.ncbi.nlm.nih.gov:443/27633956</a> — abstract read. Experts vs novices d = 1.04 (aiming sports).</li>
+  <li>Moffat &amp; McCarthy (2023). Brief-contact CBT with diaphragmatic breathing in youth tennis. <em>Case Studies in Sport and Exercise Psychology</em> 7(1), 33–42. DOI 10.1123/cssep.2022-0029. <a href="https://researchonline.gcu.ac.uk/en/publications/serving-a-brief-contact-cognitive-behavior-therapy-intervention-i/">researchonline.gcu.ac.uk — GCU record</a> — abstract read. n = 4; +3.91% first-serve %.</li>
+  <li>Cohen-Zada et al. (2017). Choking and gender in Grand Slam first sets. <em>Journal of Economic Psychology</em> 61, 176–190. <a href="https://www.sciencedirect.com/science/article/pii/S016748701630589X">sciencedirect.com/science/article/pii/S016748701630589X</a> — abstract + snippets. 8,280 first-set games, 2010 Slams.</li>
+  <li>Paserman (2010; 2007 working paper). Importance, unforced errors and serve strategy by gender. <a href="https://tst.economics.yale.edu/sites/default/files/files/Workshops-Seminars/Labor-Public/paserman-071109.pdf">tst.economics.yale.edu — working paper PDF</a> — full working paper. 2006–07 Slam point data.</li>
+  <li>Meffert et al. (2019). Tennis at tiebreaks: Wimbledon 2016 men. <em>German Journal of Exercise and Sport Research</em>. DOI 10.1007/s12662-019-00611-3. <a href="https://www.researchgate.net/publication/334908240_Tennis_at_tiebreaks_addressing_elite_players%27_performance_for_tomorrows%27_coaching">researchgate.net/publication/334908240</a> — full text. 28,570 points.</li>
+  <li>Tennis Abstract / Sackmann (<strong>non-peer-reviewed</strong>). Double faults by point volatility, 2012 Slams. <a href="https://www.tennisabstract.com/blog/category/research/page/7/">tennisabstract.com/blog/category/research/page/7</a> — break point −19.1% adjusted.</li>
+  <li>Tennis Abstract / Sackmann (<strong>non-peer-reviewed</strong>). First server in tie-breaks. <a href="https://www.tennisabstract.com/blog/category/research/page/5/">tennisabstract.com/blog/category/research/page/5</a> — ATP 50.8% vs 48.8% expected.</li>
+  <li>Serve order in tie-breaks (peer-reviewed). <em>Journal of Economic Behavior &amp; Organization</em>. <a href="https://www.sciencedirect.com/science/article/pii/S0167268117303530">sciencedirect.com/science/article/pii/S0167268117303530</a> — abstract read. 1,701 men's + 920 women's tie-breaks; null effect.</li>
+  <li>Robin et al. (2025/26). Imagery and breathing (forced expiration) in the skilled tennis serve. <em>Sports Health</em>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12634397/">pmc.ncbi.nlm.nih.gov/articles/PMC12634397</a> — full text. N = 20; imagery 58% vs control 35% success.</li>
+  <li>Lautenbach et al. (2014/15). Non-automated pre-performance routine in tennis. <em>Journal of Applied Sport Psychology</em>. DOI 10.1080/10413200.2014.957364. <a href="https://fis.dshs-koeln.de/en/publications/nonautomated-pre-performance-routine-in-tennis-an-intervention-st/">fis.dshs-koeln.de — publication record</a> — abstract read. N = 29.</li>
+  <li>Sáenz-Moncaleano, Basevitch &amp; Tenenbaum (2018). Gaze behaviours during serve returns in tennis. <em>Journal of Sport and Exercise Psychology</em> 40(2), 49–59. <a href="https://cris.iucc.ac.il/en/publications/gaze-behaviors-during-serve-returns-in-tennis-a-comparison-betwee/">cris.iucc.ac.il — publication record</a> — abstract read.</li>
+  <li>Hatzigeorgiadis et al. (2011). Self-talk meta-analysis. <em>Perspectives on Psychological Science</em> 6(4), 348–356. <a href="https://pubmed.ncbi.nlm.nih.gov/26167788/">pubmed.ncbi.nlm.nih.gov/26167788</a> — abstract read. 32 studies; ES = 0.48.</li>
+  <li>Hornery et al. (2008). Between-point times in professional tennis. <em>British Journal of Sports Medicine</em>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2465445/">pmc.ncbi.nlm.nih.gov/articles/PMC2465445</a> — full text. Hard 25.1 s vs clay 17.2 s.</li>
+  <li>Eysenck &amp; Wilson (2016) ACTS; Eysenck et al. (2007) ACT — framework as summarised in Harris et al. 2021 and Frontiers ACTS appraisal work. <a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2023.1182269/full">frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2023.1182269/full</a> — full text (theory summary).</li>
+  <li>Klaassen &amp; Magnus (2001); Morris (1977) importance — via Paserman, Cohen-Zada, and secondary summaries (primary JASA numbers not extracted; see Could not verify #7).</li>
+  <li>Video: Tennis TV reel, Musetti serving, Mutua Madrid Open. <a href="https://www.facebook.com/reel/1672853001000811">facebook.com/reel/1672853001000811</a> — composure visual anchor only; no score context. Shared with the Serve Under Pressure research page.</li>
+</ol>
+
+<footer>
+  Deep research compiled 28 November 2026 for Tennis Knowledgebase. Figures are reproduced with their population labels and caveats from the underlying studies; where a number could not be verified, this page says so rather than filling the gap. This page is built to replace research/tiebreak-pressure.html on protennis-player.github.io.
+</footer>
+</div>
+<nav class="post-nav"><a href="modern-2026-kinetic-chain.html">← Modern 2026 Kinetic Chain Research</a><a href="index.html">All Research</a><a href="contact-point-architecture.html">Contact Point Architecture →</a></nav>
+<footer class="tu-footer">
+<p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
+<p class="meta">Tennis Unified Library · Tennis Future Lab · Research Index</p>
+</footer>
 </body>
 </html>
