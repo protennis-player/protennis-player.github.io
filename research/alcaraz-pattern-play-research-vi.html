@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+<link rel="stylesheet" href="../styles.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Nghiên cứu mẫu hình thi đấu của Alcaraz: Từ trung lập đến tấn công đến cú thắng điểm</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,650;0,6..72,800;1,6..72,500&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f7f4;
+        --surface: #ffffff;
+        --surface-2: #ecefe9;
+        --ink: #17211b;
+        --ink-soft: #3d4a41;
+        --ink-faint: #5d6b61;
+        --line: #d3d9d0;
+        --accent: #14663f;
+        --accent-ink: #0d4a2d;
+        --accent-soft: #e2efe4;
+        --amber: #8a5a05;
+        --amber-bg: #faf0da;
+        --red: #9c2b1d;
+        --red-bg: #f9e7e2;
+        --chart-a: #14663f;
+        --chart-b: #c08a1e;
+        --chart-grid: #d3d9d0;
+        --video-bg: #101613;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0e130f;
+          --surface: #171d18;
+          --surface-2: #1f2721;
+          --ink: #e9ede7;
+          --ink-soft: #c3ccc2;
+          --ink-faint: #9aa79b;
+          --line: #333e35;
+          --accent: #63cf96;
+          --accent-ink: #8fe0b2;
+          --accent-soft: #1d2f24;
+          --amber: #e9bd63;
+          --amber-bg: #2e2716;
+          --red: #f0947f;
+          --red-bg: #33201b;
+          --chart-a: #63cf96;
+          --chart-b: #e9bd63;
+          --chart-grid: #333e35;
+          --video-bg: #000000;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.62;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px 72px; }
+      h1, h2, h3 { font-family: "Newsreader", Georgia, serif; line-height: 1.15; color: var(--ink); }
+      h1 { font-size: clamp(2rem, 6vw, 3.1rem); font-weight: 800; margin: 0 0 14px; letter-spacing: -0.01em; }
+      h2 { font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 650; margin: 0 0 10px; }
+      h3 { font-size: 1.22rem; font-weight: 650; margin: 0 0 6px; }
+      p { margin: 0 0 14px; }
+      a { color: var(--accent-ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+      a:hover { text-decoration-thickness: 2px; }
+      .kicker {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em;
+        text-transform: uppercase; color: var(--accent-ink); margin: 0 0 10px;
+      }
+      .lede { font-size: 1.13rem; color: var(--ink-soft); max-width: 68ch; }
+      header.hero { padding: 40px 0 8px; }
+      .src-tag {
+        display: inline-block; font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em;
+        padding: 2px 8px; border-radius: 999px; vertical-align: 2px;
+        background: var(--accent-soft); color: var(--accent-ink); white-space: nowrap;
+      }
+      .src-tag.unofficial { background: var(--amber-bg); color: var(--amber); }
+      .src-tag.general { background: var(--surface-2); color: var(--ink-soft); }
+      .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 26px 0 6px; }
+      .stat {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+        padding: 14px 14px 12px; min-width: 0; overflow-wrap: break-word;
+      }
+      .stat b {
+        display: block; font-family: "Newsreader", Georgia, serif;
+        font-size: 1.9rem; font-weight: 800; line-height: 1; color: var(--accent-ink); margin-bottom: 6px;
+      }
+      .stat span { display: block; font-size: 0.82rem; line-height: 1.4; color: var(--ink-soft); }
+      section { margin-top: 52px; }
+      .section-head { border-top: 3px solid var(--accent); padding-top: 18px; margin-bottom: 16px; }
+      .section-head p { color: var(--ink-soft); max-width: 70ch; margin: 0; }
+      /* Videos */
+      .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      figure.video { margin: 0; background: var(--video-bg); border-radius: 12px; overflow: hidden; }
+      figure.video video { display: block; width: 100%; aspect-ratio: 9 / 14; max-height: 560px; object-fit: contain; background: var(--video-bg); }
+      figure.video figcaption { padding: 10px 14px 12px; color: #e9ede7; font-size: 0.88rem; line-height: 1.45; }
+      figure.video figcaption b { color: #ffffff; }
+      .limits {
+        margin-top: 16px; background: var(--amber-bg); border: 1px solid var(--line);
+        border-radius: 10px; padding: 14px 18px; font-size: 0.95rem; color: var(--ink);
+      }
+      .limits b { color: var(--amber); }
+      .limits p { margin: 0 0 8px; }
+      .limits p:last-child { margin-bottom: 0; }
+      .sheet { margin-top: 16px; }
+      .sheet img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); display: block; }
+      .sheet figcaption { font-size: 0.85rem; color: var(--ink-faint); margin-top: 8px; }
+      /* Takeaways */
+      ol.takeaways { margin: 0; padding: 0; list-style: none; counter-reset: tk; }
+      ol.takeaways li {
+        counter-increment: tk; position: relative; padding: 14px 0 14px 52px;
+        border-bottom: 1px solid var(--line);
+      }
+      ol.takeaways li:last-child { border-bottom: none; }
+      ol.takeaways li::before {
+        content: counter(tk); position: absolute; left: 0; top: 12px;
+        width: 36px; height: 36px; border-radius: 50%;
+        background: var(--accent); color: #ffffff;
+        font-family: "Newsreader", Georgia, serif; font-weight: 800; font-size: 1.05rem;
+        display: flex; align-items: center; justify-content: center;
+      }
+      @media (prefers-color-scheme: dark) { ol.takeaways li::before { color: #0e130f; } }
+      ol.takeaways b.lead { color: var(--ink); }
+      /* Tabs */
+      .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 0; }
+      .tabs button {
+        font: inherit; font-weight: 700; font-size: 1rem; cursor: pointer;
+        min-height: 44px; padding: 10px 20px; border-radius: 10px 10px 0 0;
+        border: 1px solid var(--line); border-bottom: none;
+        background: var(--surface-2); color: var(--ink-soft);
+      }
+      .tabs button[aria-selected="true"] { background: var(--surface); color: var(--accent-ink); box-shadow: inset 0 3px 0 var(--accent); }
+      .tabs button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .panel {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 0 12px 12px 12px;
+        padding: 24px 22px 10px;
+      }
+      .panel[hidden] { display: none; }
+      .panel h3 { margin-top: 22px; }
+      .panel h3:first-child { margin-top: 0; }
+      .phase-flow {
+        display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+        font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.82rem; font-weight: 600;
+        color: var(--ink-soft); margin-bottom: 18px;
+      }
+      .phase-flow .on { background: var(--accent); color: #ffffff; padding: 4px 12px; border-radius: 999px; }
+      @media (prefers-color-scheme: dark) { .phase-flow .on { color: #0e130f; } }
+      .phase-flow .off { background: var(--surface-2); padding: 4px 12px; border-radius: 999px; }
+      ul.tight { margin: 0 0 14px; padding-left: 20px; }
+      ul.tight li { margin-bottom: 8px; }
+      .callout {
+        background: var(--accent-soft); border-radius: 10px; padding: 14px 18px; margin: 0 0 16px;
+      }
+      .callout p { margin: 0; }
+      .warn {
+        background: var(--red-bg); border-radius: 10px; padding: 14px 18px; margin: 0 0 16px;
+      }
+      .warn p { margin: 0; }
+      .warn b { color: var(--red); }
+      /* Charts */
+      figure.chart { margin: 18px 0 20px; background: var(--surface-2); border-radius: 12px; padding: 18px 18px 12px; }
+      figure.chart figcaption { font-size: 0.88rem; color: var(--ink-soft); margin-top: 10px; }
+      figure.chart figcaption b { color: var(--ink); }
+      .chart-title { font-weight: 700; font-size: 0.98rem; margin: 0 0 12px; color: var(--ink); }
+      svg text { font-family: "Archivo", system-ui, sans-serif; }
+      .bar-a { fill: var(--chart-a); }
+      .bar-b { fill: var(--chart-b); }
+      .bar-track { fill: var(--bg); }
+      .svg-label { fill: var(--ink); font-size: 13px; font-weight: 600; }
+      .svg-val { fill: var(--ink); font-size: 13px; font-weight: 700; }
+      .svg-sub { fill: var(--ink-faint); font-size: 12px; }
+      .svg-axis { stroke: var(--chart-grid); stroke-width: 1; }
+      .chart-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      @media (max-width: 640px) { .chart-pair { grid-template-columns: 1fr; } }
+      /* Tables */
+      .table-scroll { overflow-x: auto; margin: 0 0 18px; }
+      table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 0.94rem; }
+      th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      th { font-weight: 700; color: var(--ink); background: var(--surface-2); }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      caption { text-align: left; font-weight: 700; padding-bottom: 8px; color: var(--ink); }
+      /* Cards for studies / drills */
+      .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+      .card h3 { font-size: 1.08rem; }
+      .card p { font-size: 0.95rem; color: var(--ink-soft); margin: 0; }
+      .card p b { color: var(--ink); }
+      .label {
+        display: inline-block; font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 0.7rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+        padding: 3px 9px; border-radius: 999px; margin-bottom: 10px;
+      }
+      .label.measured { background: var(--accent-soft); color: var(--accent-ink); }
+      .label.heuristic { background: var(--amber-bg); color: var(--amber); }
+      .label.danger { background: var(--red-bg); color: var(--red); }
+      .drill-num {
+        font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.78rem;
+        color: var(--ink-faint); font-weight: 600;
+      }
+      ul.dont { margin: 0; padding: 0; list-style: none; }
+      ul.dont li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+      ul.dont li:last-child { border-bottom: none; }
+      ul.verify { margin: 0; padding-left: 20px; }
+      ul.verify li { margin-bottom: 9px; }
+      .sources { font-size: 0.92rem; }
+      .sources h3 { margin-top: 24px; font-size: 1.05rem; }
+      .sources ul { margin: 0 0 8px; padding-left: 20px; }
+      .sources li { margin-bottom: 7px; overflow-wrap: anywhere; }
+      footer { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 18px; font-size: 0.88rem; color: var(--ink-faint); }
+      @media (max-width: 640px) {
+        body { font-size: 16px; }
+        .stat-row { grid-template-columns: 1fr 1fr; }
+        .video-grid { grid-template-columns: 1fr; }
+        figure.video video { max-height: 480px; }
+        .cards { grid-template-columns: 1fr; }
+        .panel { padding: 20px 16px 6px; border-radius: 0 0 12px 12px; }
+        .tabs button { flex: 1 1 30%; padding: 10px 8px; font-size: 0.95rem; }
+        .src-tag { white-space: normal; }
+        table { min-width: 0; font-size: 0.88rem; }
+        th, td { padding: 8px 8px; }
+      }
+    </style>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="canonical" href="https://protennis-player.github.io/research/alcaraz-pattern-play-research-vi.html">
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/alcaraz-pattern-play-research.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/alcaraz-pattern-play-research-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/alcaraz-pattern-play-research.html">
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1{color:#14201a}}</style>
+</head>
+  <body>
+<header class="site-top">
+  <a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a>
+  <nav class="site-nav" aria-label="Các mục">
+    <a href="../index-vi.html">Nghiên cứu quần vợt</a>
+    <a href="index-vi.html" class="active">Mục lục nghiên cứu</a>
+    <a href="../index-vi.html#stroke-guides">Hướng dẫn cú đánh</a>
+    <a href="taichi-volley-vi.html">Volley Thái Cực</a>
+    <span class="lang-toggle"><a href="alcaraz-pattern-play-research.html">EN</a> | <a href="alcaraz-pattern-play-research-vi.html" aria-current="page">VI</a></span>
+      </nav>
+  <div class="site-right">Tennis Unified Library</div>
+</header>
+<div class="breadcrumb"><a href="../index-vi.html">Nghiên cứu quần vợt</a> / <a href="index-vi.html">Mục lục nghiên cứu</a> / Nghiên cứu mẫu hình thi đấu của Alcaraz: Từ trung lập đến tấn công đến cú thắng điểm</div>
+
+    <div class="wrap">
+      <header class="hero">
+        <p class="kicker">Nghiên cứu chuyên sâu · Chiến thuật &amp; Xây dựng điểm số</p>
+        <h1>Mẫu hình thi đấu của Alcaraz: Từ trung lập đến tấn công đến cú thắng điểm</h1>
+        <p class="lede">Cách Carlos Alcaraz xây dựng một điểm theo từng giai đoạn — giữ đường bóng trung lập bằng cú trái tay, chuyển sang tấn công bằng cú thuận tay và cú đỡ giao bóng, rồi kết thúc bằng cú bỏ nhỏ và lên lưới. Mọi con số bên dưới đều được ghi nhãn theo nguồn: <span class="src-tag">ATP / Infosys</span> dữ liệu theo dõi gốc, <span class="src-tag unofficial">Tennis Abstract MCP</span> chấm điểm cộng đồng (không chính thức), hoặc <span class="src-tag general">Đã bình duyệt</span> các chuẩn mực đỉnh cao chung <em>không</em> được đo trên Alcaraz.</p>
+      </header>
+
+      <section id="video">
+        <div class="section-head">
+          <h2>Xem trước: đoạn reel Turin</h2>
+          <p>Alcaraz đấu Frances Tiafoe, Nitto ATP Finals, Torino (sân cứng trong nhà). Đoạn phim cho thấy chuỗi mẫu hình mà trang này ghi lại: các cú thuận tay chéo nặng từ sau vạch cuối sân, bước vào khi bóng đáp ngắn lại, một pha đổi hướng dọc biên, các pha áp sát sau cú ép bóng, và các pha kết thúc bằng cú volley / cú bỏ nhỏ — với Tiafoe liên tục bị đẩy ra rộng và sâu ở phía trái tay.</p>
+        </div>
+        <div class="video-grid">
+          <figure class="video">
+            <video controls preload="metadata" playsinline src="../media/alcaraz-pattern-play-research/pattern_reel.mp4"></video>
+            <figcaption><b>Tốc độ gốc (46 s).</b> Điểm nhấn phát sóng trận Alcaraz đấu Tiafoe, Turin.</figcaption>
+          </figure>
+          <figure class="video">
+            <video controls preload="metadata" playsinline src="../media/alcaraz-pattern-play-research/pattern_slowmotion_0.5x.mp4"></video>
+            <figcaption><b>Chậm 0.5×.</b> Hãy quan sát pha thu hồi vị trí về tâm sân sau mỗi cú đánh và pha bước vào trước các bóng đáp ngắn.</figcaption>
+          </figure>
+        </div>
+        <div class="limits">
+          <p><b>Nguồn gốc.</b> Đây là bài đăng lại của trang Facebook Baseline Highlights từ hình ảnh phát sóng Tennis TV / ATP (liên kết do người dùng cung cấp, đăng ngày 2026-11-16) — không phải bản tải lên chính thức của ATP. Bảng điểm trên màn hình trong một khung hình ghi Alcaraz 4–1, 40–15.</p>
+          <p><b>Giới hạn.</b> Đây là bản tổng hợp điểm nhấn đã biên tập qua nhiều điểm. Chuỗi từng cú đánh chính xác, độ dài đường bóng và tần suất mẫu hình <b>không thể</b> đếm một cách đáng tin cậy từ đoạn reel này, và không có tốc độ cú đánh hay giá trị độ xoáy nào được hiển thị. Hãy xem nó chỉ như một điểm neo hình ảnh — mọi nhận định về mẫu hình và con số trên trang này đều đến từ nghiên cứu có nguồn bên dưới, không phải từ video.</p>
+        </div>
+        <figure class="sheet">
+          <img src="../media/alcaraz-pattern-play-research/contact_sheet.jpg" alt="Bảng khung hình từ đoạn reel điểm nhấn Alcaraz đấu Tiafoe tại Turin, cho thấy vị trí trong đường bóng, các pha áp sát lưới và các pha kết thúc" width="720" height="960" loading="lazy" />
+          <figcaption>Bảng khung hình — các khung hình lấy mẫu ở 2 fps từ đoạn reel. Hữu ích để đọc vị trí sân (Tiafoe bị đẩy sâu đến đâu, Alcaraz thu hồi vị trí về tâm sân như thế nào), không phải để đếm mẫu hình.</figcaption>
+        </figure>
+      </section>
+
+      <section id="takeaways">
+        <div class="section-head">
+          <h2>Điểm chính yếu</h2>
+        </div>
+        <ol class="takeaways">
+          <li><b class="lead">Anh thắng ngắn trước, rồi thắng dài.</b> Tại Queen's 2023, 75% số điểm của anh kết thúc trong 0–4 cú đánh và khoảng đó tạo ra chênh lệch điểm lớn nhất của anh (+27). Thế nhưng dữ liệu chấm điểm trong 52 tuần gần nhất cho thấy tỷ lệ thắng của anh <em>tăng</em> khi đường bóng dài ra — 51.3% ở 1–3 cú đánh lên tới 59.6% ở 10+ cú đánh. Anh không phải tay vợt thuần đánh phủ đầu; anh sống sót qua cú đánh đầu rồi bền bỉ hơn đối thủ. <span class="src-tag">ATP / Infosys</span> <span class="src-tag unofficial">Tennis Abstract MCP</span></li>
+          <li><b class="lead">Cú thuận tay là động cơ mẫu hình; cú trái tay là chốt giữ mẫu hình.</b> Alcaraz đánh 57–58% cú thuận tay trong các mẫu một trận ATP, chạy vòng qua cú trái tay ở ô giao bóng bên trái (22 lần trong một trận chung kết; 38% số cú thuận tay của anh trong một trận khác), và dùng các cú thuận tay chéo nặng để đẩy đối thủ xuống sâu trước khi đổi bức tranh bằng một cú bỏ nhỏ, một pha đổi hướng dọc biên, hoặc một pha áp sát lưới. <span class="src-tag">ATP Brain Game</span> <span class="src-tag">Golden Set</span></li>
+          <li><b class="lead">Cú bỏ nhỏ là một hệ thống, không phải mẹo.</b> Trung bình giải đấu: 0.85 cú bỏ nhỏ thuận tay kết thúc đường bóng mỗi trận với 51.5% thắng. Alcaraz: 2.83 mỗi trận với 67.7% thắng (3.81 trên sân đất nện). Nó hiệu quả vì nó đi sau các quả bóng đường bóng 134 km/h — cao hơn hẳn mức trung bình 113–115 km/h của anh — với cùng một động tác chuẩn bị. Hãy sao chép <em>pha dàn dựng</em>, không chỉ cú đánh. <span class="src-tag">Golden Set / ATP</span></li>
+          <li><b class="lead">Giao bóng và đỡ giao bóng là các pha khởi đầu mẫu hình với hình học trái ngược nhau.</b> Ở giao bóng hai, Alcaraz đánh cao và rộng vào cú trái tay (Deuce T 59%, Ad wide 49% qua 80+ trận) trong khi Sinner ép vào người. Ở đỡ giao bóng, Alcaraz dẫn đầu Top 10 về thắng điểm với <em>cả</em> các cú đỡ giao bóng hai sâu (61.8%) và ngắn (58.8%) — điều quan trọng là độ xoáy nặng bật lên sau khi nảy, không chỉ nơi bóng rơi. <span class="src-tag">ATP / Infosys</span></li>
+          <li><b class="lead">Anh cần là người tấn công; Sinner thì không.</b> Qua 181 trận được chấm điểm từ 2023, Alcaraz thắng 93% khi cả mức tấn công trong đường bóng và mức tấn công khi đỡ giao bóng của anh đều trên trung bình giải đấu, nhưng chỉ 65% khi cả hai đều dưới. Khoảng cách của Sinner chỉ là 7 điểm phần trăm. Đó là khác biệt chiến thuật Alcaraz-đấu-Sinner được đo rõ ràng nhất. <span class="src-tag unofficial">Phân tích thứ cấp MCP</span></li>
+          <li><b class="lead">Với tay vợt phong trào, bài học có thể chuyển giao là trình tự, không phải khả năng tạo cú đánh:</b> giao bóng vào một điểm → chờ cú thuận tay → đánh vào mục tiêu chéo lớn trước → chỉ đổi hướng khi bóng ngắn, ở phía trong và cân bằng → chỉ áp sát hoặc bỏ nhỏ sau khi đối thủ bị ghim sâu. Tài liệu đã bình duyệt ủng hộ sự thống trị của bốn cú đánh đầu và vị trí sân; nó <em>không</em> xác thực việc sao chép các cú thắng điểm khi đang chạy hoặc các cú bỏ nhỏ phòng thủ. <span class="src-tag general">Đã bình duyệt</span></li>
+        </ol>
+        <div class="stat-row">
+          <div class="stat"><b>75%</b><span>số điểm của Alcaraz tại Queen's 2023 kết thúc trong 0–4 cú đánh — nơi chênh lệch lớn nhất của anh đến từ đó (+27) <span class="src-tag">ATP / Infosys</span></span></div>
+          <div class="stat"><b>2.83</b><span>cú bỏ nhỏ thuận tay kết thúc đường bóng mỗi trận với 67.7% thắng — trung bình giải đấu là 0.85 với 51.5% <span class="src-tag">Golden Set / ATP</span></span></div>
+          <div class="stat"><b>61.8%</b><span>số điểm thắng bằng các cú đỡ giao bóng hai sâu — số 1 trong Top 10 tay vợt đỡ giao bóng năm 2023 <span class="src-tag">ATP Return Tracker</span></span></div>
+          <div class="stat"><b>93%</b><span>tỷ lệ thắng trận khi mức tấn công của anh trên trung bình giải đấu — chỉ 65% khi nó ở dưới <span class="src-tag unofficial">Phân tích MCP</span></span></div>
+        </div>
+      </section>
+
+      <section id="phases">
+        <div class="section-head">
+          <h2>Ba giai đoạn của một điểm của Alcaraz</h2>
+          <p>Xây dựng điểm số là một trình tự: giữ đường bóng trung lập, chuyển đường bóng sang tấn công, rồi kết thúc. Hãy chuyển các giai đoạn bên dưới — mỗi giai đoạn chỉ liệt kê những gì dữ liệu theo dõi và chấm điểm thực sự ghi lại, với các khoảng trống được đánh dấu khi không có con số đã xác thực.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Các giai đoạn xây dựng điểm số">
+          <button role="tab" id="tab-neutral" aria-controls="panel-neutral" aria-selected="true">1 · Trung lập</button>
+          <button role="tab" id="tab-offensive" aria-controls="panel-offensive" aria-selected="false" tabindex="-1">2 · Tấn công</button>
+          <button role="tab" id="tab-winner" aria-controls="panel-winner" aria-selected="false" tabindex="-1">3 · Cú thắng điểm</button>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-neutral" aria-labelledby="tab-neutral">
+          <div class="phase-flow"><span class="on">TRUNG LẬP</span> → <span class="off">TẤN CÔNG</span> → <span class="off">CÚ THẮNG ĐIỂM</span></div>
+          <h3>Cấu trúc đường bóng: điểm ngắn chiếm ưu thế, điểm dài có lợi cho anh</h3>
+          <p>Tại Queen's 2023 (sân cỏ, 696 điểm qua hành trình vô địch của anh), ba phần tư số điểm của Alcaraz kết thúc trong vòng bốn cú đánh — giao bóng, đỡ giao bóng, Serve+1, Return+1, điều ATP gọi là quần vợt "hai chạm". Chênh lệch điểm của anh lớn nhất chính tại đó. <span class="src-tag">ATP / Infosys, Queen's 2023</span></p>
+          <figure class="chart">
+            <p class="chart-title">Phân bố độ dài đường bóng — Alcaraz, Queen's 2023 (696 điểm)</p>
+            <svg viewBox="0 0 640 182" role="img" aria-label="Biểu đồ cột: 75 phần trăm số điểm kết thúc trong 0 đến 4 cú đánh với chênh lệch cộng 27; 20 phần trăm trong 5 đến 8 cú đánh, cộng 20; 5 phần trăm trong 9 cú đánh trở lên, cộng 9.">
+              <text class="svg-label" x="0" y="26">0–4</text>
+              <rect class="bar-track" x="64" y="10" width="400" height="22" rx="4"></rect>
+              <rect class="bar-a" x="64" y="10" width="400" height="22" rx="4"></rect>
+              <text class="svg-val" x="472" y="26">75% · +27</text>
+              <text class="svg-label" x="0" y="76">5–8</text>
+              <rect class="bar-track" x="64" y="60" width="400" height="22" rx="4"></rect>
+              <rect class="bar-a" x="64" y="60" width="107" height="22" rx="4"></rect>
+              <text class="svg-val" x="179" y="76">20% · +20</text>
+              <text class="svg-label" x="0" y="126">9+</text>
+              <rect class="bar-track" x="64" y="110" width="400" height="22" rx="4"></rect>
+              <rect class="bar-a" x="64" y="110" width="27" height="22" rx="4"></rect>
+              <text class="svg-val" x="99" y="126">5% · +9</text>
+              <text class="svg-sub" x="64" y="156">Tỷ lệ điểm trong mỗi khoảng độ dài đường bóng (cú đánh), kèm chênh lệch điểm của Alcaraz.</text>
+              <text class="svg-sub" x="64" y="174">Nguồn: ATP / Infosys Beyond The Numbers, Queen's 2023.</text>
+            </svg>
+          </figure>
+          <p>Nhưng góc nhìn dài hạn làm phức tạp nhãn "tay vợt đánh phủ đầu". Qua 33 trận được chấm điểm trong 52 tuần gần nhất, độ dài đường bóng trung bình của anh là 4.0 cú đánh (3.9 khi giao bóng, 4.1 khi đỡ giao bóng) và tỷ lệ thắng của anh <em>tăng</em> theo độ dài đường bóng — hồ sơ trái ngược với một tay vợt thuần mạo hiểm Serve+1. <span class="src-tag unofficial">Tennis Abstract MCP</span> (52 tuần gần nhất; cộng đồng chấm điểm, không chính thức)</p>
+          <div class="table-scroll">
+            <table>
+              <caption>% thắng theo độ dài đường bóng tính bằng cú đánh — 52 tuần gần nhất, các trận được chấm điểm</caption>
+              <thead><tr><th>Tay vợt</th><th class="num">1–3</th><th class="num">4–6</th><th class="num">7–9</th><th class="num">10+</th></tr></thead>
+              <tbody>
+                <tr><td><b>Alcaraz</b></td><td class="num">51.3%</td><td class="num">57.8%</td><td class="num">55.1%</td><td class="num">59.6%</td></tr>
+                <tr><td>Sinner</td><td class="num">55.3%</td><td class="num">—</td><td class="num">—</td><td class="num">52.7%</td></tr>
+                <tr><td>Djokovic</td><td class="num">50.9%</td><td class="num">—</td><td class="num">—</td><td class="num">53.9%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:0.9rem;color:var(--ink-faint)">Các giá trị khoảng giữa của Sinner và Djokovic không được công bố trong bảng nguồn; chỉ có các điểm đầu-cuối. Nguồn: Tennis Abstract MCP rally leaders (chấm điểm cộng đồng, không chính thức).</p>
+          <h3>Động cơ thuận tay, tấm chắn trái tay</h3>
+          <ul class="tight">
+            <li><b>Tỷ lệ thuận tay:</b> 58% số cú đánh cuối sân tại Queen's 2023 (379 cú thuận tay so với 278 cú trái tay), ở tốc độ trung bình 73 mph so với 60 mph của cú trái tay. <span class="src-tag">ATP / Infosys</span> Trong mẫu MCP 52 tuần, tỷ lệ thuận tay thấp hơn — 50.7% — một hiệu ứng pha trộn mặt sân/đối thủ; hãy luôn đọc mẫu kèm con số.</li>
+            <li><b>Cú trái tay giữ mẫu hình:</b> trong trận chung kết Indian Wells 2023, cú trái tay của Alcaraz chỉ tạo ra 1 cú thắng điểm nhưng ép 13 lỗi (cú thuận tay: 9 cú thắng điểm, ép 9), và ở một đoạn anh đánh 43 cú trái tay liên tiếp không lỗi — sẵn sàng đấu trái tay với trái tay từ vị trí sân vượt trội. <span class="src-tag">ATP Brain Game</span></li>
+            <li><b>Biến hóa trong pha trao đổi:</b> ở điểm set Indian Wells 2024 đấu Medvedev, Alcaraz kiểm soát pha thuận tay đấu thuận tay chéo sân ở ô deuce, luân phiên quất mạnh bóng và lốp cao để phá nhịp — Medvedev là người cuối cùng đánh hỏng pha đổi hướng dọc biên. <span class="src-tag">ATP Brain Game</span></li>
+          </ul>
+          <div class="warn">
+            <p><b>Khoảng trống trung thực — vị trí sân.</b> Không có con số "% cú đánh thực hiện bên trong vạch cuối sân" hay khoảng cách tiếp xúc trung bình do ATP công bố cho Alcaraz trong các nguồn tìm thấy, và không con số nào được trích dẫn ở đây. Điều được ghi lại là vị trí của anh phụ thuộc vào đối thủ: trước tay vợt giao bóng lên lưới Jan-Lennard Struff tại Madrid, phân tích ATP ghi lại chỉ 3 cú đỡ giao bóng trong vòng 4 m từ vạch cuối sân và <em>không cú nào</em> ở bên trong — thường lùi 6 m trở lên, đánh đỡ bóng chìm xuống để ép lỗi volley. Đứng sâu trước tay vợt lao lên lưới, đứng trong trước giao bóng hai. Bất kỳ con số đơn lẻ nào kiểu "Alcaraz đứng X% ở bên trong" đều sẽ là bịa đặt.</p>
+          </div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-offensive" aria-labelledby="tab-offensive" hidden>
+          <div class="phase-flow"><span class="off">TRUNG LẬP</span> → <span class="on">TẤN CÔNG</span> → <span class="off">CÚ THẮNG ĐIỂM</span></div>
+          <h3>Mẫu hình giao bóng: kéo họ ra rộng, đá bóng xoáy vào cú trái tay</h3>
+          <p>Giao bóng một tại Queen's 2023 đi rộng 44% thời gian ở <em>cả hai</em> ô — "kéo đối thủ ra khỏi sân để lập tức mở khoảng trống" — và 39% số giao bóng một của anh (91/235) không bị đỡ lại, nuôi chiến thuật đánh phủ đầu. Ở giao bóng hai, hình học nhất quán qua các mẫu: bóng xoáy cao vào cú trái tay. <span class="src-tag">ATP / Infosys</span></p>
+          <div class="table-scroll">
+            <table>
+              <caption>Hướng giao bóng hai — Alcaraz</caption>
+              <thead><tr><th>Mẫu</th><th class="num">Deuce wide</th><th class="num">Deuce body</th><th class="num">Deuce T</th><th class="num">Ad wide</th><th class="num">Ad body</th><th class="num">Ad T</th></tr></thead>
+              <tbody>
+                <tr><td>Queen's 2023 (5 trận)</td><td class="num">7%</td><td class="num">35%</td><td class="num">58%</td><td class="num">45%</td><td class="num">45%</td><td class="num">10%</td></tr>
+                <tr><td>80+ trận, 3 mùa giải</td><td class="num">14%</td><td class="num">27%</td><td class="num"><b>59%</b></td><td class="num"><b>49%</b></td><td class="num">38%</td><td class="num">13%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="tight">
+            <li><b>Điểm thắng bằng giao bóng hai:</b> 55% qua mẫu 80+ trận, so với trung bình giải đấu 51% và 54% của Sinner. <span class="src-tag">ATP / Infosys</span> (Mức 70.8% dẫn đầu giải tại Turin 2026 là một mẫu trong nhà 4 trận đang nóng — không phải chuẩn mực mùa giải.)</li>
+            <li><b>Cú thuận tay Serve+1:</b> được mô tả về mặt định tính là đỉnh cao — Alexander Zverev gọi cú giao bóng cộng một của Alcaraz là "hoàn toàn tuyệt vời" tại Turin. Nhưng <b>không tìm thấy % cú thuận tay Serve+1 theo mùa do ATP công bố cho Alcaraz</b>; con số Serve+1 95% nổi tiếng thuộc về Nadal (chung kết Rogers Cup 2018), không phải Alcaraz. Xem mục Không thể xác thực.</li>
+          </ul>
+          <h3>Đỡ giao bóng +1: cú đỡ giao bóng hai tốt nhất trong Top 10</h3>
+          <div class="callout">
+            <p>Trong ATP Return Tracker 2023 (Top 10), Alcaraz xếp <b>số 1 về điểm thắng bằng các cú đỡ giao bóng hai sâu (61.8%)</b> và <b>số 1 bằng các cú ngắn (58.8%)</b> — dù chỉ 26.1% số cú đỡ giao bóng hai của anh thực sự rơi sâu (thứ 5). Cơ chế là hành vi của bóng: lực và độ xoáy nặng bật khỏi mặt sân và dồn ép động tác vung vợt ra sau Serve+1 của người giao bóng, sau đó anh tiếp tục tấn công. <span class="src-tag">ATP / Infosys Return Tracker</span></p>
+          </div>
+          <ul class="tight">
+            <li><b>Đỡ giao bóng một:</b> trong mẫu MCP 52 tuần, anh đưa nhiều giao bóng một trở lại cuộc chơi hơn tất cả trừ 4 trong 36 tay vợt có 10+ trận được chấm điểm, <em>và</em> thắng nhiều điểm đỡ giao bóng trong cuộc chơi hơn gần như bất kỳ ai — không có đánh đổi số lượng/chất lượng. Trước Djokovic, anh đưa 76.5% giao bóng một vào cuộc chơi (chung kết Australian Open) và 75% (bán kết US Open), giữ tỷ lệ thắng giao bóng một của Djokovic ở 65.9% / 66.1%. <span class="src-tag unofficial">Tennis Abstract MCP — không chính thức</span></li>
+            <li><b>Tư thế đứng đỡ giao bóng:</b> không tồn tại con số "% bên trong vạch cuối sân" do ATP công bố. Các tuyên bố blog ghi tay (ví dụ "ở bên trong ở 71% giao bóng hai của Sinner") dùng mã hóa video riêng không có xác thực ATP và được xem ở đây là chưa xác thực.</li>
+          </ul>
+          <h3>Cú thuận tay chạy vòng: mẫu hình được đo rõ ràng nhất của anh</h3>
+          <ul class="tight">
+            <li><b>Chung kết Indian Wells 2024:</b> 22 cú thuận tay chạy vòng từ ô ad — 4 lỗi bị ép, chỉ 2 lỗi của chính anh. <span class="src-tag">ATP Brain Game</span></li>
+            <li><b>Chung kết Indian Wells 2023:</b> 30 trong 79 cú thuận tay của anh (38%) là các cú chạy vòng từ ô ad, nâng cú trái tay thành cú thuận tay. <span class="src-tag">ATP Brain Game</span></li>
+            <li>Tài liệu huấn luyện phân biệt cú inside-out (không đổi hướng, vào cú trái tay của đối thủ) với cú inside-in (đổi hướng 90° vào khoảng sân trống) — nhưng các bảng theo dõi Alcaraz tìm thấy không tách hai loại này, nên không có tần suất nào được trích dẫn cho loại nào.</li>
+          </ul>
+          <h3>Vì sao tấn công không phải lựa chọn tùy ý với anh</h3>
+          <p>Qua 181 trận của Alcaraz được chấm điểm từ 2023, khi cả mức tấn công trong đường bóng và mức tấn công khi đỡ giao bóng của anh đều trên trung bình giải đấu, anh thắng <b>93%</b> số trận; khi cả hai đều dưới, chỉ <b>65%</b>. Sinner, qua 185 trận, chỉ cho thấy khoảng cách 7 điểm — anh thắng theo cả hai cách. Các mẫu hình của Alcaraz tồn tại để tạo ra vai trò người tấn công; khi đối thủ giữ anh ở thế phản ứng, lợi thế của anh thu hẹp. <span class="src-tag unofficial">Fault or Fiction / MCP</span> (phân tích thứ cấp các trận được chấm điểm; không chính thức)</p>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-winner" aria-labelledby="tab-winner" hidden>
+          <div class="phase-flow"><span class="off">TRUNG LẬP</span> → <span class="off">TẤN CÔNG</span> → <span class="on">CÚ THẮNG ĐIỂM</span></div>
+          <h3>Cú bỏ nhỏ: một hệ thống kết thúc với pha dàn dựng đo được</h3>
+          <p>Alcaraz đánh cú bỏ nhỏ thuận tay kết thúc đường bóng thường xuyên hơn gấp ba lần trung bình giải đấu, và thắng nó ở tỷ lệ mà giải đấu không tiệm cận. Trên sân đất nện, tần suất tăng thêm, lên 3.81 mỗi trận. <span class="src-tag">Golden Set Analytics via ATP</span></p>
+          <figure class="chart">
+            <p class="chart-title">Các cú bỏ nhỏ kết thúc đường bóng — Alcaraz so với trung bình giải đấu ATP</p>
+            <div class="chart-pair">
+              <svg viewBox="0 0 300 182" role="img" aria-label="Tần suất mỗi trận: cú bỏ nhỏ thuận tay Alcaraz 2.83, thuận tay giải đấu 0.85, trái tay Alcaraz 1.34, trái tay giải đấu 1.05.">
+                <text class="svg-label" x="0" y="14">Mỗi trận</text>
+                <text class="svg-sub" x="0" y="43">Alcaraz FH</text>
+                <rect class="bar-a" x="84" y="30" width="180" height="16" rx="3"></rect>
+                <text class="svg-val" x="84" y="62">2.83</text>
+                <text class="svg-sub" x="0" y="85">Tour FH</text>
+                <rect class="bar-b" x="84" y="72" width="54" height="16" rx="3"></rect>
+                <text class="svg-val" x="84" y="104">0.85</text>
+                <text class="svg-sub" x="0" y="127">Alcaraz BH</text>
+                <rect class="bar-a" x="84" y="114" width="85" height="16" rx="3"></rect>
+                <text class="svg-val" x="84" y="146">1.34</text>
+                <text class="svg-sub" x="0" y="169">Tour BH</text>
+                <rect class="bar-b" x="84" y="156" width="67" height="16" rx="3"></rect>
+                <text class="svg-val" x="178" y="169">1.05</text>
+              </svg>
+              <svg viewBox="0 0 300 182" role="img" aria-label="Tỷ lệ thắng: cú bỏ nhỏ thuận tay Alcaraz 67.7 phần trăm, thuận tay giải đấu 51.5, trái tay Alcaraz 52.1, trái tay giải đấu 39.7.">
+                <text class="svg-label" x="0" y="14">% điểm thắng</text>
+                <text class="svg-sub" x="0" y="43">Alcaraz FH</text>
+                <rect class="bar-a" x="84" y="30" width="122" height="16" rx="3"></rect>
+                <text class="svg-val" x="84" y="62">67.7%</text>
+                <text class="svg-sub" x="0" y="85">Tour FH</text>
+                <rect class="bar-b" x="84" y="72" width="93" height="16" rx="3"></rect>
+                <text class="svg-val" x="84" y="104">51.5%</text>
+                <text class="svg-sub" x="0" y="127">Alcaraz BH</text>
+                <rect class="bar-a" x="84" y="114" width="94" height="16" rx="3"></rect>
+                <text class="svg-val" x="84" y="146">52.1%</text>
+                <text class="svg-sub" x="0" y="169">Tour BH</text>
+                <rect class="bar-b" x="84" y="156" width="71" height="16" rx="3"></rect>
+                <text class="svg-val" x="164" y="169">39.7%</text>
+              </svg>
+            </div>
+            <figcaption><b>Vì sao nó hiệu quả — các chỉ số dàn dựng:</b> trước cú bỏ nhỏ, đối thủ đứng cách lưới 14.5 m (so với vị trí đường bóng trung bình 12.9 m trước Alcaraz), quả bóng đường bóng trước đó của Alcaraz di chuyển ở 134 km/h (so với trung bình 113–115 km/h của anh), và đối thủ phải bao phủ 10.9 m trong 2.1 s. Một trong sáu cú bỏ nhỏ thuận tay của anh đến ở điểm bẻ giao bóng hoặc điểm dẫn tới điểm bẻ giao bóng, thắng ở 71.4%. Nguồn: Golden Set Analytics / TDI qua ATP.</figcaption>
+          </figure>
+          <ul class="tight">
+            <li><b>Miami 2022, mọi lần thử (6 trận):</b> 50 cú bỏ nhỏ, 70% thắng (35/50) — bỏ nhỏ thuận tay 30 với 73%, trái tay 20 với 65%; 18 cú thắng điểm sạch; khi giao bóng 34 cú bỏ nhỏ thắng 74%, khi đỡ giao bóng 16 thắng 63%. Trong trận chung kết đấu Ruud, nó giảm xuống 36% (4/11) sau 79% (31/39) trong năm trận đầu — khả năng đoán trước của đối thủ rất quan trọng. <span class="src-tag">ATP / Infosys</span></li>
+            <li><b>Hãy đọc các mẫu số:</b> mức ~8.3 lần thử mỗi trận của Miami và 2.83 mỗi trận của Golden Set là các thước đo khác nhau — mọi lần thử so với chỉ các cú bỏ nhỏ thuận tay kết thúc đường bóng. Cả hai đều đồng ý về kết luận: khoảng 3× tần suất giải đấu ở mức ~16 điểm trên tỷ lệ thắng của giải đấu.</li>
+          </ul>
+          <h3>Kết thúc trên lưới: chọn lọc, rồi tàn nhẫn</h3>
+          <ul class="tight">
+            <li><b>Mức mùa giải:</b> Alcaraz thắng khoảng <b>75% số điểm trên lưới</b> — các ảnh chụp 562/748 qua 52 trận và 539/715 (75%) qua 48 trận. Hãy xem là ~75% kèm lưu ý về ngày lấy mẫu. <span class="src-tag general">Tennis Majors / ATP stats</span></li>
+            <li><b>Tần suất:</b> anh chỉ lên lưới ở ~1 trong 8 điểm — tần suất lên lưới 12.8% trong mẫu MCP được chấm điểm — và tỷ lệ thắng trên lưới của anh cao hơn 7.4 điểm trong các trận thắng so với các trận thua. <span class="src-tag unofficial">Phân tích MCP — không chính thức</span></li>
+            <li><b>Giao bóng lên lưới như một biến thể có mục tiêu:</b> trước Medvedev đỡ giao bóng từ hơn 6 m phía sau tại Indian Wells 2023, Alcaraz giao bóng lên lưới 10 lần và thắng 9. Đó là vũ khí theo cặp đấu, không phải mẫu hình nền. <span class="src-tag">ATP Brain Game</span></li>
+          </ul>
+          <h3>Các cú thắng điểm thuận tay — điều được và không được đếm</h3>
+          <p>Không tìm thấy phân tách theo mùa các cú thắng điểm thuận tay của Alcaraz theo hướng (dọc biên so với inside-in so với inside-out) trong các nguồn gốc, nên không có phân tách nào được trình bày ở đây. Các số đếm một trận tồn tại: chung kết Indian Wells 2023 — 9 cú thắng điểm thuận tay, 17 lỗi, 9 lỗi bị ép; chung kết Indian Wells 2024, set hai — 30 cú thuận tay tạo ra 3 cú thắng điểm, 2 lỗi, 5 lỗi bị ép. Tuyên bố huấn luyện cấp giải đấu rằng các cú thuận tay tạo ra ~70% số cú thắng điểm cuối sân là một khẳng định của O'Shannessy về giải đấu, không phải phép đo trên Alcaraz. Một đoạn trích Tennis Gazette liệt kê Alcaraz "FH DTL winner% 23.3" không đưa ra phương pháp hay mẫu số và <b>không</b> được dùng như con số đã xác thực.</p>
+        </div>
+      </section>
+
+      <section id="science">
+        <div class="section-head">
+          <h2>Khung đã bình duyệt</h2>
+          <p>Điều tài liệu học thuật nói về xây dựng điểm số nói chung. Không nghiên cứu nào trong số này đo Alcaraz — các quần thể được ghi nhãn trên mọi thẻ.</p>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <span class="label measured">Đã bình duyệt · Nam &amp; nữ đỉnh cao</span>
+            <h3>Khoảng 0–4 quyết định trận đấu</h3>
+            <p>Fitzpatrick et al. (2019; 984 trận, Roland Garros + Wimbledon 2016–17): các điểm thắng trong <b>0–4 cú đánh</b>, các điểm giao bóng một thắng và các điểm cuối sân thắng liên quan nhiều nhất đến chiến thắng; các cú ace, lỗi kép và tốc độ giao bóng liên quan ít nhất. Khoảng <b>72% số điểm nam Wimbledon kết thúc trong dưới 5 cú đánh</b>, và ~90% tay vợt thắng nhiều điểm ngắn hơn đã thắng trận. Hàm ý thực tế từ các tác giả: phân bổ luyện tập cho các đường bóng ngắn và các chiến thuật kết thúc điểm.</p>
+          </div>
+          <div class="card">
+            <span class="label measured">Đã bình duyệt · Nam &amp; nữ Wimbledon</span>
+            <h3>Bên trong khoảng 0–4: một bất đồng về Serve+1</h3>
+            <p>Fitzpatrick et al. (2021; 211 trận nam + 209 trận nữ Wimbledon, 2015–17): các điểm kết thúc ở 1, 2 và 4 cú đánh liên quan đến chiến thắng — nhưng <b>các điểm 3 cú đánh (cú kết thúc điểm Serve+1) thì không</b>. Điều đó trái với nhấn mạnh của giới phân tích về Serve+1 như cú kết thúc tức thì <em>trên sân cỏ</em>. Cả hai đều có thể đúng: Serve+1 quan trọng như một <em>pha dàn dựng</em> quyết định ai đánh cú 4–5 từ thế tấn công. Chỉ trích dẫn phía nào kèm lưu ý về mặt sân.</p>
+          </div>
+          <div class="card">
+            <span class="label measured">Đã bình duyệt · Nam đỉnh cao</span>
+            <h3>Vị trí phân tách người thắng — tỷ lệ hướng thì không</h3>
+            <p>Martínez-Gallego et al. (2013; 8 trận ATP 500 Valencia, theo dõi SAGIT): người thắng game dành nhiều thời gian hơn trong vùng tấn công (trung vị 50.88 s so với 44.74 s mỗi game) và ít hơn nhiều trong vùng phòng thủ (5.86 s so với 14.24 s). Quan trọng là, <b>không có khác biệt về tỷ lệ chéo sân so với dọc biên</b> giữa người thắng và người thua. Người thắng thắng bằng nơi họ đứng, không phải bằng cách đổi hướng thường xuyên hơn.</p>
+          </div>
+          <div class="card">
+            <span class="label measured">Đã bình duyệt · Phân tích tổng hợp</span>
+            <h3>Một đường bóng thực sự dài bao lâu?</h3>
+            <p>Pluim et al. (2023; tổng quan hệ thống 42 nghiên cứu): nam quốc tế trung bình <b>4.1 cú đánh mỗi đường bóng</b> và thời lượng 5.5 s — sân cỏ 4.3 s, sân cứng 5.6 s, sân đất nện 7.1 s. Phân tách 75/20/5 tại Queen's của Alcaraz nặng về điểm ngắn hơn một chút so với chuẩn mực nam, như kỳ vọng trên sân cỏ — không phải bằng chứng về một dấu ấn đường bóng độc nhất của Alcaraz.</p>
+          </div>
+          <div class="card">
+            <span class="label measured">Đã bình duyệt · Nam đỉnh cao</span>
+            <h3>Tấn công = một sự phá vỡ mẫu hình</h3>
+            <p>Carvalho et al. (2013/14) chính thức hóa các mẫu hình đường bóng bằng chỉ số Goal-Directed Displacement: các mẫu hình ổn định (chéo sân hoặc dọc biên) phá vỡ qua <b>biến thể song song</b> (chéo → dọc biên) hoặc <b>mở góc</b> (dịch chuyển ngang). Một "nhiễu loạn" là hành động làm mất cân bằng một đường bóng ổn định — tương đương học thuật của trung lập → tấn công: một sự phá vỡ đo được trong định vị tương đối, không chỉ đánh mạnh hơn. Công trình Hawk-Eye của Wei et al. (Australian Open 2012) bổ sung cơ chế: các quả bóng đến sâu hơn, nhanh hơn là những quả ép lỗi nhiều nhất.</p>
+          </div>
+          <div class="card">
+            <span class="label heuristic">Nguyên tắc huấn luyện · Không phải dữ liệu đã đo</span>
+            <h3>Wardlaw Directionals — một quy tắc quyết định, không phải định luật</h3>
+            <p>Hệ thống huấn luyện đại học của Paul Wardlaw: một <b>quả bóng ngoài</b> (băng qua cơ thể bạn) → giữ hướng chéo sân; một <b>quả bóng trong</b> (không băng qua cơ thể bạn) → bạn có thể đổi hướng kèm xoay người; chỉ thử pha đổi hướng 90° khi bóng ngắn trong lúc tiến về phía trước. Hình học là nhất quán — dọc biên nghĩa là lưới cao hơn và sân ngắn hơn — và nó khớp với sự phá vỡ biến thể song song của Carvalho. Nhưng <b>không tìm thấy nghiên cứu đã bình duyệt nào định lượng tỷ lệ lỗi đổi hướng dọc biên đỉnh cao</b>, và Wardlaw chưa được xác thực bằng các bảng tỷ lệ lỗi đỉnh cao đã công bố. Hãy dạy nó như một quy tắc quyết định, không bao giờ như sự thật đã đo.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contrast">
+        <div class="section-head">
+          <h2>Alcaraz đấu Sinner — chỉ ở nơi các nguồn thực sự so sánh</h2>
+          <p>Các so sánh mẫu hình trực tiếp hiếm trong các nguồn gốc. Bảng này chỉ chứa các khía cạnh mà một nguồn đã đo cho cả hai tay vợt; các diễn giải huấn luyện được ghi nhãn như vậy và không kèm bảng theo dõi.</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <caption>Các khía cạnh đối đầu đã đo</caption>
+            <thead><tr><th>Khía cạnh</th><th>Alcaraz</th><th>Sinner</th><th>Nguồn</th></tr></thead>
+            <tbody>
+              <tr><td>Hướng giao bóng hai (80+ trận)</td><td>Deuce T 59%; Ad wide 49% — bóng xoáy cao vào cú trái tay</td><td>Deuce body 44%; Ad body 63% — ép người đỡ giao bóng</td><td>ATP / Infosys 2024</td></tr>
+              <tr><td>Điểm thắng bằng giao bóng hai</td><td>55%</td><td>54% (trung bình giải đấu 51%)</td><td>ATP / Infosys 2024</td></tr>
+              <tr><td>Đỡ giao bóng 2 — % thắng đỡ sâu</td><td><b>61.8% (thứ 1)</b></td><td>58.3% (thứ 6)</td><td>ATP Return Tracker 2023</td></tr>
+              <tr><td>Đỡ giao bóng 2 — % thắng đỡ ngắn</td><td><b>58.8% (thứ 1)</b></td><td>55.1% (thứ 5)</td><td>ATP Return Tracker 2023</td></tr>
+              <tr><td>Phụ thuộc tấn công (từ 2023)</td><td><b>Cần tấn công:</b> 93% thắng khi là người tấn công so với 65% khi là người phản ứng — khoảng cách 28 điểm</td><td><b>Thắng theo cả hai cách:</b> khoảng cách 7 điểm; 103 trận "phản ứng" so với 52 của Alcaraz</td><td>Fault or Fiction / MCP (không chính thức)</td></tr>
+              <tr><td>Tần suất lên lưới (mẫu được chấm điểm)</td><td>12.8% số điểm</td><td>9.8% số điểm</td><td>Fault or Fiction / MCP (không chính thức)</td></tr>
+              <tr><td>% thắng đường bóng theo độ dài (52 tuần)</td><td>Tăng theo độ dài: 51.3% (1–3 cú đánh) → 59.6% (10+)</td><td>Phẳng hơn: 55.3% (1–3) → 52.7% (10+)</td><td>Tennis Abstract MCP (không chính thức)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Djokovic xuất hiện trong cùng bảng Return Tracker (sâu 61.5%, thứ 2; ngắn 55.4%, thứ 3) và là đối thủ trong dữ liệu đỡ giao bóng MCP ở trên — nhưng <b>không tìm thấy nguồn gốc nào so sánh trực tiếp tần suất mẫu hình Alcaraz đấu Djokovic</b> ngoài các bảng đỡ giao bóng đó. Các tuyên bố vượt quá điều đó sẽ là suy đoán. Các cách đọc huấn luyện (Alcaraz = sức bùng nổ cộng biến hóa xếp lớp sau tốc độ; Sinner = nhịp cuối sân không ngừng phải bị dồn ép và phá vỡ) là hợp lý và nhất quán với dữ liệu tấn công, nhưng các tuyên bố cụ thể của chúng — như tăng tốc độ 10–20 km/h sớm khi đấu Sinner — không có bảng theo dõi đã công bố nào đứng sau.</p>
+      </section>
+
+      <section id="drills">
+        <div class="section-head">
+          <h2>Bài tập mẫu hình cho tay vợt phong trào</h2>
+          <p>Dành cho tay vợt 3.0–5.0, tay vợt trẻ và huấn luyện viên. Hãy lấy trình tự, không lấy các cú đánh anh hùng. Mọi bài tập đều mang nhãn bằng chứng của nó.</p>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <span class="drill-num">BÀI TẬP 1</span><br /><span class="label measured">Đã đo — O'Shannessy + Fitzpatrick</span>
+            <h3>Đơn vị cú thuận tay Serve +1</h3>
+            <p>Hãy luyện cú giao bóng và quả bóng tiếp theo như một lần lặp, không phải các cú giao bóng riêng lẻ. Người giao bóng gọi mục tiêu (rộng deuce / rộng ad, theo các giao bóng một rộng 44%/44% của Alcaraz tại Queen's), đồng đội đưa một cú đỡ giao bóng dễ đoán, người giao bóng săn cú thuận tay vào mục tiêu chéo lớn. Hãy tính điểm <em>đơn vị</em> (giao bóng vào + thuận tay vào), không phải các cú ace. Lý do: 0–4 cú đánh quyết định ~70% số điểm đỉnh cao.</p>
+          </div>
+          <div class="card">
+            <span class="drill-num">BÀI TẬP 2</span><br /><span class="label measured">Đã đo — ATP Return Tracker</span>
+            <h3>Đỡ sâu hoặc nặng, rồi Return+1</h3>
+            <p>Trước giao bóng hai, hãy nhắm sâu vào giữa (không có góc cho người giao bóng) với chiều cao và độ xoáy thay vì một lần thử thắng điểm phẳng, rồi chơi tiếp Return+1. Alcaraz thắng 61.8% bằng các cú sâu và 58.8% ngay cả bằng các cú đỡ giao bóng hai ngắn vì bóng bật lên — chuyển giao cho phong trào là ưu tiên <em>vào + sâu/nặng</em> hơn <em>vào + mạnh</em>.</p>
+          </div>
+          <div class="card">
+            <span class="drill-num">BÀI TẬP 3</span><br /><span class="label heuristic">Nguyên tắc huấn luyện — Wardlaw</span>
+            <h3>Đường bóng chéo sân → chỉ đổi hướng khi có đèn xanh</h3>
+            <p>Đường bóng thuận tay chéo sân hợp tác vào các mục tiêu lớn. Bạn chỉ được đổi hướng dọc biên <em>chỉ</em> khi cả bốn điều kiện đúng: bóng ngắn (rơi bên trong vạch cuối sân), bóng trong (trôi về giữa), cân bằng và tiến về phía trước, đánh thẳng thay vì góc nhọn. Nếu không, hãy giữ chéo sân. Điều này luyện pha đổi hướng như một sự phá vỡ <em>đã giành được</em>, không phải thói quen.</p>
+          </div>
+          <div class="card">
+            <span class="drill-num">BÀI TẬP 4</span><br /><span class="label measured">Đã đo — số đếm ATP Brain Game</span>
+            <h3>Cú thuận tay chạy vòng từ ô ad</h3>
+            <p>Đưa bóng vào phía trái tay ở ô ad; chạy vòng để đánh cú thuận tay inside-out chéo sân vào cú trái tay của đối thủ (không đổi hướng), rồi thu hồi vị trí về giữa. Chỉ thêm cú inside-in (dọc biên) khi bóng đưa ngắn và bạn ở bên trong vạch cuối sân. Alcaraz làm điều này 22–30 lần trong các trận chung kết — nhưng chỉ khi bộ chân cho phép cân bằng. Một cú chạy vòng bị kéo giãn là một cú trái tay.</p>
+          </div>
+          <div class="card">
+            <span class="drill-num">BÀI TẬP 5</span><br /><span class="label measured">Đã đo — Martínez-Gallego</span>
+            <h3>Áp sát sau độ sâu, không sau hy vọng</h3>
+            <p>Đánh đường bóng chéo sân; khi bóng của bạn rơi qua điểm giữa từ vạch giao bóng đến vạch cuối sân <em>và</em> đối thủ ở sau vạch cuối sân hoặc mất cân bằng, hãy áp sát dọc biên (hoặc sau lưng họ) và khép lại. Chỉ tính điểm các pha áp sát từ bên trong hoặc quanh vạch cuối sân. Người thắng dành ~51 s so với ~45 s của người thua mỗi game trong vùng tấn công — vị trí đi trước cú volley.</p>
+          </div>
+          <div class="card">
+            <span class="drill-num">BÀI TẬP 6</span><br /><span class="label measured">Đã đo — dàn dựng Golden Set</span>
+            <h3>Bài tập điều kiện cú bỏ nhỏ</h3>
+            <p>Cú bỏ nhỏ chỉ được phép <em>chỉ</em> sau hai quả bóng sâu nặng đẩy đồng đội của bạn ra sau vạch cuối sân, đánh từ bên trong vạch cuối sân, với cùng động tác vung vợt ra sau như cú đánh thẳng. Đồng đội bắt đầu 1–2 m sau vạch cuối sân; nếu đồng đội ở trên hoặc bên trong vạch cuối sân, cú bỏ nhỏ bị cấm — hãy đánh thẳng thay thế. Các cú bỏ nhỏ của Alcaraz đi sau các quả bóng 134 km/h với đối thủ cách lưới 14.5 m: hãy tái tạo <em>khoảng cách</em>, không chỉ cảm giác chạm.</p>
+          </div>
+        </div>
+        <p style="margin-top:16px"><b>Lưu ý cho tay vợt trẻ</b> <span class="src-tag general">Kovalchik &amp; Reid 2017</span> — các đường bóng trẻ gần dài bằng các đường bóng chuyên nghiệp (trung vị 4.8 so với 5.0 cú đánh), nhưng các cú giao bóng trẻ đi vào giữa thường xuyên hơn gấp đôi và thắng ít điểm giao bóng hơn. Công việc mẫu hình cho tay vợt trẻ do đó nên nhấn mạnh <em>hướng</em> giao bóng (rộng / T, không phải giữa) và độ sâu đỡ giao bóng trước khi thêm biến hóa kiểu Alcaraz.</p>
+
+        <h3 style="margin-top:28px">Điều không nên sao chép</h3>
+        <ul class="dont">
+          <li><span class="label danger">Không sao chép</span><br /><b>Các cú bỏ nhỏ từ vị trí phòng thủ.</b> Tỷ lệ thắng bỏ nhỏ thuận tay 67.7% của Alcaraz phụ thuộc vào khả năng ngụy trang đỉnh cao, tốc độ trước đó và độ sâu của đối thủ. Các tay vợt giải đấu tăng dùng bỏ nhỏ thuận tay sau Alcaraz thấy tỷ lệ thắng của họ <em>giảm</em> từ 52.4% xuống 48.2% (Golden Set). Từ sau vạch cuối sân, khi bị kéo giãn, hoặc trước đối thủ trên vạch cuối sân, cú bỏ nhỏ phong trào là một món quà tặng.</li>
+          <li><span class="label danger">Không sao chép</span><br /><b>Các cú thắng điểm thuận tay khi chạy lúc bị kéo giãn như mặc định.</b> Alcaraz đôi khi thêm tốc độ khi chạy, nhưng lối chơi bóng rộng bình thường của anh là trung hòa — cú cắt sâu hoặc xoáy cuộn cao, thiết lập lại. Lối chơi phong trào mặc định trước bóng rộng: thiết lập lại cao, sâu, chéo sân. Cú thắng điểm quất roi là một điểm nhấn, không phải mẫu hình.</li>
+          <li><span class="label danger">Không sao chép</span><br /><b>Đổi hướng từ sau vạch cuối sân hoặc trước các quả bóng ngoài.</b> Dọc biên từ sâu hoặc rộng phải trả lưới cao hơn, sân ngắn hơn và góc cắt đồng thời. Martínez-Gallego thấy người thắng <em>không</em> đánh nhiều bóng dọc biên hơn người thua — họ thắng bằng vị trí. Hãy giành pha đổi hướng bằng đôi chân trước.</li>
+          <li><span class="label danger">Không sao chép mù quáng</span><br /><b>Giao bóng lên lưới như chiến thuật nền.</b> Alcaraz đạt 9/10 trước Medvedev <em>vì</em> Medvedev đỡ giao bóng từ 6 m+ phía sau. Trước một tay vợt phong trào đỡ giao bóng đứng trong, giao bóng lên lưới mù quáng khiến bạn lộ sơ hở. Hãy dùng nó như anh: một bất ngờ trước các tay vợt đỡ sâu, vài lần mỗi set.</li>
+          <li><span class="label danger">Không sao chép</span><br /><b>Săn các cú thuận tay bạn không với tới.</b> Các cú thuận tay chạy vòng đòi hỏi nhận diện sớm và cân bằng. Nếu bạn chậm, hãy đánh cú trái tay chéo sân — tấm chắn — và ở lại trong mẫu hình. Chính Alcaraz thắng một đoạn chung kết với 43 cú trái tay liên tiếp và 13 lỗi bị ép từ cánh đó.</li>
+        </ul>
+      </section>
+
+      <section id="limits">
+        <div class="section-head">
+          <h2>Giới hạn đọc khung hình</h2>
+          <p>Điều bằng chứng của trang này có thể và không thể ủng hộ.</p>
+        </div>
+        <ul class="tight">
+          <li><b>Đoạn reel là bản biên tập điểm nhấn.</b> Video Turin là bản tổng hợp 46 giây qua nhiều điểm. Chuỗi cú đánh, độ dài đường bóng và tần suất mẫu hình không thể đếm từ nó; nó neo các khái niệm về mặt hình ảnh và không hơn. Không có tốc độ cú đánh hay giá trị độ xoáy nào xuất hiện trong nó, và không có giá trị nào được trích dẫn từ nó.</li>
+          <li><b>Các mẫu khác nhau — hãy đọc chúng kèm con số.</b> Tỷ lệ thuận tay của Alcaraz là 57–58% trong các mẫu một trận ATP (sân cỏ Queen's, sân cứng Indian Wells) nhưng 50.7% trong mẫu MCP 52 tuần pha trộn mặt sân. Cả hai đều được báo cáo ở đây kèm mẫu của chúng; không cái nào là con số "duy nhất".</li>
+          <li><b>Các mẫu số khác nhau.</b> Tần suất bỏ nhỏ là 2.83/trận chỉ đếm các cú bỏ nhỏ thuận tay kết thúc đường bóng (Golden Set) so với ~8.3 lần thử/trận đếm mọi lần thử (ATP Miami). Đừng lấy trung bình chúng.</li>
+          <li><b>Dữ liệu MCP do cộng đồng đóng góp.</b> Match Charting Project của Tennis Abstract là chấm điểm tình nguyện — chất lượng cao, được dùng rộng rãi, nhưng không chính thức và không được ATP xác thực. Nó được ghi nhãn không chính thức ở mọi nơi nó xuất hiện.</li>
+          <li><b>Các mẫu nóng được đánh dấu.</b> Các con số giao bóng Turin 2026 (70.8% điểm giao bóng hai thắng) đến từ bốn trận trong nhà và không phải chuẩn mực mùa giải.</li>
+          <li><b>Các nghiên cứu đã bình duyệt bị giới hạn theo quần thể.</b> Fitzpatrick, Martínez-Gallego, Pluim và những người khác đo các nhóm đỉnh cao, tay vợt trẻ, hoặc — trong Prieto-Lage et al. 2022 — <em>nữ</em> đỉnh cao; các tỷ lệ phần trăm của họ mô tả xây dựng điểm số nói chung và không bao giờ được trình bày như phép đo trên Alcaraz.</li>
+        </ul>
+      </section>
+
+      <section id="unverified">
+        <div class="section-head">
+          <h2>Không thể xác thực</h2>
+          <p>Đã tìm trong các nguồn gốc ATP / TennisViz / Infosys / Hawk-Eye và <b>không tìm thấy</b> dưới dạng các bảng riêng cho Alcaraz đã công bố. Không điều nào sau đây nên được trích dẫn như sự thật về Alcaraz mà không có bằng chứng gốc mới — và không điều nào xuất hiện như sự thật ở bất cứ đâu trên trang này.</p>
+        </div>
+        <ul class="verify">
+          <li>% cú đánh của Alcaraz thực hiện bên trong vạch cuối sân, hoặc khoảng cách tiếp xúc trung bình từ vạch cuối sân/lưới (theo mùa hoặc theo mặt sân).</li>
+          <li>% tần suất và % thắng cú thuận tay Serve+1 của Alcaraz (theo mùa). Các con số trang thứ cấp (ví dụ "68% tỷ lệ FH Serve+1, 57.5% thắng" cho một trận chung kết) thiếu phương pháp truy vết được.</li>
+          <li>Tần suất thuận tay inside-out so với inside-in của Alcaraz, và % thắng điểm thuận tay dọc biên (theo mùa). Các số đếm một trận tồn tại; các phân tách theo mùa thì không, trong các nguồn tìm thấy.</li>
+          <li>Tần suất chuỗi trái tay chéo sân → thuận tay (số đếm "mẫu hình 2-1").</li>
+          <li>Các bảng Alcaraz trực tiếp của TennisViz — TennisViz là đối tác theo dõi của ATP, nhưng các phân tích chi tiết về Alcaraz của nó không được lập chỉ mục công khai; các bài viết ATP trích dẫn Infosys đã được dùng thay thế.</li>
+          <li>Tỷ lệ lỗi đổi hướng đã đo trong thi đấu đỉnh cao sẽ xác thực Wardlaw Directionals về mặt số học.</li>
+          <li>% tư thế đứng đỡ giao bóng của Alcaraz bên trong vạch cuối sân (do ATP công bố). Các nghiên cứu video ghi tay tồn tại nhưng chưa xác thực.</li>
+          <li>So sánh tần suất mẫu hình Alcaraz đấu Djokovic ngoài các bảng đỡ giao bóng hai của Return Tracker.</li>
+        </ul>
+      </section>
+
+      <section id="sources" class="sources">
+        <div class="section-head">
+          <h2>Nguồn</h2>
+          <p>Tất cả đã đọc ngày 2026-11-28. Bài viết ATP Queen's đã được xác thực trực tiếp; các bài khác là đọc qua chỉ mục như được đánh dấu trong nghiên cứu nền.</p>
+        </div>
+        <h3>Nguồn gốc — ATP / Infosys / Brain Game (riêng cho Alcaraz)</h3>
+        <ul>
+          <li>ATP Infosys Beyond The Numbers, Queen's 2023 — <a href="https://www.atptour.com/en/news/alcaraz-infosys-atp-beyond-the-numbers-june-2024/">atptour.com/en/news/alcaraz-infosys-atp-beyond-the-numbers-june-2024</a></li>
+          <li>ATP Infosys, Alcaraz &amp; Sinner second-serve standouts — <a href="http://www.atptour.com/en/news/alcaraz-sinner-infosys-atp-beyond-the-numbers-july-2024/">atptour.com/en/news/alcaraz-sinner-infosys-atp-beyond-the-numbers-july-2024</a></li>
+          <li>ATP Infosys Return Tracker, Alcaraz second-serve returner — <a href="https://www.atptour.com/en/news/alcaraz-infosys-btn-december-2023">atptour.com/en/news/alcaraz-infosys-btn-december-2023</a></li>
+          <li>ATP Brain Game, Indian Wells 2024 final — <a href="https://www.atptour.com/en/news/alcaraz-medvedev-indian-wells-2024-final-brain-game">atptour.com/en/news/alcaraz-medvedev-indian-wells-2024-final-brain-game</a></li>
+          <li>ATP Infosys, Turin 2026 serving — <a href="https://www.atptour.com/en/news/zverev-alcaraz-infosys-atp-beyond-the-numbers-nitto-atp-finals-2026">atptour.com/en/news/zverev-alcaraz-infosys-atp-beyond-the-numbers-nitto-atp-finals-2026</a></li>
+          <li>Phân tích bỏ nhỏ ATP Infosys Miami (bản sao) — <a href="https://www.tenniscourtsmap.com/dual-threat-why-carlos-alcarazs-drop-shot-is-so-devastating/">tenniscourtsmap.com/dual-threat-why-carlos-alcarazs-drop-shot-is-so-devastating</a></li>
+          <li>Golden Set Analytics / TDI qua ATP, cú bỏ nhỏ thuận tay — <a href="https://www.tenniscourtsmap.com/copy-that-carlos-alcaraz-sparks-player-surge-in-this-tactic/">tenniscourtsmap.com/copy-that-carlos-alcaraz-sparks-player-surge-in-this-tactic</a></li>
+        </ul>
+        <h3>Chấm điểm phân tích (riêng cho Alcaraz, không chính thức)</h3>
+        <ul>
+          <li>Tennis Abstract, cú đỡ giao bóng của Alcaraz — <a href="https://www.tennisabstract.com/blog/2026/02/03/carlos-alcaraz-will-return-your-serve-good-luck-with-that/">tennisabstract.com/blog/2026/02/03/carlos-alcaraz-will-return-your-serve-good-luck-with-that</a></li>
+          <li>Tennis Abstract MCP Rally Leaders, 52 gần nhất — <a href="https://tennisabstract.com/reports/mcp_leaders_rally_men_last52.html">tennisabstract.com/reports/mcp_leaders_rally_men_last52.html</a></li>
+          <li>Fault or Fiction, Hai con đường tới thống trị — <a href="https://faultorfiction.substack.com/p/two-paths-to-dominance-how-alcaraz?r=3k3cys&utm_campaign=post&utm_medium=web&triedRedirect=true">faultorfiction.substack.com/p/two-paths-to-dominance-how-alcaraz</a></li>
+        </ul>
+        <h3>Khung huấn luyện / phân tích (chung, không phải phép đo Alcaraz)</h3>
+        <ul>
+          <li>O'Shannessy, Bốn cú đánh đầu — <a href="https://tennishead.net/coaching-analysis-from-the-experts-first-four-shots-are-the-key/">tennishead.net/coaching-analysis-from-the-experts-first-four-shots-are-the-key</a></li>
+          <li>O'Shannessy, biến hóa Indian Wells 2023 — <a href="https://tennishead.net/analysis-carlos-alcaraz-indian-wells-win-proves-value-of-variation/">tennishead.net/analysis-carlos-alcaraz-indian-wells-win-proves-value-of-variation</a></li>
+          <li>CoachLife, đánh giá chung kết Alcaraz đấu Sinner — <a href="https://www.coachlife.com/blog/alcaraz-sinner-final-review">coachlife.com/blog/alcaraz-sinner-final-review</a></li>
+          <li>Wardlaw Directionals (tóm tắt Drake) — <a href="https://godrakebulldogs.com/news/2013/2/27/206538477.aspx">godrakebulldogs.com/news/2013/2/27/206538477</a></li>
+        </ul>
+        <h3>Đã bình duyệt (quần thể chung, ghi nhãn trong văn bản)</h3>
+        <ul>
+          <li>Fitzpatrick et al. 2019 — <a href="https://ideas.repec.Org/a/taf/rpanxx/v19y2019i6p942-952.html">ideas.repec.org/a/taf/rpanxx/v19y2019i6p942-952</a></li>
+          <li>Fitzpatrick et al. 2021 — <a href="https://www.researchgate.net/publication/349763236_Investigating_the_most_important_aspect_of_elite_grass_court_tennis_Short_points">researchgate.net/publication/349763236</a></li>
+          <li>Prieto-Lage et al. 2022 (nữ đỉnh cao) — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9266198/">pmc.ncbi.nlm.nih.gov/articles/PMC9266198</a></li>
+          <li>Martínez-Gallego et al. 2013 (nam đỉnh cao) — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3761832/">pmc.ncbi.nlm.nih.gov/articles/PMC3761832</a></li>
+          <li>Kovalchik &amp; Reid 2017 (trẻ so với chuyên nghiệp) — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5721178/">pmc.ncbi.nlm.nih.gov/articles/PMC5721178</a></li>
+          <li>Pluim et al. 2023 phân tích tổng hợp — <a href="https://pubmed.ncbi.nlm.nih.gov/36752978/">pubmed.ncbi.nlm.nih.gov/36752978</a></li>
+          <li>Carvalho et al. 2013 — <a href="https://eprints.qut.edu.au/220632/">eprints.qut.edu.au/220632</a></li>
+          <li>Wei et al., Sweet-Spot (Hawk-Eye) — <a href="https://la.disneyresearch.com/publication/sweet-spot-using-spatiotemporal-data-to-discover-and-predict-shots-in-tennis/">la.disneyresearch.com/publication/sweet-spot-using-spatiotemporal-data-to-discover-and-predict-shots-in-tennis</a></li>
+        </ul>
+        <h3>Video</h3>
+        <ul>
+          <li>Đoạn reel Facebook (Baseline Highlights đăng lại hình ảnh Tennis TV / ATP), Alcaraz đấu Tiafoe, Nitto ATP Finals Torino — <a href="https://www.facebook.com/share/r/19QL293UGt/">facebook.com/share/r/19QL293UGt</a></li>
+        </ul>
+      </section>
+
+      <footer>
+        <p>Nghiên cứu chuyên sâu biên soạn ngày 2026-11-28 từ các bài viết theo dõi ATP/Infosys, dữ liệu Tennis Abstract Match Charting Project, Golden Set Analytics và tài liệu phân tích trận đấu đã bình duyệt. Các con số được tái hiện kèm nhãn nguồn và mẫu của chúng; các mục không truy vết được tới nguồn gốc được liệt kê dưới mục Không thể xác thực thay vì trình bày như sự thật.</p>
+      </footer>
+    </div>
+    <script>
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+        function select(tab, focus) {
+          tabs.forEach(function (t) {
+            var panel = document.getElementById(t.getAttribute('aria-controls'));
+            var active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.tabIndex = active ? 0 : -1;
+            if (panel) panel.hidden = !active;
+          });
+          if (focus) tab.focus();
+        }
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener('click', function () { select(tab, false); });
+          tab.addEventListener('keydown', function (e) {
+            var j = null;
+            if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+            else if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+            else if (e.key === 'Home') j = 0;
+            else if (e.key === 'End') j = tabs.length - 1;
+            if (j !== null) { e.preventDefault(); select(tabs[j], true); }
+          });
+        });
+      })();
+    </script>
+  <nav class="post-nav">
+  <a href="index-vi.html">&larr; Mục lục nghiên cứu</a>
+  <a href="index-vi.html">Tất cả nghiên cứu</a>
+  <a href="alcaraz-forehand-research-vi.html">Nghiên cứu cú thuận tay của Alcaraz &rarr;</a>
+</nav>
+<footer class="tu-footer">
+  <p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
+  <p class="meta">Tennis Unified Library · Tennis Future Lab · Mục lục nghiên cứu</p>
+</footer>
+</body>
+</html>
