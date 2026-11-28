@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="canonical" href="https://protennis-player.github.io/research/stroke-analysis-framework-vi.html">
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/stroke-analysis-framework.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/stroke-analysis-framework-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/stroke-analysis-framework.html">
+<style>
+.breadcrumb{max-width:880px;margin:0 auto;padding:22px 20px 0}
+.breadcrumb,.breadcrumb a{color:#54656f}
+.hero p,.section-head p,.meta{color:#44503f}
+.eyebrow{color:#17573a}
+.site-top .site-brand,.site-top .brand{color:#d4ff14}
+.site-top .site-nav a.active{color:#d4ff14}
+.post-nav{max-width:880px;margin-left:auto;margin-right:auto;padding-left:20px;padding-right:20px}
+.tu-footer,.tu-footer p,.tu-footer a{color:#54656f}
+h1{color:#14201a}
+@media (prefers-color-scheme: dark){
+.breadcrumb,.breadcrumb a{color:#a7b7c2}
+.hero p,.section-head p,.meta{color:#c3ccb8}
+.eyebrow{color:#8fd0a8}
+.tu-footer,.tu-footer p,.tu-footer a{color:#a7b7c2}
+h1{color:#edf4f7}
+}
+</style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Khung khổ phân tích cú đánh — Nghiên cứu chuyên sâu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700;8..60,900&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5ef; --bg2:#efece2; --card:#ffffff; --card2:#f2efe6;
+  --ink:#1c2420; --ink2:#3d4a43; --muted:#5c6a62;
+  --line:#d8d2c2; --line2:#c4bda6;
+  --accent:#1f5c3d; --accent-ink:#ffffff; --accent-soft:#e3efe6;
+  --warn:#8a4b12; --warn-bg:#fbeedd; --warn-line:#e3b77e;
+  --bad:#8f2d22; --bad-bg:#fbe9e5; --bad-line:#dfa49b;
+  --good:#1f5c3d; --good-bg:#e3efe6; --good-line:#9fc4a9;
+  --mid:#6b5410; --mid-bg:#f7efcd; --mid-line:#d3bd6a;
+  --chip:#e9e4d4;
+  --shadow:0 1px 3px rgba(28,36,32,.08),0 8px 24px rgba(28,36,32,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#121714; --bg2:#0d100e; --card:#1b211d; --card2:#222a25;
+    --ink:#eef2ec; --ink2:#cdd8cf; --muted:#a7b5a9;
+    --line:#334038; --line2:#46584c;
+    --accent:#7fc79b; --accent-ink:#0f1a13; --accent-soft:#22392b;
+    --warn:#f0b26b; --warn-bg:#3a2a16; --warn-line:#7a5a2e;
+    --bad:#f09585; --bad-bg:#3d211c; --bad-line:#7d463c;
+    --good:#8fd3a8; --good-bg:#22392b; --good-line:#4a7a5c;
+    --mid:#e6cd7a; --mid-bg:#38300f; --mid-line:#7a6a2e;
+    --chip:#2a332c;
+    --shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Libre Franklin",system-ui,-apple-system,Segoe UI,sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px 72px}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.15;color:var(--ink)}
+h2{font-size:clamp(1.55rem,3.4vw,2.1rem);margin:0 0 10px;font-weight:900}
+h3{font-size:1.22rem;margin:0 0 8px;font-weight:700}
+p{margin:0 0 14px;color:var(--ink2)}
+strong{color:var(--ink)}
+small{color:var(--muted)}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Hero */
+.hero{padding:44px 0 8px}
+.kicker{display:inline-block;background:var(--accent-soft);color:var(--accent);border:1px solid var(--line);font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;border-radius:999px;margin-bottom:18px}
+.hero h1{font-size:clamp(2.1rem,5.6vw,3.4rem);font-weight:900;margin:0 0 16px;max-width:18em}
+.lede{font-size:clamp(1.05rem,2.2vw,1.22rem);max-width:44em}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 6px}
+.hero-meta span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:.86rem;font-weight:600;color:var(--ink2)}
+.verdict-box{background:var(--card);border:1px solid var(--line2);border-left:6px solid var(--accent);border-radius:10px;padding:18px 20px;margin:22px 0 0;box-shadow:var(--shadow)}
+.verdict-box p{margin:0}
+.verdict-box .vb-label{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+
+/* Sections */
+section{padding:38px 0 6px;border-top:1px solid var(--line);margin-top:38px}
+section:first-of-type{border-top:none;margin-top:10px}
+.sec-intro{max-width:46em;margin-bottom:20px}
+.label-tag{display:inline-block;font-size:.74rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink2);margin-bottom:10px}
+
+/* Video */
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:720px){.video-grid{grid-template-columns:1fr}}
+.vid{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+.vid video{width:100%;display:block;background:#000;aspect-ratio:16/10;object-fit:cover}
+.vid figcaption{padding:14px 16px}
+.vid figcaption h3{margin-bottom:4px}
+.vid figcaption p{font-size:.92rem;margin:0}
+.sheet{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+.sheet img{width:100%;display:block}
+.sheet figcaption{padding:14px 16px;font-size:.92rem;color:var(--ink2)}
+.notice{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:10px;padding:15px 17px;margin-top:18px}
+.notice p{margin:0;color:var(--ink2);font-size:.95rem}
+.notice strong{color:var(--warn)}
+
+/* Takeaways */
+.takeaways{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.takeaways li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px 16px 52px;position:relative;box-shadow:var(--shadow);color:var(--ink2)}
+.takeaways li::before{content:attr(data-n);position:absolute;left:16px;top:15px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.takeaways strong{color:var(--ink)}
+
+/* Claim audit */
+.claim{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px;box-shadow:var(--shadow)}
+.claim-head{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+.claim-head h3{flex:1 1 260px;margin:0}
+.badge{flex:none;font-size:.76rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:6px 11px;border-radius:999px;border:1px solid}
+.badge.partial{background:var(--mid-bg);color:var(--mid);border-color:var(--mid-line)}
+.badge.refuted{background:var(--bad-bg);color:var(--bad);border-color:var(--bad-line)}
+.badge.house{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-line)}
+.badge.over{background:var(--mid-bg);color:var(--mid);border-color:var(--mid-line)}
+.quote{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:1.05rem;color:var(--ink);background:var(--card2);border-radius:8px;padding:13px 15px;margin:0 0 12px}
+.rewrite{background:var(--accent-soft);border-radius:8px;padding:13px 15px;margin-top:12px}
+.rewrite p{margin:0;font-size:.95rem}
+.rewrite .rw-label{font-size:.74rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:4px}
+
+/* Tables -> responsive */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.94rem}
+th,td{text-align:left;padding:13px 15px;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--card2);color:var(--ink);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+tr:last-child td{border-bottom:none}
+td{color:var(--ink2)} td strong{color:var(--ink)}
+.stat{font-weight:800;color:var(--ink);white-space:nowrap}
+@media(max-width:640px){
+  table{min-width:0}
+  thead{display:none}
+  tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
+  tr:last-child{border-bottom:none}
+  td{display:block;border-bottom:none;padding:5px 15px}
+  td::before{content:attr(data-th);display:block;font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+}
+
+/* Cards grid */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:19px;box-shadow:var(--shadow)}
+.card p:last-child{margin-bottom:0}
+.card .big{font-family:"Source Serif 4",Georgia,serif;font-size:2rem;font-weight:900;color:var(--ink);line-height:1.05;display:block;margin-bottom:4px}
+.card .cap{font-size:.85rem;color:var(--muted);display:block;margin-bottom:10px}
+
+/* Workflow */
+.steps{list-style:none;margin:0;padding:0;counter-reset:step}
+.step{display:flex;gap:16px;margin-bottom:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow)}
+.step-num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:1.05rem;margin-top:2px}
+.step-body{flex:1;min-width:0}
+.step-body h3{margin-bottom:5px}
+.step-body p{font-size:.96rem}
+.step-body p:last-child{margin-bottom:0}
+.ev{font-size:.74rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink2);display:inline-block;margin-bottom:8px}
+.ev.valid{background:var(--good-bg);color:var(--good);border-color:var(--good-line)}
+.ev.supp{background:var(--accent-soft);color:var(--accent);border-color:var(--line2)}
+.ev.house2{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-line)}
+
+/* Do not do */
+.dont{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.dont li{background:var(--bad-bg);border:1px solid var(--bad-line);border-radius:10px;padding:14px 16px 14px 46px;position:relative;color:var(--ink2)}
+.dont li::before{content:"✕";position:absolute;left:16px;top:13px;width:22px;height:22px;border-radius:50%;background:var(--bad);color:#fff;font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+@media (prefers-color-scheme: dark){.dont li::before{color:#1c0f0c}}
+
+/* Lists */
+ul.plain{margin:0 0 14px;padding-left:22px;color:var(--ink2)}
+ul.plain li{margin-bottom:8px}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 18px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:700;color:var(--ink);padding:10px 0}
+details p,details li{font-size:.95rem}
+.sources{font-size:.9rem;overflow-wrap:anywhere}
+.sources li{margin-bottom:9px;color:var(--ink2)}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:22px}
+footer p{font-size:.88rem;color:var(--muted)}
+.crosslinks{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.crosslinks a{background:var(--card);border:1px solid var(--line2);border-radius:999px;padding:10px 16px;font-weight:700;font-size:.9rem;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.crosslinks a:hover{border-color:var(--accent)}
+</style>
+</head>
+<body>
+<header class="site-top">
+<a class="site-brand" href="https://tenniskb.github.io/"><img src="../assets/tfl_logo.png" alt="Logo Tennis Unified Library"><span>Tennis Unified</span></a>
+<nav class="site-nav" aria-label="Điều hướng chính">
+<a href="../index-vi.html">Nghiên cứu quần vợt</a>
+<a href="index-vi.html" class="active">Mục lục nghiên cứu</a>
+<a href="../index-vi.html#stroke-guides">Hướng dẫn cú đánh</a>
+<a href="taichi-volley-vi.html">Volley Thái Cực</a>
+<span class="lang-toggle"><a href="stroke-analysis-framework.html">EN</a> | <a href="stroke-analysis-framework-vi.html" aria-current="page">VI</a></span>
+</nav>
+<div class="site-right">Tennis Unified Library</div>
+</header>
+<nav class="breadcrumb"><a href="../index-vi.html">Nghiên cứu quần vợt</a> / <a href="index-vi.html">Mục lục nghiên cứu</a> / Khung khổ phân tích cú đánh toàn diện</nav>
+<div class="wrap">
+
+<header class="hero">
+  <span class="kicker">Nghiên cứu chuyên sâu · Kiểm chứng khoa học huấn luyện</span>
+  <h1>Khung khổ phân tích cú đánh: Điều gì đã được kiểm chứng, điều gì là thực hành nội bộ</h1>
+  <p class="lede">Trang cũ hứa hẹn một trình tự chẩn đoán có thể lặp lại — điểm tiếp xúc trước, truy ngược chuỗi động lực, mỗi lần một biến số — cộng thêm mô hình luyện tập “Bốn hệ thống điều khiển” và một quy trình kiểm chứng năm bước. Trang thay thế này đối chiếu từng khẳng định đó với nghiên cứu huấn luyện và học vận động đã được bình duyệt, giữ lại những gì còn đứng vững, sửa những gì không đúng, và dán nhãn trung thực phần còn lại là khung khổ nội bộ.</p>
+  <div class="hero-meta">
+    <span>Đối tượng: NTRP 3.0–5.0, tay vợt trẻ, huấn luyện viên</span>
+    <span>Bằng chứng đã kiểm chứng ngày 28 tháng Mười Một năm 2026</span>
+    <span>Mọi con số đều kèm theo đối tượng của nó</span>
+  </div>
+  <div class="verdict-box">
+    <p class="vb-label">Kết luận chính</p>
+    <p>Không tồn tại <strong>trình tự phổ quát “chẩn đoán điểm tiếp xúc trước” nào đã được kiểm chứng</strong> và cũng không có thứ tự kiểm chứng đặt điểm tiếp xúc lên đầu của ITF hay USTA. Những gì tồn tại là một <em>quy trình</em> đã được kiểm chứng (Knudson &amp; Morrison), hai công cụ quan sát hẹp có dữ liệu độ tin cậy (OTSA cho giao bóng, GTATT cho cú đánh cuối sân của tay vợt trẻ), và một quy trình thay thế được xây dựng từ các kỷ luật đó — được dán nhãn từng bước để bạn luôn biết đâu là khoa học và đâu là thực hành nội bộ.</p>
+  </div>
+  <nav class="crosslinks" aria-label="Nghiên cứu liên quan">
+    <a href="https://protennis-player.github.io/research/sinner-forehand-research-vi.html">Nghiên cứu cú thuận tay của Sinner →</a>
+    <a href="https://protennis-player.github.io/research/contact-point-architecture-vi.html">Kiến trúc điểm tiếp xúc →</a>
+  </nav>
+</header>
+
+<!-- 2. VIDEOS FIRST -->
+<section id="video">
+  <span class="label-tag">Xem trước</span>
+  <h2>Điểm neo hình ảnh: Cú thuận tay của Sinner</h2>
+  <p class="sec-intro">Cùng một reel của Tennis TV đã dùng trên các trang về cú thuận tay của Sinner và điểm tiếp xúc: Sinner đối đầu Michelsen, một cú thuận tay trong đường bóng có thể lặp lại. Hãy dùng nó để luyện <em>quan sát</em> — điểm tiếp xúc, khoảng cách, thu hồi vị trí — chứ không phải để đo bất cứ điều gì.</p>
+  <div class="video-grid">
+    <figure class="vid" style="margin:0">
+      <video controls playsinline preload="metadata" src="../media/stroke-analysis-framework-research/sinner_forehand_crop.mp4"></video>
+      <figcaption>
+        <h3>Reel — tốc độ đầy đủ</h3>
+        <p>Reel của Tennis TV (Facebook reel 969511942679473), đoạn đường bóng đã cắt, Sinner đối đầu Michelsen.</p>
+      </figcaption>
+    </figure>
+    <figure class="vid" style="margin:0">
+      <video controls playsinline preload="metadata" src="../media/stroke-analysis-framework-research/sinner_forehand_crop_slowmotion_0.5x.mp4"></video>
+      <figcaption>
+        <h3>Quay chậm — 0.5×</h3>
+        <p>Cùng đoạn đó được làm chậm. Hãy quan sát điểm tiếp xúc xảy ra ở đâu so với cơ thể và việc thu hồi vị trí bắt đầu nhanh đến mức nào — chỉ như một bài tập quan sát.</p>
+      </figcaption>
+    </figure>
+  </div>
+  <figure class="sheet" style="margin-left:0;margin-right:0;margin-bottom:0">
+    <img src="../media/stroke-analysis-framework-research/contact_sheet.jpg" alt="Bảng khung hình từ reel đường bóng cú thuận tay của Sinner, cho thấy các tư thế chuẩn bị, vung vợt và tiếp xúc bóng" loading="lazy">
+    <figcaption>Bảng khung hình từ cùng đoạn đường bóng. Hữu ích để thảo luận về hình dạng chuẩn bị và thu hồi vị trí — không dùng để trích xuất góc độ hay thời điểm.</figcaption>
+  </figure>
+  <div class="notice">
+    <p><strong>Giới hạn, nói thẳng:</strong> đây là một đoạn highlight đã biên tập ở tốc độ khung hình phát sóng. Các cạnh vát của cách cầm vợt, tọa độ điểm tiếp xúc và thời điểm của chuỗi động lực <strong>không thể đo được</strong> từ những khung hình này. Reel là một điểm neo hình ảnh; mọi khẳng định về khung khổ trên trang này đều đến từ nghiên cứu chuyên sâu bên dưới, không phải từ video.</p>
+  </div>
+</section>
+
+<!-- 3. EXECUTIVE TAKEAWAYS -->
+<section id="takeaways">
+  <span class="label-tag">Tóm tắt</span>
+  <h2>Điểm chính yếu</h2>
+  <ol class="takeaways">
+    <li data-n="1"><strong>Không tồn tại trình tự chẩn đoán nào đã được kiểm chứng cho tay vợt phong trào.</strong> Mô hình chuẩn bị–quan sát–đánh giá/chẩn đoán–can thiệp của Knudson &amp; Morrison là một quy trình chuyên nghiệp, không phải một thuật toán thứ tự cú đánh — và nó ghi rõ rằng có rất ít nghiên cứu về cách ưu tiên các chẩn đoán.</li>
+    <li data-n="2"><strong>“Mỗi lần một biến số” cần được viết lại.</strong> Luyện tập theo khối giúp người mới tiến bộ ngay lập tức; luyện tập ngẫu nhiên/biến đổi và nhiễu ngữ cảnh thắng thế về lưu giữ và chuyển giao đối với tay vợt trình độ cao. Quy tắc có thể bảo vệ được: <em>một tín hiệu bên ngoài, điều kiện đa dạng, thang tốc độ.</em></li>
+    <li data-n="3"><strong>Cách cầm vợt tạo thiên lệch cho điểm tiếp xúc — tay vợt sẽ bù trừ.</strong> Ép dùng cách cầm vợt semi-western chỉ đóng mặt vợt khoảng ~4° tại thời điểm chạm bóng (Busuttil 2023, n=11 tay vợt có kỹ năng), vì vai, khuỷu tay và cổ tay đã tái tổ chức. Cách cầm vợt là một thiên lệch về chi phí/chiều cao, không phải một phán quyết bạn có thể đọc ra từ một bức ảnh cầm vợt.</li>
+    <li data-n="4"><strong>Khẳng định về tín hiệu waiter’s tray bị bác bỏ như đã nêu.</strong> Không có thử nghiệm nào cho thấy bất kỳ tín hiệu nào “loại bỏ” được mẫu hình này. Ở 18 tay vợt trẻ đỉnh cao (12–15 tuổi), những tay vợt giao bóng kiểu waiter’s tray chịu tải trọng vai và cổ tay cao hơn mà <em>không</em> tăng vận tốc (Touzard 2019) — và động lực chính của tốc độ vợt khi giao bóng là xoay trong của vai (~54%, Elliott 1995), không phải chỉ riêng sấp cẳng tay.</li>
+    <li data-n="5"><strong>“Bốn hệ thống điều khiển” là một mẹo ghi nhớ nội bộ, không phải một mô hình.</strong> Meinel &amp; Schnabel liệt kê <em>bảy</em> năng lực phối hợp vận động; Hirtz liệt kê <em>năm</em>. Thăng bằng và nhịp điệu có trong các danh sách đó; “phối hợp vận động” là thuật ngữ bao trùm, và hồi phục không phải là một năng lực phối hợp vận động trong cả hai hệ phân loại.</li>
+    <li data-n="6"><strong>Năm bước kiểm chứng tường minh rất mong manh dưới áp lực.</strong> Smeeton và cộng sự (2005, N=33 tay vợt trẻ trung cấp, nhiệm vụ dự đoán): hướng dẫn tường minh học nhanh nhưng suy giảm đáng kể dưới lo âu, trong khi khám phá có hướng dẫn thì không. Danh sách kiểm tra thuộc về khâu xem lại video — không phải là lời tự thoại trong lúc thi đấu.</li>
+    <li data-n="7"><strong>Không tồn tại tần suất nguyên nhân lỗi ở cấp câu lạc bộ.</strong> Chưa ai công bố bao nhiêu phần trăm lỗi của NTRP 3.5–5.0 là do cách cầm vợt so với khoảng cách so với căn thời điểm. Hãy ghi lại những kết quả bạn <em>có thể</em> quan sát — cú đánh, hướng lỗi, vị trí sân, áp lực thời gian — và đừng bao giờ trích dẫn các tỷ lệ nguyên nhân bịa đặt.</li>
+  </ol>
+</section>
+
+<!-- 4. CLAIM AUDIT -->
+<section id="audit">
+  <span class="label-tag">Kiểm chứng khẳng định</span>
+  <h2>Năm khẳng định của trang cũ, đã kiểm chứng</h2>
+  <p class="sec-intro">Từng khẳng định từ trang mà nghiên cứu này thay thế, kèm theo phán quyết và bản viết lại mà bằng chứng ủng hộ.</p>
+
+  <article class="claim">
+    <div class="claim-head"><h3>(a) Trình tự chẩn đoán</h3><span class="badge partial">Một phần — chỉ là heuristic</span></div>
+    <p class="quote">“Chẩn đoán điểm tiếp xúc trước, truy ngược chuỗi động lực, rồi huấn luyện mỗi lần một biến số điều khiển.”</p>
+    <p>Điểm tiếp xúc <em>với tư cách là điểm neo đo lường</em> được ủng hộ: động học đầu xa gần thời điểm chạm bóng là phần lặp lại được nhất của cú đánh, vì vậy điểm tiếp xúc là thứ thực tế để đóng băng trên video. Việc truy theo chuỗi phù hợp với cơ sinh học từ gần đến xa và với logic đánh giá→chẩn đoán của Knudson — nhưng <strong>không có nghiên cứu nào kiểm chứng thứ tự truy ngược</strong>, hay cho thấy nó tốt hơn quan sát xuôi. “Mỗi lần một biến số” được ủng hộ đối với tín hiệu và sự chú ý, và đối với luyện tập theo khối của người mới — nhưng bị mâu thuẫn với tư cách là một phương pháp hoàn chỉnh cho tay vợt 3.5–5.0 bởi dữ liệu lưu giữ của nhiễu ngữ cảnh và luyện tập biến đổi.</p>
+    <div class="rewrite"><span class="rw-label">Bản viết lại bắt buộc</span><p>Trình bày trình tự này như một heuristic chẩn đoán nội bộ lồng trong chu trình chuẩn bị–quan sát–đánh giá/chẩn đoán–can thiệp của Knudson, với quy tắc luyện tập được sửa thành “một tín hiệu, điều kiện đa dạng, thang tốc độ.”</p></div>
+  </article>
+
+  <article class="claim">
+    <div class="claim-head"><h3>(b) Cách phân loại ba nguyên nhân</h3><span class="badge over">Bộ ba bị phóng đại</span></div>
+    <p class="quote">“Xác định xem một lỗi xuất phát từ sự không khớp giữa cách cầm vợt và điểm tiếp xúc, lỗi khoảng cách/chiều cao, hay sự đổ vỡ về căn thời điểm của chuỗi động lực.”</p>
+    <p>Cả ba đều là những yếu tố đóng góp ứng viên có thật. Nhưng các lỗi thường <em>tương tác</em> với nhau — khoảng cách muộn khiến chuỗi động lực vội vã, điều này buộc phải có một góc mặt vợt bù trừ. Không có kiểm tra nào đã được kiểm chứng để gán một nguyên nhân duy nhất, và không có dữ liệu tần suất nào xếp hạng cả ba. Ví dụ cảnh báo: trong phân tích waiter’s tray của Touzard, góc cách cầm vợt đã <em>không</em> phân tách các nhóm một cách có ý nghĩa — động học của vai và cổ tay mới làm được điều đó.</p>
+    <div class="rewrite"><span class="rw-label">Bản viết lại bắt buộc</span><p>Hãy dạy cả ba như những giả thuyết cần kiểm tra bằng video điểm tiếp xúc cộng với ghi chép kết quả, cho phép rõ ràng các nguyên nhân kết hợp. Một huấn luyện viên không thể phân loại đáng tin cậy mọi lỗi vào một ngăn duy nhất chỉ từ quan sát.</p></div>
+  </article>
+
+  <article class="claim">
+    <div class="claim-head"><h3>(c) Tín hiệu waiter’s tray</h3><span class="badge refuted">Bị bác bỏ như đã nêu</span></div>
+    <p class="quote">“Xem cách cầm vợt Continental của cú giao bóng như một đường đi dẫn bằng cạnh vợt từ chặt xuống đến sấp cẳng tay sẽ loại bỏ việc mở mặt vợt kiểu waiter’s tray quá sớm.”</p>
+    <p>“Loại bỏ” là một khẳng định nhân quả tuyệt đối đòi hỏi một thử nghiệm can thiệp. <strong>Không tìm thấy thử nghiệm nào — cho tín hiệu này hay bất kỳ tín hiệu nào khác.</strong> Ba vấn đề nữa: (1) “sấp cẳng tay” gán sai động lực chính — xoay trong của vai đóng góp ~54% tốc độ vợt hướng về phía trước tại thời điểm chạm bóng trong cú giao bóng (Elliott, Marshall &amp; Noffal 1995); (2) waiter’s tray còn liên quan đến góc dạng vai thấp hơn và độ duỗi cổ tay cao hơn khi lên vợt, không chỉ riêng cách cầm vợt (Touzard 2019); (3) các cách sửa chỉ dựa vào cách cầm vợt sẽ bỏ sót những tay vợt đó.</p>
+    <div class="rewrite"><span class="rw-label">Bản viết lại bắt buộc</span><p>“Cách cầm vợt Continental cho phép vợt tiếp cận bằng cạnh và xoay đến điểm tiếp xúc muộn (thông qua xoay trong của vai và sấp cẳng tay); các cách cầm vợt thuận tay khiến mặt lưới hướng lên trời dễ xảy ra hơn. Thay đổi cách cầm vợt đòi hỏi học lại tung bóng, điểm tiếp xúc và đường vung — và tự nó không đảm bảo sửa được.” Hãy trích dẫn Touzard cho <em>lý do vì sao</em> việc sửa chữa quan trọng, không phải cho khẳng định rằng tín hiệu này có hiệu quả.</p></div>
+  </article>
+
+  <article class="claim">
+    <div class="claim-head"><h3>(d) Bốn hệ thống điều khiển</h3><span class="badge house">Khung khổ nội bộ</span></div>
+    <p class="quote">“Cấu trúc luyện tập xoay quanh Thăng bằng, Phối hợp vận động, Nhịp điệu và Hồi phục — sử dụng các bài tập ràng buộc tốc độ chậm trước khi thêm tốc độ đầy đủ.”</p>
+    <p>Bộ bốn thuật ngữ này không khớp với bất kỳ hệ phân loại nào được công nhận. Meinel &amp; Schnabel liệt kê bảy năng lực phối hợp vận động (liên kết, định hướng không gian–thời gian, phản ứng, phân biệt cảm giác vận động, thích nghi/biến đổi, thăng bằng, nhịp điệu); Hirtz liệt kê năm (phản ứng, nhịp điệu, thăng bằng, phân biệt cảm giác vận động, định hướng không gian–thời gian). Trong cả hai, “phối hợp vận động” là thuật ngữ bao trùm — không phải một thành phần ngang hàng trong bốn — và hồi phục không xuất hiện trong cả hai. Không có nghiên cứu nào cấu trúc luyện tập quần vợt xoay quanh bốn yếu tố này và đo kết quả cú đánh. Trình tự chậm-trước cũng chưa được chứng minh trong quần vợt người lớn (xem Cấu trúc luyện tập bên dưới).</p>
+    <div class="rewrite"><span class="rw-label">Bản viết lại bắt buộc</span><p>Hoặc thay thế bằng ngôn ngữ được công nhận — các năng lực phối hợp vận động cộng với luyện tập đại diện, biến đổi với một thang tốc độ — hoặc giữ bốn từ đó với nhãn rõ ràng “mẹo ghi nhớ nội bộ (không phải một mô hình đã được kiểm chứng)” kèm theo việc công khai sự không khớp về hệ phân loại. “Bốn hệ thống điều khiển” không được trình bày như khoa học điều khiển vận động. Điều tương tự áp dụng cho bất kỳ ngôn ngữ “bốn lớp điều khiển thần kinh” nào: không tìm thấy khung khổ như vậy.</p></div>
+  </article>
+
+  <article class="claim">
+    <div class="claim-head"><h3>(e) Quy trình kiểm chứng năm bước</h3><span class="badge house">Khung khổ nội bộ · thứ tự sai</span></div>
+    <p class="quote">“Kiểm chứng mọi lỗi cú đánh theo thứ tự: 1) Hình học điểm tiếp xúc, 2) Tính tương thích của cách cầm vợt, 3) Trình tự chuỗi động lực, 4) Đường vung, 5) Biên lưới/vạch.”</p>
+    <p>Không có nguồn nào kiểm chứng thứ tự này, và nó một phần bị ngược đối với việc sử dụng trong huấn luyện. Biên (bước 5) là một <em>kết quả</em>, không phải một bước chẩn đoán — và việc ghi chép kết quả nên đến <em>trước tiên</em>, vì nếu không biết các cú đánh hỏng đi vào lưới, dài hay rộng, và dưới áp lực nào, các bước 1–4 sẽ không có định hướng. Đường vung (bước 4) phần lớn quyết định hình học điểm tiếp xúc (bước 1), vì vậy trình tự này đếm trùng. Cách cầm vợt (bước 2) không thể được đánh giá trước bối cảnh khoảng cách/chiều cao — điều mà danh sách bỏ sót hoàn toàn. Và việc chạy năm bước tường minh cho mỗi lỗi mời gọi sự tái đầu tư dưới áp lực (Smeeton 2005).</p>
+    <div class="rewrite"><span class="rw-label">Thứ tự thay thế</span><p>Mẫu hình kết quả → video điểm tiếp xúc → bối cảnh khoảng cách/chiều cao → độ phù hợp của cửa sổ cách cầm vợt → điểm đổ vỡ sớm nhất của chuỗi → khối huấn luyện một tín hiệu → kiểm tra lại dưới áp lực — được dán nhãn là thực hành nội bộ được thông tin bởi các kỷ luật của Knudson, OTSA và GTATT, không phải là một trình tự đã được kiểm chứng. Quy trình đầy đủ nằm ở Mục 8.</p></div>
+  </article>
+</section>
+
+<!-- 5. WHAT IS VALIDATED -->
+<section id="validated">
+  <span class="label-tag">Cơ sở bằng chứng</span>
+  <h2>Điều gì ĐÃ được kiểm chứng</h2>
+  <p class="sec-intro">Bốn công cụ và mô hình có dữ liệu độ tin cậy hoặc giá trị thực tế — mỗi cái đều hẹp, mỗi cái đều kèm theo đối tượng của nó. Hẹp và thật thắng rộng và bịa đặt.</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Công cụ / mô hình</th><th>Là gì</th><th>Độ tin cậy / giá trị</th><th>Đối tượng &amp; giới hạn</th></tr></thead>
+      <tbody>
+        <tr>
+          <td data-th="Công cụ"><strong>Phân tích định tính của Knudson &amp; Morrison</strong> (2002)</td>
+          <td data-th="Là gì">Bốn nhiệm vụ: chuẩn bị → quan sát → đánh giá/chẩn đoán → can thiệp, rồi quan sát lại. Xác định <em>các đặc điểm then chốt</em> trước; chẩn đoán có nghĩa là ưu tiên các nguyên nhân có khả năng.</td>
+          <td data-th="Độ tin cậy"><span class="stat">Mô hình quy trình</span> — không có thuật toán thứ tự cú đánh; các tác giả ghi nhận có rất ít nghiên cứu về các quy tắc ưu tiên chẩn đoán.</td>
+          <td data-th="Giới hạn">Khoa học huấn luyện nói chung. <strong>Không</strong> quy định đặt điểm tiếp xúc lên đầu hay bất kỳ thứ tự kiểm chứng cố định nào.</td>
+        </tr>
+        <tr>
+          <td data-th="Công cụ"><strong>OTSA — Phân tích giao bóng quần vợt bằng quan sát</strong> (Myers và cộng sự 2017)</td>
+          <td data-th="Là gì">9 thành phần giao bóng — 8 nút tư thế cơ thể tại độ gập gối tối đa + 1 mục chuyển động tổng hợp — được chấm có/không, tổng /9. ≥5 = cơ học tốt, ≤4 = kém.</td>
+          <td data-th="Độ tin cậy">Giữa các quan sát viên <span class="stat">kappa 0.36–1.0</span>, đa số &gt;0.61 (đáng kể). Tổng hợp trong cùng quan sát viên <span class="stat">ICC 0.95</span> (95% CI 0.84–0.98). Nhóm cơ học tốt: độ linh hoạt thân người ngửa sau lớn hơn (p=0.02), sức mạnh xoay (p=0.02), bật nhảy đối kháng một chân (p=0.05).</td>
+          <td data-th="Giới hạn">Độ tin cậy từ 28 video giao bóng của tay vợt nữ chuyên nghiệp, được chấm bởi chính những người phát triển công cụ. Mẫu giá trị: 33 người không chuyên — nhóm “tốt” trung bình USTA NTR 6±0.6, nhóm “kém” 4±1.0, cao hơn dải 3.5–5.0. Mức độ bằng chứng 3. Không có thử nghiệm nào cho thấy huấn luyện được hướng dẫn bởi OTSA cải thiện vận tốc hay giảm chấn thương.</td>
+        </tr>
+        <tr>
+          <td data-th="Công cụ"><strong>GTATT — Công cụ kiểm tra đánh giá kỹ thuật cú đánh cuối sân</strong> (Diler và cộng sự 2024)</td>
+          <td data-th="Là gì">12 mục được suy ra từ Danh sách kiểm tra sửa lỗi cú đánh cuối sân của ITF — cách cầm vợt, tư thế sẵn sàng, bước nhảy tách chân, độ xoay vai, bộ chân, đảo chiều vợt, đầu vợt/cổ tay dưới bóng, điểm gặp bóng, tốc độ vợt, nhịp điệu/đường vung, thăng bằng, bộ chân/thu hồi vị trí — mỗi mục được đánh giá yếu/trung bình/tốt.</td>
+          <td data-th="Độ tin cậy">Kiểm tra–kiểm tra lại <span class="stat">r &gt; .90</span> (p &lt; .01) cho cú thuận tay và cú trái tay, tuần 1 so với tuần 2; các tác giả báo cáo sự đồng thuận trong/giữa những người chấm là xuất sắc.</td>
+          <td data-th="Giới hạn"><strong>Chỉ độ tuổi 10–12</strong> (60 trẻ em, ≥2 năm huấn luyện; 15 huấn luyện viên liên đoàn Thổ Nhĩ Kỳ cấp 3+). Không có kiểm chứng ở câu lạc bộ người lớn, không có thử nghiệm kết quả. Một danh sách gợi ý hữu ích — không phải tiêu chuẩn cho người lớn.</td>
+        </tr>
+        <tr>
+          <td data-th="Công cụ"><strong>Công cụ ghi chép kỹ thuật–chiến thuật</strong> (Torres-Luque và cộng sự 2018)</td>
+          <td data-th="Là gì">23 biến số cho mỗi cú đánh (bối cảnh, kết quả, trận đấu), được kiểm chứng trong năm giai đoạn với 23 giám khảo chuyên gia. Ghi chép <em>cú đánh nào, ở đâu, với kết quả gì</em>.</td>
+          <td data-th="Độ tin cậy">Giá trị nội dung tối thiểu <span class="stat">Aiken’s V ≥ 0.94</span>; độ tin cậy thấp nhất <span class="stat">kappa ≥ 0.81</span>.</td>
+          <td data-th="Giới hạn">Kiểm chứng <strong>việc ghi chép trận đấu, không phải cơ học</strong> — nó không đánh giá cách cầm vợt hay trình tự chuỗi. Nó là mô hình đúng cho việc ghi chép lỗi, là trích dẫn sai cho các danh sách kiểm tra cơ sinh học.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:16px">Và các mô hình liên đoàn: đào tạo huấn luyện viên của ITF và Phát triển Tay vợt của USTA tổ chức sự phát triển theo các yếu tố hiệu suất (kỹ thuật, chiến thuật, thể chất, tâm lý) và các tiến trình theo tuổi/giai đoạn. Đây là các chương trình giảng dạy và khung khổ năng lực — <strong>không tìm thấy ấn phẩm nào của ITF/USTA quy định thứ tự kiểm chứng điểm tiếp xúc→cách cầm vợt→chuỗi→đường vung→biên.</strong></p>
+  <p>Mẫu hình xuyên suốt cả bốn: phân tích bằng quan sát <em>có thể</em> đáng tin cậy khi những người chấm được đào tạo, các tiêu chí là nhị phân hoặc có neo, và nhiều lần thử cùng nhiều góc nhìn được sử dụng. Nó không đáng tin cậy dưới dạng tự chẩn đoán năm bước, một clip duy nhất, chưa qua đào tạo.</p>
+</section>
+
+<!-- 6. GRIP AND CONTACT -->
+<section id="grip">
+  <span class="label-tag">Cơ học</span>
+  <h2>Cách cầm vợt và điểm tiếp xúc, một cách trung thực</h2>
+  <p class="sec-intro">Cách cầm vợt quan trọng — như một thiên lệch về nơi điểm tiếp xúc thoải mái và mặt vợt tốn bao nhiêu để vuông góc. Nó không quyết định lỗi, vì cánh tay tái tổ chức xung quanh nó.</p>
+  <div class="grid">
+    <div class="card">
+      <span class="big">~10 cm</span>
+      <span class="cap">Chênh lệch chiều cao điểm tiếp xúc so với hông, theo cách cầm vợt — tay vợt có kỹ năng (Reid, Elliott &amp; Crespo 2013, tổng quan Elliott và cộng sự 1989)</span>
+      <p>Điểm tiếp xúc thuận tay eastern nằm khoảng <strong>4 cm dưới chiều cao hông</strong>; điểm tiếp xúc semi-western/western nằm <strong>≥6 cm trên hông</strong>. Đó là “cửa sổ” của cách cầm vợt: liên tục tiếp xúc bóng ở xa ngoài cửa sổ đó — một cách cầm vợt eastern bị kéo lên tới những quả bóng cao nặng, một cách cầm vợt western bị kẹt ở những quả bóng thấp trượt — và cú đánh sẽ phải trả giá ở đâu đó.</p>
+    </div>
+    <div class="card">
+      <span class="big">~4°</span>
+      <span class="cap">Thay đổi cấp tính của mặt vợt khi cách cầm vợt bị ép buộc — Busuttil và cộng sự 2023, n=11 tay vợt có kỹ năng, ghi hình 22 máy quay 240 Hz</span>
+      <p>Cố định tay vợt vào cách cầm vợt semi-western bằng một công cụ ràng buộc chỉ đóng mặt vợt khoảng 4° tại thời điểm chạm bóng (−3.2±2.8° so với ưa thích 0.6±2.6°, p=.005), vì các độ xoay của vai, khuỷu tay và cổ tay đã thay đổi để bù trừ. Độ chính xác của cú đánh giảm ~10% (không có ý nghĩa). Chỉ là hiệu ứng cấp tính — các tác giả cảnh báo không nên ngoại suy sang thích nghi dài hạn.</p>
+    </div>
+    <div class="card">
+      <span class="big">~54%</span>
+      <span class="cap">Tỷ lệ tốc độ vợt hướng về phía trước tại thời điểm chạm bóng đến từ xoay trong của vai — giao bóng (Elliott, Marshall &amp; Noffal 1995)</span>
+      <p>Xoay trong đỉnh đạt 36.5 rad/s, 5 ms trước khi chạm bóng; con số của cú thuận tay là ~40%. Đây là lý do vì sao “sấp cẳng tay để vuông mặt vợt” là ngôn ngữ tín hiệu cẩu thả: nó ghi công cho cẳng tay vì công việc mà vai thực hiện. Hãy đọc bất kỳ tín hiệu sấp cẳng tay nào như <em>cho phép độ xoay vai cộng với sấp cẳng tay xoay vợt</em>.</p>
+    </div>
+    <div class="card">
+      <span class="big">Không có tỷ lệ nền</span>
+      <span class="cap">Tần suất nguyên nhân lỗi cho tay vợt phong trào — đã tìm kiếm, không tìm thấy</span>
+      <p>Những gì tồn tại: các mẫu hình kết quả. Dưới áp lực thời gian thấp, hầu hết các lỗi cú đánh cuối sân đỉnh cao đi dài; dưới áp lực thời gian cao, đi vào lưới (Pieper 2007; Weber 2007, qua Reid và cộng sự 2013). Khoảng 45% các cú đánh trên sân cứng so với ~30% trên sân đất nện được thực hiện dưới áp lực thời gian ở trình độ cao. Và ~70% các cú đánh cuối sân đỉnh cao liên quan đến việc di chuyển ~3–4 m — khoảng cách thường là một phần của nhiệm vụ, đó chính là lý do vì sao việc gán một nguyên nhân duy nhất từ một clip là không vững chắc. Không điều nào trong số này là dữ liệu nguyên nhân của NTRP 3.5–5.0.</p>
+    </div>
+  </div>
+  <div class="notice">
+    <p><strong>Quy tắc trung thực:</strong> các nguyên nhân tương tác với nhau. Hãy ghi lại mẫu hình kết quả trước, quay phim điểm tiếp xúc thứ hai, và coi cách cầm vợt, khoảng cách và căn thời điểm của chuỗi như những giả thuyết cạnh tranh — không bao giờ như một phán quyết đọc ra từ một bức ảnh cầm vợt.</p>
+  </div>
+</section>
+
+<!-- 7. PRACTICE STRUCTURE -->
+<section id="practice">
+  <span class="label-tag">Học vận động</span>
+  <h2>Cấu trúc luyện tập: Bằng chứng thực sự nói gì</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Câu hỏi</th><th>Phát hiện</th><th>Đối tượng / giới hạn</th></tr></thead>
+      <tbody>
+        <tr>
+          <td data-th="Câu hỏi"><strong>Theo khối so với ngẫu nhiên</strong></td>
+          <td data-th="Phát hiện">Luyện tập theo khối (ít biến đổi) tạo ra tiến bộ cú thuận tay <em>tức thì</em> tốt hơn cho tay vợt trẻ hơn/ít kỹ năng hơn (Farrow &amp; Maschette 1997); luyện tập ngẫu nhiên có lợi cho tay vợt trưởng thành/trình độ cao (Douvis 2005) — tổng hợp trong Reid và cộng sự 2013.</td>
+          <td data-th="Giới hạn">Phụ thuộc vào kỹ năng. Người mới dường như cần sự thành thạo cơ bản trước khi luyện tập ít dự đoán được hơn phát huy tác dụng.</td>
+        </tr>
+        <tr>
+          <td data-th="Câu hỏi"><strong>Nhiễu ngữ cảnh — nhận thức</strong></td>
+          <td data-th="Phát hiện">Luyện tập ngẫu nhiên thắng luyện tập theo khối về độ chính xác dự đoán tại thời điểm lưu giữ sau 7 ngày, với thời gian quyết định nhanh hơn trong chuyển giao thực địa (Broadbent và cộng sự 2015); lợi thế lưu giữ được tái lập trong công trình tiếp nối năm 2017.</td>
+          <td data-th="Giới hạn">Nhiệm vụ nhận thức–tri giác (đọc đối thủ), <strong>không phải</strong> thực hiện cú đánh.</td>
+        </tr>
+        <tr>
+          <td data-th="Câu hỏi"><strong>Nhiễu ngữ cảnh — cú đánh</strong></td>
+          <td data-th="Phát hiện">Cả luyện tập theo khối và ngẫu nhiên đều cải thiện trong quá trình học qua 4 cú đánh, 12 buổi trong 3 tuần (192 cú đánh/buổi); sự khác biệt về lưu giữ phụ thuộc vào loại cú đánh và thời gian đã trôi qua — không có sự vượt trội bao quát (Menayo và cộng sự 2010).</td>
+          <td data-th="Giới hạn">n=8. Đừng khẳng định quá mức theo bất kỳ hướng nào.</td>
+        </tr>
+        <tr>
+          <td data-th="Câu hỏi"><strong>Luyện tập biến đổi</strong></td>
+          <td data-th="Phát hiện">Luyện tập cú thuận tay biến đổi (luân phiên mục tiêu/khoảng cách) thắng luyện tập hằng định/chuyên biệt về chuyển giao sau 72 giờ; các hiệu ứng phụ thuộc vào tuổi (18 buổi trong 40 ngày).</td>
+          <td data-th="Giới hạn">40 bé trai 9–10 tuổi + 40 nam 18–19 tuổi. Cơ sở thử nghiệm quần vợt của học tập vi phân còn mỏng — hãy trình bày nó như một cách tiếp cận có sự ủng hộ gián tiếp, không phải một giao thức đã được chứng minh trong quần vợt.</td>
+        </tr>
+        <tr>
+          <td data-th="Câu hỏi"><strong>Trọng tâm bên ngoài so với bên trong</strong></td>
+          <td data-th="Phát hiện">Các hướng dẫn trọng tâm bên ngoài (chú ý đến chuyển động của vợt) tạo ra độ chính xác mục tiêu lớn hơn so với trọng tâm bên trong (chú ý đến cánh tay) tại thời điểm lưu giữ, và lớn hơn trọng tâm bên trong tại thời điểm chuyển giao (Hadler, Chiviacowsky &amp; Wulf 2014).</td>
+          <td data-th="Giới hạn">Trẻ 11 tuổi học cú thuận tay. Hướng này nhất quán với tài liệu rộng hơn về trọng tâm chú ý; một tín hiệu bên ngoài thắng một danh sách các hướng dẫn về bộ phận cơ thể.</td>
+        </tr>
+        <tr>
+          <td data-th="Câu hỏi"><strong>Hướng dẫn tường minh dưới áp lực</strong></td>
+          <td data-th="Phát hiện">Cả hướng dẫn tường minh và khám phá có hướng dẫn đều tiếp thu nhanh hơn khám phá đơn thuần — nhưng dưới chuyển giao gây lo âu, nhóm tường minh suy giảm đáng kể trong khi khám phá có hướng dẫn thì không (Smeeton và cộng sự 2005).</td>
+          <td data-th="Giới hạn">N=33 tay vợt trẻ trung cấp; nhiệm vụ dự đoán, không phải cơ học cú đánh. Việc ngoại suy sang hướng dẫn kỹ thuật là gián tiếp — nhưng đó là cảnh báo tốt nhất hiện có chống lại lời tự thoại theo danh sách kiểm tra trong lúc thi đấu.</td>
+        </tr>
+        <tr>
+          <td data-th="Câu hỏi"><strong>Bài tập tốc độ chậm → tốc độ đầy đủ</strong></td>
+          <td data-th="Phát hiện"><strong>Không tồn tại kích thước hiệu ứng nào cho quần vợt người lớn.</strong> Việc thu nhỏ thiết bị cho thanh thiếu niên (bóng chậm hơn, sân nhỏ hơn) làm tăng thành công khi đánh bóng và có thể cải thiện lực đạp chân — đó là thu nhỏ nhiệm vụ, không phải vung chậm. Công trình về piano (Furuya 2013, n=6+6) cho thấy chuyển giao chậm→nhanh là có thể nhưng hẹp: nó chuyển giao trong cùng bàn tay đã huấn luyện, không phải qua các bàn tay. Huấn luyện sức mạnh vận tốc chậm không cải thiện mô-men xoắn vận tốc cao (House và cộng sự 2010), và luyện tập ở một tốc độ khiến tốc độ ưa thích sau này thiên về nó.</td>
+          <td data-th="Giới hạn">Các lần lặp chậm là một giàn giáo để <em>tìm</em> một sự phối hợp trong vài phút — rồi leo 50% → 75% → tốc độ đầy đủ → áp lực thời gian trong cùng một buổi. Đừng bao giờ kết thúc bằng các lần lặp chỉ chậm.</td>
+        </tr>
+        <tr>
+          <td data-th="Câu hỏi"><strong>Luyện tập dẫn dắt bởi ràng buộc</strong></td>
+          <td data-th="Phát hiện">Bằng chứng quần vợt mạnh nhất là việc thu nhỏ thiết bị/sân cho thanh thiếu niên. Với tư cách là thiết kế luyện tập đại diện (bảo toàn thông tin về đối thủ và áp lực thời gian), CLA được lập luận tốt về mặt lý thuyết — nhưng không tìm thấy các RCT trực tiếp trong huấn luyện cú đánh ở câu lạc bộ người lớn.</td>
+          <td data-th="Giới hạn">Hãy chú ý sự bất đồng: các nguồn động lực học sinh thái nói rằng các ràng buộc nên <em>tạo điều kiện</em> cho các giải pháp; nội dung huấn luyện viên sử dụng “ràng buộc” để ép buộc một tư thế cơ thể lý tưởng mâu thuẫn với tiền đề đó.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:16px"><strong>Sự bất đồng được giữ nguyên hiển thị:</strong> ITF Tennis 10s / Play and Stay ủng hộ việc lặp lại ngẫu nhiên, dựa trên trận đấu ngay lập tức cho người mới, ngược với phát hiện theo-khối-trước. Reid và cộng sự ghi nhận sự căng thẳng này và chỉ ra việc thu nhỏ như một sự hòa giải — <em>đơn giản hóa nhiệm vụ</em> thay vì <em>đóng khối các lần lặp</em>.</p>
+</section>
+
+<!-- 8. REPLACEMENT WORKFLOW -->
+<section id="workflow">
+  <span class="label-tag">Phương án thay thế</span>
+  <h2>Quy trình có nhãn bằng chứng cho tay vợt 3.5–5.0</h2>
+  <p class="sec-intro">Quy trình này thay thế quy trình kiểm chứng năm bước cũ. Mỗi bước đều mang nhãn bằng chứng của nó — hạng mục đã được kiểm chứng, thực hành được ủng hộ, hoặc ưu tiên nội bộ — để không điều gì vay mượn thẩm quyền mà nó chưa giành được.</p>
+  <ol class="steps">
+    <li class="step"><span class="step-num">0</span><div class="step-body">
+      <span class="ev valid">Hạng mục đã được kiểm chứng</span>
+      <h3>Ghi lại kết quả trước khi chẩn đoán cơ học</h3>
+      <p>Ghi chép 2–3 trận đấu (hoặc các set được quay phim): cú đánh (FH/BH/giao bóng/đỡ giao bóng/volley), hướng lỗi (lưới/dài/rộng), vị trí sân (phòng thủ/trung lập/tấn công), áp lực thời gian (đã sẵn sàng so với bị kéo giãn/muộn), bối cảnh đường bóng. Sử dụng một định nghĩa nhất quán về lỗi ép buộc/không ép buộc (thời gian + vị trí + kiểm soát). Chọn <strong>mẫu hình lỗi thường gặp nhất duy nhất</strong>. Chưa gán nguyên nhân cách cầm vợt hay chuỗi — không tồn tại tỷ lệ nền nào.</p>
+    </div></li>
+    <li class="step"><span class="step-num">1</span><div class="step-body">
+      <span class="ev supp">Được ủng hộ</span>
+      <h3>Quay phim vì điểm tiếp xúc, không phải vì vẻ đẹp</h3>
+      <p>Hai góc (sau vạch cuối sân ở trên cao + nhìn ngang), 240 fps nếu có, tối thiểu 8–10 lần lặp của cú đánh mục tiêu bao gồm cả các cú hỏng. Đóng băng tại điểm tiếp xúc: chiều cao so với hông, khoảng cách phía trước cơ thể, độ nghiêng mặt vợt, thăng bằng. Điểm tiếp xúc là <em>điểm neo đo lường</em> — khung hình lặp lại được nhất — không phải bằng chứng rằng điểm tiếp xúc là nguyên nhân. Hãy để tay vợt chọn khi nào xem video, với một tín hiệu chú ý cho mỗi lần xem: phản hồi video tự kiểm soát thắng phản hồi bị ghép cặp trong học tập chiến thuật ở 23 tay vợt trung cấp (hậu kiểm và lưu giữ sau 1 tuần, 2024).</p>
+    </div></li>
+    <li class="step"><span class="step-num">2</span><div class="step-body">
+      <span class="ev supp">Được ủng hộ</span>
+      <h3>Kiểm tra bối cảnh khoảng cách và chiều cao</h3>
+      <p>Trước khi đánh giá cách cầm vợt hay chuỗi: tay vợt đã sẵn sàng, bị kéo giãn, hay muộn? Khoảng 70% các cú đánh cuối sân đỉnh cao liên quan đến việc di chuyển ~3–4 m, vì vậy khoảng cách thường là một phần của nhiệm vụ. Một điểm tiếp xúc trông “sai” trên một quả bóng bị kéo giãn có thể là giải pháp khẩn cấp đúng — và một điểm tiếp xúc trông sạch trên một quả bóng đã sẵn sàng mới là nơi chẩn đoán thực sự phát huy tác dụng.</p>
+    </div></li>
+    <li class="step"><span class="step-num">3</span><div class="step-body">
+      <span class="ev supp">Được ủng hộ</span>
+      <h3>Kiểm tra độ phù hợp của cửa sổ cách cầm vợt</h3>
+      <p>Ghi lại cách cầm vợt (cạnh vát dưới khớp ngón trỏ <em>và</em> đệm gót bàn tay) và so sánh với điểm tiếp xúc: eastern ≈4 cm dưới hông so với semi-western/western ≥6 cm trên hông ở tay vợt có kỹ năng; một sự dịch chuyển cách cầm vợt bị ép buộc chỉ di chuyển mặt vợt ~4° một cách cấp tính vì cánh tay bù trừ. Chỉ hỏi: <em>tay vợt này có liên tục tiếp xúc bóng ở xa ngoài cửa sổ thoải mái của cách cầm vợt của họ không?</em> Nếu có, hãy điều chỉnh theo thứ tự gây gián đoạn — (a) lựa chọn khoảng cách/chiều cao, (b) đường vung/mặt vợt, (c) thử dịch chuyển cách cầm vợt. Đừng bao giờ chẩn đoán “sự không khớp giữa cách cầm vợt và điểm tiếp xúc” chỉ từ các bức ảnh cầm vợt.</p>
+    </div></li>
+    <li class="step"><span class="step-num">4</span><div class="step-body">
+      <span class="ev house2">Cơ sinh học được ủng hộ · ưu tiên nội bộ</span>
+      <h3>Tìm điểm đổ vỡ sớm nhất của chuỗi</h3>
+      <p>Quét từ gần đến xa (bàn chân/nền → độ xoay gối/hông → thân người → vai → khuỷu tay/cẳng tay → vợt) để tìm sự đổ vỡ có thể nhìn thấy <em>sớm nhất</em> giải thích lỗi điểm tiếp xúc: xoay thân muộn, không có bước nhảy tách chân, hông và vai xoay cùng nhau mà không tách biệt, vung chỉ bằng tay. Mượn kỷ luật nhị phân có/không của OTSA cho giao bóng và 12 mục của GTATT như một danh sách gợi ý cú đánh cuối sân cho tay vợt trẻ — không phải các chuẩn chuyên nghiệp hay tiền dậy thì của chúng. Ưu tiên <strong>một</strong> mắt xích cho mỗi khối huấn luyện; chính việc ưu tiên là phán đoán chuyên nghiệp, không phải khoa học đã được kiểm chứng (Knudson).</p>
+    </div></li>
+    <li class="step"><span class="step-num">5</span><div class="step-body">
+      <span class="ev supp">Được ủng hộ</span>
+      <h3>Huấn luyện: một tín hiệu, điều kiện đa dạng, thang tốc độ</h3>
+      <p>Một tín hiệu trọng tâm bên ngoài cho mỗi khối; các gợi ý khám phá có hướng dẫn (“bạn đã thấy gì khi bóng đi dài?”) thay vì các danh sách quy tắc tường minh. Mẫu hình mới hoặc không ổn định: các lần lặp theo khối ngắn, đơn giản hóa (đưa bóng bằng tay, giao bóng từ vạch giao bóng, mục tiêu thu nhỏ) → trong cùng một buổi thêm tính biến đổi (chiều cao, độ sâu, mục tiêu) → xen kẽ các cú đánh khác → đường bóng đại diện và thi đấu điểm. Các lần lặp chậm chỉ như một giàn giáo 2–5 phút, rồi leo 50% → 75% → tốc độ đầy đủ → áp lực thời gian. Thiết kế các ràng buộc tạo điều kiện cho giải pháp — cửa sổ mục tiêu lớn hơn, cổng chiều cao trên lưới, cách tính điểm thưởng cho đường bay bóng mong muốn.</p>
+    </div></li>
+    <li class="step"><span class="step-num">6</span><div class="step-body">
+      <span class="ev supp">Được ủng hộ</span>
+      <h3>Kiểm tra lại dưới áp lực</h3>
+      <p>Kiểm tra lưu giữ và chuyển giao sau ≥48 giờ và trong các điểm có tính điểm — không chỉ bóng được đưa. Các cách sửa nặng về kiến thức tường minh trông tốt trong các bài tập chính là điều Smeeton dự đoán sẽ suy giảm dưới lo âu. Nếu cách sửa biến mất trong các điểm, vấn đề là tính đại diện của luyện tập, không phải nỗ lực của tay vợt.</p>
+    </div></li>
+  </ol>
+
+  <h3 style="margin:26px 0 12px">Những điều không nên làm</h3>
+  <ul class="dont">
+    <li><strong>Thay đổi năm thứ cùng một lúc.</strong> Cách cầm vợt + tung bóng + bộ chân + đường vung trong cùng một tuần là không thể quy kết và làm quá tải trí nhớ làm việc — và nó vi phạm bằng chứng một tín hiệu.</li>
+    <li><strong>Chẩn đoán từ một clip quay chậm duy nhất.</strong> Độ tin cậy của OTSA và GTATT đòi hỏi những người chấm được đào tạo, các tiêu chí được xác định và nhiều lần thử. Tự chẩn đoán từ một clip duy nhất không có dữ liệu độ tin cậy.</li>
+    <li><strong>Sao chép các tư thế chuyên nghiệp làm mục tiêu.</strong> Chiều cao điểm tiếp xúc, tư thế đứng và các tư thế cúp mô tả các giải pháp đỉnh cao dưới áp lực thời gian đỉnh cao. Hãy thu nhỏ theo cách cầm vợt, sức mạnh của tay vợt và quả bóng đến.</li>
+    <li><strong>Chạy quy trình kiểm chứng trong lúc thi đấu.</strong> Năm bước nội bộ tường minh giữa các điểm là một rủi ro tái đầu tư. Trên sân: trọng tâm bên ngoài, một tín hiệu. Danh sách kiểm tra sống trong khâu xem lại video và thiết kế luyện tập.</li>
+    <li><strong>Trích dẫn những con số không tồn tại.</strong> Không có tỷ lệ phần trăm nguyên nhân lỗi, không có kích thước hiệu ứng của bài tập chậm, không có “Bốn hệ thống điều khiển” như khoa học.</li>
+  </ul>
+</section>
+
+<!-- 9. FRAME-READING LIMITS -->
+<section id="limits">
+  <span class="label-tag">Trung thực</span>
+  <h2>Giới hạn của việc đọc khung hình</h2>
+  <ul class="plain">
+    <li><strong>Reel trên trang này không thể cho ra các phép đo.</strong> Highlight đã biên tập, tốc độ khung hình phát sóng: các cạnh vát của cách cầm vợt, tọa độ điểm tiếp xúc và thời điểm của chuỗi không thể khôi phục từ nó. Nó chỉ neo thực hành quan sát.</li>
+    <li><strong>Độ tin cậy thuộc về những người chấm được đào tạo.</strong> Dải kappa của OTSA (0.36–1.0) đến từ những người phát triển công cụ chấm tư liệu chuyên nghiệp; r &gt; .90 của GTATT đến từ các huấn luyện viên liên đoàn cấp 3+ chấm tay vợt trẻ. Một con mắt chưa qua đào tạo trên một clip không thừa hưởng điều nào trong số đó.</li>
+    <li><strong>Các khung hình đóng băng vừa tâng bốc vừa đánh lừa.</strong> Một khung hình điểm tiếp xúc duy nhất che giấu khoảng cách, áp lực thời gian và bối cảnh đường bóng quyết định xem điểm tiếp xúc là một lỗi hay một giải pháp khẩn cấp. Luôn ghép các khung hình với nhật ký kết quả (Bước 0).</li>
+    <li><strong>Quay chậm thay đổi điều bạn nghĩ mình thấy.</strong> Ở 0.5×, trình tự bình thường trông “muộn” và các bù trừ trông như khiếm khuyết. Hãy đánh giá căn thời điểm dựa trên các kết quả ở tốc độ đầy đủ, không phải dựa trên thẩm mỹ đã làm chậm.</li>
+    <li><strong>Nhãn đối tượng đi kèm mọi con số.</strong> Tay vợt trẻ đỉnh cao (Touzard), người lớn có kỹ năng trong phòng thí nghiệm (Busuttil), trẻ em 10–12 (GTATT), phụ nữ chuyên nghiệp (độ tin cậy của OTSA) — không điều nào trong số này tự động là tay vợt giải đấu 4.0 của bạn.</li>
+  </ul>
+</section>
+
+<!-- 10. COULD NOT VERIFY -->
+<section id="unverified">
+  <span class="label-tag">Câu hỏi còn mở</span>
+  <h2>Chưa thể kiểm chứng</h2>
+  <p class="sec-intro">Đã tìm kiếm vào ngày 28 tháng Mười Một năm 2026 và không tìm thấy. Sự vắng mặt ở đây có nghĩa là vắng mặt bằng chứng — đây là những khoảng trống mà bất kỳ phiên bản tương lai nào của trang này cũng phải giữ nguyên mở.</p>
+  <ul class="plain">
+    <li><strong>Tỷ lệ nền nguyên nhân lỗi cho tay vợt phong trào</strong> (tỷ lệ phần trăm cách cầm vợt so với khoảng cách so với căn thời điểm): không tìm thấy bộ dữ liệu đã bình duyệt hay ghi chép nào cho NTRP 3.5–5.0 — hay bất kỳ đối tượng câu lạc bộ người lớn nào. Bị chặn bởi sự vắng mặt bằng chứng, không phải bởi quyền truy cập.</li>
+    <li><strong>Bất kỳ RCT hay thử nghiệm can thiệp nào</strong> về quy trình kiểm chứng năm bước, năm lăng kính phân tích, hay Bốn hệ thống điều khiển: không tìm thấy cái nào. Cả ba vẫn là các khung khổ nội bộ.</li>
+    <li><strong>Kích thước hiệu ứng cho các bài tập tốc độ chậm chuyển giao sang các cú đánh quần vợt người lớn ở tốc độ đầy đủ:</strong> không tìm thấy cái nào. Các nghiên cứu thu nhỏ cho thanh thiếu niên báo cáo các thay đổi hành vi tức thì, không phải chuyển giao vung chậm.</li>
+    <li><strong>Thử nghiệm sửa waiter’s tray</strong> (bất kỳ tín hiệu nào, bao gồm chặt dẫn bằng cạnh vợt): không tìm thấy cái nào. Touzard 2019 là cơ sinh học cắt ngang; hiệu quả sửa chữa chưa được đo.</li>
+    <li><strong>Khung khổ “bốn lớp điều khiển thần kinh”:</strong> không tìm thấy nguồn nào dưới tên hay cấu trúc đó trong tài liệu điều khiển vận động/học vận động.</li>
+    <li><strong>Các hệ số chính xác trong/giữa những người chấm của GTATT vượt quá r &gt; .90:</strong> bản tóm tắt báo cáo “sự đồng thuận xuất sắc” mà không có bảng hệ số đầy đủ trong văn bản đã trích xuất; các hệ số chi tiết hơn không được trích dẫn ở đây để tránh bịa đặt.</li>
+    <li><strong>Kích thước hiệu ứng toàn văn cho các đối chiếu nhiễu ngữ cảnh của Broadbent và Menayo:</strong> các bản tóm tắt và tổng kết thiết lập hướng và ý nghĩa; các kích thước hiệu ứng chuẩn hóa chính xác không được trích xuất từ các toàn văn có tường phí và không được trích dẫn.</li>
+    <li><strong>Thứ tự chẩn đoán của ITF/USTA:</strong> các tài liệu liên đoàn tìm thấy là các chương trình giảng dạy/khung khổ năng lực; không tìm thấy thứ tự kiểm chứng đặt điểm tiếp xúc lên đầu nào trong chúng. (Khẳng định vắng mặt giới hạn ở các nguồn đã tìm kiếm ngày 2026-11-28.)</li>
+  </ul>
+</section>
+
+<!-- 11. SOURCES -->
+<section id="sources">
+  <span class="label-tag">Nguồn</span>
+  <h2>Nguồn đầy đủ</h2>
+  <p class="sec-intro">Tất cả đều được đọc trên web trực tiếp vào ngày 2026-11-28 cho báo cáo nghiên cứu chuyên sâu đứng sau trang này. Ở những nơi toàn văn có tường phí, chỉ các số liệu ở mức tóm tắt được sử dụng ở trên, và giới hạn đó được nêu rõ.</p>
+  <ol class="sources">
+    <li>Myers và cộng sự (2017), độ tin cậy/giá trị của OTSA, <em>Int J Sports Phys Ther</em> — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5455193/">pmc.ncbi.nlm.nih.gov/articles/PMC5455193</a></li>
+    <li>Diler, Şahan &amp; Erman (2024), công cụ cú đánh cuối sân GTATT, <em>Frontiers in Sports and Active Living</em> — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11026554/">pmc.ncbi.nlm.nih.gov/articles/PMC11026554</a></li>
+    <li>Torres-Luque và cộng sự (2018), công cụ quan sát cho các hành động kỹ thuật–chiến thuật trong quần vợt đơn, <em>Frontiers in Psychology</em> — <a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2018.02418/full">frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2018.02418/full</a></li>
+    <li>Smeeton, Williams, Hodges &amp; Ward (2005), các cách tiếp cận hướng dẫn và kỹ năng dự đoán, <em>J Exp Psychol Appl</em> (tóm tắt PubMed) — <a href="https://pubmed.ncbi.nlm.nih.gov/15998182/?dopt=Abstract">pubmed.ncbi.nlm.nih.gov/15998182</a></li>
+    <li>Touzard và cộng sự (2019), cơ sinh học giao bóng waiter’s, <em>Eur J Sport Sci</em> (hồ sơ HAL; DOI 10.1080/17461391.2018.1539527) — <a href="https://hal.science/hal-01940362/">hal.science/hal-01940362</a></li>
+    <li>Busuttil và cộng sự (2023), động học cú thuận tay với công cụ ràng buộc cách cầm vợt, <em>ISBS Proceedings</em> — <a href="https://commons.nmu.edu/isbs/vol41/iss1/16/">commons.nmu.edu/isbs/vol41/iss1/16</a></li>
+    <li>Reid, Elliott &amp; Crespo (2013), cơ học và thực hành học tập của cú thuận tay quần vợt: một bài tổng quan, <em>J Sports Sci Med</em> — <a href="http://miguelcrespo.net/wp-content/uploads/2020/01/2013-Reid-Elliott-Crespo-Mechanics-forehand-JSSM-.pdf">miguelcrespo.net — Reid/Elliott/Crespo 2013 (PDF)</a></li>
+    <li>Knudson (2006), áp dụng cơ sinh học vào phân tích định tính cú thuận tay, ISBS (mô hình Knudson &amp; Morrison 2002) — <a href="https://ojs.ub.uni-konstanz.de/cpa/article/download/346/302">ojs.ub.uni-konstanz.de/cpa/article/download/346/302</a></li>
+    <li>Broadbent và cộng sự (2015), nhiễu ngữ cảnh trong huấn luyện kỹ năng nhận thức–tri giác, <em>Med Sci Sports Exerc</em> (bản thảo của tác giả) — <a href="https://cris.brighton.ac.uk/ws/portalfiles/portal/391213/Contextual+interference+effect+in+perceptual-cognitive+skills+training.pdf">cris.brighton.ac.uk — Broadbent et al. 2015 (PDF)</a></li>
+    <li>Menayo và cộng sự (2010), các hiệu ứng xử lý đồng thời trong học bốn cú đánh quần vợt trong điều kiện CI, <em>Percept Mot Skills</em> (tóm tắt) — <a href="https://journals.sagepub.com/doi/10.2466/pms.110.2.661-673?icid=int.sj-abstract.citing-articles.18&">journals.sagepub.com/doi/10.2466/pms.110.2.661-673</a></li>
+    <li>Luyện tập biến đổi trong học cú thuận tay drive trong quần vợt (2005, hồ sơ tóm tắt) — <a href="https://www.scilit.com/publications/540235e294147fbc011b16faa565864b">scilit.com/publications/540235e294147fbc011b16faa565864b</a></li>
+    <li>Hadler, Chiviacowsky &amp; Wulf (2014), trọng tâm bên ngoài và việc học quần vợt của trẻ em, <em>Motriz</em> — <a href="https://www.scielo.br/j/motriz/a/VqBC5tDTN8YBhPNTXqcSfXx/?format=pdf&lang=en&ilang=pt_BR">scielo.br/j/motriz — Hadler et al. 2014 (PDF)</a></li>
+    <li>Furuya, Nakamura &amp; Nagata (2013), chuyển giao luyện tập piano trong các chuyển động ngón tay nhanh, <em>BMC Neurosci</em> — <a href="https://link.springer.com/article/10.1186/1471-2202-14-133">link.springer.com/article/10.1186/1471-2202-14-133</a></li>
+    <li>Tốc độ chuyển động bị thiên lệch bởi kinh nghiệm trước đó (2014, <em>J Neurophysiol</em>, PMC) — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4527989/">pmc.ncbi.nlm.nih.gov/articles/PMC4527989</a></li>
+    <li>House và cộng sự (2010), tóm tắt đẳng động vận tốc chậm, ACSM qua SDSU Coaching Science Abstracts — <a href="https://coachsci.sdsu.edu/csa/vol193/house.htm">coachsci.sdsu.edu/csa/vol193/house.htm</a></li>
+    <li>Touzard và cộng sự (2023), thu nhỏ vợt và cơ sinh học giao bóng (8–11 tuổi), <em>Frontiers in Psychology</em> — <a href="https://www.frontiersin.org/articles/10.3389/fpsyg.2023.1104146/pdf">frontiersin.org/articles/10.3389/fpsyg.2023.1104146 (PDF)</a></li>
+    <li>Fadier và cộng sự (2022), khoảng cách giao bóng/chiều cao lưới và cơ sinh học giao bóng (9–12 tuổi), <em>Int J Sports Sci Coach</em> — <a href="https://www.caromartin-tennis.com/wp-content/uploads/2023/05/Fadier-IJSSC-Service-Avance-2022-serve-distance.pdf">caromartin-tennis.com — Fadier et al. 2022 (PDF)</a></li>
+    <li>Elliott, Takahashi &amp; Marshall, xoay trong của cánh tay trên trong chuỗi động học, ISBS — <a href="https://ojs.ub.uni-konstanz.de/cpa/article/view/2695/2533">ojs.ub.uni-konstanz.de/cpa/article/view/2695/2533</a></li>
+    <li>Zetou và cộng sự (2012), chương trình huấn luyện phối hợp vận động và học các kỹ năng quần vợt, <em>The Sport Journal</em> — <a href="https://www.slideshare.net/slideshow/the-sports-journal2012/70258454">slideshare.net — Zetou et al. 2012</a></li>
+    <li>Micó &amp; Martínez-Gallego (2019), đề xuất thực tế cho sự phát triển nhịp điệu trong huấn luyện quần vợt, <em>ITF Coaching Review</em> — <a href="https://www.researchgate.net/publication/335589465_Practical_proposal_for_the_development_of_the_rhythm_with_tennis_players_in_training">researchgate.net/publication/335589465</a></li>
+    <li>Phản hồi video tự kiểm soát tạo điều kiện cho việc học các kỹ năng chiến thuật trong quần vợt (2024, tóm tắt PubMed) — <a href="https://pubmed.ncbi.nlm.nih.gov/38100576/">pubmed.ncbi.nlm.nih.gov/38100576</a></li>
+    <li>Khóa học Huấn luyện ITF Cấp 2: nhận thức về các tiêu chuẩn và phân tích tay vợt (2007) — <a href="https://d1kfumg357g937.cloudfront.net/documents/d5fb11396cef43f0591fef70ebf1126de5bfd807e92a0ae75b8cda4738ea110d.pdf?Expires=1794751980&Signature=cLX5~ul3VKSrNJ1dUHMLyNT8vcbdKstt1qzMpD0u6aT-xVyPmUr8BMJ5FRl5hG2wG6w1vTKgOE8W6JvEmvSJe1grb~sME36RN8IRYSTv4dE3TXqtjL~-GvDk8sFMlaIpGU1T4p2nxvMZKK1ovEn5-lPemVMo9Qrj00r6APAdFw2jmESPRim1iAvUbdlB3yJBZb-1ycrPuQCyj~wbmm5oZTHkjg29WDfLXV3eGT~zhcx1f479l5jatzaPEnMqMZjSOwiwi3ptkOVPLbzfB1jj1F~Gm2ccr2pp165hnwHAwbjE4-9qrJUKlNSzgB4X7-F0hqGqvg5n-6WYT0M-nJmEDjcQ__&Key-Pair-Id=K2K2EKT1SV8NTC">Tài liệu Khóa học Huấn luyện ITF Cấp 2 (PDF)</a></li>
+    <li>USTA Phát triển Tay vợt Quần vợt độ tuổi 4–11 (áp phích Phát triển Tay vợt, 2017) — <a href="https://s3.amazonaws.com/usta../media/stroke-analysis-framework-research/../media/stroke-analysis-framework-research/689/15/14104_playerdevelopment_10u_poster_2017.pdf">s3.amazonaws.com/ustaassets — Áp phích Phát triển Tay vợt của USTA (PDF)</a></li>
+  </ol>
+  <p>Nguồn video: reel của Tennis TV qua Facebook — <a href="https://www.facebook.com/reel/969511942679473">facebook.com/reel/969511942679473</a> (đoạn đường bóng Sinner đối đầu Michelsen).</p>
+</section>
+
+<footer>
+  <p>Trang thay thế nghiên cứu chuyên sâu cho bài viết Khung khổ phân tích cú đánh trên protennis-player.github.io. Các khung khổ nội bộ trên trang này được dán nhãn là khung khổ nội bộ; các khẳng định đã được kiểm chứng mang theo nghiên cứu, đối tượng và giới hạn của chúng. Đã nghiên cứu và kiểm chứng bằng chứng ngày 28 tháng Mười Một năm 2026.</p>
+  <nav class="crosslinks" aria-label="Nghiên cứu liên quan">
+    <a href="https://protennis-player.github.io/research/sinner-forehand-research-vi.html">Nghiên cứu cú thuận tay của Sinner →</a>
+    <a href="https://protennis-player.github.io/research/contact-point-architecture-vi.html">Kiến trúc điểm tiếp xúc →</a>
+    <a href="#video">Quay lại video ↑</a>
+  </nav>
+</footer>
+
+</div>
+<nav class="post-nav"><a href="head-position-balance-vi.html">← Vị trí đầu &amp; Hệ thống điều khiển thăng bằng</a><a href="index-vi.html">Tất cả nghiên cứu</a><a href="../index-vi.html#stroke-guides">Hướng dẫn cú đánh →</a></nav>
+<footer class="tu-footer">
+<p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
+<p class="meta">Tennis Unified Library · Tennis Future Lab · Mục lục nghiên cứu</p>
+</footer>
+</body>
+</html>
