@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Musetti One-Handed Backhand Research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#eef2ec; --ink:#1a241c; --muted:#5a6b5e; --line:#d8ddd4;
+  --accent:#1f5c3a; --accent2:#b7792b; --accent-soft:#e3efe6; --warn:#8a2f1f; --warn-bg:#fbeae6;
+  --tag-peer:#1f5c3a; --tag-track:#7a4d12; --tag-coach:#315a7a;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121713; --surface:#1b221c; --surface2:#222b23; --ink:#eef2ec; --muted:#a8b8ab; --line:#334037; --accent:#7bc99a; --accent2:#e0a84f; --accent-soft:#24382a; --warn:#ff9a86; --warn-bg:#3a211c; --tag-peer:#7bc99a; --tag-track:#e0a84f; --tag-coach:#8fc1e8; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.15;margin:0}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+.hero{padding:36px 0 8px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:700;margin:10px 0 12px;max-width:18ch}
+.lede{font-size:1.15rem;color:var(--muted);max-width:68ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.meta span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.85rem}
+section{margin-top:44px}
+section>h2{font-size:1.7rem;margin-bottom:6px}
+section>p.intro{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h3{font-size:1.1rem;margin-bottom:8px}
+.card p{margin:0 0 8px}
+.video-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.video-card video{width:100%;display:block;background:#000;aspect-ratio:9/16;max-height:560px;object-fit:contain}
+.video-body{padding:14px 16px}
+.video-body h3{font-size:1.05rem}
+.video-body p{color:var(--muted);font-size:.93rem;margin:6px 0 10px}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:.92rem}
+@media(prefers-color-scheme:dark){.btn{color:#0f1a12}}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.sheet{width:100%;border-radius:var(--radius);border:1px solid var(--line);display:block}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid var(--line);margin-bottom:8px;font-weight:500}
+.tag.peer{color:var(--tag-peer);border-color:var(--tag-peer)}
+.tag.track{color:var(--tag-track);border-color:var(--tag-track)}
+.tag.coach{color:var(--tag-coach);border-color:var(--tag-coach)}
+.tag.warn{color:var(--warn);border-color:var(--warn)}
+.takeaways{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.takeaways{grid-template-columns:1fr}}
+.take{border-top:3px solid var(--accent);background:var(--surface);padding:16px;border-radius:0 0 var(--radius) var(--radius);border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.take strong{display:block;font-size:1.02rem;margin-bottom:6px}
+.take p{margin:0;color:var(--muted);font-size:.96rem}
+.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+@media(max-width:760px){.statrow{grid-template-columns:1fr 1fr}}
+.stat{background:var(--accent-soft);border-radius:var(--radius);padding:16px;text-align:center}
+.stat b{display:block;font-family:"Fraunces",serif;font-size:1.7rem;line-height:1}
+.stat span{display:block;font-size:.82rem;color:var(--muted);margin-top:6px}
+.phase{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.phase-num{width:48px;height:48px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Fraunces",serif;font-weight:700;font-size:1.2rem}
+@media(prefers-color-scheme:dark){.phase-num{color:#0f1a12}}
+.phase h3{font-size:1.2rem;margin-bottom:4px}
+.phase p{margin:0 0 8px}
+.phase ul{margin:6px 0;padding-left:20px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:.95rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--surface2);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+caption{text-align:left;font-weight:700;padding:10px 2px}
+.note{background:var(--surface2);border-radius:var(--radius);padding:14px 16px;font-size:.94rem;margin:14px 0}
+.warnbox{background:var(--warn-bg);border:1px solid var(--warn);border-radius:var(--radius);padding:16px 18px}
+.warnbox h3{color:var(--warn)}
+.warnbox ul{margin:8px 0;padding-left:20px}
+.drill{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.drill-num{flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700}
+ol.sources{padding-left:22px}
+ol.sources li{margin-bottom:10px;font-size:.95rem}
+.small{font-size:.88rem;color:var(--muted)}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.9rem}
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:6px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px;display:flex;align-items:center}
+</style>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="canonical" href="https://protennis-player.github.io/research/musetti-one-handed-backhand-research.html">
+</head>
+<body>
+  <header class="site-top">
+    <a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../index.html">Tennis Research</a>
+      <a class="active" href="index.html">Research Index</a>
+      <a href="../index.html#stroke-guides">Stroke Guides</a>
+      <a href="taichi-volley.html">Taichi Volley</a>
+      <a href="manus-artifacts.html">Archive</a>
+    </nav>
+    <div class="site-right">Tennis Unified Library</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Musetti One-Handed Backhand Research</div>
+  </div>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">Deep Research · Player Study · One-Handed Backhand</div>
+  <h1>Musetti One-Handed Backhand Research</h1>
+  <p class="lede">What the tracking data, peer-reviewed biomechanics, and Musetti's own lesson actually show about the last great one-hander in the ATP top 30 — and what club players should (and should not) copy from it.</p>
+  <div class="meta">
+    <span>Player: Lorenzo Musetti (ITA)</span>
+    <span>Research date: 28 Nov 2026</span>
+    <span>Audience: Club players 3.0–5.0, juniors &amp; coaches</span>
+    <span>Evidence-labelled throughout</span>
+  </div>
+</header>
+
+<!-- VIDEOS FIRST -->
+<section id="video">
+  <h2>Watch first: the signature point</h2>
+  <p class="intro">ATP Tour reel — Stockholm Open, Musetti vs Ugo Humbert. Score 30–15 → 40–15. ATP captioned it “TRADEMARK LORENZO.” Musetti serves, plays from behind the baseline, and finishes with the shot Humbert cannot reach on his forehand side. This reel is a visual anchor only — see the frame-reading limits below.</p>
+  <div class="grid2">
+    <div class="video-card">
+      <video controls playsinline preload="metadata" src="../media/musetti-one-handed-backhand-research/backhand_reel.mp4"></video>
+      <div class="video-body">
+        <h3>Original speed</h3>
+        <p>10.7 seconds · 1080×1920 · 30 fps · ATP Tour reel, 12 Nov 2026</p>
+        <a class="btn" href="../media/musetti-one-handed-backhand-research/backhand_reel.mp4" download>Download original</a>
+      </div>
+    </div>
+    <div class="video-card">
+      <video controls playsinline preload="metadata" src="../media/musetti-one-handed-backhand-research/backhand_slowmotion_0.5x.mp4"></video>
+      <div class="video-body">
+        <h3>Slow motion — 0.5×</h3>
+        <p>Same point at half speed. Watch the wide, low ready position, the compact unit turn, and the balanced recovery — the details this wide angle can actually show.</p>
+        <a class="btn ghost" href="../media/musetti-one-handed-backhand-research/backhand_slowmotion_0.5x.mp4" download>Download slow-mo</a>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:16px">
+    <img class="sheet" src="../media/musetti-one-handed-backhand-research/contact_sheet.jpg" alt="Contact sheet of frames from the Musetti vs Humbert Stockholm Open point, showing the serve, rally position and finishing backhand"/>
+    <p class="small" style="margin-top:8px">Contact sheet — 21 frames at 2 fps from the reel. Wide broadcast angle from behind the baseline.</p>
+  </div>
+  <div class="warnbox" style="margin-top:16px">
+    <h3>Frame-reading limits — read before drawing conclusions</h3>
+    <ul>
+      <li>Grip bevels, elbow angle, contact point, and racket path <strong>cannot</strong> be verified from these frames.</li>
+      <li>Whether the finishing shot is a topspin drive, slice, or drop shot <strong>cannot</strong> be frame-verified either.</li>
+      <li>One point from one match proves nothing about technique. All biomechanics on this page come from the research below — peer-reviewed one-hander studies plus Musetti-specific tracking and coaching sources.</li>
+      <li>No Musetti-specific joint measurements are known to exist. No elbow, shoulder, or contact-distance number on this page is a measurement of Musetti.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- EXECUTIVE TAKEAWAYS -->
+<section id="takeaways">
+  <h2>Executive takeaways</h2>
+  <p class="intro">Six findings, each labelled by evidence type. Coaching opinion is never presented as measurement.</p>
+  <div class="statrow">
+    <div class="stat"><b>2,324 rpm</b><span>Musetti avg topspin backhand spin — 52-wk TennisViz/TDI dataset</span></div>
+    <div class="stat"><b>60 / 40</b><span>Topspin % / slice % — lowest topspin share in top-30 dataset (tour avg 81% topspin)</span></div>
+    <div class="stat"><b>1.06 m</b><span>Average net clearance — highest in the dataset</span></div>
+    <div class="stat"><b>~164°</b><span>Elbow at impact, topspin 1HBH — peer-reviewed benchmark, not Musetti-measured</span></div>
+  </div>
+  <div class="takeaways">
+    <div class="take"><span class="tag track">Secondary tracking</span><strong>Musetti data exists — but only second-hand</strong><p>The strongest dataset is Fault or Fiction (Insights by TennisViz, powered by TDI), 52-week ATP-only averages published 7 Aug 2026: 2,324 rpm spin, 60% topspin / 40% slice, 1.06 m net clearance. No official ATP / TennisViz / Infosys / Wimbledon / US Open primary article with Musetti backhand averages was found. His exact average mph and winners/errors appear only in chart images, not article text — so they are not quoted here.</p></div>
+    <div class="take"><span class="tag coach">Musetti's own account</span><strong>Eastern backhand, bevel 1 — in his own words</strong><p>Via his lesson with The Tennis Mentor: index knuckle on the top bevel (bevel 1), shifting slightly by target — a touch more open crosscourt, a touch closer to continental down the line. As a junior he was near-continental and changed to find the short crosscourt angle.</p></div>
+    <div class="take"><span class="tag coach">Coaching consensus</span><strong>The left hand does the early work</strong><p>Neutral ready position, left hand on the throat changes the grip and pulls the racket back, shoulder turn, closed stance when there is time, open / low / wide with forward weight transfer when rushed, contact out in front with the arm extended, and a finish that opens the chest only partly.</p></div>
+    <div class="take"><span class="tag peer">Peer-reviewed</span><strong>Extended — never locked</strong><p>Elbow at impact is ~164° (topspin) / ~170° (backspin) — extended but not locked at 180° (Genevois et al. 2015). The one-hander uses far less trunk/pelvis rotation than the two-hander and impacts further forward relative to the hips. Populations: collegiate players and experienced coaches in labs — not tour pros, not Musetti.</p></div>
+    <div class="take"><span class="tag track">Match context</span><strong>Weapon down the line, cost on return</strong><p>Musetti calls the down-the-line backhand his lethal weapon. The slice is a frequent variation — 40% season rate, 53% in one Athens final. The return on fast surfaces is the structural cost he names himself.</p></div>
+    <div class="take"><span class="tag warn">Warning for juniors</span><strong>He would not teach it to a beginner</strong><p>Musetti has said he would not recommend the one-hander to a child starting out, and would want his son to hit two hands. Copy the preparation, not the highlights.</p></div>
+  </div>
+</section>
+
+<!-- PHASE BREAKDOWN -->
+<section id="phases">
+  <h2>Phase-by-phase breakdown</h2>
+  <p class="intro">Descriptions converge across Musetti's own lesson (via The Tennis Mentor, summarised by RocketGrip) and general one-hander coaching guides. None of these sources measured Musetti with motion capture.</p>
+
+  <div class="phase"><div class="phase-num">1</div><div>
+    <span class="tag coach">Coaching · Musetti-attributed</span>
+    <h3>Ready position &amp; grip change</h3>
+    <p>Musetti waits in a <strong>neutral grip</strong>, reads the ball, then uses the <strong>left hand on the throat</strong> to steer and turn the racket into the backhand grip — Eastern backhand, index knuckle on bevel 1. The grip change is made by the non-dominant hand, not by twisting the hitting hand.</p>
+    <p>Why it matters on return: analyst Hugh Clarke estimates Musetti's grip change from extreme western forehand to backhand spans about four bevels, versus about one bevel for Federer's Eastern-ish forehand/backhand pairing — offered as a return-of-serve disadvantage. <em>Bevel counts are the author's estimates from described grips, not measurements.</em></p>
+  </div></div>
+
+  <div class="phase"><div class="phase-num">2</div><div>
+    <span class="tag coach">Coaching consensus</span>
+    <h3>Unit turn</h3>
+    <p>The left hand <strong>pulls the racket back</strong> — not the right hand — the shoulder comes round, and the feet move with the shoulder and arm, settling onto the right leg. General coaching guides agree: the free hand stays on the throat through the takeback; letting go early shrinks the turn. RocketGrip paraphrases Musetti's timing point as the left hand pulling the player behind the racket.</p>
+    <p>Peer-reviewed context: at the end of the backswing, one-handers show much larger shoulder alignment than two-handers — 117.2° crosscourt / 120.9° down the line vs 79.5° / 87.2° (Reid &amp; Elliott 2002, 18 male collegiate players, via Genevois 2015). The one-hander turns the shoulders; it does not wind the trunk the same way.</p>
+  </div></div>
+
+  <div class="phase"><div class="phase-num">3</div><div>
+    <span class="tag coach">Coaching · Musetti-attributed</span>
+    <h3>Backswing &amp; stance</h3>
+    <p><strong>Closed (step-in) stance when there is time.</strong> The open stance was learned out of necessity — tour pace often prevents stepping in, and slicing every rushed ball costs court position. His open-stance version is <strong>low and wide with weight transferred forward</strong>; without the transfer there is no power or stability. Musetti himself calls the open stance the one-hander's main disadvantage, because two-handers get more control and power from it.</p>
+    <p>Analyst note (opinion, not measurement): Clarke observes Musetti keeps the left elbow lower on returns than earlier in his career, but argues a high elbow lift and lack of backswing depth make the technique sub-optimal for fast conditions.</p>
+  </div></div>
+
+  <div class="phase"><div class="phase-num">4</div><div>
+    <span class="tag peer">Peer-reviewed + coaching</span>
+    <h3>Contact</h3>
+    <p>Musetti's description: contact <strong>out in front with the arm extended</strong>; a good backhand feels like leg and stance stability transferring body weight through the ball. This aligns directionally with the lab finding that the one-hander impacts <strong>further forward</strong> relative to the hips than the two-hander (Reid &amp; Elliott 2002 via Genevois) — but Musetti's own contact distance has never been published as a measurement.</p>
+    <ul>
+      <li>Elbow at impact: ~164° topspin / ~170° backspin — extended, explicitly <em>not</em> locked (Genevois 2015).</li>
+      <li>For heavy spin on the drive: go down, then up through the ball (RocketGrip summary of the lesson).</li>
+      <li>High balls are the known weakness: at high impact heights, reduced trunk rotation velocity and a larger arm-plus-racket moment of inertia likely reduce racket velocity and control (Zhang &amp; Fujii 2021, n=5 collegiate).</li>
+    </ul>
+  </div></div>
+
+  <div class="phase"><div class="phase-num">5</div><div>
+    <span class="tag coach">Coaching · Musetti-attributed</span>
+    <h3>Follow-through</h3>
+    <p>Weight goes through the ball and the <strong>chest opens on the finish — but not too much</strong>. Opening too far loses control and the direction of the weight transfer. Newer sensor research on the stroke family fits this picture: the one-hander shows higher arm/forearm peak angular speeds (z-axis) and a higher finish than the two-hander, which generates more from trunk rotation (Ruiz-Malagón et al. 2022, 20 male competition players; no significant difference in ball speed or accuracy between the two strokes).</p>
+  </div></div>
+
+  <div class="phase"><div class="phase-num">6</div><div>
+    <span class="tag coach">Coaching description</span>
+    <h3>Slice &amp; drop-shot variants</h3>
+    <p><strong>Slice:</strong> TopspinPro's analysis of Musetti's Indian Wells slice footage describes strings pointing skyward roughly 90° before contact (racket pointing to the back fence), a near-vertical racket face — slightly tilted back — at contact, and the forearm supinating (rolling toward the target) through the last arc. This is general slice physics illustrated by Musetti footage — a coaching description, not a peer-reviewed kinematic measurement. The slice grip consensus is continental; no source measured Musetti's slice bevel in match play.</p>
+    <p><strong>Drop shot:</strong> Musetti describes varying with slice and drop shots as part of his “vintage” mix. No source was found describing his drop-shot grip or swing mechanics in technical detail — and no peer-reviewed drop-shot biomechanics study was found at all.</p>
+  </div></div>
+</section>
+
+<!-- BENCHMARKS -->
+<section id="benchmarks">
+  <h2>Benchmark tables — exact sourced figures</h2>
+  <p class="intro">Two different kinds of evidence. Table A is Musetti himself, from secondary TennisViz reporting. Tables B–D are peer-reviewed stroke-family benchmarks — collegiate players and coaches in labs. Never read a lab number as a Musetti number.</p>
+
+  <table>
+    <caption>A · Musetti season tracking — Fault or Fiction / TennisViz (TDI), 52-week ATP averages, Grand Slams excluded, published 7 Aug 2026 <span class="tag track">Secondary tracking</span></caption>
+    <thead><tr><th>Metric (topspin backhand unless noted)</th><th class="num">Musetti</th><th>Context in same dataset</th></tr></thead>
+    <tbody>
+      <tr><td>Average spin</td><td class="num"><strong>2,324 rpm</strong></td><td>3rd-highest: Ruud 2,430 · Auger-Aliassime 2,369 rpm. Djokovic (reference) 1,771 rpm</td></tr>
+      <tr><td>Topspin % / Slice %</td><td class="num"><strong>60% / 40%</strong></td><td>Lowest topspin share in dataset; next Shelton 68%; tour average 81% topspin</td></tr>
+      <tr><td>Average net clearance</td><td class="num"><strong>1.06 m</strong></td><td>Highest in dataset; next Shelton 0.94 m, Ruud 0.93 m, Auger-Aliassime 0.83 m; lowest Humbert 0.57 m</td></tr>
+      <tr><td>Average speed</td><td class="num">Not in text</td><td>Exact mph appears only in the scatterplot image — <strong>not verified, not quoted here</strong>. Fastest averages in dataset: 76 mph (Sinner, Fils, Cerundolo); slowest Rinderknech 69 mph; Djokovic 72 mph</td></tr>
+      <tr><td>Winners / unforced errors per match</td><td class="num">Not in text</td><td>Tour averages given: 3.2 backhand winners, 9.0 backhand unforced errors per match. Musetti's values are chart-only — not verified</td></tr>
+      <tr><td>Directionals (CC vs DTL %)</td><td class="num">Not reported</td><td>No crosscourt / down-the-line split in this article</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Musetti is identified in the article as the only one-hander in the top-30 dataset (top 30 from the 3 Aug ATP rankings; data collected 6 Aug; average 46 logged matches per player). Speeds rounded to whole mph, percentages to whole numbers per the article's methods note.</p>
+
+  <div class="note"><strong>Single-match return data — Athens 250 final, Djokovic d. Musetti 4/6 6/3 7/5</strong> (Hugh Clarke / TennisViz, 10 Nov 2025 — <em>single match, do not generalise</em>): slice used <strong>53%</strong> of the time outside the serve–return dynamic; first-serve returns averaged <strong>55 mph</strong> (Musetti) vs 63 mph (Djokovic) — many Musetti returns likely sliced/chipped; second-serve returns <strong>70 mph</strong> vs 69 mph; made first-serve returns went <strong>5/20</strong> to central forehand “+1” locations — returns frequently sat up centrally for Djokovic's forehand.</div>
+
+  <table>
+    <caption>B · Elbow &amp; rotation benchmarks — Genevois et al. 2015 review <span class="tag peer">Peer-reviewed</span></caption>
+    <thead><tr><th>Measure</th><th class="num">One-handed</th><th class="num">Two-handed</th><th>Source / sample</th></tr></thead>
+    <tbody>
+      <tr><td>Elbow angle at impact — topspin</td><td class="num"><strong>≈164°</strong></td><td class="num">—</td><td>Elliott et al. 1989; Reid &amp; Elliott 2002, via Genevois</td></tr>
+      <tr><td>Elbow angle at impact — backspin (slice)</td><td class="num"><strong>≈170°</strong></td><td class="num">—</td><td>Elliott &amp; Christmas 1995, via Genevois. Limb is explicitly <em>not locked</em>, to avoid undue elbow stress</td></tr>
+      <tr><td>Mean pelvis angular velocity, forward swing</td><td class="num"><strong>280.7 ± 108.8 °/s</strong></td><td class="num"><strong>538.5 ± 194.8 °/s</strong></td><td>Akutagawa &amp; Kojima 2005, via Genevois — roughly double for the two-hander</td></tr>
+      <tr><td>Trunk twist</td><td class="num">20.1°</td><td class="num">29.4°</td><td>Fanchiang et al. 2013, via Genevois</td></tr>
+      <tr><td>Separation angle at contact</td><td class="num">+9.2 ± 7.2°</td><td class="num">−6.4 ± 4.3°</td><td>Stepien et al. 2011, via Genevois (definition per review's subtraction)</td></tr>
+      <tr><td>Shoulder rotation required in acceleration</td><td class="num" colspan="2">Two-hander required 12% more shoulder rotation than one-hander</td><td>Fanchiang et al. 2013, via Genevois</td></tr>
+    </tbody>
+  </table>
+
+  <table style="margin-top:20px">
+    <caption>C · Shoulder &amp; hip alignment at end of backswing — Reid &amp; Elliott 2002 (18 male collegiate players, on-court; as tabulated in Genevois 2015) <span class="tag peer">Peer-reviewed</span></caption>
+    <thead><tr><th>Direction</th><th class="num">Shoulders 1BH</th><th class="num">Shoulders 2BH</th><th class="num">Hips 1BH</th><th class="num">Hips 2BH</th></tr></thead>
+    <tbody>
+      <tr><td>Crosscourt</td><td class="num">117.2° (7.0)</td><td class="num">79.5° (11.5)</td><td class="num">90.1° (15.8)</td><td class="num">58.0° (8.8)</td></tr>
+      <tr><td>Down the line</td><td class="num">120.9° (6.8)</td><td class="num">87.2° (9.5)</td><td class="num">88.5° (9.4)</td><td class="num">68.8° (10.8)</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Mean (SD). Shoulder alignment is larger down the line than crosscourt for both strokes; hip alignment is larger down the line only for the two-hander.</p>
+
+  <table style="margin-top:20px">
+    <caption>D · Angular rotation during acceleration (forward swing to contact) — Genevois Table 2 <span class="tag peer">Peer-reviewed</span></caption>
+    <thead><tr><th>Study / sample</th><th class="num">Shoulders 1BH</th><th class="num">Shoulders 2BH</th><th class="num">Hips 1BH</th><th class="num">Hips 2BH</th></tr></thead>
+    <tbody>
+      <tr><td>Stepien et al. 2011 — 9 male experienced coaches (review table), DL</td><td class="num">30.1° (10.6)</td><td class="num">71.1° (13.8)</td><td class="num">19.0° (6.9)</td><td class="num">47.4° (10.3)</td></tr>
+      <tr><td>Fanchiang et al. 2013 — 5 male collegiate, DL</td><td class="num">51.0° (16.0)</td><td class="num">85.0° (12.0)</td><td class="num">26.0° (22.0)</td><td class="num">59.0° (12.0)</td></tr>
+      <tr><td>Fanchiang et al. 2013 — 5 female collegiate, DL</td><td class="num">59.0° (27.0)</td><td class="num">85.0° (13.0)</td><td class="num">33.0° (24.0)</td><td class="num">43.0° (14.0)</td></tr>
+      <tr><td>Reid &amp; Elliott 2002 — 18 male collegiate, CC (≈ derived)</td><td class="num">≈51.4°</td><td class="num">≈65.3°</td><td class="num">≈35.9°</td><td class="num">≈36.1°</td></tr>
+      <tr><td>Reid &amp; Elliott 2002 — 18 male collegiate, DL (≈ derived)</td><td class="num">≈50.3°</td><td class="num">≈64°</td><td class="num">≈30.1°</td><td class="num">≈36.6°</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid2" style="margin-top:16px">
+    <div class="card"><span class="tag peer">Peer-reviewed · Stepien 2011 primary</span><h3>How the racket gets driven</h3><p>Stepien, Bober &amp; Zawadzki (2011): 10 coaches, laboratory, sponge ball, closed stance, acceleration phase only. The one-hander is an open kinetic chain with 7 degrees of freedom; the two-hander a closed chain with 8.</p><p>Separation angle at impact: <strong>1BH 9.26° (SD 7.26) vs 2BH −6.47° (SD 4.31)</strong>. Racket-handle velocity from trunk rotation at contact: <strong>1BH 0.94 m/s (SD 0.61) vs 2BH 2.09 m/s (SD 0.50)</strong> — the one-hander's speed comes from the arm segments, not the trunk. Max dominant wrist velocity 7.52 m/s at 82% of the acceleration phase. Conclusion: no clear-cut advantage for either technique.</p><p class="small">Note: Genevois's Table 2 lists Stepien's sample as n=9; the primary paper's tables use n=10. This page uses the primary n=10 for Stepien's own tables.</p></div>
+    <div class="card"><span class="tag peer">Peer-reviewed · Load &amp; injury</span><h3>The load trade-off</h3><p>Genevois synthesis (dated primary cites — interpret cautiously): improper one-handed drive movements account for approximately <strong>90% of tennis elbow injuries</strong> (Ellenbecker 1995; Hang &amp; Peng 1984; Renstrom 2002 — dated epidemiology, not a modern risk estimate). Greater tennis-elbow incidence is associated with hitting with a <strong>flexed wrist</strong> instead of the wrist moving into extension at impact (Blackwell &amp; Cole 1994), and with a “leading elbow,” open face, and low string-bed contact (Kelley et al. 1994).</p><p>Backswing length matters: short vs long backswing contact duration <strong>8 ± 3 ms vs 16 ± 4 ms</strong>, peak resultant impact force <strong>330.0 ± 140.7 N vs 180.8 ± 49.1 N</strong> — the short backswing hits harder on the arm (Wu et al. 2001). Spinal loads run the other way: larger in the two-hander than the one-hander (Kawasaki et al. 2005).</p></div>
+  </div>
+
+  <div class="note"><strong>Newer studies (post-2015).</strong> Ruiz-Malagón et al. (2022, 20 male competition players, inertial sensors): no significant 1HBH vs 2HBH difference in ball speed or accuracy. Zhang &amp; Fujii (2021, n=5 collegiate): racket angles differ significantly by impact height. Frontiers in Physiology (2026, 30 male players, age 22 ± 3): a brief non-dominant-hand self-resistance before release produced the highest racket-head and ball speeds in an experimental drill — <em>not evidence about Musetti, and not a match recommendation</em>. No peer-reviewed biomechanical study of Musetti himself was found.</div>
+</section>
+
+<!-- GRIP -->
+<section id="grip">
+  <h2>The grip — and the disagreements</h2>
+  <p class="intro">The best source is Musetti himself. Everything else is photo estimation, and the page flags where sources diverge.</p>
+  <div class="grid3">
+    <div class="card"><span class="tag coach">Musetti's own account</span><h3>Eastern backhand — bevel 1</h3><p>From his October 2026 lesson with Ashley Neaves (The Tennis Mentor), summarised by RocketGrip: index knuckle on the top bevel — <strong>bevel 1</strong> in standard numbering (racket head vertical).</p><p><strong>Target shift (feel, not a measured bevel change):</strong> slightly more open for crosscourt; slightly closer to continental when going down the line for a winner.</p><p><strong>Development:</strong> as a kid he sliced a lot with something close to continental; he turned the grip to access the short crosscourt angle. The lesson contrasts Gasquet's grip as sitting further round for even heavier spin (coach description, not measurement).</p></div>
+    <div class="card"><span class="tag warn">Disagreement flagged</span><h3>“Modified eastern” (2020)</h3><p>Peter Cioth (Medium, 14 Mar 2020, when Musetti was 18) called it a “modified eastern backhand grip” paired with an extreme western forehand grip. That is compatible with Musetti's later account — junior near-continental, then turned — and with loose use of “modified” for bevel-1 family grips. It is an opinion label from video, not a bevel measurement. No bevel measurement exists to resolve “modified” precisely.</p><p><strong>Federer comparison:</strong> photo-based guides describe Federer the same way — bevel-1 Eastern family, variously “full” vs “slightly modified / mild.” Both players are <em>described</em> as bevel-1 Eastern-family one-handers; all of it is photo-estimated. Do not claim identical grips or identical thumb/finger placement.</p></div>
+    <div class="card"><span class="tag warn">Unverifiable</span><h3>What no source establishes</h3><p><strong>Thumb position:</strong> no reputable source found. Any thumb claim would be photo guesswork.</p><p><strong>Grip size:</strong> TennisCompanion's gear guide agrees on “Eastern backhand” (photo-based) and explicitly states his exact grip size <em>isn't confirmed</em> — estimating 4⅜″ (size 3) from height and hand wrap in close-up photos. Estimate only.</p><p><strong>Slice bevel in match play</strong> and heel-pad bevel: not measured by any source. Coaching consensus for the slice itself is continental (Genevois et al., citing Crespo &amp; Miley).</p></div>
+  </div>
+</section>
+
+<!-- MATCH CONTEXT + BACKGROUND -->
+<section id="context">
+  <h2>In matches, and how he got here</h2>
+  <div class="grid2">
+    <div class="card"><span class="tag track">Match context · sourced</span><h3>The backhand as a weapon — and its cost</h3>
+      <p><strong>Down the line:</strong> after beating Michael Mmoh in Miami (Mar 2021), Musetti identified the backhand down the line as his lethal weapon and key to improving, having saved break point serving out the match with a down-the-line winner (reported via ATP-syndicated coverage; original ATP article not opened live in this research — treat as reported quote).</p>
+      <p><strong>From difficult positions:</strong> ATP's Top-10 feature (5 May 2025) describes winners hit deep beyond the baseline, outside the doubles alley, or off-balance — no counts given. ATP's Toronto feature (28 Jul 2025) calls the shot, at its best, both weapon and shield, with added pressure on faster surfaces.</p>
+      <p><strong>Surface split (ATP/Infosys, 2025 season to 28 Jul 2025):</strong> 19–4 on clay vs 6–5 on hard. Musetti's own framing: on clay there is more time to defend and recover; on hard and grass the ball comes faster — especially on return, where the one-hander has many disadvantages. When feeling the ball, he can stay in extended backhand-to-backhand exchanges.</p>
+      <p><strong>Tactics vs Djokovic (Athens final, analyst observation):</strong> pace injected on numerous passing shots; low slice used to force Djokovic to hit from below waist/knees, while topspin balls above the waist suited Djokovic.</p>
+      <p><strong>Mouratoglou (reported opinion, May 2025):</strong> a complete player with huge ball quality who can accelerate off both wings anytime, but globally too passive — hesitating between dictating and defending/slicing.</p>
+    </div>
+    <div class="card"><span class="tag coach">Development background</span><h3>One hand since age four</h3>
+      <p><strong>Age four:</strong> in the Australian Open “The Sit-Down,” reported by The Tennis Gazette, Musetti says he always played the one-handed backhand since starting tennis at four — hitting naturally while his father threw balls at his grandmother's house. RocketGrip / The Tennis Mentor independently report a one-hander from day one at four, with no coach changing it.</p>
+      <p><strong>The idol switch:</strong> TennisHead, reporting a Marca interview (Barcelona, age 19): his idol was Nadal first as a child, then he switched to <strong>Federer</strong> because he identifies with the one-handed backhand and elegant play. He later warmed Federer up at the Australian Open on Rod Laver Arena, arranged via Ljubičić, who knew his coach.</p>
+      <p><strong>Coach:</strong> Simone Tartarini has guided Musetti <strong>since he was eight years old</strong> (ATP Toronto feature). Wikipedia says “since childhood” — compatible, but “since age eight (ATP)” is the precise version. Note: the Wikipedia infobox also lists Jose Perlas (2025–2026) alongside Tartarini in the version read — check the current ATP bio before stating sole-coach status.</p>
+      <p><strong>Style lineage (opinion):</strong> Cioth (2020) argued Musetti resembles Thiem's clay-built model — lengthy takeback, grip set for heavy topspin — more than Federer's serve-and-volley-derived model. Speculative; no measurements. Wawrinka has publicly praised Musetti's backhand as beautiful to watch; Musetti called Wawrinka a king of the one-hander. No reputable source offers a systematic Musetti vs Wawrinka vs Dimitrov biomechanical comparison — any such table would be invented.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DRILLS -->
+<section id="drills">
+  <h2>Club-player translation: copy the preparation</h2>
+  <p class="intro">For 3.0–5.0 NTRP players. These drills are coaching-source material — not Musetti's personal training programme, which is not published in these sources.</p>
+
+  <div class="drill"><div class="drill-num">1</div><div><span class="tag coach">RocketGrip drill</span><h3 style="font-size:1.05rem">Left-hand shadows — no ball</h3><p style="margin:4px 0">From neutral, switch grip and take the racket back using only the left hand; right hand lazy. <strong>20 reps.</strong></p></div></div>
+  <div class="drill"><div class="drill-num">2</div><div><span class="tag coach">RocketGrip drill</span><h3 style="font-size:1.05rem">Forehand / backhand call</h3><p style="margin:4px 0">Partner calls the side as they feed; switch from neutral and hit. <strong>3 sets of 12</strong> — count the late switches.</p></div></div>
+  <div class="drill"><div class="drill-num">3</div><div><span class="tag coach">RocketGrip drill</span><h3 style="font-size:1.05rem">Drop-feed contact</h3><p style="margin:4px 0">Self drop-feed, arm extended in front, alternate down-the-line and crosscourt. <strong>20 balls.</strong></p></div></div>
+  <div class="drill"><div class="drill-num">4</div><div><span class="tag coach">RocketGrip drill</span><h3 style="font-size:1.05rem">Open-stance returns</h3><p style="margin:4px 0">Partner's second serves to the backhand; low, wide, open stance, weight forward. <strong>15 returns.</strong> Start with second serves only — Musetti worked on the open stance specifically on return.</p></div></div>
+  <div class="drill"><div class="drill-num">5</div><div><span class="tag coach">SoCal Adult Tennis guide</span><h3 style="font-size:1.05rem">Five-step feed progression</h3><p style="margin:4px 0">Shadow swings → gentle waist-high feeds → broad central/crosscourt targets → cooperative backhand-to-backhand rally → light pressure. Hold the finish still for 2 seconds to expose balance problems; change one variable at a time; measure in 20-feed blocks to a broad target, and repeat on another day before trusting an improvement.</p></div></div>
+
+  <div class="card" style="margin-top:20px"><h3>Swing thoughts that match the evidence</h3>
+    <ul style="margin:6px 0;padding-left:20px">
+      <li>Turn before the ball crosses the net on gentle feeds; free hand on the throat through the takeback.</li>
+      <li>Meet the ball ahead of the hitting shoulder, almost an arm's length in front, with space beside the torso. If the ball reaches your hip, extension is gone — slice or block instead.</li>
+      <li>Let the racket drop below the ball and swing forward and up. Under time pressure, <strong>shorten the motion and leave the wrist out</strong> — a late flick adds a moving part exactly when contact needs to be clean.</li>
+      <li>Slice: near-vertical face at contact, slightly tilted back, forearm rolling toward the target. Do not carve straight down the back of the ball — it floats.</li>
+      <li>High ball: take it early before it climbs, back up and let it drop, or use a compact block / controlled slice.</li>
+    </ul>
+  </div>
+
+  <div class="warnbox" style="margin-top:16px"><h3>Do NOT copy</h3>
+    <ul>
+      <li><strong>Do not lock the elbow at 180°</strong> or force full extension. Peer-reviewed impact is ~164° / ~170°, explicitly not locked — locking increases elbow stress.</li>
+      <li><strong>Do not hit late with a flexed wrist / leading elbow</strong> to manufacture topspin. That pattern is associated with tennis elbow in the literature. Extreme wrist action is Musetti-highlight behaviour, not a club fundamental.</li>
+      <li><strong>Do not attempt open-stance power without forward weight transfer.</strong> Musetti's own description requires low, wide, and transfer — arm-only open-stance drives load the shoulder and elbow.</li>
+      <li><strong>Do not copy the high elbow lift / big loop when rushed.</strong> Shorten the backswing on returns, chip or slice first serves, and drive second serves only when balanced and in front. Musetti himself averaged 55 mph on first-serve returns in the Athens final — expect blocked or sliced returns against pace, not topspin drives.</li>
+      <li><strong>Do not chase his numbers.</strong> 2,324 rpm, 1.06 m clearance, a 40% slice mix, and down-the-line winners from outside the doubles alley are tour-level outputs from a lifetime one-hander. Chasing them at 3.0–5.0 produces late contact and errors.</li>
+      <li><strong>Do not switch a junior to one hand because Musetti did.</strong> Musetti himself would not recommend it to a child starting out. Genevois notes the one-hander needs greater strength and coordination; if it is chosen early, scaled equipment (smaller rackets, balls, courts) is the evidence-based route. Persistent elbow or shoulder pain: stop and seek qualified professional advice.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- DISAGREEMENTS + COULD NOT VERIFY -->
+<section id="limits">
+  <h2>Disagreements &amp; could not verify</h2>
+  <p class="intro">Published plainly, so nothing on this page implies more certainty than the sources carry.</p>
+  <details open><summary>Disagreements between sources</summary>
+    <ul>
+      <li><strong>Grip label:</strong> “Eastern backhand (top bevel)” (Musetti via Tennis Mentor; TennisCompanion) vs “modified eastern” (Cioth 2020). Likely the same bevel-1 family described loosely, plus grip evolution from a junior near-continental. No bevel measurement exists.</li>
+      <li><strong>Federer grip detail:</strong> “full Eastern bevel 1” vs “mild/modified Eastern bordering continental” across photo guides. Photo angle and finger splay make bevel calls uncertain for both players.</li>
+      <li><strong>Stepien sample size:</strong> Genevois Table 2 lists 9 male experienced coaches; the Stepien primary paper includes 10 (Tables 3–4, n=10). This page uses n=10 for Stepien's own tables.</li>
+      <li><strong>Separation-angle definitions:</strong> Genevois (+9.2 vs −6.4) and Stepien Table 3 (9.26 vs −6.47) agree after rounding, but the subtraction definition (hip minus shoulder vs shoulder minus hip) is worded differently between papers — the definition is stated wherever this page quotes it.</li>
+      <li><strong>Swing-time wording in Genevois:</strong> the text says the two-hander's swing is shorter but lists figures in an order that would make it longer — apparently swapped. Swing times are therefore not published on this page.</li>
+      <li><strong>Tartarini start:</strong> ATP “since age eight” vs Wikipedia “since childhood.” Compatible; this page uses the ATP version.</li>
+      <li><strong>Slice rate:</strong> 40% (52-week dataset) vs 53% (single Athens final) — different denominators and periods, not a contradiction. Never average them together.</li>
+    </ul>
+  </details>
+  <details open><summary>Could not verify</summary>
+    <ul>
+      <li>Musetti's exact average topspin-backhand speed (mph) as a text-verified number; his exact backhand winners / unforced errors per match; any season crosscourt vs down-the-line %; any Hawk-Eye / Infosys Slam-specific backhand averages.</li>
+      <li>The Tennis Insights Rome semifinal infographic numbers (Instagram, index-only, no methods, no primary data table).</li>
+      <li>Musetti's thumb position, finger spread, heel-pad bevel, slice bevel in match play, and drop-shot mechanics.</li>
+      <li>Grip size (4⅜″ is a photo estimate; the source itself says unconfirmed), racket customisation weight / balance / swingweight (not publicly confirmed), and string tension as a current fact.</li>
+      <li>Reid &amp; Elliott impact distances in metres (a secondary club guide's 0.59 m vs 0.40 m claim is not in the Genevois review text; the primary paper is paywalled).</li>
+      <li>OffCourt's attributed expert quotes — no primary links verified; not used as evidence on this page.</li>
+      <li>Clarke's 1–9 vs Alcaraz/Sinner and +12–15% natural-surface claims (no method or record shown); Mouratoglou's passivity assessment beyond the reported Instagram summary; Cioth's Thiem-influence speculation.</li>
+      <li>Any peer-reviewed Musetti-specific biomechanics; any peer-reviewed drop-shot biomechanics; Musetti's elbow/shoulder angles, racket-head speed, or contact distance as personal measurements.</li>
+      <li>Current sole-coach status (Wikipedia infobox lists Jose Perlas 2025–2026 alongside Tartarini).</li>
+    </ul>
+  </details>
+</section>
+
+<!-- SOURCES -->
+<section id="sources">
+  <h2>Sources</h2>
+  <p class="intro">Every number on this page was read on a live page on 28 Nov 2026. “Verified live” = read in the research browser; “index” = read via web-index fetch.</p>
+  <h3 style="margin:14px 0 8px">Peer-reviewed</h3>
+  <ol class="sources">
+    <li>Genevois C, Reid M, Rogowski I, Crespo M. Performance Factors Related to the Different Tennis Backhand Groundstrokes: A Review. <em>J Sports Sci Med</em> 2015;14(1):194–202. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4306773/">pmc.ncbi.nlm.nih.gov/articles/PMC4306773</a> — verified live.</li>
+    <li>Stepien A, Bober T, Zawadzki J. The Kinematics of Trunk and Upper Extremities in One-Handed and Two-Handed Backhand Stroke. <em>J Hum Kinetics</em> 2011;30:37–47. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3588639/">pmc.ncbi.nlm.nih.gov/articles/PMC3588639</a> — index.</li>
+    <li>Ruiz-Malagón EJ et al. Kinematics differences between one-handed and two-handed tennis backhand using gyroscopes. <em>Int J Racket Sports Sci</em> 2022;4(1):16–24. <a href="https://investigacion.unirioja.es/documentos/6306e5e3a6b0df1b17fc333a?lang=en">investigacion.unirioja.es</a> — index.</li>
+    <li>Zhang S, Fujii N. Tennis One-Handed Backhand Stroke at Different Impact Heights. <em>ISBS Proceedings</em> 2021;39(1):82. <a href="https://commons.nmu.edu/isbs/vol39/iss1/82/">commons.nmu.edu/isbs</a> — index.</li>
+    <li>Comparative study of movement characteristics and neuromuscular responses in tennis one-handed backhand strokes under three self-resistance stroke types. <em>Frontiers in Physiology</em> 2026. <a href="https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2026.1921253/full">frontiersin.org</a> — index.</li>
+  </ol>
+  <h3 style="margin:14px 0 8px">Musetti-specific data (secondary tracking)</h3>
+  <ol class="sources" start="6">
+    <li>Reed A. Backhand Breakdown. Fault or Fiction, 7 Aug 2026 (Insights by TennisViz, powered by TDI). <a href="https://faultorfiction.substack.com/p/backhand-breakdown">faultorfiction.substack.com/p/backhand-breakdown</a> — verified live.</li>
+    <li>Clarke H. Weekend Action. A Thread of Order, 10 Nov 2025 (TennisViz / TDI, Athens final). <a href="https://hughclarke.substack.com/p/weekend-action">hughclarke.substack.com/p/weekend-action</a> — index.</li>
+  </ol>
+  <h3 style="margin:14px 0 8px">Tour &amp; reputable reporting</h3>
+  <ol class="sources" start="8">
+    <li>ATP Staff. Clay paved Lorenzo Musetti's path towards Turin, but hard road ahead is no fast lane. ATP Tour, 28 Jul 2025. <a href="https://www.atptour.com/en/news/musetti-toronto-2025-feature?ref=forty-deuce.ghost.io">atptour.com</a> — index.</li>
+    <li>ATP Staff. Lorenzo Musetti makes Top 10 debut. ATP Tour, 5 May 2025. <a href="http://www.atptour.com/en/news/musetti-top-10-2025-feature">atptour.com</a> — index.</li>
+    <li>ATP Staff. Musetti: 'Putting Experience In Luggage That I Carry'. ATP Tour, 15 Jan 2023. <a href="https://www.atptour.com/en/news/lorenzo-musetti-january-2023-feature/">atptour.com</a> — index.</li>
+    <li>Greenlees C. Lorenzo Musetti predicts the future of the one-handed backhand in tennis. The Tennis Gazette (Sit-Down, Australian Open). <a href="https://www.thetennisgazette.com/news/lorenzo-musetti-predicts-the-future-of-the-one-handed-backhand-in-tennis/">thetennisgazette.com</a> — index.</li>
+    <li>Farthing T. 'Roger Federer is my idol. He is the GOAT', says Lorenzo Musetti. TennisHead (Marca interview). <a href="https://tennishead.net/rafa-nadal-was-my-idol-but-i-switched-to-roger-federer-he-is-the-goat-says-lorenzo-musetti/">tennishead.net</a> — index.</li>
+    <li>Lorenzo Musetti. Wikipedia (secondary summary). <a href="https://en.wikipedia.org/wiki/Lorenzo_Musetti">en.wikipedia.org/wiki/Lorenzo_Musetti</a> — index.</li>
+  </ol>
+  <h3 style="margin:14px 0 8px">Coaching sources</h3>
+  <ol class="sources" start="14">
+    <li>RocketGrip. Musetti One-Handed Backhand: The Left-Hand Secret (summary of The Tennis Mentor lesson with Musetti, Oct 2026; not affiliated with Musetti or The Tennis Mentor). <a href="https://rocketgrip.com/blogs/all-articles/musetti-one-handed-backhand">rocketgrip.com</a> — index.</li>
+    <li>Hofmeyr P. Why The Slice Backhand Seems Impossible (And Other Physics). TopspinPro, 14 Apr 2026, updated 22 Jun 2026. <a href="https://topspinpro.com/blog/why-the-slice-backhand-seems-impossible-and-other-physics/?srsltid=AYCX9vJl_8RVnd8nNCisXjqhA-FgrjiGXZ8as-QZEde-Yuj4yO1E2hQy">topspinpro.com</a> — index.</li>
+    <li>SoCal Adult Tennis. One-Handed Backhand: Grip, Contact &amp; Fixes. <a href="https://socaladulttennis.com/technique/one-handed-backhand/">socaladulttennis.com</a> — index. (General club instruction; its 0.59 m impact claim is unverified — see Could not verify.)</li>
+    <li>Crim J. Lorenzo Musetti's Racquet, Strings &amp; Gear. TennisCompanion. <a href="https://tenniscompanion.org/players/gear/lorenzo-musetti/">tenniscompanion.org</a> — index. (Photo-based gear; grip size unconfirmed per source.)</li>
+    <li>Cioth P. Does An Italian Teenager Provide Signs of Life For The One Handed Backhand? Medium, 14 Mar 2020. <a href="https://petercioth.medium.com/does-an-italian-teenager-provide-signs-of-life-for-the-one-handed-backhand-ce7e55b02273">petercioth.medium.com</a> — index. (Opinion.)</li>
+    <li>OffCourt. Lorenzo Musetti's One-Handed Backhand: A Modern Masterpiece, 20 Jul 2025. <a href="https://offcourt.app/blog/en/lorenzo-musettis-one-handed-backhand-a-modern-masterpiece">offcourt.app</a> — index. (Low weight; quotes unverified, not used as evidence.)</li>
+  </ol>
+  <p class="small">Video: ATP Tour Facebook reel 1313811687518388, Stockholm Open, posted 12 Nov 2026 — Musetti vs Humbert, 30–15 → 40–15.</p>
+</section>
+
+<footer>
+  <p>Musetti One-Handed Backhand Research · Deep research compiled 28 Nov 2026 · Evidence rule: peer-reviewed benchmarks, verified Musetti-specific data, and coaching descriptions are kept separate throughout; unverifiable claims are listed, never blended in.</p>
+</footer>
+
+</div>
+
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Research navigation">
+      <a href="index.html">← Research Index</a>
+      <a href="index.html">All Research</a>
+      <a href="federer-one-handed-backhand-research.html">Federer One-Handed Backhand Research →</a>
+    </nav>
+
+    <footer class="tu-footer">
+      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Unified Library · Tennis Future Lab · <a href="index.html">Research Index</a></div>
+    </footer>
+  </div>
+</body>
+</html>
