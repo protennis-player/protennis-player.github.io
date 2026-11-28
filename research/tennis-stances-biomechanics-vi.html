@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="canonical" href="https://protennis-player.github.io/research/tennis-stances-biomechanics-vi.html">
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/tennis-stances-biomechanics.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/tennis-stances-biomechanics-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/tennis-stances-biomechanics.html">
+<style>
+.breadcrumb,.breadcrumb a,.tu-footer,.tu-footer p,.tu-footer a{color:#54656f}
+h1{color:#14201a}
+@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a,.tu-footer,.tu-footer p,.tu-footer a{color:#a7b7c2}h1{color:#edf4f7}}
+</style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Nghiên cứu tư thế đứng quần vợt: Mở, Bán mở &amp; Vuông</title>
+<style>
+  button, [role="button"], select, summary, a.btn { min-height: 2.25rem; }
+  :root{
+    color-scheme: light dark;
+    --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece4; --ink:#1c2420; --muted:#4c5a52;
+    --accent:#1d5c3a; --accent-ink:#ffffff; --line:#d8d2c4; --warn:#8a4b12; --warn-bg:#fdf0dd;
+    --bad:#8f2432; --bad-bg:#fbe7e9; --ok:#1d5c3a; --ok-bg:#e3efe6; --mid:#6b5410; --mid-bg:#f7ecc8;
+    --hero-bg:#173d28; --hero-ink:#f2f5ef; --hero-muted:#c9d8cc;
+    --table-head:#e9e4d6;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#121613; --surface:#1b201c; --surface2:#232924; --ink:#eef1ec; --muted:#b3beb4;
+      --accent:#7cc79b; --accent-ink:#0e2417; --line:#39423a; --warn:#f0b26b; --warn-bg:#3a2a16;
+      --bad:#f0929d; --bad-bg:#3d1d22; --ok:#8fd3a8; --ok-bg:#1e3325; --mid:#e8cf7a; --mid-bg:#38300f;
+      --hero-bg:#0e2a1a; --hero-ink:#f2f5ef; --hero-muted:#b9cbbc;
+      --table-head:#2a312b;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.65;font-size:17px}
+  h1,h2,h3{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;line-height:1.2;font-weight:700}
+  a{color:var(--accent)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 18px 64px}
+  .hero{background:var(--hero-bg);color:var(--hero-ink);padding:44px 0 36px;margin-bottom:28px}
+  .hero .wrap{padding-bottom:0}
+  .hero h1{font-size:clamp(1.9rem,5.5vw,3rem);margin:0 0 14px}
+  .hero p{color:var(--hero-muted);max-width:44em;margin:0 0 10px;font-size:1.05rem}
+  .hero p strong{color:var(--hero-ink)}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .meta span{border:1px solid var(--hero-muted);border-radius:999px;padding:4px 12px;font-size:.82rem;color:var(--hero-ink)}
+  section{margin:40px 0}
+  h2{font-size:1.65rem;margin:0 0 6px;padding-top:10px;border-top:3px solid var(--accent);padding-top:16px}
+  h2 .kicker{display:block;font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+  h3{font-size:1.18rem;margin:26px 0 6px}
+  p{margin:10px 0}
+  .lede{font-size:1.08rem}
+  .muted{color:var(--muted)}
+  .small{font-size:.88rem}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:16px 0}
+  .callout{background:var(--warn-bg);border:1px solid var(--warn);border-radius:10px;padding:16px 20px;margin:16px 0;color:var(--ink)}
+  .callout strong{color:var(--warn)}
+  ul,ol{padding-left:1.35em}
+  li{margin:7px 0}
+  .videos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+  @media (max-width:640px){.videos{grid-template-columns:1fr}}
+  figure{margin:0}
+  video{width:100%;border-radius:10px;background:#000;display:block;aspect-ratio:9/16;max-height:520px;object-fit:contain}
+  figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
+  figure img{width:100%;border-radius:10px;display:block}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}
+  table{border-collapse:collapse;width:100%;font-size:.93rem;background:var(--surface)}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--table-head);font-weight:700}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .verdict{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:3px 10px;margin-bottom:8px}
+  .v-refute{background:var(--bad-bg);color:var(--bad)}
+  .v-correct{background:var(--mid-bg);color:var(--mid)}
+  .v-half{background:var(--mid-bg);color:var(--mid)}
+  .v-ok{background:var(--ok-bg);color:var(--ok)}
+  .claim{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:16px 0}
+  .claim blockquote{margin:8px 0 12px;padding:10px 14px;border-left:4px solid var(--line);background:var(--surface2);font-style:italic;border-radius:0 8px 8px 0}
+  .tag{display:inline-block;font-size:.75rem;font-weight:700;border-radius:5px;padding:2px 8px;background:var(--surface2);border:1px solid var(--line);color:var(--ink);white-space:nowrap}
+  .tag-m{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+  .tag-c{background:var(--mid-bg);color:var(--mid);border-color:var(--mid)}
+  .tag-a{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+  .diagram{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;margin:18px 0}
+  .diagram svg{width:100%;height:auto;display:block}
+  .sources{font-size:.9rem}
+  .sources li{margin:9px 0;word-break:break-word}
+  .takeaways li{margin:11px 0}
+  footer{border-top:1px solid var(--line);margin-top:48px;padding-top:18px;color:var(--muted);font-size:.88rem}
+  .toc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:20px 0}
+  .toc ol{margin:6px 0;padding-left:1.4em}
+  .toc li{margin:4px 0}
+  /* Phone: tables become stacked cards — no sideways scrolling */
+  @media (max-width:640px){
+    .table-scroll{overflow-x:visible}
+    table, tbody, tr, td{display:block;width:100%}
+    table{background:transparent}
+    table tr:first-child{display:none}
+    tbody tr{border:1px solid var(--line);border-radius:8px;margin-bottom:12px;background:var(--surface);overflow:hidden}
+    td{border:none;border-bottom:1px solid var(--line);padding:9px 12px}
+    td:last-child{border-bottom:none}
+    td::before{content:attr(data-label);display:block;font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+    td.num{text-align:left;white-space:normal}
+  }
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="site-top">
+<a class="site-brand" href="https://tenniskb.github.io/"><img src="../assets/tfl_logo.png" alt="Logo Tennis Unified Library"><span>Tennis Unified</span></a>
+<nav class="site-nav" aria-label="Chính">
+<a href="../index-vi.html">Nghiên cứu quần vợt</a>
+<a href="index-vi.html" class="active">Mục lục nghiên cứu</a>
+<a href="../index-vi.html#stroke-guides">Hướng dẫn cú đánh</a>
+<a href="taichi-volley-vi.html">Volley Thái Cực</a>
+<span class="lang-toggle"><a href="tennis-stances-biomechanics.html">EN</a> | <a href="tennis-stances-biomechanics-vi.html" aria-current="page">VI</a></span>
+</nav>
+<div class="site-right">Tennis Unified Library</div>
+</header>
+<nav class="breadcrumb"><a href="../index-vi.html">Nghiên cứu quần vợt</a> / <a href="index-vi.html">Mục lục nghiên cứu</a> / Phân tích cơ sinh học các tư thế đứng quần vợt: Mở, Song song &amp; Đóng</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Tư thế đứng quần vợt: Mở, Bán mở &amp; Vuông — Cơ sinh học thực sự cho thấy điều gì</h1>
+    <p>Phiên bản cũ của trang này dạy ba tư thế đứng — “Pizza”, “Song song” và “V” — những tư thế <strong>không tồn tại trong tài liệu cơ sinh học quần vợt</strong>. Bản thay thế này kiểm chứng từng khẳng định của bản cũ đối chiếu với nghiên cứu đã qua phản biện, xây dựng lại hệ phân loại trên phổ liên tục thực sự — <strong>đóng → vuông/trung lập → bán mở → mở</strong> — và báo cáo những gì thực sự được đo: tốc độ vợt và tốc độ bóng, lực phản ứng mặt đất, mô-men xoắn khớp, và tần suất tay vợt đỉnh cao thực sự dùng từng tư thế.</p>
+    <p>Nói ngắn gọn: tư thế mở không làm vợt nhanh hơn. Nó giữ nguyên tốc độ khi không có thời gian bước vào — và phiên bản căng với phòng thủ của nó là mức tải hông và gối cao nhất trong họ tư thế đứng.</p>
+    <div class="meta">
+      <span>Nghiên cứu chuyên sâu · nguồn đọc ngày 28 tháng Mười Một năm 2026</span>
+      <span>Dành cho tay vợt câu lạc bộ 3.0–5.0, tay vợt trẻ &amp; huấn luyện viên</span>
+      <span>Mọi con số đều kèm quần thể nghiên cứu</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="toc" aria-label="Mục lục">
+  <strong>Mục lục</strong>
+  <ol>
+    <li><a href="#video">Xem trước: đường bóng của Alcaraz</a></li>
+    <li><a href="#takeaways">Điểm chính yếu</a></li>
+    <li><a href="#continuum">Phổ tư thế đứng thực sự</a></li>
+    <li><a href="#audit">Kiểm chứng khẳng định: trang cũ, đã kiểm tra</a></li>
+    <li><a href="#speed">Tốc độ theo tư thế đứng</a></li>
+    <li><a href="#forces">Lực &amp; mô-men xoắn</a></li>
+    <li><a href="#frequency">Tay vợt chuyên nghiệp thực sự dùng từng tư thế thường xuyên đến mức nào</a></li>
+    <li><a href="#backhand">Tư thế cú trái tay &amp; đỡ giao bóng</a></li>
+    <li><a href="#club">Hướng dẫn cho tay vợt câu lạc bộ &amp; bài tập</a></li>
+    <li><a href="#limits">Giới hạn khi đọc khung hình</a></li>
+    <li><a href="#unverified">Không thể xác minh</a></li>
+    <li><a href="#sources">Nguồn</a></li>
+  </ol>
+</nav>
+
+<section id="video">
+  <h2><span class="kicker">Xem trước</span>Đường bóng: một tay vợt, nhiều tư thế đứng</h2>
+  <p class="lede">Reel Tennis Channel này từ ATP Finals — Carlos Alcaraz đánh đường bóng trong nhà — cho thấy phổ tư thế đứng trong thi đấu thực tế: các cú thuận tay mở, bán mở và trên không trong cùng một đường bóng, được chọn theo nơi trái bóng đưa anh đến, chứ không theo một thực đơn. Đây là cùng reel được phân tích trên <a href="alcaraz-footwork-research-vi.html">trang nghiên cứu bộ chân của Alcaraz</a> đi kèm.</p>
+  <div class="videos">
+    <figure>
+      <video controls preload="metadata" playsinline src="../media/tennis-stances-research/reel.mp4"></video>
+      <figcaption>Tốc độ đầy đủ (28 s). Nguồn: reel Tennis Channel qua Facebook — <a href="https://www.facebook.com/reel/1087874634298510">facebook.com/reel/1087874634298510</a>.</figcaption>
+    </figure>
+    <figure>
+      <video controls preload="metadata" playsinline src="../media/tennis-stances-research/slowmo.mp4"></video>
+      <figcaption>Chuyển động chậm 0.5×. Hãy quan sát bàn chân lúc tiếp xúc: hướng thẳng hàng so với lưới thay đổi theo từng cú đánh — chính hướng thẳng hàng đó, chứ không phải độ rộng tư thế, mới định nghĩa từng tư thế đứng.</figcaption>
+    </figure>
+  </div>
+  <figure>
+    <img src="../media/tennis-stances-research/contact-sheet.jpg" alt="Bảng khung hình từ reel đường bóng ATP Finals của Alcaraz, cho thấy nhiều tư thế cú thuận tay khác nhau" loading="lazy" />
+    <figcaption>Bảng khung hình từ reel.</figcaption>
+  </figure>
+  <div class="callout">
+    <strong>Đọc video một cách trung thực:</strong> đây là đoạn nổi bật đã dựng ở tốc độ khung hình phát sóng. Độ rộng tư thế, góc khớp, lực phản ứng mặt đất và tần suất tư thế <em>không thể</em> đo được từ các khung hình này. Reel chỉ là điểm neo thị giác — mọi khẳng định cơ sinh học trên trang này đều đến từ nghiên cứu đã qua phản biện bên dưới, chứ không từ việc đọc khung hình.
+  </div>
+</section>
+
+<section id="takeaways">
+  <h2><span class="kicker">Tóm tắt</span>Điểm chính yếu</h2>
+  <ol class="takeaways">
+    <li><strong>Tư thế mở không làm vợt nhanh hơn.</strong> Tốc độ đầu vợt không phân biệt được về mặt thống kê giữa tư thế mở và tư thế vuông trong hai nghiên cứu phòng thí nghiệm, và cao hơn một chút ở tư thế vuông trong các nghiên cứu còn lại: tay vợt chuyên nghiệp 22.3 so với 21.2&nbsp;m/s (Bahamonde &amp; Knudson 2003); tốc độ bóng ở tư thế vuông cao hơn trung vị 6&nbsp;km/h ở cú thuận tay chạy ngang và 4&nbsp;km/h ở cú thuận tay chạy chéo vào trong (Caprioli et al. 2025, n=42). Giá trị của tư thế mở là <em>thời gian và vị trí sân</em>, chứ không phải tốc độ.</li>
+    <li><strong>Các tư thế tạo tốc độ theo cách khác nhau.</strong> Tư thế vuông thực hiện nhiều công lực vai hướng về mục tiêu hơn (0.38 so với 0.30&nbsp;J·kg⁻¹); tư thế mở bù lại bằng nhiều xoay thân người hơn và công vai hướng lên/ngang hơn để đạt cùng tốc độ vợt (Kawamoto et al. 2019, n=13 nam trình độ cao). Vuông = chuyển trọng lượng về phía trước; mở = lực đẩy xoay + hướng lên từ chân ngoài.</li>
+    <li><strong>Tải chấn thương phân chia theo vùng cơ thể.</strong> Tư thế mở <em>không</em> tải vai, khuỷu tay hay cổ tay nhiều hơn tư thế vuông — mô-men xoắn đỉnh xoay trong vai và gập cổ tay thực ra lớn hơn ở tư thế vuông (Bahamonde &amp; Knudson 2003). Cảnh báo tải nằm ở phần dưới cơ thể và rất cụ thể: tư thế mở <em>phòng thủ</em> sau một pha chạy ngang tạo ra lực phản ứng mặt đất ngang (21.1&nbsp;N·kg⁻¹) và thẳng đứng (32.9&nbsp;N·kg⁻¹) lớn nhất từng đo được (Martin et al., n=8 nam trình độ cao).</li>
+    <li><strong>Tay vợt đỉnh cao đánh hầu hết cú thuận tay ở tư thế mở hoặc bán mở — nhưng bước vào khi có thời gian.</strong> Cú thuận tay mở: 83.6% tổng thể trong một nghiên cứu ghi chép 2,479 cú đánh của 20 tay vợt chuyên nghiệp, giảm xuống 65.4% trong tình huống thuận lợi. Các yếu tố dự đoán mạnh nhất được đo của lựa chọn tư thế là vị trí sân của tay vợt (trọng số 0.53) và vùng rơi của bóng đến (0.29) — tư thế phần lớn bị <em>ép buộc bởi tình huống</em>, chứ không được chọn tự do (Zhou &amp; Liu 2024, 3,850 cú đánh Australian Open).</li>
+    <li><strong>“Tư thế mở thu hồi vị trí nhanh hơn” chưa bao giờ được bấm giờ.</strong> Không nghiên cứu nào đo thời gian thu hồi vị trí hay số bước trở về tư thế sẵn sàng theo tư thế đứng. Đó là truyền miệng huấn luyện với một cơ chế hợp lý — hãy gọi nó là giả thuyết, không phải phát hiện. Điều tương tự cũng đúng với cơ sinh học tư thế đỡ giao bóng: không tồn tại nghiên cứu so sánh tư thế nào.</li>
+    <li><strong>Các tư thế “Pizza”, “Song song” và “V” không tồn tại trong quần vợt.</strong> “Tư thế Pizza” là thuật ngữ trượt tuyết/trượt băng; “V” trong quần vợt là một đường di chuyển, không phải vị trí bàn chân; “song song” được dùng không nhất quán ngay cả bởi huấn luyện viên. Hệ phân loại trong tài liệu là một phổ liên tục được định nghĩa bởi hướng thẳng hàng của bàn chân/hông so với lưới.</li>
+    <li><strong>Mọi dữ liệu phòng thí nghiệm đều đến từ tay vợt trình độ cao và đỉnh cao.</strong> Quần thể gần trình độ câu lạc bộ nhất là nhóm trung cấp trong Bahamonde &amp; Knudson (2003). Mọi nội dung trong phần tay vợt câu lạc bộ bên dưới đều là suy rộng từ dữ liệu đó cộng với thực hành huấn luyện, và được ghi nhãn như vậy.</li>
+  </ol>
+</section>
+
+<section id="continuum">
+  <h2><span class="kicker">Phân loại</span>Phổ tư thế đứng thực sự</h2>
+  <p>Các nguồn đã qua phản biện định nghĩa tư thế đứng theo <strong>hướng thẳng hàng của bàn chân và hông so với lưới</strong> — chứ không theo độ rộng tư thế, và không theo góc ngón chân. Các định nghĩa thống nhất giữa Reid, Elliott &amp; Crespo (2013), Martin et al. (2020), Lambrich &amp; Muehlbauer (2024) và Caprioli et al. (2025). Đối với cú thuận tay tay phải, nhìn từ trên xuống với lưới ở phía trên:</p>
+
+  <div class="diagram" role="img" aria-label="Sơ đồ bốn tư thế cú thuận tay nhìn từ trên xuống, so với đường biên cuối sân: đóng, vuông hoặc trung lập, bán mở, và mở">
+    <svg viewBox="0 0 920 300" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+      <!-- net / baseline guides -->
+      <line x1="20" y1="42" x2="900" y2="42" stroke="var(--accent)" stroke-width="3"/>
+      <text x="20" y="30" font-size="14" fill="var(--ink)" font-weight="700">LƯỚI →</text>
+      <line x1="20" y1="258" x2="900" y2="258" stroke="var(--muted)" stroke-width="2" stroke-dasharray="7 6"/>
+      <text x="20" y="282" font-size="13" fill="var(--muted)">Đường biên cuối sân (phía tay vợt ở dưới)</text>
+      <!-- CLOSED -->
+      <g>
+        <ellipse cx="105" cy="120" rx="13" ry="30" fill="var(--accent)" transform="rotate(78 105 120)"/>
+        <ellipse cx="150" cy="185" rx="13" ry="30" fill="var(--muted)" transform="rotate(78 150 185)"/>
+        <text x="115" y="240" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="middle">Đóng</text>
+      </g>
+      <!-- SQUARE -->
+      <g>
+        <ellipse cx="330" cy="120" rx="13" ry="30" fill="var(--accent)" transform="rotate(90 330 120)"/>
+        <ellipse cx="330" cy="195" rx="13" ry="30" fill="var(--muted)" transform="rotate(90 330 195)"/>
+        <text x="330" y="240" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="middle">Vuông / Trung lập</text>
+      </g>
+      <!-- SEMI-OPEN -->
+      <g>
+        <ellipse cx="545" cy="128" rx="13" ry="30" fill="var(--accent)" transform="rotate(45 545 128)"/>
+        <ellipse cx="585" cy="192" rx="13" ry="30" fill="var(--muted)" transform="rotate(45 585 192)"/>
+        <text x="560" y="240" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="middle">Bán mở (~45°)</text>
+      </g>
+      <!-- OPEN -->
+      <g>
+        <ellipse cx="755" cy="150" rx="13" ry="30" fill="var(--accent)"/>
+        <ellipse cx="835" cy="150" rx="13" ry="30" fill="var(--muted)"/>
+        <text x="795" y="240" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="middle">Mở</text>
+      </g>
+      <text x="795" y="105" font-size="12.5" fill="var(--muted)" text-anchor="middle">bàn chân song song đường biên cuối sân</text>
+      <text x="330" y="82" font-size="12.5" fill="var(--muted)" text-anchor="middle">đứng nghiêng, chân trước bước vào</text>
+    </svg>
+    <p class="small muted" style="margin:8px 0 0">Chỉ là sơ đồ — vị trí bàn chân so với đường biên cuối sân đối với cú thuận tay tay phải. Bàn chân có màu = bàn chân phía đánh (phải). Không nghiên cứu nào đo độ rộng tư thế hay góc ngón chân “lý tưởng”; hướng thẳng hàng là biến số mà tài liệu định nghĩa.</p>
+  </div>
+
+  <div class="table-scroll">
+  <table>
+    <tr><th>Tư thế đứng</th><th>Định nghĩa (tài liệu)</th><th>Tốc độ được tạo ra như thế nào</th></tr>
+    <tr><td><strong>Đóng</strong></td><td>Vượt qua vuông: chân trước băng qua về phía/vượt qua đường đánh; hông xoay xa lưới nhất. Hiếm ở cú thuận tay; phổ biến ở cú trái tay.</td><td>Đường xoay dài nhất; xoay khung chậu chủ yếu được dẫn động bởi mô-men duỗi hông thuận (Iino &amp; Kojima 2001, n=10, tư thế đóng).</td></tr>
+    <tr><td><strong>Vuông / Trung lập</strong></td><td>Bàn chân và hông <em>vuông góc</em> với lưới, đứng nghiêng; chân trước bước về phía bóng, ngón chân hướng về hàng rào bên.</td><td>Chuyển trọng lượng về phía trước: tâm khối thân người và tâm vai di chuyển nhanh hơn về phía mục tiêu (Kawamoto 2019).</td></tr>
+    <tr><td><strong>Bán mở</strong></td><td>Bất kỳ hướng thẳng hàng nào giữa vuông và mở (lệch ~45°). Được định nghĩa khắp nơi, hầu như không được đo ở đâu — không tồn tại dữ liệu GRF hay mô-men xoắn cho nó.</td><td>Không được đo trực tiếp. Nghiên cứu duy nhất năm 2026 (Liu et al., n=25) mô tả thời điểm đỉnh thân người trước; liên kết tốc độ bóng chưa được kiểm chứng.</td></tr>
+    <tr><td><strong>Mở</strong></td><td>Bàn chân và hông gần như song song đường biên cuối sân, hướng mặt về lưới; tải chân ngoài (chân thuận) và xoay.</td><td>Lực đẩy xoay + hướng lên: lực thẳng đứng bàn chân thuận lớn hơn tư thế vuông (Lambrich 2024, nữ đỉnh cao); nhiều công vai hướng lên/ngang hơn (Kawamoto 2019).</td></tr>
+  </table>
+  </div>
+  <p><strong>Hai sửa chữa hình học cho trang cũ.</strong> Thứ nhất, “bàn chân hướng về phía trước về lưới” là tư thế <em>mở</em> (và tư thế sẵn sàng) — trung lập/vuông là đứng nghiêng. Trong tài liệu, “song song” mô tả bàn chân song song <em>với đường biên cuối sân</em>, tức cũng là tư thế mở. Thứ hai, “bàn chân rộng hơn vai” mô tả <strong>tư thế sẵn sàng</strong> — tư thế giữa các cú đánh mà bước nhảy tách chân xuất phát từ đó — chứ không phải bất kỳ tư thế đánh nào. Độ rộng tư thế và góc ngón chân chưa bao giờ được thao tác trong một nghiên cứu đã truy xuất, vì vậy không khẳng định nào về chúng có thể dựa trên bằng chứng.</p>
+</section>
+
+<section id="audit">
+  <h2><span class="kicker">Kiểm chứng khẳng định</span>Trang cũ, từng khẳng định một</h2>
+  <p>Phiên bản trước của trang này (một bản tổng hợp, không phải nghiên cứu) đưa ra năm khẳng định. Đây là những gì việc kiểm tra chúng đối chiếu với tài liệu đã phát hiện.</p>
+
+  <div class="claim">
+    <span class="verdict v-refute">Đã bác bỏ</span>
+    <h3>(a) “Tư thế Mở Rộng (Pizza)”</h3>
+    <blockquote>“Bàn chân rộng hơn vai với ngón chân hơi hướng vào trong tạo ra một nền sâu để hấp thụ nhịp bóng rộng và tải mô-men xoắn xoay hông ngoài.”</blockquote>
+    <p>Không có “tư thế pizza” trong quần vợt: một tìm kiếm chuyên biệt trả về không nguồn quần vợt nào. Thuật ngữ này thuộc về trượt tuyết (cày tuyết: ngón chân vào trong, gót ra ngoài) và hướng dẫn trượt băng (gót chụm lại, ngón chân ra ngoài — hướng ngón chân <em>ngược lại</em>), cộng với musubi-dachi của karate. “Bàn chân rộng hơn vai” là tư thế sẵn sàng, không phải tư thế đánh; không nghiên cứu nào thay đổi độ rộng tư thế hay góc ngón chân và đo “hấp thụ”; và điểm dữ liệu gần nhất đi theo hướng ngược lại — cú thuận tay mở phòng thủ căng với cho thấy lực phản ứng mặt đất và tải khớp <em>cao nhất</em>, chứ không phải một chiến lược hấp thụ êm (Martin et al.: GRF ngang 21.1 so với 12.0&nbsp;N·kg⁻¹ tấn công trung lập).</p>
+    <p>Hạt nhân duy nhất có thể ủng hộ: ở tư thế mở, chân ngoài là bộ phận tạo lực chính (lực thẳng đứng bàn chân thuận lớn hơn tư thế vuông ở nữ đỉnh cao, Lambrich 2024), và mô-men xoắn xoay ngoài hông cao nhất ở tư thế mở phòng thủ (2.1 so với 1.1&nbsp;N·m·kg⁻¹ trung lập) — nhưng các tác giả trình bày điều đó như một phát hiện <em>tải/rủi ro</em>, không phải lợi ích để theo đuổi.</p>
+    <p><strong>Cách diễn đạt thay thế:</strong> “Tư thế mở (bàn chân gần như song song đường biên cuối sân, hướng mặt về lưới): tải chân ngoài và xoay; dùng khi bóng rộng, cao, hoặc nhanh và không có thời gian bước qua. Nó không cộng thêm tốc độ vợt — nó giữ nguyên tốc độ dưới áp lực thời gian — và các cú thuận tay phòng thủ căng với lặp đi lặp lại là mức tải hông/gối cao nhất trong họ tư thế đứng.”</p>
+  </div>
+
+  <div class="claim">
+    <span class="verdict v-correct">Đã sửa</span>
+    <h3>(b) “Tư thế Song song (Trung lập)”</h3>
+    <blockquote>“Bàn chân rộng bằng vai hướng về phía trước tối ưu hóa chuyển trọng lượng cân bằng và thu hồi vị trí tuyến tính nhanh.”</blockquote>
+    <p><strong>Hình học sai.</strong> Bàn chân hướng về phía trước với hông hướng về lưới là tư thế mở / tư thế sẵn sàng. Trung lập/vuông là đứng nghiêng: bàn chân và hông vuông góc với lưới, chân trước bước vào, ngón chân hướng về hàng rào bên (Reid et al. 2013; Martin et al. 2020; Caprioli et al. 2025; Lambrich &amp; Muehlbauer 2024). Nhãn “Song song” chắc chắn gây nhầm lẫn và bị loại bỏ.</p>
+    <p>Một nửa về chuyển trọng lượng có thể ủng hộ về thực chất: tư thế vuông di chuyển tâm khối thân người và tâm vai nhanh hơn về phía mục tiêu và thực hiện nhiều công vai theo hướng đánh hơn; dữ liệu áp lực lòng bàn chân cho thấy lực dịch chuyển phụ thuộc tốc độ giữa hai bàn chân ở tư thế vuông nhưng không ở tư thế mở (Kawamoto 2019; Lambrich 2024). Nhưng “tối ưu hóa” là nói quá — tư thế vuông chỉ tạo thêm ~1&nbsp;m/s / ~4–6&nbsp;km/h tốc độ, chứ không phải một đẳng cấp cú đánh khác.</p>
+    <p>Một nửa về thu hồi vị trí là <strong>chưa được đo và có lẽ ngược lại</strong>: không tồn tại nghiên cứu thu hồi vị trí được bấm giờ, và Caprioli et al. quy nhịp tim cao hơn một chút của tư thế vuông trong bài tập ngang (+2&nbsp;bpm HR tối đa) cho việc cần một <em>bước bổ sung</em> để thu hồi vị trí, vì tay vợt kết thúc ở tư thế nghiêng trong khi tay vợt tư thế mở đã ở tư thế trực diện. Ưu điểm thu hồi vị trí của tư thế vuông, nếu có, là thu hồi vị trí <em>về phía trước</em> — tiếp tục tiến về lưới ở các cú đánh tiếp cận.</p>
+  </div>
+
+  <div class="claim">
+    <span class="verdict v-refute">Đã bác bỏ</span>
+    <h3>(c) “Tư thế V”</h3>
+    <blockquote>“Nền hẹp hơn với ngón chân hướng ra ngoài ưu tiên các pha xoay hướng nhanh và điều chỉnh theo chiều dọc.”</blockquote>
+    <p>Không tồn tại tư thế như vậy trong cơ sinh học quần vợt. “V” ngón chân hướng ra ngoài là thuật ngữ karate (musubi-dachi) và trượt băng cho người mới. Trong quần vợt, “V” chỉ <em>bộ chân V</em> — một mẫu di chuyển trong đó tay vợt di chuyển chéo về phía trước để cắt góc — được thảo luận trong các diễn đàn huấn luyện, chưa bao giờ là một tư thế hướng bàn chân trong bất kỳ nguồn đã qua phản biện nào. Không nghiên cứu nào thao tác độ rộng nền hay góc ngón chân hướng ra ngoài và đo tốc độ xoay hay “điều chỉnh theo chiều dọc”. Hạng mục giữa thực sự mà trang muốn nói là <strong>tư thế bán mở</strong> — một độ lệch thẳng hàng ~45°, chứ không phải xòe ngón chân. Dạy một nền hẹp ngón chân hướng ra ngoài như một chiến lược xoay có nguy cơ tạo vị trí tiếp xúc không ổn định mà không có gì ủng hộ.</p>
+  </div>
+
+  <div class="claim">
+    <span class="verdict v-refute">Đã bác bỏ với tư cách phát hiện quần vợt</span>
+    <h3>(d) “Ý định vỏ não chọn tư thế; phản hồi tiểu não tinh chỉnh độ gập gối”</h3>
+    <blockquote>“Ý định chiến thuật vỏ não chọn tư thế dựa trên tốc độ và độ sâu của bóng đến, trong khi phản hồi tiểu não tinh chỉnh độ gập gối.”</blockquote>
+    <p>Không nghiên cứu quần vợt nào ánh xạ hoạt động vỏ não tới lựa chọn tư thế, hay phản hồi tiểu não tới việc tinh chỉnh độ gập gối trong các cú đánh nền. Những gì tồn tại là thần kinh học vận động tổng quát — tiểu não tính toán sai số dự đoán cảm giác trong học vận động, các bài tổng quan gán lựa chọn hành động cho hạch nền và thực thi cho vỏ não vận động — không điều nào trong số đó đặc thù cho quần vợt, đặc thù cho tư thế, hay đặc thù cho gối.</p>
+    <p>Những gì <em>được</em> đo mâu thuẫn với cách đóng khung theo một cách đáng học hỏi: trong ghi chép trận đấu, tư thế được dự đoán áp đảo bởi <strong>nơi tay vợt đang đứng (trọng số 0.53) và nơi bóng đến rơi xuống (0.29)</strong> (Zhou &amp; Liu 2024, 3,850 cú đánh), và tỷ lệ tư thế mở giảm từ 83.6% xuống 65.4% khi tay vợt chiếm ưu thế trong đường bóng. Đó là lựa chọn do ràng buộc dẫn dắt — thời gian, vị trí và vị trí bóng chỉ để lại một tư thế khả thi. Độ gập gối trong cú thuận tay được ghi nhận về động học (góc gập gối đỉnh +27% và vận tốc góc duỗi gối +56% từ cú thuận tay chậm đến nhanh, Seeley 2011), nhưng không nguồn nào quy việc tinh chỉnh trực tuyến của nó cho phản hồi tiểu não.</p>
+    <p><strong>Thay thế trung thực:</strong> “Lựa chọn tư thế phần lớn bị ép buộc bởi vị trí sân và thời gian; tay vợt giỏi tự động hóa nó qua luyện tập.”</p>
+  </div>
+
+  <div class="claim">
+    <span class="verdict v-half">Một nửa có thể ủng hộ</span>
+    <h3>(e) Điểm chính yếu cũ</h3>
+    <blockquote>“Khớp tư thế của bạn với thời gian bóng đến: dùng tư thế mở rộng để hấp thụ nhịp bóng rộng và thu hồi vị trí nhanh, và tư thế trung lập/đóng khi bước vào các quả bóng ngắn.”</blockquote>
+    <p><strong>“Khớp tư thế với thời gian khả dụng” — giữ lại.</strong> Nhất quán với mọi thứ đã đo: tỷ lệ tư thế mở tăng trong điều kiện phòng thủ, áp lực thời gian và giảm khi tay vợt được ưu thế. Nhưng hãy định nghĩa “thời gian” theo vị trí bóng cộng vị trí tay vợt — các yếu tố dự đoán đã đo.</p>
+    <p><strong>“Hấp thụ nhịp bóng rộng” — thay thế</strong> bằng “với tới và vẫn vung hết”. Tư thế mở giữ nguyên tốc độ vợt mà không cần bước qua (Kawamoto 2019); nó không làm êm nhịp bóng, và phiên bản căng với là cú thuận tay tải cao nhất từng đo. Bỏ “rộng” như một chỉ dẫn độ rộng — độ rộng chưa bao giờ là biến số; hướng thẳng hàng mới là biến số.</p>
+    <p><strong>“Thu hồi vị trí nhanh” — hạ xuống giả thuyết.</strong> Không tồn tại dữ liệu thu hồi vị trí được bấm giờ. Cơ chế là hợp lý (kết thúc hướng mặt về lưới; tư thế vuông cần một bước định hướng lại bổ sung) — hãy gọi nó là lý luận của huấn luyện viên, không phải phát hiện.</p>
+    <p><strong>“Trung lập/đóng ở quả bóng ngắn” — giữ lại kèm ghi chú phạm vi.</strong> Đối với cú thuận tay, tư thế bước vào là vuông/trung lập; tư thế đóng hiếm khi được dạy ở cú thuận tay và hạn chế xoay hông. Tư thế đóng chủ yếu thuộc về cú trái tay (xem bên dưới).</p>
+  </div>
+</section>
+
+<section id="speed">
+  <h2><span class="kicker">Câu hỏi 1</span>Tốc độ theo tư thế đứng</h2>
+  <p class="lede">Bất đồng nổi bật trong tài liệu nhỏ hơn vẻ ngoài của nó: <strong>vuông ≥ mở, khoảng cách 0–6&nbsp;km/h — và tư thế mở không bao giờ nhanh hơn trong bất kỳ nghiên cứu đã truy xuất nào.</strong> Các nghiên cứu khác nhau về kết quả (tốc độ vợt so với tốc độ bóng), quần thể và điều kiện đưa bóng, điều này giải thích hầu hết sự phân tán.</p>
+
+  <h3>Tốc độ vợt cú thuận tay (phòng thí nghiệm)</h3>
+  <div class="table-scroll">
+  <table>
+    <tr><th>Nghiên cứu</th><th>Quần thể</th><th class="num">Mở</th><th class="num">Vuông</th><th>Kết luận</th></tr>
+    <tr><td>Bahamonde &amp; Knudson 2003</td><td>7 huấn luyện viên chuyên nghiệp</td><td class="num">21.2 m/s</td><td class="num">22.3 m/s</td><td>Vuông cao hơn 1.1 m/s (ý nghĩa của khoảng cách vận tốc không được nêu trong tóm tắt)</td></tr>
+    <tr><td>Bahamonde &amp; Knudson 2003</td><td>8 tay vợt trung cấp</td><td class="num">15.8 m/s</td><td class="num">16.4 m/s</td><td>Vuông cao hơn 0.6 m/s</td></tr>
+    <tr><td>Knudson &amp; Bahamonde 1999</td><td>11 tay vợt (6 chuyên nghiệp, 5 trung cấp)</td><td class="num" colspan="2">—</td><td><strong>Không có hiệu ứng tư thế có ý nghĩa</strong> lên vận tốc tổng hợp của vợt lúc chạm bóng</td></tr>
+    <tr><td>Kawamoto et al. 2019</td><td>13 nam trình độ cao (ITN 2–4), nỗ lực tối đa</td><td class="num" colspan="2">Tương tự</td><td><strong>Không có khác biệt có ý nghĩa</strong> về vận tốc vợt; cơ chế khác nhau (bên dưới)</td></tr>
+    <tr><td>Kawamoto et al. 2024</td><td>Cùng 13 nam, vuông ± bước chéo về phía trước</td><td class="num">—</td><td class="num">+4.3%</td><td>Bước chéo cộng thêm một ít tốc độ vợt; hầu hết năng lượng cộng thêm bị hấp thụ bởi hãm chi dưới</td></tr>
+  </table>
+  </div>
+
+  <h3>Tốc độ bóng cú thuận tay</h3>
+  <div class="table-scroll">
+  <table>
+    <tr><th>Nghiên cứu</th><th>Quần thể &amp; nhiệm vụ</th><th>Kết quả</th></tr>
+    <tr><td>Caprioli et al. 2025</td><td>42 tay vợt thi đấu (17 nữ / 25 nam, tuổi 13–58), 3,280 cú thuận tay chạy</td><td>Vuông &gt; mở: trung vị ngang <strong>122 so với 116 km/h</strong> (Δ6, p&lt;.001); chéo vào trong <strong>118 so với 114 km/h</strong> (Δ4, p&lt;.001). Độ chính xác: không có khác biệt có ý nghĩa. Nhịp tim tối đa +2 bpm cho tư thế vuông chỉ trong bài tập ngang.</td></tr>
+    <tr><td>Lambrich &amp; Muehlbauer 2024</td><td>15 nữ đỉnh cao (ITN ≤2), xoáy cuộn dọc biên</td><td>v<sub>max</sub>: vuông <strong>137.1 ± 9.3</strong> so với mở <strong>132.8 ± 7.2 km/h</strong> (mô tả; nghiên cứu được tính lực cho áp lực lòng bàn chân, không phải tốc độ)</td></tr>
+    <tr><td>Cabral, qua bài tổng quan phạm vi</td><td>5 nam, ATP top-100, thuận tay + trái tay</td><td>Tốc độ bóng sau chạm bóng <strong>thấp hơn có ý nghĩa ở tư thế mở so với đóng</strong> cho cả hai cú đánh. Không có giá trị trong bảng tổng quan; bản gốc không truy xuất được — chỉ mang tính định hướng.</td></tr>
+  </table>
+  </div>
+
+  <h3>Cùng một tốc độ được tạo ra theo hai cách khác nhau như thế nào (Kawamoto 2019)</h3>
+  <p>Tư thế mở thiếu chuyển trọng lượng về hướng đánh, vì vậy tâm vai di chuyển chậm hơn theo hướng đó và thực hiện ít công hơn theo hướng đánh — <strong>0.30 so với 0.38&nbsp;J·kg⁻¹</strong> (p=.005). Bù lại: thân người xoay nhiều hơn về phía mục tiêu với gia tốc hướng lên nhiều hơn, thực hiện nhiều công ngang hơn (<strong>0.07 so với 0.05</strong>, p=.046) và công hướng lên (<strong>0.08 so với 0.04&nbsp;J·kg⁻¹</strong>, p=.002). Kết quả ròng: cùng tốc độ vợt. Vận tốc đỉnh tâm khối thân người theo hướng đánh thấp hơn ở tư thế mở; thời gian từ xoay khung chậu đến chạm bóng ngắn hơn.</p>
+  <p>Dữ liệu áp lực lòng bàn chân của Lambrich &amp; Muehlbauer đồng ý: khi tốc độ bóng mục tiêu tăng, lực trung bình dịch chuyển giữa hai bàn chân <em>chỉ ở tư thế vuông</em> (chân thuận tăng, chân không thuận giảm); ở tư thế mở phân bố giữ nguyên. Tổng hợp của họ: tư thế vuông tạo sức mạnh bằng lực đẩy chân về phía trước, tư thế mở bằng lực đẩy hướng lên — với chân thuận là bộ phận tạo lực và chân không thuận là bộ phận ổn định ở cả hai tư thế.</p>
+  <div class="card">
+    <strong>“Tuyến tính so với xoay” là một nhị phân sai.</strong> Iino &amp; Kojima phát hiện khung chậu đầu tiên tịnh tiến về phía trước, rồi xoay — ở <em>cả hai</em> tư thế — và xung tuyến tính tương quan mạnh với xung góc (vuông r=0.873; mở r=0.923). Ở tư thế đóng (2001, n=10), xoay từ vung vợt về sau đến chạm bóng trải dài 60.3° ở khung chậu và 97.6° ở vai. Ngay cả tư thế mở cũng cần xung tuyến tính về phía trước để xoay tốt; các tư thế khác nhau về tỷ lệ và hướng, chứ không khác về loại.
+  </div>
+  <p><strong>Đọc cho tay vợt câu lạc bộ:</strong> hãy kỳ vọng tư thế vuông/trung lập bằng hoặc nhanh hơn vài km/h khi bạn có thời gian thiết lập nó; hãy kỳ vọng tư thế mở không tốn của bạn điều gì đo được về tốc độ vung khi bạn không có thời gian. Bất kỳ ai khẳng định tư thế mở “mạnh hơn” — hoặc tư thế vuông “mạnh hơn nhiều” — đều vượt quá dữ liệu.</p>
+</section>
+
+<section id="forces">
+  <h2><span class="kicker">Câu hỏi 2</span>Lực &amp; mô-men xoắn: tải thực sự nằm ở đâu</h2>
+
+  <h3>Lực phản ứng mặt đất</h3>
+  <div class="table-scroll">
+  <table>
+    <tr><th>Martin et al. 2020 (n=8 nam trình độ cao, tấm đo lực)</th><th class="num">Tấn công trung lập</th><th class="num">Tấn công mở</th><th class="num">Phòng thủ mở</th></tr>
+    <tr><td>Đỉnh GRF ngang (N·kg⁻¹)</td><td class="num">12.0 ± 3.7</td><td class="num">15.8 ± 3.9</td><td class="num"><strong>21.1 ± 2.8</strong></td></tr>
+    <tr><td>Đỉnh GRF thẳng đứng (N·kg⁻¹)</td><td class="num">25.4 ± 4.5</td><td class="num">28.4 ± 5.6</td><td class="num"><strong>32.9 ± 7.1</strong></td></tr>
+    <tr><td>Đỉnh GRF trước (N·kg⁻¹)</td><td class="num">7.1</td><td class="num">7.0</td><td class="num">5.8</td></tr>
+  </table>
+  </div>
+  <p class="small muted">Lực ngang khác biệt có ý nghĩa giữa cả ba điều kiện; thẳng đứng: phòng thủ &gt; trung lập (p=.011); trước: không có ý nghĩa. <strong>Yếu tố gây nhiễu, đã công khai:</strong> các thử nghiệm phòng thủ dùng chạy ngang và bóng ngang túi quần, các thử nghiệm tấn công dùng chạy về phía trước và bóng ngang vai — vì vậy “tư thế” và “tình huống” bị gộp chung trong nghiên cứu này. Hãy đọc nó là “tình huống cú thuận tay phòng thủ căng với tải nhiều nhất”, chứ không phải “riêng tư thế mở tải nhiều nhất”.</p>
+  <p><strong>Nữ đỉnh cao, lót giày (Lambrich &amp; Muehlbauer 2024, n=15):</strong> lực thẳng đứng tối đa bàn chân thuận lớn hơn ở tư thế mở so với vuông ở tốc độ mục tiêu 80, 100 và tối đa (ở v<sub>max</sub>: 1.10 ± 0.40 so với 0.99 ± 0.33&nbsp;N·kg⁻¹, d=0.28); lực trung bình lớn hơn ở tư thế mở ở 80–100&nbsp;km/h (d=0.41–0.51). Bàn chân không thuận không cho thấy khác biệt tư thế, và tích phân lực-thời gian không cho thấy tương tác tư thế×bàn chân — tải đỉnh cao hơn ở tư thế mở; tải tích lũy thì không rõ ràng như vậy.</p>
+  <p><strong>Lực nói chung (không chia theo tư thế):</strong> riêng lực đỉnh trước-sau (về phía trước) của chân sau giải thích 26% phương sai tốc độ bóng cú thuận tay; cả ba thành phần lực cùng nhau giải thích 37% (Shimokawa et al., n=9). Lưu ý sửa chữa: một trang đi kèm trước đây quy con số R²=0.26 này cho “Seeley 2011” — đó là Shimokawa et al. (2020/2022). Seeley 2011 là một nghiên cứu động học không có lực phản ứng mặt đất và không so sánh tư thế. Cách dùng trung thực của con số: đẩy về phía trước qua chân sau quan trọng đối với tốc độ nói chung — không bao giờ như một khẳng định về tư thế.</p>
+
+  <h3>Mô-men xoắn hông: tư thế mở phòng thủ nổi bật riêng</h3>
+  <div class="table-scroll">
+  <table>
+    <tr><th>Mô-men xoắn hông (N·m·kg⁻¹), Martin et al. n=8</th><th class="num">Tấn công trung lập</th><th class="num">Tấn công mở</th><th class="num">Phòng thủ mở</th></tr>
+    <tr><td>Duỗi</td><td class="num">1.3</td><td class="num">1.1</td><td class="num"><strong>1.8</strong></td></tr>
+    <tr><td>Dạng</td><td class="num">1.4</td><td class="num">1.3</td><td class="num"><strong>3.6</strong></td></tr>
+    <tr><td>Xoay ngoài</td><td class="num">1.1</td><td class="num">1.0</td><td class="num"><strong>2.1</strong></td></tr>
+  </table>
+  </div>
+  <p>Phòng thủ mở vượt cả hai tư thế tấn công ở cả ba (p≤.016), và lực hông đi theo cùng mẫu (trước 5.1 so với 2.7/2.5; trong 4.6 so với 2.3/1.6&nbsp;N·kg⁻¹). Tấn công mở so với tấn công trung lập hầu như không khác nhau ở điều gì — chỉ lực hông kéo giãn (3.3 so với 2.6, p=.048). Cú thuận tay mở phòng thủ cũng kết hợp gập hông cực độ (68°) + dạng (34°) + xoay ngoài (24°) — một tư thế giống vị trí kiểm tra chèn ép FABER lâm sàng. Một nghiên cứu gối đi kèm (cùng nhóm, n=8) phát hiện tư thế mở phòng thủ làm tăng góc gập/dạng gối, biên độ vận động, và lực nén, kéo giãn và trong cộng mô-men xoắn dạng và xoay ngoài so với các tư thế tấn công — các phát hiện định hướng từ tóm tắt; các bảng mô-men xoắn đầy đủ không được truy xuất.</p>
+
+  <h3>Chi trên: giả định cũ bị ngược</h3>
+  <p>Bahamonde &amp; Knudson (2003, n=15) xếp hạng mô-men xoắn ở cả hai tư thế theo cùng cách — khép ngang vai &gt; vẹo trong khuỷu tay &gt; xoay trong vai. Các khác biệt tư thế có ý nghĩa <em>duy nhất</em>: mô-men xoắn đỉnh xoay trong vai và mô-men xoắn đỉnh gập cổ tay <strong>lớn hơn ở tư thế vuông</strong>. Các tác giả bác bỏ rõ ràng ý tưởng tư thế mở tải chi trên nhiều hơn. Kích hoạt cơ thân người cũng không khác theo tư thế (EMG cơ thẳng bụng / cơ chéo bụng ngoài / cơ dựng sống, n=14 tay vợt đại học).</p>
+
+  <div class="callout">
+    <strong>Hàm ý chấn thương, ở mức bằng chứng cho phép:</strong> không nghiên cứu tiền cứu nào liên kết tư thế với tỷ lệ chấn thương — mọi dữ liệu tải đều là đo lường cấp tính trong phòng thí nghiệm, và lập trường cũ hơn của USTA (“không nghiên cứu nào liên kết thống kê tư thế mở với tỷ lệ chấn thương hông”) vẫn đúng về mặt kỹ thuật. Mối lo có thể bảo vệ được là <em>liều lượng</em>: các cú thuận tay phòng thủ căng với lặp đi lặp lại, trong một môn thể thao mà vấn đề hông/bẹn ảnh hưởng 8–27% tay vợt. Cách diễn giải của chính các tác giả nghiên cứu: tay vợt đau hông nên ưu tiên tư thế trung lập và vị trí sân tấn công hơn để giảm khối lượng phòng thủ mở, cùng với tập sức mạnh và linh hoạt hông. Đừng dạy tay vợt tránh tư thế mở hoàn toàn — tải tấn công mở không đáng kể, và tư thế mở là cách các quả bóng rộng được đánh.
+  </div>
+</section>
+
+<section id="frequency">
+  <h2><span class="kicker">Câu hỏi 5</span>Tay vợt chuyên nghiệp thực sự dùng từng tư thế thường xuyên đến mức nào</h2>
+  <div class="table-scroll">
+  <table>
+    <tr><th>Nguồn</th><th>Mẫu</th><th>Phát hiện</th></tr>
+    <tr><td>Nghiên cứu ghi chép video*</td><td>2,479 cú thuận tay, 20 tay vợt chuyên nghiệp (nam + nữ)</td><td>Cú thuận tay mở <strong>83.6%</strong> tổng thể; <strong>65.4%</strong> trong tình huống thuận lợi; ít cú mở chéo sân hơn khi được ưu thế. Cú trái tay không được báo cáo.</td></tr>
+    <tr><td>Zhou &amp; Liu 2024</td><td>3,850 cú đánh thành công, Australian Open, nam chuyên nghiệp</td><td>Mở + bán mở phổ biến nhất ở cú thuận tay; <strong>đóng chiếm ưu thế ở cú trái tay hai tay</strong>. Yếu tố dự đoán lựa chọn tư thế: vị trí sân của tay vợt (0.53), vùng rơi bóng đến (0.29).</td></tr>
+    <tr><td>Lambrich 2024, trích dẫn công trình trước</td><td>Trích dẫn thứ cấp</td><td>Mở được mô tả là “được dùng chủ yếu (60–70%)” ở cú thuận tay.</td></tr>
+  </table>
+  </div>
+  <p class="small muted">*Trích dẫn đầy đủ cho nghiên cứu 2,479 cú đánh không thể xác nhận (trích đoạn tóm tắt truy xuất qua ResearchGate) — các con số của nó được dùng kèm cờ đó. Một con số “~90% mở” được lặp lại rộng rãi (Schonborn 1999) bị Reid et al. gắn cờ là nguồn không rõ ràng và không được trình bày ở đây như dữ liệu. Khẳng định “99% mở” lan truyền trên mạng xã hội bị mâu thuẫn bởi mọi tập dữ liệu ghi chép đã truy xuất.</p>
+
+  <h3>Một set, hai tay vợt, hai mặt sân (Reid et al. 2013, Bảng 1)</h3>
+  <p>Federer đối đầu Falla, một set trên sân đất nện và một set trên sân cỏ. Mở bao gồm bán mở. Hãy coi đây là một nghiên cứu trường hợp của hai tay vợt — không phải trung bình giải đấu.</p>
+  <div class="table-scroll">
+  <table>
+    <tr><th>% thuận tay</th><th>Mặt sân</th><th class="num">Mở</th><th class="num">Vuông</th><th class="num">Đóng</th></tr>
+    <tr><td>Federer</td><td>Đất nện</td><td class="num">77</td><td class="num">13</td><td class="num">10</td></tr>
+    <tr><td>Federer</td><td>Cỏ</td><td class="num">72</td><td class="num">19</td><td class="num">9</td></tr>
+    <tr><td>Falla</td><td>Đất nện</td><td class="num">72</td><td class="num">12</td><td class="num">18</td></tr>
+    <tr><td>Falla</td><td>Cỏ</td><td class="num">34</td><td class="num">41</td><td class="num">25</td></tr>
+  </table>
+  </div>
+  <div class="table-scroll">
+  <table>
+    <tr><th>% trái tay</th><th>Mặt sân</th><th class="num">Mở</th><th class="num">Vuông</th><th class="num">Đóng</th></tr>
+    <tr><td>Federer (một tay)</td><td>Đất nện</td><td class="num">6</td><td class="num">22</td><td class="num">72</td></tr>
+    <tr><td>Federer (một tay)</td><td>Cỏ</td><td class="num">6</td><td class="num">26</td><td class="num">68</td></tr>
+    <tr><td>Falla (hai tay)</td><td>Đất nện</td><td class="num">36</td><td class="num">43</td><td class="num">21</td></tr>
+    <tr><td>Falla (hai tay)</td><td>Cỏ</td><td class="num">10</td><td class="num">48</td><td class="num">42</td></tr>
+  </table>
+  </div>
+  <p>Hai tín hiệu đáng dạy: sự phân chia thuận tay-mở / trái tay-đóng đúng cho cả hai tay vợt, và cú thuận tay của Falla thay đổi mạnh trên sân cỏ (mở 72% → 34%) — một hiệu ứng mặt sân/thời gian ở một tay vợt duy nhất, không phải một quy tắc. Phân chia theo giai đoạn đường bóng, cú đánh tiếp cận hay cú passing không được báo cáo trong bất kỳ nghiên cứu ghi chép đã truy xuất nào, và không tồn tại tập dữ liệu tư thế Hawk-Eye công khai nào — Match Charting Project không mã hóa tư thế. Bất kỳ biểu đồ nào cho thấy tỷ lệ tư thế theo loại cú đánh vượt ngoài bảng này đều sẽ là bịa đặt.</p>
+
+  <h3>Thu hồi vị trí: kết quả âm trung thực</h3>
+  <p><strong>Thời gian thu hồi vị trí hay số bước đã đo theo tư thế: không tìm thấy.</strong> Bằng chứng gần nhất là gián tiếp: Caprioli et al. lưu ý tay vợt tư thế mở kết thúc hướng mặt về lưới trong khi tay vợt tư thế vuông “thường” cần một bước bổ sung — nhất quán với chi phí nhịp tim +2&nbsp;bpm của tư thế vuông trong bài tập ngang, nhưng đó là suy luận của các tác giả, không phải một phép bấm giờ. Một nghiên cứu kiểm soát vận động (Wang et al. 2026, n=14 nam trình độ cao) phát hiện biến thiên phối hợp khung chậu-đùi cao hơn ở tư thế mở trong pha đẩy thu hồi vị trí ngang (d=0.78 so với bán mở) — một mô tả về <em>cách</em> tay vợt tổ chức pha đẩy, chứ không phải ai trở về trước. Bối cảnh quan trọng hơn: khoảng 70% các cú đánh nền đỉnh cao liên quan đến việc bao phủ 3–4&nbsp;m (Reid 2013), vì vậy khoảng cách thu hồi vị trí thường lấn át bất kỳ khác biệt bước tư thế nào. Lựa chọn cú đánh khi căng với — cao, sâu, giữa sân — mua thêm nhiều thời gian hơn lựa chọn tư thế.</p>
+</section>
+
+<section id="backhand">
+  <h2><span class="kicker">Câu hỏi 6</span>Tư thế cú trái tay &amp; đỡ giao bóng</h2>
+  <p><strong>Tỷ lệ phổ biến.</strong> Đóng là tư thế cú trái tay hai tay chiếm ưu thế trong ghi chép Australian Open (Zhou &amp; Liu 2024). Các set Federer/Falla ở trên cho thấy cú trái tay đóng ở mức 68–72% đối với Federer (một tay) so với 21–42% đối với Falla (hai tay) — “chiếm ưu thế” thay đổi rất lớn theo tay vợt.</p>
+  <p><strong>Cơ học (Wang et al. 2010, n=12, cú trái tay hai tay).</strong> Tư thế vuông rút ra đóng góp động lượng <em>tuyến tính</em> về phía sau lớn hơn từ thân người + cánh tay trên; tư thế mở rút ra đóng góp động lượng <em>góc</em> xoay ngoài vai lớn hơn (p=.047) — cùng đánh đổi tuyến tính/góc như cú thuận tay, được phản chiếu. Tay vợt trình độ cao giảm thiểu chuyển động tuyến tính của thân người và dựa vào xoay ở cả hai tư thế; tay vợt trung cấp lãng phí chuyển động tuyến tính của thân người. Dữ liệu n=5 của Cabral (qua bài tổng quan, chỉ định hướng) chỉ theo cùng hướng như cú thuận tay: đóng &gt; mở đối với tốc độ bóng cú trái tay.</p>
+  <p><strong>Một tay so với hai tay.</strong> Cú một tay được đánh phía trước cơ thể từ phía trước, điều này làm tư thế mở trở nên vụng về về cơ học trừ khi căng với; tay vợt hai tay có thể xoay như một cú thuận tay phía không thuận và dùng tư thế mở ở các quả bóng rộng hoặc nhanh. Không nghiên cứu đã truy xuất nào đo tốc độ hay tải mở so với đóng của cú một tay — các mặc định giảng dạy (một tay: vuông/đóng, mở chỉ như khẩn cấp; hai tay: đóng/vuông khi có thời gian, mở khi rộng hoặc vội) là đồng thuận huấn luyện với sự ủng hộ một phần từ phòng thí nghiệm, và được ghi nhãn như vậy bên dưới.</p>
+  <div class="callout">
+    <strong>Đỡ giao bóng: không có khoa học tư thế nào để trích dẫn.</strong> Không nghiên cứu cơ sinh học nào so sánh các tư thế đỡ giao bóng. Nghiên cứu đỡ giao bóng đã truy xuất bao gồm thời điểm bước nhảy tách chân và động học bước ở ba tay vợt giải đấu cao cấp — mà góc bàn chân chuẩn bị của họ (12.1° / 2.2° / 45.6°) cho thấy không có một “tư thế đỡ giao bóng” duy nhất ngay cả trong giới đỉnh cao. Bán mở/mở với cú vung gọn, bước vào ở giao bóng hai, là thực hành huấn luyện. Hãy dạy nó như thực hành — không kèm tỷ lệ bịa đặt.
+  </div>
+</section>
+
+<section id="club">
+  <h2><span class="kicker">Câu hỏi 7</span>Hướng dẫn cho tay vợt câu lạc bộ, bài tập &amp; những gì không nên sao chép</h2>
+  <p>Nhãn: <span class="tag tag-m">Đã đo</span> = dữ liệu phòng thí nghiệm/ghi chép ở trên &nbsp; <span class="tag tag-c">Huấn luyện</span> = thực hành huấn luyện hội tụ, chưa được đo &nbsp; <span class="tag tag-a">Tránh</span> = bị mâu thuẫn hoặc bị gắn cờ tải. Hãy nhớ: mọi quần thể phòng thí nghiệm đều là trình độ cao/đỉnh cao, vì vậy ngay cả các hàng “Đã đo” cũng là suy rộng tới trình độ chơi 3.0–5.0.</p>
+  <div class="table-scroll">
+  <table>
+    <tr><th>Tình huống</th><th>Hướng dẫn</th><th>Nhãn</th></tr>
+    <tr><td>Bóng rộng / nhanh / cao, ít thời gian</td><td>Mở hoặc bán mở; tải chân ngoài, xoay vai hết, xoay. Căng với? Nhắm cao, sâu, giữa sân.</td><td><span class="tag tag-m">Đã đo</span> tốc độ được giữ nguyên (Kawamoto) · <span class="tag tag-c">Huấn luyện</span> lựa chọn cú đánh</td></tr>
+    <tr><td>Bóng đường bóng trung lập, có thời gian thiết lập</td><td>Bán mở làm mặc định; vuông khi bước vào.</td><td><span class="tag tag-m">Đã đo</span> vuông +0–6 km/h · <span class="tag tag-c">Huấn luyện</span> mặc định bán mở</td></tr>
+    <tr><td>Bóng ngắn / thấp, tiếp cận</td><td>Vuông/trung lập, bước qua; đóng chỉ ở cú trái tay.</td><td><span class="tag tag-m">Đã đo</span> +4 km/h vuông chéo vào trong · <span class="tag tag-c">Huấn luyện</span> bộ chân tiếp cận</td></tr>
+    <tr><td>Phòng thủ, sau đường biên cuối sân, đang căng với</td><td>Mở — đó là lựa chọn duy nhất — nhưng hãy kỳ vọng tải hông/gối cao nhất; ưu tiên chiều cao và độ sâu hơn nhịp bóng, và thu hồi vị trí ngay.</td><td><span class="tag tag-m">Đã đo</span> tải (Martin) · <span class="tag tag-c">Huấn luyện</span> chiến thuật</td></tr>
+    <tr><td>Đỡ giao bóng</td><td>Bán mở/mở, vung gọn; bước vào ở giao bóng hai.</td><td>Chỉ <span class="tag tag-c">Huấn luyện</span> — không tồn tại nghiên cứu tư thế</td></tr>
+    <tr><td>Cú trái tay hai tay</td><td>Đóng/vuông khi có thời gian; mở khi rộng hoặc vội.</td><td><span class="tag tag-m">Đã đo</span> đóng chiếm ưu thế; dịch chuyển động lượng (Wang)</td></tr>
+    <tr><td>Cú trái tay một tay</td><td>Mặc định vuông/đóng; mở chỉ như khẩn cấp.</td><td><span class="tag tag-c">Huấn luyện</span> + ủng hộ phòng thí nghiệm định hướng</td></tr>
+  </table>
+  </div>
+
+  <h3>Năm bài tập, mỗi bài gắn với một phát hiện</h3>
+  <ol>
+    <li><strong>Cùng một lần đưa bóng, hai tư thế.</strong> 10 cú thuận tay bán mở, 10 vuông từ các lần đưa bóng giống hệt; chấm độ sâu hoặc dùng radar. Dạy sự thật đã đo rằng tốc độ hầu như không thay đổi — lựa chọn tư thế là về thời gian và vị trí. (Logic Caprioli/Kawamoto; định dạng là huấn luyện.)</li>
+    <li><strong>Gọi tư thế khi chạy ngang.</strong> Huấn luyện viên đưa bóng rộng; tay vợt phải gọi “vuông” hoặc “mở” trước khi bóng nảy, dựa trên việc bước qua có tới được hay không. Rèn luyện lựa chọn dựa trên vị trí — các yếu tố dự đoán đã đo (Zhou &amp; Liu) — thay vì thói quen.</li>
+    <li><strong>Kiểm soát liều lượng phòng thủ mở.</strong> Giới hạn số lần lặp phòng thủ bóng rộng và trộn chúng với các lần lặp tấn công tư thế trung lập; kết hợp với tập linh hoạt/sức mạnh hông (sức mạnh dạng và xoay ngoài, linh hoạt biên độ FABER). (Tính liên quan lâm sàng của Martin et al.)</li>
+    <li><strong>Gợi ý lực đẩy chân sau.</strong> “Đẩy sân ra xa phía sau bạn” ở các cú thuận tay vuông/bán mở — lực trước-sau của chân sau là yếu tố dự đoán GRF duy nhất tốt nhất của tốc độ bóng (Shimokawa, R²=0.26). Đừng gợi ý một cú nhảy thẳng đứng.</li>
+    <li><strong>Bóng rộng ưu tiên thu hồi vị trí.</strong> Một cú thuận tay căng với phải rơi qua đường giao bóng, một phần ba giữa sân; chấm bước nhảy tách chân thu hồi vị trí, không chấm cú thắng điểm. (Logic mua thêm thời gian.)</li>
+  </ol>
+
+  <h3>Những gì không nên sao chép</h3>
+  <ul>
+    <li><span class="tag tag-a">Tránh</span> <strong>Tư thế mở tối đa theo thói quen ở mọi quả bóng.</strong> Nó từ bỏ lợi thế tốc độ nhỏ của tư thế vuông, loại bỏ động lượng về phía trước ở các quả bóng ngắn, và — khi nó trôi vào các vị trí phòng thủ căng với — tối đa hóa tải hông/gối. Tay vợt chuyên nghiệp đánh mở ở khoảng 65–84% cú thuận tay, không phải 100%.</li>
+    <li><span class="tag tag-a">Tránh</span> <strong>Cú thuận tay trên không / nhảy có chủ đích.</strong> Không tồn tại sự ủng hộ đã qua phản biện. Đồng thuận huấn luyện: rời mặt đất là một <em>hệ quả</em> của lực đẩy chân và xoay ở các quả bóng cao, không bao giờ là nhảy-rồi-vung. Dạy tay vợt câu lạc bộ nhảy sẽ phá hủy kiểm soát điểm tiếp xúc. (Chỉ nguồn huấn luyện/diễn đàn — được gắn cờ như vậy.)</li>
+    <li><span class="tag tag-a">Tránh</span> <strong>Cực đoan độ rộng tư thế và mẹo góc ngón chân.</strong> Không có bằng chứng nào đằng sau bất kỳ điều nào trong số chúng; độ rộng thuộc về tư thế sẵn sàng và xòe ngón chân thuộc về các môn thể thao khác.</li>
+    <li><span class="tag tag-a">Tránh</span> <strong>Ép tư thế vuông/đóng ở các quả bóng căng với hết cỡ.</strong> Phát hiện +6&nbsp;km/h tư thế vuông của Caprioli đến từ các lần đưa bóng bài tập tới được. Ở một quả bóng căng với thực sự, một bước qua bị ép có nghĩa là tiếp xúc muộn, bị kẹt. Với tới trước, tư thế sau.</li>
+    <li><span class="tag tag-a">Tránh</span> <strong>Sao chép khối lượng phòng thủ mở mà không chuẩn bị hông</strong> — đặc biệt là tay vợt trẻ: 62% tay vợt đỉnh cao trẻ đã cho thấy hình thái hông có nguy cơ (Cotorro, qua Martin et al.). Hãy xây dựng sức mạnh và linh hoạt hông trước khi xây dựng khối lượng bóng rộng.</li>
+  </ul>
+</section>
+
+<section id="limits">
+  <h2><span class="kicker">Trung thực</span>Giới hạn khi đọc khung hình</h2>
+  <ul>
+    <li>Reel ở đầu trang này là một đoạn nổi bật đã dựng ở tốc độ khung hình phát sóng. Độ rộng tư thế, góc khớp, lực và tần suất tư thế không thể đo được từ nó; nó neo con mắt, không hơn.</li>
+    <li>Tư thế là một phổ liên tục. Góc phát sóng làm cho việc phân tách bán mở so với mở thực sự khó ở nhiều cú đánh — một lý do các nghiên cứu ghi chép gộp chúng lại.</li>
+    <li>Các nghiên cứu phòng thí nghiệm dùng bóng được đưa và tấm đo lực; ghi chép trận đấu dùng người mã hóa. Cả hai đều không phải Hawk-Eye: không tập dữ liệu theo dõi công khai nào mã hóa tư thế cả.</li>
+    <li>Điều kiện phòng thủ mở của Martin et al. gộp tư thế với một pha chạy ngang và một quả bóng thấp. Các phát hiện tải của nó mô tả <em>tình huống</em> đó, và trang này báo cáo chúng theo cách đó.</li>
+    <li>Mọi quần thể phòng thí nghiệm ở đây đều là trình độ cao, đỉnh cao, hoặc — ở mức gần nhất — mẫu huấn luyện viên chuyên nghiệp trung cấp. Không điều gì được đo trên tay vợt câu lạc bộ 3.0–5.0.</li>
+  </ul>
+</section>
+
+<section id="unverified">
+  <h2><span class="kicker">Câu hỏi mở</span>Không thể xác minh</h2>
+  <ul>
+    <li><strong>Thu hồi vị trí được bấm giờ theo tư thế</strong> (giây hoặc số bước tới tư thế sẵn sàng): không tìm thấy nghiên cứu nào dù đã tìm kiếm có mục tiêu. Mọi khẳng định “thu hồi vị trí nhanh hơn” vẫn là giả thuyết.</li>
+    <li><strong>Tần suất tư thế đỡ giao bóng hay cơ sinh học:</strong> không tìm thấy dữ liệu đỡ giao bóng được mã hóa tư thế, trong ghi chép hay trong phòng thí nghiệm.</li>
+    <li><strong>Tốc độ bóng/vợt cú trái tay theo tư thế, kèm con số:</strong> chỉ kết quả định hướng Cabral (n=5, qua bài tổng quan); không truy xuất được giá trị nào.</li>
+    <li><strong>Động lực học cú trái tay một tay mở so với đóng:</strong> không truy xuất được nghiên cứu nào.</li>
+    <li><strong>Cơ sinh học tư thế bán mở:</strong> được định nghĩa khắp nơi, hầu như không được đo ở đâu (một tóm tắt năm 2026; liên kết tốc độ bóng chưa được kiểm chứng). Không có dữ liệu GRF hay mô-men xoắn.</li>
+    <li><strong>Hiệu ứng độ rộng tư thế / góc ngón chân:</strong> chưa bao giờ được thao tác trong tài liệu đã truy xuất. Các khẳng định độ rộng và ngón chân của trang cũ về nguyên tắc không thể xác minh từ bằng chứng hiện tại.</li>
+    <li><strong>Phân chia tư thế cú đánh tiếp cận, cú passing và giai đoạn đường bóng:</strong> ghi chép đã truy xuất chỉ báo cáo cú thuận tay tổng thể cộng phân chia cân bằng sức mạnh.</li>
+    <li><strong>Trích dẫn đầy đủ cho nghiên cứu ghi chép 2,479 cú đánh:</strong> tác giả, tạp chí và năm chưa được xác nhận; các con số của nó được gắn cờ ở mọi nơi được dùng.</li>
+    <li><strong>Giá trị mô-men xoắn/lực gối (nghiên cứu đi kèm của Martin):</strong> tóm tắt chỉ mang tính định hướng; các bảng không được truy xuất.</li>
+    <li><strong>Dữ liệu tư thế trình độ câu lạc bộ (3.0–5.0):</strong> không tồn tại trong tài liệu đã truy xuất; việc chuyển giao là suy rộng.</li>
+    <li><strong>Cơ sinh học cú thuận tay trên không:</strong> không tìm thấy nghiên cứu đã qua phản biện; chỉ đồng thuận huấn luyện/diễn đàn.</li>
+    <li><strong>Dữ liệu tư thế Hawk-Eye:</strong> không có công khai; Match Charting Project không mã hóa tư thế.</li>
+  </ul>
+</section>
+
+<section id="sources">
+  <h2><span class="kicker">Tham khảo</span>Nguồn</h2>
+  <p class="muted">Mọi nguồn được đọc ngày 28 tháng Mười Một năm 2026 cho báo cáo nghiên cứu chuyên sâu nền tảng. “Toàn văn” = đọc toàn bộ trên PMC/PDF; “tóm tắt” = chỉ tóm tắt hoặc trích đoạn — các con số từ những nguồn đó được báo cáo ở mức độ đó trong văn bản.</p>
+  <h3>Đã qua phản biện — đã đọc toàn văn</h3>
+  <ol class="sources">
+    <li>Caprioli et al. 2025, <em>Journal of Functional Morphology and Kinesiology</em> — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12194768/">pmc.ncbi.nlm.nih.gov/articles/PMC12194768</a></li>
+    <li>Lambrich &amp; Muehlbauer 2024, <em>BMC Sports Science, Medicine and Rehabilitation</em> — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11163741/">pmc.ncbi.nlm.nih.gov/articles/PMC11163741</a></li>
+    <li>Lambrich &amp; Muehlbauer 2023, <em>PLoS ONE</em> bài tổng quan phạm vi — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10434869/">pmc.ncbi.nlm.nih.gov/articles/PMC10434869</a></li>
+    <li>Martin et al. 2020, <em>Orthopaedic Journal of Sports Medicine</em> (hông) — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7734511/">pmc.ncbi.nlm.nih.gov/articles/PMC7734511</a></li>
+    <li>Kawamoto et al. 2024, <em>Journal of Human Kinetics</em> (bước chéo) — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11571468/">pmc.ncbi.nlm.nih.gov/articles/PMC11571468</a></li>
+    <li>Reid, Elliott &amp; Crespo 2013, <em>Journal of Sports Sciences / JSSM</em> bài tổng quan cơ học cú thuận tay — <a href="http://miguelcrespo.net/wp-content/uploads/2020/01/2013-Reid-Elliott-Crespo-Mechanics-forehand-JSSM-.pdf">miguelcrespo.net PDF</a></li>
+  </ol>
+  <h3>Đã qua phản biện — đã đọc tóm tắt / trích đoạn</h3>
+  <ol class="sources" start="7">
+    <li>Bahamonde &amp; Knudson 2003, <em>Journal of Science and Medicine in Sport</em> — <a href="https://www.sciencedirect.com/science/article/pii/S1440244003800129">sciencedirect.com/science/article/pii/S1440244003800129</a></li>
+    <li>Kawamoto et al. 2019, <em>European Journal of Sport Science</em> — <a href="https://pubmed.ncbi.nlm.nih.gov/30551731/">pubmed.ncbi.nlm.nih.gov/30551731</a></li>
+    <li>Seeley et al. 2011, <em>Sports Biomechanics</em> — <a href="https://pubmed.ncbi.nlm.nih.gov/22303791/">pubmed.ncbi.nlm.nih.gov/22303791</a></li>
+    <li>Shimokawa, Nelson &amp; Zois 2020/2022, <em>Sports Biomechanics</em> — <a href="https://www.researchgate.net/publication/339079200_Does_ground-reaction_force_influence_post-impact_ball_speed_in_the_tennis_forehand_groundstroke">researchgate.net/publication/339079200</a></li>
+    <li>Martin et al., nghiên cứu gối đi kèm — <a href="https://pubmed.ncbi.nlm.nih.gov/33283656/">pubmed.ncbi.nlm.nih.gov/33283656</a></li>
+    <li>Zhou &amp; Liu 2024, <em>International Journal of Performance Analysis in Sport</em> — <a href="https://ideas.repec.org/a/taf/rpanxx/v24y2024i5p403-415.html">ideas.repec.org/a/taf/rpanxx/v24y2024i5p403-415</a></li>
+    <li>Wang et al. 2010, <em>Journal of Science and Medicine in Sport</em> (động lượng cú trái tay hai tay) — <a href="https://researchoutput.ncku.edu.tw/en/publications/comparison-of-segmental-linear-and-angular-momentum-transfers-in-/">researchoutput.ncku.edu.tw</a></li>
+    <li>Wang et al. 2016, <em>Journal of Sports Science and Medicine</em> (lực chạm bóng cú trái tay hai tay) — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4879444/">pmc.ncbi.nlm.nih.gov/articles/PMC4879444</a></li>
+    <li>Iino &amp; Kojima 2001, <em>Journal of Human Movement Studies</em> — <a href="https://www.researchgate.net/publication/292288536_Torque_acting_on_the_pelvis_about_its_superior-inferior_axis_through_the_hip_joints_during_a_tennis_forehand_stroke">researchgate.net/publication/292288536</a></li>
+    <li>Iino &amp; Kojima 2006, ISBS proceedings (xung tuyến tính/góc) — <a href="https://ojs.ub.uni-konstanz.de/cpa/article/download/111/74">ojs.ub.uni-konstanz.de/cpa/article/download/111/74</a></li>
+    <li>Liu et al. 2026, <em>Sports Biomechanics</em> (thân người–khung chậu) — <a href="https://www.tandfonline.com/doi/full/10.1080/14763141.2026.2759826">tandfonline.com/doi/full/10.1080/14763141.2026.2759826</a></li>
+    <li>Wang et al. 2026, <em>Acta of Bioengineering and Biomechanics</em> (phối hợp thu hồi vị trí) — <a href="https://pubmed.ncbi.nlm.nih.gov/42870436/">pubmed.ncbi.nlm.nih.gov/42870436</a></li>
+    <li>Nghiên cứu ghi chép bối cảnh tư thế, 2,479 cú thuận tay (trích đoạn; trích dẫn đầy đủ chưa được xác nhận) — <a href="https://www.researchgate.net/publication/236650014_Trunk_and_racket_kinematics_at_impact_in_the_open_and_square_stance_tennis_forehand">researchgate.net/publication/236650014</a></li>
+    <li>Động học bước đỡ giao bóng, kỷ yếu ISBS — <a href="https://ojs.ub.uni-konstanz.de/cpa/article/view/5588">ojs.ub.uni-konstanz.de/cpa/article/view/5588</a></li>
+  </ol>
+  <h3>Huấn luyện / tham khảo (được ghi nhãn như vậy trong văn bản)</h3>
+  <ol class="sources" start="21">
+    <li>Feel Tennis — cú thuận tay mở so với trung lập — <a href="https://www.feeltennis.net/open-vs-neutral-forehand/">feeltennis.net/open-vs-neutral-forehand</a></li>
+    <li>MyTennis — cú thuận tay rộng khi chạy (lưu ý sự vắng mặt của các nghiên cứu thu hồi vị trí được bấm giờ) — <a href="https://mytennis.uk/tactics/forehand/running-forehand/">mytennis.uk/tactics/forehand/running-forehand</a></li>
+    <li>TennisOne — cú trái tay mở/đóng — <a href="https://tennisone.tennisplayer.net/club/lessons/smith/open_bh/open.php">tennisone.tennisplayer.net</a></li>
+    <li>SwingVantage — bảng thuật ngữ tư thế sẵn sàng — <a href="https://swingvantage.com/glossary/tennis/ready-position">swingvantage.com/glossary/tennis/ready-position</a></li>
+    <li>Thảo luận bộ chân V (kiểm tra thuật ngữ) — <a href="http://tt.tennis-warehouse.com/index.php?threads/the-v-footwork-how-to-get-it-through-my-thick-head.242832/">tt.tennis-warehouse.com</a></li>
+    <li>Thuật ngữ tư thế “Pizza” (trượt băng) — <a href="https://movino.com/en-at/blogs/news/rollerblading-course-first-steps-the-french-fries-and-pizza-positions">movino.com</a></li>
+    <li>McGill University — tóm tắt sai số dự đoán tiểu não — <a href="https://www.mcgill.ca/channels/node/111517">mcgill.ca/channels/node/111517</a></li>
+  </ol>
+  <p class="small muted">Video: reel Tennis Channel, ATP Finals — <a href="https://www.facebook.com/reel/1087874634298510">facebook.com/reel/1087874634298510</a>. Trang đi kèm: <a href="alcaraz-footwork-research-vi.html">nghiên cứu bộ chân của Alcaraz</a>.</p>
+</section>
+
+<footer>
+  <p>Bản thay thế nghiên cứu chuyên sâu cho trang tư thế đứng quần vợt trước đây. Mọi con số đều truy vết được tới các nguồn ở trên kèm quần thể nghiên cứu của nó; các khẳng định chưa được đo được ghi nhãn là thực hành huấn luyện hoặc giả thuyết, và các câu hỏi mở được liệt kê thay vì được lấp đầy.</p>
+</footer>
+
+</div>
+<script>
+  // Label every table cell with its column header so the phone layout
+  // (stacked cards) can show which column each value belongs to.
+  (function () {
+    var tables = document.querySelectorAll('table');
+    for (var t = 0; t < tables.length; t++) {
+      var rows = tables[t].rows;
+      if (!rows.length) continue;
+      var heads = [];
+      var first = rows[0];
+      for (var i = 0; i < first.cells.length; i++) {
+        heads.push(first.cells[i].textContent.replace(/\s+/g, ' ').trim());
+      }
+      for (var r = 1; r < rows.length; r++) {
+        var row = rows[r];
+        for (var c = 0; c < row.cells.length; c++) {
+          var cell = row.cells[c];
+          var label = heads[cell.cellIndex] || heads[heads.length - 1] || '';
+          cell.setAttribute('data-label', label);
+        }
+      }
+    }
+  })();
+</script>
+<nav class="post-nav"><a href="split-step-neurology-vi.html">← Bước nhảy tách chân đỉnh cao</a><a href="index-vi.html">Tất cả nghiên cứu</a><a href="feedforward-feedback-control-vi.html">Hệ thống điều khiển truyền thẳng &amp; phản hồi →</a></nav>
+<footer class="tu-footer">
+<p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
+<p class="meta">Tennis Unified Library · Tennis Future Lab · Mục lục nghiên cứu</p>
+</footer>
+</body>
+</html>
