@@ -1,10 +1,10 @@
-# Tennis Unified Library — Tennis Research
+# Tennis Unified Library — Tennis Research & Stroke Lab
 
-Production-oriented static research site for `protennis-player.github.io`.
+Production static research and stroke-biomechanics site for `protennis-player.github.io`.
 
-The site focuses on tennis biomechanics, motor control, internal arts, and practical coaching. The featured research article is **The Art of Redirection: Taichi Principles in the Tennis Volley** at `research/taichi-volley.html`.
-
-The eight Tennis Knowledgebase Facebook carousel posts remain available under the homepage’s **Technical stroke analysis drafts** section. They are editorial-only until the 60-day player–stroke history review is complete; this site does not publish to Facebook.
+The site connects tennis biomechanics, motor control, internal-art principles, and practical coaching across:
+- **Long-form research** (`research/taichi-volley.html`, `research/serve-pressure-biomechanics.html`, `research/tiebreak-pressure.html`)
+- **8 Elite Stroke Biomechanics Guides** (`posts/01_serve_chain.html` through `posts/08_overhead_footwork.html`) with conceptual SVG visuals, reference diagrams/photos, on-court feel cues, and cross-links to `tenniskb.github.io`.
 
 The layout, typography, navigation, footer attribution, and dark card treatment follow the Tennis Unified Library standard at https://tenniskb.github.io/.
 
