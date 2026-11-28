@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="canonical" href="https://protennis-player.github.io/posts/02_serve_top5-vi.html">
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/posts/02_serve_top5.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/posts/02_serve_top5-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/posts/02_serve_top5.html">
+<style>
+.breadcrumb{max-width:880px;margin:0 auto;padding:22px 20px 0}
+.breadcrumb,.breadcrumb a{color:#54656f}
+.hero p,.section-head p,.meta{color:#44503f}
+.eyebrow{color:#17573a}
+.site-top .site-brand,.site-top .brand{color:#d4ff14}
+.site-top .site-nav a.active{color:#d4ff14}
+.post-nav{max-width:880px;margin-left:auto;margin-right:auto;padding-left:20px;padding-right:20px}
+.tu-footer,.tu-footer p,.tu-footer a{color:#54656f}
+h1{color:#14201a}
+@media (prefers-color-scheme: dark){
+.breadcrumb,.breadcrumb a{color:#a7b7c2}
+.hero p,.section-head p,.meta{color:#c3ccb8}
+.eyebrow{color:#8fd0a8}
+.tu-footer,.tu-footer p,.tu-footer a{color:#a7b7c2}
+h1{color:#edf4f7}
+}
+</style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>5 cú giao bóng đỉnh cao, 5 bí mật cơ sinh học — Nghiên cứu chuyên sâu | Hướng dẫn 02</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece3; --ink:#1c2420; --muted:#4c5a52;
+  --line:#d8d2c2; --accent:#1f6b4a; --accent-ink:#ffffff; --warn:#8a4b12; --warn-bg:#fbf0dd;
+  --bad:#93392e; --bad-bg:#f9e7e3; --good:#1f6b4a; --good-bg:#e3efe7; --mid:#6d5a12; --mid-bg:#f6efcd;
+  --hero-bg:#17352a; --hero-ink:#f4f1e6; --hero-muted:#c9d8cd; --chip:#e3efe7; --chip-ink:#17402c;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#121613; --surface:#1c221e; --surface2:#232a25; --ink:#ece9df; --muted:#b3beb2;
+    --line:#39423a; --accent:#5cb98a; --accent-ink:#0e2418; --warn:#e8b06a; --warn-bg:#3a2c17;
+    --bad:#f0958a; --bad-bg:#3d201c; --good:#7cc79c; --good-bg:#1d3327; --mid:#e3cd72; --mid-bg:#38330f;
+    --hero-bg:#0d2018; --hero-ink:#f4f1e6; --hero-muted:#b9cec0; --chip:#1d3327; --chip-ink:#a9dcc0;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Libre Franklin",system-ui,sans-serif;line-height:1.6;font-size:16.5px}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.15;margin:0 0 .5em}
+h2{font-size:clamp(1.55rem,4.5vw,2.1rem);margin-top:0}
+h3{font-size:1.2rem}
+p{margin:0 0 1em}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px}
+section{padding:44px 0 8px}
+.small{font-size:.88rem;color:var(--muted)}
+.tag{display:inline-block;background:var(--chip);color:var(--chip-ink);border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:700;letter-spacing:.02em}
+.tag.sec{background:var(--surface2);color:var(--muted)}
+.hero{background:var(--hero-bg);color:var(--hero-ink);padding:52px 0 40px}
+.hero h1{font-size:clamp(2rem,6.5vw,3.2rem);margin-bottom:.35em;color:var(--hero-ink)}
+.hero .lede{font-size:clamp(1.02rem,2.6vw,1.2rem);color:var(--hero-muted);max-width:46em}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hero .meta span{border:1px solid var(--hero-muted);color:var(--hero-ink);border-radius:999px;padding:4px 12px;font-size:.82rem}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;padding:18px 0 0}
+nav.toc a{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:.88rem;font-weight:600;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.videos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:720px){.videos{grid-template-columns:1fr}}
+figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+figure video,figure img{width:100%;display:block;background:#000}
+figcaption{padding:12px 16px;font-size:.9rem;color:var(--muted)}
+figcaption strong{color:var(--ink)}
+.limits{background:var(--warn-bg);color:var(--ink);border:1px solid var(--warn);border-radius:10px;padding:16px 18px;margin-top:18px}
+.limits strong{color:var(--warn)}
+.takeaways{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px 24px}
+.takeaways ol{margin:0;padding-left:1.3em}
+.takeaways li{margin-bottom:.7em}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin-bottom:16px}
+.verdict{font-weight:800;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;padding:3px 10px;border-radius:6px;display:inline-block}
+.v-bad{background:var(--bad-bg);color:var(--bad)} .v-mid{background:var(--mid-bg);color:var(--mid)} .v-good{background:var(--good-bg);color:var(--good)}
+blockquote{margin:0 0 10px;padding:10px 14px;background:var(--surface2);border-radius:8px;font-style:italic;color:var(--ink)}
+.filterbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.filterbar button{font:inherit;font-weight:700;font-size:.88rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer;min-height:40px}
+.filterbar button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:.93rem}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--surface2);color:var(--ink);font-size:.82rem;letter-spacing:.03em;text-transform:uppercase}
+tr:last-child td{border-bottom:none}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:760px){
+  table,thead,tbody,tr,td{display:block} thead{display:none}
+  tr{border-bottom:2px solid var(--line);padding:8px 0}
+  td{border-bottom:none;padding:5px 12px}
+  td::before{content:attr(data-label);display:block;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  td.num{white-space:normal}
+}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.stat{font-family:"Source Serif 4",Georgia,serif;font-size:1.9rem;font-weight:700;color:var(--accent);display:block;line-height:1.1}
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 22px}
+.calc label{font-weight:700;display:block;margin-bottom:6px}
+.calc input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:160px;min-height:44px}
+.calc button{font:inherit;font-weight:700;background:var(--accent);color:var(--accent-ink);border:none;border-radius:8px;padding:10px 18px;cursor:pointer;min-height:44px;margin-left:8px}
+.calc .out{margin-top:14px}
+ul.tight li{margin-bottom:.45em}
+.donot{border-color:var(--bad)} .donot h3{color:var(--bad)}
+.sources{font-size:.9rem;word-break:break-word}
+.sources li{margin-bottom:.5em}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:26px 0 40px;color:var(--muted);font-size:.9rem}
+.xlinks{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.xlinks a{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-weight:600;text-decoration:none;color:var(--ink);min-height:40px;display:inline-flex;align-items:center}
+</style>
+</head>
+<body>
+<header class="site-top">
+<a class="site-brand" href="https://tenniskb.github.io/"><img src="../assets/tfl_logo.png" alt="logo Tennis Unified Library"><span>Tennis Unified</span></a>
+<nav class="site-nav" aria-label="Chính">
+<a href="../index-vi.html">Nghiên cứu quần vợt</a>
+<a href="../research/index-vi.html">Mục lục nghiên cứu</a>
+<a href="../index-vi.html#stroke-guides" class="active">Hướng dẫn cú đánh</a>
+<a href="../research/taichi-volley-vi.html">Volley Thái Cực</a>
+<span class="lang-toggle"><a href="02_serve_top5.html">EN</a> | <a href="02_serve_top5-vi.html" aria-current="page">VI</a></span>
+</nav>
+<div class="site-right">Tennis Unified Library</div>
+</header>
+<nav class="breadcrumb"><a href="../index-vi.html">Nghiên cứu quần vợt</a> / <a href="../index-vi.html#stroke-guides">Hướng dẫn cú đánh</a> / #02 5 cú giao bóng đỉnh cao. 5 bí mật cơ sinh học.</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="tag">Hướng dẫn 02 · Nghiên cứu chuyên sâu · Thay thế hướng dẫn gốc “5 cú giao bóng đỉnh cao”</p>
+    <h1>5 cú giao bóng đỉnh cao. 5 bí mật cơ sinh học — Đã kiểm chứng.</h1>
+    <p class="lede">Các cú giao bóng của Alexander Zverev, Novak Djokovic, Carlos Alcaraz, Daniil Medvedev và Iga Swiatek, được xây dựng lại dựa trên bằng chứng. Mọi nhận định trong hướng dẫn gốc đều được kiểm tra đối chiếu với cơ sinh học bình duyệt và dữ liệu theo dõi giải đấu. Hai nhãn tư thế đứng đã sai, một “bí mật” phần lớn bị bác bỏ, và “lỗi phong trào #1” nổi tiếng hóa ra không có bằng chứng nào đằng sau thứ hạng đó. Những gì còn lại hữu ích hơn những gì đã bị loại bỏ.</p>
+    <div class="meta">
+      <span>Nghiên cứu ngày 28 tháng Mười Một năm 2026</span><span>Đối tượng: tay vợt phong trào 3.0–5.0 NTRP, tay vợt trẻ, huấn luyện viên</span>
+      <span>Không tồn tại cơ sinh học bình duyệt cho bất kỳ ai trong năm người riêng lẻ — chỉ có dữ liệu giải đấu</span>
+    </div>
+    <nav class="toc" aria-label="Mục lục">
+      <a href="#videos">Xem trước</a><a href="#takeaways">Điểm chính yếu</a><a href="#audit">Kiểm chứng nhận định</a>
+      <a href="#players">Năm cú giao bóng</a><a href="#evidence">Bằng chứng</a><a href="#club">Áp dụng cho phong trào</a>
+      <a href="#limits">Giới hạn</a><a href="#unverified">Không thể xác minh</a><a href="#sources">Nguồn</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="videos">
+  <h2>Xem trước: đoạn video của Zverev</h2>
+  <p>Nguồn: <a href="https://www.facebook.com/reel/1147591504588274">Đoạn video của Tennis TV — Zverev giao bóng trước Shelton, Nitto ATP Finals</a>. Zverev là mẫu #1 trong hướng dẫn này, và chính đoạn video này là nền cho các nghiên cứu đi kèm về <a href="../research/elite-serve-biomechanics-vi.html">cú giao bóng đỉnh cao</a>, <a href="../research/serve-pressure-biomechanics-vi.html">giao bóng dưới áp lực</a>, và <a href="01_serve_chain-vi.html">Hướng dẫn #01: Đừng dùng sức tay để giao bóng</a>.</p>
+  <div class="videos">
+    <figure>
+      <video controls preload="metadata" playsinline src="../media/guide-02-five-elite-serves-research/serve_crop.mp4"></video>
+      <figcaption><strong>Tốc độ thực.</strong> 32 giây đầu của đoạn video, cắt gọn quanh động tác giao bóng.</figcaption>
+    </figure>
+    <figure>
+      <video controls preload="metadata" playsinline src="../media/guide-02-five-elite-serves-research/serve_crop_slowmotion_0.5x.mp4"></video>
+      <figcaption><strong>Chuyển động chậm 0.5×.</strong> Dùng để theo dõi nhịp điệu — nạp lực, cuộn người, vươn lên — chứ không phải để đo góc độ.</figcaption>
+    </figure>
+  </div>
+  <figure style="margin-top:18px">
+    <img src="../media/guide-02-five-elite-serves-research/contact_sheet_crop.jpg" alt="Bảng tổng hợp các khung hình từ đoạn video giao bóng của Zverev trước Shelton tại ATP Finals" loading="lazy" />
+    <figcaption><strong>Bảng tổng hợp khung hình.</strong> Một điểm tựa trực quan cho các giai đoạn được bàn dưới đây — không hơn (xem phần giới hạn).</figcaption>
+  </figure>
+  <div class="limits">
+    <strong>Hãy đọc các khung hình một cách trung thực:</strong> đây là một đoạn tổng hợp đã biên tập, quay ở góc rộng. Độ rộng tư thế đứng, chiều cao tung bóng, chiều cao tiếp xúc và thời điểm của từng phân đoạn <em>không thể</em> đo được từ các khung hình này. Đoạn video cho bạn thấy động tác trông như thế nào; mọi con số trên trang này đều đến từ các nghiên cứu đã công bố và dữ liệu theo dõi giải đấu được trích dẫn bên dưới — không bao giờ từ video.
+  </div>
+</section>
+
+<section id="takeaways">
+  <h2>Điểm chính yếu</h2>
+  <div class="takeaways">
+    <ol>
+      <li><strong>Chiều cao là hình học, không phải phép màu.</strong> Chiều cao tiếp xúc ở cấp độ đỉnh cao trung bình đạt 149.2% chiều cao đứng, so với 142.6% ở người mới bắt đầu (Girard 2005, n=32). Áp dụng như một chuẩn tham chiếu: các tay vợt giao bóng cao 198&nbsp;cm (Zverev, Medvedev) tiếp xúc ở ≈2.95&nbsp;m; một tay vợt phong trào cao 170&nbsp;cm với hiệu suất đỉnh cao đạt ≈2.54&nbsp;m. Bạn không thể sao chép góc độ của một tay vợt cao 198&nbsp;cm — ở tốc độ phong trào, độ xoáy tạo ra biên an toàn mà chiều cao tạo ra cho họ.</li>
+      <li><strong>Tay là nơi tốc độ xuất hiện; chân và thân người là nơi nó bắt đầu.</strong> Xoay trong của vai đóng góp 41.1–54.2% tốc độ vợt lúc tiếp xúc; pronation cẳng tay chỉ 3.6–5.2%. Chân + thân người cung cấp ~51–55% động năng truyền tới bàn tay (ước tính theo mô hình của Kibler). Loại bỏ lực đẩy từ chân làm mất ~10% tốc độ vợt (Reid 2008: 39.4 so với 43.6&nbsp;m/s).</li>
+      <li><strong>Tư thế đứng hầu như không quan trọng đối với tốc độ; lực đẩy từ chân mới quan trọng.</strong> Foot-up (pinpoint) tạo ra lực dọc lớn hơn — 2.1 so với 1.5 lần trọng lượng cơ thể — nhưng lợi thế về tốc độ bóng là nhỏ và còn gây tranh cãi: ~0–1&nbsp;m/s tốc độ vợt (Reid 2008) so với ~7&nbsp;km/h tốc độ bóng (Martin 2012). Hãy chọn tư thế đứng vì sự thăng bằng và nhịp điệu, không phải vì sức mạnh.</li>
+      <li><strong>Tung bóng cao không tạo ra góc — chiều cao tiếp xúc mới tạo ra.</strong> Vị trí tung bóng ở đỉnh của các tay vợt đỉnh cao dao động với độ lệch chuẩn ~6–7&nbsp;cm theo mọi hướng; <em>chiều cao</em> lúc tiếp xúc là yếu tố nhất quán nhất của toàn bộ cú giao bóng (SD 3.5&nbsp;cm). Tung bóng cao hơn khuếch đại sai số và độ trôi do gió, đồng thời buộc phải dừng lại khiến năng lượng đàn hồi bị thất thoát. Alcaraz (2025) và Swiatek/Gauff (2024) đều <em>hạ thấp hoặc rút ngắn</em> động tác của mình để tăng tính nhất quán.</li>
+      <li><strong>Hai nhãn tư thế đứng trong hướng dẫn đã sai.</strong> Zverev và Medvedev dùng pinpoint lai / foot-up, không phải platform. Djokovic là mẫu platform; Alcaraz và Swiatek là pinpoint.</li>
+      <li><strong>“Thân người thẳng đứng lúc tiếp xúc” là sai đối với mọi người.</strong> Lúc tiếp xúc, thân người nghiêng ~48° so với mặt ngang, xoay kiểu vai qua vai (Fleisig 2003, 20 vận động viên Olympic).</li>
+      <li><strong>Không có “lỗi phong trào #1” nào được chứng minh bằng bằng chứng.</strong> Cú vung do tay dẫn dắt là một lỗi hợp lý, có thể sửa được, với một cơ chế hợp lý — nhưng không có nghiên cứu nào xếp hạng các lỗi phong trào, và phân tích lỗi ở cấp độ đỉnh cao không tìm thấy một nguồn lỗi cơ sinh học duy nhất nào (Whiteside 2013).</li>
+    </ol>
+  </div>
+</section>
+
+<section id="audit">
+  <h2>Kiểm chứng nhận định: những gì hướng dẫn gốc đã nói, được kiểm tra lại</h2>
+  <p>Bảy nhận định từ hướng dẫn mà trang này thay thế, mỗi nhận định kèm kết luận của nó. Lọc theo kết luận nếu bạn muốn bản ngắn — nhưng chính các phần sửa chữa mới là nơi giá trị huấn luyện nằm.</p>
+  <div class="filterbar" role="group" aria-label="Lọc nhận định theo kết luận">
+    <button type="button" data-filter="all" aria-pressed="true">Tất cả 7 nhận định</button>
+    <button type="button" data-filter="bad" aria-pressed="false">Bác bỏ / sai</button>
+    <button type="button" data-filter="mid" aria-pressed="false">Được ủng hộ một phần</button>
+    <button type="button" data-filter="good" aria-pressed="false">Được ủng hộ</button>
+  </div>
+
+  <article class="card claim" data-verdict="bad">
+    <p><span class="verdict v-bad">Phần lớn bị bác bỏ — viết lại</span></p>
+    <h3>(a) Zverev — “tư thế platform, tung bóng cao, thân người thẳng đứng”</h3>
+    <blockquote>“Tư thế platform rộng, ổn định và tung bóng cao để tối đa hóa góc hướng xuống… duy trì thân người thẳng đứng lúc tiếp xúc… biến chiều cao thành một quỹ đạo dốc, nặng.”</blockquote>
+    <ul class="tight">
+      <li><strong>Tư thế platform: sai.</strong> Các nguồn huấn luyện/video nhất quán xếp Zverev vào loại <em>pinpoint lai</em> — anh bắt đầu với thế đứng rộng, rồi bàn chân sau bước lên cạnh bàn chân trước trước khi bật lên.</li>
+      <li><strong>Tung bóng cao → góc hướng xuống: gây hiểu lầm.</strong> Chiều cao tung bóng không quyết định góc quỹ đạo; chiều cao tiếp xúc, góc mặt vợt, tốc độ và độ xoáy mới quyết định. Zverev trước đây dùng cú tung bóng cao, biến thiên, gắn liền với sự thiếu nhất quán gây lỗi kép, và đã nỗ lực ổn định nó. Tung bóng cao hơn làm tăng tốc độ rơi của bóng lúc tiếp xúc, mức độ chịu gió và áp lực về căn thời điểm.</li>
+      <li><strong>Thân người thẳng đứng lúc tiếp xúc: sai.</strong> Fleisig và cộng sự (2003) đo được thân người nghiêng 48° so với mặt ngang lúc tiếp xúc ở 20 vận động viên Olympic tại Sydney. Cú giao bóng xoay kiểu vai qua vai quanh một trục nghiêng — đối với mọi tay vợt giao bóng đỉnh cao, không chỉ Zverev.</li>
+      <li><strong>Điều đúng là:</strong> chiều cao chuyển thành biên góc và tốc độ. Cú giao bóng một của anh năm 2024 trung bình đạt 129&nbsp;mph so với mức trung bình của giải là 116&nbsp;mph (ATP/TennisViz), với độ chính xác về vị trí ở mức trung bình của giải (59&nbsp;cm tính từ đường biên dọc). Lợi thế của anh là tốc độ — bao gồm một cú giao bóng hai nhanh độc nhất — chứ không phải độ dốc.</li>
+    </ul>
+  </article>
+
+  <article class="card claim" data-verdict="good">
+    <p><span class="verdict v-good">Được ủng hộ rộng rãi</span></p>
+    <h3>(b) Djokovic — “gọn gàng, có nhịp điệu; vợt thả xuống như một hệ quả”</h3>
+    <blockquote>“Động tác gọn gàng và có nhịp điệu, nạp lực qua chân trong khi vai vẫn cuộn. Vợt thả xuống như một hệ quả của lực đẩy hướng lên từ chân và thân người.”</blockquote>
+    <ul class="tight">
+      <li><strong>Thả vợt như một hệ quả: được ủng hộ, và chiều nhân quả là đúng.</strong> Elliott và cộng sự (1986, 8 tay vợt đỉnh cao): lực đẩy từ chân tạo ra vận tốc vai hướng lên (~1.7&nbsp;m/s) mà lực lệch tâm của nó đẩy vợt xuống phía sau lưng (−5.8&nbsp;m/s), kéo dài đường tăng tốc. Đừng dạy cách chủ động kéo xuống kiểu “gãi lưng”.</li>
+      <li><strong>Chân nạp lực, vai cuộn: nhất quán</strong> với trình tự chung ở cấp độ đỉnh cao — độ gập gối tối đa xảy ra quanh tư thế trophy trong khi vai vẫn xoay, và hoạt động cơ chân ở cấp độ đỉnh cao đạt đỉnh sớm hơn trong pha đẩy so với người mới bắt đầu (79% so với 94% của pha co đồng tâm, Girard 2005).</li>
+      <li><strong>“Gọn gàng” cần một định nghĩa:</strong> nó nghĩa là đường đi của vợt ngắn hơn, không phải đồng hồ nhanh hơn. Djokovic rõ ràng đã thu gọn một động tác trước đây lớn hơn dưới thời Ivanisevic, nhưng chưa từng có số liệu thời gian từ lúc tung bóng đến lúc tiếp xúc của anh được công bố. Thời gian chung từ lúc thả bóng đến lúc tiếp xúc ở cấp độ đỉnh cao là ~0.95&nbsp;s (nam, mẫu top-50, Mavvidis).</li>
+      <li><strong>Tư thế đứng: platform / foot-back</strong> (các nguồn huấn luyện đồng thuận). Lợi thế đo được của anh là vị trí bóng, không phải tốc độ — xem thẻ tay vợt của anh bên dưới.</li>
+    </ul>
+  </article>
+
+  <article class="card claim" data-verdict="mid">
+    <p><span class="verdict v-mid">Được ủng hộ một phần</span></p>
+    <h3>(c) Alcaraz — “chuẩn bị ngắn, gập gối sâu, pronation tăng tốc vợt”</h3>
+    <blockquote>“Chuẩn bị ngắn và gập gối sâu. Phản lực từ mặt đất phóng thân người lên, rồi xoay trong của vai và pronation cẳng tay tăng tốc vợt qua một điểm tiếp xúc cao.”</blockquote>
+    <ul class="tight">
+      <li><strong>Chuẩn bị ngắn: được ủng hộ, gần đây.</strong> Alcaraz dùng động tác đưa vợt ra sau rút gọn; vào tháng Chín năm 2025 anh hạ thấp cú tung bóng, thêm động tác nhấc bàn chân trước (dồn trọng lượng ra sau nhiều hơn) và tăng tốc động tác để thăng bằng và mượt mà hơn (theo báo cáo của tay vợt/huấn luyện viên).</li>
+      <li><strong>Gập gối sâu: hợp lý, chưa được đo.</strong> Không tồn tại dữ liệu góc gối của Alcaraz. Độ gập gối trước chung ở cấp độ đỉnh cao tại tư thế trophy là ≈64.5° ± 9.7° (phân tích tổng hợp) — và sâu hơn không tự động tốt hơn: gập quá ít (55.6° so với 74.7°) chỉ làm mất 3.3&nbsp;km/h vận tốc vợt trong một nghiên cứu.</li>
+      <li><strong>Pronation: bị thổi phồng.</strong> Pronation cẳng tay đóng góp ~3.6% (Tanabe, n=66) đến 5.2% (Elliott, n=11) vận tốc vợt, so với 41.1–54.2% của xoay trong vai. Hãy dạy cú quất do xoay trong vai dẫn dắt; gợi ý pronation chủ động có thể làm cứng tay. Pronation là hướng kết thúc, không phải động cơ.</li>
+      <li><strong>“Điểm tiếp xúc cao” là tương đối:</strong> ở hiệu suất đỉnh cao, điểm tiếp xúc của anh là ≈2.73&nbsp;m — cao đối với 183&nbsp;cm, vẫn thấp hơn ~22&nbsp;cm so với hình học của các tay vợt giao bóng cao 198&nbsp;cm.</li>
+    </ul>
+  </article>
+
+  <article class="card claim" data-verdict="bad">
+    <p><span class="verdict v-bad">Tư thế đứng sai — nhận định về kiểm soát được ủng hộ</span></p>
+    <h3>(d) Medvedev — “platform ổn định và căn chỉnh thân người kỷ luật”</h3>
+    <blockquote>“Platform ổn định và duỗi dài phía đánh bóng. Đòn bẩy dài và căn chỉnh thân người kỷ luật giúp anh tạo tốc độ đồng thời giữ kiểm soát hướng qua các cú giao bóng phẳng và cắt.”</blockquote>
+    <ul class="tight">
+      <li><strong>Platform: sai.</strong> Medvedev là pinpoint / foot-up trong cùng các nguồn huấn luyện đồng thuận như Zverev — bàn chân sau bước về phía trước. “Ổn định” là một nhận định huấn luyện, không phải sự thật về tư thế đứng.</li>
+      <li><strong>Đòn bẩy dài: đúng theo nhân trắc học</strong> (198&nbsp;cm; điểm tiếp xúc chuẩn ≈2.95&nbsp;m). Không tồn tại phép đo duỗi riêng cho Medvedev.</li>
+      <li><strong>“Căn chỉnh thân người kỷ luật”: không thể bác bỏ như cách viết.</strong> Thân người chung ở cấp độ đỉnh cao lúc tiếp xúc thì nghiêng, không căn thẳng đứng. Sự thật quan sát được bên dưới nó: cú tung bóng và điểm tiếp xúc lặp lại được, và thay đổi hướng theo tỉ số.</li>
+      <li><strong>Kiểm soát hướng: được ủng hộ bởi dữ liệu theo dõi.</strong> Phân tích Top-10 năm 2022 của Infosys: Medvedev dẫn đầu nhóm về giao bóng vào chữ T ở tỉ số 15/0 (56% vào T) nhưng chuyển sang 64% ra biên rộng ở tỉ số 0/15 — sự pha trộn có chủ đích, dựa trên tỉ số. Cảnh báo cho phong trào: đừng sao chép hồ sơ rủi ro giao bóng hai của anh (xem bên dưới).</li>
+    </ul>
+  </article>
+
+  <article class="card claim" data-verdict="mid">
+    <p><span class="verdict v-mid">Sự thật chung, ví dụ kém — cần định khung lại</span></p>
+    <h3>(e) Swiatek — “đồng bộ lực đẩy gối, xoay thân người và dẫn vợt bằng cạnh”</h3>
+    <blockquote>“Đồng bộ lực đẩy gối, xoay thân người và dẫn vợt bằng cạnh thay vì bắt đầu bằng tay. Tay tung bóng vẫn hoạt động đủ lâu để tổ chức vai trước.”</blockquote>
+    <ul class="tight">
+      <li>Trình tự được mô tả — chân và thân người trước tay, tay tung bóng giữ ở trên — là cơ học chung đúng ở cấp độ đỉnh cao và là huấn luyện tốt. Vấn đề nằm ở ví dụ: <strong>“đồng bộ” ngụ ý một sự phối hợp đã được đo mà không tồn tại đối với cô.</strong></li>
+      <li>Từ năm 2024 Swiatek đã chủ đích <em>rút ngắn</em> động tác của mình — “mượt mà hơn và ngắn hơn, để tôi không có thời gian khựng lại dưới áp lực” (WTA) — với một động tác kéo vợt ngang không chính thống. Các nhà phê bình chuyên môn (Stubbs, 2025) gọi động tác này là rối loạn và hướng thẳng về trước, với cú giao bóng hai dễ đoán; những người bảo vệ (Petkovic) ghi nhận cô đã thêm cú giao bóng vào người vào cú giao bóng hai trước đây chỉ có kick.</li>
+      <li><strong>Định khung tốt hơn:</strong> Swiatek là mẫu “rút ngắn để lặp lại dưới áp lực” — không phải mẫu “đồng bộ hoàn hảo”. Có thể nói đó mới là bài học hữu ích hơn cho tay vợt phong trào.</li>
+    </ul>
+  </article>
+
+  <article class="card claim" data-verdict="mid">
+    <p><span class="verdict v-mid">Cơ chế được ủng hộ một phần — bỏ từ tuyệt đối</span></p>
+    <h3>(f) “Lỗi #1 của tay vợt phong trào”</h3>
+    <blockquote>“Lỗi #1 của tay vợt phong trào: bắt đầu cú vung hướng lên bằng tay đánh bóng trước khi chân nạp lực xong. Khi tay kích hoạt sớm, vợt không bao giờ thả sâu và chiều cao tiếp xúc giảm.”</blockquote>
+    <ul class="tight">
+      <li><strong>Không có nghiên cứu nào xếp hạng lỗi của tay vợt phong trào.</strong> Không tồn tại dữ liệu về mức độ phổ biến của “tay kích hoạt sớm” ở cấp độ 3.0–5.0. Cụm “#1” bị loại bỏ.</li>
+      <li><strong>Phần được ủng hộ:</strong> lực đẩy từ chân làm sâu thêm độ thả vợt (cơ chế của Elliott 1986, nhận định b); loại bỏ lực đẩy từ chân cắt giảm tốc độ vợt đỉnh ~10% (Reid 2008: lực đẩy chân tối thiểu 39.4 so với foot-up 43.6&nbsp;m/s); gối bị hạn chế làm giảm tốc độ bóng và chiều cao tiếp xúc ở mọi cấp độ (Girard 2007).</li>
+      <li><strong>Phần bị thổi phồng:</strong> “trước khi chân <em>nạp lực xong</em>” ngụ ý một chuỗi tiếp sức của các giai đoạn đã hoàn tất — trong thực tế duỗi gối, xoay thân người và thả vợt chồng lấp lên nhau. Và Whiteside và cộng sự (2013) thấy <em>không có</em> khác biệt động học cơ thể nào giữa các cú giao bóng thành công và lỗi vào lưới ở các tay vợt nữ trên lộ trình đỉnh cao: lỗi phản ánh góc phóng của bóng, không phải một lỗi phân đoạn duy nhất.</li>
+      <li><strong>Hãy dạy nó như:</strong> một mẫu phổ biến, có thể sửa được — cú vung do tay dẫn dắt với độ thả nông — được chẩn đoán riêng cho từng người, không phải một lỗi #1 đã xếp hạng.</li>
+    </ul>
+  </article>
+
+  <article class="card claim" data-verdict="mid">
+    <p><span class="verdict v-mid">Gợi ý hữu ích — hình thức luyện tập bị phản bác</span></p>
+    <h3>(g) Trình tự mô phỏng ba phần</h3>
+    <blockquote>Gợi ý cảm nhận: nạp lực vào chân → giữ tay tung bóng ở trên khi vai cuộn → để vợt vươn lên tới điểm tiếp xúc.</blockquote>
+    <ul class="tight">
+      <li><strong>Giữ tay tung bóng ở trên: huấn luyện được ủng hộ</strong> — nó ngăn vai trước sụp xuống sớm và giữ độ nghiêng vai qua vai.</li>
+      <li><strong>Trình tự cứng nhắc đơn giản hóa quá mức:</strong> các phân đoạn chồng lấp lên nhau, và vận tốc góc đỉnh của khung chậu xảy ra <em>sau</em> vận tốc của thân trên ở các vận động viên Olympic của Fleisig — một chuỗi tiếp sức chân→vai→tay mô tả sai thời điểm.</li>
+      <li><strong>Luyện tập mô phỏng không bóng bị cảnh báo trực tiếp.</strong> Reid và cộng sự (2010): một cú tung bóng đơn lẻ bay cao hơn (đỉnh 311 so với 288&nbsp;cm) và phá vỡ sự ghép nối thời gian giữa tung bóng và vung vợt thấy trong các cú giao bóng đầy đủ. Whiteside và cộng sự (2014): các bài tập tung bóng nên giữ thành phần va chạm vợt–bóng.</li>
+      <li><strong>Cách sửa:</strong> dùng ba nhịp <em>bên trong các cú giao bóng đầy đủ</em> — một nhịp điệu bằng lời “xuống–lên–đánh” với các cú tung bóng thật — thay vì các cú vung mô phỏng đã phân rã. Nếu bạn tập mô phỏng, hãy giữ nó ngắn gọn và tích hợp lại ngay.</li>
+    </ul>
+  </article>
+</section>
+
+<section id="players">
+  <h2>Năm cú giao bóng, được đo lường</h2>
+  <p>Chiều cao là giá trị chính thức trong hồ sơ ATP/WTA. Tốc độ được gắn nhãn <span class="tag">● Sơ cấp</span> (ATP/WTA/TennisViz/Infosys) hoặc <span class="tag sec">○ Thứ cấp</span> (các bản tổng hợp như Tennis Abstract / bảng số liệu giải đấu). Tư thế đứng là phân loại huấn luyện/video — đồng thuận giữa các nguồn, nhưng là quan sát, không phải phép đo. Chiều cao tiếp xúc là <strong>ước tính theo chuẩn đỉnh cao</strong> (chiều cao đứng × 149.2%, Girard 2005), <strong>không được đo cho các tay vợt này</strong> — chưa có cơ sinh học cá nhân nào được công bố cho bất kỳ ai trong số họ.</p>
+  <table>
+    <thead><tr><th>Tay vợt</th><th>Chiều cao</th><th>Tư thế đứng (quan sát)</th><th>Giao bóng 1 / 2 trung bình</th><th>% giao bóng 1</th><th>Tiếp xúc chuẩn*</th><th>Điều thực sự thắng điểm</th></tr></thead>
+    <tbody>
+      <tr>
+        <td data-label="Tay vợt"><strong>Alexander Zverev</strong></td>
+        <td data-label="Chiều cao" class="num">198 cm</td>
+        <td data-label="Tư thế đứng">Pinpoint lai (không phải platform)</td>
+        <td data-label="Giao 1 / 2 trung bình"><span class="tag">● Sơ cấp</span> 129 / 105 mph (208 / 169 km/h), TennisViz 2024 — giải: 116 / 94 mph</td>
+        <td data-label="% giao bóng 1" class="num">~67% sự nghiệp ○</td>
+        <td data-label="Tiếp xúc chuẩn" class="num">≈2.95 m</td>
+        <td data-label="Lợi thế">Tốc độ với vị trí bóng ở mức trung bình của giải (59 cm tính từ đường biên dọc ●). Nhanh nhất ghi nhận ~231 km/h ○ (ATP Finals 2020, tổng hợp radar — gần đúng).</td>
+      </tr>
+      <tr>
+        <td data-label="Tay vợt"><strong>Novak Djokovic</strong></td>
+        <td data-label="Chiều cao" class="num">188 cm</td>
+        <td data-label="Tư thế đứng">Platform / foot-back</td>
+        <td data-label="Giao 1 / 2 trung bình"><span class="tag sec">○ Thứ cấp</span> ~115 / 94 mph (185 / 151 km/h)</td>
+        <td data-label="% giao bóng 1" class="num">~65–68% các mùa gần đây ○</td>
+        <td data-label="Tiếp xúc chuẩn" class="num">≈2.81 m</td>
+        <td data-label="Lợi thế"><span class="tag">● Sơ cấp</span> Vị trí bóng: 57.91% điểm giao bóng hai thắng trong năm 2023 (dẫn đầu giải, ATP/Infosys), đánh 55% giao bóng hai vào các góc thuận tay — ô phải ra biên rộng thắng 75%, ô trái vào chữ T thắng 70%.</td>
+      </tr>
+      <tr>
+        <td data-label="Tay vợt"><strong>Carlos Alcaraz</strong></td>
+        <td data-label="Chiều cao" class="num">183 cm</td>
+        <td data-label="Tư thế đứng">Pinpoint / foot-up</td>
+        <td data-label="Giao 1 / 2 trung bình"><span class="tag sec">○ Thứ cấp</span> ~115 / 97 mph (185 / 156 km/h)</td>
+        <td data-label="% giao bóng 1" class="num">~64–69% ○</td>
+        <td data-label="Tiếp xúc chuẩn" class="num">≈2.73 m</td>
+        <td data-label="Lợi thế">Độ xoáy và vị trí bóng như một cú mở đầu cho thuận tay +1; giao bóng hai kick nặng (khoảng báo cáo ~93–106 mph ○). Đồng thấp nhất trong top 10 ATP — cú giao bóng là cú mở đầu đường bóng, không phải cỗ máy điểm miễn phí.</td>
+      </tr>
+      <tr>
+        <td data-label="Tay vợt"><strong>Daniil Medvedev</strong></td>
+        <td data-label="Chiều cao" class="num">198 cm</td>
+        <td data-label="Tư thế đứng">Pinpoint / foot-up (không phải platform)</td>
+        <td data-label="Giao 1 / 2 trung bình"><span class="tag sec">○ Thứ cấp</span> ~120–122 / 99–111 mph trong các trận lớn được ghi chép</td>
+        <td data-label="% giao bóng 1" class="num">~62% sự nghiệp ○</td>
+        <td data-label="Tiếp xúc chuẩn" class="num">≈2.95 m</td>
+        <td data-label="Lợi thế"><span class="tag">● Sơ cấp</span> Hướng theo tỉ số: 56% vào chữ T ở tỉ số 15/0 → 64% ra biên rộng ở tỉ số 0/15 (Infosys Top-10 2022). Các cú giao bóng hai phẳng tấn công bất thường (ghi nhận lên tới 126 mph trong trận chung kết US Open 2021 ○).</td>
+      </tr>
+      <tr>
+        <td data-label="Tay vợt"><strong>Iga Swiatek</strong></td>
+        <td data-label="Chiều cao" class="num">176 cm</td>
+        <td data-label="Tư thế đứng">Pinpoint / foot-up (suy ra từ video/huấn luyện)</td>
+        <td data-label="Giao 1 / 2 trung bình"><span class="tag sec">○ Thứ cấp</span> 162 / 129 km/h (AO 2022); đỉnh năm 2025 đạt 177–185 km/h dưới thời huấn luyện viên Fissette</td>
+        <td data-label="% giao bóng 1" class="num">62.6% (2025, ghi chú WTA ●)</td>
+        <td data-label="Tiếp xúc chuẩn" class="num">≈2.63 m</td>
+        <td data-label="Lợi thế">Một động tác rút gọn, lặp lại được (xây dựng lại năm 2024) và một cú giao bóng vào người được thêm vào bên cạnh cú giao bóng hai trước đây chủ yếu là kick. Cú mở đầu hiệu quả; một mẫu gây tranh cãi — xem nhận định (e).</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="small">*Tiếp xúc chuẩn = chiều cao đứng × 149.2% (trung bình đỉnh cao, Girard 2005). Chỉ là ước tính để so sánh. Bối cảnh giải đấu ○: giao bóng một trung bình ATP ~116 mph, giao bóng hai ~95 mph (2024). Bối cảnh phong trào (dữ liệu nhà cung cấp SwingVision, hơn 250k buổi; số đo trung bình đường bay thấp hơn radar ~10%): giao bóng một NTRP 3.0 đạt 59.5 mph, 4.0 đạt 66.2 mph, 5.0 đạt 74.8 mph, % giao bóng một ~53–56% ở mọi cấp độ — tay vợt phong trào giao bóng với tốc độ khoảng một nửa tốc độ chuyên nghiệp, điều này thay đổi mọi kết luận hình học bên dưới.</p>
+
+  <div class="calc" id="calc">
+    <h3>Chiều cao tiếp xúc chuẩn của bạn</h3>
+    <p>Nhập chiều cao đứng của bạn để xem các chuẩn Girard áp dụng cho bạn — hiệu suất đỉnh cao (×149.2%) so với hiệu suất người mới bắt đầu (×142.6%). Khoảng cách ~11 cm ở chiều cao 175 cm là giá trị của kỹ thuật; phần còn lại là nhân trắc học mà bạn không thể luyện tập.</p>
+    <label for="heightInput">Chiều cao đứng (cm)</label>
+    <input id="heightInput" type="number" min="120" max="220" value="175" inputmode="numeric" />
+    <button type="button" id="calcBtn">Tính toán</button>
+    <p class="out" id="calcOut" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="evidence">
+  <h2>Bằng chứng thực sự nói gì</h2>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Tư thế đứng: lực đã rõ, tốc độ thì chưa</h3>
+      <p><span class="stat">2.1 so với 1.5 BW</span>Phản lực dọc từ mặt đất, foot-up so với foot-back (Bahamonde &amp; Knudson, qua bài tổng quan Frontiers 2024). Vận tốc duỗi gối cũng cao hơn ở foot-up (9.3 so với 7.2 rad/s, Reid).</p>
+      <p><strong>Nhưng các nghiên cứu về tốc độ không đồng nhất — cả hai đều được báo cáo ở đây:</strong> Reid và cộng sự 2008 (12 tay vợt nam hiệu suất cao) thấy tốc độ vợt đỉnh gần như giống hệt — foot-up 43.6 ± 3.0 so với foot-back 42.6 ± 3.1 m/s — cả hai đều cao hơn hẳn lực đẩy chân tối thiểu (39.4 ± 3.4 m/s). Martin và cộng sự 2012 (15 chuyên gia, giao bóng lên lưới) thấy vận tốc bóng cao hơn đáng kể ở foot-up (≈173.2 so với 166.3 km/h, ~7 km/h), với foot-back lên lưới nhanh hơn. Một nghiên cứu nhỏ (n=8) thấy &lt;5 km/h, không có ý nghĩa thống kê. <strong>Tóm tắt trung thực: lợi thế foot-up là 0–7 km/h tùy thuộc vào quy trình; chính lực đẩy từ chân đáng giá ~10%.</strong> Không có nghiên cứu bình duyệt nào đo trực tiếp tỉ lệ giao bóng hoặc thăng bằng theo tư thế đứng — “platform vững hơn” là đồng thuận huấn luyện, được gắn nhãn như vậy. Động lực học vai tương tự giữa các tư thế đứng (Reid 2008), nên tư thế đứng tự nó không phải là đòn bẩy bảo vệ vai.</p>
+    </div>
+    <div class="card">
+      <h3>Tung bóng: theo đuổi chiều cao tiếp xúc, không phải sự hoàn hảo của cú tung</h3>
+      <p><span class="stat">SD 3.5 cm</span>Độ biến thiên chiều cao tiếp xúc — con số nhất quán nhất trong cú giao bóng đỉnh cao (Whiteside và cộng sự 2014; 8 tay vợt nữ chuyên nghiệp, hạng WTA ~159, ghi hình chuyển động 500 Hz, giao bóng một phẳng).</p>
+      <p>Tại đỉnh tung bóng, cùng các tay vợt đó dao động với SD 6.6 cm (trước–sau), 7.2 cm (bên–bên) và 6.0 cm (dọc). Lúc tiếp xúc, vị trí ngang biến thiên <em>nhiều hơn</em> (10.3 / 11.7 cm) — tay vợt điều chỉnh — trong khi chiều cao hầu như không đổi. Hàm ý huấn luyện của các tác giả: các bài tập tung bóng cầu toàn (tung vào một chiếc nón) là quá khắt khe; hãy luyện <em>chiều cao tiếp xúc</em> nhất quán bằng cách đánh thật. Đỉnh tung bóng trong cú giao bóng đầy đủ của tay vợt trẻ đỉnh cao trung bình là 288 ± 19 cm (Reid 2010), và hướng dẫn huấn luyện hội tụ vào việc bóng đạt đỉnh ~30–60 cm trên điểm tiếp xúc. Một khoảng 61 cm chiều cao tung bóng tồn tại trong top 100 chuyên nghiệp (phân tích dữ liệu khung xương thứ cấp) — không có một mức tối ưu duy nhất; cú tung bóng phải khớp với nhịp điệu của bạn.</p>
+      <p><strong>Tại sao cao hơn lại hại:</strong> cùng một sai số thả bóng sẽ lớn lên qua một đường bay dài hơn; bóng rơi nhanh hơn lúc tiếp xúc, thu hẹp cửa sổ căn thời điểm; gió có thêm thời gian để di chuyển nó; và một cú tung bóng cao buộc phải dừng ở tư thế trophy khiến năng lượng co giãn rút ngắn bị tiêu tán. Hành vi ở cấp độ đỉnh cao đồng tình — Alcaraz hạ thấp cú tung bóng của mình (2025); Gauff hạ thấp của cô; Swiatek rút ngắn toàn bộ động tác.</p>
+    </div>
+    <div class="card">
+      <h3>Chiều cao tiếp xúc: nó thực sự mua được gì</h3>
+      <p><span class="stat">149.2% so với 142.6%</span>Chiều cao tiếp xúc tính theo tỉ lệ chiều cao đứng, đỉnh cao so với người mới bắt đầu (Girard 2005, n=32). Các nghiên cứu sau hội tụ (~149% và 147.6%). Cú nhảy do lực đẩy từ chân cộng thêm ~20–40 cm độ nâng.</p>
+      <p>Hình học (đường thẳng, trước khi trọng lực và độ xoáy hỗ trợ): từ điểm tiếp xúc 2.95 m, cửa sổ hướng xuống giữa việc qua lưới và rơi vào ô giao bóng là ~0.5°; từ 2.63 m nó là ≈0°. Các bảng quỹ đạo đã công bố cho thấy phiên bản thực tế: ở 100 mph, nâng điểm tiếp xúc từ 8.5 ft lên 9.5 ft làm tăng khoảng trống trên lưới từ 5.8 lên 10.0 inch (+72%); ở 60 mph cùng mức nâng đó chỉ đạt +22% (18.8 → 23.0 inch). <strong>Chiều cao quan trọng nhất ở tốc độ cao — chính xác là nơi tay vợt phong trào không ở.</strong> Ngay cả tay vợt chuyên nghiệp cũng không đánh “dốc xuống”: góc phóng giao bóng một chỉ vài độ dưới mặt ngang, và lỗi vào lưới đơn giản là các cú giao bóng được phóng <em>thấp hơn nữa</em> dưới mặt ngang (Whiteside 2013). Hãy thay “quỹ đạo dốc, nặng” bằng “điểm tiếp xúc cao hơn mở rộng cửa sổ tốc độ/xoáy”.</p>
+    </div>
+    <div class="card">
+      <h3>Nhịp độ &amp; căn thời điểm: “gọn gàng” nghĩa là đường đi ngắn hơn, không phải đồng hồ nhanh hơn</h3>
+      <p><span class="stat">~0.95 s</span>Từ lúc thả bóng đến lúc tiếp xúc, giao bóng một của nam (Mavvidis, mẫu top-50, n=48). Giao bóng hai: 0.926 s. Nữ: 1.017 / 1.007 s. Giao bóng một mất <em>lâu hơn</em> — tung bóng cao hơn, ý định phẳng hơn.</p>
+      <p>Các tay vợt đỉnh cao không nhanh hơn một cách đồng đều: họ dành <em>lâu hơn</em> để chuẩn bị và <em>ngắn hơn</em> để đẩy, với hoạt động cơ chân đạt đỉnh sớm hơn (Girard 2005). Không tồn tại số liệu thời gian từ tung bóng đến tiếp xúc được bình duyệt cho tay vợt phong trào 3.0–5.0 (xem Không thể xác minh). Vận tốc góc đỉnh ở các vận động viên Olympic của Fleisig diễn ra: nghiêng thân người 280°/s → thân trên 870°/s → <strong>khung chậu 440°/s — sau thân người, không phải từ gần đến xa</strong> → duỗi khuỷu tay 1,510°/s → gập cổ tay 1,950°/s → xoay trong vai 2,420°/s (nam) / 1,370°/s (nữ), đạt đỉnh ngay trước lúc tiếp xúc. Một nghiên cứu chuyên nghiệp năm 2023 cũng thấy khung chậu đạt đỉnh muộn hơn thân người, không có liên hệ giữa thời điểm liên phân đoạn và tốc độ bóng — độ chính xác về thời điểm là cá nhân, không phải máy đếm nhịp. Và sự phân chia năng lượng đằng sau tất cả: chân + thân người ~51–55% động năng tới bàn tay là một <em>ước tính theo mô hình của Kibler</em> (1995), không phải phép đo ghi hình chuyển động hiện đại — được trích dẫn như vậy ở mọi nơi nó xuất hiện tại đây.</p>
+    </div>
+  </div>
+</section>
+
+<section id="club">
+  <h2>Áp dụng cho tay vợt phong trào: mẫu nào là của bạn?</h2>
+  <table>
+    <thead><tr><th>Hồ sơ của bạn</th><th>Mẫu</th><th>Sao chép điều này</th><th>Đừng sao chép</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Hồ sơ"><strong>Cao (≥190 cm), đánh cuối sân</strong></td><td data-label="Mẫu">Hình học Zverev / Medvedev, nhịp điệu Djokovic</td><td data-label="Sao chép điều này">Chiều cao đã mua góc cho bạn — hãy dành luyện tập cho khả năng lặp lại. Pinpoint hay platform tùy sự thoải mái; một cú giao bóng hai khá nhanh, có xoáy.</td><td data-label="Đừng sao chép">Cú tung bóng cao trong lịch sử của Zverev; rủi ro giao bóng hai phẳng 110+ mph của Medvedev.</td></tr>
+      <tr><td data-label="Hồ sơ"><strong>Chiều cao trung bình (175–188 cm), muốn sự tin cậy</strong></td><td data-label="Mẫu"><strong>Djokovic</strong> — khuyến nghị mặc định</td><td data-label="Sao chép điều này">Tư thế platform, tung bóng ~30–45 cm trên điểm tiếp xúc, pha trộn ra biên rộng/vào T, một cú giao bóng hai slider mạnh vào phía thuận tay (thu nhỏ lại). Tốc độ trung bình của giải với vị trí bóng đỉnh cao sẽ thắng điểm.</td><td data-label="Đừng sao chép">Đuổi theo các cú giao bóng một phẳng 120+ mph.</td></tr>
+      <tr><td data-label="Hồ sơ"><strong>Thấp hơn / bùng nổ (≤180 cm)</strong></td><td data-label="Mẫu">Alcaraz</td><td data-label="Sao chép điều này">Đưa vợt ra sau ngắn, nạp lực gối quyết đoán, giao bóng hai kick nặng, tư duy thuận tay +1.</td><td data-label="Đừng sao chép">Thời điểm pinpoint của anh nếu thăng bằng của bạn kém; những cú bom phẳng mà hình học của bạn không hỗ trợ được.</td></tr>
+      <tr><td data-label="Hồ sơ"><strong>Tay vợt trẻ / đang phát triển, căng cứng dưới áp lực</strong></td><td data-label="Mẫu">Swiatek, định khung lại</td><td data-label="Sao chép điều này">Chuẩn bị rút gọn, cùng một nhịp điệu ở mọi cú giao bóng, một biến thể giao bóng vào người. Rút ngắn để lặp lại.</td><td data-label="Đừng sao chép">Động tác đưa vợt ra sau ngang không chính thống và kết thúc hướng thẳng về trước của cô.</td></tr>
+      <tr><td data-label="Hồ sơ"><strong>Giao bóng lên lưới / đánh đôi</strong></td><td data-label="Mẫu">Foot-back / platform (Martin 2012)</td><td data-label="Sao chép điều này">Tư thế platform, tung bóng ít vào trong sân hơn một chút — foot-back lên lưới nhanh hơn trong nghiên cứu.</td><td data-label="Đừng sao chép">Cú vung về trước lớn hơn của foot-up nếu nó làm chậm bước volley đầu tiên của bạn.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid2" style="margin-top:16px">
+    <div class="card">
+      <h3>Bài tập, gắn nhãn bằng chứng</h3>
+      <ul class="tight">
+        <li><strong>Tư thế đứng (tự kiểm tra):</strong> 20 cú giao bóng cho mỗi tư thế; giữ tư thế có % giao bóng một cao hơn ở cùng tốc độ. Hiệu ứng tốc độ của tư thế là 0–7 km/h, nên tỉ lệ phần trăm nên quyết định. Platform trước cho người mới bắt đầu (đồng thuận huấn luyện).</li>
+        <li><strong>Tung bóng (Whiteside 2014; Reid 2010):</strong> đánh với cú tung thật vào một mục tiêu kèm phản hồi chiều cao tiếp xúc — quay phim từ bên hông, giao bóng ở tầm với tối đa. Bắt và đặt lại các cú tung hỏng. <em>Không phải</em> tung vào nón đơn lẻ. Nếu bạn dừng ở tư thế trophy, cú tung của bạn quá cao: hạ thấp nó cho đến khi bóng đạt đỉnh ngay trên điểm tiếp xúc.</li>
+        <li><strong>Chiều cao tiếp xúc (chuẩn Girard):</strong> giao bóng với tầm với duỗi tối đa từ vạch giao bóng, tiến dần ra sau. Đo điểm tiếp xúc so với chiều cao đứng trên video điện thoại; &gt;145% là một chuẩn khát vọng. Chỉ thêm giao bóng nhảy khi cú đáp xuống của bạn thăng bằng và nhất quán.</li>
+        <li><strong>Trình tự:</strong> gợi ý nhịp điệu “xuống–lên–đánh” bên trong các cú giao bóng đầy đủ. Xây dựng động cơ ngoài sân bằng ném bóng tạ và nhảy phản chuyển động — chiều cao nhảy dự đoán vận tốc giao bóng trong dữ liệu NCAA — thay vì luyện tập từng phần mô phỏng.</li>
+      </ul>
+    </div>
+    <div class="card donot">
+      <h3>Đừng sao chép</h3>
+      <ul class="tight">
+        <li><strong>Các cú tung bóng cực đoan hoặc cao</strong> — gió, cửa sổ căn thời điểm, dừng ở trophy. Đặc biệt là ngoài trời.</li>
+        <li><strong>Góc giao bóng phẳng của một tay vợt cao 198 cm nếu bạn ≤180 cm.</strong> Ở tốc độ phong trào (60–75 mph), độ xoáy mua biên an toàn; tốc độ phẳng mua lỗi.</li>
+        <li><strong>Tốc độ giao bóng hai chuyên nghiệp làm mục tiêu.</strong> Giao bóng hai chuyên nghiệp (94–105 mph) vượt quá hầu hết các cú giao bóng <em>một</em> phong trào.</li>
+        <li><strong>Gợi ý “vẩy cổ tay” / pronation chủ động.</strong> Pronation là ~5% tốc độ vợt. Thay vào đó hãy gợi ý cú quất xoay trong và dẫn vợt bằng cạnh.</li>
+        <li><strong>Hình ảnh thân người thẳng đứng.</strong> Hãy dạy xoay nghiêng, vai qua vai — thân người ở ~48° trên mặt ngang lúc tiếp xúc, không phải thẳng đứng.</li>
+        <li><strong>Phân rã mô phỏng không có va chạm.</strong> Các bài tập tung bóng đơn lẻ và mô phỏng làm biến dạng động tác một cách đo được (Reid 2010; Whiteside 2014). Hãy giữ một quả bóng và một cú đánh trong bài tập.</li>
+        <li><strong>Bất kỳ định khung “lỗi #1” nào.</strong> Chẩn đoán riêng từng người: tung bóng, thả vợt, tiếp xúc, hướng.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="limits">
+  <h2>Giới hạn khi đọc khung hình</h2>
+  <div class="card">
+    <ul class="tight">
+      <li>Đoạn video ở trên cùng là một <strong>bản tổng hợp đã biên tập ở góc rộng</strong>: độ rộng tư thế đứng, chiều cao tung bóng, chiều cao tiếp xúc và thời điểm phân đoạn không thể đo được từ các khung hình của nó. Nó chỉ là một điểm tựa trực quan.</li>
+      <li><strong>Không có phép đo cơ sinh học nào</strong> — góc gối, góc thân người, chiều cao tung bóng, thời điểm — đã được công bố cho riêng Zverev, Djokovic, Alcaraz, Medvedev hay Swiatek. Mọi phát biểu cơ học theo từng tay vợt trên trang này đều là mô tả huấn luyện/video, được gắn nhãn như vậy; mọi con số theo từng tay vợt đều là dữ liệu theo dõi giải đấu hoặc một bản tổng hợp thứ cấp đã gắn nhãn.</li>
+      <li>Chiều cao tiếp xúc chuẩn (2.95 / 2.95 / 2.81 / 2.73 / 2.63 m) là phép tính số học từ một trung bình nhóm đỉnh cao (149.2% chiều cao), không phải phép đo của tay vợt. Các tay vợt cá nhân sẽ nằm trên hoặc dưới chúng.</li>
+      <li>Các con số “giao bóng nhanh nhất” từ radar đến từ các bản tổng hợp thứ cấp không nhất quán và không đồng nhất giữa các nguồn; chúng được đánh dấu ○ và là gần đúng ở mọi nơi chúng xuất hiện. ATP chính thức chỉ công nhận 253 km/h của Isner (Davis Cup 2016) là nhanh nhất.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="unverified">
+  <h2>Không thể xác minh</h2>
+  <div class="card">
+    <ul class="tight">
+      <li>Bất kỳ cơ sinh học cá nhân nào cho năm tay vợt (xem Giới hạn) — chưa có gì được công bố.</li>
+      <li>Thời lượng từ tung bóng đến tiếp xúc, độ biến thiên tung bóng, hoặc mức độ phổ biến/xếp hạng lỗi của tay vợt phong trào (3.0–5.0) — không tìm thấy dữ liệu bình duyệt. Tốc độ SwingVision là trung bình đường bay của nhà cung cấp, thấp hơn radar ~10%.</li>
+      <li>Bằng chứng trực tiếp rằng lựa chọn tư thế đứng thay đổi tỉ lệ giao bóng một hoặc thăng bằng — chỉ tốc độ và lực đã được đo.</li>
+      <li>Tốc độ giao bóng trung bình chính xác của giải cho Djokovic, Alcaraz và Medvedev từ một bản phát hành sơ cấp ATP/TennisViz — chỉ số liệu năm 2024 của Zverev được tìm thấy ở dạng sơ cấp; phần còn lại là các bản tổng hợp thứ cấp.</li>
+      <li>Phân loại tư thế đứng của Swiatek từ một nguồn sơ cấp — suy ra từ các mô tả video/huấn luyện về bàn chân sau bước về phía trước.</li>
+      <li>Liệu “tay kích hoạt sớm”, như một lỗi thời điểm đơn lẻ, có làm giảm chiều cao tiếp xúc một cách đo được hay không — suy ra từ các nghiên cứu loại bỏ lực đẩy từ chân, chưa bao giờ được kiểm tra trực tiếp.</li>
+      <li>Giao bóng nhanh nhất theo từng tay vợt: các nguồn xung đột (ví dụ, Medvedev 229 so với 232 so với 239 km/h; đỉnh của Swiatek 183 so với 198 km/h). Được coi là thông tin vụn chưa xác minh và bị loại khỏi bảng tay vợt ngoại trừ nơi được đánh dấu.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sources">
+  <h2>Nguồn</h2>
+  <h3>Cơ sinh học bình duyệt</h3>
+  <ul class="sources">
+    <li>Fleisig và cộng sự 2003, <em>Sports Biomechanics</em> — <a href="https://pubmed.ncbi.nlm.nih.gov/14658245/">pubmed.ncbi.nlm.nih.gov/14658245</a></li>
+    <li>Girard và cộng sự 2005, <em>Med Sci Sports Exerc</em> — <a href="https://pubmed.ncbi.nlm.nih.gov/15947729/">pubmed.ncbi.nlm.nih.gov/15947729</a></li>
+    <li>Girard và cộng sự 2007, <em>J Strength Cond Res</em> — <a href="https://pubmed.ncbi.nlm.nih.gov/17685715/">pubmed.ncbi.nlm.nih.gov/17685715</a></li>
+    <li>Tanabe &amp; Ito 2007, <em>Sports Biomechanics</em> — <a href="https://pubmed.ncbi.nlm.nih.gov/17933202/">pubmed.ncbi.nlm.nih.gov/17933202</a></li>
+    <li>Reid và cộng sự 2008, <em>Med Sci Sports Exerc</em> — <a href="https://www.ovid.com/jnls/acsm-msse/abstract/10.1249/mss.0b013e31815c6d61~lower-limb-coordination-and-shoulder-joint-mechanics-in-the?redirectionsource=fulltextview">ovid.com (tóm tắt)</a></li>
+    <li>Martin và cộng sự 2012, <em>J Sports Sci</em> — <a href="https://pubmed.ncbi.nlm.nih.gov/22668422/">pubmed.ncbi.nlm.nih.gov/22668422</a></li>
+    <li>Whiteside và cộng sự 2014, ISBS Proceedings — <a href="https://ojs.ub.uni-konstanz.de/cpa/article/view/6097">ojs.ub.uni-konstanz.de/cpa/article/view/6097</a></li>
+    <li>Whiteside và cộng sự 2013, <em>Human Movement Science</em> (qua ResearchGate) — <a href="https://www.researchgate.net/publication/256099241_A_kinematic_comparison_of_successful_and_unsuccessful_tennis_serves_across_the_elite_development_pathway">researchgate.net/publication/256099241</a></li>
+    <li>Reid và cộng sự 2010, <em>Sports Biomechanics</em> (qua ResearchGate) — <a href="https://www.researchgate.net/publication/49824904_Effect_of_skill_decomposition_on_racket_and_ball_kinematics_of_the_elite_junior_tennis_serve">researchgate.net/publication/49824904</a></li>
+    <li>Frontiers in Sports and Active Living 2024 — <a href="https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2024.1451174/full">frontiersin.org/articles/10.3389/fspor.2024.1451174</a></li>
+    <li>Martin 2014 bài tổng quan (bảng đóng góp của Elliott) — <a href="https://www.caromartin-tennis.com/wp-content/uploads/2023/04/Blessures04-martin.pdf">caromartin-tennis.com (PDF)</a></li>
+    <li>Kibler, Aspetar Journal 2013 — <a href="https://journal.aspetar.com/en/journals/volume-1-issue-1/the-kinetic-chain-in-tennis-do-you-push-or-pull">journal.aspetar.com</a></li>
+    <li>Elliott và cộng sự 1986 (qua ResearchGate) — <a href="https://www.researchgate.net/publication/284042742_A_Three-Dimensional_Cinematographic_Analysis_of_the_Tennis_Serve">researchgate.net/publication/284042742</a></li>
+    <li>Mavvidis và cộng sự 2015, IJPESH — <a href="https://www.kheljournal.com/archives/2015/vol1issue3/PartB/46.11-661.pdf">kheljournal.com (PDF)</a></li>
+  </ul>
+  <h3>Theo dõi giải đấu sơ cấp / chính thức</h3>
+  <ul class="sources">
+    <li>ATP/TennisViz — thông tin chuyên sâu về Zverev 2024 — <a href="https://www.atptour.com/en/news/zverev-2024-insights/">atptour.com/en/news/zverev-2024-insights</a></li>
+    <li>ATP/Infosys — vị trí bóng của Djokovic 2023 — <a href="https://www.atptour.com/en/news/djokovic-btn-november-2023/">atptour.com/en/news/djokovic-btn-november-2023</a></li>
+    <li>ATP/Infosys — vị trí Top-10 của Medvedev 2023 — <a href="https://www.atptour.com/en/news/medvedev-infosys-beyond-the-numbers-march-2023/">atptour.com/en/news/medvedev-infosys-beyond-the-numbers-march-2023</a></li>
+    <li>WTA — thay đổi giao bóng của Swiatek/Gauff 2024 — <a href="https://www.wtatennis.com/news/4032548/we-changed-the-whole-movement-swiatek-and-gauff-on-new-serve-techniques">wtatennis.com/news/4032548</a></li>
+    <li>ATP — Chiều cao / Câu lạc bộ Số 1 2026 — <a href="http://www.atptour.com/en/news/no-1-club-tallest-querrey-medvedev-2026">atptour.com/en/news/no-1-club-tallest-querrey-medvedev-2026</a></li>
+  </ul>
+  <h3>Thứ cấp (gắn nhãn ○ trong văn bản)</h3>
+  <ul class="sources">
+    <li>TennisCreative — nhanh nhất/trung bình (dữ liệu Tennis Abstract) — <a href="https://tenniscreative.com/fastest-tennis-serve/">tenniscreative.com/fastest-tennis-serve</a></li>
+    <li>TennisCompanion — các cú giao bóng nhanh nhất — <a href="https://tenniscompanion.org/fastest-tennis-serves/">tenniscompanion.org/fastest-tennis-serves</a></li>
+    <li>TooManyRackets — <a href="https://toomanyrackets.com/average-serve-speeds-in-tennis/">tốc độ giao bóng trung bình</a> · <a href="https://toomanyrackets.com/top-10-fastest-tennis-serves/">top-10 cú giao bóng nhanh nhất</a></li>
+    <li>SwingVision — dữ liệu NTRP — <a href="https://blog.swing.vision/2026/09/01/the-real-data-behind-every-ntrp-level/">blog.swing.vision</a></li>
+    <li>Tennis Majors — báo cáo thay đổi giao bóng của Alcaraz — <a href="https://www.tennismajors.com/atp/isner-on-alcaraz-his-serve-is-not-a-top-10-serve-by-any-means-866593.html">tennismajors.com</a></li>
+    <li>TennisHead — bình luận tư thế đứng của Roddick — <a href="https://tennishead.net/andy-roddick-disagrees-with-what-people-are-saying-about-carlos-alcaraz-and-novak-djokovic/">tennishead.net</a></li>
+    <li>Tennis.com — Swiatek, Cincinnati 2025 — <a href="https://WWW.TENNIS.COM/news/articles/from-queen-of-clay-to-fast-court-champion-iga-swiatek-s-serve-delivers-cincinnati-title">tennis.com</a></li>
+    <li>Nguồn đoạn video — Tennis TV, Facebook — <a href="https://www.facebook.com/reel/1147591504588274">facebook.com/reel/1147591504588274</a></li>
+  </ul>
+  <h3>Nghiên cứu đi kèm trên trang này</h3>
+  <div class="xlinks">
+    <a href="../research/elite-serve-biomechanics-vi.html">Cơ sinh học giao bóng đỉnh cao</a>
+    <a href="../research/serve-pressure-biomechanics-vi.html">Giao bóng dưới áp lực</a>
+    <a href="01_serve_chain-vi.html">Hướng dẫn #01: Đừng dùng sức tay để giao bóng</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Hướng dẫn 02 · Xây dựng lại nghiên cứu chuyên sâu, ngày 28 tháng Mười Một năm 2026. Mọi con số đều được truy vết tới nghiên cứu được trích dẫn; nhãn quần thể và thẻ sơ cấp/thứ cấp đi kèm với mỗi con số, và các câu hỏi mở được liệt kê dưới mục “Không thể xác minh” thay vì bị điền vào. Các phân loại huấn luyện/video (tư thế đứng, mô tả động tác) được gắn nhãn là quan sát trong toàn bộ trang.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Claim-audit filter
+  var btns = document.querySelectorAll('.filterbar button');
+  var claims = document.querySelectorAll('.claim');
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      btns.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      var f = b.getAttribute('data-filter');
+      claims.forEach(function(c){
+        c.style.display = (f === 'all' || c.getAttribute('data-verdict') === f) ? '' : 'none';
+      });
+    });
+  });
+  // Contact-height calculator (Girard 2005 benchmarks: elite 149.2%, beginner 142.6%)
+  var btn = document.getElementById('calcBtn');
+  var input = document.getElementById('heightInput');
+  var out = document.getElementById('calcOut');
+  function calc(){
+    var h = parseFloat(input.value);
+    if (!h || h < 120 || h > 220) { out.textContent = 'Nhập chiều cao từ 120 đến 220 cm.'; return; }
+    var elite = (h * 1.492 / 100).toFixed(2);
+    var beg = (h * 1.426 / 100).toFixed(2);
+    var gap = Math.round((parseFloat(elite) - parseFloat(beg)) * 100);
+    out.innerHTML = 'Ở <strong>' + h + ' cm</strong>: tiếp xúc hiệu suất đỉnh cao ≈ <strong>' + elite + ' m</strong>; hiệu suất người mới bắt đầu ≈ <strong>' + beg + ' m</strong>. Kỹ thuật đáng giá khoảng <strong>' + gap + ' cm</strong> — mọi thứ trên mức đó trong số liệu của các tay vợt chuyên nghiệp là chiều cao, không phải bí mật.';
+  }
+  btn.addEventListener('click', calc);
+  calc();
+})();
+</script>
+<nav class="post-nav"><a href="01_serve_chain-vi.html">← #01 Đừng dùng sức tay để giao bóng</a><a href="../index-vi.html#stroke-guides">Tất cả hướng dẫn cú đánh</a><a href="03_forehand_top5-vi.html">#03 5 cú thuận tay đỉnh cao. 5 cách tạo tốc độ &amp; độ xoáy. →</a></nav>
+<footer class="tu-footer">
+<p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
+<p class="meta">Tennis Unified Library · Tennis Future Lab · Mục lục nghiên cứu</p>
+</footer>
+</body>
+</html>
