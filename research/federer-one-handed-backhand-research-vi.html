@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+<link rel="stylesheet" href="../styles.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Nghiên cứu cú trái tay một tay của Federer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f6f4ee;
+        --surface: #fffdf8;
+        --surface-2: #efeadf;
+        --ink: #1c2420;
+        --ink-soft: #45514a;
+        --line: #d8d2c2;
+        --court: #1e5c40;
+        --court-deep: #14402c;
+        --gold: #a97c1f;
+        --gold-soft: #f0e3c2;
+        --warn-bg: #f7ecd4;
+        --warn-line: #c9a44a;
+        --blue: #24506e;
+        --chip-bg: #e7ecdf;
+        --shadow: 0 1px 3px rgba(28,36,32,.10), 0 8px 24px rgba(28,36,32,.06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121714;
+          --surface: #1a201c;
+          --surface-2: #232a25;
+          --ink: #ece9df;
+          --ink-soft: #b3bcb2;
+          --line: #3a423a;
+          --court: #4fae7f;
+          --court-deep: #8fd0ae;
+          --gold: #d9ab4e;
+          --gold-soft: #3a3220;
+          --warn-bg: #2e2817;
+          --warn-line: #8a7335;
+          --blue: #7fb3d5;
+          --chip-bg: #26332a;
+          --shadow: 0 1px 3px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.62;
+      }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px 72px; }
+      h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; line-height: 1.15; margin: 0; }
+      h2 { font-size: clamp(1.55rem, 3.4vw, 2.05rem); font-weight: 700; margin-bottom: 10px; }
+      h3 { font-size: 1.18rem; font-weight: 600; }
+      p { margin: 0 0 12px; }
+      a { color: var(--court); text-underline-offset: 3px; }
+      @media (prefers-color-scheme: dark) { a { color: var(--court); } }
+      section { margin-top: 56px; }
+      .sec-intro { color: var(--ink-soft); max-width: 68ch; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 44px 0 8px; }
+      .hero .kicker {
+        font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+        color: var(--court); margin-bottom: 14px;
+      }
+      .hero h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); font-weight: 700; max-width: 16ch; }
+      .hero .lede { font-size: 1.13rem; color: var(--ink-soft); max-width: 64ch; margin-top: 16px; }
+      .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+      .chip {
+        background: var(--chip-bg); border: 1px solid var(--line); border-radius: 999px;
+        padding: 6px 13px; font-size: .85rem; font-weight: 600;
+      }
+      .chip b { color: var(--court-deep); }
+      @media (prefers-color-scheme: dark) { .chip b { color: var(--court); } }
+      .honesty {
+        margin-top: 22px; border: 1px solid var(--warn-line); background: var(--warn-bg);
+        border-radius: 10px; padding: 14px 18px; font-size: .95rem; max-width: 76ch;
+      }
+      .honesty b { display: block; margin-bottom: 4px; }
+
+      /* ---------- Video ---------- */
+      .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+      @media (max-width: 720px) { .video-grid { grid-template-columns: 1fr; } }
+      figure.vid { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+      figure.vid video { width: 100%; display: block; aspect-ratio: 9/16; max-height: 560px; background: #000; object-fit: contain; }
+      figure.vid figcaption { padding: 12px 16px 14px; }
+      figure.vid figcaption b { display: block; font-size: .98rem; }
+      figure.vid figcaption span { color: var(--ink-soft); font-size: .88rem; }
+      .dl { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 2px; font-weight: 600; font-size: .9rem; }
+      .contact { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+      .contact img { width: 100%; display: block; }
+      .contact figcaption { padding: 12px 16px 14px; font-size: .9rem; color: var(--ink-soft); margin: 0; }
+      .contact figcaption b { color: var(--ink); }
+
+      /* ---------- Takeaways ---------- */
+      .takeaways { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
+      @media (max-width: 720px) { .takeaways { grid-template-columns: 1fr; } }
+      .take {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 16px 18px; box-shadow: var(--shadow);
+      }
+      .take .n { font-family: "IBM Plex Mono", monospace; font-size: .8rem; color: var(--gold); font-weight: 500; }
+      .take h3 { margin: 4px 0 6px; }
+      .take p { font-size: .95rem; color: var(--ink-soft); margin: 0; }
+
+      /* ---------- Phase tabs ---------- */
+      .phase-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+      .phase-tabs button {
+        font: inherit; font-weight: 600; font-size: .92rem; cursor: pointer;
+        min-height: 40px; padding: 8px 15px; border-radius: 999px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      }
+      .phase-tabs button[aria-selected="true"] { background: var(--court); border-color: var(--court); color: #10160f; }
+      @media (prefers-color-scheme: dark) { .phase-tabs button[aria-selected="true"] { color: #0e1512; } }
+      .phase-panel {
+        margin-top: 14px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 12px; padding: 22px 24px; box-shadow: var(--shadow);
+      }
+      .phase-panel h3 { font-size: 1.3rem; margin-bottom: 8px; }
+      .phase-panel ul { margin: 8px 0 12px; padding-left: 20px; }
+      .phase-panel li { margin-bottom: 6px; }
+      .src { font-size: .85rem; color: var(--ink-soft); }
+      .verdict {
+        display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+        padding: 3px 10px; border-radius: 999px; background: var(--gold-soft); color: var(--gold);
+        border: 1px solid var(--warn-line); margin-bottom: 10px;
+      }
+
+      /* ---------- Tables & stats ---------- */
+      .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); margin-top: 14px; }
+      table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+      th, td { padding: 11px 14px; text-align: left; vertical-align: top; }
+      th { background: var(--surface-2); font-weight: 700; border-bottom: 2px solid var(--line); white-space: nowrap; }
+      td { border-bottom: 1px solid var(--line); }
+      tr:last-child td { border-bottom: none; }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+      @media (max-width: 900px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 480px) { .stat-grid { grid-template-columns: 1fr; } }
+      .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .stat .big { font-family: "Source Serif 4", Georgia, serif; font-size: 2rem; font-weight: 700; color: var(--court-deep); line-height: 1.05; }
+      @media (prefers-color-scheme: dark) { .stat .big { color: var(--court); } }
+      .stat .lab { font-weight: 700; font-size: .92rem; margin-top: 4px; }
+      .stat .note { font-size: .84rem; color: var(--ink-soft); margin-top: 4px; }
+      .frame-note {
+        border: 1px solid var(--line); border-left: 5px solid var(--court);
+        background: var(--surface); border-radius: 8px; padding: 14px 18px; margin-top: 16px; font-size: .95rem;
+      }
+      .chart-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; box-shadow: var(--shadow); margin-top: 16px; }
+      .chart-card h3 { margin-bottom: 4px; }
+      .chart-card .cap { font-size: .87rem; color: var(--ink-soft); margin-bottom: 14px; }
+      .chart-card svg { width: 100%; height: auto; display: block; }
+
+      /* ---------- Drills ---------- */
+      .drill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
+      @media (max-width: 720px) { .drill-grid { grid-template-columns: 1fr; } }
+      .drill { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .drill h3 { margin-bottom: 6px; }
+      .drill p, .drill li { font-size: .95rem; color: var(--ink-soft); }
+      .drill ul { margin: 6px 0 0; padding-left: 20px; }
+      .dont { border: 1px solid var(--warn-line); background: var(--warn-bg); border-radius: 12px; padding: 18px 20px; margin-top: 16px; }
+      .dont h3 { margin-bottom: 8px; }
+      .dont ul { margin: 0; padding-left: 20px; }
+      .dont li { margin-bottom: 5px; font-size: .95rem; }
+
+      .plain-list { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; box-shadow: var(--shadow); margin-top: 14px; }
+      .plain-list ul { margin: 0; padding-left: 20px; }
+      .plain-list li { margin-bottom: 8px; font-size: .95rem; }
+      .plain-list li:last-child { margin-bottom: 0; }
+
+      .sources { font-size: .92rem; }
+      .sources li { margin-bottom: 10px; }
+      .sources .tag { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--gold); }
+      footer { margin-top: 64px; border-top: 1px solid var(--line); padding-top: 18px; font-size: .87rem; color: var(--ink-soft); }
+      /* ---------- Tables stack on phones (no sideways scroll) ---------- */
+      @media (max-width: 640px) {
+        .tbl-wrap { overflow-x: visible; }
+        .tbl-wrap table, .tbl-wrap thead, .tbl-wrap tbody, .tbl-wrap tr, .tbl-wrap th, .tbl-wrap td { display: block; width: auto; }
+        .tbl-wrap thead { position: absolute; left: -9999px; top: -9999px; }
+        .tbl-wrap tr { padding: 10px 14px 12px; border-bottom: 1px solid var(--line); }
+        .tbl-wrap tr:last-child { border-bottom: none; }
+        .tbl-wrap td { border-bottom: none; padding: 3px 0; white-space: normal; }
+        .tbl-wrap td.num { text-align: left; }
+        .tbl-wrap td[data-label]::before {
+          content: attr(data-label); display: block; font-size: .72rem; font-weight: 700;
+          text-transform: uppercase; letter-spacing: .06em; color: var(--gold); margin-bottom: 1px;
+        }
+      }
+
+      button, a { -webkit-tap-highlight-color: transparent; }
+    </style>
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  
+  <link rel="canonical" href="https://protennis-player.github.io/research/federer-one-handed-backhand-research-vi.html">
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/federer-one-handed-backhand-research.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/federer-one-handed-backhand-research-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/federer-one-handed-backhand-research.html">
+
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1{color:#14201a}}</style>
+</head>
+  <body>
+  <header class="site-top">
+    <a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a>
+    <nav class="site-nav" aria-label="Các mục">
+      <a href="../index-vi.html">Nghiên cứu quần vợt</a>
+      <a class="active" href="index-vi.html">Mục lục nghiên cứu</a>
+      <a href="../index-vi.html#stroke-guides">Hướng dẫn cú đánh</a>
+      <a href="taichi-volley-vi.html">Volley Thái Cực</a>
+      <span class="lang-toggle"><a href="federer-one-handed-backhand-research.html">EN</a> | <a href="federer-one-handed-backhand-research-vi.html" aria-current="page">VI</a></span>
+          </nav>
+    <div class="site-right">Tennis Unified Library</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index-vi.html">Nghiên cứu quần vợt</a> / <a href="index-vi.html">Mục lục nghiên cứu</a> / Nghiên cứu cú trái tay một tay của Federer</div>
+  </div>
+
+    <div class="wrap">
+
+      <header class="hero">
+        <div class="kicker">Nghiên cứu chuyên sâu · Chỉ cú trái tay một tay</div>
+        <h1>Cú trái tay một tay của Federer, đo lường trung thực</h1>
+        <p class="lede">Những gì phân tích huấn luyện đã công bố, cơ sinh học bình duyệt và theo dõi Hawk-Eye thực sự nói về cú trái tay một tay của Roger Federer — cú đánh xoáy cuộn và cú cắt — và những gì không nguồn nào trong số đó có thể cho chúng ta biết. Các con số riêng của Federer được giữ tách biệt nghiêm ngặt khỏi các chuẩn tham chiếu phòng thí nghiệm chung của cú trái tay một tay trong toàn bài.</p>
+        <div class="hero-meta">
+          <span class="chip">Độ xoáy cuộn, Wimbledon 2016: <b>2,653 rpm</b></span>
+          <span class="chip">Tốc độ cú trái tay trung bình, ATP 2018–20: <b>66.1 mph</b></span>
+          <span class="chip">Dọc biên: <b>29%</b> số cú trái tay trong đường bóng</span>
+          <span class="chip">Khuỷu tay tại lúc chạm bóng (bình duyệt): <b>~164&deg;</b>, không khóa</span>
+        </div>
+        <div class="honesty">
+          <b>Đọc phần này trước</b>
+          Không tồn tại nghiên cứu ghi chuyển động đã công bố nào về chính Federer. Không có bộ dữ liệu góc khớp của Federer, không có tốc độ đầu vợt được đo, không có chiều cao tiếp xúc bóng tính bằng centimet. Cách cầm vợt của ông được ước tính từ ảnh, không được đo. Mọi con số trên trang này đều được ghi rõ nó đến từ cơ thể của ai hay trái bóng của ai — các góc trong phòng thí nghiệm đến từ các mẫu tay vợt đại học, huấn luyện viên và tay vợt nghiệp dư nâng cao, và các con số Hawk-Eye đo trái bóng, không đo các khớp.
+        </div>
+      </header>
+
+      <section id="video">
+        <h2>Reel nguồn</h2>
+        <p class="sec-intro">Một cú trái tay một tay khi chạy dọc biên, từ trang Facebook chính thức của US Open Tennis Championships — Federer so với Roddick, tỉ số 15–30 đến 30–30 trong đoạn clip. Bối cảnh sự kiện (biểu diễn so với trận đấu tour) <strong>chưa được xác nhận</strong> chỉ từ đoạn clip và không được nêu như sự thật ở bất kỳ đâu trên trang này. Đoạn phim trận đấu thật; không có chất liệu do AI tạo.</p>
+        <div class="video-grid">
+          <figure class="vid">
+            <video controls playsinline preload="metadata" src="../media/federer-one-handed-backhand-research/federer_backhand_reel.mp4"></video>
+            <figcaption>
+              <b>Reel gốc — 12.6 s</b>
+              <span>720×1280, 30 fps. Một điểm trong đường bóng: cú trái tay khi chạy dọc biên thắng điểm.</span><br />
+              <a class="dl" href="../media/federer-one-handed-backhand-research/federer_backhand_reel.mp4" download>Tải xuống bản gốc (MP4)</a>
+            </figcaption>
+          </figure>
+          <figure class="vid">
+            <video controls playsinline preload="metadata" src="../media/federer-one-handed-backhand-research/federer_backhand_slowmotion_0.5x.mp4"></video>
+            <figcaption>
+              <b>Quay chậm — 0.5×</b>
+              <span>Không có âm thanh. Góc nhìn tốt nhất về bước chéo chân, động tác xoay và cú đánh khi đang chạy.</span><br />
+              <a class="dl" href="../media/federer-one-handed-backhand-research/federer_backhand_slowmotion_0.5x.mp4" download>Tải xuống bản quay chậm (MP4)</a>
+            </figcaption>
+          </figure>
+        </div>
+        <figure class="contact">
+          <img src="../media/federer-one-handed-backhand-research/contact_sheet.jpg" alt="Bảng khung hình của reel: một khung hình mỗi giây cho thấy cú trái tay khi chạy dọc biên của Federer, điểm đã thắng, và các cảnh phản ứng của khán giả" loading="lazy" />
+          <figcaption><b>Bảng khung hình — một khung hình mỗi giây.</b> Bản thân cú đánh được quay từ góc máy truyền hình rộng; các cạnh vợt của cách cầm vợt và điểm tiếp xúc chính xác không thể đọc một cách đáng tin cậy ở khoảng cách này. Nguồn: <a href="https://www.facebook.com/reel/1034396725890543/">Reel US Open Tennis Championships</a> (trang chính thức, đăng ngày 2026-08-26).</figcaption>
+        </figure>
+      </section>
+
+      <section id="takeaways">
+        <h2>Điểm rút ra chính</h2>
+        <div class="takeaways">
+          <div class="take">
+            <div class="n">01</div>
+            <h3>Cú đánh xoáy cuộn Eastern (điều chỉnh), cú cắt nghiêng Continental</h3>
+            <p>Đồng thuận huấn luyện: đốt gốc ngón trỏ trên cạnh vợt trên cùng cho cú đánh xoáy cuộn, dịch một cạnh vợt về phía Continental cho cú cắt. Vị trí chính xác được ước tính từ ảnh và cách diễn đạt còn tranh cãi — xem hộp cách cầm vợt bên dưới. ESPN cho biết ông đã <em>không</em> thay đổi cách cầm vợt trong đợt tái thiết cú trái tay 2016–17.</p>
+          </div>
+          <div class="take">
+            <div class="n">02</div>
+            <h3>Tay gần thẳng — không phải khóa 180°</h3>
+            <p>Bản tổng hợp bình duyệt (Genevois và cộng sự 2015) đặt khuỷu tay tại lúc chạm bóng ở ~164° cho cú trái tay một tay xoáy cuộn và ~170° cho cú xoáy ngược: tương đối thẳng, cố ý không khóa, để tránh ứng suất khớp quá mức. Các khẳng định trực tuyến về khuỷu tay khóa 180° là không có nguồn.</p>
+          </div>
+          <div class="take">
+            <div class="n">03</div>
+            <h3>Ông cuộn người sâu hơn, rồi giữ ngang người</h3>
+            <p>Các cú trái tay một tay trong phòng thí nghiệm đạt độ căn chỉnh vai lớn hơn ở cuối vung vợt ra sau (~117–129°) so với cú trái tay hai tay, nhưng lại xoay <em>ít hơn</em> trong giai đoạn tăng tốc — và tại lúc tiếp xúc bóng, vai vẫn trễ hơn hông (độ tách +9.2°), khớp với hình ảnh huấn luyện về Federer kết thúc ngang người với tay còn lại ở phía sau.</p>
+          </div>
+          <div class="take">
+            <div class="n">04</div>
+            <h3>Tốc độ ở nhóm giữa, xoáy cuộn đỉnh cao, tỉ lệ cú cắt cao</h3>
+            <p>Hawk-Eye: tốc độ cú trái tay trung bình 66.1 mph (ATP 2018–2020) nhưng con số xoáy cuộn cú trái tay cao nhất tại Wimbledon 2016 (2,653 rpm). Trung bình độ xoáy mọi cú trái tay của ông là 548 rpm là hệ quả của việc cắt bóng thường xuyên — nó không thể so sánh với con số chỉ xoáy cuộn tại Wimbledon.</p>
+          </div>
+          <div class="take">
+            <div class="n">05</div>
+            <h3>Ông đổi hướng nhiều hơn đối thủ</h3>
+            <p>Qua 20 trận đấu Hawk-Eye trong 2018–2019, 29% số cú trái tay trong đường bóng của Federer đi dọc biên so với 24% của đối thủ; trước Thiem tại Madrid 2019, tỉ lệ là 45% so với 18%.</p>
+          </div>
+          <div class="take">
+            <div class="n">06</div>
+            <h3>Giải pháp cuối sự nghiệp là vị trí, không phải cách cầm vợt</h3>
+            <p>Cây vợt 97 inch vuông (từ 90, ổn định năm 2014) cộng với đợt chỉnh lại trong thời gian nghỉ năm 2016 — đứng gần hơn, đánh bóng trên đường lên, đỡ giao bóng bằng cú đánh xoáy cuộn thay vì gọt bóng — đã hồi sinh cú đánh. Không tồn tại chênh lệch tốc độ hay độ xoáy trước/sau đã công bố nào có thể quy cho cây vợt.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="phases">
+        <h2>Từng giai đoạn</h2>
+        <p class="sec-intro">Tám giai đoạn, rút ra từ các nghiên cứu ảnh huấn luyện về Federer (LiveAbout, Sports Centaur), huấn luyện cú trái tay một tay nói chung (Feel Tennis), và tài liệu bình duyệt ở những chỗ nó ràng buộc các khẳng định huấn luyện. Huấn luyện mô tả Federer; các con số phòng thí nghiệm mô tả cú trái tay một tay của các tay vợt khác — mỗi panel đều nói rõ là cái nào.</p>
+        <div class="phase-tabs" role="tablist" aria-label="Các giai đoạn cú trái tay">
+          <button role="tab" id="tab-grip" aria-controls="panel-grip" aria-selected="true">1 · Cách cầm vợt</button>
+          <button role="tab" id="tab-turn" aria-controls="panel-turn" aria-selected="false">2 · Xoay người chuẩn bị</button>
+          <button role="tab" id="tab-backswing" aria-controls="panel-backswing" aria-selected="false">3 · Vung vợt ra sau</button>
+          <button role="tab" id="tab-chain" aria-controls="panel-chain" aria-selected="false">4 · Chuỗi động lực</button>
+          <button role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false">5 · Tiếp xúc bóng</button>
+          <button role="tab" id="tab-finish" aria-controls="panel-finish" aria-selected="false">6 · Vung theo đà</button>
+          <button role="tab" id="tab-stance" aria-controls="panel-stance" aria-selected="false">7 · Tư thế đứng &amp; chuyển trọng lượng</button>
+          <button role="tab" id="tab-run" aria-controls="panel-run" aria-selected="false">8 · Cú trái tay khi chạy</button>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-grip" aria-labelledby="tab-grip">
+          <span class="verdict">Đồng thuận, cách diễn đạt còn tranh cãi</span>
+          <h3>Cách cầm vợt — cú đánh xoáy cuộn so với cú cắt</h3>
+          <ul>
+            <li><strong>Cú đánh xoáy cuộn:</strong> Cách cầm vợt trái tay Eastern, điều chỉnh nhẹ. Sports Centaur đặt cả đốt gốc ngón trỏ và đệm gót bàn tay trên cạnh vợt 1 (quy ước tay phải tiêu chuẩn, đầu vợt hướng lên), ngón trỏ hơi tách ra, chỉ về hướng một giờ. Nghiên cứu ảnh của LiveAbout diễn đạt thận trọng theo cùng cách: “chỉ hơi nghiêng về cách cầm vợt Modified Eastern từ Full Eastern.”</li>
+            <li><strong>Cú cắt:</strong> đốt ngón trỏ di chuyển về phía cạnh vợt 2 — “giống cách cầm vợt continental hơn” (Sports Centaur). Điều đó khớp với khuyến nghị huấn luyện bình duyệt (Crespo &amp; Milley 1998, được trích trong Genevois và cộng sự 2015) thúc đẩy Continental cho cú trái tay một tay xoáy ngược.</li>
+            <li><strong>Không thay đổi cuối sự nghiệp:</strong> Bản tường thuật tái thiết năm 2018 của ESPN nêu rằng trong đợt chỉnh lại 2016–17, Federer “không thay đổi cách cầm vợt” — các thay đổi là bộ chân, vị trí sân và sức mạnh thân trên.</li>
+          </ul>
+          <p class="src">Nguồn: phân tích cách cầm vợt của Sports Centaur; nghiên cứu ảnh của LiveAbout; Genevois và cộng sự 2015; ESPN (2018). Mọi vị trí cách cầm vợt đều được ước tính từ ảnh — không tồn tại ảnh cạnh vợt được đo của Federer.</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-turn" aria-labelledby="tab-turn" hidden>
+          <span class="verdict">Đồng thuận huấn luyện</span>
+          <h3>Xoay người chuẩn bị &amp; tay giữ cổ vợt</h3>
+          <ul>
+            <li>Bàn tay trái (không thuận) giữ trên <strong>cổ vợt</strong> trong suốt động tác xoay. Sports Centaur: ông “nhẹ nhàng giữ cổ vợt khi xoay người”, xoay vai và hông nhiều hơn ở phía cú thuận tay, lưng hơi hướng về phía bóng, ngực hướng về góc trái phía sau, vợt ngay trên chiều cao vai.</li>
+            <li>LiveAbout: tay giữ cổ vợt “giúp Federer chắc chắn rằng ông xoay lưng hơi về phía bóng và nhìn bóng qua vai, qua đó nạp lực cho nhóm cơ lõi để thực hiện một chuyển động xoay ngắn nhưng mạnh mẽ sẽ đưa thân trên của ông về vị trí vuông (ngang người) tại lúc tiếp xúc bóng.”</li>
+            <li>Feel Tennis khái quát hóa gợi ý: động tác xoay bắt đầu khi đáp xuống sau bước nhảy tách chân, với việc đổi cách cầm vợt được thực hiện <em>trong lúc</em> xoay; tay không thuận kéo vợt vào động tác xoay trong khi tay thuận kháng lại nhẹ, tạo độ kéo giãn vai và lưng. Các điểm kiểm tra: bàn tay ngay dưới chiều cao vai, ~90° hoặc hơn một chút độ xoay, cả hai mắt vẫn nhìn bóng.</li>
+            <li>Tại lúc tiếp xúc bóng, tay giữ cổ vợt thả ra và di chuyển <strong>về phía sau</strong> như một đối trọng cũng dừng xoay thân người.</li>
+          </ul>
+          <p class="src">Nguồn: Sports Centaur; LiveAbout; Feel Tennis; bản tóm tắt huấn luyện của SwingVision. Genevois và cộng sự lưu ý vai trò của tay không thuận là một khác biệt phối hợp chính giữa cú trái tay một tay và hai tay, nhưng vai trò chuẩn bị của tay giữ cổ vợt là một quan sát huấn luyện, không phải lực được đo trong phòng thí nghiệm.</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-backswing" aria-labelledby="tab-backswing" hidden>
+          <span class="verdict">Huấn luyện + một ràng buộc phòng thí nghiệm</span>
+          <h3>Vung vợt ra sau — vòng lặp gọn từ cao xuống thấp</h3>
+          <ul>
+            <li>LiveAbout: Federer “bắt đầu vung vợt ra sau với vợt ở trên điểm tiếp xúc dự kiến; vợt sẽ hạ xuống theo một vòng lặp gọn trước khi ông bắt đầu vung về trước.” Tại điểm bắt đầu vung về trước, vợt đã hạ xuống hơi dưới bóng; giữa cú vung, đầu vợt nằm dưới bàn tay để vuốt lên, và lại song song với mặt đất tại lúc tiếp xúc bóng.</li>
+            <li>Sports Centaur đồng ý: cung trên cùng ngay trên vai và trên chiều cao bóng dự kiến, rồi một cung từ thấp lên cao vào cú đánh.</li>
+            <li>Feel Tennis định khung lại “vung vợt ra sau” như một phần ảo giác: đường đi của đầu vợt trong không gian đến từ xoay người chuẩn bị, bước về trước, và độ trễ của vợt khi động tác tháo cuộn bắt đầu — cánh tay không vung về phía sau so với cơ thể. Cả hai mô tả đều có thể đúng cùng lúc.</li>
+            <li><strong>Ràng buộc phòng thí nghiệm (không phải Federer):</strong> Wu và cộng sự 2001, qua Genevois — vung vợt ra sau quá ngắn làm tăng tải trọng chạm bóng. Cú trái tay một tay vung ra sau ngắn: thời lượng tiếp xúc bóng 8 ± 3 ms, lực tổng hợp đỉnh 330.0 ± 140.7 N; vung ra sau dài: 16 ± 4 ms, 180.8 ± 49.1 N.</li>
+          </ul>
+          <p class="src">Nguồn: LiveAbout; Sports Centaur; Feel Tennis; Wu và cộng sự 2001 qua Genevois và cộng sự 2015.</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-chain" aria-labelledby="tab-chain" hidden>
+          <span class="verdict">Bình duyệt — mẫu phòng thí nghiệm, không phải Federer</span>
+          <h3>Chuỗi động lực — hông trước, các đoạn tay sau</h3>
+          <ul>
+            <li>Cú trái tay một tay theo cổ điển được mô hình hóa như một chuỗi đa đoạn năm giai đoạn: thân người (hông + vai) → vai (cánh tay trên) → khuỷu tay → cổ tay/bàn tay-vợt (Elliott và cộng sự 1989; Groppel 1978; Reid &amp; Elliott 2002). Stępień và cộng sự 2011 định khung lại nó như một <strong>chuỗi động lực mở với 7 bậc tự do</strong>, so với chuỗi khép của cú trái tay hai tay với 8.</li>
+            <li>Độ xoay hông là chuyển động xoay theo đoạn đầu tiên ở cả hai cú trái tay. Vận tốc điểm cuối của các đoạn tăng từ hông → cổ tay và đạt đỉnh <em>sớm hơn</em> ở cú trái tay một tay. Các giá trị phòng thí nghiệm của Stępień (10 huấn luyện viên, bóng xốp, cú đánh phẳng ở tư thế đứng khép, 120 fps): hông 0.45 m/s ở 8% giai đoạn tăng tốc, vai 0.90 ở 50%, khuỷu tay 3.77 ở 70%, cổ tay 7.52 ở 82%.</li>
+            <li>Khởi động khác nhau theo cú đánh: cú trái tay một tay được dẫn động bởi một <strong>mô-men khép hông của chân trước</strong>; cú trái tay hai tay bởi một mô-men duỗi hông của chân sau (Akutagawa &amp; Kojima 2005) — cơ sở phòng thí nghiệm cho nhấn mạnh huấn luyện về lực đẩy chân trước.</li>
+            <li>Đóng góp tại lúc chạm bóng: duỗi khuỷu tay cung cấp ~25% vận tốc vợt ở cú trái tay một tay xoáy ngược (Elliott &amp; Christmass 1995); thân người + cánh tay trên ~15% ở cú cắt, với thân người ổn định tại lúc chạm bóng. Xoáy cuộn dùng gập vai + góc dạng vai; cú cắt dùng duỗi + góc dạng vai (King và cộng sự 2011).</li>
+            <li>Ruiz-Malagón và cộng sự 2022 (20 nam giới trình độ nâng cao, con quay hồi chuyển IMU, máy bắn bóng) xác nhận phối hợp tuần tự từ gần đến xa ở cả hai cú đánh, với cú trái tay một tay cho thấy các đỉnh góc của tay/cẳng tay cao hơn trên trục z — duỗi cẳng tay lớn hơn, kết thúc cao hơn.</li>
+          </ul>
+          <p class="src">Nguồn: bản tổng hợp Genevois và cộng sự 2015; Stępień và cộng sự 2011; Ruiz-Malagón và cộng sự 2022. Không đối tượng nào trong số này là Federer, hay một tay vợt chuyên nghiệp đỉnh cao trong thi đấu.</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-contact" aria-labelledby="tab-contact" hidden>
+          <span class="verdict">Khuỷu tay ~164° — không khóa</span>
+          <h3>Tiếp xúc bóng — phía trước, tay gần thẳng, cổ tay tĩnh</h3>
+          <ul>
+            <li><strong>Vị trí:</strong> so với điểm giữa hông, điểm chạm bóng một tay ở phía trước đáng kể so với hai tay; chéo sân ở phía trước hơn dọc biên; xoáy cuộn ở phía trước hơn cú cắt (Reid &amp; Elliott 2002, qua Genevois). Với các cách cầm vợt xoáy cuộn Eastern/Western, điểm chạm bóng nằm ở <strong>phía trước chân trước</strong>. Huấn luyện đồng thuận: “thật phía trước chân trước”, “phía trước cơ thể và chân trước của bạn — không phải bên cạnh hông”. Không có giá trị centimet nào cho Federer được công bố.</li>
+            <li><strong>Chiều cao:</strong> LiveAbout gọi điểm tiếp xúc trong ảnh là “chiều cao gần lý tưởng cho cú xoáy cuộn một tay” và “gần giới hạn trên về chiều cao của xoáy cuộn hiệu quả”; các cú trái tay xoáy cuộn cao ngang vai là “tương đối yếu”, và một trái bóng thấp hơn một foot sẽ cho phép tốc độ cao hơn. Từ eo đến ngực dưới là vùng hiệu quả — đồng thuận huấn luyện, không phải phép đo. Không tìm thấy chiều cao tiếp xúc bóng của Federer tính bằng cm.</li>
+            <li><strong>Cánh tay:</strong> Sports Centaur: cánh tay “có xu hướng giữ thẳng cho đến điểm tiếp xúc”, giữ hình chữ L giữa tay và vợt. Bản tổng hợp bình duyệt chính xác hơn: khuỷu tay tại lúc chạm bóng <strong>~164° xoáy cuộn, ~170° xoáy ngược</strong> — “tương đối thẳng nhưng không duỗi hoàn toàn… không ‘khóa’ để tránh ứng suất quá mức.” Duỗi khuỷu tay trong giai đoạn tăng tốc: 35.3 ± 14.4°, vận tốc góc tối đa ngay trước lúc chạm bóng (Wang và cộng sự 1998).</li>
+            <li><strong>Cổ tay:</strong> ổn định và tĩnh qua lúc tiếp xúc bóng; xoáy cuộn đến từ đường vung lên trên, không phải cú vẩy (Feel Tennis). Cổ tay gập tại lúc chạm bóng liên quan đến tỉ lệ viêm lồi cầu ngoài xương cánh tay cao hơn so với cổ tay chuyển sang duỗi (Blackwell &amp; Cole 1994, qua Genevois). “Cú vẩy cổ tay” bề ngoài ở các cú đánh khi chạy được mô tả trên diễn đàn huấn luyện như ngửa cẳng tay có kiểm soát — mang tính giai thoại, nhưng nhất quán với nguyên tắc cổ tay ổn định.</li>
+          </ul>
+          <p class="src">Nguồn: Genevois và cộng sự 2015; LiveAbout; Sports Centaur; Feel Tennis; TennisPrimer.</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-finish" aria-labelledby="tab-finish" hidden>
+          <span class="verdict">Kết thúc của cú đánh xoáy cuộn và cú cắt khác nhau</span>
+          <h3>Vung theo đà &amp; kết thúc</h3>
+          <ul>
+            <li><strong>Cú đánh xoáy cuộn:</strong> hông và vai vẫn ngang người, tay đánh kết thúc trên vai, tay trái duỗi về phía sau, đầu và mắt khóa vào điểm tiếp xúc ngay sau lúc chạm bóng; chân sau có thể nhấc lên cùng chuyển trọng lượng (LiveAbout; Sports Centaur — đôi khi cả hai bàn chân rời mặt đất).</li>
+            <li>Feel Tennis: duỗi hoàn toàn và <strong>dừng xoay cơ thể</strong> qua lúc tiếp xúc bóng — chuyển động ngược của tay không thuận cộng với khung chậu chắc. Các cú trái tay một tay đỉnh cao giữ khoảng dừng ngang người trong vài phần mười giây trước khi thu hồi vị trí; kết thúc hướng về trước trong ảnh là thu hồi vị trí, không phải tư thế tiếp xúc bóng.</li>
+            <li><strong>Cú cắt:</strong> một kết thúc khác — Sports Centaur mô tả một cú vung con lắc qua cơ thể, và cú cắt bóng cao của LiveAbout cho thấy trọng lượng trên chân trái với chuyển động cơ thể xuống-về trước, ngược với lực đẩy lên trên của cú đánh xoáy cuộn. Đừng gộp hai kết thúc.</li>
+            <li>Genevois lưu ý động học vung theo đà “chưa được hiểu rõ” trong tài liệu; vung theo đà của cú trái tay một tay phẳng được kiểm soát chủ yếu bởi cơ delta giữa, cơ trên gai, cơ dưới gai và cơ nhị đầu cánh tay (Ryu và cộng sự 1988).</li>
+          </ul>
+          <p class="src">Nguồn: LiveAbout; Sports Centaur; Feel Tennis; Genevois và cộng sự 2015.</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-stance" aria-labelledby="tab-stance" hidden>
+          <span class="verdict">Chân trước làm công việc</span>
+          <h3>Tư thế đứng khép &amp; chuyển trọng lượng sang chân trước</h3>
+          <ul>
+            <li>Sports Centaur: bàn chân phải đặt khép hoặc hơi khép — càng khép khi tầm với càng lớn — trọng lượng đẩy qua chân trước, ngón chân sau chỉ chạm; một cú nhảy nhỏ có thể xuất hiện khi trọng lượng chuyển.</li>
+            <li>LiveAbout: “tư thế đứng rất khép (bàn chân phải gần đường biên dọc hơn bàn chân trái) không lý tưởng, nhưng ít hạn chế hơn ở 1HBH so với cú thuận tay, thường không thể tránh khi bạn đã chạy”; trọng lượng trên chân phải trước, lực đẩy lên trên từ chân đó, chân phải gần duỗi thẳng vào lúc tiếp xúc bóng.</li>
+            <li>Sắc thái của Feel Tennis cho tay vợt phong trào: ở tư thế đứng trung lập, hướng các ngón chân trước <em>về phía bóng tại lúc tiếp xúc bóng</em> để cuộn chân và hông; bàn chân hoàn toàn ngang là cho khi bạn bị kéo giãn.</li>
+            <li>Mối liên hệ phòng thí nghiệm: mô-men khép hông của chân trước khởi động cú trái tay một tay (Akutagawa &amp; Kojima 2005) chính là lực đẩy chân trước mà các huấn luyện viên mô tả.</li>
+          </ul>
+          <p class="src">Nguồn: Sports Centaur; LiveAbout; Feel Tennis; Genevois và cộng sự 2015.</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-run" aria-labelledby="tab-run" hidden>
+          <span class="verdict">Chỉ một ví dụ đã phân tích</span>
+          <h3>Cú trái tay khi chạy — cú đánh trong reel</h3>
+          <ul>
+            <li>Bản phân tích từng khung hình đã công bố duy nhất được tìm thấy là phân tích của PTR TennisGate về một cú trái tay một tay xoáy cuộn khi chạy duy nhất của Federer: chân trước bước chéo để bao phủ mặt sân trong khi thân trên vẫn hướng về trước, rồi thân trên xoay và vợt nâng lên; một bước rất lớn với <strong>tiếp đất bằng gót</strong> để nạp lực cho đùi và cơ mông; tiếp tục xoay phần ngực với ánh nhìn vào bóng; cơ thể được chân trái đỡ sau cú đánh; đầu trên tâm; thu hồi vị trí bùng nổ bằng mũi chân với số bước tối thiểu.</li>
+            <li>Bối cảnh khi chạy của LiveAbout: tư thế đứng rất khép thường không thể tránh khi đang chạy, và trọng lượng chân trước là thiết yếu.</li>
+            <li>Các mô tả trên diễn đàn về cú đánh khi chạy (tay-bar, từ thấp lên cao với mặt vợt hướng lên trời, vung theo đà rút gọn) mang tính giai thoại và không nhất quán — không phải một tiêu chuẩn kỹ thuật.</li>
+            <li><strong>Khoảng trống:</strong> không tồn tại so sánh đã công bố nào về tốc độ, độ xoáy hay góc độ cú trái tay đứng yên so với khi chạy của Federer. Reel ở trên cho thấy mẫu hình một lần, ở khoảng cách truyền hình; nó không xác minh điều gì về mặt con số.</li>
+          </ul>
+          <p class="src">Nguồn: phân tích khung hình của PTR TennisGate; LiveAbout; ghi chú khung hình từ chính reel (quan sát, không đo).</p>
+        </div>
+
+        <div class="chart-card">
+          <h3>Tranh cãi về cách cầm vợt, trong một bảng</h3>
+          <p class="cap">Ba cách diễn đạt, phần lớn là một vị trí bàn tay. Bất đồng chủ yếu là quy ước đánh số cạnh vợt và cách diễn đạt thận trọng — nhưng không nguồn nào đo bất cứ điều gì, vì vậy hãy coi tất cả là ước tính từ ảnh.</p>
+          <div class="tbl-wrap" style="margin-top:0; box-shadow:none;">
+            <table>
+              <thead><tr><th>Khẳng định</th><th>Nguồn</th><th>Vị thế</th></tr></thead>
+              <tbody>
+                <tr><td>Cú trái tay Eastern, “điều chỉnh nhẹ”; đốt ngón trỏ + đệm gót bàn tay trên cạnh vợt 1 (cú đánh xoáy cuộn)</td><td>Sports Centaur</td><td>Ước tính từ ảnh</td></tr>
+                <tr><td>“Chỉ hơi nghiêng về cách cầm vợt Modified Eastern từ Full Eastern”</td><td>Nghiên cứu ảnh của LiveAbout</td><td>Ước tính từ ảnh; đồng ý với trên trong phạm vi diễn đạt</td></tr>
+                <tr><td>Cú cắt: đốt ngón về phía cạnh vợt 2, “giống cách cầm vợt continental hơn”</td><td>Sports Centaur; Crespo &amp; Milley qua Genevois</td><td>Đồng thuận</td></tr>
+                <tr><td>Cú trái tay Eastern trên “cạnh vợt 3”</td><td>Một số hướng dẫn chất lượng thấp</td><td>Hệ quả đánh số (đếm phía cú thuận tay hoặc tay đối diện) — không phải vị trí bàn tay khác</td></tr>
+                <tr><td>Cách cầm vợt không đổi trong đợt tái thiết 2016–17</td><td>ESPN (2018)</td><td>Được báo cáo; ràng buộc các khẳng định đổi cách cầm vợt cuối sự nghiệp</td></tr>
+                <tr><td>Vị trí sẵn sàng Continental / cách cầm vợt chặn rút gọn khi đỡ giao bóng</td><td>Diễn đàn</td><td>Không tìm thấy nguồn uy tín riêng về Federer — không trình bày như sự thật</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="benchmarks">
+        <h2>Chuẩn tham chiếu cú trái tay một tay đỉnh cao — khung phòng thí nghiệm</h2>
+        <p class="sec-intro">Mọi thứ trong mục này đến từ bài tổng quan bình duyệt của <strong>Genevois, Reid, Rogowski &amp; Crespo (2015)</strong>, <em>Các yếu tố hiệu suất liên quan đến các cú trái tay cuối sân khác nhau trong quần vợt</em> (J Sports Sci Med 14:194–202), và các nghiên cứu mà nó tổng hợp. <strong>Các mẫu là tay vợt đại học, huấn luyện viên và tay vợt nghiệp dư nâng cao đánh bóng phẳng hoặc bóng do máy bắn, thường trong phòng thí nghiệm. Không phần nào được đo trên Federer</strong>, và không phần nào là chuẩn tham chiếu thi đấu. Đây là khung tốt nhất hiện có cho những gì cơ thể của cú trái tay một tay làm — được ghi như vậy, không bao giờ như dữ liệu của Federer.</p>
+
+        <div class="chart-card">
+          <h3>Độ căn chỉnh vai &amp; hông ở cuối vung vợt ra sau</h3>
+          <p class="cap">Độ so với đường biên cuối sân (0° = song song, 90° = vuông góc). Reid &amp; Elliott 2002, 18 tay vợt đại học nam, trên sân — hiển thị chéo sân. Cú trái tay một tay cuộn người <em>sâu hơn</em> so với cú trái tay hai tay trước khi cú vung bắt đầu. Elliott và cộng sự 1989 đo độ căn chỉnh vai của cú trái tay một tay xoáy cuộn còn lớn hơn: 123.0° chéo sân, 129.1° dọc biên.</p>
+          <svg viewBox="0 0 640 250" role="img" aria-label="Biểu đồ cột: ở cuối vung vợt ra sau, vai cú trái tay một tay 117.2 độ và hông 90.1 độ; vai cú trái tay hai tay 79.5 độ và hông 58.0 độ">
+            <g font-family="Public Sans, sans-serif" font-size="13">
+              <line x1="150" y1="20" x2="150" y2="205" stroke="var(--line)" />
+              <text x="142" y="48" text-anchor="end" fill="var(--ink)">Vai 1BH</text>
+              <rect x="150" y="32" width="352" height="24" fill="var(--court)" rx="3" />
+              <text x="510" y="49" fill="var(--ink)" font-weight="700">117.2&deg;</text>
+              <text x="142" y="88" text-anchor="end" fill="var(--ink)">Hông 1BH</text>
+              <rect x="150" y="72" width="270" height="24" fill="var(--court)" opacity="0.55" rx="3" />
+              <text x="428" y="89" fill="var(--ink)" font-weight="700">90.1&deg;</text>
+              <text x="142" y="128" text-anchor="end" fill="var(--ink)">Vai 2BH</text>
+              <rect x="150" y="112" width="239" height="24" fill="var(--blue)" rx="3" />
+              <text x="397" y="129" fill="var(--ink)" font-weight="700">79.5&deg;</text>
+              <text x="142" y="168" text-anchor="end" fill="var(--ink)">Hông 2BH</text>
+              <rect x="150" y="152" width="174" height="24" fill="var(--blue)" opacity="0.55" rx="3" />
+              <text x="332" y="169" fill="var(--ink)" font-weight="700">58.0&deg;</text>
+              <text x="0" y="228" fill="var(--ink-soft)" font-size="12">Dọc biên: 1BH 120.9° / 88.5° · 2BH 87.2° / 68.8° (vai / hông)</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="chart-card">
+          <h3>Rồi mẫu hình đảo ngược: xoay trong giai đoạn tăng tốc</h3>
+          <p class="cap">Khi cú vung về trước bắt đầu, cú trái tay hai tay xoay nhiều hơn hẳn. Vận tốc góc của khung chậu (Akutagawa và cộng sự 2005, qua Genevois) gấp khoảng đôi ở cú trái tay hai tay — cú trái tay một tay tạo tốc độ vợt bằng các đoạn tay thay vì xoay thân người.</p>
+          <svg viewBox="0 0 640 170" role="img" aria-label="Biểu đồ cột: vận tốc góc của khung chậu trong cú vung về trước, cú trái tay hai tay 538.5 độ mỗi giây so với cú trái tay một tay 280.7 độ mỗi giây">
+            <g font-family="Public Sans, sans-serif" font-size="13">
+              <line x1="150" y1="15" x2="150" y2="120" stroke="var(--line)" />
+              <text x="142" y="43" text-anchor="end" fill="var(--ink)">Khung chậu 2BH</text>
+              <rect x="150" y="27" width="430" height="26" fill="var(--blue)" rx="3" />
+              <text x="150" y="72" fill="var(--ink)" font-weight="700" transform="translate(438,0)">538.5 &plusmn; 194.8 &deg;/s</text>
+              <text x="142" y="98" text-anchor="end" fill="var(--ink)">Khung chậu 1BH</text>
+              <rect x="150" y="82" width="224" height="26" fill="var(--court)" rx="3" />
+              <text x="382" y="101" fill="var(--ink)" font-weight="700">280.7 &plusmn; 108.8 &deg;/s</text>
+              <text x="0" y="140" fill="var(--ink-soft)" font-size="12">Độ xoắn thân người: 29.4° (2BH) so với 20.1° (1BH) — Fanchiang và cộng sự 2013.</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Chuẩn tham chiếu (phòng thí nghiệm, không phải Federer)</th><th class="num">1BH</th><th class="num">2BH</th><th>Nguồn &amp; mẫu</th></tr></thead>
+            <tbody>
+              <tr><td>Độ tách tại lúc tiếp xúc bóng (hông trừ vai; + = vai vẫn trễ hơn hông, ngang người)</td><td class="num">+9.2 &plusmn; 7.2&deg;</td><td class="num">&minus;6.4 &plusmn; 4.3&deg;</td><td>Stępień và cộng sự 2011 — 10 huấn luyện viên, phòng thí nghiệm, bóng xốp</td></tr>
+              <tr><td>Độ xoắn thân người trong giai đoạn tăng tốc</td><td class="num">20.1&deg;</td><td class="num">29.4&deg;</td><td>Fanchiang và cộng sự 2013, qua Genevois</td></tr>
+              <tr><td>Góc khuỷu tay tại lúc chạm bóng, xoáy cuộn / xoáy ngược</td><td class="num">~164&deg; / ~170&deg;</td><td class="num">&mdash;</td><td>Bản tổng hợp Genevois của Elliott 1989; Elliott &amp; Christmass 1995; Reid &amp; Elliott 2002</td></tr>
+              <tr><td>Vận tốc cán vợt từ xoay thân người tại lúc tiếp xúc bóng</td><td class="num">0.94 m/s</td><td class="num">2.09 m/s</td><td>Stępień và cộng sự 2011 (SD 0.61 / 0.50)</td></tr>
+              <tr><td>Tốc độ bóng, nam giới trình độ nâng cao, máy bắn bóng</td><td class="num">89.09 &plusmn; 7.52 km/h</td><td class="num">94.62 &plusmn; 8.41 km/h</td><td>Ruiz-Malagón và cộng sự 2022 — khác biệt không có ý nghĩa; độ chính xác 42% so với 44%, cũng không có ý nghĩa</td></tr>
+              <tr><td>Vị trí tiếp xúc bóng</td><td colspan="2">1BH ở phía trước đáng kể so với 2BH (so với điểm giữa hông); xoáy cuộn ở phía trước chân trước. Không có chuẩn tham chiếu centimet nào được công bố.</td><td>Reid &amp; Elliott 2002, qua Genevois</td></tr>
+              <tr><td>Tốc độ đầu vợt, thi đấu đỉnh cao</td><td colspan="2"><strong>Không tìm thấy.</strong> Hawk-Eye báo cáo tốc độ bóng, không phải tốc độ vợt; các đại lượng thay thế trong phòng thí nghiệm (ví dụ vận tốc cổ tay 7.52 m/s của Stępień với bóng xốp) không phải chuẩn tham chiếu đỉnh cao và không được trình bày như vậy.</td><td>&mdash;</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="dont">
+          <h3>Các con số lưu hành trực tuyến — và không qua xác minh</h3>
+          <ul>
+            <li><strong>“90–120° độ tách vai-hông”</strong> (và 45–60° cho cú trái tay hai tay): trộn lẫn độ căn chỉnh vai tuyệt đối (~117–129° ở cuối vung vợt ra sau) với <em>hiệu số</em> tách (~20° độ xoắn thân người; +9.2° tại lúc tiếp xúc bóng). Các định nghĩa khác nhau, được trình bày như một con số.</li>
+            <li><strong>“Tay đánh khóa, thẳng — 180° tại khuỷu tay”</strong> và một <strong>“bất biến tay-vợt 135°”</strong>: không trích dẫn, không phương pháp, và bị mâu thuẫn trực tiếp bởi bản tổng hợp bình duyệt ~164°.</li>
+            <li>Cả hai khẳng định đều truy về một trang duy nhất không trích dẫn (phân tích cú đánh TennisKB, được liệt kê trong Nguồn chỉ để gắn cờ bất đồng). Chúng bị loại khỏi mọi chuẩn tham chiếu trên trang này.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="federer-data">
+        <h2>Các con số của chính Federer — Hawk-Eye, chỉ bóng</h2>
+        <p class="sec-intro">Đây là các con số riêng của Federer duy nhất có thể truy về theo dõi gốc (Hawk-Eye), đạt được qua báo cáo thứ cấp. Hawk-Eye đo trái bóng — tốc độ, độ xoáy, hướng — không bao giờ đo khớp, góc độ hay tốc độ vợt. Các lưu ý phương pháp đi kèm mỗi con số.</p>
+        <div class="stat-grid">
+          <div class="stat">
+            <div class="big">2,653 rpm</div>
+            <div class="lab">Xoáy cuộn cú trái tay — Wimbledon 2016</div>
+            <div class="note">Cao nhất trong số các tay vợt có ≥3 trận đấu (Gasquet 2,652; Nishikori 2,109). Hawk-Eye qua ESPN. Chỉ xoáy cuộn; liệu con số có phải trung bình giải đấu hay không không được nêu rõ ngoài danh sách.</div>
+          </div>
+          <div class="stat">
+            <div class="big">66.1 mph</div>
+            <div class="lab">Tốc độ cú trái tay trung bình — ATP 2018–2020</div>
+            <div class="note">≥10 trận đấu Hawk-Eye, qua phân tích ATP của O’Shannessy (thứ cấp). Dẫn đầu: Basilashvili 71.2, Nadal 69.8, Djokovic 67.3. Federer ở nhóm giữa — nhất quán với tỉ lệ cú cắt của ông.</div>
+          </div>
+          <div class="stat">
+            <div class="big">29%</div>
+            <div class="lab">Cú trái tay trong đường bóng dọc biên — 2018–19</div>
+            <div class="note">20 trận đấu (14–6), đối thủ thuận tay phải, Hawk-Eye qua ATP Beyond The Numbers. Đối thủ: 24%. Federer chéo sân 47% so với 55% của đối thủ. So với Thiem, Madrid 2019: 45% dọc biên so với 18% của Thiem.</div>
+          </div>
+          <div class="stat">
+            <div class="big">548 rpm</div>
+            <div class="lab">Trung bình độ xoáy mọi cú trái tay — ATP 2018–2020</div>
+            <div class="note"><strong>Không thể so sánh</strong> với con số tại Wimbledon: trung bình này bao gồm cú cắt, mà xoáy ngược của nó kéo trung bình xuống. Chính nguồn lưu ý tần suất cú cắt của Federer làm giảm xếp hạng. Trích dẫn nó đơn lẻ sẽ ngụ ý sai rằng ông đánh phẳng.</div>
+          </div>
+        </div>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Bộ dữ liệu</th><th>Bối cảnh tốc độ cú trái tay</th><th>Phương pháp / lưu ý</th></tr></thead>
+            <tbody>
+              <tr><td>Australian Open 2014–2016 (Tennis Australia Game Insight Group, Hawk-Eye)</td><td>Trung bình của các tay vợt ATP 60–75 mph tại lúc chạm bóng. Wawrinka (1BH) cao nhất ở 75 mph; Djokovic 72; Nadal 71. <strong>Federer trong nhóm dưới 70 mph</strong> — giá trị chính xác của ông chỉ xuất hiện trong biểu đồ, không phải trong văn bản, và không được bịa ra ở đây.</td><td>7 sân, chỉ cú trái tay trong cuộc/cú thắng điểm, ≥2 trận đấu</td></tr>
+              <tr><td>Wimbledon 2016 (Hawk-Eye qua ESPN)</td><td>Trung bình cú trái tay nhanh nhất: Gasquet (1BH) 76 mph, Nishikori 75, Cilic 73, Goffin 73, Berdych 72. Federer không trong top 5.</td><td>Tay vợt ≥3 trận đấu; định nghĩa “trung bình nhanh nhất” không được nêu đầy đủ</td></tr>
+              <tr><td>ATP 2018–2020 (Infosys, qua O’Shannessy)</td><td>Federer trung bình 66.1 mph; dẫn đầu độ xoáy Sinner 1,858 rpm (mọi cú trái tay).</td><td>≥10 trận đấu Hawk-Eye; báo cáo thứ cấp</td></tr>
+              <tr><td>Độ xoáy cú cắt của Federer (Yandell, video tốc độ cao)</td><td>Tối đa ~5,300 rpm; trung bình ~3,700 rpm.</td><td><strong>Chỉ qua chuỗi thứ cấp.</strong> Nguồn duy nhất (John Yandell, Tennisplayer.net); bài viết gốc bị khóa trả phí và không được truy cập trực tiếp. Cỡ mẫu và phương pháp đếm chưa được xác minh.</td></tr>
+              <tr><td>Tốc độ cú trái tay tối đa của Federer</td><td><strong>Không tìm thấy con số đã xác minh.</strong> Các khẳng định về cú đánh đơn lẻ trên diễn đàn và truyền hình không được sử dụng.</td><td>&mdash;</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="frame-note"><strong>Đọc các danh sách tốc độ:</strong> các cú trái tay một tay đỉnh cao không chậm hơn — Wawrinka và Gasquet đứng đầu các danh sách tốc độ trung bình. Cá nhân Federer ở nhóm giữa về tốc độ, phù hợp với lối chơi xây dựng trên sự đa dạng: con số xoáy cuộn (2,653 rpm) và tỉ lệ dọc biên (29%) là nơi cú trái tay của ông tách biệt. Mẫu hình cú thắng điểm/lỗi: không tìm thấy tỉ lệ cú thắng điểm/lỗi cú trái tay trong sự nghiệp của Federer từ bộ dữ liệu gốc — chỉ các mục thứ cấp từng trận đơn lẻ, không được khái quát hóa ở đây.</div>
+      </section>
+
+      <section id="compare">
+        <h2>Một tay so với hai tay — tài liệu kết luận gì</h2>
+        <p class="sec-intro">Genevois và cộng sự 2015: “không nghiên cứu nào đưa ra câu trả lời dứt khoát” về tính ưu việt. Vận tốc vợt, vận tốc bóng và độ chính xác có thể so sánh được; chiến lược phối hợp là điều khác biệt.</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th></th><th>Một tay</th><th>Hai tay</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Nguồn lực</strong></td><td>Các chuyển động xoay chi trên theo đoạn; mô-men khép hông của chân trước khởi động</td><td>Dẫn động bằng thân người; mô-men duỗi hông của chân sau; vận tốc góc của khung chậu cao hơn ~2×</td></tr>
+              <tr><td><strong>Cấu trúc chuỗi</strong></td><td>Chuỗi động lực mở, 7 bậc tự do (Stępień)</td><td>Chuỗi động lực khép, 8 bậc tự do</td></tr>
+              <tr><td><strong>Tại lúc tiếp xúc bóng</strong></td><td>Vai vẫn trễ hơn hông (+9.2°), cơ thể ngang người; tiếp xúc bóng ở phía trước hơn</td><td>Vai đã xoay qua hông (−6.4°); tiếp xúc bóng gần cơ thể hơn</td></tr>
+              <tr><td><strong>Đầu ra được đo</strong></td><td colspan="2">Tốc độ bóng 89.09 so với 94.62 km/h và độ chính xác 42% so với 44% — cả hai khác biệt đều không có ý nghĩa (Ruiz-Malagón 2022, nam giới trình độ nâng cao). Lưu ý: các hàng cá nhân trong Bảng 1 của bài báo đó dường như bị hoán vị so với tổng số trong phần thảo luận; các giá trị thảo luận được trích dẫn ở đây.</td></tr>
+              <tr><td><strong>Đánh đổi chấn thương</strong></td><td>Tải trọng khuỷu tay/cổ tay — cú đánh một tay không đúng liên quan đến viêm lồi cầu ngoài xương cánh tay trong dịch tễ học được trích dẫn</td><td>Tải trọng thắt lưng lớn hơn; xoay trục vai-so với-khung chậu nhỏ hơn (Kawasaki và cộng sự 2005: cú trái tay một tay cho thấy mô-men thắt lưng thấp hơn)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top:28px;">Đợt tái thiết cuối sự nghiệp (2013–2017)</h3>
+        <p>Báo cáo hội tụ (ESPN 2018 dạng dài; Tennis.com 2017): cây vợt đi từ <strong>90 inch vuông đến 97 inch vuông</strong> — quyết định năm 2013 sau một mùa hè kém và các vấn đề lưng, ổn định năm 2014 sau thử nghiệm nguyên mẫu (với một lần quay lại ngắn). Theo Federer và các huấn luyện viên của ông: biên độ và điểm ngọt lớn hơn, ít đánh lệch hơn, lực dễ hơn, nhiều lựa chọn cú trái tay hơn; kiểm soát ban đầu khó hơn. Trong thời gian nghỉ chấn thương năm 2016, đợt chỉnh lại với Ljubičić và Lüthi bổ sung: đứng gần đường biên cuối sân hơn, đánh bóng sớm hơn trên đường lên, đỡ giao bóng xoáy cuộn tấn công thay vì gọt và cắt bóng, điều chỉnh bộ chân để đánh vào trong, và tăng cường thân trên cho cú đánh bùng nổ. Cách cầm vợt đã <strong>không</strong> thay đổi. Federer, Indian Wells 2017: “Tôi nghĩ cú trái tay đã tốt hơn vì tôi đã dành rất nhiều giờ với cây vợt… Tôi đã tự tin hơn khi bước vào bóng.” Không tồn tại chênh lệch mph, rpm hay tỉ lệ lỗi trước/sau đã công bố nào có thể quy cho riêng cây vợt — bất kỳ khẳng định “+X mph sau 2014” nào cũng sẽ là bịa đặt.</p>
+      </section>
+
+      <section id="drills">
+        <h2>Bài tập cho tay vợt phong trào — 3.0 đến 5.0 NTRP</h2>
+        <p class="sec-intro">Từ các nguồn huấn luyện uy tín (Feel Tennis, TennisPrimer, SwingVision) — đồng thuận huấn luyện, không phải thử nghiệm có đối chứng; không tìm thấy nghiên cứu hiệu quả bài tập bình duyệt nào cho cú trái tay một tay ở người lớn 3.0–5.0. Trước hết một bối cảnh: qua >250,000 buổi SwingVision, tốc độ cú trái tay trung bình chỉ tăng từ 41.3 mph (3.0) đến 45.5 mph (5.0) — tốc độ hầu như không tách biệt các trình độ. Động tác xoay, điểm tiếp xúc và độ sâu mới tách biệt.</p>
+        <div class="drill-grid">
+          <div class="drill">
+            <h3>1 · Đổi cách cầm vợt bên trong xoay người chuẩn bị</h3>
+            <p>Tìm cú trái tay Eastern bằng cảm giác: vợt vuông góc ở hông như “thanh kiếm trên thắt lưng”, bàn tay thuận ở trên, hơi chéo, ngón cái giữa ngón trỏ và ngón giữa (Feel Tennis). Kiểm tra mặt lưới hướng đúng tại điểm tiếp xúc tưởng tượng mà không vặn cổ tay (TennisPrimer).</p>
+            <ul>
+              <li>Tập mô phỏng: 5 lần lặp lại chậm dừng tại điểm tiếp xúc tưởng tượng (phía trước), rồi 5 lần liên tục.</li>
+              <li>Gợi ý: đổi cách cầm vợt <em>trong lúc</em> xoay người sau bước nhảy tách chân; tay không thuận kéo vợt, tay thuận kháng lại nhẹ.</li>
+              <li>Các điểm kiểm tra: ngực ngang người, cách cầm vợt đã đặt trước cú vung về trước, bàn tay ngay dưới vai, cả hai mắt nhìn bóng.</li>
+            </ul>
+          </div>
+          <div class="drill">
+            <h3>2 · Bước vào, chân trước chịu trọng lượng</h3>
+            <p>Bóng đưa ở tư thế đứng trung lập: bước xê dịch, bước vào với các ngón chân trước hướng về điểm tiếp xúc, gối gập, trọng lượng lên chân trước, ngón chân sau nhẹ (Feel Tennis; TennisPrimer giai đoạn 2–3).</p>
+            <ul>
+              <li>Sân ngắn, bóng đưa cao ngang eo: 10 trái bóng, mục tiêu 7/10 kiểm soát vào ô giao bóng, cú vung vừa phải.</li>
+              <li>Sửa điểm tiếp xúc chật chội bằng khoảng cách, không phải bằng cách thay đổi cú vung.</li>
+            </ul>
+          </div>
+          <div class="drill">
+            <h3>3 · Tiếp xúc bóng phía trước, cổ tay giữ tĩnh</h3>
+            <p>Gợi ý: “qua bóng, rồi lên trên” (TennisPrimer); “đón bóng thật phía trước cho đến khi bóng bay nhẹ nhàng” (Feel Tennis). Bắt đầu ở chiều cao eo; tay duỗi thoải mái, không bao giờ khóa cứng; xoáy cuộn từ đường vung, không phải từ cổ tay.</p>
+            <ul>
+              <li>Tiếp xúc bóng muộn? Xoay sớm hơn và rút ngắn đưa vợt ra sau — đừng vẩy cổ tay để bắt kịp.</li>
+            </ul>
+          </div>
+          <div class="drill">
+            <h3>4 · Giữ kết thúc ngang người</h3>
+            <p>Vợt cao và ra ngoài, tay tự do ở phía sau, ngực không xoay về lưới cho đến khi vợt đã qua điểm tiếp xúc; kết thúc bằng kiểm tra thăng bằng (Feel Tennis; TennisPrimer; SwingVision: “giữ ngang người, lên và ra ngoài, không qua ngang”).</p>
+            <ul>
+              <li>Cấu trúc luyện tập (SwingVision): 10 min các đường bóng nhắm sâu đếm số bóng qua vạch giao bóng; 10 min chỉ xoáy cuộn trên eo (không cắt bóng); các điểm chỉ cú trái tay chéo sân.</li>
+              <li>Thêm độ sâu trước tốc độ, từng độ khó một. Bóng cao: lùi lại và để bóng rơi xuống trước khi học căn thời điểm trên đường lên.</li>
+            </ul>
+          </div>
+          <div class="drill">
+            <h3>5 · Cú cắt — thay đổi nhịp độ, không phải mặc định</h3>
+            <p>Cách cầm vợt Continental, đường từ cao xuống thấp, giữ ngang người, tay còn lại tách ra phía sau (đồng thuận huấn luyện; Genevois mang khuyến nghị Continental của Crespo &amp; Milley). Cú trái tay chỉ cắt bóng trở nên dễ đoán (SwingVision).</p>
+          </div>
+          <div class="drill">
+            <h3>Lưu ý an toàn khuỷu tay</h3>
+            <p>Genevois và cộng sự: kỹ thuật một tay không đúng liên quan đến viêm lồi cầu ngoài xương cánh tay. Các thói quen bảo vệ từ tài liệu: vung vợt ra sau đủ dài (vung ra sau ngắn làm lực chạm bóng đỉnh tăng khoảng gấp đôi trong Wu và cộng sự 2001), cổ tay chắc chuyển sang duỗi, và tránh khuỷu tay dẫn trước, mặt vợt mở, hoặc tiếp xúc thấp trên mặt lưới. Hãy nhờ huấn luyện viên đánh giá khi đau khuỷu tay — trang này không chẩn đoán.</p>
+          </div>
+        </div>
+        <div class="dont">
+          <h3>Những gì không nên sao chép từ Federer</h3>
+          <ul>
+            <li><strong>Vẻ ngoài tay khóa.</strong> Ảnh gợi ý một cánh tay thẳng; khuỷu tay cú trái tay một tay được đo là ~164°, không phải 180°. Khóa khuỷu tay là phiên bản có nguy cơ chấn thương của cú đánh.</li>
+            <li><strong>Cú cắt dốc.</strong> Con số cú cắt ~5,300 rpm (bản thân chỉ có nguồn thứ cấp) đến từ một cú vung xuống dốc, nạp lực cổ tay được xây dựng qua nhiều thập kỷ. Cú cắt phong trào: kiểm soát, từ cao xuống thấp, thay đổi nhịp độ.</li>
+            <li><strong>Căn thời điểm trên đường lên trước xoáy cuộn nặng.</strong> Đợt tái thiết 2017 hiệu quả nhờ khả năng dự đoán đỉnh cao và hàng nghìn giờ. Ở trình độ phong trào, hãy lùi thêm một bước và để bóng cao rơi vào vùng cao ngang eo trước.</li>
+            <li><strong>Cú đánh khi chạy như bài tập chính.</strong> Cú chạy dọc biên của reel là một điểm nhấn một ví dụ, không phải mẫu hình để rèn. Hãy rèn cú đánh bước vào đứng yên; cú chạy là điều nó trở thành dưới áp lực.</li>
+            <li><strong>Sao chép ảnh kết thúc.</strong> Federer hướng về lưới trong ảnh tĩnh là thu hồi vị trí sau tiếp xúc bóng. Qua lúc tiếp xúc bóng, ông ngang người — hãy sao chép phần ngang người.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="limits">
+        <h2>Giới hạn đọc khung hình</h2>
+        <div class="plain-list">
+          <ul>
+            <li>Reel nguồn là một đoạn clip đã biên tập dài 12.6 giây chứa <strong>một</strong> cú trái tay. Không phép đo cú vung nào được xác minh bằng khung hình được lấy từ nó, và không điều nào nên được suy ra từ nó.</li>
+            <li>Cú đánh được quay từ góc máy truyền hình rộng: các cạnh vợt của cách cầm vợt và điểm tiếp xúc chính xác <strong>không thể đọc một cách đáng tin cậy</strong> ở khoảng cách đó. Mọi điều về cách cầm vợt trên trang này đến từ các nghiên cứu ảnh đã công bố, không phải từ các khung hình này.</li>
+            <li>Bảng tỉ số (Federer 1–0 game, 15–30 → 30–30 so với Roddick) và đồ họa “FEDERER’S BACKHAND” là lớp phủ của đài truyền hình. Bối cảnh sự kiện — biểu diễn so với trận đấu tour — chưa được xác nhận từ đoạn clip.</li>
+            <li>Chỉ quan sát từ các khung hình: Federer trong áo polo Uniqlo xanh lá đậm và quần ngắn đen trên sân cứng US Open; một điểm trong đường bóng thắng bằng cú trái tay khi chạy dọc biên; các cảnh phản ứng của khán giả theo sau. Đó là toàn bộ mức độ mà chính đoạn phim thiết lập.</li>
+            <li>Quay chậm ở đây là kéo giãn đồng đều 0.5× của cùng đoạn phim 30 fps — nó hỗ trợ xem nhưng không thêm độ phân giải thời gian, vì vậy các khẳng định về thời lượng tiếp xúc bóng hay căn thời điểm không thể suy ra từ nó.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="unverified">
+        <h2>Không thể xác minh</h2>
+        <p class="sec-intro">Được nêu rõ ràng, để không điều gì trên trang này vay mượn thẩm quyền mà nó không có:</p>
+        <div class="plain-list">
+          <ul>
+            <li>Bất kỳ dữ liệu ghi chuyển động, bàn đo lực hay EMG nào <strong>trên chính Federer</strong> — góc khớp, vận tốc góc, độ tách hông-vai, chiều cao tiếp xúc bóng tính bằng cm, tốc độ đầu vợt. Các tìm kiếm chỉ trả về tài liệu cú trái tay một tay nói chung.</li>
+            <li>Của Federer — <strong>tốc độ tối đa</strong> của bóng cú trái tay từ Hawk-Eye hoặc radar với phương pháp được nêu.</li>
+            <li>Của Federer — <strong>tốc độ đầu vợt</strong> trong thi đấu, ở bất kỳ đơn vị nào.</li>
+            <li>Của Federer — <strong>chiều cao tiếp xúc bóng hoặc khoảng cách phía trước</strong> tính bằng cm/m — chỉ định tính “phía trước chân trước” và “eo lý tưởng, cao ngang vai yếu.”</li>
+            <li>Của Federer — <strong>góc vai tại lúc tiếp xúc bóng</strong> tính bằng độ.</li>
+            <li>Trong sự nghiệp, <strong>tỉ lệ cú thắng điểm/lỗi của cú trái tay</strong>, tỉ lệ cú thắng điểm dọc biên, hoặc tỉ lệ lỗi theo chiều cao tiếp xúc bóng — chỉ tồn tại dữ liệu hướng bóng qua 20 trận đấu và giai thoại từng trận đơn lẻ. (Hai mục từng trận đơn lẻ chỉ xuất hiện ở mức tìm kiếm — 14 cú thắng điểm bằng cú trái tay trong trận chung kết Australian Open 2017 theo bản tóm tắt PDF thứ cấp, và một phân tích lỗi trận chung kết Olympic 2012 với phương pháp không rõ ràng — không mục nào được xác minh đối chiếu với thống kê chính thức, nên không mục nào được sử dụng.)</li>
+            <li>Bất kỳ <strong>chênh lệch trước/sau khi đổi vợt</strong> định lượng nào (tốc độ, độ xoáy, hoặc lỗi, 90 so với 97 inch vuông).</li>
+            <li>Con số cú cắt 5,300 rpm của Yandell — <strong>dữ liệu gốc</strong> — bài viết trên Tennisplayer.net bị khóa trả phí và không được truy cập; cỡ mẫu, phương pháp đếm và ngày tháng chưa được xác minh ngoài các bản tóm tắt thứ cấp.</li>
+            <li>Cơ sinh học cú trái tay khi chạy ngoài ví dụ video PTR TennisGate duy nhất.</li>
+            <li>Hiệu quả của bài tập <strong></strong> — không có thử nghiệm có đối chứng cho người lớn 3.0–5.0; bảng tốc độ NTRP là dữ liệu độc quyền của SwingVision mà dữ liệu gốc không thể kiểm toán.</li>
+            <li>Các khẳng định 135° / 180° / 90–120° của TennisKB — không tìm thấy trích dẫn; được coi là không nguồn và bị loại khỏi chuẩn tham chiếu.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="sources">
+        <h2>Nguồn</h2>
+        <p class="sec-intro">Tất cả được đọc ngày 2026-11-28. Bình duyệt trước, rồi dữ liệu theo dõi, huấn luyện và báo chí. Theo dõi gốc (Hawk-Eye) được truy cập qua báo cáo thứ cấp trong mọi trường hợp, và được ghi như vậy.</p>
+        <ol class="sources">
+          <li><span class="tag">Tổng quan bình duyệt</span> Genevois, Reid, Rogowski &amp; Crespo (2015). Các yếu tố hiệu suất liên quan đến các cú trái tay cuối sân khác nhau trong quần vợt: Một bài tổng quan. J Sports Sci Med 14:194–202. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4306773/">pmc.ncbi.nlm.nih.gov/articles/PMC4306773</a></li>
+          <li><span class="tag">Bình duyệt</span> Stępień, Bober &amp; Zawadzki (2011). Động học của thân người và chi trên trong cú trái tay một tay và hai tay. J Hum Kinet 30:37–47. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3588639/">pmc.ncbi.nlm.nih.gov/articles/PMC3588639</a></li>
+          <li><span class="tag">Bình duyệt</span> Ruiz-Malagón và cộng sự (2022). Khác biệt động học giữa cú trái tay một tay và hai tay bằng con quay hồi chuyển. Int J Racket Sports Sci 4(1):16–24. <a href="https://journal.racketsportscience.org/index.php/ijrss/article/download/64/125?inline=1">journal.racketsportscience.org</a></li>
+          <li><span class="tag">Bình duyệt (tóm tắt)</span> Kawasaki và cộng sự (2005). Mô-men cột sống thắt lưng dưới trong cú trái tay một tay và hai tay. Int J Sports Med 26:617–621. <a href="https://www.thieme-connect.com/products/ejournals/abstract/10.1055/s-2004-830338">thieme-connect.com</a></li>
+          <li><span class="tag">Theo dõi qua ESPN</span> ESPN (2016). Nam Wimbledon 2016: 5 top 5 hấp dẫn (Hawk-Eye). <a href="https://www.espn.ph/tennis/story/_/id/16979897/wimbledon-men-2016-5-fascinating-top-5s">espn.ph</a></li>
+          <li><span class="tag">Theo dõi, gần gốc</span> Tennis Australia Game Insight Group qua On The T (2016). Bảng xếp hạng AO — Tốc độ cú trái tay (Hawk-Eye, AO 2014–2016). <a href="http://on-the-t.github.io/2016/10/22/AOLeaderboard-Backhand-Speed/">on-the-t.github.io</a></li>
+          <li><span class="tag">Theo dõi qua bản sao</span> Infosys ATP Beyond The Numbers, qua bản sao TennisCourtsMap. Cú thuận tay săn cú trái tay qua lăng kính Federer (20 trận đấu, 2018–2019). <a href="https://www.tenniscourtsmap.com/forehands-hunting-backhands-through-a-federer-lens/">tenniscourtsmap.com</a></li>
+          <li><span class="tag">Theo dõi, thứ cấp</span> TennisWorldUSA, báo cáo phân tích ATP 2018–2020 của O’Shannessy. <a href="https://www.tennisworldusa.org/tennis/news/ATP_Tennis/87421/who-among-roger-federer-nadal-and-djokovic-has-the-most-powerful-backhand/">tennisworldusa.org</a> (cũng được tóm tắt trong PDF Athletic Performance Academy Tennis Conditioning Blueprint)</li>
+          <li><span class="tag">Đo lường video thứ cấp</span> SoCal Adult Tennis, tóm tắt các phép đo độ xoáy cú cắt trên Tennisplayer.net của John Yandell (bản gốc bị khóa trả phí, không được truy cập). <a href="https://socaladulttennis.com/technique/backhand-slice/">socaladulttennis.com</a></li>
+          <li><span class="tag">Phân tích huấn luyện</span> Sports Centaur. Cách cầm vợt trái tay của Federer — Phân tích đầy đủ. <a href="https://sportscentaur.com/federer-backhand-grip-the-full-analysis/">sportscentaur.com</a></li>
+          <li><span class="tag">Nghiên cứu ảnh</span> LiveAbout. Nghiên cứu ảnh về cú trái tay của Roger Federer. <a href="https://www.liveabout.com/photo-study-of-roger-federers-backhand-3208159">liveabout.com</a></li>
+          <li><span class="tag">Huấn luyện</span> Feel Tennis. Kỹ thuật cú trái tay một tay trong 6 bước. <a href="https://www.feeltennis.net/one-handed-backhand-technique/">feeltennis.net</a></li>
+          <li><span class="tag">Phân tích video</span> PTR TennisGate. Chính xác trong từng bước — cú trái tay khi chạy của Federer. <a href="https://ptr.tennisgate.com/precision-in-every-step-federers-backhand-on-the-run/">ptr.tennisgate.com</a></li>
+          <li><span class="tag">Huấn luyện</span> TennisPrimer. Cú trái tay một tay: Kỹ thuật và tiến trình luyện tập cho người mới bắt đầu. <a href="https://www.tennisprimer.com/blog/one-handed-backhand">tennisprimer.com</a></li>
+          <li><span class="tag">Dữ liệu huấn luyện</span> SwingVision Blog. Cách cải thiện cú trái tay của bạn (>250,000 buổi). <a href="https://blog.swing.vision/2026/10/07/how-to-improve-your-backhand/">blog.swing.vision</a></li>
+          <li><span class="tag">Báo chí</span> ESPN (2018). Tái thiết, khôi phục, cứu chuộc: Cú đánh đã cứu sự nghiệp của Federer. <a href="https://www.espn.ph/tennis/story/_/id/23934756/wimbledon-rebuild-restore-redeem-shot-salvaged-roger-federer-career">espn.ph</a></li>
+          <li><span class="tag">Báo chí</span> Tennis.com (2017). Roger Federer ghi nhận việc chuyển sang vợt lớn hơn giúp cải thiện cú trái tay. <a href="https://www.tennis.com/news/articles/roger-federer-credits-switch-to-bigger-racquet-for-improved-backhand">tennis.com</a></li>
+          <li><span class="tag">Đoạn phim</span> US Open Tennis Championships (trang Facebook chính thức). Reel Federer so với Roddick, đăng ngày 2026-08-26. <a href="https://www.facebook.com/reel/1034396725890543/">facebook.com/reel/1034396725890543</a></li>
+          <li><span class="tag">Đã gắn cờ — không nguồn</span> TennisKB. Cơ sinh học tiếp xúc cú trái tay 135 độ. Chỉ được trích dẫn để ghi lại bất đồng; các khẳng định 135° / 180° / 90–120° của nó không mang trích dẫn và không được dùng làm chuẩn tham chiếu. <a href="https://tenniskb.github.io/stroke-analysis/biomechanics/backhand-135-degree-contact-biomechanics/">tenniskb.github.io</a></li>
+        </ol>
+      </section>
+
+      <footer>
+        Nghiên cứu được biên soạn ngày 2026-11-28. Các con số riêng của Federer là tổng hợp theo dõi bóng Hawk-Eye đạt được qua báo cáo thứ cấp; mọi góc khớp và vận tốc đều từ các nghiên cứu bình duyệt về tay vợt đại học, huấn luyện viên và tay vợt nghiệp dư nâng cao — không bao giờ từ Federer. Ở những chỗ các nguồn bất đồng, bất đồng được hiển thị thay vì được giải quyết.
+      </footer>
+    </div>
+
+    <script>
+      // Label table cells from their column headers so the stacked
+      // phone layout keeps each value attached to its column name.
+      (function () {
+        document.querySelectorAll('.tbl-wrap table').forEach(function (table) {
+          var heads = Array.prototype.map.call(table.querySelectorAll('thead th'), function (th) {
+            return th.textContent.trim();
+          });
+          if (!heads.length) return;
+          table.querySelectorAll('tbody tr').forEach(function (tr) {
+            var col = 0;
+            Array.prototype.forEach.call(tr.children, function (td) {
+              var span = parseInt(td.getAttribute('colspan') || '1', 10);
+              var label = heads.slice(col, col + span).filter(Boolean).join(' / ');
+              if (label) td.setAttribute('data-label', label);
+              col += span;
+            });
+          });
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.phase-tabs [role="tab"]'));
+        function select(tab) {
+          tabs.forEach(function (t) {
+            var on = t === tab;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            var panel = document.getElementById(t.getAttribute('aria-controls'));
+            if (panel) panel.hidden = !on;
+          });
+        }
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener('click', function () { select(tab); });
+          tab.addEventListener('keydown', function (e) {
+            var j = null;
+            if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+            if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+            if (j !== null) { e.preventDefault(); select(tabs[j]); tabs[j].focus(); }
+          });
+        });
+      })();
+    </script>
+  
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Điều hướng nghiên cứu">
+      <a href="index-vi.html">← Mục lục nghiên cứu</a>
+      <a href="index-vi.html">Tất cả nghiên cứu</a>
+      <a href="one-handed-backhand-elite-vi.html">Cú trái tay một tay đỉnh cao: Dimitrov, Wawrinka… →</a>
+    </nav>
+
+    <footer class="tu-footer">
+      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Unified Library · Tennis Future Lab · <a href="index-vi.html">Mục lục nghiên cứu</a></div>
+    </footer>
+  </div>
+</body>
+</html>
