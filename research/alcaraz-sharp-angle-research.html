@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../styles.css">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Alcaraz Sharp Angles &amp; Court Geometry — Winning at the Net</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#f4f6f2;
+    --surface:#ffffff;
+    --surface-2:#e9efe7;
+    --ink:#182119;
+    --ink-soft:#3d4a3f;
+    --muted:#5c6b5e;
+    --line:#d3dbd0;
+    --accent:#1c6b41;
+    --accent-ink:#ffffff;
+    --accent-soft:#dcefe2;
+    --clay:#a34d24;
+    --clay-soft:#f6e3d6;
+    --warn-bg:#fdf3e3;
+    --warn-line:#e3c98f;
+    --warn-ink:#5f4510;
+    --court:#2e7d4f;
+    --court-line:#ffffff;
+    --bar-a:#1c6b41;
+    --bar-t:#9db3a2;
+    --shadow:0 1px 3px rgba(20,35,24,.10),0 6px 18px rgba(20,35,24,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0f1410;
+      --surface:#1a211b;
+      --surface-2:#232d24;
+      --ink:#e9efe9;
+      --ink-soft:#c6d2c7;
+      --muted:#9fb0a1;
+      --line:#33402f;
+      --accent:#63c98c;
+      --accent-ink:#0d1a10;
+      --accent-soft:#1e3527;
+      --clay:#e59a6b;
+      --clay-soft:#3a2718;
+      --warn-bg:#33290f;
+      --warn-line:#6b551f;
+      --warn-ink:#f0d48a;
+      --court:#256b41;
+      --court-line:#e9f2ea;
+      --bar-a:#63c98c;
+      --bar-t:#5d7263;
+      --shadow:0 1px 3px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;line-height:1.62;
+  }
+  button,[role="button"],select,summary{ min-height:2.25rem; }
+  a{color:var(--accent);text-underline-offset:2px}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px 72px}
+  header.masthead{padding:44px 0 8px}
+  .kicker{
+    font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--clay);margin:0 0 12px;
+  }
+  h1{
+    font-family:"Spectral",Georgia,serif;font-weight:700;
+    font-size:clamp(1.9rem,5.2vw,2.9rem);line-height:1.14;margin:0 0 14px;letter-spacing:-.01em;
+  }
+  .lede{font-size:1.13rem;color:var(--ink-soft);margin:0 0 10px;max-width:46em}
+  .meta{font-size:.9rem;color:var(--muted);margin:0}
+  h2{
+    font-family:"Spectral",Georgia,serif;font-weight:600;
+    font-size:clamp(1.45rem,3.6vw,1.9rem);line-height:1.22;
+    margin:52px 0 6px;padding-top:26px;border-top:2px solid var(--line);
+  }
+  h2 .no{color:var(--clay);font-size:.72em;margin-right:.45em}
+  h3{font-size:1.08rem;font-weight:700;margin:26px 0 6px}
+  p{margin:10px 0}
+  .sub{color:var(--muted);margin:0 0 14px;font-size:.98rem}
+  ul,ol{margin:10px 0 10px 1.25em;padding:0}
+  li{margin:7px 0}
+  strong{font-weight:700}
+  .tag{
+    display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    padding:2px 8px;border-radius:999px;vertical-align:middle;margin-left:6px;white-space:nowrap;
+  }
+  .tag-primary{background:var(--accent-soft);color:var(--accent)}
+  .tag-peer{background:var(--accent-soft);color:var(--accent)}
+  .tag-unofficial{background:var(--clay-soft);color:var(--clay)}
+  .tag-secondary{background:var(--surface-2);color:var(--ink-soft)}
+  .tag-coach{background:var(--surface-2);color:var(--ink-soft)}
+  /* Videos */
+  .video-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0 6px}
+  @media (max-width:640px){ .video-grid{grid-template-columns:1fr} }
+  figure.vid{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:var(--shadow)}
+  figure.vid video{width:100%;display:block;background:#000;aspect-ratio:9/16;max-height:560px;object-fit:contain}
+  figure.vid figcaption{padding:10px 14px 12px;font-size:.92rem;color:var(--ink-soft)}
+  figure.vid figcaption b{color:var(--ink)}
+  .limits{
+    background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink);
+    border-radius:10px;padding:14px 18px;margin:16px 0;font-size:.96rem;
+  }
+  .limits b{color:inherit}
+  .limits p{margin:4px 0}
+  /* Takeaways */
+  .takeaways{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:8px 24px 14px;margin:18px 0}
+  .takeaways li{margin:11px 0}
+  /* Stat cards */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+  @media (max-width:640px){ .stats{grid-template-columns:1fr} }
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;box-shadow:var(--shadow)}
+  .stat .big{font-family:"Spectral",Georgia,serif;font-size:2rem;font-weight:700;line-height:1.05;color:var(--accent)}
+  .stat .lbl{font-size:.92rem;color:var(--ink-soft);margin-top:6px}
+  /* Tables */
+  .tbl{width:100%;border-collapse:collapse;margin:16px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:.97rem}
+  .tbl caption{text-align:left;font-weight:700;padding:12px 14px 4px;background:var(--surface)}
+  .tbl th,.tbl td{padding:9px 14px;text-align:left;border-top:1px solid var(--line);vertical-align:top}
+  .tbl thead th{border-top:none;background:var(--surface-2);font-size:.85rem;letter-spacing:.03em}
+  .tbl td.num,.tbl th.num{text-align:right;font-variant-numeric:tabular-nums}
+  @media (max-width:560px){
+    .tbl thead{display:none}
+    .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+    .tbl tr{border-top:1px solid var(--line);padding:6px 0}
+    .tbl tr:first-child{border-top:none}
+    .tbl td{border-top:none;padding:4px 14px;display:flex;justify-content:space-between;gap:16px}
+    .tbl td::before{content:attr(data-l);font-weight:600;color:var(--muted);font-size:.88rem}
+    .tbl td.num{text-align:right}
+    .tbl td:first-child{font-weight:700}
+    .tbl td:first-child::before{content:""}
+  }
+  /* Court diagram */
+  .court-box{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:18px;margin:18px 0}
+  .court-box svg{width:100%;height:auto;display:block;max-width:430px;margin:0 auto}
+  .toggles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0 4px}
+  .toggles button{
+    font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;
+    padding:8px 16px;border-radius:999px;border:1.5px solid var(--accent);
+    background:var(--surface);color:var(--accent);
+  }
+  .toggles button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+  .toggles button:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+  .court-note{text-align:center;color:var(--muted);font-size:.9rem;margin:8px 0 2px}
+  /* Bars */
+  .bars{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:18px 20px 10px;margin:18px 0}
+  .bars h3{margin-top:0}
+  .bar-row{margin:0 0 16px}
+  .bar-row .bl{display:flex;justify-content:space-between;font-size:.94rem;margin-bottom:4px;gap:12px}
+  .bar-row .bl b{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .track{height:14px;background:var(--surface-2);border-radius:7px;overflow:hidden}
+  .fill{height:100%;border-radius:7px}
+  .fill-a{background:var(--bar-a)} .fill-t{background:var(--bar-t)}
+  .legend{display:flex;gap:20px;font-size:.88rem;color:var(--muted);margin:2px 0 10px;flex-wrap:wrap}
+  .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  /* Two-col panels */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+  @media (max-width:640px){ .duo{grid-template-columns:1fr} }
+  .panel{border:1px solid var(--line);border-radius:10px;padding:6px 20px 14px;background:var(--surface);box-shadow:var(--shadow)}
+  .panel.works{border-top:5px solid var(--accent)}
+  .panel.fails{border-top:5px solid var(--clay)}
+  .panel h3{margin-top:14px}
+  .notcopy{background:var(--clay-soft);border:1px solid var(--line);border-radius:10px;padding:6px 20px 14px;margin:18px 0}
+  .notcopy h3{color:var(--clay)}
+  .callout{background:var(--accent-soft);border-radius:10px;padding:14px 18px;margin:16px 0}
+  .callout p{margin:4px 0}
+  .sheet{margin:18px 0}
+  .sheet img{width:100%;max-width:430px;display:block;margin:0 auto;border-radius:10px;border:1px solid var(--line)}
+  .sheet figcaption{text-align:center;color:var(--muted);font-size:.9rem;margin-top:8px}
+  .sources{font-size:.93rem}
+  .sources li{margin:9px 0;word-break:break-word}
+  .src-note{color:var(--muted)}
+  footer{margin-top:56px;padding-top:20px;border-top:2px solid var(--line);color:var(--muted);font-size:.9rem}
+  .flag{font-weight:700;color:var(--clay)}
+</style>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="canonical" href="https://protennis-player.github.io/research/alcaraz-sharp-angle-research.html">
+</head>
+<body>
+<header class="site-top">
+  <a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a>
+  <nav class="site-nav" aria-label="Sections">
+    <a href="../index.html">Tennis Research</a>
+    <a href="index.html" class="active">Research Index</a>
+    <a href="../index.html#stroke-guides">Stroke Guides</a>
+    <a href="taichi-volley.html">Taichi Volley</a>
+    <a href="manus-artifacts.html">Archive</a>
+  </nav>
+  <div class="site-right">Tennis Unified Library</div>
+</header>
+<div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Alcaraz Sharp Angles &amp; Court Geometry Research: Winning at the Net</div>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="kicker">Deep Research · Tactics &amp; Court Geometry</p>
+  <h1>Alcaraz's Sharp Angles: Winning the Difficult Point at the Net</h1>
+  <p class="lede">How Carlos Alcaraz turns court geometry into a weapon — the heavy ball that pushes you back, the drop shot that dies in front of you, and the short, angled volley that ends the argument. Every figure below is labelled by source tier: ATP/Infosys tracking, unofficial volunteer charting, peer-reviewed research, or coaching framework.</p>
+  <p class="meta">Research read 28 November 2026 · For club players (3.0–5.0 NTRP), juniors and coaches · Companion to the <a href="https://protennis-player.github.io/research/taichi-volley.html">Taichi volley research</a>, which covers this same Paris point's volley mechanics — this page is about the geometry and the numbers behind it.</p>
+</header>
+
+<h2><span class="no">01</span>Watch the point first</h2>
+<p class="sub">Tennis TV reel, Rolex Paris Masters (indoor hard): Alcaraz sprints in, stretches full-length below net height, and plays the soft, sharply angled touch shot that dies short on the other side.</p>
+
+<div class="video-grid">
+  <figure class="vid">
+    <video controls playsinline preload="metadata" poster="../media/alcaraz-sharp-angle-research/contact_sheet.jpg" src="../media/alcaraz-sharp-angle-research/angle_reel.mp4"></video>
+    <figcaption><b>Original reel</b> — Tennis TV, posted 7 Nov 2026, caption “His talent knows no bounds.” On-screen graphic: “CINEMA.” Source: <a href="https://www.facebook.com/reel/1098959576337535/">facebook.com/reel/1098959576337535</a></figcaption>
+  </figure>
+  <figure class="vid">
+    <video controls playsinline preload="metadata" src="../media/alcaraz-sharp-angle-research/angle_slowmotion_0.5x.mp4"></video>
+    <figcaption><b>0.5× slow motion</b> — watch the preset, near-still racket and the ball dropping just over the net in the close side view. Same source, slowed for study.</figcaption>
+  </figure>
+</div>
+
+<div class="limits" role="note">
+  <p><b>What this reel can and cannot show — read before the numbers.</b> This is a <b>single point</b>, edited with replays from several broadcast angles at 25 fps. Ball speed, exact contact height, racket-face angle and landing-spot coordinates <b>cannot be measured</b> from these frames. Treat the reel as a visual anchor for the geometry concepts below — every tactical and numerical claim on this page comes from the tracked data and studies cited, not from the video.</p>
+</div>
+
+<figure class="sheet">
+  <img src="../media/alcaraz-sharp-angle-research/contact_sheet.jpg" alt="Contact sheet of 29 frames from the Tennis TV reel: Alcaraz sprinting forward, stretching low at the net, and the ball dropping short on the other side, shown from multiple broadcast angles" />
+  <figcaption>Contact sheet — 29 frames at 2 fps. The sprint, the full stretch below net height, and the ball dying short, across the replay angles.</figcaption>
+</figure>
+
+<h2><span class="no">02</span>Executive takeaways</h2>
+<div class="takeaways">
+  <ul>
+    <li><strong>The drop shot is a setup shot, not a trick shot.</strong> ATP/Golden Set tracking shows Alcaraz hits his forehand drop only after a <strong>134 km/h</strong> rally ball (vs his usual 113–115 km/h) has pushed the opponent to <strong>14.5 m from the net</strong> (vs 12.9 m normally). The opponent then has <strong>2.1 seconds to cover 10.9 m</strong> — after ~1.0 s to recognise and stop, that demands roughly 9.9 m/s. Copy the setup, not just the soft hands.</li>
+    <li><strong>Alcaraz is an outlier in both frequency and success — most imitators lose points.</strong> Forehand drop: <strong>2.83 per match at 67.7%</strong> vs a tour average of 0.85 at 51.5%. Players who copied the forehand drop after his 2021 rise saw their own win rate <em>fall</em> to 48.2%.</li>
+    <li><strong>Geometry does the work.</strong> The service line is only <strong>6.40 m</strong> from the net; the baseline is 11.89 m away. A ball landing short and wide near the service-line/sideline junction forces a forward-plus-sideways sprint that ends outside the singles sideline, with a long recovery. But the angle only exists if you have width or a short ball — from deep in the middle against a deep ball, it is geometrically closed.</li>
+    <li><strong>Soft hands = preset, not loosened at impact.</strong> Peer-reviewed EMG work on the drop <em>volley</em> finds returned ball speed of ~<strong>40%</strong> of incoming (vs ~100% for a standard volley), produced by moving the racket less <em>before</em> impact with lower — but gradually <em>rising</em> — muscle activity. There is no sudden relaxation at contact.</li>
+    <li><strong>Modern net play is approach-first, volley-second.</strong> In the 2024 Beijing final Alcaraz came forward 66 times; <strong>58% ended with no volley hit at all</strong>. The short/angled volley matters most against deep returners — serve-and-volley 9/10 vs Medvedev at Indian Wells 2023 — not as a default punch deep to a set defender.</li>
+    <li><strong><span class="flag">Honesty flag:</span> no angled-vs-deep volley win% breakout exists anywhere.</strong> No source publishes how often Alcaraz's angled volleys beat his deep volleys. Anyone quoting one is inventing it. What exists is approach census data and analyst observation — labelled as such below.</li>
+    <li><strong>For club players, the highest-value copy is selection:</strong> drop only from at/inside the baseline against a deep or retreating opponent, aim for the second bounce inside the service line, and follow the shot in expecting a reply. Tour drop shots win only ~54% of points and miss outright 19% of the time — even the pros expect the ball back.</li>
+  </ul>
+</div>
+
+<h2><span class="no">03</span>The geometry: why short and wide is so hard to reach</h2>
+<p>The dimensions are not approximate — they are ITF Rule 1, the legal standard every court is built to.<span class="tag tag-primary">ITF · Primary standard</span></p>
+
+<table class="tbl">
+  <caption>Court dimensions — ITF Rules of Tennis, Rule 1</caption>
+  <thead><tr><th>Dimension</th><th class="num">Imperial</th><th class="num">Metric</th></tr></thead>
+  <tbody>
+    <tr><td data-l="">Length (baseline to baseline)</td><td class="num" data-l="Imperial">78 ft</td><td class="num" data-l="Metric">23.77 m</td></tr>
+    <tr><td data-l="">Singles width</td><td class="num" data-l="Imperial">27 ft</td><td class="num" data-l="Metric">8.23 m</td></tr>
+    <tr><td data-l="">Doubles width</td><td class="num" data-l="Imperial">36 ft</td><td class="num" data-l="Metric">10.97 m</td></tr>
+    <tr><td data-l="">Service line from net</td><td class="num" data-l="Imperial">21 ft</td><td class="num" data-l="Metric">6.40 m</td></tr>
+    <tr><td data-l="">Net height at posts</td><td class="num" data-l="Imperial">3 ft 6 in</td><td class="num" data-l="Metric">1.07 m</td></tr>
+    <tr><td data-l="">Net height at centre</td><td class="num" data-l="Imperial">3 ft</td><td class="num" data-l="Metric">0.914 m</td></tr>
+    <tr><td data-l="">Net-to-baseline (derived)</td><td class="num" data-l="Imperial">39 ft</td><td class="num" data-l="Metric">11.89 m</td></tr>
+    <tr><td data-l="">Service box (derived)</td><td class="num" data-l="Imperial">21 × 13.5 ft</td><td class="num" data-l="Metric">6.40 × 4.11 m</td></tr>
+  </tbody>
+</table>
+<p class="sub">Measurements are to the outside of the lines. Derived rows are arithmetic from Rule 1: the corner-to-corner diagonal (≈82.5 ft) is ~5.8% longer than down-the-line and crosses the net nearer its low 0.914 m centre — one reason crosscourt is the percentage direction.</p>
+
+<div class="court-box">
+  <svg viewBox="0 0 340 580" role="img" aria-label="Tennis court diagram, viewed from above, with toggleable overlays for short-wide target zones, the angle bisector at the net, and the opponent chase path">
+    <!-- surround -->
+    <rect x="8" y="8" width="324" height="564" rx="10" fill="var(--surface-2)"/>
+    <!-- doubles court -->
+    <rect x="49" y="28" width="242" height="524" fill="var(--court)"/>
+    <!-- singles sidelines -->
+    <line x1="79" y1="28" x2="79" y2="552" stroke="var(--court-line)" stroke-width="2"/>
+    <line x1="261" y1="28" x2="261" y2="552" stroke="var(--court-line)" stroke-width="2"/>
+    <!-- outer lines -->
+    <rect x="49" y="28" width="242" height="524" fill="none" stroke="var(--court-line)" stroke-width="2.5"/>
+    <!-- service lines -->
+    <line x1="79" y1="149" x2="261" y2="149" stroke="var(--court-line)" stroke-width="2"/>
+    <line x1="79" y1="431" x2="261" y2="431" stroke="var(--court-line)" stroke-width="2"/>
+    <!-- centre service line -->
+    <line x1="170" y1="149" x2="170" y2="431" stroke="var(--court-line)" stroke-width="2"/>
+    <!-- centre marks -->
+    <line x1="170" y1="28" x2="170" y2="40" stroke="var(--court-line)" stroke-width="2.5"/>
+    <line x1="170" y1="540" x2="170" y2="552" stroke="var(--court-line)" stroke-width="2.5"/>
+    <!-- net -->
+    <line x1="38" y1="290" x2="302" y2="290" stroke="var(--ink)" stroke-width="4"/>
+    <circle cx="38" cy="290" r="4" fill="var(--ink)"/><circle cx="302" cy="290" r="4" fill="var(--ink)"/>
+
+    <!-- Overlay: target zones -->
+    <g id="ov-targets">
+      <rect x="79" y="128" width="34" height="42" fill="#f2b134" opacity="0.9"/>
+      <rect x="227" y="128" width="34" height="42" fill="#f2b134" opacity="0.9"/>
+      <rect x="79" y="410" width="34" height="42" fill="#f2b134" opacity="0.9"/>
+      <rect x="227" y="410" width="34" height="42" fill="#f2b134" opacity="0.9"/>
+      <ellipse cx="128" cy="268" rx="26" ry="13" fill="#f2b134" opacity="0.95"/>
+      <path d="M196 356 Q150 300 130 272" fill="none" stroke="#f2b134" stroke-width="3.5" stroke-dasharray="7 5"/>
+      <circle cx="196" cy="356" r="6" fill="#f2b134" stroke="var(--ink)" stroke-width="1.5"/>
+    </g>
+
+    <!-- Overlay: bisector -->
+    <g id="ov-bisector" style="display:none">
+      <line x1="170" y1="252" x2="79" y2="28" stroke="var(--clay)" stroke-width="2.5" stroke-dasharray="8 5"/>
+      <line x1="170" y1="252" x2="261" y2="28" stroke="var(--clay)" stroke-width="2.5" stroke-dasharray="8 5"/>
+      <line x1="170" y1="252" x2="170" y2="60" stroke="var(--clay)" stroke-width="3.5"/>
+      <circle cx="170" cy="252" r="7" fill="var(--clay)" stroke="var(--surface)" stroke-width="2"/>
+    </g>
+
+    <!-- Overlay: chase -->
+    <g id="ov-chase" style="display:none">
+      <circle cx="170" cy="20" r="7" fill="var(--clay)" stroke="var(--surface)" stroke-width="2"/>
+      <path d="M170 26 Q120 120 104 158" fill="none" stroke="var(--clay)" stroke-width="3.5" stroke-dasharray="8 5"/>
+      <circle cx="97" cy="170" r="6" fill="none" stroke="var(--clay)" stroke-width="3"/>
+      <path d="M97 178 Q88 240 96 300" fill="none" stroke="var(--clay)" stroke-width="2.5" stroke-dasharray="4 5" opacity="0.75"/>
+    </g>
+
+    <!-- labels -->
+    <text x="170" y="284" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">NET · 0.914 m centre / 1.07 m posts</text>
+    <text x="170" y="143" text-anchor="middle" font-size="10.5" fill="var(--court-line)">service line · 6.40 m from net</text>
+    <text x="170" y="568" text-anchor="middle" font-size="10.5" fill="var(--muted)">baseline · 11.89 m from the net</text>
+    <text id="lbl-targets" x="170" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">short-wide targets · drop zone at the net</text>
+    <text id="lbl-bisector" x="170" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff" style="display:none">at net: stand on the bisector of the two passing lanes</text>
+    <text id="lbl-chase" x="170" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff" style="display:none">opponent starts ~14.5 m out — the chase ends off-court</text>
+  </svg>
+  <div class="toggles" role="group" aria-label="Diagram overlays">
+    <button type="button" data-ov="targets" aria-pressed="true">Target zones</button>
+    <button type="button" data-ov="bisector" aria-pressed="false">Bisector at net</button>
+    <button type="button" data-ov="chase" aria-pressed="false">Opponent chase</button>
+  </div>
+  <p class="court-note">Diagram drawn to ITF proportions (singles court). Toggle one overlay at a time.</p>
+</div>
+
+<h3>Why the short crosscourt pulls the opponent off the court</h3>
+<p>A ball bouncing near the service line (6.40 m from the net) and wide keeps travelling diagonally after the bounce. An opponent starting near the baseline centre — 11.89 m from the net, and a full <strong>14.5 m</strong> out in Alcaraz's drop-shot rallies — must cover both the ~5.5 m forward gap to the service line <em>and</em> the lateral gap to the sideline, meeting the ball at or beyond the singles sideline while still moving forward. Contact there leaves the entire opposite side open and demands a long recovery run back. The shorter and wider the bounce, the more the chase vector points off-court; the deeper the opponent starts, the worse it gets.</p>
+<p>The converse is just as important: from deep in the middle against a deep incoming ball, there is no angle to exploit — the ball must still clear the net and land inside a service box only 21 ft deep on the other side. The sharp angle is <em>created</em> by the previous shots, never conjured from a neutral defensive position.</p>
+
+<h3>Bisecting the angle — and Wardlaw Directionals</h3>
+<p><strong>Bisector positioning</strong><span class="tag tag-coach">Coaching framework</span> means recovering to the bisector of the opponent's two extreme possible replies — and at the net, standing on the bisector of the two passing lanes while closing forward. It equalises your distance to either side; step off it and you open a lane.</p>
+<p><strong>Wardlaw Directionals</strong><span class="tag tag-coach">Coaching framework</span> (Paul Wardlaw, <em>Pressure Tennis</em>) give the classic change-of-direction rules: outside balls (crossing the body) go back crosscourt/deep; inside balls can change direction to the open court; short outside balls take a 90° change of direction — perpendicular across the opponent's baseline — and you follow in. The stated rationale is racket–ball deflection near 90°, the longest court, and the lowest part of the net. <span class="flag">No peer-reviewed win% validation of Wardlaw Directionals was found.</span> Treat both frameworks as decision heuristics consistent with the dimensions above — not as measured data, and they carry no effect sizes.</p>
+<p>In this language, “opening the court” means first moving the opponent wide and deep — one side of the angle — then playing into the vacated side. That is exactly Alcaraz's heavy-ball → short-ball sequence, quantified in the next section.</p>
+
+<h2><span class="no">04</span>The drop shot, by the numbers</h2>
+<p>The headline dataset is Golden Set Analytics for Tennis Data Innovations, published by the ATP Tour on 16 Feb 2023 — rally-ending drop shots per match.<span class="tag tag-primary">ATP / Golden Set · Primary</span></p>
+
+<div class="bars" aria-label="Chart: drop shot points won, Alcaraz versus tour average">
+  <h3>Drop-shot points won — Alcaraz vs tour average</h3>
+  <div class="legend"><span><span class="sw" style="background:var(--bar-a)"></span>Alcaraz</span><span><span class="sw" style="background:var(--bar-t)"></span>Tour average</span><span>ATP / Golden Set, rally-ending definition</span></div>
+  <div class="bar-row"><div class="bl"><span>Forehand — Alcaraz</span><b>67.7%</b></div><div class="track"><div class="fill fill-a" style="width:67.7%"></div></div></div>
+  <div class="bar-row"><div class="bl"><span>Forehand — tour</span><b>51.5%</b></div><div class="track"><div class="fill fill-t" style="width:51.5%"></div></div></div>
+  <div class="bar-row"><div class="bl"><span>Backhand — Alcaraz</span><b>52.1%</b></div><div class="track"><div class="fill fill-a" style="width:52.1%"></div></div></div>
+  <div class="bar-row"><div class="bl"><span>Backhand — tour</span><b>39.7%</b></div><div class="track"><div class="fill fill-t" style="width:39.7%"></div></div></div>
+</div>
+
+<table class="tbl">
+  <caption>Frequency and success — ATP / Golden Set (rally-ending drops)</caption>
+  <thead><tr><th>Metric</th><th class="num">Tour</th><th class="num">Alcaraz</th><th class="num">Alcaraz, clay</th></tr></thead>
+  <tbody>
+    <tr><td data-l="">Forehand drops / match</td><td class="num" data-l="Tour">0.85</td><td class="num" data-l="Alcaraz"><strong>2.83</strong></td><td class="num" data-l="Clay"><strong>3.81</strong></td></tr>
+    <tr><td data-l="">Forehand drop points won</td><td class="num" data-l="Tour">51.5%</td><td class="num" data-l="Alcaraz"><strong>67.7%</strong></td><td class="num" data-l="Clay">not given</td></tr>
+    <tr><td data-l="">Backhand drops / match</td><td class="num" data-l="Tour">1.05</td><td class="num" data-l="Alcaraz"><strong>1.34</strong></td><td class="num" data-l="Clay"><strong>1.84</strong></td></tr>
+    <tr><td data-l="">Backhand drop points won</td><td class="num" data-l="Tour">39.7%</td><td class="num" data-l="Alcaraz"><strong>52.1%</strong></td><td class="num" data-l="Clay">not given</td></tr>
+  </tbody>
+</table>
+
+<div class="stats">
+  <div class="stat"><div class="big">71.4%</div><div class="lbl">Alcaraz's forehand-drop win rate on break points (and points that can lead to one) — 1 in 6 of his FH drops comes on those points. ATP / Golden Set.</div></div>
+  <div class="stat"><div class="big">14.5 m</div><div class="lbl">Opponent's average distance from the net before the FH drop — vs 12.9 m in his other rallies (≈2.6 m behind the baseline). ATP / Golden Set tracking.</div></div>
+  <div class="stat"><div class="big">134 km/h</div><div class="lbl">Speed of the preceding Alcaraz rally ball before the drop — vs his usual 113–115 km/h. The heavy ball buys the angle. ATP / Golden Set.</div></div>
+</div>
+
+<p><strong>The chase, in one line:</strong> the opponent must cover <strong>10.9 m in 2.1 s</strong>; subtract ~1.0 s to recognise the drop, stop, and play, and the running alone needs ~9.9 m/s. Tracking also shows opponents on average move <em>backwards</em> as Alcaraz raises the racket — braced for another heavy ball — which adds fatal lag. Typical placement: just in front of the net, usually on the ad side. Sources include deuce-side forehands, run-around forehands and serve+1 drops.<span class="tag tag-primary">ATP / Golden Set</span></p>
+
+<p><strong>Independent check, different definition:</strong> volunteer charting from the Tennis Abstract Match Charting Project (Mar 2024; baseline drops only, ~35,000 drops across 4,600+ matches since 2015) finds Alcaraz drops on 5.4% of points and wins <strong>62.1%</strong> vs a tour 53.8% — worth +6.5 points per 1,000 against a neutral baseline, best among 60 regulars.<span class="tag tag-unofficial">MCP · Unofficial</span> <span class="flag">Do not average this with the ATP figure</span> — rally-ending and baseline-first-drop definitions differ. Both point the same way: elite, and forehand well ahead of backhand (MCP-derived summaries put the split at roughly 66% FH vs 53% BH — secondary summary, approximate).</p>
+
+<h3>Miami 2022: the tournament that proved it — and its warning</h3>
+<p>Infosys ATP <em>Beyond The Numbers</em> charted all six of Alcaraz's Miami 2022 matches: <strong>50 drop shots, 35 won = 70%</strong>.<span class="tag tag-primary">Infosys ATP · Primary analysis</span></p>
+<table class="tbl">
+  <caption>Miami 2022 drop shots by opponent (Infosys ATP)</caption>
+  <thead><tr><th>Match</th><th class="num">Drops won / played</th></tr></thead>
+  <tbody>
+    <tr><td data-l="">Fucsovics</td><td class="num" data-l="Won / played">3 / 4</td></tr>
+    <tr><td data-l="">Cilic</td><td class="num" data-l="Won / played">5 / 5</td></tr>
+    <tr><td data-l="">Tsitsipas</td><td class="num" data-l="Won / played">7 / 7</td></tr>
+    <tr><td data-l="">Kecmanovic</td><td class="num" data-l="Won / played">11 / 16</td></tr>
+    <tr><td data-l="">Hurkacz (SF)</td><td class="num" data-l="Won / played">5 / 7</td></tr>
+    <tr><td data-l="">Ruud (final)</td><td class="num" data-l="Won / played"><strong>4 / 11 — 36%</strong></td></tr>
+  </tbody>
+</table>
+<ul>
+  <li><strong>Split:</strong> forehand 30 drops, 22 won (73%); backhand 20 drops, 13 won (65%). Clean winners: 18 (13 FH). Net errors: 7 (5 BH, 2 FH).</li>
+  <li><strong>By role:</strong> serving — 34 drops, 25 won (74%); returning — 16 drops, 10 won (63%).</li>
+  <li><strong>The streak and the collapse:</strong> he won 18 of his first 19 (16 straight) and ran at 79% (31/39) through five matches — then <strong>36% in the final</strong> once Ruud anticipated and adjusted. Repetition without surprise is a losing trade, even for Alcaraz.</li>
+  <li><strong>Counting disagreement, flagged:</strong> a Golden Set piece via The Racquet counts 51/59 for the same tournament. The definitions are unstated and irreconcilable without the shot log; this page uses the Infosys 35/50 as the tournament figure.</li>
+</ul>
+<p>A second Golden Set sample (42 matches, 2021–22) shows the cleanest error evidence for Alcaraz himself: 64 forehand drops produced 32 winners, 8 forced errors, only <strong>3 unforced errors</strong> — but 21 of the 64 <em>continued</em> the rally. The drop alone did not end those points; the follow-up did.</p>
+
+<h2><span class="no">05</span>At the net: the approach does the finishing</h2>
+
+<h3>Beijing final 2024 — a full approach census</h3>
+<p>ATP analyst charting of the Beijing final vs Sinner counted <strong>66 forward finishes</strong> by Alcaraz: 40 forehand approaches, 9 backhand approaches, 10 backhand return approaches, 1 forehand return approach, 6 serve-and-volleys.<span class="tag tag-primary">ATP analyst charting</span></p>
+<div class="stats">
+  <div class="stat"><div class="big">58%</div><div class="lbl">Of Alcaraz's 66 forward finishes (38/66) ended with <strong>no volley hit at all</strong> — the approach shot, the error it forced, or the pass that never came did the work. Both players combined: 64% no volley, 28% one volley, 8% two volleys; 22 combined approach winners.</div></div>
+  <div class="stat"><div class="big">8 / 11</div><div class="lbl">Return approaches won — 11 in total, 10 of them off the backhand return. Stepping in on the return is part of the same geometry: take the ball early, take the court away.</div></div>
+  <div class="stat"><div class="big">9 / 10</div><div class="lbl">Serve-and-volleys won vs Medvedev, Indian Wells final 2023 — Medvedev's return contact was &gt;6 m behind the baseline, so Alcaraz closed to hit <strong>short volleys</strong>. Same match: drop shots 7/11 won, 9 forehand, 5 forehand clean winners. (O'Shannessy charting.)</div></div>
+</div>
+<p>The lesson for the “volley winners” stat line: counting volley winners badly understates net pressure. Most forward finishes never require a volley — which is precisely why the <em>threat</em> of the short, angled volley matters: the defender must respect the drop-off and cannot simply camp deep.</p>
+
+<h3>The season figure — handle with care</h3>
+<div class="limits" role="note">
+  <p><b>~75% net points won — secondary aggregator, window unlabelled.</b> A season-stats aggregator lists Alcaraz at 75% net points won (562/748 across a 52-match block; a parallel block shows 539/715 over 48 matches), implying roughly 14–15 net points per match. The window is <b>not labelled</b> and no volley-winner or angle split is published there. Use it as an approximate index, not an official ATP season figure.<span class="tag tag-secondary">Secondary · Unlabelled window</span></p>
+</div>
+<p><span class="flag">The missing breakout, stated plainly:</span> no source found publishes an Alcaraz angled-volley vs deep-volley frequency or win%. Analyst video work (Clarke / TennisViz) argues the tour trend is toward short/touch volleys because deep volleys feed elite topspin passing shots — and in one ATP Finals match Sinner went 6/6 on volleys, all attempted short (Sinner, not Alcaraz — a trend illustration only). Alcaraz technique notes you'll see in coaching content — side-on split-step exit, contact beside the body, the short volley forcing a north–south chase — are <em>attributed analyst claims</em>, not tracking aggregates.</p>
+
+<h2><span class="no">06</span>The physics: deadening the ball, honestly</h2>
+
+<h3>~40% vs ~100% — true, but only for the drop volley</h3>
+<p>Furuya et al. (2021, <em>PLOS ONE</em>; 11 experienced male college players, ball-machine feeds near the net) measured returned ball speed as a share of incoming speed: standard volley ≈ <strong>100%</strong> (forehand 104±9%, backhand 101±10%) vs drop volley ≈ <strong>40%</strong> (forehand 39±4%, backhand 40±3%), p&lt;0.001.<span class="tag tag-peer">Peer-reviewed</span> <span class="flag">Scope correction:</span> this is the drop <em>volley</em> at the net. The launch speed of a baseline drop shot was not measured in any source found — do not quote the 40% figure for baseline drops.</p>
+
+<h3>Soft hands are preset — the EMG verdict</h3>
+<p>The same study shows <em>how</em> the speed is killed: the racket moves less forward <em>before</em> impact (then flips back after it), and forearm muscle activity is lower than in a standard volley but <strong>gradually increases</strong> toward impact — it never decreases. Forearm co-contraction sits near 100% (balanced flexor/extensor). The classic cue “loosen the grip just before impact” is <strong>not supported</strong>: with ball–racket contact lasting ~5 ms, no voluntary change can happen during contact anyway. Practical translation: set a softer grip and a near-still racket <em>before</em> the ball arrives, keep definite wrist stability, and steer the ball just over the net.</p>
+
+<h3>Spin and the reaction budget</h3>
+<ul>
+  <li><strong>Backspin</strong> creates upward Magnus lift (the ball floats, low over the net) and, on the bounce, court friction acts backwards on the spinning ball — horizontal speed dies and the ball stays low. Topspin does the opposite: downward Magnus force, dip, kick, pace retained. Elite topspin can exceed 50 rev/s (Nadal, &gt;3,000 rpm, is the standard example).<span class="tag tag-peer">General benchmarks</span> <span class="flag">No Alcaraz drop-shot spin rate, launch speed, launch angle or net-clearance distribution could be verified</span> — any such number in coaching content is invented unless it cites tracking.</li>
+  <li><strong>Reaction:</strong> Alcaraz's opponents get a 2.1 s total budget (above). In general, peer-reviewed video coding (Triolet et al. 2013) finds reliable side-selection begins only <strong>140–160 ms</strong> after opponent contact; earlier movement is anticipation with less than 100% accuracy, seen in 6–13% of coded situations, almost always when tactically disadvantaged. Disguise deliberately pushes the opponent into that anticipation zone — or, against Alcaraz, into moving the wrong way entirely.</li>
+</ul>
+
+<h3>How Alcaraz creates the angle — the sequence, attributed</h3>
+<ol>
+  <li><strong>Heavy ball first.</strong> ATP tracking plus analyst Willis: repeated high-speed forehands (US Open forehand average 78 mph, +3 mph vs the field; 82 mph vs Tsitsipas, per Willis) force the opponent back and onto the back foot, braced for pace.</li>
+  <li><strong>Same preparation, late change.</strong> O'Shannessy and Willis both describe identical preparation with a last-second grip/face change; stills show drive vs drop preparations near-identical. The measurable consequence, from ATP tracking: opponents move back on the racket raise.</li>
+  <li><strong>Placement to the far extreme.</strong> Usually ad-side, just in front of the net (ATP). Willis adds the wrong-footing geometry: pushed wide first, the opponent recovering deep toward centre must arrest lateral momentum and run a curved path to the ad-side drop.</li>
+  <li><strong>Serve+1 and run-around variants</strong> keep the read ambiguous at every rally stage.</li>
+  <li><strong>When drawn in:</strong> short and angled volleys against deep opponents (Indian Wells, above). The counterexample matters too — a deep-middle volley to a set elite defender is criticised by analysts as a decision error. Alcaraz's edge is <em>choosing</em> short vs deep, not volleying everything short.</li>
+</ol>
+
+<h2><span class="no">07</span>When it works — and when it fails</h2>
+<div class="duo">
+  <div class="panel works">
+    <h3>It works when…</h3>
+    <ul>
+      <li>The opponent is deep (14.5 m from net) or retreating after a heavy ball (134 km/h setup).<span class="tag tag-primary">ATP</span></li>
+      <li>On clay most of all — 3.81 forehand drops/match; slower bounce, deeper return positions.<span class="tag tag-primary">ATP</span></li>
+      <li>On serve / as serve+1 — Miami: 74% won serving vs 63% returning; tour-wide ~2/3 of drops are hit by the server.<span class="tag tag-primary">Infosys</span><span class="tag tag-unofficial">MCP</span></li>
+      <li>Against a deep returner at net — short volleys behind serve-and-volley, 9/10 vs Medvedev.<span class="tag tag-primary">Analyst charting</span></li>
+    </ul>
+  </div>
+  <div class="panel fails">
+    <h3>It fails when…</h3>
+    <ul>
+      <li>It becomes a habit: Alcaraz himself went 79% → <strong>36%</strong> within one Miami tournament once Ruud anticipated.<span class="tag tag-primary">Infosys</span></li>
+      <li>It's copied without the setup: post-2021 imitators' forehand-drop win rate fell to <strong>48.2%</strong>.<span class="tag tag-primary">ATP</span></li>
+      <li>Frequency replaces selection: Bublik drops on 7.2% of points at 45.4% won; Paire 5.4% at 41.7% — both net-negative value. Desperate late-rally drops are the extreme: Bublik's backhand drops on the 7th+ shot of his own first-serve points went 0/8.<span class="tag tag-unofficial">MCP</span></li>
+      <li>It's treated as a point-ender: tour-wide, <strong>19%</strong> of baseline drops are unforced errors and the hitter wins only 53.8% of points; the drop ends the point immediately only ~1/3 of the time.<span class="tag tag-unofficial">MCP</span></li>
+    </ul>
+  </div>
+</div>
+<p><strong>One more caution:</strong> the “it wins the next point too” story is weak and mixed. Charting finds no next-point bonus when the server drops (Alcaraz 62.0% next point vs 65.0% otherwise); a returner after-effect exists (44.0% vs 40.1%) but the author warns the mechanism is unclear and not proven causal. Don't sell the drop as a guaranteed two-for-one weapon.<span class="tag tag-unofficial">MCP · Unofficial</span></p>
+
+<h2><span class="no">08</span>Club-player drills — evidence-tiered</h2>
+
+<h3>Tier A — directly supported by the measured data above</h3>
+<ul>
+  <li><strong>The selection rule (the whole game).</strong> Drop only when the opponent is behind the baseline or retreating <em>and</em> you are at or inside the baseline, balanced. If either condition fails, play the heavy ball again. (ATP setup distances; MCP error/win rates.)</li>
+  <li><strong>Preset soft hands, drop volley.</strong> Grip set softer <em>before</em> the feed, racket near-still, let it flip back after contact. Drill: service-line deep-to-short alternation — punch one volley deep, kill the next to ~40% pace so it just clears the net. (PLOS ONE EMG/speed findings.)</li>
+  <li><strong>Follow the drop in.</strong> After any drop shot, move to just behind the service line on the ball's side and expect the reply — tour drops win only ~54%, so the point is usually still alive. (MCP.)</li>
+</ul>
+
+<h3>Tier B — coaching consensus (practice guidance, no trial evidence)</h3>
+<ul>
+  <li><strong>Drop-shot checkpoints:</strong> continental grip, compact swing, 6–12 in of net clearance, first bounce 2–6 ft past the net inside the service box, and the test that matters — <strong>second bounce inside the service line (6.40 m)</strong>. Start with mini-tennis from the service line; step back toward the baseline only while the second-bounce test still passes.</li>
+  <li><strong>Short-angle forehand:</strong> target a ~<strong>4×4 ft zone</strong> (or a 5 ft circle) at the service-line/sideline junction — the amber zones on the diagram. Heavy topspin, contact on the outside of the ball, out in front. Only attempt it with incoming width or shortness and contact at/inside the baseline; move the target closer to the net as control improves.</li>
+  <li><strong>Angled volley:</strong> cones at the service-line/sideline junction and halfway up the service box; play the short crosscourt inside the box, wide. Alternate with deep corners so the angle stays disguised; ~20 reps per wing at controlled speed before adding pace.</li>
+</ul>
+
+<div class="notcopy">
+  <h3>What NOT to copy</h3>
+  <ul>
+    <li>Drop shots from behind the baseline, on the stretch, or under pressure — the 0/8 desperation pattern, and the classic coaching warning.</li>
+    <li>Sharp angles from deep in the middle against a deep ball — geometrically, no angle exists there.</li>
+    <li>Frequency for its own sake — the Paire/Bublik value-destruction pattern, and the imitators' 48.2%.</li>
+    <li>Deep-middle volleys to a set defender who can pass with topspin.</li>
+    <li>Staying at the baseline to admire your drop shot. Follow it in.</li>
+  </ul>
+</div>
+
+<h2><span class="no">09</span>Frame-reading limits</h2>
+<ul>
+  <li>The Paris reel is <strong>one point</strong>, replayed from several broadcast angles and edited — it is not a rally sample, and nothing about frequency or success can be read from it.</li>
+  <li>At <strong>25 fps</strong> with broadcast compression, ball speed, exact contact height, racket-face angle at contact, and landing coordinates <strong>cannot be measured</strong> from these frames. Any page that quotes them from this footage is guessing.</li>
+  <li>The slow-motion file is a frame-rate conversion of the same 25 fps source — it aids the eye; it adds no new information.</li>
+  <li>What the frames <em>do</em> support: the approach sprint, the full stretch with contact below net height, the preset soft racket, and the ball dying short — the qualitative picture the tracked data quantifies.</li>
+  <li>For the volley mechanics of this same point (split-step, contact beside the body, stillness), see the companion <a href="https://protennis-player.github.io/research/taichi-volley.html">Taichi volley research</a> rather than a repeat here.</li>
+</ul>
+
+<h2><span class="no">10</span>Could not verify</h2>
+<ul>
+  <li>Alcaraz drop-shot <strong>spin</strong> (rpm / sidespin share), <strong>launch speed or angle</strong>, and net-clearance distributions — no tracking publication found.</li>
+  <li>Alcaraz <strong>angled-volley vs deep-volley</strong> frequency or win% — no source publishes it; the Beijing census gives approach/no-volley splits only.</li>
+  <li>An <strong>official ATP season net-points %</strong> with a labelled window — the ~75% aggregator figure is the best available and is flagged as secondary wherever used here.</li>
+  <li>A podcast claim of <strong>80% net points in Paris</strong> (56/70) — found in search snippets only, no corroborating ATP statistic; excluded from all headline figures.</li>
+  <li><strong>Peer-reviewed validation of Wardlaw Directionals</strong> effect sizes, and any randomised trial that a specific club drill improves drop-shot win% for 3.0–5.0 players — Tier B drills above are coaching consensus, labelled as such.</li>
+  <li>A Barcelona 2023 claim of <strong>9 drop winners</strong> vs Tsitsipas (Fault Tolerant Tennis) — analyst snippet only; no charting log was opened.</li>
+  <li>The Miami 2022 counting conflict (Infosys 35/50 vs The Racquet/Golden Set 51/59) cannot be reconciled without the underlying shot log.</li>
+</ul>
+
+<h2><span class="no">11</span>Sources</h2>
+<ol class="sources">
+  <li><strong>[S1] Golden Set Analytics for Tennis Data Innovations, ATP Tour, 16 Feb 2023</strong> — drop-shot frequency, success, setup distances and speeds. <a href="https://www.atptour.com/en/news/forehand-drop-shot-success-alcaraz-2023">atptour.com/en/news/forehand-drop-shot-success-alcaraz-2023</a> <span class="src-note">(verified live)</span></li>
+  <li><strong>[S2] Infosys ATP, Beyond The Numbers — Miami 2022</strong> — 50 drops, 70% won, match-by-match split. Mirror read: <a href="https://www.tenniscourtsmap.com/dual-threat-why-carlos-alcarazs-drop-shot-is-so-devastating/">tenniscourtsmap.com/dual-threat-why-carlos-alcarazs-drop-shot-is-so-devastating</a>; headline corroborated at <a href="https://www.atptour.com/en/news/coria-alcaraz-drop-shot-miami-2023">atptour.com/en/news/coria-alcaraz-drop-shot-miami-2023</a></li>
+  <li><strong>[S3] Jeff Sackmann, Tennis Abstract / Heavy Topspin, Mar 2024</strong> — Match Charting Project (unofficial volunteer charting). <a href="https://www.tennisabstract.com/blog/category/match-charting/page/2/">tennisabstract.com/blog/category/match-charting/page/2</a> and companion <a href="https://www.tennisabstract.com/blog/author/jsackmann/page/8/">tennisabstract.com/blog/author/jsackmann/page/8</a></li>
+  <li><strong>[S4] ITF Rules of Tennis, Rule 1</strong> — court dimensions and net heights. <a href="https://mtftennis.mk/wp-content/uploads/cfiles/2022-rules-of-tennis-english.pdf">mtftennis.mk — 2022 Rules of Tennis (English PDF)</a></li>
+  <li><strong>[S5] Furuya et al. (2021), PLOS ONE 16(9):e0257295</strong> — drop-volley speed ratio and forearm EMG. <a href="https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0257295">journals.plos.org/plosone — journal.pone.0257295</a> <span class="src-note">(verified live)</span></li>
+  <li><strong>[S6] ATP analyst piece (O'Shannessy) — Beijing final 2024</strong> — 66 forward finishes census. Mirror: <a href="https://www.tenniscourtsmap.com/how-the-alcaraz-sinner-beijing-final-showed-the-evolution-of-tennis/">tenniscourtsmap.com/how-the-alcaraz-sinner-beijing-final-showed-the-evolution-of-tennis</a></li>
+  <li><strong>[S7] Craig O'Shannessy, Tennishead — Indian Wells 2023</strong> — serve-and-volley 9/10 vs Medvedev, drop shots 7/11. <a href="https://tennishead.net/analysis-carlos-alcaraz-indian-wells-win-proves-value-of-variation/">tennishead.net/analysis-carlos-alcaraz-indian-wells-win-proves-value-of-variation</a></li>
+  <li><strong>[S8] Physics explainers</strong> — spin, Magnus effect, contact time. <a href="https://phys.org/news/2025-01-modern-day-tennis-physics.html">phys.org/news/2025-01-modern-day-tennis-physics</a>; <a href="https://www.scientificamerican.com/article/experts-tennis-topspin-ball/?print=true">scientificamerican.com/article/experts-tennis-topspin-ball</a></li>
+  <li><strong>[S9] Triolet et al. (2013), Journal of Sports Sciences</strong> — anticipation/reaction timing. <a href="https://pubmed.ncbi.nlm.nih.gov/23362917/">pubmed.ncbi.nlm.nih.gov/23362917</a></li>
+  <li><strong>[S10] Wardlaw / bisector coaching frameworks</strong> — <a href="https://www.scribd.com/document/293115017/Wardlaw-Directionals1">scribd.com — Wardlaw Directionals</a>; <a href="https://godrakebulldogs.com/news/2013/2/27/206538477.aspx">godrakebulldogs.com</a>; <a href="https://www.tacticaltennis.com/how-to-position-yourself-at-the-net-in-singles/">tacticaltennis.com — net positioning in singles</a>; <a href="https://tennis-unified.github.io/books/court_diagrams.html">tennis-unified.github.io/books/court_diagrams</a></li>
+  <li><strong>[S11] Analyst patterns</strong> — <a href="https://theracquet.substack.com/p/never-let-em-know-your-next-move?utm_source=substack&utm_campaign=post_embed&utm_medium=web">The Racquet — “Never let 'em know your next move”</a>; <a href="https://hughclarke.substack.com/p/sinner-vs-alcaraz-atp-finals-recap">Hugh Clarke — Sinner vs Alcaraz, ATP Finals recap</a>; <a href="https://faulttoleranttennis.com/alcarize-your-dropshot/">Fault Tolerant Tennis — “Alcarize your dropshot”</a></li>
+  <li><strong>[S12] Club coaching / drills</strong> — <a href="https://www.playyourcourt.com/news/how-to-hit-dropshot/?amp=1">playyourcourt.com — how to hit a drop shot</a>; <a href="https://www.tennisnerd.net/tennisinstruction/how-to-hit-an-effective-drop-shot-with-coach-adri/61267">tennisnerd.net — effective drop shot with Coach Adri</a>; <a href="https://www.mytennislife.co.uk/tennis-volley-drills/">mytennislife.co.uk — volley drills</a>; <a href="https://www.thefreelibrary.com/Getting+a+lift+for+your+drop+shots.-a0144751461">thefreelibrary.com — “Getting a lift for your drop shots”</a></li>
+  <li><strong>[S13] Tennis Majors — Alcaraz season stats (secondary aggregator)</strong> — ~75% net points, window unlabelled. <a href="https://www.tennismajors.com/people/carlos-alcaraz/page/42">tennismajors.com/people/carlos-alcaraz/page/42</a></li>
+  <li><strong>Video source</strong> — Tennis TV reel, Rolex Paris Masters, posted 7 Nov 2026: <a href="https://www.facebook.com/reel/1098959576337535/">facebook.com/reel/1098959576337535</a> (shared link: <a href="https://www.facebook.com/share/r/1KRtbnAH8G/">facebook.com/share/r/1KRtbnAH8G</a>)</li>
+</ol>
+
+<footer>
+  <p>Deep research compiled 28 November 2026. Every figure is labelled by source tier — ATP/Infosys primary, MCP unofficial, peer-reviewed, secondary, or coaching framework — and disagreements are flagged in place rather than averaged away. Where no source exists (angled-vs-deep volley win%, Alcaraz drop-shot spin), this page says so.</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  var map = { targets:['ov-targets','lbl-targets'], bisector:['ov-bisector','lbl-bisector'], chase:['ov-chase','lbl-chase'] };
+  var btns = document.querySelectorAll('.toggles button');
+  function show(key){
+    Object.keys(map).forEach(function(k){
+      var on = (k === key);
+      map[k].forEach(function(id){
+        var el = document.getElementById(id);
+        if(el) el.style.display = on ? '' : 'none';
+      });
+    });
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-ov') === key ? 'true' : 'false'); });
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.getAttribute('data-ov')); }); });
+  show('targets');
+})();
+</script>
+<nav class="post-nav">
+  <a href="index.html">&larr; Research Index</a>
+  <a href="index.html">All Research</a>
+  <a href="alcaraz-pattern-play-research.html">Alcaraz Pattern Play Research &rarr;</a>
+</nav>
+<footer class="tu-footer">
+  <p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
+  <p class="meta">Tennis Unified Library · Tennis Future Lab · Research Index</p>
+</footer>
+</body>
+</html>
