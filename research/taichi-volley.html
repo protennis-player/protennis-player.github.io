@@ -1,92 +1,540 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>The Art of Redirection: Taichi Principles in the Tennis Volley</title>
-  <meta name="description" content="A Tennis Knowledgebase research article connecting Taichi principles with tennis volley structure, touch, footwork, and redirection.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>The Art of Redirection — Taichi Principles in the Tennis Volley · Deep Research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Libre+Franklin:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f1; --surface:#ffffff; --surface2:#e9eee3; --ink:#17211a; --muted:#4d5a50;
+  --line:#cdd6c6; --accent:#1d5c3a; --accent-ink:#ffffff; --gold:#8a6d1f; --gold-bg:#f7efcf;
+  --red:#8c2f22; --red-bg:#f9e3dd; --teal:#14565a; --teal-bg:#dceeed;
+  --shadow:0 1px 3px rgba(23,33,26,.10),0 8px 24px rgba(23,33,26,.06);
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#10160f; --surface:#1a2118; --surface2:#232d20; --ink:#eef2e8; --muted:#aebba9;
+    --line:#39452f; --accent:#5cb87e; --accent-ink:#0d1a10; --gold:#e0c15c; --gold-bg:#332b10;
+    --red:#f09a8a; --red-bg:#3a1d17; --teal:#7ecfd2; --teal-bg:#173336;
+    --shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} }
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Libre Franklin",system-ui,sans-serif;font-size:16.5px;line-height:1.62}
+h1,h2,h3{font-family:"Newsreader",Georgia,serif;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(1.55rem,4vw,2.15rem);font-weight:700;margin-bottom:.5rem}
+h3{font-size:1.22rem;font-weight:600}
+p{margin:.55rem 0}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:.86em}
+.small{font-size:.9rem;color:var(--muted)}
+button,[role="button"],summary{min-height:44px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* header */
+header.hero{padding:44px 0 8px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.lede{font-size:1.13rem;max-width:46em;margin-top:14px}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;font-size:.86rem;font-weight:500}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.legend div{flex:1 1 200px;font-size:.9rem}
+.legend b{display:block;margin-bottom:2px}
+.badge{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:999px;vertical-align:middle;white-space:nowrap}
+.b-peer{background:var(--teal-bg);color:var(--teal)}
+.b-coach{background:var(--gold-bg);color:var(--gold)}
+.b-analogy{background:var(--red-bg);color:var(--red)}
+.b-mixed{background:var(--surface2);color:var(--muted)}
+
+/* sections */
+section{padding:38px 0 6px}
+.sec-head{border-top:3px solid var(--ink);padding-top:16px;margin-bottom:8px}
+.sec-head .kicker{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+ul.tight{margin:.4rem 0;padding-left:1.25rem}
+ul.tight li{margin:.32rem 0}
+.callout{border-radius:var(--radius);padding:18px 20px;margin:16px 0}
+.callout.warn{background:var(--red-bg);border:1px solid var(--red)}
+.callout.good{background:var(--teal-bg);border:1px solid var(--teal)}
+.callout h3{margin-bottom:4px}
+
+/* video */
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+@media(max-width:760px){.video-grid{grid-template-columns:1fr}}
+.video-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.video-card video{width:100%;aspect-ratio:9/16;max-height:560px;object-fit:cover;background:#000;display:block}
+.video-card .vbody{padding:14px 18px 18px}
+.dl{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:600;text-decoration:none;font-size:.95rem}
+.dl.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+figure{margin:18px 0 0}
+figure img{width:100%;border-radius:var(--radius);border:1px solid var(--line);display:block}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
+
+/* takeaways */
+.takeaways{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+@media(max-width:760px){.takeaways{grid-template-columns:1fr}}
+.takeaway{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+.takeaway .num{font-family:"Newsreader",serif;font-size:1.9rem;font-weight:700;color:var(--accent);line-height:1}
+.takeaway h3{margin:6px 0 4px}
+
+/* stats */
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}
+@media(max-width:900px){.stat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:460px){.stat-grid{grid-template-columns:1fr}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+.stat .big{font-family:"Newsreader",serif;font-size:2rem;font-weight:700;line-height:1.05}
+.stat .lab{font-size:.86rem;color:var(--muted);margin-top:4px}
+
+/* tables */
+.tbl-wrap{margin:14px 0;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--surface2);font-weight:700;font-size:.88rem}
+tr:last-child td{border-bottom:none}
+td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:680px){
+  table,thead,tbody,tr,td{display:block}
+  thead{display:none}
+  tr{border-bottom:2px solid var(--line);padding:8px 0}
+  tr:last-child{border-bottom:none}
+  td{border-bottom:none;padding:5px 14px}
+  td::before{content:attr(data-label);display:block;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  td.num{white-space:normal}
+}
+
+/* phase tabs */
+.phase-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.phase-tab{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 16px;font:inherit;font-size:.93rem;font-weight:600;cursor:pointer;min-height:44px}
+.phase-tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.phase-panel{margin-top:14px}
+.phase-panel .lens{background:var(--surface2);border-radius:10px;padding:12px 16px;margin-top:12px;font-size:.95rem}
+
+/* dwell timeline */
+.dwell{display:flex;gap:4px;margin:14px 0 4px}
+.dwell div{border-radius:8px;padding:10px 12px;font-size:.85rem;font-weight:600;text-align:center}
+.dwell .d1{flex:3;background:var(--teal-bg);color:var(--teal)}
+.dwell .d2{flex:1;background:var(--red-bg);color:var(--red)}
+.dwell .d3{flex:4;background:var(--gold-bg);color:var(--gold)}
+
+/* drills */
+.drill{border-top:1px solid var(--line);padding:14px 0}
+.drill:first-of-type{border-top:none}
+.drill h3{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+footer{margin:48px 0 0;border-top:3px solid var(--ink);padding:22px 0 44px;font-size:.9rem;color:var(--muted)}
+.src-list{font-size:.92rem}
+.src-list li{margin:.3rem 0;word-break:break-word}
+</style>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../styles.css">
-<link rel="canonical" href="https://protennis-player.github.io/research/taichi-volley.html">
-<meta property="og:type" content="article">
-<meta property="og:title" content="The Art of Redirection: Taichi Principles in the Tennis Volley">
-<meta property="og:description" content="A Tennis Knowledgebase research article connecting Taichi principles with tennis volley structure, touch, footwork, and redirection.">
-<meta property="og:url" content="https://protennis-player.github.io/research/taichi-volley.html">
-<meta property="og:site_name" content="Tennis Unified Library">
-<meta property="og:image" content="https://protennis-player.github.io/assets/tfl_logo.png">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="The Art of Redirection: Taichi Principles in the Tennis Volley">
-<meta name="twitter:description" content="A Tennis Knowledgebase research article connecting Taichi principles with tennis volley structure, touch, footwork, and redirection.">
-<meta name="twitter:image" content="https://protennis-player.github.io/assets/tfl_logo.png">
+  <link rel="canonical" href="https://protennis-player.github.io/research/taichi-volley.html">
 </head>
 <body>
-  <header class="site-top"><a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a><nav class="site-nav" aria-label="Sections"><a href="https://protennis-player.github.io/index.html">Home</a><a class="active" href="../index.html#tennis-research">Tennis Research</a><a href="../index.html#stroke-guides">Stroke Guides</a><a href="../blog/index.html">Blog (107)</a><a href="https://rss.com/podcasts/the-power-of-now/" target="_blank" rel="noopener">Podcast</a><a href="https://tenniskb.github.io/" target="_blank" rel="noopener">Tennis Unified Library</a><a href="https://tenniskb.github.io/books/" target="_blank" rel="noopener">Books</a></nav></header>
+  <header class="site-top">
+    <a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../index.html">Tennis Research</a>
+      <a class="active" href="index.html">Research Index</a>
+      <a href="../index.html#stroke-guides">Stroke Guides</a>
+      <a href="taichi-volley.html">Taichi Volley</a>
+      <a href="manus-artifacts.html">Archive</a>
+    </nav>
+    <div class="site-right">Tennis Unified Library</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / The Art of Redirection: Taichi Principles in the Tennis Volley</div>
+  </div>
 
-  <main class="wrap">
-    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / Taichi Principles in the Tennis Volley</div>
-    <header class="post-head">
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow">Research Article · Tennis Knowledgebase</div>
-          <h1>The Art of Redirection: Taichi Principles in the Tennis Volley</h1>
-          <p class="muted">Author: Manus AI · Focus: volley structure, touch, footwork, and redirection</p>
-        </div>
-        <img class="site-logo" src="../assets/tfl_logo.png" alt="TFL Tennis Future Lab logo">
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">Deep Research · Upgrade of “The Art of Redirection”</p>
+  <h1>Taichi Principles in the Tennis Volley — Tested Against the Evidence</h1>
+  <p class="lede">The volley really is a time-starved redirection, not a small groundstroke — that core idea survives deep research. What does not survive unchanged: the 110° frame, “3–4/10 grip pressure” as a fact, and yielding on every volley. This page keeps the Taichi lens — <em>Fang Song, Ting Jin, the U- and L-frames, Xu Shi, Lu Jin</em> — and labels every claim by what actually supports it.</p>
+  <div class="meta-row">
+    <span class="chip">📍 Demonstration: Alcaraz low drop volley, Rolex Paris Masters vs Ruud</span>
+    <span class="chip">🎞 Source: Tennis TV reel (quality-page footage, no AI material)</span>
+    <span class="chip">📅 Research read 28 Nov 2026</span>
+  </div>
+  <div class="legend" aria-label="Evidence labels used on this page">
+    <div><span class="badge b-peer">Peer-reviewed</span><b>Measured in studies</b>Lab kinematics, EMG, physics, or meta-analysis — with the sample and limits stated.</div>
+    <div><span class="badge b-coach">Coaching consensus</span><b>Taught consistently, not measured</b>USTA, federation and reputable coaching sources agree — but no study validates the number.</div>
+    <div><span class="badge b-analogy">Taichi analogy</span><b>Tradition / conceptual lens</b>A useful image from Taichi practice. No direct tennis evidence — presented as analogy, never as mechanism.</div>
+  </div>
+</header>
+
+<!-- ============ VIDEO ============ -->
+<section id="video">
+  <div class="sec-head"><p class="kicker">Watch first</p><h2>The shot: Alcaraz’s low drop volley in Paris</h2></div>
+  <p>Carlos Alcaraz, moving forward after the rally, takes a low ball at the net and drops it dead just over the tape. Casper Ruud watches it land — then applauds. It is a touch/redirection volley, not a punched power volley, which is exactly why it anchors this page. One highlight demonstrates a shot; it does not prove a mechanism.</p>
+  <div class="video-grid">
+    <div class="video-card">
+      <video controls playsinline preload="metadata" poster="../media/taichi-volley-research/contact_sheet.jpg" src="../media/taichi-volley-research/volley_reel.mp4"></video>
+      <div class="vbody">
+        <h3>Original reel — 14.9 s</h3>
+        <p class="small">720×1280, 30 fps. Multiple camera angles (wide, side, net-level) from the Tennis TV edit.</p>
+        <a class="dl" href="../media/taichi-volley-research/volley_reel.mp4" download>Download original</a>
       </div>
-    </header>
+    </div>
+    <div class="video-card">
+      <video controls playsinline preload="metadata" muted poster="../media/taichi-volley-research/contact_sheet.jpg" src="../media/taichi-volley-research/volley_slowmotion_0.5x.mp4"></video>
+      <div class="vbody">
+        <h3>Slow motion — 0.5×</h3>
+        <p class="small">No audio. Watch how little the racket travels forward before contact — and how the ball simply dies over the net.</p>
+        <a class="dl ghost" href="../media/taichi-volley-research/volley_slowmotion_0.5x.mp4" download>Download slow motion</a>
+      </div>
+    </div>
+  </div>
+  <figure>
+    <img src="../media/taichi-volley-research/contact_sheet.jpg" alt="Contact sheet of the Tennis TV reel: Alcaraz in dark shirt and neon shorts moving forward to play a low volley at the net in Paris, the ball dropping over the tape, and Ruud applauding at the end" loading="lazy">
+    <figcaption>Contact sheet (1 frame/second). Source reel: <a href="https://www.facebook.com/reel/988079243776455/" target="_blank" rel="noopener">Tennis TV on Facebook</a> — “ONLY CARLOS” graphic in the original edit.</figcaption>
+  </figure>
+  <div class="callout warn">
+    <h3>What the frames can and cannot show</h3>
+    <p>Observed from the frames: forward movement into the shot, a low contact near the net, a ball that drops dead, and an edited multi-angle highlight. <strong>Not</strong> readable from these frames: grip pressure, exact racket-face angle, or any joint angle. The contact moment is brief and no frame-verified measurement is claimed anywhere on this page — all numbers below come from the cited studies, not from this reel.</p>
+  </div>
+</section>
 
-    <div class="notice"><strong>Research note:</strong> The original diagrams referenced by the uploaded manuscript were stored at private session URLs and are not embedded in this public page. Their written descriptions and applications are retained below.</div>
+<!-- ============ TAKEAWAYS ============ -->
+<section id="takeaways">
+  <div class="sec-head"><p class="kicker">Executive takeaways</p><h2>The six things the research actually supports</h2></div>
+  <div class="takeaways">
+    <div class="takeaway"><div class="num">1</div><h3>Quiet early, firm late <span class="badge b-peer">Peer-reviewed</span></h3><p>Forearm muscles stay relatively quiet in preparation, then <em>increase</em> activity shortly before impact — players “did not tighten their grip and wrist until the pre-impact” phase (Chow et al. 1999, via Chao et al.). Fang Song works as a cue for <em>timing</em>, not for staying loose through contact.</p></div>
+    <div class="takeaway"><div class="num">2</div><h3>The L-frame is ~90° — measured <span class="badge b-peer">Peer-reviewed</span></h3><p>Motion capture (Katsumi et al. 2026) holds the forearm–racket angle at ~90° from backswing to impact in both skill groups. The 110° figure in the original article is a coaching-manual preference, not a biomechanical optimum.</p></div>
+    <div class="takeaway"><div class="num">3</div><h3>Yield only to kill pace <span class="badge b-peer">Peer-reviewed</span></h3><p>The drop volley returns the ball at ~40% of incoming speed; the standard volley returns ~100% (Furuya et al. 2021). Lu Jin yielding describes the drop volley. On a standard volley you must resist and push — yielding there produces weak pop-ups.</p></div>
+    <div class="takeaway"><div class="num">4</div><h3>“Soft hands” is physics, not loosening <span class="badge b-peer">Peer-reviewed</span></h3><p>Ball dwell on the strings is 3–5 ms. Grip firmness is practically independent of rebound velocity (Liu 1983). Soft hands work by lower pre-impact racket speed, face angle, and letting the racket flip back <em>after</em> impact — not by relaxing during contact.</p></div>
+    <div class="takeaway"><div class="num">5</div><h3>You have ~200 ms to start <span class="badge b-peer">Peer-reviewed</span></h3><p>Reaction time (ball release → first racket movement) is 226 ms forehand, 205 ms backhand; total stroke time runs 0.38–0.80 s (Chow et al. 1999). That is why preparation must be compact and the grip never changes: Continental, no switch, ever.</p></div>
+    <div class="takeaway"><div class="num">6</div><h3>Taichi helps balance — in older adults <span class="badge b-mixed">Mixed evidence</span></h3><p>Taichi improves balance and lower-limb joint position sense in adults 55+ (small-to-medium effects, low-to-moderate certainty). No study shows Taichi training improves tennis volleys, fingertip touch, or grip modulation. The transfer is a hypothesis, not a finding.</p></div>
+  </div>
+</section>
 
-    <article class="research-article">
-      <p class="lead">The tennis volley, often described as a shot of touch and deflection rather than raw power, shares profound conceptual and biomechanical similarities with core principles found in Taichi. This analysis integrates <em>Fang Song</em> (loosening), <em>Ting Jin</em> (listening energy), and the U-shape and L-shape frame structures between the forearm and racquet to frame the volley as a sophisticated redirection of force.</p>
+<!-- ============ CORRECTIONS ============ -->
+<section id="corrections">
+  <div class="sec-head"><p class="kicker">What changed in this upgrade</p><h2>Three corrections to the original article</h2></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Original claim</th><th>What the research says</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Original claim">L-frame locked at 110°</td><td data-label="Research">Measured forearm–racket angle is ~90° (89.6–93.8° across groups and sides, Katsumi 2026). Manuals variously say 90°, “L-shaped”, or 110° — only ~90° is measured.</td><td data-label="Verdict"><span class="badge b-peer">Corrected to ~90°</span></td></tr>
+      <tr><td data-label="Original claim">Grip pressure 3–4/10 as a fact</td><td data-label="Research">No peer-reviewed volley grip-force measurement exists (no Newtons, no %MVC). The /10 scale has never been calibrated. It survives only as a coaching cue: quiet in preparation, brief firming at contact (“squeeze and freeze”, USTA).</td><td data-label="Verdict"><span class="badge b-coach">Relabelled as cue</span></td></tr>
+      <tr><td data-label="Original claim">Relax / yield at impact to absorb pace</td><td data-label="Research">Forearm activity <em>rises</em> into impact in both standard and drop volleys (Chow; Furuya 2021) — the drop volley just rises to a lower level. And during the 3–5 ms dwell, loosening cannot change rebound speed at all.</td><td data-label="Verdict"><span class="badge b-peer">Contradicted as written</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+</div>
+<div class="wrap">
 
-      <h2>1. The Volley Grip: A Foundation of Sensitivity</h2>
-      <p>The volley is not a full swing but a redirection. This requires a grip that is not fully compressed, allowing for small adjustments in the handle.</p>
-      <h3><em>Fang Song</em> (放松): The Art of Relaxed Power</h3>
-      <p>In Taichi, <em>Fang Song</em> (放松) is the principle of releasing unnecessary muscular tension while maintaining structural integrity, often described as “iron wrapped in cotton.”</p>
-      <div class="research-callout"><strong>Connection to the volley:</strong> A loose grip—approximately 3–4/10 pressure—allows the racquet head to give slightly on impact, reducing the tendency to reflect pace rigidly. The player can absorb and redirect the ball rather than trying to overpower it.</div>
-      <h3><em>Ting Jin</em> (聽勁): Sensing the Ball</h3>
-      <p><em>Ting Jin</em>, or “listening energy,” is the ability to sense and interpret force through touch.</p>
-      <div class="research-callout"><strong>Connection to the volley:</strong> The thumb and index finger act as feelers, providing tactile feedback at impact. That sensitivity supports small adjustments in racquet face and direction without turning the volley into a late wrist-driven swing.</div>
+<!-- ============ PHASES ============ -->
+<section id="phases">
+  <div class="sec-head"><p class="kicker">Phase by phase</p><h2>One volley, six phases — each mapped to its Taichi lens</h2></div>
+  <p>Tap a phase. The mechanics come from the studies; the Taichi name is the organising image, labelled for what it is.</p>
+  <div class="phase-tabs" role="tablist" aria-label="Volley phases">
+    <button class="phase-tab" role="tab" aria-selected="true" data-phase="0">1 · Split-step &amp; read</button>
+    <button class="phase-tab" role="tab" aria-selected="false" data-phase="1">2 · Compact prep — U-frame</button>
+    <button class="phase-tab" role="tab" aria-selected="false" data-phase="2">3 · Step in — Xu Shi</button>
+    <button class="phase-tab" role="tab" aria-selected="false" data-phase="3">4 · Set the L-frame — ~90°</button>
+    <button class="phase-tab" role="tab" aria-selected="false" data-phase="4">5 · Contact — firm or yield</button>
+    <button class="phase-tab" role="tab" aria-selected="false" data-phase="5">6 · Freeze &amp; recover</button>
+  </div>
+  <div class="card phase-panel" id="phasePanel" role="tabpanel" aria-live="polite"></div>
+</section>
 
-      <h2>2. Structural Archetypes: U-Shape and L-Shape</h2>
-      <p>Specific geometric frames between the forearm and racquet support stability and control.</p>
-      <h3>The U-Shape: Preparation Frame</h3>
-      <p>The U-shape frame is formed at the end of the backswing. The forearm acts as the base of the U, while the upper arm and racquet form the two sides.</p>
-      <div class="research-callout"><strong>Application and Taichi connection:</strong> This structure keeps the swing compact and the racquet within the player’s field of vision. It resembles the rounded “Embrace the Moon” posture: an elastic frame that preserves structural integrity and awareness.</div>
-      <h3>The L-Shape: Stability Frame</h3>
-      <p>The L-shape refers to the stable 90-degree relationship between the forearm and racquet handle, particularly important in the backhand volley.</p>
-      <div class="research-callout"><strong>Application and Taichi connection:</strong> The L-shape acts as a structural brace against high-velocity shots. It helps keep the racquet head up and reduces unwanted twisting, expressing the Taichi idea of using skeletal structure rather than excessive muscular effort to absorb force.</div>
+<!-- ============ BENCHMARKS ============ -->
+<section id="benchmarks">
+  <div class="sec-head"><p class="kicker">Benchmarks</p><h2>The numbers, with their samples attached</h2></div>
+  <div class="stat-grid">
+    <div class="stat"><div class="big">205–226 ms</div><div class="lab">Reaction time, release → first racket movement. Backhand 205 ms, forehand 226 ms (Chow et al. 1999, 7 skilled players). <span class="badge b-peer">Peer-reviewed</span></div></div>
+    <div class="stat"><div class="big">~90°</div><div class="lab">Forearm–racket angle held from backswing to impact (Katsumi et al. 2026, n=12+8, feeds 50–60 km/h). <span class="badge b-peer">Peer-reviewed</span></div></div>
+    <div class="stat"><div class="big">~40% vs ~100%</div><div class="lab">Returned ball speed as a share of incoming: drop volley ~39–40%, standard volley ~101–104% (Furuya et al. 2021). <span class="badge b-peer">Peer-reviewed</span></div></div>
+    <div class="stat"><div class="big">3–5 ms</div><div class="lab">Ball dwell time on the strings. Too short to sense-and-adjust the current ball (Knudson / Brody). <span class="badge b-peer">Peer-reviewed</span></div></div>
+  </div>
 
-      <h2>3. Footwork: Substantial and Insubstantial</h2>
-      <p>Taichi footwork is governed by <em>Xu Shi</em> (虚实), distinguishing between substantial and insubstantial legs.</p>
-      <h3>The Cat Walk and Weight Transfer</h3>
-      <p>Modern volleying relies on linear momentum. The player pushes from the back leg, then steps forward with the front leg as the body transitions from preparation to contact.</p>
-      <div class="research-callout"><strong>Gravity step:</strong> For low volleys, lower the entire body platform rather than folding only at the waist. This keeps the head and hitting frame connected to the contact zone and helps preserve the L-shape while the eyes track the ball.</div>
+  <h3 style="margin-top:22px">Timing of the whole stroke <span class="badge b-peer">Peer-reviewed</span></h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Phase</th><th class="num">Duration</th><th>Source &amp; note</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Phase">Split-step (toes off → toes on)</td><td class="num" data-label="Duration">0.314–0.363 s</td><td data-label="Source">Chao et al. 2008 (ISBS)</td></tr>
+      <tr><td data-label="Phase">Backswing phase (release → first racket movement — includes reaction)</td><td class="num" data-label="Duration">0.345–0.451 s</td><td data-label="Source">Chao et al. 2008</td></tr>
+      <tr><td data-label="Phase">Forward swing (end of backswing → impact)</td><td class="num" data-label="Duration">0.121–0.165 s</td><td data-label="Source">Chao et al. 2008; peak wrist velocity 4.29–5.07 m/s</td></tr>
+      <tr><td data-label="Phase">Pushing phase (first movement → opposite foot off)</td><td class="num" data-label="Duration">0.249 s (middle) – 0.418 s (far left)</td><td data-label="Source">Chao et al. 2008</td></tr>
+      <tr><td data-label="Phase">Whole stroke (first movement → impact)</td><td class="num" data-label="Duration">0.381 s (fast ball) – 0.803 s (slow ball)</td><td data-label="Source">Chow et al. 1999</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Reaction-time research (30 college players, JSSM) adds that ball velocity and lighting significantly affect total and <em>premotor</em> reaction time (p&lt;0.05), while motor time does not vary — the bottleneck at net is perception and decision, not muscle speed.</p>
 
-      <h2>4. Movement Dynamics: Redirection via the Waist</h2>
-      <p>In Taichi, <em>Lu Jin</em> (捋勁) is the energy used to yield to and redirect an opponent’s force.</p>
-      <div class="research-callout"><strong>Tennis application:</strong> The volley is an expression of <em>Lu Jin</em>. A stable U- and L-shaped frame, combined with a soft hand and coordinated body movement, allows the player to guide incoming pace instead of generating a second large swing.</div>
+  <h3 style="margin-top:22px">The L-frame, measured <span class="badge b-peer">Peer-reviewed — Katsumi et al. 2026</span></h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Volley</th><th class="num">Skilled: backswing → impact</th><th class="num">Less-skilled: backswing → impact</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Volley">Forehand</td><td class="num" data-label="Skilled">91.2±3.06° → 90.9±2.08°</td><td class="num" data-label="Less-skilled">93.0±1.75° → 93.3±4.60°</td></tr>
+      <tr><td data-label="Volley">Backhand</td><td class="num" data-label="Skilled">89.6±1.59° → 91.9±1.58°</td><td class="num" data-label="Less-skilled">91.9±3.21° → 93.8±2.83°</td></tr>
+    </tbody>
+  </table></div>
+  <p>The reading: forearm and racket travel as a single unit; minimise wrist deviation and you minimise face variability. Limits: small sample (12 + 8 players), gentle 50–60 km/h feeds, single-trial exploratory design — treat ~90° as the best current measurement, not a law.</p>
 
-      <h2>Conclusion</h2>
-      <p>Mastering the modern volley goes beyond hand technique; it is an integration of body structure and internal principles. By maintaining the U-shape and L-shape frames, combining them with <em>Xu Shi</em> footwork and a <em>Fang Song</em> state, players can transform a powerful incoming ball into an effective redirection of energy.</p>
+  <h3 style="margin-top:22px">Drop volley vs standard volley <span class="badge b-peer">Peer-reviewed — Furuya et al. 2021, PLoS ONE</span></h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th></th><th>Standard volley</th><th>Drop volley</th></tr></thead>
+    <tbody>
+      <tr><td data-label="">Returned speed</td><td data-label="Standard">FH 104±9%, BH 101±10% of incoming</td><td data-label="Drop">FH 39±4%, BH 40±3% of incoming</td></tr>
+      <tr><td data-label="">Racket before impact</td><td data-label="Standard">Drives forward</td><td data-label="Drop">Barely moves forward</td></tr>
+      <tr><td data-label="">Racket after impact</td><td data-label="Standard">Continues through</td><td data-label="Drop">Flips back — the yield happens <em>after</em> contact</td></tr>
+      <tr><td data-label="">Forearm strategy</td><td data-label="Standard">Direction-specific co-contraction ~300% (FCR-dominant FH, ECR-dominant BH)</td><td data-label="Drop">Balanced co-contraction ~100%, lower overall activity — but still <em>rising</em> into impact</td></tr>
+    </tbody>
+  </table></div>
 
-      <h2>References</h2>
-      <ol class="references">
-        <li><em>Volleygrip.md</em>. User-provided document.</li>
-        <li>Earth Balance Tai Chi. “Fang Song in Tai Chi | Relax the muscles | Loosen the joints.” <a href="https://earthbalance-taichi.com/2021/07/fang-song-in-tai-chi/">Source</a>.</li>
-        <li>Clear Tai Chi. “The #1 Most Important Skill In Tai Chi &amp; All Internal Arts.” <a href="https://www.cleartaichi.com/chi-energy-blog/ting-jing-listening-energy-1134.html">Source</a>.</li>
-        <li>Open the Door to Tai Chi. “Beginner Tai Chi: ‘Substantial and Insubstantial’.” <a href="https://www.youtube.com/watch?v=PZoNiRrUUxs">Source</a>.</li>
-        <li><em>volley.md</em>. User-provided document, Modern Tennis Volley Handbook 2026.</li>
-      </ol>
-    </article>
+  <h3 style="margin-top:22px">Why loosening at contact cannot work — the dwell timeline</h3>
+  <div class="dwell" aria-hidden="true"><div class="d1">Impulse reaches the hand · ~1.5 ms</div><div class="d2">Ball leaves · 3–5 ms</div><div class="d3">Frame rebound finishes · 15–20 ms</div></div>
+  <p>The reflected wave from the handle returns after the ball has already left for most impacts (Cross 1999). Experiments and modelling show rebound velocity is set by the ball–string coefficient of restitution (~0.8–0.95 for the ensemble) and is <em>practically independent of grip firmness</em> (Liu 1983). A firm grip’s real jobs: control the face during the swing, keep the racket in your hand, manage vibration. Excess firmness does transmit more shock toward the forearm — though one 2023 forehand study found grip at impact did not change the <em>percentage</em> of shock transferred, so the injury claim needs that nuance.</p>
+
+  <div class="callout good">
+    <h3>Lab speeds vs match speeds — read the fine print</h3>
+    <p>Every lab number above was measured against feeds far slower than match passing shots: Elliott’s mean pre-impact speed 15.7 m/s (~35 mph); Chao’s machine 21.3 m/s; the fastest lab condition ~25 m/s (~56 mph). The familiar “a 90 mph ball reaches the net player in 400–500 ms” is a <em>calculated</em> coaching illustration, not a measured volley impact — no Hawk-Eye distribution of ball speeds at net impact was found. The mechanics likely scale; the exact timings at match pace are unmeasured.</p>
+  </div>
+</section>
+
+<!-- ============ AUDIT ============ -->
+<section id="audit">
+  <div class="sec-head"><p class="kicker">Analogy vs mechanism</p><h2>The audit: every Taichi mapping, graded</h2></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Mapping</th><th>Verdict</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Mapping"><strong>Fang Song</strong> → relaxed grip, firm only at contact</td><td data-label="Verdict"><span class="badge b-peer">Mechanism (timing)</span></td><td data-label="Why">The quiet-early / firm-late pattern is real (Chow; Furuya; grip-force timing). Contradicted if read as “stay relaxed through impact” or “loosen during dwell.” The /10 numbers are unvalidated shorthand.</td></tr>
+      <tr><td data-label="Mapping"><strong>Ting Jin</strong> → sensing the ball through thumb &amp; index</td><td data-label="Verdict"><span class="badge b-analogy">Pure analogy</span></td><td data-label="Why">No volley tactile study exists. Measured peak finger pressures are thumb tip + little finger, not a thumb/index “listening” pair — and the 3–5 ms dwell is too short to sense and steer the current ball. Plausible only as between-ball calibration: face-angle awareness and grip position set before the reaction window closes.</td></tr>
+      <tr><td data-label="Mapping"><strong>U-shape</strong> preparation frame</td><td data-label="Verdict"><span class="badge b-coach">Coaching visual</span></td><td data-label="Why">Elbows in front, racket up is consensus and shortens movement distance — but no study measures a “U”. Keep it as an image; it carries no angles or forces.</td></tr>
+      <tr><td data-label="Mapping"><strong>L-shape</strong> ~90° forearm–racket stability</td><td data-label="Verdict"><span class="badge b-peer">Mechanism, supported</span></td><td data-label="Why">~90° maintained backswing → impact; single-unit forearm + racket; less wrist deviation, less face variability. The 110° “optimum” is not supported.</td></tr>
+      <tr><td data-label="Mapping"><strong>Xu Shi</strong> → weight transfer, step into the volley</td><td data-label="Verdict"><span class="badge b-mixed">Mechanism (general)</span></td><td data-label="Why">Forward body-mass transfer supplies depth with a short swing. But slow, complete Xu Shi transfer (seconds) is a different timescale from a 120–270 ms volley step — the link is weight <em>awareness</em>, not step mechanics.</td></tr>
+      <tr><td data-label="Mapping"><strong>Xu Shi</strong> → “gravity step” for low volleys</td><td data-label="Verdict"><span class="badge b-analogy">Analogy</span></td><td data-label="Why">Lowering through knees and hips (not by dropping the racket head with the wrist) is sound coaching. “Gravity step” appears nowhere in the biomechanics literature, and no evidence ties Taichi sinking to better low volleys.</td></tr>
+      <tr><td data-label="Mapping"><strong>Lu Jin</strong> → yielding &amp; redirecting incoming force</td><td data-label="Verdict"><span class="badge b-mixed">Drop volley only</span></td><td data-label="Why">The drop/block volley literally yields — racket flips back, ~40% speed returned. The standard volley must resist: firm wrist, forward push, ~100% returned. “Borrow the incoming force” is true of both; “yield” is true of one.</td></tr>
+      <tr><td data-label="Mapping">Skeletal alignment → L-frame support</td><td data-label="Verdict"><span class="badge b-mixed">Plausible</span></td><td data-label="Why">Laid-back wrist plus the bevel-2 anchor puts hand structure behind the handle. The “bone-loading” numbers in some manuals are unmeasured.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ VOLLEY TYPES ============ -->
+<section id="types">
+  <div class="sec-head"><p class="kicker">Not one shot</p><h2>Forehand, backhand, low, half and drop volleys differ</h2></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Volley</th><th>What differs</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Volley"><strong>Forehand volley</strong></td><td data-label="Differs">Shoulder forward rotation generates speed (skilled −45.8° → −30.4°); shoulder–pelvis twist created then released. FCR-dominant grip at impact. Preferred on 55% of middle balls.</td><td data-label="Evidence"><span class="badge b-peer">Peer-reviewed</span></td></tr>
+      <tr><td data-label="Volley"><strong>Backhand volley</strong></td><td data-label="Differs">More compact and control-oriented: shoulders hold ~−50° without forward rotation; ECR-dominant. Faster reaction (205 ms) but far-side return success drops to 43%. Racket sits further behind the body in preparation.</td><td data-label="Evidence"><span class="badge b-peer">Peer-reviewed</span></td></tr>
+      <tr><td data-label="Volley"><strong>Low volley</strong> (below waist / below net)</td><td data-label="Differs">Bend knees and hips to lower eyes and racket — never drop the racket head with the wrist. Face more open, high-to-low with underspin, contact ~1.5 ft in front. Stay low through contact.</td><td data-label="Evidence"><span class="badge b-coach">Coaching only — no biomechanics study found</span></td></tr>
+      <tr><td data-label="Volley"><strong>Half-volley</strong> (just after the bounce)</td><td data-label="Differs">Ankle-level contact, shortest backswing, open face, and a low-to-<em>high</em> follow-through — the opposite of the standard volley. Weight forward and slightly up; hit deep. The hardest timing of all.</td><td data-label="Evidence"><span class="badge b-coach">Coaching only — no biomechanics study found</span></td></tr>
+      <tr><td data-label="Volley"><strong>Drop volley</strong></td><td data-label="Differs">The Alcaraz shot above: racket barely travels forward, flips back after impact, ball returns at ~40% speed. Balanced “soft” grip — lower activity, still firming into impact.</td><td data-label="Evidence"><span class="badge b-peer">Peer-reviewed (Furuya 2021)</span></td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Contact point</strong> <span class="badge b-coach">Coaching consensus</span> — out in front and slightly to the side, roughly 30–46 cm in front of the chest, in front of the front hip, arm slightly bent, racket head above the wrist. Lab-measured impact heights were 106.8–122.5 cm (Chao et al., players 3 m behind the net) — above the 91.4 cm net centre, so those were not low volleys. No motion-capture study validates an exact contact distance; contact beside or behind the shoulder forces wrist compensation and loses the face. Foot position, set before arrival, decides it — there is no time to adjust in 300 ms.</p>
+  <p><strong>Backswing</strong> <span class="badge b-peer">Peer-reviewed</span> — position-dependent, not zero. At the service line, high-level players place the racket <em>behind</em> the hitting shoulder; close to the net it stays near the shoulder (Elliott et al. 1988). Modern “never behind the shoulder” coaching describes close-to-net volleys under modern pace. Both can be true — specify your court position. The punch volley beats the drive volley for accuracy (Kernodle 1982); drive only with time and height.</p>
+  <p><strong>Steps</strong> <span class="badge b-peer">Peer-reviewed</span> — split-step, then an ipsilateral side-step and crossover, pushing off the foot opposite the ball side; the crossover is often still incomplete at contact against fast balls. Studies disagree on side-step frequency (Chao 2008: BH 86% vs FH 67%; Chow 1999: FH 45% vs BH 34%) — different protocols, reported side by side, not averaged. Ground reaction forces are low (&lt;⅓ body weight upward thrust): the step positions you; it does not power the shot like a groundstroke.</p>
+</section>
+</div>
+<div class="wrap">
+
+<!-- ============ TAICHI EVIDENCE ============ -->
+<section id="taichi">
+  <div class="sec-head"><p class="kicker">The Taichi evidence base</p><h2>What Taichi training demonstrably does — and where the evidence stops</h2></div>
+  <p>Every effect below comes from <strong>older or clinical populations</strong> unless stated. No study tests tennis players, and none measures a volley outcome. Effect sizes are stated at their real strength.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>Balance &amp; falls <span class="badge b-peer">Demonstrated, modest</span></h3>
+      <ul class="tight">
+        <li>Static balance meta-analysis (34 RCTs, older adults): effect size 0.73 at 3 months in low fall-risk adults (medium), fading to 0.33 at 6 months; high fall-risk 0.47 at 3 months, not significant at 6 months (Song et al.).</li>
+        <li>Falls (Cochrane): Taichi may reduce fall rate by 19% (rate ratio 0.81, 95% CI 0.67–0.99; 2,655 participants, 7 studies; <em>low certainty</em>). An updated review finds 23% (RaR 0.77, 0.61–0.97; <em>moderate certainty</em>). Community-dwelling adults 60+ — do not extrapolate to athletic balance at the net.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Proprioception <span class="badge b-peer">Demonstrated for joints, not fingertips</span></h3>
+      <ul class="tight">
+        <li>Lower-limb joint position sense, age 55+ (11 RCTs): moderate-to-large improvements — ankle plantarflexion SMD −0.55, dorsiflexion −0.75, knee flexion −0.71 to −0.82 (negative = less error).</li>
+        <li>Bayesian meta-analysis of mindfulness-based movement (22 RCTs, n=1,397): Taichi subgroup g = −0.82, the largest — but small-study effects are significant, the bias-corrected interval includes zero, and heterogeneity is high. The true effect may be smaller.</li>
+        <li>These are joint-position tests. They say nothing about fingertip touch.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Reactive control &amp; push-hands <span class="badge b-mixed">Cross-sectional only</span></h3>
+      <ul class="tight">
+        <li>Practitioners with ≥7 years of push-hands showed smaller ground-reaction-force spikes and slower backward knee velocity after a sudden load release than active controls (hip perturbation 11.5 vs 19.6 %BW, p=0.002) — but centre-of-pressure displacement was similar, and the groups differed in age (37 vs 29). Interventional confirmation is still required.</li>
+        <li>Four weeks of Taichi did <em>not</em> substantially improve reactive balance to surface translations — task specificity matters.</li>
+        <li>A single-master push-hands case study shows a clear front→rear weight shift redirecting a push. One person; a demonstration, not a trial.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Fang Song &amp; co-contraction <span class="badge b-mixed">Mixed — often misread</span></h3>
+      <ul class="tight">
+        <li>Long-term experts (mean 24.2 years) show lower lower-limb co-contraction during <em>dual-task</em> walking only (−10.1, 95% CI −18.1 to −2.4); single-task difference not significant. A 6-month RCT found <em>no</em> co-contraction difference vs usual care (Wayne et al.).</li>
+        <li>During Taichi stepping itself, knee co-contraction and quadriceps activation are <em>higher</em> than normal walking (VL–BF co-contraction 13.24% vs 9.47%, p=0.02; VL activation 52.14% vs 26.93%, p=0.001).</li>
+        <li>Tradition defines Fang Song correctly as “functional release under load” — remove non-structural tension, keep structure. That is selective redistribution of effort, not global relaxation. As a volley cue (“minimum viable tension, firm late”) it fits the EMG timing; Taichi itself does not prove the cue.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout warn">
+    <h3>Ting Jin: the honest gap</h3>
+    <p>Tradition describes a progression — <em>ting</em> (listening) → <em>dong</em> (understanding) → <em>hua</em> (neutralising) — trained through sustained partner contact in push-hands. <strong>No peer-reviewed study was found measuring tactile thresholds (touch, vibration, force discrimination) in push-hands practitioners.</strong> The proprioception gains above are joint position sense, not fingertip sensitivity. On this page, Ting Jin → volley “feel” is an analogy: what feel plausibly is, mechanically, is face angle and grip pressure set by proprioception <em>before</em> contact, plus post-impact vibration read <em>after</em> the ball has left — calibration for the next ball, never steering of the current one.</p>
+  </div>
+</section>
+
+<!-- ============ DRILLS ============ -->
+<section id="drills">
+  <div class="sec-head"><p class="kicker">Club-player practice · 3.0–5.0 NTRP</p><h2>Drills — every one labelled</h2></div>
+  <p class="small">Evidence label for this whole section: <span class="badge b-coach">Coaching consensus / federation guidance</span>. No randomised trial compares volley drill methods in 3.0–5.0 players; beginner/intermediate/advanced in the sources maps only approximately to 3.0 / 3.5–4.0 / 4.5–5.0.</p>
+
+  <h3 style="margin-top:18px">Soft hands &amp; the drop volley</h3>
+  <div class="drill"><h3>Still-racket drop volley <span class="badge b-coach">USHSTA</span></h3><p>Stand at the net, feeder at the baseline. Set the racket in front of the incoming ball and keep it <em>still</em> — let the ball rebound over the net on its own pace. Three balls each, then add targets: deep, short, cross, line. This is the Lu Jin drill, correctly scoped: it trains the one volley where yielding is the mechanism.</p></div>
+  <div class="drill"><h3>Catch–Hit / Two-Touch <span class="badge b-coach">USHSTA · PlayYourCourt</span></h3><p>Bump the ball up to yourself on the strings, then volley it over on the second touch. Trains face control without turning the racket over. Start with the Catch-and-Bump progression: catch 20 tosses by hand (forward catch pattern), then block with the racket into the service box.</p></div>
+  <div class="drill"><h3>Squeeze &amp; freeze, step-size depth <span class="badge b-coach">USTA</span></h3><p>Squeeze at contact, freeze the finish. Small soft step + soft squeeze = short or angled; bigger step + firmer squeeze = deep. For the drop volley, soften so the ball barely clears. This is the honest version of the “3–4/10” cue — a dial you calibrate, not a measurement.</p></div>
+  <div class="drill"><h3>Touch progression, 15 minutes <span class="badge b-coach">Tennis.com · USTA national coach</span></h3><p>(1) Mini-tennis, underspin only, inside the service boxes, game to 11 — Continental comfort. (2) Volley–volley in one service box, no bounce, no hard hits, manoeuvre your partner, lobs allowed. (3) Diagonal doubles-alley sharp angles ~4 ft from the net, first to 3 net-tape bounces — grip-firmness calibration under pressure.</p></div>
+
+  <h3 style="margin-top:18px">Compact preparation</h3>
+  <div class="drill"><h3>Back-to-fence volleys <span class="badge b-mixed">Coach drill — anecdotal</span></h3><p>Volley just in front of the fence while your partner closes in step by step. The racket physically cannot swing back. Forces the short takeback and quick hands that the 205–226 ms reaction window demands.</p></div>
+  <div class="drill"><h3>Service-box streak <span class="badge b-coach">PlayYourCourt</span></h3><p>Inside the service line, medium feeds, quiet hands, long finish toward target. Count consecutive deep balls. Remember Elliott’s nuance: compact is the close-to-net default — at the service line a slightly larger set is normal.</p></div>
+
+  <h3 style="margin-top:18px">Stepping in &amp; low volleys</h3>
+  <div class="drill"><h3>Cone split-step → forward finish <span class="badge b-coach">PlayYourCourt</span></h3><p>Split-step at a back marker behind the service line, move forward through the volley, finish past a front marker near the net. Add taped target zones: 10 forehand + 10 backhand to each, alternating cross-court and down-the-line to force the shoulder turn with a stable face.</p></div>
+  <div class="drill"><h3>Low fielding drill <span class="badge b-mixed">Coach drill — anecdotal, demanding</span></h3><p>Feeder sends soft, low, short balls just past the net, dropping fast. Field 25 building to 50, alternating sides, wrist fixed, feet getting the racket to the ball, bumped back within 3–4 ft of the net — the racket never touches the court. This trains the real low-volley skill: lowering with the legs, eyes level with the ball.</p></div>
+
+  <h3 style="margin-top:18px">Taichi-informed practice — with the labels kept on</h3>
+  <div class="drill"><h3>Slow weight-shift glide (Xu Shi) <span class="badge b-analogy">Analogy</span></h3><p>Feet hip-width. Glide your weight onto one leg until the other foot is light enough to lift the heel a finger-width, torso level, pause, return. Trains weight awareness and single-leg balance. Evidence: general balance/proprioception benefit in older adults. <strong>No evidence it improves volley steps</strong> — the timescales differ by an order of magnitude.</p></div>
+  <div class="drill"><h3>Push-hands sensitivity (partner) <span class="badge b-analogy">Analogy</span></h3><p>Light forearm contact with a partner; sense direction and magnitude; yield by shifting weight and turning the waist without bracing or losing contact. Evidence: experienced practitioners differ in reactive postural responses, cross-sectionally. <strong>No evidence for fingertip acuity or transfer to tennis.</strong> Valuable as general sensitivity and balance practice — not volley training.</p></div>
+  <div class="drill"><h3>Fang Song scan, between points <span class="badge b-mixed">Cue consistent with EMG timing</span></h3><p>In the ready position, deliberately release shoulders, jaw and grip to minimum viable tension — then firm late, only as the ball arrives. The pattern matches the measured quiet-early / firm-late EMG profile. Whether the Taichi framing makes the cue work better than any other cue is untested.</p></div>
+</section>
+
+<!-- ============ LIMITS ============ -->
+<section id="limits">
+  <div class="sec-head"><p class="kicker">Frame-reading limits</p><h2>How far this page’s evidence reaches</h2></div>
+  <ul class="tight">
+    <li><strong>The reel:</strong> a 14.9-second edited highlight of one volley, multiple angles. Observed notes only — no frame-verified measurements, and grip pressure and face angle cannot be read from it.</li>
+    <li><strong>The lab studies:</strong> feeds of 50–60 km/h up to ~25 m/s — well below modern match passing shots. Small samples (n=4–30), some exploratory or single-trial. Chow et al. 1999 was read via summaries in Chao et al. and search snippets (the full-text PDF OCR was garbled); its numbers are cross-checked across two summaries but not the original.</li>
+    <li><strong>The Taichi studies:</strong> older and clinical populations, joint-level proprioception, short interventions that are sometimes null. Nothing here was measured on a tennis court.</li>
+    <li><strong>One highlight proves nothing:</strong> Alcaraz’s drop volley illustrates the drop-volley mechanism documented by Furuya et al. It is not evidence that Alcaraz trains Taichi, thinks in these terms, or that the mapping caused the shot.</li>
+  </ul>
+</section>
+
+<!-- ============ COULD NOT VERIFY ============ -->
+<section id="unverified">
+  <div class="sec-head"><p class="kicker">Could not verify</p><h2>Open questions, stated plainly</h2></div>
+  <div class="card">
+    <ul class="tight">
+      <li>Volley-specific grip force in Newtons or %MVC — only forehand/serve proxies exist.</li>
+      <li>Any peer-reviewed volley racket-face angle in degrees (open/closed) — only an approach-shot proxy (6° open backspin, 7° closed topspin) and coaching estimates.</li>
+      <li>Any measurement of a “U-shape”, a 110° optimum, a “gravity step”, or the /10 grip scale.</li>
+      <li>Ting Jin fingertip tactile thresholds in push-hands practitioners, or thumb/index “listening” during ball dwell — timing and anatomy argue against dwell-steering.</li>
+      <li>Elite match ball speeds at net impact (a Hawk-Eye distribution) — lab studies top out near 25 m/s.</li>
+      <li>Low-volley and half-volley biomechanics (kinematics, EMG, ground reaction forces) — coaching descriptions only.</li>
+      <li>Taichi → tennis volley transfer — no trial, no tennis population.</li>
+      <li>Drill efficacy by NTRP level — no comparative trials; coach win-percentage claims are uncontrolled.</li>
+      <li>Whether the split-step should land exactly at, 50 ms before, or 50 ms after opponent contact — manuals disagree; no timing study found.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ SOURCES ============ -->
+<section id="sources">
+  <div class="sec-head"><p class="kicker">Sources</p><h2>Full source list</h2></div>
+  <p class="small">All sources read 28 Nov 2026. The USTA volley page was additionally verified live during the research window; the rest were read as indexed text.</p>
+  <h3 style="margin-top:14px">Peer-reviewed &amp; federation research</h3>
+  <ul class="src-list tight">
+    <li>Chao et al., ISBS 2008 — volley timing, steps, contact heights: <a href="https://ojs.ub.uni-konstanz.de/cpa/article/download/1922/1790" target="_blank" rel="noopener">ojs.ub.uni-konstanz.de</a></li>
+    <li>Katsumi et al. 2026 — forearm–racket ~90°, shoulder mechanics: <a href="https://mdpi-res.com/d_attachment/jfmk/jfmk-11-00203/article_deploy/jfmk-11-00203.pdf?version=1779442442" target="_blank" rel="noopener">Journal of Functional Morphology and Kinesiology (PDF)</a></li>
+    <li>Furuya et al. 2021, PLoS ONE — standard vs drop volley speeds &amp; EMG: <a href="https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0257295" target="_blank" rel="noopener">journals.plos.org</a></li>
+    <li>Reaction time &amp; ball velocity (JSSM): <a href="https://www.jssm.org/mobile/abstmobile.php?id=jssm-09-56.xml" target="_blank" rel="noopener">jssm.org</a></li>
+    <li>ITF / Crespo research review (Elliott, Roetert, Kernodle, Van Gheluwe summaries): <a href="http://miguelcrespo.net/wp-content/uploads/2020/01/1998-Crespo-What-research-ITF-CSSR-17.pdf" target="_blank" rel="noopener">miguelcrespo.net (PDF)</a></li>
+    <li>Liu 1983 — grip firmness vs rebound velocity: <a href="https://pubmed.ncbi.nlm.nih.gov/6645867/" target="_blank" rel="noopener">PubMed</a></li>
+    <li>Cross — ball/racket impact physics: <a href="http://www.physics.usyd.edu.au/~cross/PUBLICATIONS/9.%20ImpactofBall.pdf" target="_blank" rel="noopener">physics.usyd.edu.au (PDF)</a></li>
+    <li>Kotze et al. — racket technology review (COR): <a href="https://pdfs.semanticscholar.org/e7df/955fc58d7e6d127a2a28f320c3f043f45e4e.pdf" target="_blank" rel="noopener">Semantic Scholar (PDF)</a></li>
+    <li>Ivanova — striker–ball interaction: <a href="https://ojs.ub.uni-konstanz.de/cpa/article/download/2287/2143/0" target="_blank" rel="noopener">ojs.ub.uni-konstanz.de</a></li>
+    <li>Knudson &amp; White 1989 — forehand grip force (abstract): <a href="https://cir.nii.ac.jp/crid/1361418520290330752" target="_blank" rel="noopener">cir.nii.ac.jp</a></li>
+    <li>Finger pressure distribution (2000 symposium abstract): <a href="https://cir.nii.ac.jp/crid/1390282681047462656?lang=en" target="_blank" rel="noopener">cir.nii.ac.jp</a></li>
+    <li>Song et al. — Taichi &amp; static balance meta-analysis: <a href="https://pubmed.ncbi.nlm.nih.gov/25650522/" target="_blank" rel="noopener">PubMed</a></li>
+    <li>Lower-limb proprioception meta-analysis (Archives of PM&amp;R): <a href="https://www.archives-pmr.org/article/S0003-9993(18)30932-8/abstract" target="_blank" rel="noopener">archives-pmr.org</a></li>
+    <li>Mindfulness-based interventions &amp; proprioception, Bayesian meta-analysis: <a href="https://link.springer.com/article/10.1007/s12671-026-02986-5" target="_blank" rel="noopener">link.springer.com</a></li>
+    <li>Sever et al. — push-hands practitioners &amp; reactive postural control: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7967416/" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov</a></li>
+    <li>Chen — push-hands defence case study: <a href="https://pubmed.ncbi.nlm.nih.gov/21104521/" target="_blank" rel="noopener">PubMed</a></li>
+    <li>Wayne et al. — Taichi &amp; co-contraction: <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0242963" target="_blank" rel="noopener">journals.plos.org</a></li>
+    <li>Cochrane falls review (abridged): <a href="https://www.researchgate.net/publication/337683878_Exercise_for_preventing_falls_in_older_people_living_in_the_community_an_abridged_Cochrane_systematic_review" target="_blank" rel="noopener">researchgate.net</a></li>
+    <li>Falls-prevention update: <a href="https://link.springer.com/article/10.1186/s12966-020-01041-3" target="_blank" rel="noopener">link.springer.com</a></li>
+  </ul>
+  <h3 style="margin-top:14px">Coaching consensus</h3>
+  <ul class="src-list tight">
+    <li>USTA — Learning the basics: volleys (verified live): <a href="https://www.usta.com/en/home/improve/tips-and-instruction/national/learning-the-basics--volleys.html" target="_blank" rel="noopener">usta.com</a></li>
+    <li>Tennis Nation — Ultimate volley guide: <a href="https://www.tennisnation.com/blog/technique/ultimate-tennis-volley-guide/" target="_blank" rel="noopener">tennisnation.com</a></li>
+    <li>PlayYourCourt — How to hit better volleys: <a href="https://www.playyourcourt.com/news/how-to-hit-better-volleys-in-tennis-a-step-by-step-guide/" target="_blank" rel="noopener">playyourcourt.com</a></li>
+    <li>Tennis.com — Add touch to your game: <a href="https://www.tennis.com/news/articles/add-touch-to-your-game" target="_blank" rel="noopener">tennis.com</a></li>
+    <li>USHSTA — Soft hands: <a href="https://ushsta.org/soft-hands/" target="_blank" rel="noopener">ushsta.org</a></li>
+    <li>Brody — grip tightness &amp; rebound: <a href="https://www.tennisserver.com/wildcards/wildcards_06_06.html" target="_blank" rel="noopener">tennisserver.com</a></li>
+    <li>Tennis Skills &amp; Drills (textbook excerpt — low/half volley): <a href="https://anyflip.com/oshtc/ekei/basic/151-200" target="_blank" rel="noopener">anyflip.com</a></li>
+    <li>Demonstration reel — Tennis TV: <a href="https://www.facebook.com/reel/988079243776455/" target="_blank" rel="noopener">facebook.com/reel/988079243776455</a></li>
+  </ul>
+  <h3 style="margin-top:14px">Taichi tradition (not peer-reviewed)</h3>
+  <ul class="src-list tight">
+    <li>Ting Jin glossary: <a href="https://wikiqigong.com/glossary/ting-jin/" target="_blank" rel="noopener">wikiqigong.com</a> · <a href="https://www.taichiwuji.com/glossary/listening-jing/" target="_blank" rel="noopener">taichiwuji.com</a></li>
+    <li>Fang Song as functional release: <a href="https://www.taijiquan.quest/post/chen-tai-chi-fang-song-functional-release" target="_blank" rel="noopener">taijiquan.quest</a></li>
+  </ul>
+</section>
+
+<footer>
+  <p><strong>The Art of Redirection: Taichi Principles in the Tennis Volley</strong> — deep-research upgrade, 28 Nov 2026. This page replaces the earlier, unsourced version of the article: the Taichi framing is kept as the organising lens, and every biomechanical claim is now tied to a labelled source. Where research and tradition disagree, the research wins and the disagreement is shown.</p>
+  <p>Part of the Tennis Knowledgebase research series. Demonstration footage © Tennis TV / ATP Tour via the linked reel.</p>
+</footer>
+</div>
+
+<script>
+var PHASES = [
+  { title: "Phase 1 · Split-step & read", badge: '<span class="badge b-peer">Peer-reviewed</span>',
+    body: "<p>The split-step takes 0.314–0.363 s (toes off → toes on, Chao et al.). Coaching times the landing to your opponent's contact — manuals variously say exactly at, 50 ms before, or 50 ms after; no timing study settles it. Feet wider than shoulders, knees bent, weight on the balls of the feet, slight forward drift. From the landing you have 205–226 ms before your racket must start moving.</p>",
+    lens: "<strong>Taichi lens — rooted readiness.</strong> A balanced, uncommitted stance is common ground between the sports. The Taichi contribution here is an image (sink, don't lean); the timing numbers are tennis science." },
+  { title: "Phase 2 · Compact preparation — the U-frame", badge: '<span class="badge b-coach">Coaching visual</span> <span class="badge b-peer">Peer-reviewed (backswing)</span>',
+    body: "<p>Racket up, elbows in front of the body, non-dominant hand on the throat to stop the Continental grip drifting. Backswing is position-dependent: near the net the racket stays close to the shoulder; from the service line, elite players do take it behind the hitting shoulder (Elliott et al. 1988). Advanced players swing shorter than intermediates yet produce higher wrist and tip velocities.</p>",
+    lens: "<strong>Taichi lens — the U-frame.</strong> Elbows-front / racket-up genuinely looks like a U from the front, and as a ready-position image it works. No study measures a U-shape; treat it as a picture, not a frame with angles." },
+  { title: "Phase 3 · Step in — weight transfer", badge: '<span class="badge b-peer">Peer-reviewed</span> <span class="badge b-analogy">Xu Shi = analogy</span>',
+    body: "<p>Side-step with the foot on the ball side, then a crossover step pushing off the opposite foot; against fast balls the crossover is often unfinished at contact. The diagonal forward step through contact sets your depth — bigger step, deeper ball (USTA). Ground reaction forces are modest (&lt;⅓ body weight): the step positions the body so the short swing can borrow the incoming pace.</p>",
+    lens: "<strong>Taichi lens — Xu Shi (substantial / insubstantial).</strong> Knowing exactly which leg is loaded is real Taichi skill, and weight awareness plausibly helps here. But Xu Shi transfer is slow and complete (seconds); the volley step runs in 120–270 ms phases. Awareness transfers; the mechanics do not, directly." },
+  { title: "Phase 4 · Set the L-frame", badge: '<span class="badge b-peer">Peer-reviewed</span>',
+    body: "<p>Forearm and racket lock into ~90° and stay there — skilled players hold 89.6–91.2° at backswing and 90.9–91.9° at impact (Katsumi et al. 2026). Wrist laid back, racket head above the wrist, contact planned in front of the front hip. Forearm muscles now begin their pre-impact rise: this is where 'quiet' ends.</p>",
+    lens: "<strong>Taichi lens — structure over muscle.</strong> The L-frame is the page's best-supported mapping: alignment, not effort, holds the face steady. The correction stands — the measured angle is ~90°, not 110°." },
+  { title: "Phase 5 · Contact — firm, or yield on purpose", badge: '<span class="badge b-peer">Peer-reviewed</span>',
+    body: "<p><strong>Standard volley:</strong> firm wrist, forward push, ball returns at ~101–104% of incoming speed. Forehand grips FCR-dominant, backhand ECR-dominant, co-contraction ~300% (Furuya et al. 2021). <strong>Drop volley:</strong> the racket barely travels forward and flips back after impact; return speed ~39–40%; grip is balanced (~100% co-contraction) at a lower level — but still firming into contact, never loosening during the 3–5 ms dwell, when nothing can be adjusted anyway.</p>",
+    lens: "<strong>Taichi lens — Lu Jin, correctly scoped.</strong> Yielding-and-redirecting is literally what the drop volley does — Alcaraz's Paris shot above. Applied to a standard volley it is contradicted: yield there and the ball pops up. Borrow the force on every volley; yield only when killing it is the shot." },
+  { title: "Phase 6 · Freeze & recover", badge: '<span class="badge b-coach">Coaching consensus</span>',
+    body: "<p>USTA's 'freeze': stop the racket's momentum at the finish, face toward target, then recover to ready and split again. Advanced players move the racket forward and downward after impact; intermediates tend to open the face and drop it (Elliott 1988). Post-impact vibration through the hand is real feedback — for calibrating the <em>next</em> ball.</p>",
+    lens: "<strong>Taichi lens — Ting Jin, honestly placed.</strong> 'Listening' belongs here and in preparation — reading your own face angle and grip before contact, and the shot's feel after it. During the dwell there is nothing to listen with: the ball is gone in 3–5 ms." }
+];
+var panel = document.getElementById('phasePanel');
+var tabs = document.querySelectorAll('.phase-tab');
+function showPhase(i){
+  var p = PHASES[i];
+  panel.innerHTML = '<h3>' + p.title + ' ' + p.badge + '</h3>' + p.body + '<div class="lens">' + p.lens + '</div>';
+  tabs.forEach(function(t, j){ t.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
+}
+tabs.forEach(function(t){
+  t.addEventListener('click', function(){ showPhase(parseInt(t.getAttribute('data-phase'), 10)); });
+});
+showPhase(0);
+</script>
+
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Research navigation">
+      <a href="index.html">← Research Index</a>
+      <a href="index.html">All Research</a>
+      <a href="serve-pressure-biomechanics.html">The Serve Under Pressure →</a>
+    </nav>
 
     <footer class="tu-footer">
       <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
-      <div class="tu-footer__meta">Tennis Unified Library · Tennis Knowledgebase research · Production article</div>
+      <div class="tu-footer__meta">Tennis Unified Library · Tennis Future Lab · <a href="index.html">Research Index</a></div>
     </footer>
-  </main>
+  </div>
 </body>
 </html>
