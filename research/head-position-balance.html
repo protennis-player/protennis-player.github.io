@@ -1,80 +1,434 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Head Position &amp; The Balance Control System (Head-First Approach) — Tennis Unified Library</title>
-  <meta name="description" content="How head posture, the vestibular system, the Vestibulo-Ocular Reflex (VOR), and horizon alignment govern balance and stroke precision in tennis and Tai Chi.">
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="canonical" href="https://protennis-player.github.io/research/head-position-balance.html">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Head Position &amp; The Balance Control System (Head-First Approach) — Tennis Unified Library">
-  <meta property="og:description" content="How head posture, the vestibular system, the Vestibulo-Ocular Reflex (VOR), and horizon alignment govern balance and stroke precision in tennis and Tai Chi.">
-  <meta property="og:url" content="https://protennis-player.github.io/research/head-position-balance.html">
-  <meta property="og:site_name" content="Tennis Unified Library">
-  <meta property="og:image" content="https://protennis-player.github.io/assets/tfl_logo.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Head Position &amp; The Balance Control System (Head-First Approach) — Tennis Unified Library">
-  <meta name="twitter:description" content="How head posture, the vestibular system, the Vestibulo-Ocular Reflex (VOR), and horizon alignment govern balance and stroke precision in tennis and Tai Chi.">
-  <meta name="twitter:image" content="https://protennis-player.github.io/assets/tfl_logo.png">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="canonical" href="https://protennis-player.github.io/research/head-position-balance.html">
+<style>
+.breadcrumb{max-width:880px;margin:0 auto;padding:22px 20px 0}
+.breadcrumb,.breadcrumb a{color:#54656f}
+.hero p,.section-head p,.meta{color:#44503f}
+.eyebrow{color:#17573a}
+.site-top .site-brand,.site-top .brand{color:#d4ff14}
+.site-top .site-nav a.active{color:#d4ff14}
+.post-nav{max-width:880px;margin-left:auto;margin-right:auto;padding-left:20px;padding-right:20px}
+.tu-footer,.tu-footer p,.tu-footer a{color:#54656f}
+h1{color:#14201a}
+@media (prefers-color-scheme: dark){
+.breadcrumb,.breadcrumb a{color:#a7b7c2}
+.hero p,.section-head p,.meta{color:#c3ccb8}
+.eyebrow{color:#8fd0a8}
+.tu-footer,.tu-footer p,.tu-footer a{color:#a7b7c2}
+h1{color:#edf4f7}
+}
+</style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Head Position &amp; Balance Control — Deep Research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,600;0,700;1,500&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f4f6f2; --surface:#ffffff; --surface2:#e9eee4;
+    --ink:#17211a; --ink2:#43514a; --line:#ccd6c6;
+    --accent:#1d5c33; --accent-ink:#ffffff;
+    --clay:#a34d1f; --clay-bg:#f7e9df;
+    --warn-bg:#f7e9df; --warn-ink:#7a3410;
+    --good-bg:#e2efe3; --good-ink:#1d5c33;
+    --mid-bg:#fdf3d7; --mid-ink:#6b5200;
+    --bad-bg:#f9e3e0; --bad-ink:#8c2418;
+    --chip:#e9eee4;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#10160f; --surface:#1a221a; --surface2:#232d23;
+      --ink:#e8eee6; --ink2:#a9b8ab; --line:#354335;
+      --accent:#7cc491; --accent-ink:#0d1a10;
+      --clay:#e09a6a; --clay-bg:#33231a;
+      --warn-bg:#33231a; --warn-ink:#e8b08a;
+      --good-bg:#1e3524; --good-ink:#9fd8ab;
+      --mid-bg:#38300f; --mid-ink:#ecd27a;
+      --bad-bg:#3a1e1a; --bad-ink:#f0a79b;
+      --chip:#232d23;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16.5px;line-height:1.62;}
+  h1,h2,h3{font-family:"Spectral",Georgia,serif;line-height:1.2;margin:0}
+  a{color:var(--accent)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px 64px}
+  header.hero{padding:44px 0 8px}
+  .kicker{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);margin:0 0 10px}
+  h1{font-size:clamp(2rem,6vw,3.1rem);font-weight:700}
+  .lede{font-size:1.13rem;color:var(--ink2);margin:14px 0 0;max-width:44em}
+  .meta{margin-top:16px;font-size:.86rem;color:var(--ink2)}
+  section{margin-top:44px}
+  h2{font-size:1.65rem;font-weight:700;border-bottom:2px solid var(--accent);padding-bottom:8px;margin-bottom:16px}
+  h3{font-size:1.18rem;font-weight:600;margin:26px 0 8px}
+  p{margin:10px 0}
+  ul,ol{margin:10px 0;padding-left:22px}
+  li{margin:6px 0}
+  .small{font-size:.88rem;color:var(--ink2)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+  .video-grid{display:grid;gap:16px}
+  @media(min-width:700px){.video-grid{grid-template-columns:1fr 1fr}}
+  figure{margin:0}
+  video{width:100%;border-radius:10px;background:#000;display:block}
+  figcaption{font-size:.86rem;color:var(--ink2);margin-top:6px}
+  img.sheet{width:100%;border-radius:10px;display:block;border:1px solid var(--line)}
+  .limits{background:var(--warn-bg);color:var(--warn-ink);border-radius:10px;padding:14px 18px;margin:16px 0;font-size:.95rem}
+  .limits strong{color:inherit}
+  .verdict{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    padding:3px 10px;border-radius:999px;vertical-align:middle;margin-left:8px;white-space:nowrap}
+  .v-good{background:var(--good-bg);color:var(--good-ink)}
+  .v-mid{background:var(--mid-bg);color:var(--mid-ink)}
+  .v-bad{background:var(--bad-bg);color:var(--bad-ink)}
+  .claim{font-style:italic;color:var(--ink2)}
+  .replacement{background:var(--surface2);border-radius:8px;padding:12px 16px;margin:10px 0;font-size:.97rem}
+  .replacement strong{color:var(--accent)}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;margin:14px 0;background:var(--surface)}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+  th{background:var(--surface2);font-weight:700}
+  td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+  @media(max-width:560px){
+    table{font-size:.82rem}
+    th,td{padding:6px 7px}
+    td.num{white-space:normal}
+    .verdict{white-space:normal;margin-left:0;margin-top:4px}
+  }
+  .tag{display:inline-block;font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--ink);margin-right:4px;white-space:nowrap}
+  .tag-m{background:var(--good-bg);color:var(--good-ink)}
+  .tag-i{background:var(--mid-bg);color:var(--mid-ink)}
+  .tag-c{background:var(--warn-bg);color:var(--warn-ink)}
+  .stat-row{display:grid;gap:12px;margin:14px 0}
+  @media(min-width:640px){.stat-row{grid-template-columns:repeat(3,1fr)}}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .stat .big{font-family:"Spectral",Georgia,serif;font-size:1.55rem;font-weight:700;color:var(--accent);line-height:1.15}
+  .stat .lab{font-size:.85rem;color:var(--ink2);margin-top:4px}
+  .dont{border-left:4px solid var(--bad-ink);background:var(--surface);border-radius:0 10px 10px 0;padding:12px 16px;margin:12px 0}
+  .sources{font-size:.9rem}
+  .sources li{margin:8px 0;overflow-wrap:anywhere}
+  footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:.86rem;color:var(--ink2)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+</style>
 </head>
 <body>
-  <header class="site-top"><a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a><nav class="site-nav" aria-label="Sections"><a href="https://protennis-player.github.io/index.html">Home</a><a class="active" href="../index.html#tennis-research">Tennis Research</a><a href="../index.html#stroke-guides">Stroke Guides</a><a href="../blog/index.html">Blog (107)</a><a href="https://rss.com/podcasts/the-power-of-now/" target="_blank" rel="noopener">Podcast</a><a href="https://tenniskb.github.io/" target="_blank" rel="noopener">Tennis Unified Library</a><a href="https://tenniskb.github.io/books/" target="_blank" rel="noopener">Books</a></nav></header>
+<header class="site-top">
+<a class="site-brand" href="https://tenniskb.github.io/"><img src="../assets/tfl_logo.png" alt="Tennis Unified Library logo"><span>Tennis Unified</span></a>
+<nav class="site-nav" aria-label="Primary">
+<a href="../index.html">Tennis Research</a>
+<a href="index.html" class="active">Research Index</a>
+<a href="../index.html#stroke-guides">Stroke Guides</a>
+<a href="taichi-volley.html">Taichi Volley</a>
+</nav>
+<div class="site-right">Tennis Unified Library</div>
+</header>
+<nav class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Head Position &amp; The Balance Control System</nav>
+<div class="wrap">
 
-  <main class="wrap">
-    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Head Position &amp; The Balance Control System (Head-First Approach)</div>
+<header class="hero">
+  <p class="kicker">Deep Research · Tennis Biomechanics</p>
+  <h1>Head Position &amp; Balance Control</h1>
+  <p class="lede">What a quiet head actually does — and what it does not. This page audits the five claims of the previous version against the measured evidence on head stability, gaze, the vestibulo-ocular reflex, forward head posture, and Tai Chi’s “suspended crown.” Every figure comes from the deep-research report of 2026-11-28, with its population label attached; where no tennis measurement exists, the page says so instead of filling the gap.</p>
+  <p class="meta">Audience: club players (3.0–5.0 NTRP), juniors, coaches. The reel below is shared with the companion page: <a href="https://protennis-player.github.io/research/federer-one-handed-backhand-research.html">Federer one-handed backhand research</a> — Federer’s famously still head through contact is the classic visual for this topic.</p>
+</header>
 
-    <header class="post-head">
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow">Research Synthesis · Balance &amp; Perception</div>
-          <h1>Head Position &amp; The Balance Control System (Head-First Approach)</h1>
-          <p class="muted">Psychology &amp; Internal Arts · Synthesized from Manus Research Corpus</p>
-        </div>
-        <img class="site-logo" src="../assets/tfl_logo.png" alt="TFL Tennis Future Lab logo">
-      </div>
-    </header>
+<section id="videos">
+  <h2>Watch first: Federer’s head through a running backhand</h2>
+  <p>Roger Federer hitting a running one-handed backhand down the line against Andy Roddick, from the US Open’s official Facebook page. Watch the head: it stays turned toward the contact zone through impact and into the early follow-through, even at full stretch on the run — the pattern the photo-analysis research below describes in elite players.</p>
+  <div class="video-grid">
+    <figure>
+      <video controls preload="metadata" playsinline src="../media/head-position-balance-research/federer_backhand_reel.mp4"></video>
+      <figcaption>Real-time reel — 12.6 s. Source: US Open official Facebook page (reel 1034396725890543).</figcaption>
+    </figure>
+    <figure>
+      <video controls preload="metadata" playsinline src="../media/head-position-balance-research/federer_backhand_slowmotion_0.5x.mp4"></video>
+      <figcaption>0.5× slow motion — follow the head’s orientation relative to the contact zone, not the ball.</figcaption>
+    </figure>
+  </div>
+  <figure style="margin-top:16px">
+    <img class="sheet" src="../media/head-position-balance-research/contact_sheet.jpg" alt="Contact sheet of frames from the Federer backhand reel, showing the approach, contact zone, and follow-through positions" loading="lazy" />
+    <figcaption>Frame contact sheet from the same reel.</figcaption>
+  </figure>
+  <div class="limits">
+    <strong>What this video cannot show:</strong> this is an edited highlight at broadcast frame rate. Head angles, gaze direction, and vestibular function <strong>cannot be measured</strong> from these frames. The reel is a visual anchor only — every head and balance claim on this page comes from the research below, not from reading the video.
+  </div>
+</section>
 
+<section id="takeaways">
+  <h2>Executive takeaways</h2>
+  <ol>
+    <li><strong>The strongest tennis-specific finding is about gaze direction, not head “levelness.”</strong> Elite professionals, in photo analysis, orient head and eyes toward the contact zone at impact and keep them there into early follow-through, while other tour players more often look ahead of the ball or lift the head early (Lafont 2007/2008, qualitative). Eye-tracking on the serve return shows higher-skill players fixate the ball longer <em>before the bounce</em> and show longer quiet-eye periods on better returns (Sáenz-Moncaleano et al. 2018, observational). Neither study measured head angle in degrees, and neither proves that forcing the behaviour causes better shots.</li>
+    <li><strong>Nobody can watch the ball onto the strings.</strong> Singer et al. (1998), cited across the tennis gaze literature, found neither elites nor near-elites track the ball to contact; the last portion of flight is too fast. The trainable skill is early pickup — opponent cues, toss, early flight, bounce — plus a stable gaze and head orientation through the contact <em>window</em>, not literal ball–string vision.</li>
+    <li><strong>Quiet eye is real but borrowed.</strong> In aiming sports generally, experts show longer quiet eye than novices (d = 1.04) and successful attempts show longer quiet eye than unsuccessful ones (d = 0.58) (Lebeau et al. 2016, 27 studies). Tennis evidence is thinner: observational on the return, and small quasi-experimental training studies in novice <em>servers</em> only. There is no tennis groundstroke quiet-eye RCT.</li>
+    <li><strong>“Level head = calibrated VOR” is not accurate physiology.</strong> The vestibulo-ocular reflex (VOR) is a ~9 ms, gain ≈ 1.0 brainstem reflex that counter-rotates the eyes against head rotation. During locomotion the horizontal VOR stays compensatory, but the vertical VOR is progressively <em>suppressed</em> and replaced by feed-forward control as speed rises, retinal slip grows, and dynamic visual acuity falls (Dietrich &amp; Wuehr 2019; Kollmansperger et al. 2026). A quieter head reduces the compensation load; it does not “calibrate” the reflex, and the reflex does not read spin — spin is read from early ball flight, bounce behaviour, and opponent kinematics, largely before the final approach.</li>
+    <li><strong>Forward head posture (FHP) is a clinical association, not a tennis timing diagnosis.</strong> A 2022 systematic review (19 cross-sectional studies) found consistent associations with limits of stability, performance-based balance, and cervical proprioception, controversial links to static balance, and — critically — <em>no</em> postural-control reduction when FHP was experimentally induced (Lin et al. 2022). No study links FHP (craniovertebral angle) to tennis stroke timing, mishits, or visual stability in players.</li>
+    <li><strong>Tai Chi “suspended crown” (Xu Ling Ding Jin) has exactly one peer-reviewed biomechanics study, and it is about the lumbar spine on stairs, not the neck or tennis.</strong> In 12 experienced practitioners, adopting the posture during stair descent shifted deep stabiliser activation earlier, reduced COM–COP offset, and reduced L4–5 axial rotation (Duan et al. 2025). Tai Chi improves static balance and lower-limb proprioception in adults over 55 with moderate effect sizes that shrink by 6 months (Song et al. 2015; Zou et al. 2019). No trial tests transfer to tennis.</li>
+    <li><strong>Usable club translation:</strong> keep the head <em>quiet and oriented to the contact zone</em> through impact and a beat after, pick the ball up early, and let the head turn naturally with the follow-through. Do not lock the neck rigidly, force a chin position, or stare at the contact point so long that recovery and the next read are delayed.</li>
+  </ol>
+</section>
 
-    <article class="research-article">
-      <p class="lead">The head is not merely the housing for the brain—it is the central sensory controller integrating vestibular, visual, and proprioceptive inputs. Forward Head Posture (FHP) disrupts balance, narrows visual stability, and degrades stroke timing.</p>
+<section id="audit">
+  <h2>Auditing the old page, claim by claim</h2>
+  <p>The previous version of this page made five claims. Here is what the evidence does to each.</p>
 
-      <h2>1. Vestibular System, VOR &amp; The Horizon</h2>
-      <div class="phase-grid">
-        <div class="phase-card"><h3>Vestibulo-Ocular Reflex (VOR)</h3><p>A level, stable head keeps the VOR calibrated so the eyes track incoming spin cleanly even while the body sprints and rotates.</p></div>
-        <div class="phase-card"><h3>Horizon Reference</h3><p>Maintaining a level horizon line prevents premature head-pulling at impact, a primary cause of mishits on groundstrokes and volleys.</p></div>
-      </div>
-      <h2>2. Tennis &amp; Tai Chi &quot;Head-First&quot; Principles</h2>
-      <div class="phase-grid">
-        <div class="phase-card"><h3>Xu Ling Ding Jin (Empty-Lifted Crown)</h3><p>Borrowing from Tai Chi&#x27;s suspended crown alignment keeps the cervical spine neutral, freeing the shoulders and hips to rotate underneath.</p></div>
-      </div>
+  <h3>(a) “The head is the central sensory controller” <span class="verdict v-mid">Metaphor · FHP clauses unsupported</span></h3>
+  <p class="claim">“The head is the central sensory controller integrating vestibular, visual, and proprioceptive inputs. Forward Head Posture (FHP) disrupts balance, narrows visual stability, and degrades stroke timing.”</p>
+  <p>Postural control does integrate vestibular, visual, and proprioceptive inputs, and the head carries the vestibular organs and eyes; trunk orientation is perceived relative to the head via cervical proprioceptors (Mooti &amp; Park 2022, n=10, lab yaw task: dynamic cervical proprioception was the most significant modality for head–trunk orientation error, and vision/vestibular feedback was redundant when proprioception was present). But integration happens in brainstem, cerebellar, and cortical networks — not “in the head” as a controller — and ankle/hip proprioception and plantar cutaneous input are equally central to balance. “Central sensory controller” is metaphor, not anatomy.</p>
+  <p>The FHP half fares worse. Lin et al. (2022) found consistent evidence for altered limits of stability (3 studies), performance-based balance (3 studies), and cervical proprioception (4 studies) — but controversial links to static balance (4 studies) and postural stability control (4 studies), limited evidence for gait and vestibular function, and induced-FHP studies (3 studies) consistently found <em>no</em> reduced postural control. The review explicitly warns against calling this “impaired overall balance.” “Narrows visual stability” has no supporting study at all — no source measures visual stability or dynamic visual acuity as a function of FHP. And “degrades stroke timing” has <strong>no tennis study behind it</strong>: searches for FHP × tennis stroke timing returned only the Lafont head-fixation work, which never measured craniovertebral angle or posture. Both clauses are deleted from this page.</p>
+  <div class="replacement"><strong>Replacement wording:</strong> “Balance depends on vestibular, visual, and proprioceptive signals, including neck proprioceptors that report head-on-trunk position. In clinical studies, habitual forward head posture is associated with poorer cervical position sense and some balance measures, but cause and effect are unresolved and no study has linked it to tennis stroke timing.”</div>
 
+  <h3>(b) “A level head keeps the VOR calibrated” <span class="verdict v-bad">Refuted as written</span></h3>
+  <p class="claim">“A level, stable head keeps the VOR calibrated so the eyes track incoming spin cleanly even while the body sprints and rotates.”</p>
+  <p>What the VOR actually does: the semicircular canals sense angular head acceleration, and a three-neuron brainstem arc drives equal-and-opposite eye rotation. Measured latency is ≈8.6 ms (Collewijn &amp; Smeets 2000), with early gain ≈1.1 converging to ≈1.0; gaze stabilisation is never complete because of latency and an initial anti-compensatory component. Gain is modulated by target distance and context — not by holding the head “level.”</p>
+  <p>During locomotion the picture contradicts the claim directly. On a treadmill at 0.4–2.4 m/s, the horizontal angular VOR remains compensatory at all speeds, but vertical eye–head coordination switches from compensatory to in-phase/synergistic: the vertical VOR is <em>suppressed</em> and supplemented by feed-forward (efference-copy) commands (Dietrich &amp; Wuehr 2019). Dynamic visual acuity declines progressively with speed and retinal slip increases, especially vertically (Kollmansperger et al. 2026, n=28). And spin is not a VOR output at all: players read spin from racket and ball kinematics before opponent contact, early flight, and bounce — the final approach exceeds smooth-pursuit capacity (Singer et al. 1998: no tracking to contact even in elites). Sprinting degrades acuity measurably; it does not leave tracking “clean.”</p>
+  <div class="replacement"><strong>Defensible version:</strong> a steadier head — less angular velocity and acceleration — reduces retinal slip and the compensation the VOR and pursuit systems must supply, which helps keep the image usable. That is a load-reduction argument, not “calibration.”</div>
 
-      <div class="research-callout">
-        <strong>Coaching &amp; Practice Takeaway:</strong> Keep your head quiet and level through the contact window—let the ball leave the strings before turning your eyes toward the target.
-      </div>
-    </article>
+  <h3>(c) “A level horizon line prevents mishits” <span class="verdict v-mid">Direction plausible · No causation data</span></h3>
+  <p class="claim">“Maintaining a level horizon line prevents premature head-pulling at impact, a primary cause of mishits on groundstrokes and volleys.”</p>
+  <p>Lafont (2007/2008) observed non-elite tour players lifting eyes and head before the ball reached the racket, and elites holding head and gaze toward the contact zone through impact and follow-through. That is photo-based and qualitative — no mishit counts, no head-angle measurements, and no “horizon line” variable. No study found ranks “head-pulling” among causes of mishits, quantifies mishit rates with or without head movement, or tests a “level horizon” intervention on groundstrokes or volleys. Volley-specific head/gaze data are essentially absent (see the could-not-verify list).</p>
+  <p>A small sensor pilot adds a further caution: with n=2 experienced and n=2 inexperienced players (wireless eye/head/racket sensors), head movement <em>began before</em> eye movement and impact in everyone, and experienced players began eye movement <em>before</em> impact while inexperienced players began <em>after</em> (Optometry &amp; Visual Performance 2015). The sample is too small to generalise, but it contradicts any rigid “head still until after contact” rule.</p>
+  <div class="replacement"><strong>Replacement wording:</strong> “Elite players tend to keep head and gaze directed at the contact zone through impact rather than looking up toward the target early. Whether early head lift <em>causes</em> mishits, or merely accompanies rushed strokes, has not been tested.”</div>
 
-    <aside class="related-links" aria-label="Related research">
-      <strong>Related studies</strong>
-      <a href="taichi-volley.html">Taichi Principles in the Volley →</a>
-      <a href="wave-generation-control.html">Wave Generation &amp; Control →</a>
-    </aside>
+  <h3>(d) Tai Chi’s suspended crown <span class="verdict v-mid">One stair-descent paper · Imagery only</span></h3>
+  <p class="claim">“Borrowing from Tai Chi’s suspended crown alignment (Xu Ling Ding Jin) keeps the cervical spine neutral, freeing the shoulders and hips to rotate underneath.”</p>
+  <p>The definition, from Duan et al. (2025): “Xuling” is a relaxed, supple head and neck; “Ding” is a gentle intentional lift of the crown (the baihui point) toward the sky; “Jin” is an elastic spiralling interplay of muscle, bone, and connective tissue. The authors state the posture is intended to flatten spinal curves toward a straight axis with the cervical vertebrae as a “fixed anchor” — that is the paper’s framing, not a measured cervical angle.</p>
+  <p>The measured evidence (Duan et al. 2025, n=12, ≥5 years of Tai Chi, stair descent at 0.5 m/s): deep stabilisers activated earlier (peak shifted to 20–40% of the gait cycle; quadratus lumborum significantly greater activation), COM–COP offset was smaller, L4–5 axial rotation was significantly reduced (p=0.002), and disc pressure was more uniform (peak difference ≈0.1 MPa, small against a typical 0.5 MPa standing and 1.0–2.3 MPa in activity). There was no significant change in lumbar flexion/extension or lateral bending. <strong>No cervical kinematics, no shoulder or hip rotation data, no tennis task.</strong> “Keeps the cervical spine neutral” is unmeasured, and “freeing shoulders and hips to rotate underneath” has no source. The cue may still be useful as <em>imagery</em> for avoiding a collapsed, chin-poking posture — labelled as coaching metaphor, not measured biomechanics. Section 9 fences this properly.</p>
 
-    <nav class="post-nav" aria-label="Research navigation">
-      <a href="momentum-control-theory.html">← Momentum &amp; Angular Impulse in Tennis: The …</a>
-      <a href="index.html">All Research</a>
-      <a href="tennis-movement-neurology.html">Biomechanics of Tennis Movement: Knee &#x27;Gre… →</a>
-    </nav>
+  <h3>(e) The old takeaway <span class="verdict v-mid">Keep the spirit · Fix the letter</span></h3>
+  <p class="claim">“Keep your head quiet and level through the contact window — let the ball leave the strings before turning your eyes toward the target.”</p>
+  <p>Supported parts: orient head and gaze to the contact zone through impact and briefly after (Lafont); pick the ball up early, especially before the bounce on returns (Sáenz-Moncaleano 2018); on the serve, preserve a consistent head position so gaze can stay with the tossed ball — removing vision caused 16 of 24 missed contacts in elite juniors (Giblin et al. 2017), and high-performance servers kept head kinematics unchanged even when coaching cues changed their toss and trajectory (Newton et al. 2025, n=10).</p>
+  <p>Unsupported or misleading parts: “level” (no study measures a level horizon; serve head extension and groundstroke head orientation vary by shot), and “let the ball leave the strings before turning your eyes” as a literal sequence — players cannot see contact, eye movements in experienced players may begin before impact, the ball is gone in ~4–5 ms of string contact, and gaze reorientation is about the follow-through, not watching departure. Delaying the gaze to target too long also costs recovery and opponent reading: the elite pattern is fixation <em>through early follow-through</em>, then re-engagement — not a prolonged stare.</p>
+  <div class="replacement"><strong>Replacement wording:</strong> “Keep your head quiet and turned toward the contact zone through impact and a beat into the follow-through — pick the ball up early, don’t look up to admire the target, then let your head and eyes come around naturally as you recover.”</div>
+</section>
 
-    <footer class="tu-footer">
-      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
-      <div class="tu-footer__meta">Tennis Unified Library · Tennis Future Lab · <a href="index.html">Research Index</a></div>
-    </footer>
-  </main>
+<section id="measured">
+  <h2>What is actually measured in tennis</h2>
+  <p>Tennis-specific head and gaze measurement is thin and concentrated in two strokes: the serve and the return. Groundstroke evidence is photo observation; volley evidence is essentially absent. Nothing below reports a head-stillness → accuracy dose–response, because no study has measured one.</p>
+
+  <div class="stat-row">
+    <div class="stat"><div class="big">16 of 24</div><div class="lab">Eyes-closed serves that missed the ball entirely — Giblin et al. 2017, n=8 elite young players, 500 Hz. The serve is not fully pre-programmed.</div></div>
+    <div class="stat"><div class="big">250 Hz</div><div class="lab">Motion-capture rate in Newton et al. 2025 (n=10 high-performance males, UTR 10.7 ± 1.3) — head kinematics stayed unchanged across toss-cue conditions.</div></div>
+    <div class="stat"><div class="big">40 returns</div><div class="lab">Serve returns to 4 locations in Sáenz-Moncaleano et al. 2018 — longer pre-bounce ball fixations and longer quiet eye on higher-skill, higher-quality returns.</div></div>
+  </div>
+
+  <h3>The serve: vision matters, and servers protect the head</h3>
+  <ul>
+    <li><strong>Vision removal breaks contact.</strong> Giblin et al. (2017, n=8 elite young players, 500 Hz): eyes-closed serves missed the ball on 16 of 24 trials; without vision the ball was 6.5 cm further right at zenith and 13 cm higher at impact.</li>
+    <li><strong>Head position is the protected variable.</strong> Newton et al. (2025, n=10 high-performance males, 250 Hz motion capture): head extension angle at trophy position, racket low point, and impact did <em>not</em> differ across normal, early, and late tossing-arm conditions — even though toss position, duration (preparation phase +4.3%), and trajectory (≈3° steeper early, ≈1° flatter late) changed significantly. The interpretation offered: players protect head/gaze consistency to maintain ball fixation.</li>
+  </ul>
+
+  <h3>Groundstrokes: a described pattern, an unmeasured magnitude</h3>
+  <ul>
+    <li>Lafont’s photo analysis (2007/2008) is the only systematic head-position work: elites (Grand Slam-level, e.g., Federer, Nadal, Graf) showed head fixation toward the contact zone at impact and through follow-through; other tour players varied, often gazing ahead of the ball (the “fog zone”) or lifting the head early. Method limits: stills and high-speed video frames, subjective coding, no angular velocities, no accuracy correlation statistics.</li>
+    <li>A 2015 sensor pilot (n=4 total) found head motion onset preceded impact in all players — head movement is part of the stroke sequence, possibly contributing to trunk torque, not absent in good players.</li>
+    <li><strong>No published dataset gives head yaw/pitch velocity (deg/s) at impact for elite vs club players, and no study correlates a head-stillness metric with shot accuracy in match play.</strong></li>
+  </ul>
+
+  <h3>The return: gaze before the bounce</h3>
+  <ul>
+    <li>Sáenz-Moncaleano et al. (2018, mobile eye-tracking, 40 returns to 4 locations): high-skill players and high-quality returns were characterised by longer fixations on the ball <em>before the bounce</em> and longer quiet-eye durations. Observational — no training intervention.</li>
+    <li>A caution from a larger dataset: Rosker &amp; Majcen Rosker (2021, 1,020 returns, 17 players) found gaze patterns identified <em>which player</em> was returning with AUC 0.953 but return <em>quality</em> only at 0.667 — gaze predicts who you are better than how good the return is.</li>
+    <li>Classic work agrees on early pickup: Singer et al. (1998, in-situ eye tracking, 5 expert / 6 less-skilled) found the two most skilled players used smooth pursuit through toss and early/late flight on returns, while less-skilled players showed scattered anticipatory saccades; Singer et al. (1996, lab simulation) found experts used fewer, longer fixations.</li>
+  </ul>
+
+  <h3>The volley: extrapolation only</h3>
+  <p>No direct head-kinematics study of the volley was found. One laboratory study — elite Korean players returning volleys, cited second-hand in the Sáenz-Moncaleano dissertation — associated high-accuracy shots with earlier quiet-eye onset, longer quiet eye, and longer eye–head stabilisation. That is observational, lab-based, and second-hand: treat every volley claim on this topic as extrapolation from groundstroke observation.</p>
+</section>
+
+<section id="quiet-eye">
+  <h2>Quiet eye, honestly</h2>
+  <p>Quiet eye is the final fixation or tracking gaze — conventionally within ~3° for ≥100 ms — before the critical movement (Vickers/Causer convention). The strong numbers come from aiming sports, not tennis.</p>
+  <table>
+    <thead><tr><th>Finding</th><th>Effect</th><th>Population / evidence tier</th></tr></thead>
+    <tbody>
+      <tr><td>Experts vs novices, quiet-eye duration</td><td class="num">d = 1.04</td><td>Lebeau et al. 2016, Synthesis 1 — 27 studies, 38 effects; aiming tasks (golf putting, basketball free throws, shooting). <strong>Not tennis.</strong></td></tr>
+      <tr><td>Successful vs unsuccessful attempts, within-person</td><td class="num">d = 0.58</td><td>Same synthesis. Effects were larger when quiet eye was expressed as % of trial time than in ms.</td></tr>
+      <tr><td>Quiet-eye training studies</td><td class="num">QE duration d = 1.53 · performance d = 0.84</td><td>Lebeau et al. 2016, Synthesis 2 — 9 training studies, aiming sports.</td></tr>
+      <tr><td>Tennis return</td><td class="num">Longer QE on better returns</td><td>Sáenz-Moncaleano et al. 2018 — observational only; no absolute ms durations in the abstract; no training RCT on returns or groundstrokes exists.</td></tr>
+      <tr><td>Tennis serve, novices</td><td class="num">p &lt; 0.05 vs control</td><td>Zamani Fard et al. 2022 and follow-ups — novice males aged 20–30 (~3.5 months’ experience, n=30 per study, Isfahan); 8 weeks × 3 × 30 min of quiet-eye or sport-vision training improved serve scores, decision-making, and quiet-eye duration; quiet-eye training beat sport-vision training head-to-head. Low tier: convenience samples, Persian-language journals, closed skill, novices.</td></tr>
+      <tr><td>Sport-vision training, quiet-eye gain</td><td class="num">+74.8 ms pre→post · +18.1 ms retention</td><td>Mean differences from one novice-serve sport-vision study, reported without absolute baselines in the abstract.</td></tr>
+    </tbody>
+  </table>
+  <p>Two honesty notes. First, no absolute quiet-eye durations (ms) for elite tennis strokes were found in accessible abstracts — any “200–1000 ms” figures circulating in coaching content are imported from aiming sports and should not be presented as tennis measurements. Second, in interceptive sports the “offset” (when quiet eye ends) lacks consensus, which is one reason tennis numbers are scarce.</p>
+</section>
+
+<section id="vor">
+  <h2>The VOR and gaze in motion</h2>
+  <p>Gaze stabilisation during movement is a team effort — VOR, smooth pursuit, saccades, the cervico-ocular reflex, and predictive efference-copy signals — and it is measurably imperfect. Here is the reflex itself, with numbers.</p>
+  <table>
+    <thead><tr><th>Quantity</th><th>Measured value</th><th>Source / population</th></tr></thead>
+    <tbody>
+      <tr><td>VOR latency</td><td class="num">≈8.6 ms mean (range ≈7–15 ms)</td><td>Collewijn &amp; Smeets 2000, three-neuron brainstem arc</td></tr>
+      <tr><td>VOR gain (eye/head velocity)</td><td class="num">≈1.1 early, converging to ≈1.0 (≈0.95–1.0 at high frequencies)</td><td>Collewijn &amp; Smeets 2000; healthy adults. Near targets raise gain.</td></tr>
+      <tr><td>Gaze stability in locomotion</td><td class="num">SD &lt; 0.4°</td><td>Grossman et al. 1989, n=9 — standing, walking, and running in place</td></tr>
+      <tr><td>Peak gaze velocity while running</td><td class="num">Up to 9.3°/s vertical (&lt;3.0°/s horizontal)</td><td>Grossman et al. 1989</td></tr>
+      <tr><td>Visual acuity while running</td><td class="num">Fell in all 9 subjects, p = 0.002 (walking: 5/9, p = 0.03)</td><td>Grossman et al. 1989, vs standing</td></tr>
+      <tr><td>Gaze velocity in vigorous voluntary head rotation</td><td class="num">70°/s yaw · 41°/s pitch, with illusory motion</td><td>Grossman et al. 1989 — fast voluntary head turns <em>break</em> stabilisation</td></tr>
+      <tr><td>Retinal slip that degrades acuity</td><td class="num">Above roughly 3–5°/s</td><td>Locomotion gaze-stabilisation literature</td></tr>
+    </tbody>
+  </table>
+  <p><strong>The locomotion reorganisation.</strong> Treadmill studies at 0.4–2.4 m/s show plane-specific reorganisation: the horizontal VOR persists at all speeds, while the vertical VOR is suppressed in favour of feed-forward control; retinal slip rises with speed (vertical &gt; horizontal) and tracks dynamic-visual-acuity loss (Dietrich &amp; Wuehr 2019; Kollmansperger et al. 2026, n=28).</p>
+  <p><strong>Why “level head = calibrated VOR” fails, in three counts.</strong> (1) VOR gain is set by vestibular/cerebellar calibration to head-motion signals, not by head levelness. (2) At running speeds the system deliberately <em>reduces</em> the vertical VOR contribution. (3) Voluntary fast head turns — as in looking to the target early — produce large gaze errors (up to 70°/s yaw in lab rotations). A quieter head helps by reducing input disturbance. That is worth teaching, with the correct mechanism.</p>
+</section>
+
+<section id="fhp">
+  <h2>Forward head posture and balance</h2>
+  <p>Forward head posture (FHP) is anterior head position relative to the shoulders, usually measured as the craniovertebral angle (CVA; tragus–C7 vs horizontal). Cut-offs vary by study — commonly &lt;49–53°, and ≤44–53° in an older-adult review — and that heterogeneity itself limits pooling.</p>
+  <table>
+    <thead><tr><th>Outcome</th><th>Evidence (Lin et al. 2022, 19 cross-sectional studies)</th></tr></thead>
+    <tbody>
+      <tr><td>Limits of stability</td><td>Consistent association (3 studies)</td></tr>
+      <tr><td>Performance-based balance</td><td>Consistent association (3 studies)</td></tr>
+      <tr><td>Cervical proprioception</td><td>Consistent association (4 studies)</td></tr>
+      <tr><td>Static balance</td><td>Controversial (4 studies)</td></tr>
+      <tr><td>Postural stability control</td><td>Controversial (4 studies)</td></tr>
+      <tr><td>Gait, vestibular function</td><td>Limited evidence</td></tr>
+      <tr><td>Experimentally induced FHP</td><td><strong>No reduced postural control</strong> (3 studies) — suggesting chronic adaptation or muscle changes, not head position per se, may drive the associations</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Cervical proprioception in detail.</strong> Joint-position-error studies find larger or more variable errors in FHP groups: young adults with CVA &lt;49° showed higher variable error (p&lt;0.05), with no difference in absolute or constant error; a dentist cohort with CVA ≤49° vs &gt;49° differed in all four directions (p&lt;0.001). Effects are real but modest, task-specific (seated head repositioning), and correlational, with weak-to-moderate inverse CVA–error correlations. Exercise therapy shows promise but no firm conclusion: Norasteh et al. (2025, 9 RCTs, n=367) found cervical stabilisation exercises produced trivial-to-very-large improvements in joint position sense across studies, with heterogeneity and “some concerns” bias ratings.</p>
+  <p><strong>Why neck signals matter at all.</strong> Cervical proprioceptors — dense muscle spindles in the suboccipital and deep neck muscles — report head-on-trunk position, and the trunk has no independent absolute-orientation sensor (Mooti &amp; Park 2022). In their yaw repositioning task (n=10, 45° rotations, 64 trials), removing dynamic cervical proprioception increased variance most; proprioception alone gave minimum bias and variance; vision and vestibular input added nothing once proprioception was present. Disturbing cervical proprioception by vibration during stepping in place (n=16) increased forward displacement (dorsal 916 mm vs ventral 715 mm, p=0.003) and altered rotation — neck signals genuinely feed spatial orientation. Fixating a target also reduces postural sway in standing, with near fixation generally stabilising more than far — which supports “eyes give the balance system a reference” standing still, though transfer to dynamic tennis balance is plausible but unmeasured.</p>
+  <p><strong>Head vs trunk in cutting and landing.</strong> The robust literature is about <em>trunk</em>, not head, position: landing with the centre of mass far posterior to the base of support (mean 38 cm more posterior in ACL-injured vs controls; trunk angle 12° smaller, p=0.016) and lateral trunk lean with knee abduction are associated with ACL injury mechanisms (Sheehan et al. 2012; Hewett et al. 2009 video analyses), and forward trunk lean on single-leg landing increases knee flexion and shock absorption vs upright landing (Shimokochi et al. 2013, n=20). No study isolates head angle as the causal variable. The honest tennis statement: head orientation rides on trunk orientation; trunk control is measured, head-specific effects are not.</p>
+  <p><strong>The tennis link: none found.</strong> No study relates CVA/FHP to serve or groundstroke timing, accuracy, or injury in tennis players. Any copy implying FHP “degrades stroke timing” is speculation.</p>
+</section>
+
+<section id="taichi">
+  <h2>The Tai Chi crown, fenced</h2>
+  <p>Xu Ling Ding Jin — the “suspended crown” — is a traditional alignment cue: crown lifted as if by a thread from the baihui point (GV20), chin slightly tucked, spine elongated. Those descriptions are consistent across classical-text and coaching sources, but they are tradition and instruction, not measurement. Here is exactly how far the peer-reviewed evidence goes, and where it stops.</p>
+  <div class="card">
+    <h3 style="margin-top:0">The one biomechanics paper: Duan et al. 2025</h3>
+    <ul>
+      <li><strong>Design:</strong> n=12 experienced practitioners (≥5 years Tai Chi), stair descent at 0.5 m/s, normal posture vs Xu Ling Ding Jin posture; finite-element model built from one participant’s CT with static loading.</li>
+      <li><strong>Found:</strong> deep stabilisers activated earlier (peak shifted to 20–40% of the gait cycle; quadratus lumborum significantly greater activation); COM–COP offset smaller; L4–5 axial rotation significantly reduced (p=0.002); disc pressure more uniform (peak difference ≈0.1 MPa — small against typical 0.5 MPa standing and 1.0–2.3 MPa in activity).</li>
+      <li><strong>Not found:</strong> no significant change in lumbar flexion/extension or lateral bending.</li>
+      <li><strong>Not measured at all:</strong> cervical kinematics, head/trunk angles, shoulder or hip rotation, any tennis task. Stated limitations include the small sample and model assumptions.</li>
+      <li><strong>Reporting caution:</strong> quadratus lumborum significance appears as p=0.002 in the results text and p&lt;0.01 in the discussion, with activation values that read inconsistently — cite the study qualitatively; the robust claim is the <em>direction</em> (earlier activation), not exact values.</li>
+    </ul>
+    <p class="small">One further small study exists (25 college students, 5-minute practice) on heart-rate variability during the posture — autonomic shifts, not posture biomechanics. No study found reports cervical angle, head translation, or CVA in Tai Chi practitioners, with or without the crown cue.</p>
+  </div>
+  <h3>General Tai Chi balance evidence — older adults, not tennis</h3>
+  <table>
+    <thead><tr><th>Outcome</th><th>Effect</th><th>Population / source</th></tr></thead>
+    <tbody>
+      <tr><td>Static balance, low fall-risk</td><td class="num">ES 0.73 at 3 months → 0.33 at 6 months</td><td>Song et al. 2015, 34 RCTs, older adults</td></tr>
+      <tr><td>Static balance, high fall-risk</td><td class="num">ES 0.47 at 3 months → not significant at 6 months</td><td>Song et al. 2015</td></tr>
+      <tr><td>Lower-limb proprioception</td><td class="num">SMD −0.55 (ankle plantarflexion) to −0.82 (dominant knee flexion)</td><td>Zou et al. 2019, 11 RCTs, adults &gt;55; PEDro scores moderate (mean 6.7/10)</td></tr>
+      <tr><td>Proprioception, Bayesian estimate</td><td class="num">g = −0.82, bias-corrected interval includes zero, GRADE low</td><td>Du &amp; Ai 2026, 22 RCTs, n=1,397 — direction plausible, size uncertain</td></tr>
+      <tr><td>Transfer to tennis performance</td><td class="num">No RCT exists</td><td>Confirmed by targeted search, 2026-11-28. The Harvard Medical School Guide to Tai Chi argues synergy for tennis as expert opinion, not trial data.</td></tr>
+    </tbody>
+  </table>
+  <p><strong>The fence:</strong> use “tall crown, soft neck” as <em>imagery</em> to avoid collapsing or poking the chin if it helps you — labelled as a coaching metaphor with a plausible postural rationale and one lumbar stair-descent study behind the posture family. Do not present it as measured cervical neutralisation, and do not claim it frees the shoulders and hips to rotate: in tennis, trunk and pelvis rotation is the engine of groundstrokes, and whether a crown-lift image helps or hinders that rotation is untested.</p>
+</section>
+
+<section id="club">
+  <h2>Club-player cues and drills</h2>
+  <p>Every cue is labelled by evidence tier: <span class="tag tag-m">Measured – tennis</span> tennis data; <span class="tag tag-i">Measured – other</span> aiming-sport, clinical, or locomotion data; <span class="tag tag-c">Coaching inference</span> plausible but untested in tennis. The drills are consistent with the evidence — they are not themselves RCT-tested in tennis.</p>
+
+  <h3>Cues</h3>
+  <ul>
+    <li><span class="tag tag-m">Measured – tennis</span> <strong>“Pick it up early: opponent’s racket, toss, first metres of flight, bounce.”</strong> Return fixations before the bounce distinguish skill and return quality (Sáenz-Moncaleano 2018); experts track early flight (Singer 1998).</li>
+    <li><span class="tag tag-m">Measured – tennis</span> <strong>“Head and eyes to the contact zone, stay a beat into the follow-through, then recover.”</strong> The Lafont elite pattern — observational, not a proven intervention.</li>
+    <li><span class="tag tag-m">Measured – tennis</span> <strong>“Serve: same head position every toss; watch the ball up.”</strong> Vision removal destroys contact (Giblin 2017); head kinematics are the protected variable (Newton 2025).</li>
+    <li><span class="tag tag-i">Measured – other</span> <strong>“Quiet head = less work for your eyes while you move.”</strong> Teach the load-reduction idea from the locomotion VOR/DVA data (Grossman 1989; Dietrich &amp; Wuehr 2019) — not “VOR calibration.”</li>
+    <li><span class="tag tag-i">Measured – other</span> <strong>Quiet-eye routine on the serve</strong> — settle the gaze on the toss/contact area before the motion. Aiming-sport training studies show a performance effect (d = 0.84, Lebeau 2016); the tennis-novice serve studies are positive but low-tier.</li>
+    <li><span class="tag tag-c">Coaching inference</span> <strong>“Tall crown, soft neck”</strong> as an <em>image</em> to avoid collapsing or poking the chin. Xu Ling Ding Jin as metaphor; the only biomechanics data are lumbar, on stairs (Duan 2025). Fine as imagery; never present it as measured cervical neutralisation.</li>
+  </ul>
+
+  <h3>Drills</h3>
+  <ul>
+    <li><strong>Return — pre-bounce pickup.</strong> Call “bounce” and time the split-step with the gaze anchored on the server’s racket, then early flight; short-block returns emphasising pickup before the bounce. <span class="tag tag-c">Coaching inference</span> from measured-tennis observation.</li>
+    <li><strong>Groundstrokes — “finish looking at the contact zone.”</strong> Hit, hold head orientation through early follow-through, and have a partner or coach check head-turn timing on video. <span class="tag tag-c">Coaching inference</span></li>
+    <li><strong>Serve — toss-and-catch with a consistent head position.</strong> Eyes-open consistency work. Explicitly <em>not</em> eyes-closed serving as a staple — Giblin shows it degrades kinematics. <span class="tag tag-m">Measured – tennis</span> rationale.</li>
+    <li><strong>Balance/proprioception adjuncts for older club players.</strong> Tai Chi or cervical stabilisation work may help general balance and position sense — present as a general health adjunct, never as proven tennis transfer. <span class="tag tag-i">Measured – other</span> (age &gt;55 / clinical populations).</li>
+  </ul>
+
+  <h3>What not to do</h3>
+  <div class="dont"><strong>Do not lock the neck rigidly or force a fixed chin tuck or “level.”</strong> Head motion is part of the stroke sequence (pilot data; serve head extension varies by phase); rigid locking plausibly increases neck and shoulder strain and blocks natural rotation. Coaching sources warn against “locking,” and no study supports a fixed angle.</div>
+  <div class="dont"><strong>Do not stare at the contact point long after impact.</strong> Elites re-engage for recovery and the next read; prolonged fixation delays the split-step and opponent reading. The pattern is “a beat,” not a stare.</div>
+  <div class="dont"><strong>Do not teach “watch the ball onto the strings.”</strong> It is physically impossible at tennis speeds (Singer 1998). Teach early pickup plus contact-zone orientation instead.</div>
+  <div class="dont"><strong>Do not diagnose forward head posture from courtside photos, or promise timing fixes from posture correction.</strong> There is no tennis evidence; refer neck pain or dizziness to clinicians.</div>
+  <div class="dont"><strong>Do not present VOR “calibration,” the horizon line, or suspended-crown mechanisms as physiology.</strong> Label metaphors as metaphors.</div>
+</section>
+
+<section id="limits">
+  <h2>Frame-reading limits</h2>
+  <p>The Federer reel at the top of this page is an edited highlight at broadcast frame rate, in vertical phone format. Read it with these limits in mind:</p>
+  <ul>
+    <li><strong>Head angles are not measurable.</strong> No degree value for head tilt, extension, or rotation can be extracted from these frames — camera angle, lens, and editing all distort apparent orientation.</li>
+    <li><strong>Gaze direction is not measurable.</strong> At this resolution and distance, where the eyes are pointed cannot be determined; head orientation is, at best, a rough proxy, and the research above treats it that way too.</li>
+    <li><strong>Vestibular function is invisible.</strong> Nothing in any video shows the VOR working or failing; the VOR evidence on this page comes from laboratory search-coil and treadmill studies.</li>
+    <li><strong>One rally, one player, one shot type.</strong> A running one-handed backhand down the line illustrates the elite contact-zone pattern; it cannot establish how common the pattern is, whether it causes clean contact, or how it transfers to volleys, returns, or club play.</li>
+    <li><strong>The reel is a visual anchor only.</strong> Every claim on this page is sourced from the studies cited — the video motivates the question; it answers none of it.</li>
+  </ul>
+</section>
+
+<section id="unverified">
+  <h2>Could not verify</h2>
+  <p>Targeted searches on 2026-11-28 found no source for any of the following. They are stated as open questions, not filled in:</p>
+  <ul>
+    <li>Any quantitative head angular velocity or angle at impact (groundstroke, volley) for elite vs developing players; any head-stillness ↔ accuracy correlation in tennis.</li>
+    <li>Absolute quiet-eye durations (ms) for elite tennis serve, return, or groundstrokes from primary abstracts; groundstroke or volley quiet-eye training effects.</li>
+    <li>Any tennis-specific FHP (CVA) data, or an FHP → stroke-timing link.</li>
+    <li>Cervical angle or head translation under the Xu Ling Ding Jin cue; shoulder/hip rotation effects of the cue.</li>
+    <li>Tai Chi → tennis performance transfer (no RCT found; absence of evidence after targeted search, 2026-11-28).</li>
+    <li>“Level horizon line” as a measured variable in any sport study found.</li>
+    <li>Volley-specific head/gaze kinematics (only a second-hand lab citation located).</li>
+  </ul>
+  <h3>Disagreements the reader should know about</h3>
+  <ul>
+    <li><strong>FHP ↔ balance:</strong> cross-sectional associations vs null induced-FHP experiments (Lin 2022) — chronic muscle/sensory adaptation vs acute position; unresolved. FHP cut-offs also vary (CVA ≤44° to &lt;53°), and prevalence and associations shift with the definition.</li>
+    <li><strong>Expert gaze model:</strong> the classic “fewer, longer fixations” picture (Mann 2007; Singer 1996) vs reviews noting declining support for a universal expert pattern and strong task-specificity (Klostermann &amp; Moeinirad 2020); Rosker’s AUC gap (identity 0.953 vs quality 0.667) further weakens simple gaze → outcome claims.</li>
+    <li><strong>Tai Chi proprioception magnitude:</strong> unadjusted g = −0.82 (Du &amp; Ai 2026) vs a bias-corrected interval including zero and low GRADE certainty — direction plausible, size uncertain. Older meta-analyses (Zou 2019) are more optimistic.</li>
+    <li><strong>Head stillness:</strong> Lafont’s elite “fixation through follow-through” vs the sensor pilot showing head and eye movement onset <em>before</em> impact in experienced players — “quiet/oriented” ≠ “motionless”; the definitions differ (photo posture vs motion onset).</li>
+  </ul>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <ol class="sources">
+    <li>Lebeau, J.-C. et al. (2016). Quiet Eye and Performance in Sport: A Meta-Analysis. <em>Journal of Sport and Exercise Psychology</em>, 38(5), 441–457. <a href="https://pubmed.ncbi.nlm.nih.gov:443/27633956/">pubmed.ncbi.nlm.nih.gov/27633956</a></li>
+    <li>Lafont, D. (2007). Towards a new hitting model in tennis. <em>International Journal of Performance Analysis in Sport</em>, 7(3), 106–116. <a href="https://www.countrytennisacademy.com.au/wp-content/uploads/2023/07/Lafont_IJPAS_2007.pdf">countrytennisacademy.com.au (PDF)</a></li>
+    <li>Lafont, D. (2008). Gaze control during the hitting phase in tennis: a preliminary study. <em>International Journal of Performance Analysis in Sport</em>, 8(1), 85–100. <a href="https://www.countrytennisacademy.com.au/wp-content/uploads/2023/07/Lafont_IJPAS_2008.pdf">countrytennisacademy.com.au (PDF)</a></li>
+    <li>Sáenz-Moncaleano, C., Basevitch, I. &amp; Tenenbaum, G. (2018). Gaze behaviors during serve returns in tennis. <em>Journal of Sport and Exercise Psychology</em>, 40(2), 49–59. PMID 29785858.</li>
+    <li>Singer, R. N. et al. (1998). New frontiers in visual search: an exploratory study in live tennis situations. <em>Research Quarterly for Exercise and Sport</em>, 69, 290–296.</li>
+    <li>Giblin, G., Whiteside, D. &amp; Reid, M. (2017). Now you see, now you don’t: visual occlusion and the tennis serve. <em>Sports Biomechanics</em>, 16(1), 23–33. <a href="https://research-repository.uwa.edu.au/en/publications/now-you-see-now-you-dont-the-influence-of-visual-occlusion-on-rac">research-repository.uwa.edu.au</a></li>
+    <li>Newton, O., Girard, O., Chin, A. &amp; Reid, M. (2025). The hidden link in the kinematic chain: tossing arm, head and serve kinematics. <em>European Journal of Sport Science</em>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12294548/">pmc.ncbi.nlm.nih.gov/articles/PMC12294548</a></li>
+    <li>Grossman, G. E. et al. (1989). Performance of the human vestibuloocular reflex during locomotion. <em>Journal of Neurophysiology</em>, 62(1), 264–272. <a href="https://pubmed.ncbi.nlm.nih.gov/2754477/">pubmed.ncbi.nlm.nih.gov/2754477</a></li>
+    <li>Collewijn, H. &amp; Smeets, J. B. J. (2000). Early components of the human vestibulo-ocular response to head rotation. <em>Journal of Neurophysiology</em>, 84, 376–389. <a href="https://personal.fgb.vu.nl/~jsmeets/2000/earlyVOR-JNP00.pdf">personal.fgb.vu.nl (PDF)</a></li>
+    <li>Dietrich, H. &amp; Wuehr, M. (2019). Strategies for gaze stabilization critically depend on locomotor speed. <em>Neuroscience</em>. <a href="http://carrickinstitutenotes.s3.amazonaws.com/2019-2020+TBI+Series/TBI+1+/Flipped+classroom+/First+group+sent/Angle+of+Gaze+and+Rehab+copy/Strategies+for+Gaze+Stabilization+Critically+Depend+on+Locomotor+Speed.pdf">carrickinstitutenotes.s3.amazonaws.com (PDF)</a></li>
+    <li>Kollmansperger, S. et al. (2026). Gaze stabilization and dynamic visual acuity across human locomotion speeds. <em>Neuroscience</em>, 615, 189–197. <a href="https://www.ibroneuroscience.org/action/showPdf?pii=S0306-4522%2826%2900580-4">ibroneuroscience.org (PDF)</a></li>
+    <li>Lin, G., Zhao, X., Wang, W. &amp; Wilkinson, T. (2022). Forward head posture, postural control and gait: a systematic review. <em>Gait &amp; Posture</em>, 98, 316–329. <a href="https://discovery.dundee.ac.uk/ws/portalfiles/portal/86583675/1_s2.0_S0966636222006099_main.pdf">discovery.dundee.ac.uk (PDF)</a></li>
+    <li>Norasteh, A. A. et al. (2025). Exercise therapy to improve cervical proprioception in asymptomatic forward head posture: systematic review of RCTs. <em>PLoS One</em>, 20(9), e0330665. <a href="https://journals.plos.org:443/plosone/article?id=10.1371/journal.pone.0330665">journals.plos.org</a></li>
+    <li>Mooti, R. &amp; Park, H. (2022). Cervical proprioception, vision, and vestibular feedback in dynamic head–trunk orientation. <em>Frontiers in Neuroscience</em>, 15, 774448. <a href="https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2021.774448/full">frontiersin.org</a></li>
+    <li>Duan, Y. et al. (2025). Tai Chi “Xuling Dingjin” posture and lumbar biomechanics during stair descent. <em>Frontiers in Sports and Active Living</em>, 7, 1637586. <a href="https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2025.1637586/full">frontiersin.org</a></li>
+    <li>Song, R. et al. (2015). Effects of t’ai chi on balance: population-based meta-analysis. <em>Journal of Alternative and Complementary Medicine</em>, 21(3), 141–151. <a href="https://pubmed.ncbi.nlm.nih.gov/25650522/">pubmed.ncbi.nlm.nih.gov/25650522</a></li>
+    <li>Zou, L. et al. (2019). Tai Chi and lower limb proprioception in adults over 55: systematic review and meta-analysis. <em>Archives of Physical Medicine and Rehabilitation</em>. <a href="https://www.archives-pmr.org/article/S0003-9993(18)30932-8/abstract">archives-pmr.org</a></li>
+    <li>Du, S. &amp; Ai, G. et al. (2026). Mindfulness-based interventions and proprioception: Bayesian multilevel meta-analysis. <em>Mindfulness</em>. <a href="https://link.springer.com/article/10.1007/s12671-026-02986-5">link.springer.com</a></li>
+    <li>Zamani Fard, N. et al. (2022). Quiet eye training, decision making, gaze behavior and tennis service learning. <em>Journal of Sports and Motor Development and Learning</em>, 14(1), 125–145. <a href="https://jsmdl.ut.ac.ir/?_action=article&kw=365071&_kw=quiet+eye&lang=en">jsmdl.ut.ac.ir</a></li>
+    <li>Timing differences in eye-hand coordination between experienced and inexperienced tennis players (2015). <em>Optometry &amp; Visual Performance</em>, 3(2). <a href="https://www.ovpjournal.org/uploads/2/3/8/9/23898265/3-2-6.pdf">ovpjournal.org (PDF)</a></li>
+    <li>Harvard Health (n.d.). Proper posture the tai chi way. <a href="https://www.health.harvard.edu/healthy-aging-and-longevity/proper-posture-the-tai-chi-way">health.harvard.edu</a> <span class="small">(general-audience summary of the verticality principle — context only)</span></li>
+    <li>Sheehan, F. T. et al. (2012). Dynamic sagittal-plane trunk control during ACL injury. <em>American Journal of Sports Medicine</em>, 40(5), 1068–1074. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3582351/">pmc.ncbi.nlm.nih.gov/articles/PMC3582351</a></li>
+  </ol>
+  <p class="small">Also discussed in the text: Rosker &amp; Majcen Rosker (2021, return gaze AUC study); Singer et al. (1996, lab gaze simulation); Hewett et al. (2009, ACL video analyses); Shimokochi et al. (2013, single-leg landing); Mann (2007) and Klostermann &amp; Moeinirad (2020) on expert gaze models; Paulus et al. (1984) and Kapoula/Lê on fixation and sway. Every figure on this page was checked against the deep-research report of 2026-11-28, which verified each number on the live web with its population label.</p>
+</section>
+
+<footer>
+  <p>Deep-research replacement for the previous head-position page. Companion research: <a href="https://protennis-player.github.io/research/federer-one-handed-backhand-research.html">Federer one-handed backhand</a> (same reel, stroke view) · <a href="https://protennis-player.github.io/research/">Research index</a>.</p>
+</footer>
+
+</div>
+<nav class="post-nav"><a href="wave-generation-control.html">← Wave Generation &amp; Neurological Control</a><a href="index.html">All Research</a><a href="stroke-analysis-framework.html">Total Stroke Analysis Framework →</a></nav>
+<footer class="tu-footer">
+<p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
+<p class="meta">Tennis Unified Library · Tennis Future Lab · Research Index</p>
+</footer>
 </body>
 </html>
