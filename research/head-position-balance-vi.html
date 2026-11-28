@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="canonical" href="https://protennis-player.github.io/research/head-position-balance-vi.html">
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/head-position-balance.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/head-position-balance-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/head-position-balance.html">
+<style>
+.breadcrumb{max-width:880px;margin:0 auto;padding:22px 20px 0}
+.breadcrumb,.breadcrumb a{color:#54656f}
+.hero p,.section-head p,.meta{color:#44503f}
+.eyebrow{color:#17573a}
+.site-top .site-brand,.site-top .brand{color:#d4ff14}
+.site-top .site-nav a.active{color:#d4ff14}
+.post-nav{max-width:880px;margin-left:auto;margin-right:auto;padding-left:20px;padding-right:20px}
+.tu-footer,.tu-footer p,.tu-footer a{color:#54656f}
+h1{color:#14201a}
+@media (prefers-color-scheme: dark){
+.breadcrumb,.breadcrumb a{color:#a7b7c2}
+.hero p,.section-head p,.meta{color:#c3ccb8}
+.eyebrow{color:#8fd0a8}
+.tu-footer,.tu-footer p,.tu-footer a{color:#a7b7c2}
+h1{color:#edf4f7}
+}
+</style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Vị trí đầu &amp; Kiểm soát thăng bằng — Nghiên cứu chuyên sâu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,600;0,700;1,500&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f4f6f2; --surface:#ffffff; --surface2:#e9eee4;
+    --ink:#17211a; --ink2:#43514a; --line:#ccd6c6;
+    --accent:#1d5c33; --accent-ink:#ffffff;
+    --clay:#a34d1f; --clay-bg:#f7e9df;
+    --warn-bg:#f7e9df; --warn-ink:#7a3410;
+    --good-bg:#e2efe3; --good-ink:#1d5c33;
+    --mid-bg:#fdf3d7; --mid-ink:#6b5200;
+    --bad-bg:#f9e3e0; --bad-ink:#8c2418;
+    --chip:#e9eee4;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#10160f; --surface:#1a221a; --surface2:#232d23;
+      --ink:#e8eee6; --ink2:#a9b8ab; --line:#354335;
+      --accent:#7cc491; --accent-ink:#0d1a10;
+      --clay:#e09a6a; --clay-bg:#33231a;
+      --warn-bg:#33231a; --warn-ink:#e8b08a;
+      --good-bg:#1e3524; --good-ink:#9fd8ab;
+      --mid-bg:#38300f; --mid-ink:#ecd27a;
+      --bad-bg:#3a1e1a; --bad-ink:#f0a79b;
+      --chip:#232d23;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16.5px;line-height:1.62;}
+  h1,h2,h3{font-family:"Spectral",Georgia,serif;line-height:1.2;margin:0}
+  a{color:var(--accent)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px 64px}
+  header.hero{padding:44px 0 8px}
+  .kicker{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);margin:0 0 10px}
+  h1{font-size:clamp(2rem,6vw,3.1rem);font-weight:700}
+  .lede{font-size:1.13rem;color:var(--ink2);margin:14px 0 0;max-width:44em}
+  .meta{margin-top:16px;font-size:.86rem;color:var(--ink2)}
+  section{margin-top:44px}
+  h2{font-size:1.65rem;font-weight:700;border-bottom:2px solid var(--accent);padding-bottom:8px;margin-bottom:16px}
+  h3{font-size:1.18rem;font-weight:600;margin:26px 0 8px}
+  p{margin:10px 0}
+  ul,ol{margin:10px 0;padding-left:22px}
+  li{margin:6px 0}
+  .small{font-size:.88rem;color:var(--ink2)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+  .video-grid{display:grid;gap:16px}
+  @media(min-width:700px){.video-grid{grid-template-columns:1fr 1fr}}
+  figure{margin:0}
+  video{width:100%;border-radius:10px;background:#000;display:block}
+  figcaption{font-size:.86rem;color:var(--ink2);margin-top:6px}
+  img.sheet{width:100%;border-radius:10px;display:block;border:1px solid var(--line)}
+  .limits{background:var(--warn-bg);color:var(--warn-ink);border-radius:10px;padding:14px 18px;margin:16px 0;font-size:.95rem}
+  .limits strong{color:inherit}
+  .verdict{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    padding:3px 10px;border-radius:999px;vertical-align:middle;margin-left:8px;white-space:nowrap}
+  .v-good{background:var(--good-bg);color:var(--good-ink)}
+  .v-mid{background:var(--mid-bg);color:var(--mid-ink)}
+  .v-bad{background:var(--bad-bg);color:var(--bad-ink)}
+  .claim{font-style:italic;color:var(--ink2)}
+  .replacement{background:var(--surface2);border-radius:8px;padding:12px 16px;margin:10px 0;font-size:.97rem}
+  .replacement strong{color:var(--accent)}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;margin:14px 0;background:var(--surface)}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+  th{background:var(--surface2);font-weight:700}
+  td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+  @media(max-width:560px){
+    table{font-size:.82rem}
+    th,td{padding:6px 7px}
+    td.num{white-space:normal}
+    .verdict{white-space:normal;margin-left:0;margin-top:4px}
+  }
+  .tag{display:inline-block;font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--ink);margin-right:4px;white-space:nowrap}
+  .tag-m{background:var(--good-bg);color:var(--good-ink)}
+  .tag-i{background:var(--mid-bg);color:var(--mid-ink)}
+  .tag-c{background:var(--warn-bg);color:var(--warn-ink)}
+  .stat-row{display:grid;gap:12px;margin:14px 0}
+  @media(min-width:640px){.stat-row{grid-template-columns:repeat(3,1fr)}}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .stat .big{font-family:"Spectral",Georgia,serif;font-size:1.55rem;font-weight:700;color:var(--accent);line-height:1.15}
+  .stat .lab{font-size:.85rem;color:var(--ink2);margin-top:4px}
+  .dont{border-left:4px solid var(--bad-ink);background:var(--surface);border-radius:0 10px 10px 0;padding:12px 16px;margin:12px 0}
+  .sources{font-size:.9rem}
+  .sources li{margin:8px 0;overflow-wrap:anywhere}
+  footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:.86rem;color:var(--ink2)}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+</style>
+</head>
+<body>
+<header class="site-top">
+<a class="site-brand" href="https://tenniskb.github.io/"><img src="../assets/tfl_logo.png" alt="Logo Thư Viện Tennis Unified"><span>Tennis Unified</span></a>
+<nav class="site-nav" aria-label="Chính">
+<a href="../index-vi.html">Nghiên cứu quần vợt</a>
+<a href="index-vi.html" class="active">Mục lục nghiên cứu</a>
+<a href="../index-vi.html#stroke-guides">Hướng dẫn cú đánh</a>
+<a href="taichi-volley-vi.html">Volley Thái Cực</a>
+<span class="lang-toggle"><a href="head-position-balance.html">EN</a> | <a href="head-position-balance-vi.html" aria-current="page">VI</a></span>
+</nav>
+<div class="site-right">Tennis Unified Library</div>
+</header>
+<nav class="breadcrumb"><a href="../index-vi.html">Nghiên cứu quần vợt</a> / <a href="index-vi.html">Mục lục nghiên cứu</a> / Vị trí đầu &amp; Hệ thống điều khiển thăng bằng</nav>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">Nghiên cứu chuyên sâu · Cơ sinh học quần vợt</p>
+  <h1>Vị trí đầu &amp; Kiểm soát thăng bằng</h1>
+  <p class="lede">Một cái đầu yên tĩnh thực sự làm được gì — và không làm được gì. Trang này kiểm chứng năm khẳng định của phiên bản trước dựa trên bằng chứng đã đo về độ ổn định của đầu, ánh nhìn, phản xạ tiền đình–mắt, tư thế đầu đưa ra trước và “đỉnh đầu treo” của Thái Cực Quyền. Mọi con số đều lấy từ báo cáo nghiên cứu chuyên sâu ngày 2026-11-28, kèm nhãn quần thể của nó; ở những chỗ chưa có phép đo trong quần vợt, trang này nói rõ thay vì lấp đầy khoảng trống.</p>
+  <p class="meta">Đối tượng: tay vợt câu lạc bộ (3.0–5.0 NTRP), tay vợt trẻ, huấn luyện viên. Đoạn reel dưới đây dùng chung với trang đi kèm: <a href="https://protennis-player.github.io/research/federer-one-handed-backhand-research-vi.html">nghiên cứu cú trái tay một tay của Federer</a> — cái đầu nổi tiếng là vẫn yên qua điểm tiếp xúc của Federer là hình ảnh kinh điển cho chủ đề này.</p>
+</header>
+
+<section id="videos">
+  <h2>Xem trước: đầu của Federer qua một cú trái tay khi đang chạy</h2>
+  <p>Roger Federer đánh một cú trái tay một tay dọc biên khi đang chạy trước Andy Roddick, từ trang Facebook chính thức của US Open. Hãy nhìn cái đầu: nó vẫn hướng về vùng tiếp xúc qua va chạm và vào đầu giai đoạn kết thúc đà, ngay cả khi rướn hết cỡ lúc đang chạy — đúng mẫu hình mà nghiên cứu phân tích ảnh dưới đây mô tả ở các tay vợt đỉnh cao.</p>
+  <div class="video-grid">
+    <figure>
+      <video controls preload="metadata" playsinline src="../media/head-position-balance-research/federer_backhand_reel.mp4"></video>
+      <figcaption>Reel thời gian thực — 12.6 s. Nguồn: trang Facebook chính thức của US Open (reel 1034396725890543).</figcaption>
+    </figure>
+    <figure>
+      <video controls preload="metadata" playsinline src="../media/head-position-balance-research/federer_backhand_slowmotion_0.5x.mp4"></video>
+      <figcaption>Quay chậm 0.5× — hãy theo dõi hướng của đầu so với vùng tiếp xúc, không phải trái bóng.</figcaption>
+    </figure>
+  </div>
+  <figure style="margin-top:16px">
+    <img class="sheet" src="../media/head-position-balance-research/contact_sheet.jpg" alt="Bảng ảnh các khung hình từ reel cú trái tay của Federer, cho thấy các vị thế tiếp cận, vùng tiếp xúc và kết thúc đà" loading="lazy" />
+    <figcaption>Bảng ảnh khung hình từ cùng reel.</figcaption>
+  </figure>
+  <div class="limits">
+    <strong>Điều video này không thể cho thấy:</strong> đây là đoạn highlight đã biên tập ở tốc độ khung hình truyền hình. Góc đầu, hướng ánh nhìn và chức năng tiền đình <strong>không thể đo được</strong> từ các khung hình này. Reel chỉ là điểm neo thị giác — mọi khẳng định về đầu và thăng bằng trên trang này đều đến từ nghiên cứu dưới đây, không phải từ việc đọc video.
+  </div>
+</section>
+
+<section id="takeaways">
+  <h2>Kết luận chính</h2>
+  <ol>
+    <li><strong>Phát hiện mạnh nhất riêng cho quần vợt là về hướng ánh nhìn, không phải độ “ngang bằng” của đầu.</strong> Các tay vợt chuyên nghiệp đỉnh cao, trong phân tích ảnh, hướng đầu và mắt về vùng tiếp xúc lúc va chạm và giữ ở đó vào đầu giai đoạn kết thúc đà, trong khi các tay vợt tour khác thường nhìn vượt trước trái bóng hoặc ngẩng đầu sớm (Lafont 2007/2008, định tính). Theo dõi mắt trong đỡ giao bóng cho thấy tay vợt trình độ cao hơn cố định ánh nhìn vào trái bóng lâu hơn <em>trước khi bóng nảy</em> và thể hiện thời gian Mắt Tĩnh dài hơn trong những pha đỡ giao bóng tốt hơn (Sáenz-Moncaleano và cộng sự 2018, quan sát). Cả hai nghiên cứu đều không đo góc đầu bằng độ, và không nghiên cứu nào chứng minh việc ép buộc hành vi này gây ra cú đánh tốt hơn.</li>
+    <li><strong>Không ai có thể nhìn trái bóng chạm vào mặt lưới.</strong> Singer và cộng sự (1998), được trích dẫn khắp tài liệu về ánh nhìn trong quần vợt, nhận thấy cả tay vợt đỉnh cao lẫn cận đỉnh cao đều không bám theo trái bóng tới điểm tiếp xúc; đoạn bay cuối quá nhanh. Kỹ năng có thể rèn luyện là nhận diện sớm — tín hiệu từ đối thủ, cú tung bóng, đoạn bay đầu, cú nảy — cộng với ánh nhìn ổn định và hướng đầu ổn định qua <em>cửa sổ tiếp xúc</em>, không phải thị giác bóng–mặt lưới theo nghĩa đen.</li>
+    <li><strong>Mắt Tĩnh là có thật nhưng là vay mượn.</strong> Trong các môn thể thao nhắm mục tiêu nói chung, chuyên gia thể hiện Mắt Tĩnh dài hơn người mới (d = 1.04) và những lần thực hiện thành công thể hiện Mắt Tĩnh dài hơn những lần không thành công (d = 0.58) (Lebeau và cộng sự 2016, 27 nghiên cứu). Bằng chứng trong quần vợt mỏng hơn: dạng quan sát trong đỡ giao bóng, và các nghiên cứu huấn luyện bán thực nghiệm nhỏ chỉ ở <em>người mới giao bóng</em>. Chưa có thử nghiệm ngẫu nhiên có đối chứng (RCT) về Mắt Tĩnh cho cú đánh nền trong quần vợt.</li>
+    <li><strong>“Đầu ngang bằng = VOR đã hiệu chuẩn” không phải là sinh lý học chính xác.</strong> Phản xạ tiền đình–mắt (VOR) là một phản xạ thân não ~9 ms, hệ số khuếch đại ≈ 1.0, xoay mắt ngược lại với chuyển động xoay của đầu. Trong khi di chuyển, VOR ngang vẫn mang tính bù trừ, nhưng VOR dọc dần <em>bị ức chế</em> và được thay thế bởi điều khiển tiên liệu khi tốc độ tăng, trượt võng mạc tăng và thị lực động giảm (Dietrich &amp; Wuehr 2019; Kollmansperger và cộng sự 2026). Một cái đầu yên tĩnh hơn làm giảm tải bù trừ; nó không “hiệu chuẩn” phản xạ, và phản xạ không đọc độ xoáy — độ xoáy được đọc từ đoạn bay đầu của bóng, hành vi nảy và động học của đối thủ, phần lớn trước giai đoạn tiếp cận cuối.</li>
+    <li><strong>Tư thế đầu đưa ra trước (FHP) là một mối liên hệ lâm sàng, không phải chẩn đoán về căn thời điểm trong quần vợt.</strong> Một tổng quan hệ thống năm 2022 (19 nghiên cứu cắt ngang) nhận thấy các mối liên hệ nhất quán với giới hạn ổn định, thăng bằng dựa trên hiệu suất và cảm thụ bản thể cổ, các mối liên hệ còn tranh cãi với thăng bằng tĩnh, và — điều quan trọng — <em>không có</em> sự suy giảm kiểm soát tư thế khi FHP được gây ra bằng thực nghiệm (Lin và cộng sự 2022). Không nghiên cứu nào liên kết FHP (góc sọ–đốt sống) với căn thời điểm cú đánh, đánh lỗi hoặc ổn định thị giác ở tay vợt.</li>
+    <li><strong>“Đỉnh đầu treo” của Thái Cực Quyền (Xu Ling Ding Jin) có đúng một nghiên cứu cơ sinh học đã qua bình duyệt, và nghiên cứu đó nói về cột sống thắt lưng trên cầu thang, không phải về cổ hay quần vợt.</strong> Ở 12 người tập có kinh nghiệm, việc áp dụng tư thế khi đi xuống cầu thang đã dịch chuyển kích hoạt cơ ổn định sâu sớm hơn, giảm độ lệch COM–COP và giảm xoay trục L4–5 (Duan và cộng sự 2025). Thái Cực Quyền cải thiện thăng bằng tĩnh và cảm thụ bản thể chi dưới ở người trưởng thành trên 55 tuổi với kích thước hiệu ứng vừa phải, thu hẹp dần sau 6 tháng (Song và cộng sự 2015; Zou và cộng sự 2019). Chưa có thử nghiệm nào kiểm tra khả năng chuyển giao sang quần vợt.</li>
+    <li><strong>Cách dịch sang thực hành câu lạc bộ có thể dùng được:</strong> giữ đầu <em>yên tĩnh và hướng về vùng tiếp xúc</em> qua va chạm và một nhịp sau đó, nhận diện bóng sớm, và để đầu xoay tự nhiên theo giai đoạn kết thúc đà. Đừng khóa cứng cổ, ép vị trí cằm, hay nhìn chằm chằm vào điểm tiếp xúc lâu đến mức làm chậm thu hồi vị trí và lần đọc tiếp theo.</li>
+  </ol>
+</section>
+
+<section id="audit">
+  <h2>Kiểm chứng trang cũ, từng khẳng định một</h2>
+  <p>Phiên bản trước của trang này đưa ra năm khẳng định. Dưới đây là điều bằng chứng cho thấy về từng khẳng định.</p>
+
+  <h3>(a) “Đầu là bộ điều khiển cảm giác trung tâm” <span class="verdict v-mid">Ẩn dụ · Các mệnh đề về FHP không có căn cứ</span></h3>
+  <p class="claim">“Đầu là bộ điều khiển cảm giác trung tâm tích hợp các tín hiệu đầu vào tiền đình, thị giác và cảm thụ bản thể. Tư thế đầu đưa ra trước (FHP) phá vỡ thăng bằng, thu hẹp ổn định thị giác và làm suy giảm căn thời điểm cú đánh.”</p>
+  <p>Kiểm soát tư thế đúng là tích hợp các tín hiệu đầu vào tiền đình, thị giác và cảm thụ bản thể, và đầu mang các cơ quan tiền đình và đôi mắt; hướng của thân người được cảm nhận tương đối so với đầu thông qua các thụ thể cảm thụ bản thể cổ (Mooti &amp; Park 2022, n=10, nhiệm vụ xoay ngang trong phòng thí nghiệm: cảm thụ bản thể cổ động là phương thức quan trọng nhất đối với sai số hướng đầu–thân người, và phản hồi thị giác/tiền đình trở nên thừa khi cảm thụ bản thể hiện diện). Nhưng sự tích hợp diễn ra trong các mạng lưới thân não, tiểu não và vỏ não — không phải “trong đầu” như một bộ điều khiển — và cảm thụ bản thể cổ chân/hông cùng tín hiệu da lòng bàn chân cũng trung tâm như vậy đối với thăng bằng. “Bộ điều khiển cảm giác trung tâm” là ẩn dụ, không phải giải phẫu học.</p>
+  <p>Nửa về FHP còn tệ hơn. Lin và cộng sự (2022) nhận thấy bằng chứng nhất quán về giới hạn ổn định bị thay đổi (3 nghiên cứu), thăng bằng dựa trên hiệu suất (3 nghiên cứu) và cảm thụ bản thể cổ (4 nghiên cứu) — nhưng các mối liên hệ còn tranh cãi với thăng bằng tĩnh (4 nghiên cứu) và kiểm soát ổn định tư thế (4 nghiên cứu), bằng chứng hạn chế về dáng đi và chức năng tiền đình, và các nghiên cứu gây FHP bằng thực nghiệm (3 nghiên cứu) nhất quán nhận thấy <em>không có</em> suy giảm kiểm soát tư thế. Tổng quan này cảnh báo rõ ràng việc gọi đây là “suy giảm thăng bằng tổng thể”. “Thu hẹp ổn định thị giác” hoàn toàn không có nghiên cứu hỗ trợ — không nguồn nào đo ổn định thị giác hay thị lực động theo FHP. Và “làm suy giảm căn thời điểm cú đánh” <strong>không có nghiên cứu quần vợt nào đứng sau</strong>: các tìm kiếm về FHP × căn thời điểm cú đánh quần vợt chỉ trả về công trình cố định đầu của Lafont, vốn chưa bao giờ đo góc sọ–đốt sống hay tư thế. Cả hai mệnh đề đều bị xóa khỏi trang này.</p>
+  <div class="replacement"><strong>Cách diễn đạt thay thế:</strong> “Thăng bằng phụ thuộc vào các tín hiệu tiền đình, thị giác và cảm thụ bản thể, bao gồm các thụ thể cảm thụ bản thể cổ báo cáo vị trí đầu trên thân người. Trong các nghiên cứu lâm sàng, tư thế đầu đưa ra trước theo thói quen có liên hệ với cảm giác vị trí cổ kém hơn và một số thước đo thăng bằng, nhưng quan hệ nhân quả vẫn chưa rõ và chưa nghiên cứu nào liên kết nó với căn thời điểm cú đánh trong quần vợt.”</div>
+
+  <h3>(b) “Đầu ngang bằng giữ VOR đã hiệu chuẩn” <span class="verdict v-bad">Bị bác bỏ như đã viết</span></h3>
+  <p class="claim">“Một cái đầu ngang bằng, ổn định giữ VOR đã hiệu chuẩn để mắt bám theo độ xoáy đến một cách sạch sẽ ngay cả khi cơ thể chạy nước rút và xoay.”</p>
+  <p>Điều VOR thực sự làm: các ống bán khuyên cảm nhận gia tốc góc của đầu, và một cung thân não ba nơ-ron điều khiển chuyển động xoay mắt bằng và ngược chiều. Độ trễ đo được là ≈8.6 ms (Collewijn &amp; Smeets 2000), với hệ số khuếch đại sớm ≈1.1 hội tụ về ≈1.0; ổn định ánh nhìn không bao giờ hoàn toàn vì độ trễ và một thành phần chống bù trừ ban đầu. Hệ số khuếch đại được điều biến bởi khoảng cách mục tiêu và bối cảnh — không phải bằng cách giữ đầu “ngang bằng”.</p>
+  <p>Trong khi di chuyển, bức tranh mâu thuẫn trực tiếp với khẳng định. Trên máy chạy bộ ở 0.4–2.4 m/s, VOR góc ngang vẫn mang tính bù trừ ở mọi tốc độ, nhưng phối hợp mắt–đầu theo chiều dọc chuyển từ bù trừ sang cùng pha/hiệp đồng: VOR dọc <em>bị ức chế</em> và được bổ sung bởi các lệnh tiên liệu (bản sao ly tâm) (Dietrich &amp; Wuehr 2019). Thị lực động giảm dần theo tốc độ và trượt võng mạc tăng, đặc biệt theo chiều dọc (Kollmansperger và cộng sự 2026, n=28). Và độ xoáy hoàn toàn không phải là đầu ra của VOR: tay vợt đọc độ xoáy từ động học của vợt và bóng trước khi đối thủ tiếp xúc, đoạn bay đầu và cú nảy — giai đoạn tiếp cận cuối vượt quá khả năng bám đuổi trơn tru (Singer và cộng sự 1998: không bám theo tới điểm tiếp xúc ngay cả ở tay vợt đỉnh cao). Chạy nước rút làm suy giảm thị lực một cách đo được; nó không để việc bám theo “sạch sẽ”.</p>
+  <div class="replacement"><strong>Phiên bản có thể bảo vệ được:</strong> một cái đầu ổn định hơn — ít vận tốc góc và gia tốc hơn — làm giảm trượt võng mạc và sự bù trừ mà VOR và các hệ thống bám đuổi phải cung cấp, điều này giúp giữ hình ảnh có thể sử dụng được. Đó là lập luận giảm tải, không phải “hiệu chuẩn”.</div>
+
+  <h3>(c) “Đường chân trời ngang bằng ngăn đánh lỗi” <span class="verdict v-mid">Hướng hợp lý · Không có dữ liệu nhân quả</span></h3>
+  <p class="claim">“Duy trì đường chân trời ngang bằng ngăn việc kéo đầu sớm lúc va chạm, một nguyên nhân chính gây đánh lỗi trong cú đánh nền và cú volley.”</p>
+  <p>Lafont (2007/2008) quan sát thấy các tay vợt tour không thuộc đỉnh cao nâng mắt và đầu trước khi bóng tới vợt, và các tay vợt đỉnh cao giữ đầu và ánh nhìn hướng về vùng tiếp xúc qua va chạm và giai đoạn kết thúc đà. Đó là quan sát dựa trên ảnh và mang tính định tính — không có số đếm đánh lỗi, không có phép đo góc đầu và không có biến “đường chân trời”. Không nghiên cứu nào tìm thấy xếp hạng “kéo đầu” trong các nguyên nhân gây đánh lỗi, định lượng tỉ lệ đánh lỗi có hoặc không có chuyển động đầu, hay kiểm tra can thiệp “chân trời ngang bằng” trên cú đánh nền hoặc cú volley. Dữ liệu đầu/ánh nhìn riêng cho cú volley về cơ bản là vắng mặt (xem danh sách không thể kiểm chứng).</p>
+  <p>Một nghiên cứu thí điểm cảm biến nhỏ đưa thêm một cảnh báo nữa: với n=2 tay vợt có kinh nghiệm và n=2 tay vợt thiếu kinh nghiệm (cảm biến không dây mắt/đầu/vợt), chuyển động đầu <em>bắt đầu trước</em> chuyển động mắt và va chạm ở mọi người, và tay vợt có kinh nghiệm bắt đầu chuyển động mắt <em>trước</em> va chạm trong khi tay vợt thiếu kinh nghiệm bắt đầu <em>sau đó</em> (Optometry &amp; Visual Performance 2015). Mẫu quá nhỏ để khái quát hóa, nhưng nó mâu thuẫn với bất kỳ quy tắc cứng nhắc nào kiểu “đầu yên cho đến sau điểm tiếp xúc”.</p>
+  <div class="replacement"><strong>Cách diễn đạt thay thế:</strong> “Các tay vợt đỉnh cao có xu hướng giữ đầu và ánh nhìn hướng vào vùng tiếp xúc qua va chạm thay vì ngẩng lên nhìn về mục tiêu sớm. Việc ngẩng đầu sớm <em>có gây ra</em> đánh lỗi hay chỉ đi kèm với những cú đánh vội vàng vẫn chưa được kiểm tra.”</div>
+
+  <h3>(d) Đỉnh đầu treo của Thái Cực Quyền <span class="verdict v-mid">Một bài báo về đi xuống cầu thang · Chỉ là hình ảnh gợi ý</span></h3>
+  <p class="claim">“Mượn sự căn chỉnh đỉnh đầu treo của Thái Cực Quyền (Xu Ling Ding Jin) giữ cột sống cổ trung tính, giải phóng vai và hông để xoay bên dưới.”</p>
+  <p>Định nghĩa, từ Duan và cộng sự (2025): “Xuling” là đầu và cổ thư giãn, mềm mại; “Ding” là sự nâng nhẹ có chủ ý đỉnh đầu (điểm bách hội) hướng lên trời; “Jin” là sự tương tác xoắn đàn hồi của cơ, xương và mô liên kết. Các tác giả nói tư thế này nhằm làm phẳng các đường cong cột sống hướng tới một trục thẳng với các đốt sống cổ như một “neo cố định” — đó là cách bài báo đặt khung, không phải góc cổ đã đo.</p>
+  <p>Bằng chứng đã đo (Duan và cộng sự 2025, n=12, ≥5 năm Thái Cực Quyền, đi xuống cầu thang ở 0.5 m/s): các cơ ổn định sâu kích hoạt sớm hơn (đỉnh dịch chuyển tới 20–40% của chu kỳ dáng đi; cơ vuông thắt lưng kích hoạt lớn hơn đáng kể), độ lệch COM–COP nhỏ hơn, xoay trục L4–5 giảm đáng kể (p=0.002), và áp lực đĩa đệm đồng đều hơn (chênh lệch đỉnh ≈0.1 MPa, nhỏ so với mức điển hình 0.5 MPa khi đứng và 1.0–2.3 MPa khi hoạt động). Không có thay đổi đáng kể trong gập/duỗi thắt lưng hay nghiêng bên. <strong>Không có động học cổ, không có dữ liệu xoay vai hay hông, không có nhiệm vụ quần vợt.</strong> “Giữ cột sống cổ trung tính” là chưa được đo, và “giải phóng vai và hông để xoay bên dưới” không có nguồn. Gợi ý này vẫn có thể hữu ích như <em>hình ảnh gợi ý</em> để tránh tư thế sụp xuống, cằm nhô ra — được gắn nhãn là ẩn dụ huấn luyện, không phải cơ sinh học đã đo. Phần 9 rào chắn điều này đúng cách.</p>
+
+  <h3>(e) Kết luận cũ <span class="verdict v-mid">Giữ tinh thần · Sửa câu chữ</span></h3>
+  <p class="claim">“Giữ đầu yên tĩnh và ngang bằng qua cửa sổ tiếp xúc — để bóng rời mặt lưới trước khi chuyển mắt về phía mục tiêu.”</p>
+  <p>Các phần được hỗ trợ: hướng đầu và ánh nhìn về vùng tiếp xúc qua va chạm và một lúc ngắn sau đó (Lafont); nhận diện bóng sớm, đặc biệt trước cú nảy trong đỡ giao bóng (Sáenz-Moncaleano 2018); trong giao bóng, giữ vị trí đầu nhất quán để ánh nhìn có thể ở lại với bóng đã tung — việc loại bỏ thị giác gây ra 16 trong 24 lần tiếp xúc hụt ở tay vợt trẻ đỉnh cao (Giblin và cộng sự 2017), và những người giao bóng hiệu suất cao giữ nguyên động học đầu ngay cả khi gợi ý huấn luyện thay đổi cú tung bóng và quỹ đạo của họ (Newton và cộng sự 2025, n=10).</p>
+  <p>Các phần không được hỗ trợ hoặc gây hiểu lầm: “ngang bằng” (không nghiên cứu nào đo chân trời ngang bằng; độ duỗi đầu khi giao bóng và hướng đầu trong cú đánh nền thay đổi theo cú đánh), và “để bóng rời mặt lưới trước khi chuyển mắt” như một trình tự theo nghĩa đen — tay vợt không thể nhìn thấy điểm tiếp xúc, chuyển động mắt ở tay vợt có kinh nghiệm có thể bắt đầu trước va chạm, bóng đã rời đi trong ~4–5 ms tiếp xúc mặt lưới, và việc định hướng lại ánh nhìn là về giai đoạn kết thúc đà, không phải nhìn bóng rời đi. Việc trì hoãn ánh nhìn về mục tiêu quá lâu cũng tốn thu hồi vị trí và đọc đối thủ: mẫu hình đỉnh cao là cố định <em>qua đầu giai đoạn kết thúc đà</em>, rồi tái tham gia — không phải nhìn chằm chằm kéo dài.</p>
+  <div class="replacement"><strong>Cách diễn đạt thay thế:</strong> “Giữ đầu yên tĩnh và hướng về vùng tiếp xúc qua va chạm và một nhịp vào giai đoạn kết thúc đà — nhận diện bóng sớm, đừng ngẩng lên ngắm mục tiêu, rồi để đầu và mắt quay vòng tự nhiên khi bạn thu hồi vị trí.”</div>
+</section>
+
+<section id="measured">
+  <h2>Điều thực sự được đo trong quần vợt</h2>
+  <p>Phép đo đầu và ánh nhìn riêng cho quần vợt rất mỏng và tập trung vào hai cú đánh: giao bóng và đỡ giao bóng. Bằng chứng cú đánh nền là quan sát bằng ảnh; bằng chứng cú volley về cơ bản là vắng mặt. Không điều gì dưới đây báo cáo quan hệ liều–đáp ứng độ yên tĩnh của đầu → độ chính xác, vì chưa nghiên cứu nào đo nó.</p>
+
+  <div class="stat-row">
+    <div class="stat"><div class="big">16 trong 24</div><div class="lab">Những cú giao bóng nhắm mắt trượt bóng hoàn toàn — Giblin và cộng sự 2017, n=8 tay vợt trẻ đỉnh cao, 500 Hz. Giao bóng không hoàn toàn được lập trình sẵn.</div></div>
+    <div class="stat"><div class="big">250 Hz</div><div class="lab">Tốc độ ghi hình chuyển động trong Newton và cộng sự 2025 (n=10 nam giới hiệu suất cao, UTR 10.7 ± 1.3) — động học đầu vẫn không đổi qua các điều kiện gợi ý tung bóng.</div></div>
+    <div class="stat"><div class="big">40 pha đỡ giao bóng</div><div class="lab">Các pha đỡ giao bóng tới 4 vị trí trong Sáenz-Moncaleano và cộng sự 2018 — cố định vào bóng trước cú nảy dài hơn và Mắt Tĩnh dài hơn trong những pha đỡ giao bóng trình độ cao hơn, chất lượng cao hơn.</div></div>
+  </div>
+
+  <h3>Giao bóng: thị giác quan trọng, và người giao bóng bảo vệ cái đầu</h3>
+  <ul>
+    <li><strong>Loại bỏ thị giác phá vỡ tiếp xúc.</strong> Giblin và cộng sự (2017, n=8 tay vợt trẻ đỉnh cao, 500 Hz): giao bóng nhắm mắt trượt bóng trong 16 trong 24 lần thử; không có thị giác, bóng ở xa hơn về bên phải 6.5 cm tại đỉnh và cao hơn 13 cm lúc va chạm.</li>
+    <li><strong>Vị trí đầu là biến được bảo vệ.</strong> Newton và cộng sự (2025, n=10 nam giới hiệu suất cao, ghi hình chuyển động 250 Hz): góc duỗi đầu tại tư thế trophy, điểm thấp của vợt và va chạm <em>không</em> khác nhau qua các điều kiện tay tung bóng bình thường, sớm và muộn — ngay cả khi vị trí tung bóng, thời lượng (giai đoạn chuẩn bị +4.3%) và quỹ đạo (≈3° dốc hơn lúc sớm, ≈1° phẳng hơn lúc muộn) thay đổi đáng kể. Cách giải thích được đưa ra: tay vợt bảo vệ tính nhất quán đầu/ánh nhìn để duy trì cố định vào bóng.</li>
+  </ul>
+
+  <h3>Cú đánh nền: một mẫu hình đã mô tả, một độ lớn chưa đo</h3>
+  <ul>
+    <li>Phân tích ảnh của Lafont (2007/2008) là công trình vị trí đầu có hệ thống duy nhất: các tay vợt đỉnh cao (cấp Grand Slam, ví dụ Federer, Nadal, Graf) cho thấy cố định đầu hướng về vùng tiếp xúc lúc va chạm và qua giai đoạn kết thúc đà; các tay vợt tour khác thay đổi, thường nhìn vượt trước trái bóng (“vùng sương mù”) hoặc ngẩng đầu sớm. Giới hạn phương pháp: ảnh tĩnh và khung hình video tốc độ cao, mã hóa chủ quan, không có vận tốc góc, không có thống kê tương quan độ chính xác.</li>
+    <li>Một nghiên cứu thí điểm cảm biến năm 2015 (tổng n=4) nhận thấy khởi phát chuyển động đầu đi trước va chạm ở mọi tay vợt — chuyển động đầu là một phần của trình tự cú đánh, có thể đóng góp vào mô-men thân người, không vắng mặt ở tay vợt giỏi.</li>
+    <li><strong>Không bộ dữ liệu đã công bố nào đưa ra vận tốc xoay ngang/nghiêng dọc của đầu (deg/s) lúc va chạm cho tay vợt đỉnh cao so với tay vợt câu lạc bộ, và không nghiên cứu nào tương quan thước đo độ yên tĩnh của đầu với độ chính xác cú đánh trong thi đấu.</strong></li>
+  </ul>
+
+  <h3>Đỡ giao bóng: ánh nhìn trước cú nảy</h3>
+  <ul>
+    <li>Sáenz-Moncaleano và cộng sự (2018, theo dõi mắt di động, 40 pha đỡ giao bóng tới 4 vị trí): tay vợt trình độ cao và những pha đỡ giao bóng chất lượng cao được đặc trưng bởi cố định vào bóng dài hơn <em>trước khi bóng nảy</em> và thời lượng Mắt Tĩnh dài hơn. Dạng quan sát — không có can thiệp huấn luyện.</li>
+    <li>Một cảnh báo từ bộ dữ liệu lớn hơn: Rosker &amp; Majcen Rosker (2021, 1,020 pha đỡ giao bóng, 17 tay vợt) nhận thấy các mẫu ánh nhìn nhận diện được <em>tay vợt nào</em> đang đỡ giao bóng với AUC 0.953 nhưng chất lượng đỡ giao bóng <em>chỉ ở</em> 0.667 — ánh nhìn dự đoán bạn là ai tốt hơn là pha đỡ giao bóng tốt đến mức nào.</li>
+    <li>Công trình kinh điển đồng ý về nhận diện sớm: Singer và cộng sự (1998, theo dõi mắt tại chỗ, 5 chuyên gia / 6 người ít kỹ năng hơn) nhận thấy hai tay vợt kỹ năng nhất sử dụng bám đuổi trơn tru qua cú tung bóng và đoạn bay đầu/cuối trong đỡ giao bóng, trong khi tay vợt ít kỹ năng hơn cho thấy các chuyển động mắt nhanh dự đoán phân tán; Singer và cộng sự (1996, mô phỏng phòng thí nghiệm) nhận thấy chuyên gia sử dụng ít cố định hơn, dài hơn.</li>
+  </ul>
+
+  <h3>Cú volley: chỉ là ngoại suy</h3>
+  <p>Không tìm thấy nghiên cứu động học đầu trực tiếp nào về cú volley. Một nghiên cứu phòng thí nghiệm — các tay vợt Hàn Quốc đỉnh cao đỡ volley, được trích dẫn gián tiếp trong luận án của Sáenz-Moncaleano — liên hệ những cú đánh độ chính xác cao với khởi phát Mắt Tĩnh sớm hơn, Mắt Tĩnh dài hơn và ổn định mắt–đầu dài hơn. Đó là dạng quan sát, dựa trên phòng thí nghiệm và gián tiếp: hãy coi mọi khẳng định về volley trong chủ đề này là ngoại suy từ quan sát cú đánh nền.</p>
+</section>
+
+<section id="quiet-eye">
+  <h2>Mắt Tĩnh, một cách trung thực</h2>
+  <p>Mắt Tĩnh là cố định cuối cùng hoặc ánh nhìn bám theo — theo quy ước trong ~3° trong ≥100 ms — trước chuyển động quan trọng (quy ước Vickers/Causer). Những con số mạnh đến từ các môn thể thao nhắm mục tiêu, không phải quần vợt.</p>
+  <table>
+    <thead><tr><th>Phát hiện</th><th>Hiệu ứng</th><th>Quần thể / cấp bằng chứng</th></tr></thead>
+    <tbody>
+      <tr><td>Chuyên gia so với người mới, thời lượng Mắt Tĩnh</td><td class="num">d = 1.04</td><td>Lebeau và cộng sự 2016, Tổng hợp 1 — 27 nghiên cứu, 38 hiệu ứng; nhiệm vụ nhắm mục tiêu (gạt bóng gôn, ném phạt bóng rổ, bắn súng). <strong>Không phải quần vợt.</strong></td></tr>
+      <tr><td>Những lần thực hiện thành công so với không thành công, trong cùng người</td><td class="num">d = 0.58</td><td>Cùng tổng hợp. Hiệu ứng lớn hơn khi Mắt Tĩnh được biểu thị theo % thời gian lần thử so với theo ms.</td></tr>
+      <tr><td>Các nghiên cứu huấn luyện Mắt Tĩnh</td><td class="num">Thời lượng QE d = 1.53 · hiệu suất d = 0.84</td><td>Lebeau và cộng sự 2016, Tổng hợp 2 — 9 nghiên cứu huấn luyện, thể thao nhắm mục tiêu.</td></tr>
+      <tr><td>Đỡ giao bóng trong quần vợt</td><td class="num">QE dài hơn trong những pha đỡ giao bóng tốt hơn</td><td>Sáenz-Moncaleano và cộng sự 2018 — chỉ dạng quan sát; không có thời lượng ms tuyệt đối trong tóm tắt; không tồn tại RCT huấn luyện nào về đỡ giao bóng hay cú đánh nền.</td></tr>
+      <tr><td>Giao bóng trong quần vợt, người mới</td><td class="num">p &lt; 0.05 so với đối chứng</td><td>Zamani Fard và cộng sự 2022 và các nghiên cứu tiếp nối — nam giới mới từ 20–30 tuổi (~3.5 tháng kinh nghiệm, n=30 mỗi nghiên cứu, Isfahan); 8 tuần × 3 × 30 min huấn luyện Mắt Tĩnh hoặc thị giác thể thao cải thiện điểm giao bóng, ra quyết định và thời lượng Mắt Tĩnh; huấn luyện Mắt Tĩnh thắng huấn luyện thị giác thể thao trong đối đầu trực tiếp. Cấp thấp: mẫu tiện lợi, tạp chí tiếng Ba Tư, kỹ năng đóng, người mới.</td></tr>
+      <tr><td>Huấn luyện thị giác thể thao, mức tăng Mắt Tĩnh</td><td class="num">+74.8 ms trước→sau · +18.1 ms duy trì</td><td>Chênh lệch trung bình từ một nghiên cứu thị giác thể thao về giao bóng của người mới, được báo cáo mà không có đường cơ sở tuyệt đối trong tóm tắt.</td></tr>
+    </tbody>
+  </table>
+  <p>Hai lưu ý trung thực. Thứ nhất, không tìm thấy thời lượng Mắt Tĩnh tuyệt đối (ms) cho các cú đánh quần vợt đỉnh cao trong các tóm tắt có thể tiếp cận — bất kỳ con số “200–1000 ms” nào lưu hành trong nội dung huấn luyện đều được nhập từ thể thao nhắm mục tiêu và không nên được trình bày như phép đo quần vợt. Thứ hai, trong các môn thể thao đánh chặn, “điểm kết thúc” (khi Mắt Tĩnh kết thúc) thiếu đồng thuận, đó là một lý do các con số quần vợt khan hiếm.</p>
+</section>
+
+<section id="vor">
+  <h2>VOR và ánh nhìn khi chuyển động</h2>
+  <p>Ổn định ánh nhìn trong khi chuyển động là nỗ lực của cả đội — VOR, bám đuổi trơn tru, chuyển động mắt nhanh, phản xạ cổ–mắt và các tín hiệu bản sao ly tâm dự đoán — và nó không hoàn hảo một cách đo được. Dưới đây là chính phản xạ đó, với các con số.</p>
+  <table>
+    <thead><tr><th>Đại lượng</th><th>Giá trị đo được</th><th>Nguồn / quần thể</th></tr></thead>
+    <tbody>
+      <tr><td>Độ trễ VOR</td><td class="num">≈8.6 ms trung bình (khoảng ≈7–15 ms)</td><td>Collewijn &amp; Smeets 2000, cung thân não ba nơ-ron</td></tr>
+      <tr><td>Hệ số khuếch đại VOR (vận tốc mắt/đầu)</td><td class="num">≈1.1 lúc sớm, hội tụ về ≈1.0 (≈0.95–1.0 ở tần số cao)</td><td>Collewijn &amp; Smeets 2000; người trưởng thành khỏe mạnh. Mục tiêu gần làm tăng hệ số khuếch đại.</td></tr>
+      <tr><td>Ổn định ánh nhìn khi di chuyển</td><td class="num">SD &lt; 0.4°</td><td>Grossman và cộng sự 1989, n=9 — đứng, đi bộ và chạy tại chỗ</td></tr>
+      <tr><td>Vận tốc ánh nhìn đỉnh khi chạy</td><td class="num">Lên tới 9.3°/s theo chiều dọc (&lt;3.0°/s theo chiều ngang)</td><td>Grossman và cộng sự 1989</td></tr>
+      <tr><td>Thị lực khi chạy</td><td class="num">Giảm ở cả 9 đối tượng, p = 0.002 (đi bộ: 5/9, p = 0.03)</td><td>Grossman và cộng sự 1989, so với đứng</td></tr>
+      <tr><td>Vận tốc ánh nhìn trong xoay đầu tự nguyện mạnh</td><td class="num">70°/s xoay ngang · 41°/s nghiêng dọc, kèm chuyển động ảo</td><td>Grossman và cộng sự 1989 — quay đầu tự nguyện nhanh <em>phá vỡ</em> ổn định</td></tr>
+      <tr><td>Trượt võng mạc làm suy giảm thị lực</td><td class="num">Trên khoảng 3–5°/s</td><td>Tài liệu ổn định ánh nhìn khi di chuyển</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Sự tái tổ chức khi di chuyển.</strong> Các nghiên cứu máy chạy bộ ở 0.4–2.4 m/s cho thấy tái tổ chức theo mặt phẳng: VOR ngang tồn tại ở mọi tốc độ, trong khi VOR dọc bị ức chế để nhường cho điều khiển tiên liệu; trượt võng mạc tăng theo tốc độ (dọc &gt; ngang) và bám theo mất thị lực động (Dietrich &amp; Wuehr 2019; Kollmansperger và cộng sự 2026, n=28).</p>
+  <p><strong>Vì sao “đầu ngang bằng = VOR đã hiệu chuẩn” thất bại, ở ba điểm.</strong> (1) Hệ số khuếch đại VOR được đặt bởi hiệu chuẩn tiền đình/tiểu não theo tín hiệu chuyển động đầu, không phải bởi độ ngang bằng của đầu. (2) Ở tốc độ chạy, hệ thống cố ý <em>giảm</em> đóng góp của VOR dọc. (3) Quay đầu tự nguyện nhanh — như khi nhìn về mục tiêu sớm — tạo ra sai số ánh nhìn lớn (lên tới 70°/s xoay ngang trong các xoay phòng thí nghiệm). Một cái đầu yên tĩnh hơn giúp bằng cách giảm nhiễu đầu vào. Điều đó đáng dạy, với cơ chế đúng.</p>
+</section>
+
+<section id="fhp">
+  <h2>Tư thế đầu đưa ra trước và thăng bằng</h2>
+  <p>Tư thế đầu đưa ra trước (FHP) là vị trí đầu ở phía trước so với vai, thường được đo bằng góc sọ–đốt sống (CVA; bình tai–C7 so với mặt phẳng ngang). Ngưỡng cắt thay đổi theo nghiên cứu — thường &lt;49–53°, và ≤44–53° trong một tổng quan về người cao tuổi — và chính sự không đồng nhất đó hạn chế việc gộp dữ liệu.</p>
+  <table>
+    <thead><tr><th>Kết cục</th><th>Bằng chứng (Lin và cộng sự 2022, 19 nghiên cứu cắt ngang)</th></tr></thead>
+    <tbody>
+      <tr><td>Giới hạn ổn định</td><td>Mối liên hệ nhất quán (3 nghiên cứu)</td></tr>
+      <tr><td>Thăng bằng dựa trên hiệu suất</td><td>Mối liên hệ nhất quán (3 nghiên cứu)</td></tr>
+      <tr><td>Cảm thụ bản thể cổ</td><td>Mối liên hệ nhất quán (4 nghiên cứu)</td></tr>
+      <tr><td>Thăng bằng tĩnh</td><td>Còn tranh cãi (4 nghiên cứu)</td></tr>
+      <tr><td>Kiểm soát ổn định tư thế</td><td>Còn tranh cãi (4 nghiên cứu)</td></tr>
+      <tr><td>Dáng đi, chức năng tiền đình</td><td>Bằng chứng hạn chế</td></tr>
+      <tr><td>FHP gây ra bằng thực nghiệm</td><td><strong>Không có suy giảm kiểm soát tư thế</strong> (3 nghiên cứu) — gợi ý thích nghi mãn tính hoặc thay đổi cơ, không phải vị trí đầu tự thân, có thể thúc đẩy các mối liên hệ</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Cảm thụ bản thể cổ chi tiết.</strong> Các nghiên cứu sai số vị trí khớp nhận thấy sai số lớn hơn hoặc biến thiên hơn ở các nhóm FHP: người trưởng thành trẻ với CVA &lt;49° cho thấy sai số biến thiên cao hơn (p&lt;0.05), không có khác biệt về sai số tuyệt đối hay hằng định; một đoàn hệ nha sĩ với CVA ≤49° so với &gt;49° khác nhau ở cả bốn hướng (p&lt;0.001). Hiệu ứng là có thật nhưng khiêm tốn, đặc thù theo nhiệm vụ (định vị lại đầu khi ngồi) và mang tính tương quan, với các tương quan nghịch CVA–sai số yếu đến vừa. Liệu pháp vận động cho thấy hứa hẹn nhưng chưa có kết luận chắc chắn: Norasteh và cộng sự (2025, 9 RCT, n=367) nhận thấy các bài tập ổn định cổ tạo ra cải thiện từ không đáng kể đến rất lớn trong cảm giác vị trí khớp qua các nghiên cứu, với sự không đồng nhất và xếp hạng thiên lệch “một số lo ngại”.</p>
+  <p><strong>Vì sao tín hiệu cổ lại quan trọng.</strong> Các thụ thể cảm thụ bản thể cổ — các thoi cơ dày đặc trong các cơ dưới chẩm và cơ cổ sâu — báo cáo vị trí đầu trên thân người, và thân người không có cảm biến hướng tuyệt đối độc lập (Mooti &amp; Park 2022). Trong nhiệm vụ định vị lại xoay ngang của họ (n=10, xoay 45°, 64 lần thử), việc loại bỏ cảm thụ bản thể cổ động làm tăng phương sai nhiều nhất; cảm thụ bản thể đơn độc cho thiên lệch và phương sai tối thiểu; thị giác và tín hiệu tiền đình không bổ sung gì một khi cảm thụ bản thể hiện diện. Việc làm nhiễu cảm thụ bản thể cổ bằng rung trong khi bước tại chỗ (n=16) làm tăng dịch chuyển về phía trước (mặt lưng 916 mm so với mặt bụng 715 mm, p=0.003) và làm thay đổi xoay — tín hiệu cổ thực sự nuôi dưỡng định hướng không gian. Cố định vào một mục tiêu cũng làm giảm lắc lư tư thế khi đứng, với cố định gần thường ổn định hơn cố định xa — điều này hỗ trợ “mắt cho hệ thống thăng bằng một tham chiếu” khi đứng yên, dù khả năng chuyển giao sang thăng bằng động trong quần vợt là hợp lý nhưng chưa được đo.</p>
+  <p><strong>Đầu so với thân người trong cắt hướng và tiếp đất.</strong> Tài liệu vững chắc nói về vị trí <em>thân người</em>, không phải đầu: tiếp đất với khối tâm ở xa phía sau đế đỡ (trung bình sau hơn 38 cm ở người chấn thương ACL so với đối chứng; góc thân người nhỏ hơn 12°, p=0.016) và nghiêng thân người sang bên kèm dạng gối có liên hệ với cơ chế chấn thương ACL (Sheehan và cộng sự 2012; Hewett và cộng sự 2009 phân tích video), và nghiêng thân người về trước khi tiếp đất một chân làm tăng gập gối và hấp thụ chấn động so với tiếp đất thẳng đứng (Shimokochi và cộng sự 2013, n=20). Không nghiên cứu nào tách riêng góc đầu như biến nhân quả. Phát biểu trung thực cho quần vợt: hướng đầu đi theo hướng thân người; kiểm soát thân người đã được đo, hiệu ứng riêng của đầu thì chưa.</p>
+  <p><strong>Mối liên hệ với quần vợt: không tìm thấy.</strong> Không nghiên cứu nào liên hệ CVA/FHP với căn thời điểm giao bóng hay cú đánh nền, độ chính xác hoặc chấn thương ở tay vợt. Bất kỳ nội dung nào hàm ý FHP “làm suy giảm căn thời điểm cú đánh” đều là suy đoán.</p>
+</section>
+
+<section id="taichi">
+  <h2>Đỉnh đầu Thái Cực Quyền, được rào chắn</h2>
+  <p>Xu Ling Ding Jin — “đỉnh đầu treo” — là một gợi ý căn chỉnh truyền thống: đỉnh đầu được nâng như thể bằng một sợi chỉ từ điểm bách hội (GV20), cằm hơi thu vào, cột sống kéo dài. Những mô tả đó nhất quán qua các nguồn văn bản cổ điển và huấn luyện, nhưng chúng là truyền thống và chỉ dẫn, không phải phép đo. Dưới đây là chính xác bằng chứng đã qua bình duyệt đi xa đến đâu, và dừng ở đâu.</p>
+  <div class="card">
+    <h3 style="margin-top:0">Bài báo cơ sinh học duy nhất: Duan và cộng sự 2025</h3>
+    <ul>
+      <li><strong>Thiết kế:</strong> n=12 người tập có kinh nghiệm (≥5 năm Thái Cực Quyền), đi xuống cầu thang ở 0.5 m/s, tư thế bình thường so với tư thế Xu Ling Ding Jin; mô hình phần tử hữu hạn được xây dựng từ CT của một người tham gia với tải tĩnh.</li>
+      <li><strong>Nhận thấy:</strong> các cơ ổn định sâu kích hoạt sớm hơn (đỉnh dịch chuyển tới 20–40% của chu kỳ dáng đi; cơ vuông thắt lưng kích hoạt lớn hơn đáng kể); độ lệch COM–COP nhỏ hơn; xoay trục L4–5 giảm đáng kể (p=0.002); áp lực đĩa đệm đồng đều hơn (chênh lệch đỉnh ≈0.1 MPa — nhỏ so với mức điển hình 0.5 MPa khi đứng và 1.0–2.3 MPa khi hoạt động).</li>
+      <li><strong>Không nhận thấy:</strong> không có thay đổi đáng kể trong gập/duỗi thắt lưng hay nghiêng bên.</li>
+      <li><strong>Hoàn toàn không đo:</strong> động học cổ, góc đầu/thân người, xoay vai hay hông, bất kỳ nhiệm vụ quần vợt nào. Các giới hạn được nêu bao gồm mẫu nhỏ và các giả định mô hình.</li>
+      <li><strong>Cảnh báo báo cáo:</strong> ý nghĩa thống kê của cơ vuông thắt lưng xuất hiện là p=0.002 trong văn bản kết quả và p&lt;0.01 trong thảo luận, với các giá trị kích hoạt đọc không nhất quán — hãy trích dẫn nghiên cứu theo định tính; khẳng định vững chắc là <em>hướng</em> (kích hoạt sớm hơn), không phải giá trị chính xác.</li>
+    </ul>
+    <p class="small">Tồn tại thêm một nghiên cứu nhỏ nữa (25 sinh viên đại học, luyện tập 5 phút) về biến thiên nhịp tim trong tư thế — dịch chuyển tự chủ, không phải cơ sinh học tư thế. Không nghiên cứu nào tìm thấy báo cáo góc cổ, dịch chuyển đầu hay CVA ở người tập Thái Cực Quyền, có hoặc không có gợi ý đỉnh đầu.</p>
+  </div>
+  <h3>Bằng chứng thăng bằng Thái Cực Quyền nói chung — người cao tuổi, không phải quần vợt</h3>
+  <table>
+    <thead><tr><th>Kết cục</th><th>Hiệu ứng</th><th>Quần thể / nguồn</th></tr></thead>
+    <tbody>
+      <tr><td>Thăng bằng tĩnh, nguy cơ té ngã thấp</td><td class="num">ES 0.73 tại 3 tháng → 0.33 tại 6 tháng</td><td>Song và cộng sự 2015, 34 RCT, người cao tuổi</td></tr>
+      <tr><td>Thăng bằng tĩnh, nguy cơ té ngã cao</td><td class="num">ES 0.47 tại 3 tháng → không có ý nghĩa tại 6 tháng</td><td>Song và cộng sự 2015</td></tr>
+      <tr><td>Cảm thụ bản thể chi dưới</td><td class="num">SMD −0.55 (gập lòng bàn chân cổ chân) tới −0.82 (gập gối thuận)</td><td>Zou và cộng sự 2019, 11 RCT, người trưởng thành &gt;55; điểm PEDro vừa phải (trung bình 6.7/10)</td></tr>
+      <tr><td>Cảm thụ bản thể, ước lượng Bayes</td><td class="num">g = −0.82, khoảng đã hiệu chỉnh thiên lệch bao gồm số không, GRADE thấp</td><td>Du &amp; Ai 2026, 22 RCT, n=1,397 — hướng hợp lý, độ lớn không chắc chắn</td></tr>
+      <tr><td>Chuyển giao sang hiệu suất quần vợt</td><td class="num">Không tồn tại RCT</td><td>Được xác nhận bằng tìm kiếm có mục tiêu, 2026-11-28. Harvard Medical School Guide to Tai Chi lập luận về hiệp đồng cho quần vợt như ý kiến chuyên gia, không phải dữ liệu thử nghiệm.</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Rào chắn:</strong> hãy dùng “đỉnh đầu cao, cổ mềm” như <em>hình ảnh gợi ý</em> để tránh sụp xuống hay nhô cằm nếu nó giúp bạn — được gắn nhãn là ẩn dụ huấn luyện với lý do tư thế hợp lý và một nghiên cứu đi xuống cầu thang về thắt lưng đứng sau họ tư thế này. Đừng trình bày nó như sự trung tính hóa cổ đã đo, và đừng khẳng định nó giải phóng vai và hông để xoay: trong quần vợt, xoay thân người và khung chậu là động cơ của cú đánh nền, và việc hình ảnh nâng đỉnh đầu giúp hay cản trở chuyển động xoay đó vẫn chưa được kiểm tra.</p>
+</section>
+
+<section id="club">
+  <h2>Gợi ý và bài tập cho tay vợt câu lạc bộ</h2>
+  <p>Mọi gợi ý đều được gắn nhãn theo cấp bằng chứng: <span class="tag tag-m">Đã đo – quần vợt</span> dữ liệu quần vợt; <span class="tag tag-i">Đã đo – khác</span> dữ liệu thể thao nhắm mục tiêu, lâm sàng hoặc di chuyển; <span class="tag tag-c">Suy luận huấn luyện</span> hợp lý nhưng chưa được kiểm tra trong quần vợt. Các bài tập nhất quán với bằng chứng — bản thân chúng chưa được kiểm tra bằng RCT trong quần vợt.</p>
+
+  <h3>Gợi ý</h3>
+  <ul>
+    <li><span class="tag tag-m">Đã đo – quần vợt</span> <strong>“Nhận diện sớm: vợt của đối thủ, cú tung bóng, những mét đầu của đoạn bay, cú nảy.”</strong> Cố định trong đỡ giao bóng trước cú nảy phân biệt kỹ năng và chất lượng đỡ giao bóng (Sáenz-Moncaleano 2018); chuyên gia bám theo đoạn bay đầu (Singer 1998).</li>
+    <li><span class="tag tag-m">Đã đo – quần vợt</span> <strong>“Đầu và mắt hướng về vùng tiếp xúc, ở lại một nhịp vào giai đoạn kết thúc đà, rồi thu hồi vị trí.”</strong> Mẫu hình đỉnh cao của Lafont — dạng quan sát, không phải can thiệp đã chứng minh.</li>
+    <li><span class="tag tag-m">Đã đo – quần vợt</span> <strong>“Giao bóng: cùng vị trí đầu mỗi lần tung bóng; nhìn bóng đi lên.”</strong> Loại bỏ thị giác phá hủy tiếp xúc (Giblin 2017); động học đầu là biến được bảo vệ (Newton 2025).</li>
+    <li><span class="tag tag-i">Đã đo – khác</span> <strong>“Đầu yên tĩnh = ít việc hơn cho mắt khi bạn di chuyển.”</strong> Dạy ý tưởng giảm tải từ dữ liệu VOR/DVA khi di chuyển (Grossman 1989; Dietrich &amp; Wuehr 2019) — không phải “hiệu chuẩn VOR”.</li>
+    <li><span class="tag tag-i">Đã đo – khác</span> <strong>Thói quen Mắt Tĩnh trong giao bóng</strong> — ổn định ánh nhìn vào khu vực tung bóng/tiếp xúc trước chuyển động. Các nghiên cứu huấn luyện thể thao nhắm mục tiêu cho thấy hiệu ứng hiệu suất (d = 0.84, Lebeau 2016); các nghiên cứu giao bóng của người mới trong quần vợt là tích cực nhưng cấp thấp.</li>
+    <li><span class="tag tag-c">Suy luận huấn luyện</span> <strong>“Đỉnh đầu cao, cổ mềm”</strong> như một <em>hình ảnh</em> để tránh sụp xuống hay nhô cằm. Xu Ling Ding Jin như ẩn dụ; dữ liệu cơ sinh học duy nhất là về thắt lưng, trên cầu thang (Duan 2025). Tốt như hình ảnh gợi ý; đừng bao giờ trình bày nó như sự trung tính hóa cổ đã đo.</li>
+  </ul>
+
+  <h3>Bài tập</h3>
+  <ul>
+    <li><strong>Đỡ giao bóng — nhận diện trước cú nảy.</strong> Hô “nảy” và căn thời điểm bước nhảy tách chân với ánh nhìn neo vào vợt của người giao bóng, rồi đoạn bay đầu; đỡ giao bóng chặn ngắn nhấn mạnh nhận diện trước cú nảy. <span class="tag tag-c">Suy luận huấn luyện</span> từ quan sát quần vợt đã đo.</li>
+    <li><strong>Cú đánh nền — “kết thúc khi nhìn vào vùng tiếp xúc”.</strong> Đánh, giữ hướng đầu qua đầu giai đoạn kết thúc đà, và nhờ đồng đội hoặc huấn luyện viên kiểm tra căn thời điểm quay đầu trên video. <span class="tag tag-c">Suy luận huấn luyện</span></li>
+    <li><strong>Giao bóng — tung và bắt với vị trí đầu nhất quán.</strong> Bài tập nhất quán mở mắt. Rõ ràng <em>không</em> dùng giao bóng nhắm mắt như bài tập chính — Giblin cho thấy nó làm suy giảm động học. <span class="tag tag-m">Đã đo – quần vợt</span> Lý do đã đo – quần vợt.</li>
+    <li><strong>Bổ trợ thăng bằng/cảm thụ bản thể cho tay vợt câu lạc bộ lớn tuổi.</strong> Thái Cực Quyền hoặc bài tập ổn định cổ có thể giúp thăng bằng nói chung và cảm giác vị trí — trình bày như bổ trợ sức khỏe nói chung, đừng bao giờ như chuyển giao quần vợt đã chứng minh. <span class="tag tag-i">Đã đo – khác</span> (tuổi &gt;55 / quần thể lâm sàng).</li>
+  </ul>
+
+  <h3>Điều không nên làm</h3>
+  <div class="dont"><strong>Đừng khóa cứng cổ hay ép thu cằm cố định hoặc “ngang bằng”.</strong> Chuyển động đầu là một phần của trình tự cú đánh (dữ liệu thí điểm; độ duỗi đầu khi giao bóng thay đổi theo giai đoạn); khóa cứng hợp lý là làm tăng căng cổ và vai và chặn xoay tự nhiên. Các nguồn huấn luyện cảnh báo chống “khóa cứng”, và không nghiên cứu nào hỗ trợ một góc cố định.</div>
+  <div class="dont"><strong>Đừng nhìn chằm chằm vào điểm tiếp xúc lâu sau va chạm.</strong> Các tay vợt đỉnh cao tái tham gia để thu hồi vị trí và lần đọc tiếp theo; cố định kéo dài làm chậm bước nhảy tách chân và đọc đối thủ. Mẫu hình là “một nhịp”, không phải nhìn chằm chằm.</div>
+  <div class="dont"><strong>Đừng dạy “nhìn bóng chạm vào mặt lưới”.</strong> Điều đó là không thể về vật lý ở tốc độ quần vợt (Singer 1998). Thay vào đó hãy dạy nhận diện sớm cộng với hướng về vùng tiếp xúc.</div>
+  <div class="dont"><strong>Đừng chẩn đoán tư thế đầu đưa ra trước từ ảnh bên sân, hay hứa hẹn sửa căn thời điểm từ việc chỉnh tư thế.</strong> Không có bằng chứng quần vợt; hãy chuyển đau cổ hay chóng mặt tới bác sĩ lâm sàng.</div>
+  <div class="dont"><strong>Đừng trình bày “hiệu chuẩn” VOR, đường chân trời hay cơ chế đỉnh đầu treo như sinh lý học.</strong> Hãy gắn nhãn ẩn dụ là ẩn dụ.</div>
+</section>
+
+<section id="limits">
+  <h2>Giới hạn đọc khung hình</h2>
+  <p>Reel của Federer ở đầu trang này là đoạn highlight đã biên tập ở tốc độ khung hình truyền hình, ở định dạng điện thoại dọc. Hãy đọc nó với các giới hạn này trong tâm trí:</p>
+  <ul>
+    <li><strong>Góc đầu không đo được.</strong> Không giá trị độ nào cho độ nghiêng, duỗi hay xoay đầu có thể trích xuất từ các khung hình này — góc máy quay, ống kính và biên tập đều làm méo hướng biểu kiến.</li>
+    <li><strong>Hướng ánh nhìn không đo được.</strong> Ở độ phân giải và khoảng cách này, mắt đang hướng vào đâu không thể xác định; hướng đầu, tốt nhất, là một đại diện thô, và nghiên cứu trên cũng đối xử với nó như vậy.</li>
+    <li><strong>Chức năng tiền đình là vô hình.</strong> Không điều gì trong bất kỳ video nào cho thấy VOR hoạt động hay thất bại; bằng chứng VOR trên trang này đến từ các nghiên cứu cuộn tìm kiếm trong phòng thí nghiệm và máy chạy bộ.</li>
+    <li><strong>Một pha bóng, một tay vợt, một loại cú đánh.</strong> Một cú trái tay một tay dọc biên khi đang chạy minh họa mẫu hình vùng tiếp xúc đỉnh cao; nó không thể xác lập mẫu hình phổ biến đến mức nào, liệu nó có gây ra tiếp xúc sạch hay không, hay nó chuyển giao thế nào sang cú volley, đỡ giao bóng hay thi đấu câu lạc bộ.</li>
+    <li><strong>Reel chỉ là điểm neo thị giác.</strong> Mọi khẳng định trên trang này đều có nguồn từ các nghiên cứu được trích dẫn — video khơi gợi câu hỏi; nó không trả lời điều nào trong đó.</li>
+  </ul>
+</section>
+
+<section id="unverified">
+  <h2>Không thể kiểm chứng</h2>
+  <p>Các tìm kiếm có mục tiêu ngày 2026-11-28 không tìm thấy nguồn nào cho bất kỳ điều nào sau đây. Chúng được nêu như các câu hỏi mở, không được lấp đầy:</p>
+  <ul>
+    <li>Bất kỳ vận tốc góc hay góc đầu định lượng nào lúc va chạm (cú đánh nền, cú volley) cho tay vợt đỉnh cao so với tay vợt đang phát triển; bất kỳ tương quan độ yên tĩnh của đầu ↔ độ chính xác nào trong quần vợt.</li>
+    <li>Thời lượng Mắt Tĩnh tuyệt đối (ms) cho giao bóng, đỡ giao bóng hay cú đánh nền quần vợt đỉnh cao từ các tóm tắt chính; hiệu ứng huấn luyện Mắt Tĩnh cho cú đánh nền hay cú volley.</li>
+    <li>Bất kỳ dữ liệu FHP (CVA) riêng cho quần vợt nào, hay mối liên hệ FHP → căn thời điểm cú đánh.</li>
+    <li>Góc cổ hay dịch chuyển đầu dưới gợi ý Xu Ling Ding Jin; hiệu ứng xoay vai/hông của gợi ý.</li>
+    <li>Chuyển giao Thái Cực Quyền → hiệu suất quần vợt (không tìm thấy RCT; vắng mặt bằng chứng sau tìm kiếm có mục tiêu, 2026-11-28).</li>
+    <li>“Đường chân trời ngang bằng” như một biến đã đo trong bất kỳ nghiên cứu thể thao nào tìm thấy.</li>
+    <li>Động học đầu/ánh nhìn riêng cho cú volley (chỉ xác định được một trích dẫn phòng thí nghiệm gián tiếp).</li>
+  </ul>
+  <h3>Những bất đồng người đọc nên biết</h3>
+  <ul>
+    <li><strong>FHP ↔ thăng bằng:</strong> các mối liên hệ cắt ngang so với các thực nghiệm gây FHP cho kết quả không (Lin 2022) — thích nghi cơ/cảm giác mãn tính so với vị trí cấp tính; chưa giải quyết. Ngưỡng cắt FHP cũng thay đổi (CVA ≤44° tới &lt;53°), và tỉ lệ hiện mắc cùng các mối liên hệ dịch chuyển theo định nghĩa.</li>
+    <li><strong>Mô hình ánh nhìn chuyên gia:</strong> bức tranh kinh điển “ít cố định hơn, dài hơn” (Mann 2007; Singer 1996) so với các tổng quan ghi nhận sự ủng hộ suy giảm cho một mẫu chuyên gia phổ quát và tính đặc thù nhiệm vụ mạnh (Klostermann &amp; Moeinirad 2020); khoảng cách AUC của Rosker (danh tính 0.953 so với chất lượng 0.667) làm suy yếu thêm các khẳng định đơn giản ánh nhìn → kết cục.</li>
+    <li><strong>Độ lớn cảm thụ bản thể Thái Cực Quyền:</strong> g chưa hiệu chỉnh = −0.82 (Du &amp; Ai 2026) so với khoảng đã hiệu chỉnh thiên lệch bao gồm số không và độ chắc chắn GRADE thấp — hướng hợp lý, độ lớn không chắc chắn. Các phân tích gộp cũ hơn (Zou 2019) lạc quan hơn.</li>
+    <li><strong>Độ yên tĩnh của đầu:</strong> “cố định qua giai đoạn kết thúc đà” của tay vợt đỉnh cao theo Lafont so với nghiên cứu thí điểm cảm biến cho thấy khởi phát chuyển động đầu và mắt <em>trước</em> va chạm ở tay vợt có kinh nghiệm — “yên tĩnh/hướng đúng” ≠ “bất động”; các định nghĩa khác nhau (tư thế trong ảnh so với khởi phát chuyển động).</li>
+  </ul>
+</section>
+
+<section id="sources">
+  <h2>Nguồn</h2>
+  <ol class="sources">
+    <li>Lebeau, J.-C. et al. (2016). Quiet Eye and Performance in Sport: A Meta-Analysis. <em>Journal of Sport and Exercise Psychology</em>, 38(5), 441–457. <a href="https://pubmed.ncbi.nlm.nih.gov:443/27633956/">pubmed.ncbi.nlm.nih.gov/27633956</a></li>
+    <li>Lafont, D. (2007). Towards a new hitting model in tennis. <em>International Journal of Performance Analysis in Sport</em>, 7(3), 106–116. <a href="https://www.countrytennisacademy.com.au/wp-content/uploads/2023/07/Lafont_IJPAS_2007.pdf">countrytennisacademy.com.au (PDF)</a></li>
+    <li>Lafont, D. (2008). Gaze control during the hitting phase in tennis: a preliminary study. <em>International Journal of Performance Analysis in Sport</em>, 8(1), 85–100. <a href="https://www.countrytennisacademy.com.au/wp-content/uploads/2023/07/Lafont_IJPAS_2008.pdf">countrytennisacademy.com.au (PDF)</a></li>
+    <li>Sáenz-Moncaleano, C., Basevitch, I. &amp; Tenenbaum, G. (2018). Gaze behaviors during serve returns in tennis. <em>Journal of Sport and Exercise Psychology</em>, 40(2), 49–59. PMID 29785858.</li>
+    <li>Singer, R. N. et al. (1998). New frontiers in visual search: an exploratory study in live tennis situations. <em>Research Quarterly for Exercise and Sport</em>, 69, 290–296.</li>
+    <li>Giblin, G., Whiteside, D. &amp; Reid, M. (2017). Now you see, now you don’t: visual occlusion and the tennis serve. <em>Sports Biomechanics</em>, 16(1), 23–33. <a href="https://research-repository.uwa.edu.au/en/publications/now-you-see-now-you-dont-the-influence-of-visual-occlusion-on-rac">research-repository.uwa.edu.au</a></li>
+    <li>Newton, O., Girard, O., Chin, A. &amp; Reid, M. (2025). The hidden link in the kinematic chain: tossing arm, head and serve kinematics. <em>European Journal of Sport Science</em>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12294548/">pmc.ncbi.nlm.nih.gov/articles/PMC12294548</a></li>
+    <li>Grossman, G. E. et al. (1989). Performance of the human vestibuloocular reflex during locomotion. <em>Journal of Neurophysiology</em>, 62(1), 264–272. <a href="https://pubmed.ncbi.nlm.nih.gov/2754477/">pubmed.ncbi.nlm.nih.gov/2754477</a></li>
+    <li>Collewijn, H. &amp; Smeets, J. B. J. (2000). Early components of the human vestibulo-ocular response to head rotation. <em>Journal of Neurophysiology</em>, 84, 376–389. <a href="https://personal.fgb.vu.nl/~jsmeets/2000/earlyVOR-JNP00.pdf">personal.fgb.vu.nl (PDF)</a></li>
+    <li>Dietrich, H. &amp; Wuehr, M. (2019). Strategies for gaze stabilization critically depend on locomotor speed. <em>Neuroscience</em>. <a href="http://carrickinstitutenotes.s3.amazonaws.com/2019-2020+TBI+Series/TBI+1+/Flipped+classroom+/First+group+sent/Angle+of+Gaze+and+Rehab+copy/Strategies+for+Gaze+Stabilization+Critically+Depend+on+Locomotor+Speed.pdf">carrickinstitutenotes.s3.amazonaws.com (PDF)</a></li>
+    <li>Kollmansperger, S. et al. (2026). Gaze stabilization and dynamic visual acuity across human locomotion speeds. <em>Neuroscience</em>, 615, 189–197. <a href="https://www.ibroneuroscience.org/action/showPdf?pii=S0306-4522%2826%2900580-4">ibroneuroscience.org (PDF)</a></li>
+    <li>Lin, G., Zhao, X., Wang, W. &amp; Wilkinson, T. (2022). Forward head posture, postural control and gait: a systematic review. <em>Gait &amp; Posture</em>, 98, 316–329. <a href="https://discovery.dundee.ac.uk/ws/portalfiles/portal/86583675/1_s2.0_S0966636222006099_main.pdf">discovery.dundee.ac.uk (PDF)</a></li>
+    <li>Norasteh, A. A. et al. (2025). Exercise therapy to improve cervical proprioception in asymptomatic forward head posture: systematic review of RCTs. <em>PLoS One</em>, 20(9), e0330665. <a href="https://journals.plos.org:443/plosone/article?id=10.1371/journal.pone.0330665">journals.plos.org</a></li>
+    <li>Mooti, R. &amp; Park, H. (2022). Cervical proprioception, vision, and vestibular feedback in dynamic head–trunk orientation. <em>Frontiers in Neuroscience</em>, 15, 774448. <a href="https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2021.774448/full">frontiersin.org</a></li>
+    <li>Duan, Y. et al. (2025). Tai Chi “Xuling Dingjin” posture and lumbar biomechanics during stair descent. <em>Frontiers in Sports and Active Living</em>, 7, 1637586. <a href="https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2025.1637586/full">frontiersin.org</a></li>
+    <li>Song, R. et al. (2015). Effects of t’ai chi on balance: population-based meta-analysis. <em>Journal of Alternative and Complementary Medicine</em>, 21(3), 141–151. <a href="https://pubmed.ncbi.nlm.nih.gov/25650522/">pubmed.ncbi.nlm.nih.gov/25650522</a></li>
+    <li>Zou, L. et al. (2019). Tai Chi and lower limb proprioception in adults over 55: systematic review and meta-analysis. <em>Archives of Physical Medicine and Rehabilitation</em>. <a href="https://www.archives-pmr.org/article/S0003-9993(18)30932-8/abstract">archives-pmr.org</a></li>
+    <li>Du, S. &amp; Ai, G. et al. (2026). Mindfulness-based interventions and proprioception: Bayesian multilevel meta-analysis. <em>Mindfulness</em>. <a href="https://link.springer.com/article/10.1007/s12671-026-02986-5">link.springer.com</a></li>
+    <li>Zamani Fard, N. et al. (2022). Quiet eye training, decision making, gaze behavior and tennis service learning. <em>Journal of Sports and Motor Development and Learning</em>, 14(1), 125–145. <a href="https://jsmdl.ut.ac.ir/?_action=article&kw=365071&_kw=quiet+eye&lang=en">jsmdl.ut.ac.ir</a></li>
+    <li>Timing differences in eye-hand coordination between experienced and inexperienced tennis players (2015). <em>Optometry &amp; Visual Performance</em>, 3(2). <a href="https://www.ovpjournal.org/uploads/2/3/8/9/23898265/3-2-6.pdf">ovpjournal.org (PDF)</a></li>
+    <li>Harvard Health (n.d.). Proper posture the tai chi way. <a href="https://www.health.harvard.edu/healthy-aging-and-longevity/proper-posture-the-tai-chi-way">health.harvard.edu</a> <span class="small">(tóm tắt cho khán giả phổ thông về nguyên lý thẳng đứng — chỉ là bối cảnh)</span></li>
+    <li>Sheehan, F. T. et al. (2012). Dynamic sagittal-plane trunk control during ACL injury. <em>American Journal of Sports Medicine</em>, 40(5), 1068–1074. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3582351/">pmc.ncbi.nlm.nih.gov/articles/PMC3582351</a></li>
+  </ol>
+  <p class="small">Cũng được thảo luận trong văn bản: Rosker &amp; Majcen Rosker (2021, nghiên cứu AUC ánh nhìn đỡ giao bóng); Singer và cộng sự (1996, mô phỏng ánh nhìn phòng thí nghiệm); Hewett và cộng sự (2009, phân tích video ACL); Shimokochi và cộng sự (2013, tiếp đất một chân); Mann (2007) và Klostermann &amp; Moeinirad (2020) về các mô hình ánh nhìn chuyên gia; Paulus và cộng sự (1984) và Kapoula/Lê về cố định và lắc lư. Mọi con số trên trang này đều được kiểm tra đối chiếu với báo cáo nghiên cứu chuyên sâu ngày 2026-11-28, vốn đã kiểm chứng từng con số trên web trực tiếp kèm nhãn quần thể của nó.</p>
+</section>
+
+<footer>
+  <p>Thay thế nghiên cứu chuyên sâu cho trang vị trí đầu trước đây. Nghiên cứu đi kèm: <a href="https://protennis-player.github.io/research/federer-one-handed-backhand-research-vi.html">cú trái tay một tay của Federer</a> (cùng reel, góc nhìn cú đánh) · <a href="https://protennis-player.github.io/research/index-vi.html">Mục lục nghiên cứu</a>.</p>
+</footer>
+
+</div>
+<nav class="post-nav"><a href="wave-generation-control-vi.html">← Tạo sóng &amp; Kiểm soát thần kinh</a><a href="index-vi.html">Tất cả nghiên cứu</a><a href="stroke-analysis-framework-vi.html">Khung phân tích cú đánh toàn diện →</a></nav>
+<footer class="tu-footer">
+<p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
+<p class="meta">Tennis Unified Library · Tennis Future Lab · Mục lục nghiên cứu</p>
+</footer>
+</body>
+</html>
