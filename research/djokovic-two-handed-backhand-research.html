@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<link rel="stylesheet" href="../styles.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Djokovic Two-Handed Backhand Research: Bottom Locks, Top Brushes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f6f4ee;
+        --surface: #fffdf8;
+        --surface-2: #efeadf;
+        --ink: #1c2420;
+        --ink-soft: #45514a;
+        --line: #d8d2c2;
+        --court: #1e5c40;
+        --court-deep: #14402c;
+        --gold: #a97c1f;
+        --gold-soft: #f0e3c2;
+        --warn-bg: #f7ecd4;
+        --warn-line: #c9a44a;
+        --blue: #24506e;
+        --chip-bg: #e7ecdf;
+        --shadow: 0 1px 3px rgba(28,36,32,.10), 0 8px 24px rgba(28,36,32,.06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121714;
+          --surface: #1a201c;
+          --surface-2: #232a25;
+          --ink: #ece9df;
+          --ink-soft: #b3bcb2;
+          --line: #3a423a;
+          --court: #4fae7f;
+          --court-deep: #8fd0ae;
+          --gold: #d9ab4e;
+          --gold-soft: #3a3220;
+          --warn-bg: #2e2817;
+          --warn-line: #8a7335;
+          --blue: #7fb3d5;
+          --chip-bg: #26332a;
+          --shadow: 0 1px 3px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.62;
+      }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px 72px; }
+      h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; line-height: 1.15; margin: 0; }
+      h2 { font-size: clamp(1.55rem, 3.4vw, 2.05rem); font-weight: 700; margin-bottom: 10px; }
+      h3 { font-size: 1.18rem; font-weight: 600; }
+      p { margin: 0 0 12px; }
+      a { color: var(--court); text-underline-offset: 3px; }
+      @media (prefers-color-scheme: dark) { a { color: var(--court); } }
+      section { margin-top: 56px; }
+      .sec-intro { color: var(--ink-soft); max-width: 68ch; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 44px 0 8px; }
+      .hero .kicker {
+        font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+        color: var(--court); margin-bottom: 14px;
+      }
+      .hero h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); font-weight: 700; max-width: 16ch; }
+      .hero .lede { font-size: 1.13rem; color: var(--ink-soft); max-width: 64ch; margin-top: 16px; }
+      .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+      .chip {
+        background: var(--chip-bg); border: 1px solid var(--line); border-radius: 999px;
+        padding: 6px 13px; font-size: .85rem; font-weight: 600;
+      }
+      .chip b { color: var(--court-deep); }
+      @media (prefers-color-scheme: dark) { .chip b { color: var(--court); } }
+      .honesty {
+        margin-top: 22px; border: 1px solid var(--warn-line); background: var(--warn-bg);
+        border-radius: 10px; padding: 14px 18px; font-size: .95rem; max-width: 76ch;
+      }
+      .honesty b { display: block; margin-bottom: 4px; }
+
+      /* ---------- Video ---------- */
+      .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+      @media (max-width: 720px) { .video-grid { grid-template-columns: 1fr; } }
+      figure.vid { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+      figure.vid video { width: 100%; display: block; aspect-ratio: 9/16; max-height: 560px; background: #000; object-fit: contain; }
+      figure.vid figcaption { padding: 12px 16px 14px; }
+      figure.vid figcaption b { display: block; font-size: .98rem; }
+      figure.vid figcaption span { color: var(--ink-soft); font-size: .88rem; }
+      .dl { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 2px; font-weight: 600; font-size: .9rem; }
+      .contact { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+      .contact img { width: 100%; display: block; }
+      .contact figcaption { padding: 12px 16px 14px; font-size: .9rem; color: var(--ink-soft); margin: 0; }
+      .contact figcaption b { color: var(--ink); }
+
+      /* ---------- Takeaways ---------- */
+      .takeaways { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
+      @media (max-width: 720px) { .takeaways { grid-template-columns: 1fr; } }
+      .take {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 16px 18px; box-shadow: var(--shadow);
+      }
+      .take .n { font-family: "IBM Plex Mono", monospace; font-size: .8rem; color: var(--gold); font-weight: 500; }
+      .take h3 { margin: 4px 0 6px; }
+      .take p { font-size: .95rem; color: var(--ink-soft); margin: 0; }
+
+      /* ---------- Phase tabs ---------- */
+      .phase-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+      .phase-tabs button {
+        font: inherit; font-weight: 600; font-size: .92rem; cursor: pointer;
+        min-height: 40px; padding: 8px 15px; border-radius: 999px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      }
+      .phase-tabs button[aria-selected="true"] { background: var(--court); border-color: var(--court); color: #10160f; }
+      @media (prefers-color-scheme: dark) { .phase-tabs button[aria-selected="true"] { color: #0e1512; } }
+      .phase-panel {
+        margin-top: 14px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 12px; padding: 22px 24px; box-shadow: var(--shadow);
+      }
+      .phase-panel h3 { font-size: 1.3rem; margin-bottom: 8px; }
+      .phase-panel ul { margin: 8px 0 12px; padding-left: 20px; }
+      .phase-panel li { margin-bottom: 6px; }
+      .src { font-size: .85rem; color: var(--ink-soft); }
+      .verdict {
+        display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+        padding: 3px 10px; border-radius: 999px; background: var(--gold-soft); color: var(--gold);
+        border: 1px solid var(--warn-line); margin-bottom: 10px;
+      }
+
+      /* ---------- Tables & stats ---------- */
+      .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); margin-top: 14px; }
+      table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+      th, td { padding: 11px 14px; text-align: left; vertical-align: top; }
+      th { background: var(--surface-2); font-weight: 700; border-bottom: 2px solid var(--line); white-space: nowrap; }
+      td { border-bottom: 1px solid var(--line); }
+      tr:last-child td { border-bottom: none; }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+      @media (max-width: 900px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 480px) { .stat-grid { grid-template-columns: 1fr; } }
+      .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .stat .big { font-family: "Source Serif 4", Georgia, serif; font-size: 2rem; font-weight: 700; color: var(--court-deep); line-height: 1.05; }
+      @media (prefers-color-scheme: dark) { .stat .big { color: var(--court); } }
+      .stat .lab { font-weight: 700; font-size: .92rem; margin-top: 4px; }
+      .stat .note { font-size: .84rem; color: var(--ink-soft); margin-top: 4px; }
+      .frame-note {
+        border: 1px solid var(--line); border-left: 5px solid var(--court);
+        background: var(--surface); border-radius: 8px; padding: 14px 18px; margin-top: 16px; font-size: .95rem;
+      }
+      .chart-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; box-shadow: var(--shadow); margin-top: 16px; }
+      .chart-card h3 { margin-bottom: 4px; }
+      .chart-card .cap { font-size: .87rem; color: var(--ink-soft); margin-bottom: 14px; }
+      .chart-card svg { width: 100%; height: auto; display: block; }
+
+      /* ---------- Drills ---------- */
+      .drill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
+      @media (max-width: 720px) { .drill-grid { grid-template-columns: 1fr; } }
+      .drill { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .drill h3 { margin-bottom: 6px; }
+      .drill p, .drill li { font-size: .95rem; color: var(--ink-soft); }
+      .drill ul { margin: 6px 0 0; padding-left: 20px; }
+      .dont { border: 1px solid var(--warn-line); background: var(--warn-bg); border-radius: 12px; padding: 18px 20px; margin-top: 16px; }
+      .dont h3 { margin-bottom: 8px; }
+      .dont ul { margin: 0; padding-left: 20px; }
+      .dont li { margin-bottom: 5px; font-size: .95rem; }
+
+      .plain-list { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; box-shadow: var(--shadow); margin-top: 14px; }
+      .plain-list ul { margin: 0; padding-left: 20px; }
+      .plain-list li { margin-bottom: 8px; font-size: .95rem; }
+      .plain-list li:last-child { margin-bottom: 0; }
+
+      .sources { font-size: .92rem; }
+      .sources li { margin-bottom: 10px; }
+      .sources .tag { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--gold); }
+      footer { margin-top: 64px; border-top: 1px solid var(--line); padding-top: 18px; font-size: .87rem; color: var(--ink-soft); }
+      /* ---------- Tables stack on phones (no sideways scroll) ---------- */
+      @media (max-width: 640px) {
+        .tbl-wrap { overflow-x: visible; }
+        .tbl-wrap table, .tbl-wrap thead, .tbl-wrap tbody, .tbl-wrap tr, .tbl-wrap th, .tbl-wrap td { display: block; width: auto; }
+        .tbl-wrap thead { position: absolute; left: -9999px; top: -9999px; }
+        .tbl-wrap tr { padding: 10px 14px 12px; border-bottom: 1px solid var(--line); }
+        .tbl-wrap tr:last-child { border-bottom: none; }
+        .tbl-wrap td { border-bottom: none; padding: 3px 0; white-space: normal; }
+        .tbl-wrap td.num { text-align: left; }
+        .tbl-wrap td[data-label]::before {
+          content: attr(data-label); display: block; font-size: .72rem; font-weight: 700;
+          text-transform: uppercase; letter-spacing: .06em; color: var(--gold); margin-bottom: 1px;
+        }
+      }
+
+      button, a { -webkit-tap-highlight-color: transparent; }
+    </style>
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  
+  <link rel="canonical" href="https://protennis-player.github.io/research/djokovic-two-handed-backhand-research.html">
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/djokovic-two-handed-backhand-research.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/djokovic-two-handed-backhand-research-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/djokovic-two-handed-backhand-research.html">
+
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1,.hero h1{color:#14201a}.hero p,.meta{color:#44503f}.tu-footer__credit{color:#54656f}.phase-tabs button[aria-selected="true"]{color:#f6f4ee}}</style>
+</head>
+<body>
+<header class="site-top">
+    <a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../index.html">Tennis Research</a>
+      <a class="active" href="index.html">Research Index</a>
+      <a href="../index.html#stroke-guides">Stroke Guides</a>
+      <a href="taichi-volley.html">Taichi Volley</a>
+      <span class="lang-toggle"><a href="djokovic-two-handed-backhand-research.html" aria-current="page">EN</a> | <a href="djokovic-two-handed-backhand-research-vi.html">VI</a></span>
+          </nav>
+    <div class="site-right">Tennis Unified Library</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Djokovic Two-Handed Backhand Research</div>
+  </div>
+
+    <div class="wrap">
+
+      <header class="hero">
+        <div class="kicker">Deep Research · Two-Handed Backhand Only</div>
+        <h1>Djokovic&rsquo;s Two-Handed Backhand: Bottom Locks, Top Brushes</h1>
+        <p class="lede">What the Tennis Unified Library&rsquo;s two-handed backhand canon (ART-434) establishes about the two-hand drive &mdash; the bottom hand providing stability, the top hand generating topspin and direction &mdash; paired with a ROLAND-GARROS practice reel of Djokovic hitting repeated two-handed drives from a clean side angle. The mechanics below come from the library&rsquo;s canon article; the reel shows the full stroke cycle repeating, rep after rep.</p>
+        <div class="hero-meta">
+          <span class="chip">Bottom hand: <b>bevel 2/3</b> &mdash; stability</span>
+          <span class="chip">Top hand: <b>Eastern FH bevel 5/6</b> &mdash; topspin</span>
+          <span class="chip">Hand gap: <b>2&ndash;3 cm</b> frees the wrist</span>
+          <span class="chip">Contact: <b>front, waist-high, arm&rsquo;s length</b></span>
+        </div>
+        <div class="honesty">
+          <b>Read this first</b>
+          The grip numbers on this page &mdash; bevels 2/3 and 5/6, the 2&ndash;3 cm gap &mdash; come from the library&rsquo;s canon article ART-434, which describes the two-handed drive in general. No source measures Djokovic&rsquo;s own bevels or hand gap, and the 360p practice reel below cannot verify them from frames. What the reel does document is the stroke cycle: unit turn with both hands on the racket, stance set, low-to-high swing, contact in front of the body, follow-through over the shoulder, and recovery to ready &mdash; repeated at practice pace from one side angle.
+        </div>
+      </header>
+
+      <section id="video">
+        <h2>The source reel</h2>
+        <p class="sec-intro">An 11-second clip from the official ROLAND-GARROS Facebook page &mdash; Djokovic in a hard-court practice session, filmed from the side. Repeated two-handed backhand drives: both hands stay on the racket through the unit turn, the stance sets, the swing runs low to high, contact happens in front of the body, the follow-through finishes over the shoulder, and he recovers to ready between reps. Real practice footage; no AI-generated material.</p>
+        <div class="video-grid">
+          <figure class="vid">
+            <video controls playsinline preload="metadata" src="../media/djokovic-two-handed-backhand-research/backhand_reel.mp4"></video>
+            <figcaption>
+              <b>Original reel &mdash; 10.9 s</b>
+              <span>360&times;640, 30 fps. Full stroke cycle per rep, side view, both hands visible on the racket throughout.</span><br />
+              <a class="dl" href="../media/djokovic-two-handed-backhand-research/backhand_reel.mp4" download>Download original (MP4)</a>
+            </figcaption>
+          </figure>
+          <figure class="vid">
+            <video controls playsinline preload="metadata" src="../media/djokovic-two-handed-backhand-research/backhand_slowmotion_0.5x.mp4"></video>
+            <figcaption>
+              <b>Slow motion &mdash; 0.5&times;</b>
+              <span>21.7 s. Best view of the low-to-high swing path and the two hands working together through contact.</span><br />
+              <a class="dl" href="../media/djokovic-two-handed-backhand-research/backhand_slowmotion_0.5x.mp4" download>Download slow motion (MP4)</a>
+            </figcaption>
+          </figure>
+        </div>
+        <figure class="contact">
+          <img src="../media/djokovic-two-handed-backhand-research/contact_sheet.jpg" alt="Contact sheet of the reel: Djokovic hitting repeated two-handed backhand drives in practice — unit turn, stance set, low-to-high swing, contact in front, follow-through over the shoulder, recovery to ready" loading="lazy" />
+          <figcaption><b>Contact sheet &mdash; frames across the 11-second clip.</b> The sequence reads left to right: ready position, unit turn with both hands on the racket, stance set, low-to-high swing, contact in front of the body, follow-through over the shoulder, recovery to ready &mdash; then the next rep. At 360p the grip bevels and the gap between the hands cannot be read from these frames. Source: <a href="https://www.facebook.com/reel/1367014581842274/">ROLAND-GARROS reel</a> (official page). Principles: <a href="https://tenniskb.github.io/Tenniskb-10%20Pillars/article.html?p=ART-434_BackhandDriveSliceMechanics.md&amp;lang=en">&ldquo;ART-434: Two-Handed Backhand Drive&rdquo;</a>, Tennis Unified Library.</figcaption>
+        </figure>
+      </section>
+
+      <section id="takeaways">
+        <h2>Executive takeaways</h2>
+        <div class="takeaways">
+          <div class="take">
+            <div class="n">01</div>
+            <h3>Bottom bevel 2/3; top Eastern FH bevel 5/6; gap 2&ndash;3 cm frees the wrist</h3>
+            <p>Canon: the bottom hand sits lower on the handle in bevel 2 or 3, providing stability and slice capability; the top hand sits above in an Eastern forehand position, bevel 5 or 6, generating topspin. Hands touching maximise unity but reduce wrist freedom; a gap of 2&ndash;3 cm allows independent wrist action, which some players prefer for slice variety.</p>
+          </div>
+          <div class="take">
+            <div class="n">02</div>
+            <h3>Legs push, hips/shoulders turn; closed stance = max rotation</h3>
+            <p>Canon: the legs push off the ground, the hips rotate, the shoulders turn, and both arms extend through the ball. The closed stance is common because it allows maximum rotation and weight transfer; the open stance also works, where the extra hand provides stability that the one-handed backhand lacks.</p>
+          </div>
+          <div class="take">
+            <div class="n">03</div>
+            <h3>Contact front, waist-high, arm&rsquo;s length; low-to-high over the shoulder</h3>
+            <p>Canon: the ideal contact point is in front of the body, at waist height, and approximately arm&rsquo;s length from the torso &mdash; often slightly further forward than the one-handed contact point. The racket drops below the ball and rises through contact, and the follow-through extends forward and upward, finishing over the shoulder.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="phases">
+        <h2>Phase by phase</h2>
+        <p class="sec-intro">Eight phases, from grip set to recovery. The canon article supplies the mechanics; the reel documents the sequence at practice pace. Where the article assigns hand roles, this page keeps its bottom/top language and attributes the claim to the article &mdash; see the terminology note under &ldquo;Could not verify&rdquo;.</p>
+        <div class="phase-tabs" role="tablist" aria-label="Two-handed backhand phases">
+          <button role="tab" id="tab-grip" aria-controls="panel-grip" aria-selected="true">1 · Grip set</button>
+          <button role="tab" id="tab-turn" aria-controls="panel-turn" aria-selected="false">2 · Unit turn</button>
+          <button role="tab" id="tab-stance" aria-controls="panel-stance" aria-selected="false">3 · Stance &amp; loading</button>
+          <button role="tab" id="tab-drive" aria-controls="panel-drive" aria-selected="false">4 · Leg drive + rotation</button>
+          <button role="tab" id="tab-swing" aria-controls="panel-swing" aria-selected="false">5 · Low-to-high swing</button>
+          <button role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false">6 · Contact</button>
+          <button role="tab" id="tab-follow" aria-controls="panel-follow" aria-selected="false">7 · Follow-through</button>
+          <button role="tab" id="tab-recovery" aria-controls="panel-recovery" aria-selected="false">8 · Recovery</button>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-grip" aria-labelledby="tab-grip">
+          <span class="verdict">Canon: library article</span>
+          <h3>Grip set &mdash; two hands, two jobs, one gap decision</h3>
+          <ul>
+            <li><strong>Canon:</strong> the bottom hand sits lower on the handle in bevel 2 or 3, providing stability and slice capability. The top hand sits above in an Eastern forehand position, bevel 5 or 6, generating topspin. The article&rsquo;s summary: the bottom hand provides stability and the top hand generates topspin and direction.</li>
+            <li><strong>Canon:</strong> hand spacing is a control decision. Hands touching maximise unity but reduce wrist freedom; a gap of 2&ndash;3 cm allows independent wrist action, which some players prefer for slice variety. The article&rsquo;s diagnostic matrix adds the mirror case: hands locked together with no gap can block slice and angle production.</li>
+            <li>The Facebook post asked: &ldquo;Touching or 2&ndash;3 cm gap &mdash; more topspin?&rdquo; On the canon&rsquo;s own terms, the gap is about wrist freedom and slice variety, and touching is about unity &mdash; the article does not claim either choice adds topspin. Topspin in the article comes from the top hand&rsquo;s position and the low-to-high path (phase 5).</li>
+            <li>None of this is measurable on Djokovic from the reel: at 360p the hands read as units on the handle, not as bevel positions. The bevel and gap numbers here are the canon&rsquo;s general specification, labelled as such.</li>
+          </ul>
+          <p class="src">Source: &ldquo;ART-434: Two-Handed Backhand Drive&rdquo;, Tennis Unified Library (grip specification); ROLAND-GARROS reel frames (hands visible, bevels not readable).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-turn" aria-labelledby="tab-turn" hidden>
+          <span class="verdict">Canon principle, observed in the reel</span>
+          <h3>Unit turn &mdash; both hands take the racket back together</h3>
+          <ul>
+            <li><strong>Canon:</strong> in the article&rsquo;s Hand Role Drill, the bottom hand initiates the take-back and the top hand drives the forward swing &mdash; the checkpoint is that the hands work together, not against each other.</li>
+            <li>The reel shows the observable half of that principle: both hands stay on the racket through the turn on every rep. There is no one-handed take-back with the second hand joining late; the racket goes back as a two-hand unit, which is what makes the forward swing a two-hand swing from the start.</li>
+            <li>Which hand initiates cannot be timed from 30 fps practice footage &mdash; the initiation claim is the canon&rsquo;s coaching model, attributed to the article, not a frame measurement.</li>
+          </ul>
+          <p class="src">Sources: &ldquo;ART-434: Two-Handed Backhand Drive&rdquo;, Tennis Unified Library (Hand Role Drill); ROLAND-GARROS reel frames (observed).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-stance" aria-labelledby="tab-stance" hidden>
+          <span class="verdict">Canon principle, observed in the reel</span>
+          <h3>Stance &amp; loading &mdash; closed stance set before the swing</h3>
+          <ul>
+            <li><strong>Canon:</strong> the closed stance is common for the two-handed drive because it allows maximum rotation and weight transfer. The open stance is also effective, where the extra hand provides stability that the one-handed backhand lacks &mdash; the second hand is what makes the open stance viable on this wing.</li>
+            <li>The frames show a closed/neutral stance set before each rep, weight loaded so the rotation in phase 4 has something to turn against. The set happens early; the swing does not start while the feet are still arriving.</li>
+            <li>No stance measurements (foot angle, base width, weight distribution) are claimed &mdash; one side angle at practice pace shows the set, not the loads.</li>
+          </ul>
+          <p class="src">Sources: &ldquo;ART-434: Two-Handed Backhand Drive&rdquo;, Tennis Unified Library (stance); ROLAND-GARROS reel frames (observed).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-drive" aria-labelledby="tab-drive" hidden>
+          <span class="verdict">Canon: library article</span>
+          <h3>Leg drive + rotation &mdash; the body swings, the arms extend</h3>
+          <ul>
+            <li><strong>Canon:</strong> the two-handed backhand uses both arms and the entire body to generate power: the legs push off the ground, the hips rotate, the shoulders turn, and both arms extend through the ball. The article singles out the bottom arm as particularly important, saying it pulls the body into the shot and provides stability.</li>
+            <li><strong>Canon error model:</strong> failing to rotate the body sufficiently produces an arm-dominated swing &mdash; the article&rsquo;s diagnostic matrix pairs &ldquo;shot lacks power&rdquo; with insufficient body rotation and prescribes hip and shoulder rotation work in the closed stance.</li>
+            <li>The reel is consistent with the sequence &mdash; leg push and trunk turn precede the arm extension on each rep &mdash; but practice-pace frames cannot apportion force between legs, trunk, and arms. No percentages are claimed anywhere on this page.</li>
+          </ul>
+          <p class="src">Source: &ldquo;ART-434: Two-Handed Backhand Drive&rdquo;, Tennis Unified Library (body mechanics and diagnostic matrix).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-swing" aria-labelledby="tab-swing" hidden>
+          <span class="verdict">Canon principle, observed in the reel</span>
+          <h3>Low-to-high swing &mdash; the top hand pulls the racket through</h3>
+          <ul>
+            <li><strong>Canon:</strong> for a topspin drive, the racket drops below the ball and then rises through contact, brushing up the back of the ball. The low-to-high path is generated primarily by the top hand, which pulls the racket through the ball.</li>
+            <li><strong>Canon:</strong> the two-handed swing is typically longer and more powerful than the one-handed swing because both hands contribute to the racket&rsquo;s acceleration; the longer swing can produce more topspin but requires more time to execute.</li>
+            <li><strong>Canon error model:</strong> allowing the bottom hand to dominate produces a flat shot with little topspin &mdash; the matrix pairs &ldquo;shot lacks topspin&rdquo; with a bottom-hand-dominated or too-flat swing path and prescribes engaging the top hand in the forward swing.</li>
+            <li>The slow-motion cut shows the path clearly: racket head below the ball, rising through the contact zone. Spin rate itself is not measurable from these frames and is not claimed.</li>
+          </ul>
+          <p class="src">Sources: &ldquo;ART-434: Two-Handed Backhand Drive&rdquo;, Tennis Unified Library (swing path); ROLAND-GARROS reel frames (observed).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-contact" aria-labelledby="tab-contact" hidden>
+          <span class="verdict">Canon principle, observed in the reel</span>
+          <h3>Contact &mdash; front, waist-high, arm&rsquo;s length</h3>
+          <ul>
+            <li><strong>Canon:</strong> the ideal contact point for the two-handed drive is in front of the body, at waist height, and approximately arm&rsquo;s length from the torso. The two-handed contact point is often slightly further forward than the one-handed contact point, because the extra hand provides additional reach.</li>
+            <li><strong>Canon:</strong> players who contact the ball too far back struggle to generate power and spin; moving the contact point forward, even by a few centimetres, can significantly improve the shot. Inconsistent contact &mdash; a contact point that varies &mdash; sprays shots.</li>
+            <li>The side angle is the one view that reads this phase well: contact happens in front of the torso on every rep, at roughly waist height, with the arms extended rather than jammed. Exact height and distance in centimetres are not measurable from uncalibrated frames and are not claimed.</li>
+          </ul>
+          <p class="src">Sources: &ldquo;ART-434: Two-Handed Backhand Drive&rdquo;, Tennis Unified Library (contact point); ROLAND-GARROS reel frames (observed).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-follow" aria-labelledby="tab-follow" hidden>
+          <span class="verdict">Canon principle, observed in the reel</span>
+          <h3>Follow-through &mdash; forward and up, over the shoulder</h3>
+          <ul>
+            <li><strong>Canon:</strong> the follow-through extends forward and upward, finishing over the shoulder or near the head, with the racket continuing to rise and maintaining the low-to-high path. The top hand often releases or loosens during the follow-through, allowing the racket to extend naturally.</li>
+            <li><strong>Canon:</strong> players who shorten the follow-through or decelerate before contact lose spin and power; practising a full, extended follow-through builds the habit of accelerating through the ball.</li>
+            <li>The frames show the finish over the shoulder on each rep &mdash; the visible end of the same low-to-high path that started below the ball. Whether the top hand releases on these reps cannot be resolved at 360p and is not claimed either way.</li>
+          </ul>
+          <p class="src">Sources: &ldquo;ART-434: Two-Handed Backhand Drive&rdquo;, Tennis Unified Library (follow-through); ROLAND-GARROS reel frames (observed).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-recovery" aria-labelledby="tab-recovery" hidden>
+          <span class="verdict">Observed from the reel</span>
+          <h3>Recovery &mdash; back to ready, hands reset</h3>
+          <ul>
+            <li>The canon article&rsquo;s account ends at the follow-through; the reel continues one step further. After each finish, Djokovic recovers to a ready position with both hands back on the racket before the next feed &mdash; the grip set of phase 1 is re-established, not assumed.</li>
+            <li>That reset is the practical link between reps: the two-hand unit that turns in phase 2 only exists if both hands are back on the handle before the next ball. In the frames, they are.</li>
+            <li>No recovery timing or positioning measurements are claimed &mdash; practice feeds set the rhythm here, not an opponent.</li>
+          </ul>
+          <p class="src">Source: ROLAND-GARROS reel frames (observed only).</p>
+        </div>
+      </section>
+
+      <section id="drills">
+        <h2>Club-player translation &mdash; 3.0 to 5.0 NTRP</h2>
+        <p class="sec-intro">The canon article names one drill directly &mdash; the Hand Role Drill. The other two practices below translate its contact-point and hand-spacing principles into checkpoints. Treat the translations as coaching applications of the principles, not as tested interventions.</p>
+        <div class="drill-grid">
+          <div class="drill">
+            <h3>1 · The Hand Role Drill (canon)</h3>
+            <p>Two-handed backhand shadow swings in front of a mirror. The bottom hand initiates the take-back; the top hand drives the forward swing. Check that the hands work together, not against each other.</p>
+            <ul>
+              <li>Repeat until the hand roles become automatic, then practise with a ball.</li>
+              <li>Checkpoint: if the shot goes flat, the bottom hand is dominating &mdash; re-engage the top hand in the forward swing.</li>
+              <li>Checkpoint: if the swing feels all-arm, the rotation is missing &mdash; turn hips and shoulders, don&rsquo;t pull harder.</li>
+            </ul>
+          </div>
+          <div class="drill">
+            <h3>2 · Contact-point freeze check</h3>
+            <p>Partner feeds to the backhand. Every few reps, freeze at contact and check the canon&rsquo;s three coordinates: in front of the body, waist-high, arm&rsquo;s length from the torso.</p>
+            <ul>
+              <li>2&ndash;3 sets of 10, freeze on reps 3, 6, and 9.</li>
+              <li>If contact has drifted back, move it forward a few centimetres &mdash; the canon&rsquo;s smallest fix with the largest effect.</li>
+              <li>Progress by removing the freeze and calling &ldquo;front&rdquo; only when contact is genuinely in front.</li>
+            </ul>
+          </div>
+          <div class="drill">
+            <h3>3 · Gap test: touching vs 2&ndash;3 cm</h3>
+            <p>Hit 10 drives with the hands touching, then 10 with a 2&ndash;3 cm gap. Feel what each setting buys: unity with hands together, wrist freedom and slice variety with the gap.</p>
+            <ul>
+              <li>Add 5 slice backhands in each setting &mdash; the canon pairs &ldquo;cannot produce slice&rdquo; with hands locked together.</li>
+              <li>Watch grip pressure: if both hands squeeze, loosen the top hand and shift pressure to the bottom hand.</li>
+              <li>Choose per intention, not by habit &mdash; the gap is a tool, not a rule.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="limits">
+        <h2>Frame-reading limits</h2>
+        <div class="plain-list">
+          <ul>
+            <li>The source reel is an 11-second <strong>practice</strong> clip at <strong>360p (360&times;640)</strong> from <strong>one side angle</strong>. It documents the stroke cycle at rally-practice pace; it does not show the backhand under match conditions &mdash; on the return, on the run, or stretched wide.</li>
+            <li><strong>Grip bevels and the inter-hand gap cannot be verified</strong> from these frames. The hands are visible as units on the handle; finger placement on specific bevels and a 2&ndash;3 cm spacing are below the resolution of the footage. Every bevel and gap number on this page is the canon article&rsquo;s general specification.</li>
+            <li><strong>No ball speed, spin, or placement measurement</strong> is possible from uncalibrated practice footage, and no tracking data accompanies the reel. Contact height and distance are read relative to the body, not in centimetres.</li>
+            <li>Slow motion here is a uniform 0.5&times; stretch of 30 fps footage. It aids viewing but adds no temporal resolution: which hand initiates, and how force is shared between the hands, cannot be resolved, confirmed, or refuted from this reel.</li>
+            <li>What the footage does establish, it establishes well: the side view keeps the full body and both hands in frame, so the sequence &mdash; turn, stance, swing path, contact position, finish, recovery &mdash; is readable end to end, rep after rep. The cycle is documented; the grip numbers are the canon&rsquo;s, and labelled as the canon&rsquo;s.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="unverified">
+        <h2>Could not verify</h2>
+        <p class="sec-intro">Stated plainly, so nothing on this page borrows authority it does not have:</p>
+        <div class="plain-list">
+          <ul>
+            <li><strong>Djokovic&rsquo;s own bevels and hand gap.</strong> Bevels 2/3 and 5/6 and the 2&ndash;3 cm gap are ART-434&rsquo;s general specification for the stroke. No source consulted measures Djokovic&rsquo;s grip, and the 360p frames cannot.</li>
+            <li><strong>Hand-force shares.</strong> The canon assigns roles qualitatively &mdash; bottom hand stability, top hand topspin and direction &mdash; and gives no percentages. No source consulted quantifies how much each hand contributes, for Djokovic or in general.</li>
+            <li><strong>Ball speed and spin</strong> for these practice reps &mdash; no tracking data accompanies the reel, and practice footage cannot supply them.</li>
+            <li><strong>A terminology point, stated honestly:</strong> ART-434 labels the bottom hand &ldquo;non-dominant&rdquo; and the top hand &ldquo;dominant&rdquo; for a right-handed player. That runs opposite to the usual convention, under which the bottom hand of a right-hander&rsquo;s two-hander is the right (dominant) hand. To avoid importing the confusion, this page uses <strong>bottom/top</strong> only, and attributes every role claim to the article.</li>
+            <li>Whether these <strong>practice reps represent</strong> Djokovic&rsquo;s match backhand &mdash; return position, open-stance defence, and stretched wide balls are different problems that one practice clip cannot speak for.</li>
+            <li>Drill <strong>efficacy</strong> &mdash; the Hand Role Drill is named by the canon article; the two checkpoint practices are principle translations. No controlled study of any of them was sourced.</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer>
+        Research compiled 2026-11-29. Mechanics are from the Tennis Unified Library&rsquo;s ART-434 two-handed backhand canon; grip numbers describe the stroke in general and are not measured on Djokovic. The ROLAND-GARROS practice reel documents the stroke cycle only.
+      </footer>
+    </div>
+
+
+    <script>
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.phase-tabs [role="tab"]'));
+        function select(tab) {
+          tabs.forEach(function (t) {
+            var on = t === tab;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            var panel = document.getElementById(t.getAttribute('aria-controls'));
+            if (panel) panel.hidden = !on;
+          });
+        }
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener('click', function () { select(tab); });
+          tab.addEventListener('keydown', function (e) {
+            var j = null;
+            if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+            if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+            if (j !== null) { e.preventDefault(); select(tabs[j]); tabs[j].focus(); }
+          });
+        });
+      })();
+    </script>
+  
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Research navigation">
+      <a href="index.html">← Research Index</a>
+      <a href="index.html">All Research</a>
+      <a href="zverev-two-handed-backhand-research.html">Zverev Two-Handed Backhand Research →</a>
+    </nav>
+
+    <footer class="tu-footer">
+      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Unified Library · Tennis Future Lab · <a href="index.html">Research Index</a></div>
+    </footer>
+  </div>
+</body>
+</html>
