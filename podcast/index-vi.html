@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+<link rel="stylesheet" href="../styles.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>The Tennis Future Lab Podcast — Các tập về cơ sinh học cú đánh</title>
+    <meta name="description" content="Các tập podcast về cơ sinh học dành cho người chơi phong trào, vận động viên trẻ và huấn luyện viên — mỗi tập một cơ chế cú đánh, dựa trên nghiên cứu của Thư Viện Tennis Unified." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+      :root {
+        --bg: #f6f4ee;
+        --surface: #fffdf8;
+        --surface-2: #efeadf;
+        --ink: #1c2420;
+        --ink-soft: #45514a;
+        --line: #d8d2c2;
+        --court: #1e5c40;
+        --court-deep: #14402c;
+        --gold: #a97c1f;
+        --gold-soft: #f0e3c2;
+        --warn-bg: #f7ecd4;
+        --warn-line: #c9a44a;
+        --blue: #24506e;
+        --chip-bg: #e7ecdf;
+        --shadow: 0 1px 3px rgba(28,36,32,.10), 0 8px 24px rgba(28,36,32,.06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121714;
+          --surface: #1a201c;
+          --surface-2: #232a25;
+          --ink: #ece9df;
+          --ink-soft: #b3bcb2;
+          --line: #3a423a;
+          --court: #4fae7f;
+          --court-deep: #8fd0ae;
+          --gold: #d9ab4e;
+          --gold-soft: #3a3220;
+          --warn-bg: #2e2817;
+          --warn-line: #8a7335;
+          --blue: #7fb3d5;
+          --chip-bg: #26332a;
+          --shadow: 0 1px 3px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.62;
+      }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px 72px; }
+      h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; line-height: 1.15; margin: 0; }
+      h2 { font-size: clamp(1.55rem, 3.4vw, 2.05rem); font-weight: 700; margin-bottom: 10px; }
+      h3 { font-size: 1.18rem; font-weight: 600; }
+      p { margin: 0 0 12px; }
+      a { color: var(--court); text-underline-offset: 3px; }
+      @media (prefers-color-scheme: dark) { a { color: var(--court); } }
+      section { margin-top: 56px; }
+      .sec-intro { color: var(--ink-soft); max-width: 68ch; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 44px 0 8px; }
+      .hero .kicker {
+        font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+        color: var(--court); margin-bottom: 14px;
+      }
+      .hero h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); font-weight: 700; max-width: 16ch; }
+      .hero .lede { font-size: 1.13rem; color: var(--ink-soft); max-width: 64ch; margin-top: 16px; }
+      .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+      .chip {
+        background: var(--chip-bg); border: 1px solid var(--line); border-radius: 999px;
+        padding: 6px 13px; font-size: .85rem; font-weight: 600;
+      }
+      .chip b { color: var(--court-deep); }
+      @media (prefers-color-scheme: dark) { .chip b { color: var(--court); } }
+      .honesty {
+        margin-top: 22px; border: 1px solid var(--warn-line); background: var(--warn-bg);
+        border-radius: 10px; padding: 14px 18px; font-size: .95rem; max-width: 76ch;
+      }
+      .honesty b { display: block; margin-bottom: 4px; }
+
+      /* ---------- Video ---------- */
+      .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+      @media (max-width: 720px) { .video-grid { grid-template-columns: 1fr; } }
+      figure.vid { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+      figure.vid video { width: 100%; display: block; aspect-ratio: 9/16; max-height: 560px; background: #000; object-fit: contain; }
+      figure.vid figcaption { padding: 12px 16px 14px; }
+      figure.vid figcaption b { display: block; font-size: .98rem; }
+      figure.vid figcaption span { color: var(--ink-soft); font-size: .88rem; }
+      .dl { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 2px; font-weight: 600; font-size: .9rem; }
+      .contact { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+      .contact img { width: 100%; display: block; }
+      .contact figcaption { padding: 12px 16px 14px; font-size: .9rem; color: var(--ink-soft); margin: 0; }
+      .contact figcaption b { color: var(--ink); }
+
+      /* ---------- Takeaways ---------- */
+      .takeaways { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
+      @media (max-width: 720px) { .takeaways { grid-template-columns: 1fr; } }
+      .take {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 16px 18px; box-shadow: var(--shadow);
+      }
+      .take .n { font-family: "IBM Plex Mono", monospace; font-size: .8rem; color: var(--gold); font-weight: 500; }
+      .take h3 { margin: 4px 0 6px; }
+      .take p { font-size: .95rem; color: var(--ink-soft); margin: 0; }
+
+      /* ---------- Phase tabs ---------- */
+      .phase-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+      .phase-tabs button {
+        font: inherit; font-weight: 600; font-size: .92rem; cursor: pointer;
+        min-height: 40px; padding: 8px 15px; border-radius: 999px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      }
+      .phase-tabs button[aria-selected="true"] { background: var(--court); border-color: var(--court); color: #10160f; }
+      @media (prefers-color-scheme: dark) { .phase-tabs button[aria-selected="true"] { color: #0e1512; } }
+      .phase-panel {
+        margin-top: 14px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 12px; padding: 22px 24px; box-shadow: var(--shadow);
+      }
+      .phase-panel h3 { font-size: 1.3rem; margin-bottom: 8px; }
+      .phase-panel ul { margin: 8px 0 12px; padding-left: 20px; }
+      .phase-panel li { margin-bottom: 6px; }
+      .src { font-size: .85rem; color: var(--ink-soft); }
+      .verdict {
+        display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+        padding: 3px 10px; border-radius: 999px; background: var(--gold-soft); color: var(--gold);
+        border: 1px solid var(--warn-line); margin-bottom: 10px;
+      }
+
+      /* ---------- Tables & stats ---------- */
+      .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); margin-top: 14px; }
+      table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+      th, td { padding: 11px 14px; text-align: left; vertical-align: top; }
+      th { background: var(--surface-2); font-weight: 700; border-bottom: 2px solid var(--line); white-space: nowrap; }
+      td { border-bottom: 1px solid var(--line); }
+      tr:last-child td { border-bottom: none; }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+      @media (max-width: 900px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 480px) { .stat-grid { grid-template-columns: 1fr; } }
+      .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .stat .big { font-family: "Source Serif 4", Georgia, serif; font-size: 2rem; font-weight: 700; color: var(--court-deep); line-height: 1.05; }
+      @media (prefers-color-scheme: dark) { .stat .big { color: var(--court); } }
+      .stat .lab { font-weight: 700; font-size: .92rem; margin-top: 4px; }
+      .stat .note { font-size: .84rem; color: var(--ink-soft); margin-top: 4px; }
+      .frame-note {
+        border: 1px solid var(--line); border-left: 5px solid var(--court);
+        background: var(--surface); border-radius: 8px; padding: 14px 18px; margin-top: 16px; font-size: .95rem;
+      }
+      .chart-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; box-shadow: var(--shadow); margin-top: 16px; }
+      .chart-card h3 { margin-bottom: 4px; }
+      .chart-card .cap { font-size: .87rem; color: var(--ink-soft); margin-bottom: 14px; }
+      .chart-card svg { width: 100%; height: auto; display: block; }
+
+      /* ---------- Drills ---------- */
+      .drill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
+      @media (max-width: 720px) { .drill-grid { grid-template-columns: 1fr; } }
+      .drill { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .drill h3 { margin-bottom: 6px; }
+      .drill p, .drill li { font-size: .95rem; color: var(--ink-soft); }
+      .drill ul { margin: 6px 0 0; padding-left: 20px; }
+      .dont { border: 1px solid var(--warn-line); background: var(--warn-bg); border-radius: 12px; padding: 18px 20px; margin-top: 16px; }
+      .dont h3 { margin-bottom: 8px; }
+      .dont ul { margin: 0; padding-left: 20px; }
+      .dont li { margin-bottom: 5px; font-size: .95rem; }
+
+      .plain-list { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; box-shadow: var(--shadow); margin-top: 14px; }
+      .plain-list ul { margin: 0; padding-left: 20px; }
+      .plain-list li { margin-bottom: 8px; font-size: .95rem; }
+      .plain-list li:last-child { margin-bottom: 0; }
+
+      .sources { font-size: .92rem; }
+      .sources li { margin-bottom: 10px; }
+      .sources .tag { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--gold); }
+      footer { margin-top: 64px; border-top: 1px solid var(--line); padding-top: 18px; font-size: .87rem; color: var(--ink-soft); }
+      /* ---------- Tables stack on phones (no sideways scroll) ---------- */
+      @media (max-width: 640px) {
+        .tbl-wrap { overflow-x: visible; }
+        .tbl-wrap table, .tbl-wrap thead, .tbl-wrap tbody, .tbl-wrap tr, .tbl-wrap th, .tbl-wrap td { display: block; width: auto; }
+        .tbl-wrap thead { position: absolute; left: -9999px; top: -9999px; }
+        .tbl-wrap tr { padding: 10px 14px 12px; border-bottom: 1px solid var(--line); }
+        .tbl-wrap tr:last-child { border-bottom: none; }
+        .tbl-wrap td { border-bottom: none; padding: 3px 0; white-space: normal; }
+        .tbl-wrap td.num { text-align: left; }
+        .tbl-wrap td[data-label]::before {
+          content: attr(data-label); display: block; font-size: .72rem; font-weight: 700;
+          text-transform: uppercase; letter-spacing: .06em; color: var(--gold); margin-bottom: 1px;
+        }
+      }
+
+      button, a { -webkit-tap-highlight-color: transparent; }
+    
+      /* ---------- Podcast episodes ---------- */
+      .ep-grid { display: grid; gap: 16px; margin-top: 18px; }
+      .ep-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; box-shadow: var(--shadow); }
+      .ep-tag { font-family: "IBM Plex Mono", monospace; font-size: .8rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); }
+      .ep-card h3 { margin: 6px 0 8px; font-size: 1.3rem; }
+      .ep-card p { color: var(--ink-soft); font-size: .97rem; }
+      .ep-card audio { width: 100%; margin-top: 8px; }
+      .ep-dl { font-size: .9rem; font-weight: 600; }
+      .rss-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; box-shadow: var(--shadow); margin-top: 18px; }
+      .rss-card h3 { margin-bottom: 8px; }
+      .rss-card p { color: var(--ink-soft); font-size: .97rem; }
+      .rss-link { font-weight: 700; font-size: 1.02rem; }
+    </style>
+    <link rel="canonical" href="https://protennis-player.github.io/podcast/index-vi.html">
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/podcast/index.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/podcast/index-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/podcast/index.html">
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1,.hero h1{color:#14201a}.hero p,.meta{color:#44503f}.tu-footer__credit{color:#54656f}.phase-tabs button[aria-selected="true"]{color:#f6f4ee}}</style>
+</head>
+<body>
+  <header class="site-top">
+    <a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a>
+    <nav class="site-nav" aria-label="Sections"><a href="../index-vi.html">Trang chủ</a><a href="../index-vi.html#tennis-research">Nghiên cứu quần vợt</a><a href="../index-vi.html#stroke-guides">Hướng dẫn cú đánh</a><a href="../blog/index.html">Blog (107)</a><a class="active" href="index-vi.html">Podcast</a><a href="https://tenniskb.github.io/" target="_blank" rel="noopener">Tennis Unified Library</a><a href="https://tenniskb.github.io/books/" target="_blank" rel="noopener">Sách</a><span class="lang-toggle"><a href="index.html">EN</a> | <a href="index-vi.html" aria-current="page">VI</a></span></nav>
+    <div class="site-right">Tennis Unified Library</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index-vi.html">Trang chủ</a> / Podcast</div>
+  </div>
+
+    <div class="wrap">
+
+      <header class="hero">
+        <div class="kicker">Tennis Future Lab &middot; Podcast</div>
+        <h1>The Tennis Future Lab Podcast</h1>
+        <p class="lede">Các tập ngắn về cơ sinh học dành cho người chơi phong trào, vận động viên trẻ và huấn luyện viên. Mỗi tập chọn một cơ chế cú đánh từ nghiên cứu của Thư Viện Tennis Unified và phân tích bằng ngôn ngữ dễ hiểu &mdash; các tay vợt chuyên nghiệp thực sự làm gì, số liệu đo được nói gì, và bạn nên thử gì trên sân.</p>
+        <div class="hero-meta">
+          <span class="chip">Chuỗi cơ sinh học</span><span class="chip">2 tập đầu tiên</span><span class="chip">Tập mới sẽ xuất hiện tại đây</span>
+        </div>
+      </header>
+
+      <section id="biomechanics-series">
+        <h2>Chuỗi Cơ Sinh Học</h2>
+        <p class="sec-intro">Chuỗi phân tích cơ chế cú đánh của chúng tôi. Mỗi tập ngắn, đi sâu kỹ thuật và xoay quanh một ý tưởng duy nhất &mdash; bắt đầu với cú trái tay một tay.</p>
+        <div class="ep-grid">
+          <article class="ep-card">
+            <div class="ep-tag">Tập 2 &middot; 29/11/2026 &middot; 13 phút 29 giây</div>
+            <h3>The One-Hander Under the Hood: Lever, Coil, and Contact</h3>
+            <p>Tập đi sâu vào cơ chế. Vì sao cú trái tay một tay không có hệ thống cứu nguy, và số liệu đo được thực sự nói gì: chuyển cách cầm vợt 1,5&ndash;2 cạnh từ vị trí chờ trung gian, cuộn vai 117&ndash;130&deg; ở cuối vung sau, góc khuỷu tay 164&deg;/170&deg; tại điểm tiếp xúc (không phải mô hình 135&deg;), tiếp xúc cách cơ thể khoảng 0,59&nbsp;m về phía trước, cổ tay ổn định trong khi cẳng tay xoay. Kèm số liệu độ xoáy của Dimitrov, tốc độ bóng của Wawrinka và ba điểm kiểm tra bạn có thể thử trong tuần này.</p>
+            <audio controls preload="metadata" src="../media/podcast/the-one-hander-under-the-hood-lever-coil-and-contact.mp3">Trình duyệt của bạn không hỗ trợ phát âm thanh.</audio>
+            <p class="ep-dl"><a href="../media/podcast/the-one-hander-under-the-hood-lever-coil-and-contact.mp3" download>Tải MP3</a></p>
+          </article>
+          <article class="ep-card">
+            <div class="ep-tag">Tập 1 &middot; 27/11/2026 &middot; 4 phút 8 giây</div>
+            <h3>The One-Hander Is Won in the Preparation</h3>
+            <p>Tập mở đầu của chuỗi. Vì sao cú trái tay một tay sụp đổ dưới áp lực trong khi cú vung trông vẫn ổn lúc tập? Ba chìa khóa chuẩn bị &mdash; đặt cách cầm vợt sớm, xoay người đồng bộ, bước vào và đón bóng ở phía trước &mdash; với Stan Wawrinka làm ví dụ và bài tập vung bóng ma chậm (chuyển grip, xoay, đẩy) để biến trình tự thành phản xạ.</p>
+            <audio controls preload="metadata" src="../media/podcast/the-one-hander-is-won-in-the-preparation.mp3">Trình duyệt của bạn không hỗ trợ phát âm thanh.</audio>
+            <p class="ep-dl"><a href="../media/podcast/the-one-hander-is-won-in-the-preparation.mp3" download>Tải MP3</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section id="rss">
+        <h2>Tennis Future Lab trên RSS</h2>
+        <p class="sec-intro">Kênh chính và kho lưu trữ đầy đủ của chương trình nằm trên RSS.com.</p>
+        <div class="rss-card">
+          <h3>Kho lưu trữ đầy đủ của chương trình</h3>
+          <p>Đăng ký trên RSS.com để nhận mọi tập trong ứng dụng podcast của bạn, hoặc xem lại các tập cũ của Tennis Future Lab.</p>
+          <a class="rss-link" href="https://rss.com/podcasts/the-power-of-now/" target="_blank" rel="noopener">Mở kênh RSS &rarr;</a>
+        </div>
+      </section>
+
+    <nav class="post-nav" aria-label="Podcast navigation">
+      <a href="../index-vi.html">&larr; Trang chủ</a>
+      <a href="../research/index-vi.html">Mục lục nghiên cứu &rarr;</a>
+    </nav>
+
+    <footer class="tu-footer">
+      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Unified Library &middot; Tennis Future Lab &middot; <a href="../research/index-vi.html">Mục lục nghiên cứu</a></div>
+    </footer>
+  </div>
+</body>
+</html>
