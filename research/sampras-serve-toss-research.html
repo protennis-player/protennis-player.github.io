@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<link rel="stylesheet" href="../styles.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Sampras Serve Toss Research: The Arc &amp; the Drop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f6f4ee;
+        --surface: #fffdf8;
+        --surface-2: #efeadf;
+        --ink: #1c2420;
+        --ink-soft: #45514a;
+        --line: #d8d2c2;
+        --court: #1e5c40;
+        --court-deep: #14402c;
+        --gold: #a97c1f;
+        --gold-soft: #f0e3c2;
+        --warn-bg: #f7ecd4;
+        --warn-line: #c9a44a;
+        --blue: #24506e;
+        --chip-bg: #e7ecdf;
+        --shadow: 0 1px 3px rgba(28,36,32,.10), 0 8px 24px rgba(28,36,32,.06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121714;
+          --surface: #1a201c;
+          --surface-2: #232a25;
+          --ink: #ece9df;
+          --ink-soft: #b3bcb2;
+          --line: #3a423a;
+          --court: #4fae7f;
+          --court-deep: #8fd0ae;
+          --gold: #d9ab4e;
+          --gold-soft: #3a3220;
+          --warn-bg: #2e2817;
+          --warn-line: #8a7335;
+          --blue: #7fb3d5;
+          --chip-bg: #26332a;
+          --shadow: 0 1px 3px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.62;
+      }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px 72px; }
+      h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; line-height: 1.15; margin: 0; }
+      h2 { font-size: clamp(1.55rem, 3.4vw, 2.05rem); font-weight: 700; margin-bottom: 10px; }
+      h3 { font-size: 1.18rem; font-weight: 600; }
+      p { margin: 0 0 12px; }
+      a { color: var(--court); text-underline-offset: 3px; }
+      @media (prefers-color-scheme: dark) { a { color: var(--court); } }
+      section { margin-top: 56px; }
+      .sec-intro { color: var(--ink-soft); max-width: 68ch; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 44px 0 8px; }
+      .hero .kicker {
+        font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+        color: var(--court); margin-bottom: 14px;
+      }
+      .hero h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); font-weight: 700; max-width: 16ch; }
+      .hero .lede { font-size: 1.13rem; color: var(--ink-soft); max-width: 64ch; margin-top: 16px; }
+      .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+      .chip {
+        background: var(--chip-bg); border: 1px solid var(--line); border-radius: 999px;
+        padding: 6px 13px; font-size: .85rem; font-weight: 600;
+      }
+      .chip b { color: var(--court-deep); }
+      @media (prefers-color-scheme: dark) { .chip b { color: var(--court); } }
+      .honesty {
+        margin-top: 22px; border: 1px solid var(--warn-line); background: var(--warn-bg);
+        border-radius: 10px; padding: 14px 18px; font-size: .95rem; max-width: 76ch;
+      }
+      .honesty b { display: block; margin-bottom: 4px; }
+
+      /* ---------- Video ---------- */
+      .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+      @media (max-width: 720px) { .video-grid { grid-template-columns: 1fr; } }
+      figure.vid { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+      figure.vid video { width: 100%; display: block; aspect-ratio: 9/16; max-height: 560px; background: #000; object-fit: contain; }
+      figure.vid figcaption { padding: 12px 16px 14px; }
+      figure.vid figcaption b { display: block; font-size: .98rem; }
+      figure.vid figcaption span { color: var(--ink-soft); font-size: .88rem; }
+      .dl { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 2px; font-weight: 600; font-size: .9rem; }
+      .contact { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+      .contact img { width: 100%; display: block; }
+      .contact figcaption { padding: 12px 16px 14px; font-size: .9rem; color: var(--ink-soft); margin: 0; }
+      .contact figcaption b { color: var(--ink); }
+
+      /* ---------- Takeaways ---------- */
+      .takeaways { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
+      @media (max-width: 720px) { .takeaways { grid-template-columns: 1fr; } }
+      .take {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 16px 18px; box-shadow: var(--shadow);
+      }
+      .take .n { font-family: "IBM Plex Mono", monospace; font-size: .8rem; color: var(--gold); font-weight: 500; }
+      .take h3 { margin: 4px 0 6px; }
+      .take p { font-size: .95rem; color: var(--ink-soft); margin: 0; }
+
+      /* ---------- Phase tabs ---------- */
+      .phase-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+      .phase-tabs button {
+        font: inherit; font-weight: 600; font-size: .92rem; cursor: pointer;
+        min-height: 40px; padding: 8px 15px; border-radius: 999px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      }
+      .phase-tabs button[aria-selected="true"] { background: var(--court); border-color: var(--court); color: #10160f; }
+      @media (prefers-color-scheme: dark) { .phase-tabs button[aria-selected="true"] { color: #0e1512; } }
+      .phase-panel {
+        margin-top: 14px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 12px; padding: 22px 24px; box-shadow: var(--shadow);
+      }
+      .phase-panel h3 { font-size: 1.3rem; margin-bottom: 8px; }
+      .phase-panel ul { margin: 8px 0 12px; padding-left: 20px; }
+      .phase-panel li { margin-bottom: 6px; }
+      .src { font-size: .85rem; color: var(--ink-soft); }
+      .verdict {
+        display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+        padding: 3px 10px; border-radius: 999px; background: var(--gold-soft); color: var(--gold);
+        border: 1px solid var(--warn-line); margin-bottom: 10px;
+      }
+
+      /* ---------- Tables & stats ---------- */
+      .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); margin-top: 14px; }
+      table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+      th, td { padding: 11px 14px; text-align: left; vertical-align: top; }
+      th { background: var(--surface-2); font-weight: 700; border-bottom: 2px solid var(--line); white-space: nowrap; }
+      td { border-bottom: 1px solid var(--line); }
+      tr:last-child td { border-bottom: none; }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+      @media (max-width: 900px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 480px) { .stat-grid { grid-template-columns: 1fr; } }
+      .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .stat .big { font-family: "Source Serif 4", Georgia, serif; font-size: 2rem; font-weight: 700; color: var(--court-deep); line-height: 1.05; }
+      @media (prefers-color-scheme: dark) { .stat .big { color: var(--court); } }
+      .stat .lab { font-weight: 700; font-size: .92rem; margin-top: 4px; }
+      .stat .note { font-size: .84rem; color: var(--ink-soft); margin-top: 4px; }
+      .frame-note {
+        border: 1px solid var(--line); border-left: 5px solid var(--court);
+        background: var(--surface); border-radius: 8px; padding: 14px 18px; margin-top: 16px; font-size: .95rem;
+      }
+      .chart-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; box-shadow: var(--shadow); margin-top: 16px; }
+      .chart-card h3 { margin-bottom: 4px; }
+      .chart-card .cap { font-size: .87rem; color: var(--ink-soft); margin-bottom: 14px; }
+      .chart-card svg { width: 100%; height: auto; display: block; }
+
+      /* ---------- Drills ---------- */
+      .drill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
+      @media (max-width: 720px) { .drill-grid { grid-template-columns: 1fr; } }
+      .drill { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .drill h3 { margin-bottom: 6px; }
+      .drill p, .drill li { font-size: .95rem; color: var(--ink-soft); }
+      .drill ul { margin: 6px 0 0; padding-left: 20px; }
+      .dont { border: 1px solid var(--warn-line); background: var(--warn-bg); border-radius: 12px; padding: 18px 20px; margin-top: 16px; }
+      .dont h3 { margin-bottom: 8px; }
+      .dont ul { margin: 0; padding-left: 20px; }
+      .dont li { margin-bottom: 5px; font-size: .95rem; }
+
+      .plain-list { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; box-shadow: var(--shadow); margin-top: 14px; }
+      .plain-list ul { margin: 0; padding-left: 20px; }
+      .plain-list li { margin-bottom: 8px; font-size: .95rem; }
+      .plain-list li:last-child { margin-bottom: 0; }
+
+      .sources { font-size: .92rem; }
+      .sources li { margin-bottom: 10px; }
+      .sources .tag { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--gold); }
+      footer { margin-top: 64px; border-top: 1px solid var(--line); padding-top: 18px; font-size: .87rem; color: var(--ink-soft); }
+      /* ---------- Tables stack on phones (no sideways scroll) ---------- */
+      @media (max-width: 640px) {
+        .tbl-wrap { overflow-x: visible; }
+        .tbl-wrap table, .tbl-wrap thead, .tbl-wrap tbody, .tbl-wrap tr, .tbl-wrap th, .tbl-wrap td { display: block; width: auto; }
+        .tbl-wrap thead { position: absolute; left: -9999px; top: -9999px; }
+        .tbl-wrap tr { padding: 10px 14px 12px; border-bottom: 1px solid var(--line); }
+        .tbl-wrap tr:last-child { border-bottom: none; }
+        .tbl-wrap td { border-bottom: none; padding: 3px 0; white-space: normal; }
+        .tbl-wrap td.num { text-align: left; }
+        .tbl-wrap td[data-label]::before {
+          content: attr(data-label); display: block; font-size: .72rem; font-weight: 700;
+          text-transform: uppercase; letter-spacing: .06em; color: var(--gold); margin-bottom: 1px;
+        }
+      }
+
+      button, a { -webkit-tap-highlight-color: transparent; }
+    </style>
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  
+  <link rel="canonical" href="https://protennis-player.github.io/research/sampras-serve-toss-research.html">
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/sampras-serve-toss-research.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/sampras-serve-toss-research-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/sampras-serve-toss-research.html">
+
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1,.hero h1{color:#14201a}.hero p,.meta{color:#44503f}.tu-footer__credit{color:#54656f}.phase-tabs button[aria-selected="true"]{color:#f6f4ee}}</style>
+</head>
+<body>
+  <header class="site-top">
+    <a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../index.html">Tennis Research</a>
+      <a class="active" href="index.html">Research Index</a>
+      <a href="../index.html#stroke-guides">Stroke Guides</a>
+      <a href="taichi-volley.html">Taichi Volley</a>
+      <span class="lang-toggle"><a href="sampras-serve-toss-research.html" aria-current="page">EN</a> | <a href="sampras-serve-toss-research-vi.html">VI</a></span>
+          </nav>
+    <div class="site-right">Tennis Unified Library</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Sampras Serve Toss Research</div>
+  </div>
+
+    <div class="wrap">
+
+      <header class="hero">
+        <div class="kicker">Deep Research · Serve Toss Only</div>
+        <h1>Sampras&rsquo;s Toss: An Arc, Not a Plumb Line</h1>
+        <p class="lede">What John Yandell&rsquo;s high-speed video analysis establishes about Pete Sampras&rsquo;s service toss &mdash; a ball that arcs right-to-left, drops well below its peak before contact, and buys the time for a full coil &mdash; paired with archival Australian Open match footage. The toss mechanics below come from the library&rsquo;s canon article; the reel shows the preparation and rhythm around them.</p>
+        <div class="hero-meta">
+          <span class="chip">Toss drop at contact: <b>18 in&ndash;2 ft</b></span>
+          <span class="chip">Arc travel: <b>2.5&ndash;3 ft</b> right-to-left</span>
+          <span class="chip">Tossing arm: <b>parallel to baseline</b></span>
+          <span class="chip">Contact: <b>shoulder-to-head</b> height</span>
+        </div>
+        <div class="honesty">
+          <b>Read this first</b>
+          Every toss number on this page comes from one canon source: John Yandell&rsquo;s &ldquo;Myth of the Toss&rdquo; in the Tennis Unified Library, based on Advanced Tennis high-speed video. Yandell himself labels the Sampras figures estimates, pending multi-camera quantitative filming &mdash; they are presented here as his estimates, not as measurements of the serve in the reel. The Australian Open footage below is ordinary broadcast video: it documents Sampras&rsquo;s routine and tempo, but the serve itself is shot from the wide angle on the far side, so toss height, arc, and drop cannot be measured from it.
+        </div>
+      </header>
+
+      <section id="video">
+        <h2>The source reel</h2>
+        <p class="sec-intro">A 12-second crop from the official Australian Open Facebook reel &mdash; archival Ford Australian Open match footage on Rebound Ace. The crop opens on the baseline preparation close-up (stance, ball bounce, set position) and cuts to the broadcast wide angle for the serve and the rally. Real match footage; no AI-generated material.</p>
+        <div class="video-grid">
+          <figure class="vid">
+            <video controls playsinline preload="metadata" src="../media/sampras-serve-toss-research/serve_reel.mp4"></video>
+            <figcaption>
+              <b>Original reel &mdash; 12.0 s</b>
+              <span>540&times;960, 25 fps. Preparation close-up into the serve and the rally that follows.</span><br />
+              <a class="dl" href="../media/sampras-serve-toss-research/serve_reel.mp4" download>Download original (MP4)</a>
+            </figcaption>
+          </figure>
+          <figure class="vid">
+            <video controls playsinline preload="metadata" src="../media/sampras-serve-toss-research/serve_slowmotion_0.5x.mp4"></video>
+            <figcaption>
+              <b>Slow motion &mdash; 0.5&times;</b>
+              <span>24.0 s. Best view of the routine and the unhurried tempo into the toss; the serve itself stays distant in the wide shot.</span><br />
+              <a class="dl" href="../media/sampras-serve-toss-research/serve_slowmotion_0.5x.mp4" download>Download slow motion (MP4)</a>
+            </figcaption>
+          </figure>
+        </div>
+        <figure class="contact">
+          <img src="../media/sampras-serve-toss-research/contact_sheet.jpg" alt="Contact sheet of the reel: Pete Sampras in white at the baseline in close-up, then the serve and rally from the broadcast wide angle at the Ford Australian Open" loading="lazy" />
+          <figcaption><b>Contact sheet &mdash; frames across the 12-second crop.</b> The opening frame is the preparation close-up; the serve motion itself is shot from the wide broadcast angle with Sampras on the far side, so the toss arc and drop cannot be read reliably from these frames. Source: <a href="https://www.facebook.com/reel/1144296054690505/">Australian Open reel</a> (official page). Mechanics: <a href="https://tenniskb.github.io/stroke-analysis/advanced-tennis/myth-of-the-toss/">John Yandell, &ldquo;Myth of the Toss&rdquo;</a>, Tennis Unified Library.</figcaption>
+        </figure>
+      </section>
+
+      <section id="takeaways">
+        <h2>Executive takeaways</h2>
+        <div class="takeaways">
+          <div class="take">
+            <div class="n">01</div>
+            <h3>Shoulders sideways, arm parallel to the baseline</h3>
+            <p>Sampras has, in Yandell&rsquo;s account, the most shoulder turn in the game. Because the tossing arm turns with the shoulders, at release it points toward the sideline &mdash; in Sampras&rsquo;s case a full 90&deg; to the sideline, parallel to the baseline. A straight-up toss in front of the body is incompatible with that turn.</p>
+          </div>
+          <div class="take">
+            <div class="n">02</div>
+            <h3>The toss is an arc, and contact is on the way down</h3>
+            <p>Released toward the sideline, the ball must travel back toward the contact zone on a curve &mdash; for a right-hander, right-to-left, an estimated 2.5&ndash;3 ft for Sampras. And virtually every tour player hits the ball on the way down: Sampras&rsquo;s toss drops an estimated 18 in to 2 ft before contact.</p>
+          </div>
+          <div class="take">
+            <div class="n">03</div>
+            <h3>Height = time: the toss sets the rhythm</h3>
+            <p>The height of the toss determines the interval of the motion. Sampras&rsquo;s high toss buys the time for a full coil, a complete racket drop, and full extension, with contact between his shoulder and the edge of his head. Too low a toss forces a rushed, muscled motion; too high creates hitches and waiting.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="phases">
+        <h2>Phase by phase</h2>
+        <p class="sec-intro">Eight phases, from stance to landing. Phases 2&ndash;7 follow the canon article&rsquo;s high-speed analysis. Phases 1 and 8 are observed from the Australian Open reel only &mdash; the canon article analyses the toss itself, not the routine before it or the landing after it, so nothing beyond the frames is claimed there.</p>
+        <div class="phase-tabs" role="tablist" aria-label="Serve toss phases">
+          <button role="tab" id="tab-stance" aria-controls="panel-stance" aria-selected="true">1 · Stance &amp; routine</button>
+          <button role="tab" id="tab-turn" aria-controls="panel-turn" aria-selected="false">2 · Shoulder turn &amp; tossing arm</button>
+          <button role="tab" id="tab-release" aria-controls="panel-release" aria-selected="false">3 · Release</button>
+          <button role="tab" id="tab-arc" aria-controls="panel-arc" aria-selected="false">4 · Toss arc</button>
+          <button role="tab" id="tab-drop" aria-controls="panel-drop" aria-selected="false">5 · Apex &amp; drop window</button>
+          <button role="tab" id="tab-coil" aria-controls="panel-coil" aria-selected="false">6 · Coil &amp; racket drop</button>
+          <button role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false">7 · Extension &amp; contact</button>
+          <button role="tab" id="tab-landing" aria-controls="panel-landing" aria-selected="false">8 · Landing</button>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-stance" aria-labelledby="tab-stance">
+          <span class="verdict">Observed from the reel</span>
+          <h3>Stance &amp; routine &mdash; unhurried and repeatable</h3>
+          <ul>
+            <li>The opening close-up shows Sampras at the baseline in a sideways set position, racket held low in front, beginning an unhurried preparation: ball bounce, a still moment, then the motion starts. Nothing is rushed &mdash; consistent with the canon article&rsquo;s description of Sampras&rsquo;s &ldquo;much slower rhythm&rdquo; relative to quick-motion servers.</li>
+            <li>Yandell describes Sampras&rsquo;s overall delivery as the high-toss, full-coil extreme of the pro game (right-hander, heavy topspin even on first serves), against Rusedski&rsquo;s low-toss, quick-delivery extreme.</li>
+            <li>The canon article gives no stance measurements (foot angle, stance width, weight distribution). None are claimed here.</li>
+          </ul>
+          <p class="src">Sources: Australian Open reel frames (routine and stance, observed only); Yandell, &ldquo;Myth of the Toss&rdquo; (delivery profile).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-turn" aria-labelledby="tab-turn" hidden>
+          <span class="verdict">Canon: Yandell high-speed analysis</span>
+          <h3>Shoulder turn &amp; tossing arm &mdash; the arm goes sideways</h3>
+          <ul>
+            <li>Virtually every good server starts with the shoulders sideways to the net, or turns them sideways at the start of the motion. The tossing arm, attached to the shoulder, turns sideways too &mdash; it no longer points straight ahead, but toward the sideline.</li>
+            <li>The more extreme the shoulder turn, the more directly the arm points at the sideline. Sampras, with the most shoulder turn in the game in Yandell&rsquo;s account, reaches the extreme: at release the arm can end at a right angle to the sideline &mdash; parallel to the baseline.</li>
+            <li>Contrast: Rusedski, with one of the more limited turns, still has the tossing arm pointing to the sideline at about 45&deg; at release. Even the limited-turn extreme is nowhere near straight-ahead.</li>
+            <li>Keeping the tossing arm in front, extending straight out, makes more than a very limited shoulder turn impossible &mdash; which is why Yandell calls the straight-up toss cue so destructive.</li>
+          </ul>
+          <p class="src">Source: Yandell, &ldquo;Myth of the Toss&rdquo; (Advanced Tennis high-speed video).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-release" aria-labelledby="tab-release" hidden>
+          <span class="verdict">Canon: Yandell high-speed analysis</span>
+          <h3>Release &mdash; from a sideways arm, not a plumb line</h3>
+          <ul>
+            <li>Because the tossing arm points to the side at release, the ball cannot travel straight up and down and still reach the contact zone. It is released on a path that must curve back toward the player.</li>
+            <li>If the ball really travelled straight up and down from a sideways arm, the server would have to reach to the side with a much lower contact point, 2 to 3 ft away from the body. That is not what top servers do.</li>
+            <li>The release point is therefore offset from the contact point by design: the toss is thrown <em>toward</em> where the body will be, not dropped onto where it already is.</li>
+          </ul>
+          <p class="src">Source: Yandell, &ldquo;Myth of the Toss&rdquo;.</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-arc" aria-labelledby="tab-arc" hidden>
+          <span class="verdict">Canon: Yandell high-speed analysis (estimates)</span>
+          <h3>Toss arc &mdash; right-to-left travel back to the body</h3>
+          <ul>
+            <li>For a right-handed player the arc runs from the player&rsquo;s right to left. The ball travels back toward the player along the curve, and the contact point occurs somewhere along that arced flight.</li>
+            <li>Estimated travel from release to contact: <strong>about 2.5 to 3 ft for Sampras</strong>; more like 1 to 2 ft for Rusedski, whose turn and arc are less extreme. Yandell is explicit that quantifying the arc is, at this stage of the research, a matter of estimation.</li>
+            <li>Left undisturbed, the arced toss would land on the <strong>opposite (left) side of the body</strong> &mdash; not in front of the front foot. The traditional &ldquo;let it drop in front of your front foot&rdquo; check describes a toss no top server actually makes.</li>
+          </ul>
+          <p class="src">Source: Yandell, &ldquo;Myth of the Toss&rdquo; (arc distances stated as estimates).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-drop" aria-labelledby="tab-drop" hidden>
+          <span class="verdict">Canon: Yandell high-speed analysis (estimates)</span>
+          <h3>Apex &amp; drop window &mdash; contact on the way down</h3>
+          <ul>
+            <li>Virtually every player on tour hits the toss on the way down, in most cases after it has fallen substantially &mdash; up to two feet or more at contact. Even quick-motion servers like Rusedski make contact well below the top of the toss; Ivanisevic comes closest to the top and still drops a few inches.</li>
+            <li>For Sampras, Yandell estimates the drop at <strong>at least 18 in and possibly as much as 2 ft</strong>. For Rusedski&rsquo;s much lower toss, at least 8 to 12 in, possibly a little more.</li>
+            <li>The supposed timing advantage of hitting a stationary ball at the apex is negligible: after a two-foot drop the ball is moving at 15 mph or less &mdash; far slower than the ~40 mph groundstroke an intermediate player rallies against.</li>
+            <li>Nor does a lower toss buy racket-head speed: in Yandell&rsquo;s studies the players with the most racket-head speed, such as Sampras, often have the highest tosses, and the time from racket drop to contact was indistinguishable between Sampras and Rusedski.</li>
+          </ul>
+          <p class="src">Source: Yandell, &ldquo;Myth of the Toss&rdquo; (drop figures stated as estimates).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-coil" aria-labelledby="tab-coil" hidden>
+          <span class="verdict">Canon: Yandell high-speed analysis</span>
+          <h3>Coil &amp; racket drop &mdash; what the interval is for</h3>
+          <ul>
+            <li>The real function of toss height is rhythm: the height of the toss determines the interval of the motion, and the interval determines how much body coil, knee bend, and shoulder turn can be developed without rushing.</li>
+            <li>Sampras&rsquo;s deeper knee bend and greater body turn match whatever racket-head-speed gain a quicker, lower-toss motion might offer &mdash; the extra time is spent on leverage, not on waiting.</li>
+            <li>The height should be sufficient for the motion to complete &mdash; full racket drop and full extension at contact &mdash; relaxed and repeatable without conscious effort. It can also be too high: if the player develops hitches or pauses, lagging while waiting for the ball to drop into position, the toss has overshot.</li>
+            <li>Yandell&rsquo;s test: hit practice serves while gradually lowering the toss, and find the height at which you start to tense up and muscle the racket. For most players that tension point is still far above the contact point.</li>
+          </ul>
+          <p class="src">Source: Yandell, &ldquo;Myth of the Toss&rdquo;.</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-contact" aria-labelledby="tab-contact" hidden>
+          <span class="verdict">Canon: Yandell high-speed analysis</span>
+          <h3>Extension &amp; contact &mdash; between shoulder and head</h3>
+          <ul>
+            <li>Sampras&rsquo;s ball travels further along the arc, back closer to his torso, because his contact zone is closer to the body: <strong>somewhere between his shoulder and the edge of his head</strong>, at full extension.</li>
+            <li>Contrast: Rusedski intercepts the toss further from his body (more to his left), so contact is above or slightly to the side of the hitting shoulder. Same arc principle, different interception point along it.</li>
+            <li>The right contact point and arc shape depend on the individual player&rsquo;s technical style, somewhere between these two extremes &mdash; the canon article&rsquo;s point is not to copy Sampras&rsquo;s exact height, but to find the interval that produces a smooth, relaxed rhythm.</li>
+          </ul>
+          <p class="src">Source: Yandell, &ldquo;Myth of the Toss&rdquo;.</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-landing" aria-labelledby="tab-landing" hidden>
+          <span class="verdict">Observed from the reel</span>
+          <h3>Landing &mdash; inside the baseline, moving forward</h3>
+          <ul>
+            <li>From the wide angle, Sampras lands inside the baseline after contact and moves forward into the rally &mdash; the serve is hit with forward momentum, not from a static base.</li>
+            <li>The canon article does not analyse the landing (foot placement, balance, first step), and at this camera distance landing mechanics cannot be read. Nothing beyond the forward landing itself is claimed.</li>
+          </ul>
+          <p class="src">Source: Australian Open reel frames (observed only). The canon article is silent on the landing; see Could not verify.</p>
+        </div>
+      </section>
+
+      <section id="drills">
+        <h2>Club-player translation &mdash; 3.0 to 5.0 NTRP</h2>
+        <p class="sec-intro">The canon article argues principles and offers one self-test (gradually lower the toss until tension appears); it does not prescribe a drill set. The three practices below are built directly from its checkpoints &mdash; toss-only work first, no swing &mdash; so the arc and the interval can be felt before they are asked for at full speed. Treat them as coaching translations of the analysis, not as tested interventions.</p>
+        <div class="drill-grid">
+          <div class="drill">
+            <h3>1 · Toss-and-drop landing check</h3>
+            <p>From your normal stance and shoulder turn, toss and let the ball drop untouched. For a right-hander, it should land on the <strong>left side of your body</strong> &mdash; not in front of your front foot. (Mirror for left-handers.)</p>
+            <ul>
+              <li>10 tosses, no swing. Mark where the balls land; a tight cluster left of the body is the goal.</li>
+              <li>If the ball lands in front of the front foot, your tossing arm is going straight up &mdash; turn the shoulders and let the arm go sideways.</li>
+            </ul>
+          </div>
+          <div class="drill">
+            <h3>2 · Arm-parallel freeze</h3>
+            <p>Shadow the motion slowly and freeze at the release point. Check: shoulders sideways, tossing arm pointing toward the sideline &mdash; toward parallel with the baseline if your turn is full.</p>
+            <ul>
+              <li>5 freezes, then 5 continuous shadow motions with a real toss, catching the ball at full extension.</li>
+              <li>Cue: &ldquo;turn, arm to the sideline, toss back to me.&rdquo;</li>
+            </ul>
+          </div>
+          <div class="drill">
+            <h3>3 · Find your interval</h3>
+            <p>Yandell&rsquo;s self-test: hit practice serves while gradually lowering the toss. Note the height where you start to tense up and muscle the racket &mdash; your working toss height is above that point, high enough for a full racket drop and full extension with no hitch or pause.</p>
+            <ul>
+              <li>Sets of 5 serves per height; change one thing at a time.</li>
+              <li>If you are waiting on the ball (hitch at the top), the toss is too high; if you are rushing, it is too low.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="limits">
+        <h2>Frame-reading limits</h2>
+        <div class="plain-list">
+          <ul>
+            <li>The source reel is a 12-second crop of an 18.3-second archival clip. It contains <strong>one</strong> serve; no frame-verified toss measurements were taken from it, and none should be inferred from it.</li>
+            <li>The serve itself is filmed from the wide broadcast angle with Sampras on the far side: toss height, arc shape, and the drop before contact <strong>cannot be read reliably</strong> at that distance. Every number about those on this page comes from the canon high-speed analysis, not from these frames.</li>
+            <li>The preparation close-up is readable &mdash; stance, routine, tempo &mdash; and that is the full extent of what the footage itself establishes. The opening frame also carries broadcaster overlays (an IBM speed graphic reading 195 km/h and a partial score graphic); those are graphics, not measurements taken here.</li>
+            <li>Slow motion here is a uniform 0.5&times; stretch of 25 fps footage. It aids viewing but adds no temporal resolution: the toss drop the canon article estimates in inches cannot be confirmed or refuted from this reel.</li>
+            <li>The canon figures themselves are, by the article&rsquo;s own statement, estimates from high-speed video, with precise multi-camera quantitative measurement still to come. They are reported here with that status intact.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="unverified">
+        <h2>Could not verify</h2>
+        <p class="sec-intro">Stated plainly, so nothing on this page borrows authority it does not have:</p>
+        <div class="plain-list">
+          <ul>
+            <li>The <strong>toss height, arc distance, or drop</strong> of the specific serve in the reel &mdash; not measurable from broadcast frames at this distance.</li>
+            <li>The <strong>speed of the serve in the crop</strong> &mdash; a 195 km/h reading is visible as an on-screen graphic in the opening close-up frame, but it cannot be verified as belonging to this serve (it is on screen before the serve is hit), so it is reported only as a graphic.</li>
+            <li>Whether the serve in the crop is a <strong>first or second serve</strong> &mdash; the footage carries no serve-number indicator.</li>
+            <li>The <strong>match context</strong> &mdash; opponent, year, and round of the archival Ford Australian Open footage were not established from the clip; the partial score graphic (7&ndash;6, 6&ndash;2, 7&ndash;6 sets visible) is not enough to identify the match.</li>
+            <li>Sampras&rsquo;s serve <strong>grip bevels</strong> &mdash; the canon article does not state them, and they cannot be read from broadcast frames.</li>
+            <li>Any <strong>contact height</strong> in centimetres for Sampras &mdash; the canon article locates contact between shoulder and edge of head, not as a measured height.</li>
+            <li>Precise <strong>quantitative toss measurements</strong> for any player &mdash; the canon article itself defers these to future multi-camera filming; its figures are estimates.</li>
+            <li>Drill <strong>efficacy</strong> &mdash; the practices above are checkpoint translations; no controlled study of them was sourced.</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer>
+        Research compiled 2026-11-29. Toss mechanics and figures are from John Yandell&rsquo;s &ldquo;Myth of the Toss&rdquo; in the Tennis Unified Library (canon), reported with the article&rsquo;s own estimate status; the Australian Open archival reel documents routine and tempo only. Sampras-specific observations are labelled as such; the Rusedski contrast is the canon article&rsquo;s own comparison.
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.phase-tabs [role="tab"]'));
+        function select(tab) {
+          tabs.forEach(function (t) {
+            var on = t === tab;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            var panel = document.getElementById(t.getAttribute('aria-controls'));
+            if (panel) panel.hidden = !on;
+          });
+        }
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener('click', function () { select(tab); });
+          tab.addEventListener('keydown', function (e) {
+            var j = null;
+            if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+            if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+            if (j !== null) { e.preventDefault(); select(tabs[j]); tabs[j].focus(); }
+          });
+        });
+      })();
+    </script>
+  
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Research navigation">
+      <a href="index.html">← Research Index</a>
+      <a href="index.html">All Research</a>
+      <a href="elite-serve-biomechanics.html">Elite Serve Biomechanics →</a>
+    </nav>
+
+    <footer class="tu-footer">
+      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Unified Library · Tennis Future Lab · <a href="index.html">Research Index</a></div>
+    </footer>
+  </div>
+</body>
+</html>
