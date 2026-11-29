@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<link rel="stylesheet" href="../styles.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Musetti Play Style Research: Classic One-Hander, Modern Engine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f6f4ee;
+        --surface: #fffdf8;
+        --surface-2: #efeadf;
+        --ink: #1c2420;
+        --ink-soft: #45514a;
+        --line: #d8d2c2;
+        --court: #1e5c40;
+        --court-deep: #14402c;
+        --gold: #a97c1f;
+        --gold-soft: #f0e3c2;
+        --warn-bg: #f7ecd4;
+        --warn-line: #c9a44a;
+        --blue: #24506e;
+        --chip-bg: #e7ecdf;
+        --shadow: 0 1px 3px rgba(28,36,32,.10), 0 8px 24px rgba(28,36,32,.06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121714;
+          --surface: #1a201c;
+          --surface-2: #232a25;
+          --ink: #ece9df;
+          --ink-soft: #b3bcb2;
+          --line: #3a423a;
+          --court: #4fae7f;
+          --court-deep: #8fd0ae;
+          --gold: #d9ab4e;
+          --gold-soft: #3a3220;
+          --warn-bg: #2e2817;
+          --warn-line: #8a7335;
+          --blue: #7fb3d5;
+          --chip-bg: #26332a;
+          --shadow: 0 1px 3px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.62;
+      }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px 72px; }
+      h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; line-height: 1.15; margin: 0; }
+      h2 { font-size: clamp(1.55rem, 3.4vw, 2.05rem); font-weight: 700; margin-bottom: 10px; }
+      h3 { font-size: 1.18rem; font-weight: 600; }
+      p { margin: 0 0 12px; }
+      a { color: var(--court); text-underline-offset: 3px; }
+      @media (prefers-color-scheme: dark) { a { color: var(--court); } }
+      section { margin-top: 56px; }
+      .sec-intro { color: var(--ink-soft); max-width: 68ch; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 44px 0 8px; }
+      .hero .kicker {
+        font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+        color: var(--court); margin-bottom: 14px;
+      }
+      .hero h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); font-weight: 700; max-width: 16ch; }
+      .hero .lede { font-size: 1.13rem; color: var(--ink-soft); max-width: 64ch; margin-top: 16px; }
+      .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+      .chip {
+        background: var(--chip-bg); border: 1px solid var(--line); border-radius: 999px;
+        padding: 6px 13px; font-size: .85rem; font-weight: 600;
+      }
+      .chip b { color: var(--court-deep); }
+      @media (prefers-color-scheme: dark) { .chip b { color: var(--court); } }
+      .honesty {
+        margin-top: 22px; border: 1px solid var(--warn-line); background: var(--warn-bg);
+        border-radius: 10px; padding: 14px 18px; font-size: .95rem; max-width: 76ch;
+      }
+      .honesty b { display: block; margin-bottom: 4px; }
+
+      /* ---------- Video ---------- */
+      .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+      @media (max-width: 720px) { .video-grid { grid-template-columns: 1fr; } }
+      figure.vid { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+      figure.vid video { width: 100%; display: block; aspect-ratio: 9/16; max-height: 560px; background: #000; object-fit: contain; }
+      figure.vid figcaption { padding: 12px 16px 14px; }
+      figure.vid figcaption b { display: block; font-size: .98rem; }
+      figure.vid figcaption span { color: var(--ink-soft); font-size: .88rem; }
+      .dl { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 2px; font-weight: 600; font-size: .9rem; }
+      .contact { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+      .contact img { width: 100%; display: block; }
+      .contact figcaption { padding: 12px 16px 14px; font-size: .9rem; color: var(--ink-soft); margin: 0; }
+      .contact figcaption b { color: var(--ink); }
+
+      /* ---------- Takeaways ---------- */
+      .takeaways { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
+      @media (max-width: 720px) { .takeaways { grid-template-columns: 1fr; } }
+      .take {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 16px 18px; box-shadow: var(--shadow);
+      }
+      .take .n { font-family: "IBM Plex Mono", monospace; font-size: .8rem; color: var(--gold); font-weight: 500; }
+      .take h3 { margin: 4px 0 6px; }
+      .take p { font-size: .95rem; color: var(--ink-soft); margin: 0; }
+
+      /* ---------- Phase tabs ---------- */
+      .phase-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+      .phase-tabs button {
+        font: inherit; font-weight: 600; font-size: .92rem; cursor: pointer;
+        min-height: 40px; padding: 8px 15px; border-radius: 999px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      }
+      .phase-tabs button[aria-selected="true"] { background: var(--court); border-color: var(--court); color: #10160f; }
+      @media (prefers-color-scheme: dark) { .phase-tabs button[aria-selected="true"] { color: #0e1512; } }
+      .phase-panel {
+        margin-top: 14px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 12px; padding: 22px 24px; box-shadow: var(--shadow);
+      }
+      .phase-panel h3 { font-size: 1.3rem; margin-bottom: 8px; }
+      .phase-panel ul { margin: 8px 0 12px; padding-left: 20px; }
+      .phase-panel li { margin-bottom: 6px; }
+      .src { font-size: .85rem; color: var(--ink-soft); }
+      .verdict {
+        display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+        padding: 3px 10px; border-radius: 999px; background: var(--gold-soft); color: var(--gold);
+        border: 1px solid var(--warn-line); margin-bottom: 10px;
+      }
+
+      /* ---------- Tables & stats ---------- */
+      .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); margin-top: 14px; }
+      table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+      th, td { padding: 11px 14px; text-align: left; vertical-align: top; }
+      th { background: var(--surface-2); font-weight: 700; border-bottom: 2px solid var(--line); white-space: nowrap; }
+      td { border-bottom: 1px solid var(--line); }
+      tr:last-child td { border-bottom: none; }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+      @media (max-width: 900px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 480px) { .stat-grid { grid-template-columns: 1fr; } }
+      .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .stat .big { font-family: "Source Serif 4", Georgia, serif; font-size: 2rem; font-weight: 700; color: var(--court-deep); line-height: 1.05; }
+      @media (prefers-color-scheme: dark) { .stat .big { color: var(--court); } }
+      .stat .lab { font-weight: 700; font-size: .92rem; margin-top: 4px; }
+      .stat .note { font-size: .84rem; color: var(--ink-soft); margin-top: 4px; }
+      .frame-note {
+        border: 1px solid var(--line); border-left: 5px solid var(--court);
+        background: var(--surface); border-radius: 8px; padding: 14px 18px; margin-top: 16px; font-size: .95rem;
+      }
+      .chart-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; box-shadow: var(--shadow); margin-top: 16px; }
+      .chart-card h3 { margin-bottom: 4px; }
+      .chart-card .cap { font-size: .87rem; color: var(--ink-soft); margin-bottom: 14px; }
+      .chart-card svg { width: 100%; height: auto; display: block; }
+
+      /* ---------- Drills ---------- */
+      .drill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
+      @media (max-width: 720px) { .drill-grid { grid-template-columns: 1fr; } }
+      .drill { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .drill h3 { margin-bottom: 6px; }
+      .drill p, .drill li { font-size: .95rem; color: var(--ink-soft); }
+      .drill ul { margin: 6px 0 0; padding-left: 20px; }
+      .dont { border: 1px solid var(--warn-line); background: var(--warn-bg); border-radius: 12px; padding: 18px 20px; margin-top: 16px; }
+      .dont h3 { margin-bottom: 8px; }
+      .dont ul { margin: 0; padding-left: 20px; }
+      .dont li { margin-bottom: 5px; font-size: .95rem; }
+
+      .plain-list { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; box-shadow: var(--shadow); margin-top: 14px; }
+      .plain-list ul { margin: 0; padding-left: 20px; }
+      .plain-list li { margin-bottom: 8px; font-size: .95rem; }
+      .plain-list li:last-child { margin-bottom: 0; }
+
+      .sources { font-size: .92rem; }
+      .sources li { margin-bottom: 10px; }
+      .sources .tag { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--gold); }
+      footer { margin-top: 64px; border-top: 1px solid var(--line); padding-top: 18px; font-size: .87rem; color: var(--ink-soft); }
+      /* ---------- Tables stack on phones (no sideways scroll) ---------- */
+      @media (max-width: 640px) {
+        .tbl-wrap { overflow-x: visible; }
+        .tbl-wrap table, .tbl-wrap thead, .tbl-wrap tbody, .tbl-wrap tr, .tbl-wrap th, .tbl-wrap td { display: block; width: auto; }
+        .tbl-wrap thead { position: absolute; left: -9999px; top: -9999px; }
+        .tbl-wrap tr { padding: 10px 14px 12px; border-bottom: 1px solid var(--line); }
+        .tbl-wrap tr:last-child { border-bottom: none; }
+        .tbl-wrap td { border-bottom: none; padding: 3px 0; white-space: normal; }
+        .tbl-wrap td.num { text-align: left; }
+        .tbl-wrap td[data-label]::before {
+          content: attr(data-label); display: block; font-size: .72rem; font-weight: 700;
+          text-transform: uppercase; letter-spacing: .06em; color: var(--gold); margin-bottom: 1px;
+        }
+      }
+
+      button, a { -webkit-tap-highlight-color: transparent; }
+    </style>
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  
+  <link rel="canonical" href="https://protennis-player.github.io/research/musetti-play-style-research.html">
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/musetti-play-style-research.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/musetti-play-style-research-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/musetti-play-style-research.html">
+
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1,.hero h1{color:#14201a}.hero p,.meta{color:#44503f}.tu-footer__credit{color:#54656f}.phase-tabs button[aria-selected="true"]{color:#f6f4ee}}</style>
+</head>
+<body>
+  <header class="site-top">
+    <a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../index.html">Tennis Research</a>
+      <a class="active" href="index.html">Research Index</a>
+      <a href="../index.html#stroke-guides">Stroke Guides</a>
+      <a href="taichi-volley.html">Taichi Volley</a>
+      <a href="../podcast/index.html">Podcast</a>
+      <span class="lang-toggle"><a href="musetti-play-style-research.html" aria-current="page">EN</a> | <a href="musetti-play-style-research-vi.html">VI</a></span>
+          </nav>
+    <div class="site-right">Tennis Unified Library</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Musetti Play Style Research</div>
+  </div>
+
+    <div class="wrap">
+
+            <header class="hero">
+        <div class="kicker">Deep Research · Play Style</div>
+        <h1>Musetti&rsquo;s Play Style: Classic One-Hander, Modern Engine</h1>
+        <p class="lede">One long Davis Cup rally, read frame by frame: a classic one-handed backhand with two gears &mdash; drive and slice &mdash; a modern topspin forehand, and the footwork that buys the one-hander its time, set against the compact two-handed backhand across the net. Stroke mechanics come from the library&rsquo;s one-hander research; the reel shows the rally structure, court position, and shot selection around them.</p>
+        <div class="hero-meta">
+          <span class="chip">Backhand grip: <b>Eastern</b> (self-report)</span>
+          <span class="chip">Backhand spin: <b>2,324 rpm</b> (TennisViz, secondhand)</span>
+          <span class="chip">Career slice: <b>36.0%</b> of backhands (MCP)</span>
+          <span class="chip">Net clearance: <b>1.06 m</b> (TennisViz dataset)</span>
+        </div>
+        <div class="honesty">
+          <b>Read this first</b>
+          Two kinds of evidence are kept separate on this page. The Davis Cup reel is wide-angle broadcast footage: rally structure, footwork, stance, and shot choice are readable; grips, spin, and ball speed are not. Every number below comes from the library&rsquo;s one-handed backhand research &mdash; peer-reviewed benchmarks from collegiate and coach samples (labelled as benchmarks, never as Musetti-measured), tour tracking data, and Musetti&rsquo;s own lesson self-report. No peer-reviewed biomechanics exists for Musetti individually.
+        </div>
+      </header>
+
+      <section id="video">
+        <h2>The source reel</h2>
+        <p class="sec-intro">A 24-second crop from the official Davis Cup Facebook reel &mdash; &ldquo;Musetti is on fire&rdquo; &mdash; one extended baseline rally from the Final 8 in Bologna (Emilia-Romagna court branding), Musetti in blue for Italy against an opponent in red. The crop runs from mid-rally through Musetti&rsquo;s winning shot; the full reel closes with celebration close-ups. Real match footage; no AI-generated material.</p>
+        <div class="video-grid">
+          <figure class="vid">
+            <video controls playsinline preload="metadata" src="../media/musetti-play-style-research/rally_reel.mp4"></video>
+            <figcaption>
+              <b>Original reel &mdash; 24.0 s</b>
+              <span>1080&times;1920, 30 fps. One long rally: Musetti defends deep, works the backhand corner, and takes the point; the opponent in red answers from a compact base.</span><br />
+              <a class="dl" href="../media/musetti-play-style-research/rally_reel.mp4" download>Download original (MP4)</a>
+            </figcaption>
+          </figure>
+          <figure class="vid">
+            <video controls playsinline preload="metadata" src="../media/musetti-play-style-research/rally_slowmotion_0.5x.mp4"></video>
+            <figcaption>
+              <b>Slow motion &mdash; 0.5&times;</b>
+              <span>48.0 s. Best view of the split-step timing, the backhand unit turn, and the slice change-ups on stretched balls.</span><br />
+              <a class="dl" href="../media/musetti-play-style-research/rally_slowmotion_0.5x.mp4" download>Download slow motion (MP4)</a>
+            </figcaption>
+          </figure>
+        </div>
+        <figure class="contact">
+          <img src="../media/musetti-play-style-research/contact_sheet.jpg" alt="Contact sheet of the rally: Musetti in blue on the far side and his opponent in red on the near side exchanging baseline groundstrokes at the Davis Cup Final 8 in Bologna" loading="lazy" />
+          <figcaption><b>Contact sheet &mdash; frames across the 24-second crop.</b> The wide broadcast angle reads rally structure, court position, and footwork; grip bevels, spin, and ball speed cannot be read from these frames. Source: <a href="https://www.facebook.com/reel/2638106060001774/">Davis Cup reel</a> (official page). Mechanics: <a href="musetti-one-handed-backhand-research.html">Musetti One-Handed Backhand Research</a> and <a href="musetti-footwork-research.html">Musetti Footwork Research</a>, Tennis Unified Library.</figcaption>
+        </figure>
+      </section>
+
+      <section id="takeaways">
+        <h2>Executive takeaways</h2>
+        <div class="takeaways">
+          <div class="take">
+            <div class="n">01</div>
+            <h3>The classic one-hander has two gears</h3>
+            <p>Musetti&rsquo;s backhand is an Eastern grip (knuckle on the top bevel, by his own lesson account) set by the left hand, which changes the grip and pulls the racket back. From the same turn he drives with contact in front or slices to change pace &mdash; 36.0% of his career backhands are slices (Match Charting Project), 40% in the TennisViz dataset.</p>
+          </div>
+          <div class="take">
+            <div class="n">02</div>
+            <h3>The forehand is fully modern</h3>
+            <p>Semi-open loading, racket lag as the hips fire, heavy topspin shape with high net clearance (1.06 m in the TennisViz Top-30 dataset, the highest listed), and a full wrap finish. The close-up at the end of the reel shows the wrap clearly: arm across the body, racket finishing on the non-hitting side.</p>
+          </div>
+          <div class="take">
+            <div class="n">03</div>
+            <h3>Footwork buys the time the one-hander needs</h3>
+            <p>A one-handed backhand needs contact well in front &mdash; 0.59 m in front of the body in the collegiate benchmark, vs 0.40 m for two-handers. Musetti&rsquo;s split-step, adjustment steps, and recovery are what create that space against an opponent whose two-hander works from a shorter backswing and a more compact base.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="phases">
+        <h2>Phase by phase</h2>
+        <p class="sec-intro">Eight phases across the rally. Phases labelled &ldquo;observed&rdquo; come from the reel frames; mechanics and numbers come from the library&rsquo;s one-hander research, with population labels kept explicit &mdash; collegiate benchmarks are not Musetti measurements.</p>
+        <div class="phase-tabs" role="tablist" aria-label="Play style phases">
+          <button role="tab" id="tab-split" aria-controls="panel-split" aria-selected="true">1 · Split-step &amp; read</button>
+          <button role="tab" id="tab-turn" aria-controls="panel-turn" aria-selected="false">2 · Unit turn</button>
+          <button role="tab" id="tab-drive" aria-controls="panel-drive" aria-selected="false">3 · Backhand drive</button>
+          <button role="tab" id="tab-slice" aria-controls="panel-slice" aria-selected="false">4 · Slice change-up</button>
+          <button role="tab" id="tab-fhload" aria-controls="panel-fhload" aria-selected="false">5 · Forehand load &amp; lag</button>
+          <button role="tab" id="tab-fhcontact" aria-controls="panel-fhcontact" aria-selected="false">6 · Forehand contact &amp; wrap</button>
+          <button role="tab" id="tab-recovery" aria-controls="panel-recovery" aria-selected="false">7 · Recovery</button>
+          <button role="tab" id="tab-opponent" aria-controls="panel-opponent" aria-selected="false">8 · Across the net</button>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-split" aria-labelledby="tab-split">
+          <span class="verdict">Observed from the reel</span>
+          <h3>Split-step &amp; read &mdash; the rally&rsquo;s metronome</h3>
+          <ul>
+            <li>Musetti split-steps as the opponent strikes, lands balanced on both feet, and moves first with the outside foot &mdash; visible on nearly every exchange in the crop. The landing timing matches the elite return-group pattern documented in the library&rsquo;s footwork research: take-off around opponent contact, landing roughly 130&ndash;160 ms after it (general elite data, not Musetti-measured).</li>
+            <li>His ready position sits a step behind the baseline in defence and creeps forward when the rally ball drops short &mdash; court position is managed shot by shot, not fixed.</li>
+          </ul>
+          <p class="src">Sources: Davis Cup reel frames (observed); Musetti Footwork Research (split-step timing benchmarks, elite-general).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-turn" aria-labelledby="tab-turn" hidden>
+          <span class="verdict">Player self-report + observed</span>
+          <h3>Unit turn &mdash; the left hand does the prep</h3>
+          <ul>
+            <li>Musetti&rsquo;s own lesson account: he waits in a neutral grip, then the <strong>left hand on the throat changes the grip and pulls the racket back</strong> &mdash; &ldquo;not the right hand&rdquo; &mdash; while the shoulders turn and the feet follow. The reel&rsquo;s backhand preparations show exactly that: non-hitting hand on the throat through the turn.</li>
+            <li>Coil depth: collegiate one-handers reach 117&ndash;130&deg; of shoulder alignment at the end of the backswing (90&deg; = perpendicular to the baseline). That is a benchmark range, not a Musetti measurement &mdash; but the frames show a full turn, chin toward the front shoulder, before the forward swing starts.</li>
+            <li>Stance follows time available, again per his lesson: closed when there is time, open and low-wide when rushed.</li>
+          </ul>
+          <p class="src">Sources: Musetti lesson summary (self-report); Genevois 2015 / Reid &amp; Elliott 2002 (coil benchmarks, collegiate); Davis Cup reel frames (turn, observed).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-drive" aria-labelledby="tab-drive" hidden>
+          <span class="verdict">Canon benchmarks + observed</span>
+          <h3>Backhand drive &mdash; the long lever, contact in front</h3>
+          <ul>
+            <li><strong>Grip:</strong> Eastern backhand, index knuckle on the top bevel, shifting slightly by target &mdash; a touch more open cross-court, closer to Continental down the line (self-report). As a junior he was near-Continental; claims of an &ldquo;extreme&rdquo; grip are refuted by his own account.</li>
+            <li><strong>Contact:</strong> well in front of the front foot, arm extended but not locked &mdash; measured elbow angle at impact is ~164&deg; for topspin one-handers (collegiate benchmark), not a locked 180&deg; and not the 135&deg; model sometimes taught. The collegiate contact benchmark is 0.59 m in front of the body.</li>
+            <li><strong>Spin:</strong> 2,324 rpm topspin backhand (TennisViz, secondhand, 52-week ATP window) with a 60/40 topspin/slice split in the same dataset. His down-the-line backhand is, in his own words, his &ldquo;lethal weapon&rdquo; &mdash; aggregate charting percentages for it could not be verified.</li>
+            <li><strong>Wrist:</strong> measured data show skilled one-handers keep the wrist relatively fixed and extended through impact for stability &mdash; there is no measured &ldquo;snap into supination&rdquo; event, whatever the coaching cue says.</li>
+          </ul>
+          <p class="src">Sources: Musetti lesson (grip, self-report); Genevois 2015, Reid &amp; Elliott 2002, Wang &amp; Lin 2005 (benchmarks); TennisViz via Fault or Fiction (spin, secondhand); Davis Cup reel frames (drive shape, observed).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-slice" aria-labelledby="tab-slice" hidden>
+          <span class="verdict">Canon data + observed</span>
+          <h3>Slice change-up &mdash; the second gear</h3>
+          <ul>
+            <li>On stretched backhand-side balls in the reel, Musetti drops into the one-handed slice: racket head high-to-low, ball kept low and skidding, buying recovery time and breaking the rally rhythm. It is a rhythm tool first, a defensive tool second.</li>
+            <li>Frequency is data-backed: 36.0% of career backhands sliced (Match Charting Project, 153 matches) and 40% in the TennisViz dataset &mdash; two datasets, two periods; both say slice is a core gear, not an emergency shot.</li>
+            <li>Mechanically, topspin and slice one-handers differ mainly at the shoulder (flexion+abduction vs extension+abduction); elbow angle at impact is ~170&deg; for backspin vs ~164&deg; for topspin (collegiate benchmarks). The &ldquo;same shoulder turn disguise&rdquo; is a coaching observation &mdash; no measured evidence was found for it.</li>
+          </ul>
+          <p class="src">Sources: MCP career leaders; TennisViz dataset (secondhand); King 2011 via Genevois 2015 (shoulder/elbow benchmarks); Davis Cup reel frames (slice usage, observed).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-fhload" aria-labelledby="tab-fhload" hidden>
+          <span class="verdict">Observed from the reel</span>
+          <h3>Forehand load &amp; lag &mdash; the modern half</h3>
+          <ul>
+            <li>Where the backhand is classical, the forehand is contemporary: semi-open stance loading on the outside leg, unit turn with the racket taken back by the body&rsquo;s coil rather than the arm, then visible lag &mdash; the racket head trailing as the hips fire &mdash; before the forward swing.</li>
+            <li>The frames show the drop below the ball and the low-to-high path that produces his heavy shape: the ball clears the net with margin and dips, consistent with the 1.06 m average net clearance in the TennisViz Top-30 dataset (highest listed; dataset figure, not measured from this rally).</li>
+          </ul>
+          <p class="src">Sources: Davis Cup reel frames (load/lag/path, observed); TennisViz dataset via Fault or Fiction (clearance, secondhand).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-fhcontact" aria-labelledby="tab-fhcontact" hidden>
+          <span class="verdict">Observed from the reel</span>
+          <h3>Forehand contact &amp; wrap &mdash; full finish</h3>
+          <ul>
+            <li>Contact is in front, on the rise from semi-open stances, and the finish is the full modern wrap: arm across the body, racket ending on the non-hitting side. The reel&rsquo;s closing close-up (~47 s) shows the wrap mid-finish &mdash; the clearest single frame of the stroke in the clip.</li>
+            <li>Ball speed and spin for these forehands cannot be read from broadcast frames and are not claimed. The forehand is described by shape and path only.</li>
+          </ul>
+          <p class="src">Source: Davis Cup reel frames (contact zone and finish, observed).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-recovery" aria-labelledby="tab-recovery" hidden>
+          <span class="verdict">Observed from the reel</span>
+          <h3>Recovery &mdash; the third of footwork</h3>
+          <ul>
+            <li>After wide balls Musetti recovers with crossover steps back toward the middle, re-splits, and is balanced before the next opponent contact &mdash; the pattern the library&rsquo;s footwork research calls the third of footwork: the shot is only finished when the recovery is.</li>
+            <li>Across a 30+ shot rally this is the visible difference-maker: he is repeatedly set early enough to choose drive or slice, rather than reacting late with whichever stroke fits.</li>
+          </ul>
+          <p class="src">Sources: Davis Cup reel frames (recovery pattern, observed); Musetti Footwork Research (recovery framework).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-opponent" aria-labelledby="tab-opponent" hidden>
+          <span class="verdict">Observed + benchmarks; identity unverified</span>
+          <h3>Across the net &mdash; the compact two-hander</h3>
+          <ul>
+            <li>The opponent (red kit; identity not readable from the frames &mdash; no scorebug or name graphic) prepares the backhand with both hands staying on the grip through a shorter take-back, and contacts closer to the body from a compact base. The measured benchmark gap: two-handed contact ~0.40 m in front of the body vs ~0.59 m for one-handers (collegiate).</li>
+            <li>Separation angle at contact tells the same story: two-handers average &minus;6.4&deg; (shoulders rotated beyond hips) vs +9.2&deg; for one-handers (Stepien 2011, coach sample) &mdash; the two-hander can rotate through contact with the second hand stabilising the racket; the one-hander must win its contact point with footwork and early preparation instead.</li>
+            <li>What the two-hander gives up in this rally is variety: no slice gear appears on that side, and the compact base covers less court per step than Musetti&rsquo;s longer recovery strides.</li>
+          </ul>
+          <p class="src">Sources: Davis Cup reel frames (preparation/base, observed); Reid &amp; Elliott 2002, Stepien 2011 (contact/separation benchmarks). Opponent identity: could not verify.</p>
+        </div>
+      </section>
+
+      <section id="contrast">
+        <h2>One hand vs two &mdash; the contrast in numbers</h2>
+        <p class="sec-intro">Benchmarks from the library&rsquo;s one-hander research. Population labels matter: these are collegiate and coach samples plus tour tracking &mdash; not measurements of either player in this rally.</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>Measure</th><th>One-handed (Musetti side)</th><th>Two-handed (opponent side)</th><th>Source / population</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="Measure">Contact point in front of body</td><td data-label="One-handed">0.59 m</td><td data-label="Two-handed">0.40 m</td><td data-label="Source">Reid &amp; Elliott 2002, 18 male collegiate</td></tr>
+              <tr><td data-label="Measure">Separation angle at contact</td><td data-label="One-handed">+9.2&deg; (shoulders behind hips)</td><td data-label="Two-handed">&minus;6.4&deg; (shoulders beyond hips)</td><td data-label="Source">Stepien 2011, coach sample</td></tr>
+              <tr><td data-label="Measure">Elbow angle at impact (topspin)</td><td data-label="One-handed">~164&deg; (not locked)</td><td data-label="Two-handed">&mdash;</td><td data-label="Source">Genevois 2015 review, collegiate</td></tr>
+              <tr><td data-label="Measure">Slice share of backhands</td><td data-label="One-handed">36.0% career (MCP); 40% (TennisViz)</td><td data-label="Two-handed">No slice gear observed in this rally</td><td data-label="Source">MCP career leaders; TennisViz dataset</td></tr>
+              <tr><td data-label="Measure">Backhand spin</td><td data-label="One-handed">2,324 rpm topspin (TennisViz, secondhand)</td><td data-label="Two-handed">Not measured for this opponent</td><td data-label="Source">TennisViz 52-week ATP window</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="src">Spin definitions differ across datasets (all-backhand incl. slice vs topspin-only) &mdash; never compare across definitions. MCP = volunteer shot-charting, not official tracking.</p>
+      </section>
+
+      <section id="drills">
+        <h2>Club-player translation &mdash; 3.0 to 5.0 NTRP</h2>
+        <p class="sec-intro">Three practices drawn from the checkpoints above. Each is labelled by evidence type &mdash; player self-report, measured-basis, or coaching translation &mdash; so none borrows authority it does not have.</p>
+        <div class="drill-grid">
+          <div class="drill">
+            <h3>1 · Left-hand takeback drill <span class="src">(player self-report)</span></h3>
+            <p>Musetti&rsquo;s own prep cue: the left hand changes the grip and pulls the racket back; the hitting hand just goes along. Shadow it first: ready position, left hand on the throat, turn and pull back, freeze with the front shoulder pointing at the net.</p>
+            <ul>
+              <li>10 shadow reps, then 10 hand-fed balls at 50% pace.</li>
+              <li>Cue: &ldquo;left hand turns, right hand relaxes.&rdquo;</li>
+              <li>Check the grip lands Eastern (knuckle on top bevel) without looking.</li>
+            </ul>
+          </div>
+          <div class="drill">
+            <h3>2 · Same turn, two finishes <span class="src">(coaching translation)</span></h3>
+            <p>From one unit turn, alternate the drive (contact well in front, finish high) and the slice (racket head high-to-low, ball low and skidding). Same preparation, two gears &mdash; the variety that makes the one-hander hard to read.</p>
+            <ul>
+              <li>5 drives, 5 slices, repeat &times;3 from the backhand corner.</li>
+              <li>Drive target: deep cross-court. Slice target: low, landing inside the service line&rsquo;s depth band.</li>
+              <li>If the slice floats, the racket head started too low &mdash; start above the ball.</li>
+            </ul>
+          </div>
+          <div class="drill">
+            <h3>3 · Split-step + recovery loop <span class="src">(measured-basis footwork)</span></h3>
+            <p>The one-hander&rsquo;s contact point (0.59 m benchmark) is earned with feet, not arm. Partner feeds alternate corners; split-step on their contact, hit, crossover-recover to the middle, re-split before the next feed.</p>
+            <ul>
+              <li>3 sets of 8 balls, full recovery between sets.</li>
+              <li>Score yourself on being balanced at contact, not on winners.</li>
+              <li>Late and stretched? That is the slice ball &mdash; use gear two, then recover.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="dont">
+          <h3>What not to copy</h3>
+          <ul>
+            <li><strong>A locked 180&deg; elbow or a 135&deg; lever</strong> &mdash; measured impact elbow is ~164&deg;/170&deg;; the locked-arm model conflicts with peer-reviewed data.</li>
+            <li><strong>An extreme backhand grip</strong> &mdash; Musetti explicitly moved away from extremes; his grip is Eastern and shifts slightly by target.</li>
+            <li><strong>An active wrist &ldquo;snap&rdquo;</strong> &mdash; measured pattern is a stable, extended wrist; supination happens inside that system, it is not a conscious flick.</li>
+            <li><strong>Freezing the shoulders sideways through impact</strong> &mdash; measured rotation by contact is ~51&deg; in the collegiate benchmark; let the rotation finish after contact instead.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="limits">
+        <h2>Frame-reading limits</h2>
+        <div class="plain-list">
+          <ul>
+            <li>The source reel is a 24-second crop of a 48.8-second edited highlight. It contains <strong>one rally</strong>; rally structure, court position, stance, and shot choice are readable, and that is the extent of what the footage itself establishes.</li>
+            <li>Musetti plays most of the rally on the <strong>far side</strong> in the wide broadcast angle. Grip bevels, exact contact height, and joint angles <strong>cannot be read reliably</strong> at that distance; every such figure on this page comes from the library research, labelled by population.</li>
+            <li>Slow motion here is a uniform 0.5&times; stretch of 30 fps footage. It aids viewing but adds no temporal resolution: contact-frame events cannot be resolved from it.</li>
+            <li>The opponent&rsquo;s backhand preparation is <strong>consistent with</strong> a two-handed backhand (both hands on the grip through the take-back in visible frames), but two hands at contact cannot be proven from this angle &mdash; and the opponent&rsquo;s identity is not readable at all (no scorebug or name graphic).</li>
+            <li>Ball speed, spin, and launch angle for every shot in the rally are <strong>not measurable</strong> from these frames. The 2,324 rpm and 1.06 m figures are dataset values (TennisViz), not readings from this point.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="unverified">
+        <h2>Could not verify</h2>
+        <p class="sec-intro">Stated plainly, so nothing on this page borrows authority it does not have:</p>
+        <div class="plain-list">
+          <ul>
+            <li>The <strong>opponent&rsquo;s identity</strong> &mdash; no scorebug, name graphic, or caption in the reel identifies him; he is described only as the right-hander in red.</li>
+            <li>That the opponent&rsquo;s backhand is two-handed <strong>at contact</strong> &mdash; preparation frames are consistent with it; the wide angle cannot prove it.</li>
+            <li>Musetti&rsquo;s <strong>exact average backhand speed</strong> &mdash; the TennisViz source carries it as a chart image only; it was not extracted and is not quoted.</li>
+            <li>Any <strong>Musetti-specific joint angle</strong> (elbow, shoulder, wrist) &mdash; no peer-reviewed biomechanics exists for him individually; all angles here are collegiate/coach benchmarks.</li>
+            <li>Musetti&rsquo;s aggregate <strong>down-the-line backhand percentage</strong> &mdash; charting aggregates could not be verified; only his self-report (&ldquo;lethal weapon&rdquo;) is stated.</li>
+            <li>Ball <strong>speed, spin, or placement</strong> for any shot in this rally, and the rally&rsquo;s score context beyond Final 8 branding.</li>
+            <li>Whether the slice is truly <strong>disguised from the same shoulder turn</strong> as a measured event &mdash; coaching observation only; no measured evidence found.</li>
+            <li>Drill <strong>efficacy</strong> &mdash; the practices above are checkpoint translations; no controlled study of them was sourced.</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer>
+        Research compiled 2026-11-29. Mechanics, benchmarks, and tracking figures are from the Tennis Unified Library&rsquo;s one-handed backhand research (Guide #05 research report, 2026-11-28) with population labels preserved; the Davis Cup Final 8 reel documents rally structure, footwork, and shot selection only. Related reading: <a href="musetti-footwork-research.html">Musetti Footwork Research</a> · <a href="musetti-one-handed-backhand-research.html">Musetti One-Handed Backhand Research</a> · <a href="../posts/05_one_handed_bh.html">Guide #05: 5 Masterclasses in the One-Handed Backhand</a>.
+      </footer>
+
+    </div>
+
+    <script>
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.phase-tabs [role="tab"]'));
+        function select(tab) {
+          tabs.forEach(function (t) {
+            var on = t === tab;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            var panel = document.getElementById(t.getAttribute('aria-controls'));
+            if (panel) panel.hidden = !on;
+          });
+        }
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener('click', function () { select(tab); });
+          tab.addEventListener('keydown', function (e) {
+            var j = null;
+            if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+            if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+            if (j !== null) { e.preventDefault(); select(tabs[j]); tabs[j].focus(); }
+          });
+        });
+      })();
+    </script>
+  
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Research navigation">
+      <a href="index.html">← Research Index</a>
+      <a href="index.html">All Research</a>
+      <a href="musetti-one-handed-backhand-research.html">Musetti One-Handed Backhand Research →</a>
+    </nav>
+
+    <footer class="tu-footer">
+      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Unified Library · Tennis Future Lab · <a href="index.html">Research Index</a></div>
+    </footer>
+  </div>
+</body>
+</html>
