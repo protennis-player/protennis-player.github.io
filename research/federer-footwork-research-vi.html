@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+<link rel="stylesheet" href="../styles.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Nghiên cứu bộ chân Federer: Thắng giữa các cú đánh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f6f4ee;
+        --surface: #fffdf8;
+        --surface-2: #efeadf;
+        --ink: #1c2420;
+        --ink-soft: #45514a;
+        --line: #d8d2c2;
+        --court: #1e5c40;
+        --court-deep: #14402c;
+        --gold: #a97c1f;
+        --gold-soft: #f0e3c2;
+        --warn-bg: #f7ecd4;
+        --warn-line: #c9a44a;
+        --blue: #24506e;
+        --chip-bg: #e7ecdf;
+        --shadow: 0 1px 3px rgba(28,36,32,.10), 0 8px 24px rgba(28,36,32,.06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121714;
+          --surface: #1a201c;
+          --surface-2: #232a25;
+          --ink: #ece9df;
+          --ink-soft: #b3bcb2;
+          --line: #3a423a;
+          --court: #4fae7f;
+          --court-deep: #8fd0ae;
+          --gold: #d9ab4e;
+          --gold-soft: #3a3220;
+          --warn-bg: #2e2817;
+          --warn-line: #8a7335;
+          --blue: #7fb3d5;
+          --chip-bg: #26332a;
+          --shadow: 0 1px 3px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.62;
+      }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px 72px; }
+      h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; line-height: 1.15; margin: 0; }
+      h2 { font-size: clamp(1.55rem, 3.4vw, 2.05rem); font-weight: 700; margin-bottom: 10px; }
+      h3 { font-size: 1.18rem; font-weight: 600; }
+      p { margin: 0 0 12px; }
+      a { color: var(--court); text-underline-offset: 3px; }
+      @media (prefers-color-scheme: dark) { a { color: var(--court); } }
+      section { margin-top: 56px; }
+      .sec-intro { color: var(--ink-soft); max-width: 68ch; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 44px 0 8px; }
+      .hero .kicker {
+        font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+        color: var(--court); margin-bottom: 14px;
+      }
+      .hero h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); font-weight: 700; max-width: 16ch; }
+      .hero .lede { font-size: 1.13rem; color: var(--ink-soft); max-width: 64ch; margin-top: 16px; }
+      .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+      .chip {
+        background: var(--chip-bg); border: 1px solid var(--line); border-radius: 999px;
+        padding: 6px 13px; font-size: .85rem; font-weight: 600;
+      }
+      .chip b { color: var(--court-deep); }
+      @media (prefers-color-scheme: dark) { .chip b { color: var(--court); } }
+      .honesty {
+        margin-top: 22px; border: 1px solid var(--warn-line); background: var(--warn-bg);
+        border-radius: 10px; padding: 14px 18px; font-size: .95rem; max-width: 76ch;
+      }
+      .honesty b { display: block; margin-bottom: 4px; }
+
+      /* ---------- Video ---------- */
+      .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+      @media (max-width: 720px) { .video-grid { grid-template-columns: 1fr; } }
+      figure.vid { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+      figure.vid video { width: 100%; display: block; aspect-ratio: 9/16; max-height: 560px; background: #000; object-fit: contain; }
+      figure.vid figcaption { padding: 12px 16px 14px; }
+      figure.vid figcaption b { display: block; font-size: .98rem; }
+      figure.vid figcaption span { color: var(--ink-soft); font-size: .88rem; }
+      .dl { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 2px; font-weight: 600; font-size: .9rem; }
+      .contact { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+      .contact img { width: 100%; display: block; }
+      .contact figcaption { padding: 12px 16px 14px; font-size: .9rem; color: var(--ink-soft); margin: 0; }
+      .contact figcaption b { color: var(--ink); }
+
+      /* ---------- Takeaways ---------- */
+      .takeaways { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
+      @media (max-width: 720px) { .takeaways { grid-template-columns: 1fr; } }
+      .take {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 16px 18px; box-shadow: var(--shadow);
+      }
+      .take .n { font-family: "IBM Plex Mono", monospace; font-size: .8rem; color: var(--gold); font-weight: 500; }
+      .take h3 { margin: 4px 0 6px; }
+      .take p { font-size: .95rem; color: var(--ink-soft); margin: 0; }
+
+      /* ---------- Phase tabs ---------- */
+      .phase-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+      .phase-tabs button {
+        font: inherit; font-weight: 600; font-size: .92rem; cursor: pointer;
+        min-height: 40px; padding: 8px 15px; border-radius: 999px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      }
+      .phase-tabs button[aria-selected="true"] { background: var(--court); border-color: var(--court); color: #10160f; }
+      @media (prefers-color-scheme: dark) { .phase-tabs button[aria-selected="true"] { color: #0e1512; } }
+      .phase-panel {
+        margin-top: 14px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 12px; padding: 22px 24px; box-shadow: var(--shadow);
+      }
+      .phase-panel h3 { font-size: 1.3rem; margin-bottom: 8px; }
+      .phase-panel ul { margin: 8px 0 12px; padding-left: 20px; }
+      .phase-panel li { margin-bottom: 6px; }
+      .src { font-size: .85rem; color: var(--ink-soft); }
+      .verdict {
+        display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+        padding: 3px 10px; border-radius: 999px; background: var(--gold-soft); color: var(--gold);
+        border: 1px solid var(--warn-line); margin-bottom: 10px;
+      }
+
+      /* ---------- Tables & stats ---------- */
+      .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); margin-top: 14px; }
+      table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+      th, td { padding: 11px 14px; text-align: left; vertical-align: top; }
+      th { background: var(--surface-2); font-weight: 700; border-bottom: 2px solid var(--line); white-space: nowrap; }
+      td { border-bottom: 1px solid var(--line); }
+      tr:last-child td { border-bottom: none; }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+      @media (max-width: 900px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 480px) { .stat-grid { grid-template-columns: 1fr; } }
+      .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .stat .big { font-family: "Source Serif 4", Georgia, serif; font-size: 2rem; font-weight: 700; color: var(--court-deep); line-height: 1.05; }
+      @media (prefers-color-scheme: dark) { .stat .big { color: var(--court); } }
+      .stat .lab { font-weight: 700; font-size: .92rem; margin-top: 4px; }
+      .stat .note { font-size: .84rem; color: var(--ink-soft); margin-top: 4px; }
+      .frame-note {
+        border: 1px solid var(--line); border-left: 5px solid var(--court);
+        background: var(--surface); border-radius: 8px; padding: 14px 18px; margin-top: 16px; font-size: .95rem;
+      }
+      .chart-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; box-shadow: var(--shadow); margin-top: 16px; }
+      .chart-card h3 { margin-bottom: 4px; }
+      .chart-card .cap { font-size: .87rem; color: var(--ink-soft); margin-bottom: 14px; }
+      .chart-card svg { width: 100%; height: auto; display: block; }
+
+      /* ---------- Drills ---------- */
+      .drill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
+      @media (max-width: 720px) { .drill-grid { grid-template-columns: 1fr; } }
+      .drill { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .drill h3 { margin-bottom: 6px; }
+      .drill p, .drill li { font-size: .95rem; color: var(--ink-soft); }
+      .drill ul { margin: 6px 0 0; padding-left: 20px; }
+      .dont { border: 1px solid var(--warn-line); background: var(--warn-bg); border-radius: 12px; padding: 18px 20px; margin-top: 16px; }
+      .dont h3 { margin-bottom: 8px; }
+      .dont ul { margin: 0; padding-left: 20px; }
+      .dont li { margin-bottom: 5px; font-size: .95rem; }
+
+      .plain-list { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; box-shadow: var(--shadow); margin-top: 14px; }
+      .plain-list ul { margin: 0; padding-left: 20px; }
+      .plain-list li { margin-bottom: 8px; font-size: .95rem; }
+      .plain-list li:last-child { margin-bottom: 0; }
+
+      .sources { font-size: .92rem; }
+      .sources li { margin-bottom: 10px; }
+      .sources .tag { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--gold); }
+      footer { margin-top: 64px; border-top: 1px solid var(--line); padding-top: 18px; font-size: .87rem; color: var(--ink-soft); }
+      /* ---------- Tables stack on phones (no sideways scroll) ---------- */
+      @media (max-width: 640px) {
+        .tbl-wrap { overflow-x: visible; }
+        .tbl-wrap table, .tbl-wrap thead, .tbl-wrap tbody, .tbl-wrap tr, .tbl-wrap th, .tbl-wrap td { display: block; width: auto; }
+        .tbl-wrap thead { position: absolute; left: -9999px; top: -9999px; }
+        .tbl-wrap tr { padding: 10px 14px 12px; border-bottom: 1px solid var(--line); }
+        .tbl-wrap tr:last-child { border-bottom: none; }
+        .tbl-wrap td { border-bottom: none; padding: 3px 0; white-space: normal; }
+        .tbl-wrap td.num { text-align: left; }
+        .tbl-wrap td[data-label]::before {
+          content: attr(data-label); display: block; font-size: .72rem; font-weight: 700;
+          text-transform: uppercase; letter-spacing: .06em; color: var(--gold); margin-bottom: 1px;
+        }
+      }
+
+      button, a { -webkit-tap-highlight-color: transparent; }
+    </style>
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  
+  <link rel="canonical" href="https://protennis-player.github.io/research/federer-footwork-research-vi.html">
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/federer-footwork-research.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/federer-footwork-research-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/federer-footwork-research.html">
+
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1{color:#14201a}}</style>
+</head>
+<body>
+<header class="site-top">
+    <a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a>
+    <nav class="site-nav" aria-label="Các mục">
+      <a href="../index-vi.html">Nghiên cứu quần vợt</a>
+      <a class="active" href="index-vi.html">Mục lục nghiên cứu</a>
+      <a href="../index-vi.html#stroke-guides">Hướng dẫn cú đánh</a>
+      <a href="taichi-volley-vi.html">Volley Thái Cực</a>
+      <span class="lang-toggle"><a href="federer-footwork-research.html">EN</a> | <a href="federer-footwork-research-vi.html" aria-current="page">VI</a></span>
+          </nav>
+    <div class="site-right">Tennis Unified Library</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index-vi.html">Nghiên cứu quần vợt</a> / <a href="index-vi.html">Mục lục nghiên cứu</a> / Nghiên cứu bộ chân Federer</div>
+  </div>
+
+    <div class="wrap">
+
+      <header class="hero">
+        <div class="kicker">Nghiên cứu chuyên sâu · Chỉ bộ chân</div>
+        <h1>Bộ chân của Federer, thắng giữa các cú đánh</h1>
+        <p class="lede">Những gì chuẩn bước nhảy tách chân và hồi vị của Tennis Unified Library &mdash; cùng các chuẩn thời gian đỉnh cao đã được đo &mdash; xác lập về chu trình di chuyển đằng sau mỗi quả bóng trong pha bóng, đi kèm reel Tennis Channel về Federer trên sân đất nện Geneva. Các nguyên lý dưới đây lấy từ các bài viết chuẩn của thư viện; reel cho thấy chu trình lặp lại, cú đánh này nối cú đánh khác, trong một pha bóng.</p>
+        <div class="hero-meta">
+          <span class="chip">Tiếp đất bước nhảy tách chân: <b>~131&ndash;156 ms</b> sau khi đối thủ chạm bóng</span>
+          <span class="chip">Di chuyển ở: <b>~177 ms</b></span>
+          <span class="chip">Hồi vị: <b>1/3</b> của bộ chân</span>
+          <span class="chip">Chu trình: <b>tách chân &rarr; đánh &rarr; hồi vị &rarr; tách chân</b></span>
+        </div>
+        <div class="honesty">
+          <b>Đọc phần này trước</b>
+          Các con số thời gian trên trang này là chuẩn mực đỉnh cao chung đo trên các nhóm tay vợt chuyên gia đỡ giao bóng (Navia et al. 2022; Mecheri et al. 2019). Chưa có nghiên cứu bình duyệt nào đo thời gian bước nhảy tách chân, loại bước đầu tiên hay khoảng cách hồi vị của Federer, và trang này không khẳng định số nào như vậy. Các nguyên lý di chuyển lấy từ các bài viết chuẩn của thư viện về bước nhảy tách chân và bộ chân hồi vị. Reel Geneva dưới đây là một pha bóng từ một góc máy với đối thủ ngoài khung hình: nó ghi lại chu trình &mdash; đáp xuống, tách chân, di chuyển, đánh, hồi vị, tách chân lại &mdash; nhưng không thể căn thời gian bước tách chân theo lúc đối thủ chạm bóng.
+        </div>
+      </header>
+
+      <section id="video">
+        <h2>Reel nguồn</h2>
+        <p class="sec-intro">Đoạn cắt 12 giây từ reel Facebook chính thức của Tennis Channel &mdash; &ldquo;Welcoming clay season in style&rdquo;, sân đất nện Geneva (biển Gonet / EVA Open). Đoạn cắt mở đầu bằng cú đáp xuống sau giao bóng và theo một pha bóng: hồi vị bằng bước nhảy tách chân, các bước đầu tiên ngang sang hai cánh, các bước điều chỉnh trước tiếp xúc, các bước hồi vị về phía tâm sân, và bước nhảy tách chân tiếp theo. Hình ảnh trận đấu thật; không có chất liệu do AI tạo.</p>
+        <div class="video-grid">
+          <figure class="vid">
+            <video controls playsinline preload="metadata" src="../media/federer-footwork-research/footwork_reel.mp4"></video>
+            <figcaption>
+              <b>Reel gốc &mdash; 12,0 giây</b>
+              <span>1080&times;1920, 60 fps. Đáp xuống sau giao bóng dẫn vào di chuyển trong pha bóng; bàn chân luôn trong khung hình, khung toàn thân.</span><br />
+              <a class="dl" href="../media/federer-footwork-research/footwork_reel.mp4" download>Tải bản gốc (MP4)</a>
+            </figcaption>
+          </figure>
+          <figure class="vid">
+            <video controls playsinline preload="metadata" src="../media/federer-footwork-research/footwork_slowmotion_0.5x.mp4"></video>
+            <figcaption>
+              <b>Chuyển động chậm &mdash; 0,5&times;</b>
+              <span>24,0 giây. Góc nhìn tốt nhất về chuyển tiếp đáp xuống-sang-tách chân và các bước điều chỉnh nhỏ trước mỗi lần tiếp xúc.</span><br />
+              <a class="dl" href="../media/federer-footwork-research/footwork_slowmotion_0.5x.mp4" download>Tải bản chậm (MP4)</a>
+            </figcaption>
+          </figure>
+        </div>
+        <figure class="contact">
+          <img src="../media/federer-footwork-research/contact_sheet.jpg" alt="Bảng khung hình của reel: Federer đáp xuống sau giao bóng trên sân đất nện Geneva, bước nhảy tách chân, di chuyển ngang sang phía thuận tay và trái tay, điều chỉnh trước tiếp xúc, và hồi vị về phía tâm sân" loading="lazy" />
+          <figcaption><b>Bảng khung hình &mdash; các khung dọc đoạn cắt 12 giây.</b> Trình tự đọc từ trái sang phải: đáp xuống trong đường cuối sân sau giao bóng, hồi vị ngay bằng bước nhảy tách chân, các bước đầu tiên sang phía thuận tay và trái tay, các bước điều chỉnh nhỏ đặt khoảng cách tiếp xúc, các bước hồi vị về phía tâm sân, rồi bước nhảy tách chân lại trước quả bóng tiếp theo. Đối thủ không bao giờ trong khung hình, nên thời gian bước tách chân theo lúc đối thủ chạm bóng không thể đọc từ các khung này. Nguồn: <a href="https://www.facebook.com/reel/26248261824838963/">reel Tennis Channel</a> (trang chính thức). Nguyên lý: <a href="https://tenniskb.github.io/fundamentals/footwork/split-step/">&ldquo;The Split Step&rdquo;</a> và <a href="https://tenniskb.github.io/fundamentals/footwork/recovery-footwork/">&ldquo;Recovery Footwork&rdquo;</a>, Tennis Unified Library.</figcaption>
+        </figure>
+      </section>
+
+      <section id="takeaways">
+        <h2>Điểm rút ra chính</h2>
+        <div class="takeaways">
+          <div class="take">
+            <div class="n">01</div>
+            <h3>Bước nhảy tách chân tiếp đất khi đối thủ đánh bóng &mdash; chân đã nạp sẵn, sẵn sàng cả hai phía</h3>
+            <p>Định nghĩa chuẩn: bước nhảy tách chân là một cú nhảy nhỏ căn thời điểm, nạp trước cơ chân và đồng bộ hệ thần kinh ngay trước khi đối thủ đánh bóng, với bàn chân tiếp đất khi vợt của đối thủ chạm bóng &mdash; cho phép di chuyển bùng nổ tức thì theo mọi hướng. Các tay đỡ giao bóng đỉnh cao đã được đo tiếp đất ~131&ndash;156 ms sau tiếp xúc và di chuyển ở ~177 ms. Gợi ý huấn luyện và số đo mô tả cùng một ý định ở độ chính xác khác nhau.</p>
+          </div>
+          <div class="take">
+            <div class="n">02</div>
+            <h3>Bước đầu tiên đạp từ chân ngoài; các bước điều chỉnh nhỏ đặt khoảng cách tiếp xúc</h3>
+            <p>Bước đầu tiên bùng nổ bắt đầu từ bước tách chân đã nạp sẵn. Các bước di chuyển lớn hơn bao phủ khoảng cách tới bóng; rồi các bước điều chỉnh nhỏ, nhanh tinh chỉnh vị trí cuối cùng để tiếp xúc diễn ra thăng bằng, ở đúng khoảng cách &mdash; không với tới, không bị ép sát.</p>
+          </div>
+          <div class="take">
+            <div class="n">03</div>
+            <h3>Hồi vị là một phần ba của bộ chân &mdash; tách chân lại trước mỗi quả bóng tiếp theo</h3>
+            <p>Chuẩn: hồi vị là một phần ba thường bị bỏ quên của bộ chân quần vợt &mdash; tiếp cận và tiếp xúc là hai phần còn lại. Sau mỗi cú đánh, người chơi phải thu hồi về vị trí sân tối ưu, và các tay vợt đỉnh cao dùng bước nhảy tách chân trước quả bóng tiếp theo, không chỉ để bắt đầu pha bóng. Đừng bao giờ đứng phẳng chân sau một cú đánh.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="phases">
+        <h2>Từng giai đoạn</h2>
+        <p class="sec-intro">Bảy giai đoạn, từ đáp xuống sau giao bóng tới bước nhảy tách chân tiếp theo. Reel ghi lại trình tự; các bài viết chuẩn cung cấp nguyên lý; các con số mili-giây là chuẩn mực đỉnh cao chung từ các nghiên cứu bình duyệt về đỡ giao bóng &mdash; được ghi nhãn như vậy ở mọi nơi chúng xuất hiện, và không bao giờ được trình bày như số đo của Federer.</p>
+        <div class="phase-tabs" role="tablist" aria-label="Các giai đoạn bộ chân">
+          <button role="tab" id="tab-landing" aria-controls="panel-landing" aria-selected="true">1 · Đáp xuống sau giao bóng</button>
+          <button role="tab" id="tab-split" aria-controls="panel-split" aria-selected="false">2 · Bước nhảy tách chân</button>
+          <button role="tab" id="tab-first" aria-controls="panel-first" aria-selected="false">3 · Bước đầu tiên</button>
+          <button role="tab" id="tab-travel" aria-controls="panel-travel" aria-selected="false">4 · Bước di chuyển &amp; điều chỉnh</button>
+          <button role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false">5 · Thăng bằng tại tiếp xúc</button>
+          <button role="tab" id="tab-recovery" aria-controls="panel-recovery" aria-selected="false">6 · Hồi vị</button>
+          <button role="tab" id="tab-next" aria-controls="panel-next" aria-selected="false">7 · Bước nhảy tách chân tiếp theo</button>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-landing" aria-labelledby="tab-landing">
+          <span class="verdict">Quan sát từ reel</span>
+          <h3>Đáp xuống sau giao bóng &mdash; trong đường cuối sân, đã hồi vị</h3>
+          <ul>
+            <li>Đoạn cắt mở đầu với Federer đáp xuống trong đường cuối sân sau cú giao bóng. Các bước hồi vị đầu tiên bắt đầu ngay &mdash; không có khoảng dừng để xem cú giao bóng rơi trước khi bàn chân bắt đầu di chuyển về vị trí sẵn sàng.</li>
+            <li>Chuẩn bộ chân của thư viện bắt đầu trình bày từ bước nhảy tách chân, không phải từ cú đáp xuống sau giao bóng, và không đưa ra số đo đáp xuống. Trang này không khẳng định số nào &mdash; giai đoạn này chỉ được ghi lại bằng khung hình.</li>
+          </ul>
+          <p class="src">Nguồn: khung hình reel Tennis Channel (chỉ quan sát).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-split" aria-labelledby="tab-split" hidden>
+          <span class="verdict">Nguyên lý chuẩn + chuẩn mực đỉnh cao chung</span>
+          <h3>Bước nhảy tách chân &mdash; nạp sẵn, tiếp đất, đi cả hai phía</h3>
+          <ul>
+            <li><strong>Chuẩn:</strong> bước nhảy tách chân là một cú nhảy nhỏ căn thời điểm, nạp trước cơ chân và đồng bộ hệ thần kinh ngay trước khi đối thủ đánh bóng. Căn thời điểm là then chốt: bàn chân nên tiếp đất khi vợt của đối thủ chạm bóng, để lực nạp sẵn cho phép di chuyển bùng nổ tức thì theo mọi hướng.</li>
+            <li><strong>Hành vi đỉnh cao đã đo (chung, không phải Federer):</strong> trong Navia et al. (2022), 12 tay vợt chuyên gia đỡ giao bóng tiếp đất với bàn chân đầu tiên ~131 ms và bàn chân thứ hai ~156 ms sau khi người giao bóng chạm bóng, với di chuyển ngang khởi phát ~177 ms sau tiếp xúc. Mecheri et al. (2019) đo tiếp đất ~152 ms sau tiếp xúc giao bóng ở các tay vợt đẳng cấp thế giới. Nói cách khác, các tay đỡ giao bóng đỉnh cao bật lên quanh thời điểm tiếp xúc và tiếp đất ngay sau đó &mdash; khi thông tin đường bay đầu tiên của bóng đã tồn tại.</li>
+            <li><strong>Gợi ý so với số đo:</strong> gợi ý huấn luyện &ldquo;tiếp đất khi đối thủ đánh&rdquo; và số đo &ldquo;tiếp đất 131&ndash;156 ms sau&rdquo; không mâu thuẫn &mdash; gợi ý hướng cú nhảy để tiếp đất rơi vào cửa sổ đó. Điều quan trọng là đang ở trên không tại tiếp xúc và đã nạp lực khi tiếp đất, không phải tiếp đất đúng mili-giây.</li>
+            <li>Reel cho thấy bước nhảy tách chân diễn ra; với đối thủ ngoài khung hình, thời gian của nó theo lúc đối thủ chạm bóng không thể xác minh từ các khung này.</li>
+          </ul>
+          <p class="src">Nguồn: &ldquo;The Split Step&rdquo;, Tennis Unified Library (nguyên lý); Navia et al. 2022 và Mecheri et al. 2019 (chuẩn mực đỡ giao bóng đỉnh cao chung, qua ghi chú nghiên cứu bộ chân Alcaraz của thư viện).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-first" aria-labelledby="tab-first" hidden>
+          <span class="verdict">Quan sát từ reel; nguyên lý chung</span>
+          <h3>Bước đầu tiên &mdash; đạp từ chân ngoài</h3>
+          <ul>
+            <li>Các khung cho thấy các bước đầu tiên ngang sang cả phía thuận tay và trái tay, mỗi bước bắt đầu từ tiếp đất của bước tách chân thay vì từ tư thế đứng yên. Lực đạp đến từ bàn chân đối diện hướng di chuyển &mdash; chân ngoài &mdash; điều làm bước đầu tiên bùng nổ thay vì một cú nghiêng người.</li>
+            <li><strong>Giới hạn trung thực:</strong> văn liệu phân biệt các loại bước đầu tiên (jab, pivot, gravity/drop) và bất đồng về loại nào nhanh nhất &mdash; đáp án phụ thuộc vào khoảng cách và việc hướng có được biết trước hay không. Không nguồn nào phân loại loại bước đầu tiên hay tần suất của Federer, và reel không thể giải quyết điều đó. Trang này khẳng định nguyên lý đạp chân, không khẳng định nhãn loại bước.</li>
+          </ul>
+          <p class="src">Nguồn: khung hình reel Tennis Channel (quan sát); văn liệu bước đầu tiên chung như tóm tắt trong ghi chú nghiên cứu bộ chân Alcaraz của thư viện (Bragg &amp; Andriacchi 2001; Vuong et al.).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-travel" aria-labelledby="tab-travel" hidden>
+          <span class="verdict">Quan sát từ reel</span>
+          <h3>Bước di chuyển &amp; điều chỉnh &mdash; bước lớn để đến, bước nhỏ để đặt</h3>
+          <ul>
+            <li>Hai kích thước bước thấy được trong trình tự: các bước di chuyển lớn hơn bao phủ mặt sân hướng tới bóng, rồi một cụm các bước điều chỉnh nhỏ, nhanh trong đoạn tiếp cận cuối đặt khoảng cách tiếp xúc.</li>
+            <li>Các bước điều chỉnh là khác biệt giữa đến gần bóng và đến đúng khoảng cách với bóng &mdash; đủ gần để đánh xuyên qua tiếp xúc, đủ xa để không bị ép sát. Trong các khung, chúng xuất hiện trước mỗi lần tiếp xúc, ở cả hai cánh.</li>
+            <li>Không có số đếm bước nào được khẳng định: đoạn cắt là một pha bóng ở khung truyền hình, và đếm bước mỗi cú đánh đáng tin cậy sẽ cần hình ảnh đã hiệu chuẩn, độ phân giải cao hơn.</li>
+          </ul>
+          <p class="src">Nguồn: khung hình reel Tennis Channel (chỉ quan sát).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-contact" aria-labelledby="tab-contact" hidden>
+          <span class="verdict">Quan sát từ reel</span>
+          <h3>Thăng bằng tại tiếp xúc &mdash; đế rộng, trọng lượng dưới kiểm soát</h3>
+          <ul>
+            <li>Tại mỗi lần tiếp xúc trong trình tự, Federer ở trên một đế rộng, thăng bằng với trọng lượng ổn định &mdash; thành quả thấy được của các bước điều chỉnh trước đó. Pha bóng được chơi từ trong hoặc trên đường cuối sân, không phải trong lúc ngã ra xa bóng.</li>
+            <li>Không số đo thăng bằng nào (vị trí khối tâm, lực phản ứng mặt đất, góc khớp) có thể lấy từ khung hình truyền hình, và trang này không khẳng định số nào. Điều các khung xác lập là kết quả &mdash; các lần tiếp xúc thăng bằng &mdash; không phải các lực đằng sau chúng.</li>
+          </ul>
+          <p class="src">Nguồn: khung hình reel Tennis Channel (chỉ quan sát).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-recovery" aria-labelledby="tab-recovery" hidden>
+          <span class="verdict">Chuẩn: bài viết thư viện</span>
+          <h3>Hồi vị &mdash; một phần ba bị bỏ quên</h3>
+          <ul>
+            <li><strong>Chuẩn:</strong> hồi vị là một phần ba thường bị bỏ quên của bộ chân quần vợt &mdash; hai phần còn lại là tiếp cận và tiếp xúc. Sau mỗi cú đánh, người chơi phải thu hồi về vị trí sân tối ưu.</li>
+            <li>Reel cho thấy đúng một phần ba đó đang được thực hiện: sau mỗi lần tiếp xúc, các bước hồi vị đưa Federer về phía tâm sân trước khi quả bóng tiếp theo đến, thay vì ở lại ngoài rộng để ngắm cú đánh.</li>
+            <li>Khoảng cách hồi vị và vị trí đích không được đo ở đây &mdash; các khung cho thấy hướng và thói quen, không phải mét. Điểm chuẩn là về vị trí: thu hồi về nơi quả bóng tiếp theo có thể được bao phủ cả hai phía, rồi tách chân.</li>
+          </ul>
+          <p class="src">Nguồn: &ldquo;Recovery Footwork&rdquo;, Tennis Unified Library (nguyên lý); khung hình reel Tennis Channel (quan sát).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-next" aria-labelledby="tab-next" hidden>
+          <span class="verdict">Nguyên lý chuẩn, quan sát trong reel</span>
+          <h3>Bước nhảy tách chân tiếp theo &mdash; chu trình khép lại</h3>
+          <ul>
+            <li><strong>Chuẩn:</strong> các tay vợt đỉnh cao dùng bước nhảy tách chân trước quả bóng tiếp theo, không chỉ để bắt đầu pha bóng. Bước tách chân không phải nghi thức đỡ giao bóng; nó là bản lề giữa mỗi cú đánh và cú tiếp theo.</li>
+            <li>Đoạn cắt kết thúc như nó bắt đầu &mdash; với bàn chân rời mặt đất lần nữa vào bước tách chân tiếp theo. Một pha bóng, toàn bộ chu trình lặp lại trên mỗi quả bóng: đáp xuống, tách chân, di chuyển, điều chỉnh, đánh, hồi vị, tách chân.</li>
+            <li>Sự lặp lại đó là phát hiện. Bộ chân ở đẳng cấp này không phải một tập hợp các bước; nó là một chu trình không bao giờ dừng giữa các cú đánh &mdash; đó là lý do câu hỏi của bài đăng Facebook vẫn đứng vững: bạn bỏ qua phần ba nào &mdash; tiếp cận, tiếp xúc, hay hồi vị?</li>
+          </ul>
+          <p class="src">Nguồn: &ldquo;Recovery Footwork&rdquo; và &ldquo;The Split Step&rdquo;, Tennis Unified Library; khung hình reel Tennis Channel (quan sát).</p>
+        </div>
+      </section>
+
+      <section id="drills">
+        <h2>Chuyển hóa cho tay vợt phong trào &mdash; 3.0 đến 5.0 NTRP</h2>
+        <p class="sec-intro">Các bài viết chuẩn nêu nguyên lý, không nêu bài tập. Ba bài thực hành dưới đây chuyển hóa các nguyên lý đó thành tập bóng ma trước, để chu trình được cảm nhận ở tốc độ chậm trước khi được yêu cầu ở tốc độ pha bóng. Hãy xem chúng là chuyển hóa huấn luyện của các nguyên lý, không phải can thiệp đã được kiểm chứng.</p>
+        <div class="drill-grid">
+          <div class="drill">
+            <h3>1 · Chu trình bóng ma: tách chân &rarr; đánh &rarr; hồi vị &rarr; tách chân</h3>
+            <p>Từ vạch tâm, bước nhảy tách chân, vung bóng ma một cú thuận tay, hồi vị về tâm, tách chân lại, vung bóng ma một cú trái tay. Bước tách chân diễn ra trước mỗi cú đánh bóng ma &mdash; đó là toàn bộ bài tập.</p>
+            <ul>
+              <li>3 &times; 30 giây, nghỉ hoàn toàn giữa các hiệp.</li>
+              <li>Gợi ý: &ldquo;đừng bao giờ đứng phẳng chân sau một cú đánh.&rdquo;</li>
+              <li>Nếu bước tách chân biến mất khi bạn mệt, dừng hiệp &mdash; bạn đang tập dượt sự bỏ qua.</li>
+            </ul>
+          </div>
+          <div class="drill">
+            <h3>2 · Căn thời gian tách chân bằng tiếng &ldquo;hit&rdquo;</h3>
+            <p>Với bạn tập cho bóng hoặc vung bóng ma: bắt đầu cú nhảy khi bạn tập vung về phía trước và tiếp đất tại hoặc ngay sau lúc họ chạm bóng &mdash; nói &ldquo;hit&rdquo; lúc họ chạm bóng và tiếp đất trên từ đó.</p>
+            <ul>
+              <li>2&ndash;3 hiệp 10 lần, luân phiên hai phía.</li>
+              <li>Tiếp đất trên phần trước bàn chân, gối mềm, sẵn sàng cả hai phía &mdash; không đoán hướng sớm.</li>
+              <li>Tiếp đất đỉnh cao đã đo rơi vào ~131&ndash;156 ms sau tiếp xúc; gợi ý đưa bạn vào cửa sổ đó mà không cần đồng hồ bấm giờ.</li>
+            </ul>
+          </div>
+          <div class="drill">
+            <h3>3 · Hồi vị cọc + tách chân lại</h3>
+            <p>Hai cọc cách tâm vài bước mỗi phía. Shuffle ra, chạm cọc, shuffle về tâm, bước nhảy tách chân, rồi sang phía kia. Hồi vị và tách chân lại được tập như một thói quen.</p>
+            <ul>
+              <li>3 &times; 20&ndash;30 giây, giữ thấp, bàn chân không bao giờ bắt chéo khi shuffle.</li>
+              <li>Kết thúc mỗi lần lặp trở lại tâm với một bước tách chân &mdash; không đứng tại cọc.</li>
+              <li>Tiến triển bằng cách thêm một cú vung bóng ma tại mỗi cọc trước khi hồi vị.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="limits">
+        <h2>Giới hạn đọc khung hình</h2>
+        <div class="plain-list">
+          <ul>
+            <li>Reel nguồn là đoạn cắt 12 giây của một trình tự pha bóng, từ <strong>một góc máy</strong>, chỉ trên sân đất nện. Nó cho thấy chu trình lặp lại; nó không cho thấy chu trình thay đổi thế nào trên các mặt sân khác hay dưới áp lực tỉ số khác.</li>
+            <li><strong>Đối thủ không bao giờ thấy được</strong>, nên thời gian bước nhảy tách chân theo lúc đối thủ chạm bóng &mdash; khẳng định trung tâm của nguyên lý bước tách chân &mdash; <strong>không thể đo</strong> từ hình ảnh này. Các con số mili-giây trên trang này đến từ các nghiên cứu đỡ giao bóng trong phòng thí nghiệm, không phải từ các khung này.</li>
+            <li><strong>Không số đo tốc độ hay khoảng cách</strong> nào khả thi từ khung hình truyền hình chưa hiệu chuẩn, và không có thời lượng nào được xác minh bằng khung hình từ reel. Số đếm bước mỗi cú đánh cũng không được khẳng định.</li>
+            <li>Chuyển động chậm ở đây là kéo giãn đồng nhất 0,5&times; của hình ảnh 60 fps. Nó hỗ trợ quan sát nhưng không thêm độ phân giải thời gian: các sự kiện mà các nghiên cứu chuẩn mực đặt cách nhau ~130&ndash;180 ms không thể được phân giải, xác nhận hay bác bỏ từ reel này.</li>
+            <li>Điều hình ảnh xác lập, nó xác lập tốt: bàn chân luôn trong khung hình và khung là toàn thân, nên trình tự &mdash; đáp xuống, tách chân, các bước đầu tiên, các bước điều chỉnh, tiếp xúc thăng bằng, hồi vị, tách chân tiếp theo &mdash; đọc được từ đầu tới cuối. Chu trình được ghi lại; các con số là vay mượn, và được ghi nhãn là vay mượn.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="unverified">
+        <h2>Không thể xác minh</h2>
+        <p class="sec-intro">Nêu rõ ràng, để không điều gì trên trang này mượn uy tín mà nó không có:</p>
+        <div class="plain-list">
+          <ul>
+            <li>Bất kỳ <strong>thời gian riêng của Federer</strong> nào &mdash; tiếp đất bước nhảy tách chân tính bằng mili-giây, khởi phát bước đầu tiên, hay số đếm bước điều chỉnh. Không nghiên cứu bình duyệt nào đo các điều này trên Federer; các con số ở đây là chuẩn mực đỉnh cao chung từ các tay vợt khác.</li>
+            <li><strong>Vị trí và khoảng cách hồi vị</strong>, tốc độ di chuyển, hay quãng đường bao phủ của Federer trong pha bóng này &mdash; không có dữ liệu theo dõi đi kèm reel, và khung hình truyền hình không thể cung cấp chúng.</li>
+            <li><strong>Loại bước đầu tiên</strong> của Federer (jab, pivot, hay gravity/drop) hay tần suất của nó &mdash; chính văn liệu bất đồng về loại nào nhanh nhất, và không nguồn nào phân loại của Federer.</li>
+            <li><strong>Danh tính của đối thủ</strong> và bất kỳ dữ liệu cú đánh nào (tốc độ, độ xoáy, vị trí) cho pha bóng &mdash; đối thủ ngoài khung hình trong toàn bộ đoạn cắt.</li>
+            <li>Liệu chu trình trên sân đất nện này có <strong>đại diện</strong> cho bộ chân của Federer trên sân cứng hay sân cỏ &mdash; một pha bóng, một mặt sân.</li>
+            <li><strong>Hiệu quả</strong> của bài tập &mdash; các bài thực hành trên là chuyển hóa nguyên lý và đồng thuận huấn luyện; không có nghiên cứu đối chứng nào về chúng được tìm.</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer>
+        Nghiên cứu tổng hợp 2026-11-29. Các nguyên lý di chuyển lấy từ chuẩn bước nhảy tách chân và hồi vị của Tennis Unified Library; các con số thời gian là chuẩn mực đỉnh cao chung từ các nghiên cứu bình duyệt về đỡ giao bóng (Navia et al. 2022; Mecheri et al. 2019), được ghi nhãn như vậy và không đo trên Federer. Reel Geneva chỉ ghi lại chu trình di chuyển.
+      </footer>
+    </div>
+
+
+    <script>
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.phase-tabs [role="tab"]'));
+        function select(tab) {
+          tabs.forEach(function (t) {
+            var on = t === tab;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            var panel = document.getElementById(t.getAttribute('aria-controls'));
+            if (panel) panel.hidden = !on;
+          });
+        }
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener('click', function () { select(tab); });
+          tab.addEventListener('keydown', function (e) {
+            var j = null;
+            if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+            if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+            if (j !== null) { e.preventDefault(); select(tabs[j]); tabs[j].focus(); }
+          });
+        });
+      })();
+    </script>
+  
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Điều hướng nghiên cứu">
+      <a href="index-vi.html">← Mục lục nghiên cứu</a>
+      <a href="index-vi.html">Tất cả nghiên cứu</a>
+      <a href="alcaraz-footwork-research-vi.html">Nghiên cứu bộ chân Alcaraz →</a>
+    </nav>
+
+    <footer class="tu-footer">
+      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Unified Library · Tennis Future Lab · <a href="index-vi.html">Mục lục nghiên cứu</a></div>
+    </footer>
+  </div>
+</body>
+</html>
