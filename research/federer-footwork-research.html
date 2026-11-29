@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<link rel="stylesheet" href="../styles.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Federer Footwork Research: Won Between Shots</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f6f4ee;
+        --surface: #fffdf8;
+        --surface-2: #efeadf;
+        --ink: #1c2420;
+        --ink-soft: #45514a;
+        --line: #d8d2c2;
+        --court: #1e5c40;
+        --court-deep: #14402c;
+        --gold: #a97c1f;
+        --gold-soft: #f0e3c2;
+        --warn-bg: #f7ecd4;
+        --warn-line: #c9a44a;
+        --blue: #24506e;
+        --chip-bg: #e7ecdf;
+        --shadow: 0 1px 3px rgba(28,36,32,.10), 0 8px 24px rgba(28,36,32,.06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121714;
+          --surface: #1a201c;
+          --surface-2: #232a25;
+          --ink: #ece9df;
+          --ink-soft: #b3bcb2;
+          --line: #3a423a;
+          --court: #4fae7f;
+          --court-deep: #8fd0ae;
+          --gold: #d9ab4e;
+          --gold-soft: #3a3220;
+          --warn-bg: #2e2817;
+          --warn-line: #8a7335;
+          --blue: #7fb3d5;
+          --chip-bg: #26332a;
+          --shadow: 0 1px 3px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.62;
+      }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px 72px; }
+      h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; line-height: 1.15; margin: 0; }
+      h2 { font-size: clamp(1.55rem, 3.4vw, 2.05rem); font-weight: 700; margin-bottom: 10px; }
+      h3 { font-size: 1.18rem; font-weight: 600; }
+      p { margin: 0 0 12px; }
+      a { color: var(--court); text-underline-offset: 3px; }
+      @media (prefers-color-scheme: dark) { a { color: var(--court); } }
+      section { margin-top: 56px; }
+      .sec-intro { color: var(--ink-soft); max-width: 68ch; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 44px 0 8px; }
+      .hero .kicker {
+        font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+        color: var(--court); margin-bottom: 14px;
+      }
+      .hero h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); font-weight: 700; max-width: 16ch; }
+      .hero .lede { font-size: 1.13rem; color: var(--ink-soft); max-width: 64ch; margin-top: 16px; }
+      .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+      .chip {
+        background: var(--chip-bg); border: 1px solid var(--line); border-radius: 999px;
+        padding: 6px 13px; font-size: .85rem; font-weight: 600;
+      }
+      .chip b { color: var(--court-deep); }
+      @media (prefers-color-scheme: dark) { .chip b { color: var(--court); } }
+      .honesty {
+        margin-top: 22px; border: 1px solid var(--warn-line); background: var(--warn-bg);
+        border-radius: 10px; padding: 14px 18px; font-size: .95rem; max-width: 76ch;
+      }
+      .honesty b { display: block; margin-bottom: 4px; }
+
+      /* ---------- Video ---------- */
+      .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+      @media (max-width: 720px) { .video-grid { grid-template-columns: 1fr; } }
+      figure.vid { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+      figure.vid video { width: 100%; display: block; aspect-ratio: 9/16; max-height: 560px; background: #000; object-fit: contain; }
+      figure.vid figcaption { padding: 12px 16px 14px; }
+      figure.vid figcaption b { display: block; font-size: .98rem; }
+      figure.vid figcaption span { color: var(--ink-soft); font-size: .88rem; }
+      .dl { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 2px; font-weight: 600; font-size: .9rem; }
+      .contact { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+      .contact img { width: 100%; display: block; }
+      .contact figcaption { padding: 12px 16px 14px; font-size: .9rem; color: var(--ink-soft); margin: 0; }
+      .contact figcaption b { color: var(--ink); }
+
+      /* ---------- Takeaways ---------- */
+      .takeaways { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
+      @media (max-width: 720px) { .takeaways { grid-template-columns: 1fr; } }
+      .take {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 16px 18px; box-shadow: var(--shadow);
+      }
+      .take .n { font-family: "IBM Plex Mono", monospace; font-size: .8rem; color: var(--gold); font-weight: 500; }
+      .take h3 { margin: 4px 0 6px; }
+      .take p { font-size: .95rem; color: var(--ink-soft); margin: 0; }
+
+      /* ---------- Phase tabs ---------- */
+      .phase-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+      .phase-tabs button {
+        font: inherit; font-weight: 600; font-size: .92rem; cursor: pointer;
+        min-height: 40px; padding: 8px 15px; border-radius: 999px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      }
+      .phase-tabs button[aria-selected="true"] { background: var(--court); border-color: var(--court); color: #10160f; }
+      @media (prefers-color-scheme: dark) { .phase-tabs button[aria-selected="true"] { color: #0e1512; } }
+      .phase-panel {
+        margin-top: 14px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 12px; padding: 22px 24px; box-shadow: var(--shadow);
+      }
+      .phase-panel h3 { font-size: 1.3rem; margin-bottom: 8px; }
+      .phase-panel ul { margin: 8px 0 12px; padding-left: 20px; }
+      .phase-panel li { margin-bottom: 6px; }
+      .src { font-size: .85rem; color: var(--ink-soft); }
+      .verdict {
+        display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+        padding: 3px 10px; border-radius: 999px; background: var(--gold-soft); color: var(--gold);
+        border: 1px solid var(--warn-line); margin-bottom: 10px;
+      }
+
+      /* ---------- Tables & stats ---------- */
+      .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); margin-top: 14px; }
+      table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+      th, td { padding: 11px 14px; text-align: left; vertical-align: top; }
+      th { background: var(--surface-2); font-weight: 700; border-bottom: 2px solid var(--line); white-space: nowrap; }
+      td { border-bottom: 1px solid var(--line); }
+      tr:last-child td { border-bottom: none; }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+      @media (max-width: 900px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 480px) { .stat-grid { grid-template-columns: 1fr; } }
+      .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .stat .big { font-family: "Source Serif 4", Georgia, serif; font-size: 2rem; font-weight: 700; color: var(--court-deep); line-height: 1.05; }
+      @media (prefers-color-scheme: dark) { .stat .big { color: var(--court); } }
+      .stat .lab { font-weight: 700; font-size: .92rem; margin-top: 4px; }
+      .stat .note { font-size: .84rem; color: var(--ink-soft); margin-top: 4px; }
+      .frame-note {
+        border: 1px solid var(--line); border-left: 5px solid var(--court);
+        background: var(--surface); border-radius: 8px; padding: 14px 18px; margin-top: 16px; font-size: .95rem;
+      }
+      .chart-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; box-shadow: var(--shadow); margin-top: 16px; }
+      .chart-card h3 { margin-bottom: 4px; }
+      .chart-card .cap { font-size: .87rem; color: var(--ink-soft); margin-bottom: 14px; }
+      .chart-card svg { width: 100%; height: auto; display: block; }
+
+      /* ---------- Drills ---------- */
+      .drill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
+      @media (max-width: 720px) { .drill-grid { grid-template-columns: 1fr; } }
+      .drill { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .drill h3 { margin-bottom: 6px; }
+      .drill p, .drill li { font-size: .95rem; color: var(--ink-soft); }
+      .drill ul { margin: 6px 0 0; padding-left: 20px; }
+      .dont { border: 1px solid var(--warn-line); background: var(--warn-bg); border-radius: 12px; padding: 18px 20px; margin-top: 16px; }
+      .dont h3 { margin-bottom: 8px; }
+      .dont ul { margin: 0; padding-left: 20px; }
+      .dont li { margin-bottom: 5px; font-size: .95rem; }
+
+      .plain-list { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; box-shadow: var(--shadow); margin-top: 14px; }
+      .plain-list ul { margin: 0; padding-left: 20px; }
+      .plain-list li { margin-bottom: 8px; font-size: .95rem; }
+      .plain-list li:last-child { margin-bottom: 0; }
+
+      .sources { font-size: .92rem; }
+      .sources li { margin-bottom: 10px; }
+      .sources .tag { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--gold); }
+      footer { margin-top: 64px; border-top: 1px solid var(--line); padding-top: 18px; font-size: .87rem; color: var(--ink-soft); }
+      /* ---------- Tables stack on phones (no sideways scroll) ---------- */
+      @media (max-width: 640px) {
+        .tbl-wrap { overflow-x: visible; }
+        .tbl-wrap table, .tbl-wrap thead, .tbl-wrap tbody, .tbl-wrap tr, .tbl-wrap th, .tbl-wrap td { display: block; width: auto; }
+        .tbl-wrap thead { position: absolute; left: -9999px; top: -9999px; }
+        .tbl-wrap tr { padding: 10px 14px 12px; border-bottom: 1px solid var(--line); }
+        .tbl-wrap tr:last-child { border-bottom: none; }
+        .tbl-wrap td { border-bottom: none; padding: 3px 0; white-space: normal; }
+        .tbl-wrap td.num { text-align: left; }
+        .tbl-wrap td[data-label]::before {
+          content: attr(data-label); display: block; font-size: .72rem; font-weight: 700;
+          text-transform: uppercase; letter-spacing: .06em; color: var(--gold); margin-bottom: 1px;
+        }
+      }
+
+      button, a { -webkit-tap-highlight-color: transparent; }
+    </style>
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  
+  <link rel="canonical" href="https://protennis-player.github.io/research/federer-footwork-research.html">
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/federer-footwork-research.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/federer-footwork-research-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/federer-footwork-research.html">
+
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1{color:#14201a}}</style>
+</head>
+<body>
+<header class="site-top">
+    <a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../index.html">Tennis Research</a>
+      <a class="active" href="index.html">Research Index</a>
+      <a href="../index.html#stroke-guides">Stroke Guides</a>
+      <a href="taichi-volley.html">Taichi Volley</a>
+      <span class="lang-toggle"><a href="federer-footwork-research.html" aria-current="page">EN</a> | <a href="federer-footwork-research-vi.html">VI</a></span>
+          </nav>
+    <div class="site-right">Tennis Unified Library</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Federer Footwork Research</div>
+  </div>
+
+    <div class="wrap">
+
+      <header class="hero">
+        <div class="kicker">Deep Research · Footwork Only</div>
+        <h1>Federer&rsquo;s Footwork, Won Between Shots</h1>
+        <p class="lede">What the Tennis Unified Library&rsquo;s split-step and recovery canon &mdash; plus measured elite timing benchmarks &mdash; establishes about the movement cycle behind every rally ball, paired with a Tennis Channel reel of Federer on Geneva clay. The principles below come from the library&rsquo;s canon articles; the reel shows the cycle repeating, shot after shot, in one rally.</p>
+        <div class="hero-meta">
+          <span class="chip">Split-step landing: <b>~131&ndash;156 ms</b> after opponent contact</span>
+          <span class="chip">Moving by: <b>~177 ms</b></span>
+          <span class="chip">Recovery: <b>1/3</b> of footwork</span>
+          <span class="chip">The cycle: <b>split &rarr; hit &rarr; recover &rarr; split</b></span>
+        </div>
+        <div class="honesty">
+          <b>Read this first</b>
+          The timing numbers on this page are general elite benchmarks measured on groups of expert players returning serve (Navia et al. 2022; Mecheri et al. 2019). No peer-reviewed study has measured Federer&rsquo;s split-step timing, first-step type, or recovery distances, and none is claimed here. The movement principles come from the library&rsquo;s canon articles on the split step and recovery footwork. The Geneva reel below is one rally from one camera angle with the opponent off-camera: it documents the cycle &mdash; land, split, move, hit, recover, split again &mdash; but it cannot time the split against opponent contact.
+        </div>
+      </header>
+
+      <section id="video">
+        <h2>The source reel</h2>
+        <p class="sec-intro">A 12-second crop from the official Tennis Channel Facebook reel &mdash; &ldquo;Welcoming clay season in style&rdquo;, Geneva clay (Gonet / EVA Open signage). The crop opens on the serve landing and follows one rally: split-step recovery, lateral first steps to both wings, adjustment steps before contact, recovery steps back toward centre, and the next split-step. Real match footage; no AI-generated material.</p>
+        <div class="video-grid">
+          <figure class="vid">
+            <video controls playsinline preload="metadata" src="../media/federer-footwork-research/footwork_reel.mp4"></video>
+            <figcaption>
+              <b>Original reel &mdash; 12.0 s</b>
+              <span>1080&times;1920, 60 fps. Serve landing into rally movement; feet visible throughout, full-body framing.</span><br />
+              <a class="dl" href="../media/federer-footwork-research/footwork_reel.mp4" download>Download original (MP4)</a>
+            </figcaption>
+          </figure>
+          <figure class="vid">
+            <video controls playsinline preload="metadata" src="../media/federer-footwork-research/footwork_slowmotion_0.5x.mp4"></video>
+            <figcaption>
+              <b>Slow motion &mdash; 0.5&times;</b>
+              <span>24.0 s. Best view of the landing-to-split transition and the small adjustment steps before each contact.</span><br />
+              <a class="dl" href="../media/federer-footwork-research/footwork_slowmotion_0.5x.mp4" download>Download slow motion (MP4)</a>
+            </figcaption>
+          </figure>
+        </div>
+        <figure class="contact">
+          <img src="../media/federer-footwork-research/contact_sheet.jpg" alt="Contact sheet of the reel: Federer landing from the serve on Geneva clay, split-stepping, moving laterally to forehand and backhand sides, adjusting before contact, and recovering toward centre" loading="lazy" />
+          <figcaption><b>Contact sheet &mdash; frames across the 12-second crop.</b> The sequence reads left to right: serve landing inside the baseline, immediate split-step recovery, first steps to the forehand and backhand sides, small adjustment steps setting contact distance, recovery steps back toward centre, then the split-step again before the next ball. The opponent is never in frame, so split timing against opponent contact cannot be read from these frames. Source: <a href="https://www.facebook.com/reel/26248261824838963/">Tennis Channel reel</a> (official page). Principles: <a href="https://tenniskb.github.io/fundamentals/footwork/split-step/">&ldquo;The Split Step&rdquo;</a> and <a href="https://tenniskb.github.io/fundamentals/footwork/recovery-footwork/">&ldquo;Recovery Footwork&rdquo;</a>, Tennis Unified Library.</figcaption>
+        </figure>
+      </section>
+
+      <section id="takeaways">
+        <h2>Executive takeaways</h2>
+        <div class="takeaways">
+          <div class="take">
+            <div class="n">01</div>
+            <h3>The split-step lands as the opponent strikes &mdash; legs pre-loaded, ready either way</h3>
+            <p>The canon definition: the split step is a small timed hop that pre-loads the leg muscles and synchronizes the nervous system just before the opponent strikes the ball, with the feet landing as the opponent&rsquo;s racquet makes contact &mdash; allowing instant explosive movement in any direction. Measured elite returners land ~131&ndash;156 ms after contact and are moving by ~177 ms. The coaching cue and the measurement describe the same intent at different precision.</p>
+          </div>
+          <div class="take">
+            <div class="n">02</div>
+            <h3>First step pushes off the outside foot; small adjustment steps set contact distance</h3>
+            <p>The explosive first step starts from the pre-loaded split. Larger travel steps cover the distance to the ball; then rapid, small adjustment steps fine-tune the final position so contact happens balanced, at the right distance &mdash; not reached for, not crowded.</p>
+          </div>
+          <div class="take">
+            <div class="n">03</div>
+            <h3>Recovery is the third of footwork &mdash; split again before every next ball</h3>
+            <p>Canon: recovery is the often-neglected third of tennis footwork &mdash; approach and contact are the other two. After every shot the player must recover to the optimal court position, and elite players use the split-step before the next ball, not just to start the rally. Never stand flat after a shot.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="phases">
+        <h2>Phase by phase</h2>
+        <p class="sec-intro">Seven phases, from serve landing to the next split-step. The reel documents the sequence; the canon articles supply the principles; the millisecond figures are general elite benchmarks from peer-reviewed return-of-serve studies &mdash; labelled as such wherever they appear, and never presented as Federer measurements.</p>
+        <div class="phase-tabs" role="tablist" aria-label="Footwork phases">
+          <button role="tab" id="tab-landing" aria-controls="panel-landing" aria-selected="true">1 · Serve landing</button>
+          <button role="tab" id="tab-split" aria-controls="panel-split" aria-selected="false">2 · Split-step</button>
+          <button role="tab" id="tab-first" aria-controls="panel-first" aria-selected="false">3 · First step</button>
+          <button role="tab" id="tab-travel" aria-controls="panel-travel" aria-selected="false">4 · Travel &amp; adjustment steps</button>
+          <button role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false">5 · Contact balance</button>
+          <button role="tab" id="tab-recovery" aria-controls="panel-recovery" aria-selected="false">6 · Recovery</button>
+          <button role="tab" id="tab-next" aria-controls="panel-next" aria-selected="false">7 · Next split-step</button>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-landing" aria-labelledby="tab-landing">
+          <span class="verdict">Observed from the reel</span>
+          <h3>Serve landing &mdash; inside the baseline, already recovering</h3>
+          <ul>
+            <li>The crop opens with Federer landing inside the baseline after the serve. The first recovery steps begin immediately &mdash; there is no pause to watch the serve land before the feet start moving back toward a ready position.</li>
+            <li>The library&rsquo;s footwork canon starts its account from the split-step, not from the serve landing, and gives no landing measurements. None are claimed here &mdash; this phase is documented by the frames only.</li>
+          </ul>
+          <p class="src">Source: Tennis Channel reel frames (observed only).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-split" aria-labelledby="tab-split" hidden>
+          <span class="verdict">Canon principle + general elite benchmark</span>
+          <h3>Split-step &mdash; pre-load, land, go either way</h3>
+          <ul>
+            <li><strong>Canon:</strong> the split step is a small timed hop that pre-loads the leg muscles and synchronizes the nervous system just before the opponent strikes. Timing is critical: the feet should land as the opponent&rsquo;s racquet makes contact, so the pre-load allows instant explosive movement in any direction.</li>
+            <li><strong>Measured elite behaviour (general, not Federer):</strong> in Navia et al. (2022), 12 expert players returning serve landed with the first foot ~131 ms and the second foot ~156 ms after server contact, with lateral movement initiated ~177 ms after contact. Mecheri et al. (2019) measured landing ~152 ms after serve contact in world-class players. Elite returners, in other words, take off around contact and land just after it &mdash; when the first ball-flight information exists.</li>
+            <li><strong>Cue vs measurement:</strong> the coaching cue &ldquo;land as the opponent hits&rdquo; and the measured &ldquo;land 131&ndash;156 ms after&rdquo; are not in conflict &mdash; the cue aims the hop so the landing falls in that window. What matters is being airborne at contact and loaded on landing, not landing on the exact millisecond.</li>
+            <li>The reel shows the split-step happening; with the opponent off-camera, its timing against opponent contact cannot be verified from these frames.</li>
+          </ul>
+          <p class="src">Sources: &ldquo;The Split Step&rdquo;, Tennis Unified Library (principle); Navia et al. 2022 and Mecheri et al. 2019 (general elite return-of-serve benchmarks, via the library&rsquo;s Alcaraz footwork research notes).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-first" aria-labelledby="tab-first" hidden>
+          <span class="verdict">Observed from the reel; general principle</span>
+          <h3>First step &mdash; push off the outside foot</h3>
+          <ul>
+            <li>The frames show lateral first steps to both the forehand and backhand sides, each starting from the split-step landing rather than from a standing start. The push comes off the foot opposite the direction of travel &mdash; the outside foot &mdash; which is what makes the first step explosive instead of a lean.</li>
+            <li><strong>Honest limit:</strong> the literature distinguishes first-step types (jab, pivot, gravity/drop) and disagrees about which is fastest &mdash; the answer depends on distance and on whether the direction is known in advance. No source classifies Federer&rsquo;s first-step type or frequency, and the reel cannot settle it. This page claims the push-off principle, not a step-type label.</li>
+          </ul>
+          <p class="src">Sources: Tennis Channel reel frames (observed); general first-step literature as summarised in the library&rsquo;s Alcaraz footwork research notes (Bragg &amp; Andriacchi 2001; Vuong et al.).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-travel" aria-labelledby="tab-travel" hidden>
+          <span class="verdict">Observed from the reel</span>
+          <h3>Travel &amp; adjustment steps &mdash; big steps to arrive, small steps to set</h3>
+          <ul>
+            <li>Two step sizes are visible in the sequence: larger travel steps that cover the ground toward the ball, then a cluster of small, rapid adjustment steps in the final approach that set the contact distance.</li>
+            <li>The adjustment steps are the difference between arriving near the ball and arriving at the right distance from it &mdash; close enough to hit through contact, far enough not to be crowded. In the frames they appear before every contact, on both wings.</li>
+            <li>No step counts are claimed: the crop is one rally at broadcast framing, and counting steps per shot reliably would need calibrated, higher-resolution footage.</li>
+          </ul>
+          <p class="src">Source: Tennis Channel reel frames (observed only).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-contact" aria-labelledby="tab-contact" hidden>
+          <span class="verdict">Observed from the reel</span>
+          <h3>Contact balance &mdash; wide base, weight under control</h3>
+          <ul>
+            <li>At each contact in the sequence Federer is on a wide, balanced base with the weight settled &mdash; the visible payoff of the adjustment steps before it. The rally is played from inside or on the baseline, not while falling away from the ball.</li>
+            <li>No balance measurements (centre-of-mass position, ground-reaction forces, joint angles) can be taken from broadcast frames, and none are claimed. What the frames establish is the outcome &mdash; balanced contacts &mdash; not the forces behind them.</li>
+          </ul>
+          <p class="src">Source: Tennis Channel reel frames (observed only).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-recovery" aria-labelledby="tab-recovery" hidden>
+          <span class="verdict">Canon: library article</span>
+          <h3>Recovery &mdash; the neglected third</h3>
+          <ul>
+            <li><strong>Canon:</strong> recovery is the often-neglected third of tennis footwork &mdash; the other two are approach and contact. After every shot, the player must recover to the optimal court position.</li>
+            <li>The reel shows exactly that third being done: after each contact, recovery steps carry Federer back toward the centre of the court before the next ball arrives, rather than staying out wide to admire the shot.</li>
+            <li>Recovery distance and target position are not measured here &mdash; the frames show the direction and the habit, not metres. The canon point is positional: recover to where the next ball can be covered either way, then split.</li>
+          </ul>
+          <p class="src">Sources: &ldquo;Recovery Footwork&rdquo;, Tennis Unified Library (principle); Tennis Channel reel frames (observed).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-next" aria-labelledby="tab-next" hidden>
+          <span class="verdict">Canon principle, observed in the reel</span>
+          <h3>Next split-step &mdash; the cycle closes</h3>
+          <ul>
+            <li><strong>Canon:</strong> elite players use the split-step before the next ball, not just to start the rally. The split is not a serve-return ritual; it is the hinge between every shot and the next.</li>
+            <li>The crop ends the way it began &mdash; with the feet leaving the ground again into the next split. One rally, the full cycle repeated on every ball: land, split, move, adjust, hit, recover, split.</li>
+            <li>That repetition is the finding. Footwork at this level is not a collection of steps; it is a cycle that never stops between shots &mdash; which is why the Facebook post&rsquo;s question stands: which third do you skip &mdash; approach, contact, or recovery?</li>
+          </ul>
+          <p class="src">Sources: &ldquo;Recovery Footwork&rdquo; and &ldquo;The Split Step&rdquo;, Tennis Unified Library; Tennis Channel reel frames (observed).</p>
+        </div>
+      </section>
+
+      <section id="drills">
+        <h2>Club-player translation &mdash; 3.0 to 5.0 NTRP</h2>
+        <p class="sec-intro">The canon articles name principles, not drills. The three practices below translate those principles into shadow work first, so the cycle can be felt at slow speed before it is asked for at rally speed. Treat them as coaching translations of the principles, not as tested interventions.</p>
+        <div class="drill-grid">
+          <div class="drill">
+            <h3>1 · Shadow cycle: split &rarr; hit &rarr; recover &rarr; split</h3>
+            <p>From the centre mark, split-step, shadow a forehand, recover to centre, split again, shadow a backhand. The split happens before every shadow shot &mdash; that is the whole drill.</p>
+            <ul>
+              <li>3 &times; 30 s, full rest between sets.</li>
+              <li>Cue: &ldquo;never stand flat after a shot.&rdquo;</li>
+              <li>If the split disappears when you tire, stop the set &mdash; you are rehearsing the skip.</li>
+            </ul>
+          </div>
+          <div class="drill">
+            <h3>2 · Say &ldquo;hit&rdquo; split timing</h3>
+            <p>With a partner feeding or shadow-swinging: start the hop on the partner&rsquo;s forward swing and land at or just after their contact &mdash; say &ldquo;hit&rdquo; on their contact and land on the word.</p>
+            <ul>
+              <li>2&ndash;3 sets of 10, alternating sides.</li>
+              <li>Land on the balls of the feet, knees soft, ready either way &mdash; no guessing the direction early.</li>
+              <li>Measured elite landings fall ~131&ndash;156 ms after contact; the cue gets you into that window without a stopwatch.</li>
+            </ul>
+          </div>
+          <div class="drill">
+            <h3>3 · Cone recovery + re-split</h3>
+            <p>Two cones a few steps either side of centre. Shuffle out, touch the cone, shuffle back to centre, split-step, then go the other side. Recovery and re-split are trained as one habit.</p>
+            <ul>
+              <li>3 &times; 20&ndash;30 s, staying low, feet never crossing on the shuffle.</li>
+              <li>Finish every rep back at centre with a split &mdash; not standing at the cone.</li>
+              <li>Progress by adding a shadow swing at each cone before recovering.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="limits">
+        <h2>Frame-reading limits</h2>
+        <div class="plain-list">
+          <ul>
+            <li>The source reel is a 12-second crop of one rally sequence, from <strong>one camera angle</strong>, on clay only. It shows the cycle repeating; it does not show how the cycle changes on other surfaces or under different score pressure.</li>
+            <li>The <strong>opponent is never visible</strong>, so split-step timing against opponent contact &mdash; the central claim of the split-step principle &mdash; <strong>cannot be measured</strong> from this footage. The millisecond figures on this page come from laboratory return-of-serve studies, not from these frames.</li>
+            <li><strong>No speed or distance measurement</strong> is possible from uncalibrated broadcast frames, and no frame-verified timings were taken from the reel. Step counts per shot are likewise not claimed.</li>
+            <li>Slow motion here is a uniform 0.5&times; stretch of 60 fps footage. It aids viewing but adds no temporal resolution: events the benchmark studies place ~130&ndash;180 ms apart cannot be resolved, confirmed, or refuted from this reel.</li>
+            <li>What the footage does establish, it establishes well: the feet are visible throughout and the framing is full-body, so the sequence &mdash; landing, split, first steps, adjustment steps, balanced contact, recovery, next split &mdash; is readable end to end. The cycle is documented; the numbers are borrowed, and labelled as borrowed.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="unverified">
+        <h2>Could not verify</h2>
+        <p class="sec-intro">Stated plainly, so nothing on this page borrows authority it does not have:</p>
+        <div class="plain-list">
+          <ul>
+            <li>Any <strong>Federer-specific timing</strong> &mdash; split-step landing in milliseconds, first-step initiation, or adjustment-step counts. No peer-reviewed study measures these on Federer; the figures here are general elite benchmarks from other players.</li>
+            <li>Federer&rsquo;s <strong>recovery positions and distances</strong>, movement speeds, or distance covered in this rally &mdash; no tracking data accompanies the reel, and broadcast frames cannot supply them.</li>
+            <li>Federer&rsquo;s <strong>first-step type</strong> (jab, pivot, or gravity/drop) or its frequency &mdash; the literature itself disagrees on which type is fastest, and no source classifies Federer&rsquo;s.</li>
+            <li>The <strong>opponent&rsquo;s identity</strong> and any shot data (speed, spin, placement) for the rally &mdash; the opponent is off-camera throughout the crop.</li>
+            <li>Whether this clay-court cycle is <strong>representative</strong> of Federer&rsquo;s footwork on hard or grass courts &mdash; one rally, one surface.</li>
+            <li>Drill <strong>efficacy</strong> &mdash; the practices above are principle translations and coaching consensus; no controlled study of them was sourced.</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer>
+        Research compiled 2026-11-29. Movement principles are from the Tennis Unified Library&rsquo;s split-step and recovery canon; timing figures are general elite benchmarks from peer-reviewed return-of-serve studies (Navia et al. 2022; Mecheri et al. 2019), labelled as such and not measured on Federer. The Geneva reel documents the movement cycle only.
+      </footer>
+    </div>
+
+
+    <script>
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.phase-tabs [role="tab"]'));
+        function select(tab) {
+          tabs.forEach(function (t) {
+            var on = t === tab;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            var panel = document.getElementById(t.getAttribute('aria-controls'));
+            if (panel) panel.hidden = !on;
+          });
+        }
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener('click', function () { select(tab); });
+          tab.addEventListener('keydown', function (e) {
+            var j = null;
+            if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+            if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+            if (j !== null) { e.preventDefault(); select(tabs[j]); tabs[j].focus(); }
+          });
+        });
+      })();
+    </script>
+  
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Research navigation">
+      <a href="index.html">← Research Index</a>
+      <a href="index.html">All Research</a>
+      <a href="alcaraz-footwork-research.html">Alcaraz Footwork Research →</a>
+    </nav>
+
+    <footer class="tu-footer">
+      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Unified Library · Tennis Future Lab · <a href="index.html">Research Index</a></div>
+    </footer>
+  </div>
+</body>
+</html>
