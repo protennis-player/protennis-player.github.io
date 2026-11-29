@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+<link rel="stylesheet" href="../styles.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Nghiên cứu tung bóng giao bóng Sampras: Vòng cung &amp; độ rơi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f6f4ee;
+        --surface: #fffdf8;
+        --surface-2: #efeadf;
+        --ink: #1c2420;
+        --ink-soft: #45514a;
+        --line: #d8d2c2;
+        --court: #1e5c40;
+        --court-deep: #14402c;
+        --gold: #a97c1f;
+        --gold-soft: #f0e3c2;
+        --warn-bg: #f7ecd4;
+        --warn-line: #c9a44a;
+        --blue: #24506e;
+        --chip-bg: #e7ecdf;
+        --shadow: 0 1px 3px rgba(28,36,32,.10), 0 8px 24px rgba(28,36,32,.06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121714;
+          --surface: #1a201c;
+          --surface-2: #232a25;
+          --ink: #ece9df;
+          --ink-soft: #b3bcb2;
+          --line: #3a423a;
+          --court: #4fae7f;
+          --court-deep: #8fd0ae;
+          --gold: #d9ab4e;
+          --gold-soft: #3a3220;
+          --warn-bg: #2e2817;
+          --warn-line: #8a7335;
+          --blue: #7fb3d5;
+          --chip-bg: #26332a;
+          --shadow: 0 1px 3px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.62;
+      }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px 72px; }
+      h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; line-height: 1.15; margin: 0; }
+      h2 { font-size: clamp(1.55rem, 3.4vw, 2.05rem); font-weight: 700; margin-bottom: 10px; }
+      h3 { font-size: 1.18rem; font-weight: 600; }
+      p { margin: 0 0 12px; }
+      a { color: var(--court); text-underline-offset: 3px; }
+      @media (prefers-color-scheme: dark) { a { color: var(--court); } }
+      section { margin-top: 56px; }
+      .sec-intro { color: var(--ink-soft); max-width: 68ch; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 44px 0 8px; }
+      .hero .kicker {
+        font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+        color: var(--court); margin-bottom: 14px;
+      }
+      .hero h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); font-weight: 700; max-width: 16ch; }
+      .hero .lede { font-size: 1.13rem; color: var(--ink-soft); max-width: 64ch; margin-top: 16px; }
+      .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+      .chip {
+        background: var(--chip-bg); border: 1px solid var(--line); border-radius: 999px;
+        padding: 6px 13px; font-size: .85rem; font-weight: 600;
+      }
+      .chip b { color: var(--court-deep); }
+      @media (prefers-color-scheme: dark) { .chip b { color: var(--court); } }
+      .honesty {
+        margin-top: 22px; border: 1px solid var(--warn-line); background: var(--warn-bg);
+        border-radius: 10px; padding: 14px 18px; font-size: .95rem; max-width: 76ch;
+      }
+      .honesty b { display: block; margin-bottom: 4px; }
+
+      /* ---------- Video ---------- */
+      .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+      @media (max-width: 720px) { .video-grid { grid-template-columns: 1fr; } }
+      figure.vid { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+      figure.vid video { width: 100%; display: block; aspect-ratio: 9/16; max-height: 560px; background: #000; object-fit: contain; }
+      figure.vid figcaption { padding: 12px 16px 14px; }
+      figure.vid figcaption b { display: block; font-size: .98rem; }
+      figure.vid figcaption span { color: var(--ink-soft); font-size: .88rem; }
+      .dl { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 2px; font-weight: 600; font-size: .9rem; }
+      .contact { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+      .contact img { width: 100%; display: block; }
+      .contact figcaption { padding: 12px 16px 14px; font-size: .9rem; color: var(--ink-soft); margin: 0; }
+      .contact figcaption b { color: var(--ink); }
+
+      /* ---------- Takeaways ---------- */
+      .takeaways { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
+      @media (max-width: 720px) { .takeaways { grid-template-columns: 1fr; } }
+      .take {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 16px 18px; box-shadow: var(--shadow);
+      }
+      .take .n { font-family: "IBM Plex Mono", monospace; font-size: .8rem; color: var(--gold); font-weight: 500; }
+      .take h3 { margin: 4px 0 6px; }
+      .take p { font-size: .95rem; color: var(--ink-soft); margin: 0; }
+
+      /* ---------- Phase tabs ---------- */
+      .phase-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+      .phase-tabs button {
+        font: inherit; font-weight: 600; font-size: .92rem; cursor: pointer;
+        min-height: 40px; padding: 8px 15px; border-radius: 999px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      }
+      .phase-tabs button[aria-selected="true"] { background: var(--court); border-color: var(--court); color: #10160f; }
+      @media (prefers-color-scheme: dark) { .phase-tabs button[aria-selected="true"] { color: #0e1512; } }
+      .phase-panel {
+        margin-top: 14px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 12px; padding: 22px 24px; box-shadow: var(--shadow);
+      }
+      .phase-panel h3 { font-size: 1.3rem; margin-bottom: 8px; }
+      .phase-panel ul { margin: 8px 0 12px; padding-left: 20px; }
+      .phase-panel li { margin-bottom: 6px; }
+      .src { font-size: .85rem; color: var(--ink-soft); }
+      .verdict {
+        display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+        padding: 3px 10px; border-radius: 999px; background: var(--gold-soft); color: var(--gold);
+        border: 1px solid var(--warn-line); margin-bottom: 10px;
+      }
+
+      /* ---------- Tables & stats ---------- */
+      .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); margin-top: 14px; }
+      table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+      th, td { padding: 11px 14px; text-align: left; vertical-align: top; }
+      th { background: var(--surface-2); font-weight: 700; border-bottom: 2px solid var(--line); white-space: nowrap; }
+      td { border-bottom: 1px solid var(--line); }
+      tr:last-child td { border-bottom: none; }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+      @media (max-width: 900px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 480px) { .stat-grid { grid-template-columns: 1fr; } }
+      .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .stat .big { font-family: "Source Serif 4", Georgia, serif; font-size: 2rem; font-weight: 700; color: var(--court-deep); line-height: 1.05; }
+      @media (prefers-color-scheme: dark) { .stat .big { color: var(--court); } }
+      .stat .lab { font-weight: 700; font-size: .92rem; margin-top: 4px; }
+      .stat .note { font-size: .84rem; color: var(--ink-soft); margin-top: 4px; }
+      .frame-note {
+        border: 1px solid var(--line); border-left: 5px solid var(--court);
+        background: var(--surface); border-radius: 8px; padding: 14px 18px; margin-top: 16px; font-size: .95rem;
+      }
+      .chart-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; box-shadow: var(--shadow); margin-top: 16px; }
+      .chart-card h3 { margin-bottom: 4px; }
+      .chart-card .cap { font-size: .87rem; color: var(--ink-soft); margin-bottom: 14px; }
+      .chart-card svg { width: 100%; height: auto; display: block; }
+
+      /* ---------- Drills ---------- */
+      .drill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
+      @media (max-width: 720px) { .drill-grid { grid-template-columns: 1fr; } }
+      .drill { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .drill h3 { margin-bottom: 6px; }
+      .drill p, .drill li { font-size: .95rem; color: var(--ink-soft); }
+      .drill ul { margin: 6px 0 0; padding-left: 20px; }
+      .dont { border: 1px solid var(--warn-line); background: var(--warn-bg); border-radius: 12px; padding: 18px 20px; margin-top: 16px; }
+      .dont h3 { margin-bottom: 8px; }
+      .dont ul { margin: 0; padding-left: 20px; }
+      .dont li { margin-bottom: 5px; font-size: .95rem; }
+
+      .plain-list { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; box-shadow: var(--shadow); margin-top: 14px; }
+      .plain-list ul { margin: 0; padding-left: 20px; }
+      .plain-list li { margin-bottom: 8px; font-size: .95rem; }
+      .plain-list li:last-child { margin-bottom: 0; }
+
+      .sources { font-size: .92rem; }
+      .sources li { margin-bottom: 10px; }
+      .sources .tag { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--gold); }
+      footer { margin-top: 64px; border-top: 1px solid var(--line); padding-top: 18px; font-size: .87rem; color: var(--ink-soft); }
+      /* ---------- Tables stack on phones (no sideways scroll) ---------- */
+      @media (max-width: 640px) {
+        .tbl-wrap { overflow-x: visible; }
+        .tbl-wrap table, .tbl-wrap thead, .tbl-wrap tbody, .tbl-wrap tr, .tbl-wrap th, .tbl-wrap td { display: block; width: auto; }
+        .tbl-wrap thead { position: absolute; left: -9999px; top: -9999px; }
+        .tbl-wrap tr { padding: 10px 14px 12px; border-bottom: 1px solid var(--line); }
+        .tbl-wrap tr:last-child { border-bottom: none; }
+        .tbl-wrap td { border-bottom: none; padding: 3px 0; white-space: normal; }
+        .tbl-wrap td.num { text-align: left; }
+        .tbl-wrap td[data-label]::before {
+          content: attr(data-label); display: block; font-size: .72rem; font-weight: 700;
+          text-transform: uppercase; letter-spacing: .06em; color: var(--gold); margin-bottom: 1px;
+        }
+      }
+
+      button, a { -webkit-tap-highlight-color: transparent; }
+    </style>
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  
+  <link rel="canonical" href="https://protennis-player.github.io/research/sampras-serve-toss-research-vi.html">
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/sampras-serve-toss-research.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/sampras-serve-toss-research-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/sampras-serve-toss-research.html">
+
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1,.hero h1{color:#14201a}.hero p,.meta{color:#44503f}.tu-footer__credit{color:#54656f}.phase-tabs button[aria-selected="true"]{color:#f6f4ee}}</style>
+</head>
+<body>
+  <header class="site-top">
+    <a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a>
+    <nav class="site-nav" aria-label="Các mục">
+      <a href="../index-vi.html">Nghiên cứu quần vợt</a>
+      <a class="active" href="index-vi.html">Mục lục nghiên cứu</a>
+      <a href="../index-vi.html#stroke-guides">Hướng dẫn cú đánh</a>
+      <a href="taichi-volley-vi.html">Volley Thái Cực</a>
+      <span class="lang-toggle"><a href="sampras-serve-toss-research.html">EN</a> | <a href="sampras-serve-toss-research-vi.html" aria-current="page">VI</a></span>
+          </nav>
+    <div class="site-right">Tennis Unified Library</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index-vi.html">Nghiên cứu quần vợt</a> / <a href="index-vi.html">Mục lục nghiên cứu</a> / Nghiên cứu tung bóng giao bóng Sampras</div>
+  </div>
+
+    <div class="wrap">
+
+      <header class="hero">
+        <div class="kicker">Nghiên cứu chuyên sâu · Chỉ tung bóng giao bóng</div>
+        <h1>Cú tung bóng của Sampras: Một vòng cung, không phải đường thẳng đứng</h1>
+        <p class="lede">Phân tích video tốc độ cao của John Yandell xác lập điều gì về cú tung bóng giao bóng của Pete Sampras &mdash; một quả bóng bay theo vòng cung từ phải sang trái, rơi xuống thấp hơn đỉnh tung rất nhiều trước khi chạm bóng, và tạo ra thời gian cho một cú cuộn người đầy đủ &mdash; kết hợp với tư liệu lưu trữ của Australian Open. Cơ chế tung bóng dưới đây đến từ bài viết chuẩn của thư viện; reel cho thấy phần chuẩn bị và nhịp điệu xung quanh chúng.</p>
+        <div class="hero-meta">
+          <span class="chip">Độ rơi khi chạm bóng: <b>18 in&ndash;2 ft</b></span>
+          <span class="chip">Quãng đường vòng cung: <b>2,5&ndash;3 ft</b> phải sang trái</span>
+          <span class="chip">Tay tung bóng: <b>song song đường cuối sân</b></span>
+          <span class="chip">Điểm tiếp xúc: <b>từ vai đến đầu</b></span>
+        </div>
+        <div class="honesty">
+          <b>Đọc phần này trước</b>
+          Mọi con số về tung bóng trên trang này đều đến từ một nguồn chuẩn duy nhất: bài &ldquo;Myth of the Toss&rdquo; của John Yandell trong Tennis Unified Library, dựa trên video tốc độ cao của Advanced Tennis. Chính Yandell gọi các con số của Sampras là ước lượng, chờ đo định lượng bằng nhiều máy quay &mdash; chúng được trình bày ở đây đúng với tư cách ước lượng của ông, không phải số đo của cú giao bóng trong reel. Tư liệu Australian Open dưới đây là video truyền hình thông thường: nó ghi lại thói quen và nhịp độ của Sampras, nhưng cú giao bóng được quay từ góc rộng ở phía xa sân, nên chiều cao tung, vòng cung và độ rơi không thể đo được từ đó.
+        </div>
+      </header>
+
+      <section id="video">
+        <h2>Reel nguồn</h2>
+        <p class="sec-intro">Đoạn cắt 12 giây từ reel Facebook chính thức của Australian Open &mdash; tư liệu lưu trữ trận đấu Ford Australian Open trên mặt sân Rebound Ace. Đoạn cắt mở đầu bằng cảnh cận chuẩn bị ở đường cuối sân (tư thế đứng, nảy bóng, vị trí sẵn sàng) rồi chuyển sang góc rộng truyền hình cho cú giao bóng và pha bóng tiếp theo. Tư liệu trận đấu thật; không có nội dung do AI tạo.</p>
+        <div class="video-grid">
+          <figure class="vid">
+            <video controls playsinline preload="metadata" src="../media/sampras-serve-toss-research/serve_reel.mp4"></video>
+            <figcaption>
+              <b>Reel gốc &mdash; 12,0 giây</b>
+              <span>540&times;960, 25 fps. Cảnh cận chuẩn bị dẫn vào cú giao bóng và pha bóng tiếp theo.</span><br />
+              <a class="dl" href="../media/sampras-serve-toss-research/serve_reel.mp4" download>Tải bản gốc (MP4)</a>
+            </figcaption>
+          </figure>
+          <figure class="vid">
+            <video controls playsinline preload="metadata" src="../media/sampras-serve-toss-research/serve_slowmotion_0.5x.mp4"></video>
+            <figcaption>
+              <b>Chậm &mdash; 0,5&times;</b>
+              <span>24,0 giây. Góc nhìn tốt nhất về thói quen và nhịp độ thong thả dẫn vào cú tung; bản thân cú giao bóng vẫn ở xa trong khung hình rộng.</span><br />
+              <a class="dl" href="../media/sampras-serve-toss-research/serve_slowmotion_0.5x.mp4" download>Tải bản chậm (MP4)</a>
+            </figcaption>
+          </figure>
+        </div>
+        <figure class="contact">
+          <img src="../media/sampras-serve-toss-research/contact_sheet.jpg" alt="Bảng khung hình của reel: Pete Sampras mặc đồ trắng ở đường cuối sân trong cảnh cận, rồi cú giao bóng và pha bóng từ góc rộng truyền hình tại Ford Australian Open" loading="lazy" />
+          <figcaption><b>Bảng khung hình &mdash; các khung hình trong đoạn cắt 12 giây.</b> Khung hình mở đầu là cảnh cận chuẩn bị; bản thân động tác giao bóng được quay từ góc rộng truyền hình với Sampras ở phía xa sân, nên vòng cung tung và độ rơi không thể đọc đáng tin cậy từ các khung hình này. Nguồn: <a href="https://www.facebook.com/reel/1144296054690505/">reel Australian Open</a> (trang chính thức). Cơ chế: <a href="https://tenniskb.github.io/stroke-analysis/advanced-tennis/myth-of-the-toss/">John Yandell, &ldquo;Myth of the Toss&rdquo;</a>, Tennis Unified Library (bài tiếng Anh).</figcaption>
+        </figure>
+      </section>
+
+      <section id="takeaways">
+        <h2>Điểm rút ra chính</h2>
+        <div class="takeaways">
+          <div class="take">
+            <div class="n">01</div>
+            <h3>Vai nghiêng ngang, tay song song đường cuối sân</h3>
+            <p>Theo Yandell, Sampras có độ xoay vai lớn nhất trong giới quần vợt. Vì tay tung bóng xoay cùng với vai, lúc thả bóng nó hướng về phía đường biên dọc &mdash; với Sampras là trọn 90&deg; so với đường biên dọc, song song với đường cuối sân. Cú tung thẳng lên phía trước cơ thể không tương thích với độ xoay đó.</p>
+          </div>
+          <div class="take">
+            <div class="n">02</div>
+            <h3>Cú tung là một vòng cung, và chạm bóng khi bóng đang rơi</h3>
+            <p>Được thả về phía đường biên dọc, bóng phải bay trở lại vùng tiếp xúc theo một đường cong &mdash; với tay vợt thuận tay phải, từ phải sang trái, ước lượng 2,5&ndash;3 ft đối với Sampras. Và hầu như mọi tay vợt chuyên nghiệp đều chạm bóng khi bóng đang rơi xuống: cú tung của Sampras rơi ước lượng 18 in đến 2 ft trước khi chạm bóng.</p>
+          </div>
+          <div class="take">
+            <div class="n">03</div>
+            <h3>Chiều cao = thời gian: cú tung quyết định nhịp điệu</h3>
+            <p>Chiều cao của cú tung quyết định khoảng thời gian của động tác. Cú tung cao của Sampras tạo thời gian cho một cú cuộn người đầy đủ, hạ vợt hoàn chỉnh và duỗi hết, với điểm tiếp xúc nằm giữa vai và mép đầu của anh. Tung quá thấp buộc động tác phải vội vã và gồng sức; tung quá cao tạo ra khựng và chờ đợi.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="phases">
+        <h2>Từng giai đoạn</h2>
+        <p class="sec-intro">Tám giai đoạn, từ tư thế đứng đến đáp xuống. Các giai đoạn 2&ndash;7 theo phân tích tốc độ cao của bài viết chuẩn. Các giai đoạn 1 và 8 chỉ quan sát từ reel Australian Open &mdash; bài viết chuẩn phân tích chính cú tung, không phân tích thói quen trước đó hay cú đáp xuống sau đó, nên ở đó không khẳng định gì ngoài các khung hình.</p>
+        <div class="phase-tabs" role="tablist" aria-label="Các giai đoạn tung bóng giao bóng">
+          <button role="tab" id="tab-stance" aria-controls="panel-stance" aria-selected="true">1 · Tư thế đứng &amp; thói quen</button>
+          <button role="tab" id="tab-turn" aria-controls="panel-turn" aria-selected="false">2 · Xoay vai &amp; tay tung bóng</button>
+          <button role="tab" id="tab-release" aria-controls="panel-release" aria-selected="false">3 · Thả bóng</button>
+          <button role="tab" id="tab-arc" aria-controls="panel-arc" aria-selected="false">4 · Vòng cung tung</button>
+          <button role="tab" id="tab-drop" aria-controls="panel-drop" aria-selected="false">5 · Đỉnh tung &amp; khoảng rơi</button>
+          <button role="tab" id="tab-coil" aria-controls="panel-coil" aria-selected="false">6 · Cuộn người &amp; hạ vợt</button>
+          <button role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false">7 · Duỗi hết &amp; chạm bóng</button>
+          <button role="tab" id="tab-landing" aria-controls="panel-landing" aria-selected="false">8 · Đáp xuống</button>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-stance" aria-labelledby="tab-stance">
+          <span class="verdict">Quan sát từ reel</span>
+          <h3>Tư thế đứng &amp; thói quen &mdash; thong thả và lặp lại được</h3>
+          <ul>
+            <li>Cảnh cận mở đầu cho thấy Sampras ở đường cuối sân trong tư thế sẵn sàng nghiêng ngang, vợt cầm thấp phía trước, bắt đầu một quá trình chuẩn bị thong thả: nảy bóng, một khoảnh khắc tĩnh, rồi động tác bắt đầu. Không có gì vội vã &mdash; phù hợp với mô tả của bài viết chuẩn về &ldquo;nhịp điệu chậm hơn nhiều&rdquo; của Sampras so với các tay vợt giao bóng nhanh.</li>
+            <li>Yandell mô tả cú giao bóng tổng thể của Sampras là cực trị tung cao, cuộn người đầy đủ của giới chuyên nghiệp (thuận tay phải, xoáy cuộn nặng ngay cả ở giao bóng một), đối lập với cực trị tung thấp, giao bóng nhanh của Rusedski.</li>
+            <li>Bài viết chuẩn không đưa ra số đo tư thế đứng (góc bàn chân, độ rộng tư thế, phân bố trọng lượng). Ở đây không khẳng định điều nào trong số đó.</li>
+          </ul>
+          <p class="src">Nguồn: khung hình reel Australian Open (thói quen và tư thế đứng, chỉ quan sát); Yandell, &ldquo;Myth of the Toss&rdquo; (hồ sơ cú giao bóng).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-turn" aria-labelledby="tab-turn" hidden>
+          <span class="verdict">Chuẩn: phân tích tốc độ cao của Yandell</span>
+          <h3>Xoay vai &amp; tay tung bóng &mdash; cánh tay đi ngang</h3>
+          <ul>
+            <li>Hầu như mọi tay vợt giao bóng giỏi đều bắt đầu với vai nghiêng ngang so với lưới, hoặc xoay vai nghiêng ngang ngay đầu động tác. Tay tung bóng, gắn với vai, cũng xoay nghiêng ngang theo &mdash; nó không còn hướng thẳng về phía trước, mà hướng về phía đường biên dọc.</li>
+            <li>Độ xoay vai càng cực đoan, cánh tay càng hướng thẳng về phía đường biên dọc. Sampras, với độ xoay vai lớn nhất trong giới quần vợt theo Yandell, đạt tới cực trị: lúc thả bóng, cánh tay có thể ở góc vuông với đường biên dọc &mdash; song song với đường cuối sân.</li>
+            <li>Đối chiếu: Rusedski, với một trong những độ xoay hạn chế hơn, vẫn có tay tung bóng hướng về phía đường biên dọc ở khoảng 45&deg; lúc thả bóng. Ngay cả cực trị xoay hạn chế cũng không hề gần với hướng thẳng về phía trước.</li>
+            <li>Giữ tay tung bóng ở phía trước, duỗi thẳng ra ngoài, khiến không thể xoay vai quá một mức rất hạn chế &mdash; đó là lý do Yandell gọi gợi ý tung thẳng lên là tai hại đến vậy.</li>
+          </ul>
+          <p class="src">Nguồn: Yandell, &ldquo;Myth of the Toss&rdquo; (video tốc độ cao của Advanced Tennis).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-release" aria-labelledby="tab-release" hidden>
+          <span class="verdict">Chuẩn: phân tích tốc độ cao của Yandell</span>
+          <h3>Thả bóng &mdash; từ một cánh tay nghiêng ngang, không phải đường thẳng đứng</h3>
+          <ul>
+            <li>Vì tay tung bóng hướng sang bên lúc thả bóng, bóng không thể bay thẳng lên xuống mà vẫn tới được vùng tiếp xúc. Nó được thả trên một đường bay phải cong trở lại về phía tay vợt.</li>
+            <li>Nếu bóng thật sự bay thẳng lên xuống từ một cánh tay nghiêng ngang, tay vợt sẽ phải với sang bên với điểm tiếp xúc thấp hơn nhiều, cách cơ thể 2 đến 3 ft. Đó không phải điều các tay vợt giao bóng hàng đầu làm.</li>
+            <li>Do đó điểm thả bóng được đặt lệch khỏi điểm tiếp xúc theo thiết kế: bóng được tung <em>hướng tới</em> nơi cơ thể sẽ ở, chứ không thả rơi xuống nơi cơ thể đang ở.</li>
+          </ul>
+          <p class="src">Nguồn: Yandell, &ldquo;Myth of the Toss&rdquo;.</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-arc" aria-labelledby="tab-arc" hidden>
+          <span class="verdict">Chuẩn: phân tích tốc độ cao của Yandell (ước lượng)</span>
+          <h3>Vòng cung tung &mdash; quãng đường phải sang trái trở về cơ thể</h3>
+          <ul>
+            <li>Với tay vợt thuận tay phải, vòng cung chạy từ phải sang trái của tay vợt. Bóng bay trở lại về phía tay vợt dọc theo đường cong, và điểm tiếp xúc xảy ra ở đâu đó dọc theo chuyến bay cong đó.</li>
+            <li>Quãng đường ước lượng từ lúc thả bóng đến điểm tiếp xúc: <strong>khoảng 2,5 đến 3 ft đối với Sampras</strong>; khoảng 1 đến 2 ft đối với Rusedski, người có độ xoay và vòng cung ít cực đoan hơn. Yandell nói rõ rằng việc định lượng vòng cung, ở giai đoạn nghiên cứu này, là vấn đề ước lượng.</li>
+            <li>Nếu không bị chạm tới, cú tung cong đó sẽ chạm đất ở <strong>phía đối diện (phía trái) của cơ thể</strong> &mdash; không phải phía trước chân trước. Cách kiểm tra truyền thống &ldquo;để bóng rơi phía trước chân trước&rdquo; mô tả một cú tung mà không tay vợt giao bóng hàng đầu nào thực sự thực hiện.</li>
+          </ul>
+          <p class="src">Nguồn: Yandell, &ldquo;Myth of the Toss&rdquo; (khoảng cách vòng cung được nêu là ước lượng).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-drop" aria-labelledby="tab-drop" hidden>
+          <span class="verdict">Chuẩn: phân tích tốc độ cao của Yandell (ước lượng)</span>
+          <h3>Đỉnh tung &amp; khoảng rơi &mdash; chạm bóng khi bóng đang rơi</h3>
+          <ul>
+            <li>Hầu như mọi tay vợt chuyên nghiệp đều chạm bóng khi bóng đang rơi xuống, trong đa số trường hợp sau khi bóng đã rơi đáng kể &mdash; tới hai feet hoặc hơn khi chạm bóng. Ngay cả các tay vợt giao bóng nhanh như Rusedski cũng chạm bóng thấp hơn đỉnh tung rất nhiều; Ivanisevic là người gần đỉnh tung nhất mà vẫn rơi vài inch.</li>
+            <li>Đối với Sampras, Yandell ước lượng độ rơi là <strong>ít nhất 18 in và có thể tới 2 ft</strong>. Đối với cú tung thấp hơn nhiều của Rusedski, ít nhất 8 đến 12 in, có thể hơn một chút.</li>
+            <li>Lợi thế căn thời điểm được cho là có khi chạm vào quả bóng đứng yên ở đỉnh tung là không đáng kể: sau khi rơi hai feet, bóng di chuyển ở tốc độ 15 mph hoặc thấp hơn &mdash; chậm hơn nhiều so với cú đánh nền ~40 mph mà một tay vợt trung cấp vẫn đối đáp.</li>
+            <li>Cú tung thấp hơn cũng không mua được tốc độ đầu vợt: trong các nghiên cứu của Yandell, những tay vợt có tốc độ đầu vợt cao nhất, như Sampras, thường có cú tung cao nhất, và thời gian từ hạ vợt đến chạm bóng là không thể phân biệt giữa Sampras và Rusedski.</li>
+          </ul>
+          <p class="src">Nguồn: Yandell, &ldquo;Myth of the Toss&rdquo; (số liệu độ rơi được nêu là ước lượng).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-coil" aria-labelledby="tab-coil" hidden>
+          <span class="verdict">Chuẩn: phân tích tốc độ cao của Yandell</span>
+          <h3>Cuộn người &amp; hạ vợt &mdash; khoảng thời gian đó để làm gì</h3>
+          <ul>
+            <li>Chức năng thật sự của chiều cao tung là nhịp điệu: chiều cao của cú tung quyết định khoảng thời gian của động tác, và khoảng thời gian đó quyết định mức độ cuộn người, gập gối và xoay vai có thể phát triển mà không vội vã.</li>
+            <li>Độ gập gối sâu hơn và độ xoay cơ thể lớn hơn của Sampras cân bằng bất kỳ lợi thế tốc độ đầu vợt nào mà một động tác nhanh hơn, tung thấp hơn có thể mang lại &mdash; thời gian thêm được dùng cho đòn bẩy, không phải cho chờ đợi.</li>
+            <li>Chiều cao nên đủ để động tác hoàn chỉnh &mdash; hạ vợt đầy đủ và duỗi hết khi chạm bóng &mdash; thư giãn và lặp lại được mà không cần nỗ lực ý thức. Nó cũng có thể quá cao: nếu tay vợt phát sinh khựng hoặc dừng, bị chậm lại trong khi chờ bóng rơi vào vị trí, cú tung đã vượt quá mức cần thiết.</li>
+            <li>Bài kiểm tra của Yandell: đánh giao bóng tập trong khi dần hạ thấp cú tung, và tìm chiều cao mà bạn bắt đầu căng thẳng và gồng vợt. Với đa số tay vợt, điểm căng thẳng đó vẫn cao hơn điểm tiếp xúc rất nhiều.</li>
+          </ul>
+          <p class="src">Nguồn: Yandell, &ldquo;Myth of the Toss&rdquo;.</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-contact" aria-labelledby="tab-contact" hidden>
+          <span class="verdict">Chuẩn: phân tích tốc độ cao của Yandell</span>
+          <h3>Duỗi hết &amp; chạm bóng &mdash; giữa vai và đầu</h3>
+          <ul>
+            <li>Bóng của Sampras bay xa hơn dọc theo vòng cung, trở lại gần thân người hơn, vì vùng tiếp xúc của anh gần cơ thể hơn: <strong>ở đâu đó giữa vai và mép đầu của anh</strong>, ở trạng thái duỗi hết.</li>
+            <li>Đối chiếu: Rusedski chặn cú tung xa cơ thể hơn (sang trái nhiều hơn), nên điểm tiếp xúc ở phía trên hoặc hơi lệch sang bên của vai đánh bóng. Cùng một nguyên lý vòng cung, điểm chặn khác nhau dọc theo nó.</li>
+            <li>Điểm tiếp xúc đúng và hình dạng vòng cung phụ thuộc vào phong cách kỹ thuật cá nhân của từng tay vợt, ở đâu đó giữa hai cực trị này &mdash; quan điểm của bài viết chuẩn không phải là sao chép chiều cao chính xác của Sampras, mà là tìm khoảng thời gian tạo ra nhịp điệu mượt mà, thư giãn.</li>
+          </ul>
+          <p class="src">Nguồn: Yandell, &ldquo;Myth of the Toss&rdquo;.</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-landing" aria-labelledby="tab-landing" hidden>
+          <span class="verdict">Quan sát từ reel</span>
+          <h3>Đáp xuống &mdash; trong đường cuối sân, di chuyển về phía trước</h3>
+          <ul>
+            <li>Từ góc rộng, Sampras đáp xuống trong đường cuối sân sau khi chạm bóng và di chuyển về phía trước vào pha bóng &mdash; cú giao bóng được đánh với đà về phía trước, không phải từ một nền tĩnh.</li>
+            <li>Bài viết chuẩn không phân tích cú đáp xuống (vị trí bàn chân, thăng bằng, bước đầu tiên), và ở khoảng cách máy quay này, cơ chế đáp xuống không thể đọc được. Không khẳng định gì ngoài chính cú đáp về phía trước.</li>
+          </ul>
+          <p class="src">Nguồn: khung hình reel Australian Open (chỉ quan sát). Bài viết chuẩn không đề cập cú đáp xuống; xem phần Không thể xác minh.</p>
+        </div>
+      </section>
+
+      <section id="drills">
+        <h2>Chuyển hóa cho tay vợt phong trào &mdash; 3.0 đến 5.0 NTRP</h2>
+        <p class="sec-intro">Bài viết chuẩn lập luận các nguyên lý và đưa ra một bài tự kiểm tra (dần hạ thấp cú tung cho đến khi xuất hiện căng thẳng); nó không kê đơn một bộ bài tập. Ba bài tập dưới đây được xây dựng trực tiếp từ các điểm kiểm tra của nó &mdash; chỉ tập tung bóng trước, không vung vợt &mdash; để vòng cung và khoảng thời gian có thể được cảm nhận trước khi được yêu cầu ở tốc độ đầy đủ. Hãy coi chúng là chuyển hóa huấn luyện của phân tích, không phải các can thiệp đã được kiểm nghiệm.</p>
+        <div class="drill-grid">
+          <div class="drill">
+            <h3>1 · Kiểm tra điểm chạm đất của cú tung</h3>
+            <p>Từ tư thế đứng và độ xoay vai thông thường của bạn, tung bóng và để bóng rơi xuống mà không chạm tới. Với tay vợt thuận tay phải, bóng nên chạm đất ở <strong>phía trái của cơ thể</strong> &mdash; không phải phía trước chân trước. (Đối xứng cho tay vợt thuận tay trái.)</p>
+            <ul>
+              <li>10 lần tung, không vung vợt. Đánh dấu nơi bóng chạm đất; một cụm chặt ở phía trái cơ thể là mục tiêu.</li>
+              <li>Nếu bóng chạm đất phía trước chân trước, tay tung bóng của bạn đang đi thẳng lên &mdash; hãy xoay vai và để cánh tay đi ngang.</li>
+            </ul>
+          </div>
+          <div class="drill">
+            <h3>2 · Đóng băng tay song song</h3>
+            <p>Tập bóng ma động tác một cách chậm rãi và đóng băng ở điểm thả bóng. Kiểm tra: vai nghiêng ngang, tay tung bóng hướng về phía đường biên dọc &mdash; hướng tới song song với đường cuối sân nếu độ xoay của bạn đầy đủ.</p>
+            <ul>
+              <li>5 lần đóng băng, rồi 5 động tác bóng ma liên tục với cú tung thật, bắt bóng ở trạng thái duỗi hết.</li>
+              <li>Gợi ý: &ldquo;xoay, tay về phía đường biên dọc, tung bóng trở lại về phía tôi.&rdquo;</li>
+            </ul>
+          </div>
+          <div class="drill">
+            <h3>3 · Tìm khoảng thời gian của bạn</h3>
+            <p>Bài tự kiểm tra của Yandell: đánh giao bóng tập trong khi dần hạ thấp cú tung. Ghi nhận chiều cao mà bạn bắt đầu căng thẳng và gồng vợt &mdash; chiều cao tung làm việc của bạn nằm trên điểm đó, đủ cao cho hạ vợt đầy đủ và duỗi hết mà không khựng hay dừng.</p>
+            <ul>
+              <li>Các loạt 5 cú giao bóng cho mỗi chiều cao; mỗi lần chỉ thay đổi một thứ.</li>
+              <li>Nếu bạn đang chờ bóng (khựng ở đỉnh), cú tung quá cao; nếu bạn đang vội, nó quá thấp.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="limits">
+        <h2>Giới hạn đọc khung hình</h2>
+        <div class="plain-list">
+          <ul>
+            <li>Reel nguồn là đoạn cắt 12 giây từ một clip lưu trữ 18,3 giây. Nó chứa <strong>một</strong> cú giao bóng; không có số đo tung bóng nào được xác minh bằng khung hình từ nó, và không nên suy ra điều gì từ nó.</li>
+            <li>Bản thân cú giao bóng được quay từ góc rộng truyền hình với Sampras ở phía xa sân: chiều cao tung, hình dạng vòng cung và độ rơi trước khi chạm bóng <strong>không thể đọc đáng tin cậy</strong> ở khoảng cách đó. Mọi con số về chúng trên trang này đều đến từ phân tích tốc độ cao chuẩn, không phải từ các khung hình này.</li>
+            <li>Cảnh cận chuẩn bị đọc được &mdash; tư thế đứng, thói quen, nhịp độ &mdash; và đó là toàn bộ phạm vi mà tư liệu tự nó xác lập. Khung hình mở đầu cũng mang các đồ họa của nhà đài (đồ họa tốc độ IBM hiển thị 195 km/h và đồ họa tỉ số một phần); đó là đồ họa, không phải số đo được thực hiện ở đây.</li>
+            <li>Chậm ở đây là kéo giãn đồng nhất 0,5&times; của tư liệu 25 fps. Nó hỗ trợ việc xem nhưng không thêm độ phân giải thời gian: độ rơi tung mà bài viết chuẩn ước lượng bằng inch không thể được xác nhận hay bác bỏ từ reel này.</li>
+            <li>Chính các con số chuẩn, theo tuyên bố của bài viết, là ước lượng từ video tốc độ cao, với đo định lượng chính xác bằng nhiều máy quay vẫn còn ở phía trước. Chúng được báo cáo ở đây với đúng trạng thái đó.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="unverified">
+        <h2>Không thể xác minh</h2>
+        <p class="sec-intro">Nêu rõ ràng, để không điều gì trên trang này mượn thẩm quyền mà nó không có:</p>
+        <div class="plain-list">
+          <ul>
+            <li><strong>Chiều cao tung, khoảng cách vòng cung hay độ rơi</strong> của chính cú giao bóng trong reel &mdash; không thể đo từ các khung hình truyền hình ở khoảng cách này.</li>
+            <li><strong>Tốc độ của cú giao bóng trong đoạn cắt</strong> &mdash; chỉ số 195 km/h hiển thị dưới dạng đồ họa trên màn hình trong khung hình cận mở đầu, nhưng không thể xác minh nó thuộc về cú giao bóng này (nó xuất hiện trên màn hình trước khi cú giao bóng được đánh), nên nó chỉ được báo cáo dưới dạng đồ họa.</li>
+            <li>Cú giao bóng trong đoạn cắt là <strong>giao bóng một hay giao bóng hai</strong> &mdash; tư liệu không có chỉ báo số thứ tự giao bóng.</li>
+            <li><strong>Bối cảnh trận đấu</strong> &mdash; đối thủ, năm và vòng đấu của tư liệu lưu trữ Ford Australian Open không được xác lập từ clip; đồ họa tỉ số một phần (các set 7&ndash;6, 6&ndash;2, 7&ndash;6 hiển thị) không đủ để nhận diện trận đấu.</li>
+            <li><strong>Các mốc cầm vợt</strong> trong cú giao bóng của Sampras &mdash; bài viết chuẩn không nêu chúng, và chúng không thể đọc được từ các khung hình truyền hình.</li>
+            <li>Bất kỳ <strong>chiều cao tiếp xúc</strong> nào tính bằng centimet đối với Sampras &mdash; bài viết chuẩn xác định điểm tiếp xúc giữa vai và mép đầu, không phải dưới dạng chiều cao đo được.</li>
+            <li><strong>Số đo định lượng chính xác về tung bóng</strong> đối với bất kỳ tay vợt nào &mdash; chính bài viết chuẩn hoãn chúng tới việc quay phim nhiều máy quay trong tương lai; các con số của nó là ước lượng.</li>
+            <li><strong>Hiệu quả</strong> của bài tập &mdash; các bài tập trên là chuyển hóa từ điểm kiểm tra; không có nghiên cứu có kiểm soát nào về chúng được tìm nguồn.</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer>
+        Nghiên cứu được biên soạn ngày 2026-11-29. Cơ chế tung bóng và các con số đến từ bài &ldquo;Myth of the Toss&rdquo; của John Yandell trong Tennis Unified Library (chuẩn), được báo cáo với đúng trạng thái ước lượng của bài viết; reel lưu trữ Australian Open chỉ ghi lại thói quen và nhịp độ. Các quan sát riêng về Sampras được ghi nhãn như vậy; đối chiếu với Rusedski là so sánh của chính bài viết chuẩn.
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.phase-tabs [role="tab"]'));
+        function select(tab) {
+          tabs.forEach(function (t) {
+            var on = t === tab;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            var panel = document.getElementById(t.getAttribute('aria-controls'));
+            if (panel) panel.hidden = !on;
+          });
+        }
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener('click', function () { select(tab); });
+          tab.addEventListener('keydown', function (e) {
+            var j = null;
+            if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+            if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+            if (j !== null) { e.preventDefault(); select(tabs[j]); tabs[j].focus(); }
+          });
+        });
+      })();
+    </script>
+  
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Điều hướng nghiên cứu">
+      <a href="index-vi.html">← Mục lục nghiên cứu</a>
+      <a href="index-vi.html">Tất cả nghiên cứu</a>
+      <a href="elite-serve-biomechanics-vi.html">Cơ sinh học giao bóng đỉnh cao →</a>
+    </nav>
+
+    <footer class="tu-footer">
+      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Unified Library · Tennis Future Lab · <a href="index-vi.html">Mục lục nghiên cứu</a></div>
+    </footer>
+  </div>
+</body>
+</html>
