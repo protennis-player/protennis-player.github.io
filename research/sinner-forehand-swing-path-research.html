@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<link rel="stylesheet" href="../styles.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Sinner Forehand Swing Path Research: The Flip, the Slot, the Wrap</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f6f4ee;
+        --surface: #fffdf8;
+        --surface-2: #efeadf;
+        --ink: #1c2420;
+        --ink-soft: #45514a;
+        --line: #d8d2c2;
+        --court: #1e5c40;
+        --court-deep: #14402c;
+        --gold: #a97c1f;
+        --gold-soft: #f0e3c2;
+        --warn-bg: #f7ecd4;
+        --warn-line: #c9a44a;
+        --blue: #24506e;
+        --chip-bg: #e7ecdf;
+        --shadow: 0 1px 3px rgba(28,36,32,.10), 0 8px 24px rgba(28,36,32,.06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121714;
+          --surface: #1a201c;
+          --surface-2: #232a25;
+          --ink: #ece9df;
+          --ink-soft: #b3bcb2;
+          --line: #3a423a;
+          --court: #4fae7f;
+          --court-deep: #8fd0ae;
+          --gold: #d9ab4e;
+          --gold-soft: #3a3220;
+          --warn-bg: #2e2817;
+          --warn-line: #8a7335;
+          --blue: #7fb3d5;
+          --chip-bg: #26332a;
+          --shadow: 0 1px 3px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.62;
+      }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px 72px; }
+      h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; line-height: 1.15; margin: 0; }
+      h2 { font-size: clamp(1.55rem, 3.4vw, 2.05rem); font-weight: 700; margin-bottom: 10px; }
+      h3 { font-size: 1.18rem; font-weight: 600; }
+      p { margin: 0 0 12px; }
+      a { color: var(--court); text-underline-offset: 3px; }
+      @media (prefers-color-scheme: dark) { a { color: var(--court); } }
+      section { margin-top: 56px; }
+      .sec-intro { color: var(--ink-soft); max-width: 68ch; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 44px 0 8px; }
+      .hero .kicker {
+        font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+        color: var(--court); margin-bottom: 14px;
+      }
+      .hero h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); font-weight: 700; max-width: 16ch; }
+      .hero .lede { font-size: 1.13rem; color: var(--ink-soft); max-width: 64ch; margin-top: 16px; }
+      .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+      .chip {
+        background: var(--chip-bg); border: 1px solid var(--line); border-radius: 999px;
+        padding: 6px 13px; font-size: .85rem; font-weight: 600;
+      }
+      .chip b { color: var(--court-deep); }
+      @media (prefers-color-scheme: dark) { .chip b { color: var(--court); } }
+      .honesty {
+        margin-top: 22px; border: 1px solid var(--warn-line); background: var(--warn-bg);
+        border-radius: 10px; padding: 14px 18px; font-size: .95rem; max-width: 76ch;
+      }
+      .honesty b { display: block; margin-bottom: 4px; }
+
+      /* ---------- Video ---------- */
+      .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+      @media (max-width: 720px) { .video-grid { grid-template-columns: 1fr; } }
+      figure.vid { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+      figure.vid video { width: 100%; display: block; aspect-ratio: 9/16; max-height: 560px; background: #000; object-fit: contain; }
+      figure.vid figcaption { padding: 12px 16px 14px; }
+      figure.vid figcaption b { display: block; font-size: .98rem; }
+      figure.vid figcaption span { color: var(--ink-soft); font-size: .88rem; }
+      .dl { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 2px; font-weight: 600; font-size: .9rem; }
+      .contact { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+      .contact img { width: 100%; display: block; }
+      .contact figcaption { padding: 12px 16px 14px; font-size: .9rem; color: var(--ink-soft); margin: 0; }
+      .contact figcaption b { color: var(--ink); }
+
+      /* ---------- Takeaways ---------- */
+      .takeaways { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
+      @media (max-width: 720px) { .takeaways { grid-template-columns: 1fr; } }
+      .take {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 16px 18px; box-shadow: var(--shadow);
+      }
+      .take .n { font-family: "IBM Plex Mono", monospace; font-size: .8rem; color: var(--gold); font-weight: 500; }
+      .take h3 { margin: 4px 0 6px; }
+      .take p { font-size: .95rem; color: var(--ink-soft); margin: 0; }
+
+      /* ---------- Phase tabs ---------- */
+      .phase-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+      .phase-tabs button {
+        font: inherit; font-weight: 600; font-size: .92rem; cursor: pointer;
+        min-height: 40px; padding: 8px 15px; border-radius: 999px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      }
+      .phase-tabs button[aria-selected="true"] { background: var(--court); border-color: var(--court); color: #10160f; }
+      @media (prefers-color-scheme: dark) { .phase-tabs button[aria-selected="true"] { color: #0e1512; } }
+      .phase-panel {
+        margin-top: 14px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 12px; padding: 22px 24px; box-shadow: var(--shadow);
+      }
+      .phase-panel h3 { font-size: 1.3rem; margin-bottom: 8px; }
+      .phase-panel ul { margin: 8px 0 12px; padding-left: 20px; }
+      .phase-panel li { margin-bottom: 6px; }
+      .src { font-size: .85rem; color: var(--ink-soft); }
+      .verdict {
+        display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+        padding: 3px 10px; border-radius: 999px; background: var(--gold-soft); color: var(--gold);
+        border: 1px solid var(--warn-line); margin-bottom: 10px;
+      }
+
+      /* ---------- Tables & stats ---------- */
+      .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); margin-top: 14px; }
+      table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+      th, td { padding: 11px 14px; text-align: left; vertical-align: top; }
+      th { background: var(--surface-2); font-weight: 700; border-bottom: 2px solid var(--line); white-space: nowrap; }
+      td { border-bottom: 1px solid var(--line); }
+      tr:last-child td { border-bottom: none; }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+      @media (max-width: 900px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 480px) { .stat-grid { grid-template-columns: 1fr; } }
+      .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .stat .big { font-family: "Source Serif 4", Georgia, serif; font-size: 2rem; font-weight: 700; color: var(--court-deep); line-height: 1.05; }
+      @media (prefers-color-scheme: dark) { .stat .big { color: var(--court); } }
+      .stat .lab { font-weight: 700; font-size: .92rem; margin-top: 4px; }
+      .stat .note { font-size: .84rem; color: var(--ink-soft); margin-top: 4px; }
+      .frame-note {
+        border: 1px solid var(--line); border-left: 5px solid var(--court);
+        background: var(--surface); border-radius: 8px; padding: 14px 18px; margin-top: 16px; font-size: .95rem;
+      }
+      .chart-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; box-shadow: var(--shadow); margin-top: 16px; }
+      .chart-card h3 { margin-bottom: 4px; }
+      .chart-card .cap { font-size: .87rem; color: var(--ink-soft); margin-bottom: 14px; }
+      .chart-card svg { width: 100%; height: auto; display: block; }
+
+      /* ---------- Drills ---------- */
+      .drill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
+      @media (max-width: 720px) { .drill-grid { grid-template-columns: 1fr; } }
+      .drill { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .drill h3 { margin-bottom: 6px; }
+      .drill p, .drill li { font-size: .95rem; color: var(--ink-soft); }
+      .drill ul { margin: 6px 0 0; padding-left: 20px; }
+      .dont { border: 1px solid var(--warn-line); background: var(--warn-bg); border-radius: 12px; padding: 18px 20px; margin-top: 16px; }
+      .dont h3 { margin-bottom: 8px; }
+      .dont ul { margin: 0; padding-left: 20px; }
+      .dont li { margin-bottom: 5px; font-size: .95rem; }
+
+      .plain-list { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; box-shadow: var(--shadow); margin-top: 14px; }
+      .plain-list ul { margin: 0; padding-left: 20px; }
+      .plain-list li { margin-bottom: 8px; font-size: .95rem; }
+      .plain-list li:last-child { margin-bottom: 0; }
+
+      .sources { font-size: .92rem; }
+      .sources li { margin-bottom: 10px; }
+      .sources .tag { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--gold); }
+      footer { margin-top: 64px; border-top: 1px solid var(--line); padding-top: 18px; font-size: .87rem; color: var(--ink-soft); }
+      /* ---------- Tables stack on phones (no sideways scroll) ---------- */
+      @media (max-width: 640px) {
+        .tbl-wrap { overflow-x: visible; }
+        .tbl-wrap table, .tbl-wrap thead, .tbl-wrap tbody, .tbl-wrap tr, .tbl-wrap th, .tbl-wrap td { display: block; width: auto; }
+        .tbl-wrap thead { position: absolute; left: -9999px; top: -9999px; }
+        .tbl-wrap tr { padding: 10px 14px 12px; border-bottom: 1px solid var(--line); }
+        .tbl-wrap tr:last-child { border-bottom: none; }
+        .tbl-wrap td { border-bottom: none; padding: 3px 0; white-space: normal; }
+        .tbl-wrap td.num { text-align: left; }
+        .tbl-wrap td[data-label]::before {
+          content: attr(data-label); display: block; font-size: .72rem; font-weight: 700;
+          text-transform: uppercase; letter-spacing: .06em; color: var(--gold); margin-bottom: 1px;
+        }
+      }
+
+      button, a { -webkit-tap-highlight-color: transparent; }
+    </style>
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  
+  <link rel="canonical" href="https://protennis-player.github.io/research/sinner-forehand-swing-path-research.html">
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/sinner-forehand-swing-path-research.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/sinner-forehand-swing-path-research-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/sinner-forehand-swing-path-research.html">
+
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1,.hero h1{color:#14201a}.hero p,.meta{color:#44503f}.tu-footer__credit{color:#54656f}.phase-tabs button[aria-selected="true"]{color:#f6f4ee}}</style>
+</head>
+<body>
+  <header class="site-top">
+    <a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../index.html">Tennis Research</a>
+      <a class="active" href="index.html">Research Index</a>
+      <a href="../index.html#stroke-guides">Stroke Guides</a>
+      <a href="taichi-volley.html">Taichi Volley</a>
+      <span class="lang-toggle"><a href="sinner-forehand-swing-path-research.html" aria-current="page">EN</a> | <a href="sinner-forehand-swing-path-research-vi.html">VI</a></span>
+          </nav>
+    <div class="site-right">Tennis Unified Library</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Sinner Forehand Swing Path Research</div>
+  </div>
+
+    <div class="wrap">
+
+            <header class="hero">
+        <div class="kicker">Deep Research · Forehand Swing Path</div>
+        <h1>Sinner&rsquo;s Forehand Path: The Flip, the Slot, the Wrap</h1>
+        <p class="lede">Jannik Sinner&rsquo;s forehand swing path and follow-through, read frame by frame from an Indian Wells practice reel and set against Carlos Alcaraz&rsquo;s &mdash; two forehands that average the same 78 mph on tour tracking, built on different take-backs, different arm structures at contact, and different finishes. The mechanics below come from the Tennis Unified Library canon and ATP/TDI tracking; the reel shows the path itself.</p>
+        <div class="hero-meta">
+          <span class="chip">Average forehand: <b>78 mph</b> (2024 TDI)</span>
+          <span class="chip">Topspin: <b>3,049 rpm</b> (tour 2,708)</span>
+          <span class="chip">Shot Quality: <b>8.87</b> &mdash; #1 on tour</span>
+          <span class="chip">Contact structure: <b>double-bend</b></span>
+        </div>
+        <div class="honesty">
+          <b>Read this first</b>
+          The footage is a 17.1-second courtside clip of a practice point at Indian Wells (caption: Sinner with Cam Norrie, 2023), posted by the Baseline Highlights page &mdash; an aggregator, not an official tour page; the link was supplied for this research. It is real footage, not AI-generated, and it is unusually readable for swing path: a rear three-quarter view at 1440&times;2560. But it is practice footage at 30 fps: grip bevels, spin, ball speed, and joint angles cannot be measured from it. Every number on this page comes from ATP/TDI ball tracking or peer-reviewed elite benchmarks via the library canon, labelled as such. No laboratory biomechanics of Sinner himself exist in public sources.
+        </div>
+      </header>
+
+      <section id="video">
+        <h2>The source reel</h2>
+        <p class="sec-intro">A 9-second crop from the reel &mdash; Sinner hitting repeated forehands from behind the baseline on an Indian Wells practice court (BNP Paribas signage, desert backdrop). The rear view keeps the full swing path in frame: unit turn, elbow-led take-back, racket drop below the ball, contact in front, and a high wrap finish. Real practice footage; no AI-generated material.</p>
+        <div class="video-grid">
+          <figure class="vid">
+            <video controls playsinline preload="metadata" src="../media/sinner-forehand-swing-path-research/forehand_reel.mp4"></video>
+            <figcaption>
+              <b>Original reel &mdash; 9.0 s</b>
+              <span>1440&times;2560, 30 fps. Three full forehands from ready position to recovery.</span><br />
+              <a class="dl" href="../media/sinner-forehand-swing-path-research/forehand_reel.mp4" download>Download original (MP4)</a>
+            </figcaption>
+          </figure>
+          <figure class="vid">
+            <video controls playsinline preload="metadata" src="../media/sinner-forehand-swing-path-research/forehand_slowmotion_0.5x.mp4"></video>
+            <figcaption>
+              <b>Slow motion &mdash; 0.5&times;</b>
+              <span>18.0 s. Best view of the inverted take-back, the drop below the ball, and the wrap over the opposite shoulder.</span><br />
+              <a class="dl" href="../media/sinner-forehand-swing-path-research/forehand_slowmotion_0.5x.mp4" download>Download slow motion (MP4)</a>
+            </figcaption>
+          </figure>
+        </div>
+        <figure class="contact">
+          <img src="../media/sinner-forehand-swing-path-research/contact_sheet.jpg" alt="Contact sheet of the reel: Jannik Sinner in white shirt and teal cap hitting forehands on an Indian Wells practice court, rear view" loading="lazy" />
+          <figcaption><b>Contact sheet &mdash; frames across the 9-second crop.</b> The swing path is readable throughout: two-handed unit turn, elbow-led take-back with the hitting face turning away, racket dropping below the ball, contact in front of the body, finish wrapping over the left shoulder. Grip bevels and exact contact distance cannot be read at this distance. Source: <a href="https://www.facebook.com/reel/1666131115255825/">Baseline Highlights reel</a> (aggregator page; Indian Wells practice footage). Mechanics: <a href="sinner-forehand-research.html">Sinner Forehand Research</a> and <a href="alcaraz-forehand-research.html">Alcaraz Forehand Research</a>, Tennis Unified Library canon.</figcaption>
+        </figure>
+      </section>
+
+      <section id="takeaways">
+        <h2>Executive takeaways</h2>
+        <div class="takeaways">
+          <div class="take">
+            <div class="n">01</div>
+            <h3>The take-back is inverted and elbow-led</h3>
+            <p>Sinner prepares with a full unit turn like everyone else &mdash; what is unusual is the backswing: led by the elbow, the hitting face turns toward the back fence and must flip back into the slot before contact. The flip buys extra lag at the cost of timing noise. You can see the face turn away and flip in the slow-motion clip above.</p>
+          </div>
+          <div class="take">
+            <div class="n">02</div>
+            <h3>Double-bend contact &mdash; the opposite of Alcaraz</h3>
+            <p>Coaching analysis converges on Sinner contacting with a slightly bent elbow and laid-back wrist (the &ldquo;double-bend&rdquo;), unlike Federer, Nadal, and Alcaraz, who contact with a straight arm far in front. Same tour-average speed, different lever: Sinner&rsquo;s path is shorter and later; Alcaraz&rsquo;s is longer and earlier.</p>
+          </div>
+          <div class="take">
+            <div class="n">03</div>
+            <h3>Heavy spin through a flat window, full wrap finish</h3>
+            <p>ATP/TDI 2024: Sinner averages 78 mph and 3,049 rpm with net clearance ~2 cm lower than the field &mdash; Nadal-level spin through a flatter window, and the tour&rsquo;s #1 Forehand Shot Quality (8.87). Alcaraz spins it more (3,208 rpm) and finishes with a windshield-wiper by default; Sinner&rsquo;s finish in this clip wraps high over the opposite shoulder.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="phases">
+        <h2>Phase by phase</h2>
+        <p class="sec-intro">Eight phases, from ready position to recovery. Phases describe what the reel shows, read against the canon analyses; where a claim comes from tracking data or elite-group benchmarks rather than these frames, it is labelled. No phase claims a Sinner-specific joint angle &mdash; none exists in public sources.</p>
+        <div class="phase-tabs" role="tablist" aria-label="Forehand swing path phases">
+          <button role="tab" id="tab-ready" aria-controls="panel-ready" aria-selected="true">1 · Ready position</button>
+          <button role="tab" id="tab-turn" aria-controls="panel-turn" aria-selected="false">2 · Unit turn</button>
+          <button role="tab" id="tab-takeback" aria-controls="panel-takeback" aria-selected="false">3 · Take-back</button>
+          <button role="tab" id="tab-drop" aria-controls="panel-drop" aria-selected="false">4 · Drop</button>
+          <button role="tab" id="tab-path" aria-controls="panel-path" aria-selected="false">5 · Forward swing path</button>
+          <button role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false">6 · Contact</button>
+          <button role="tab" id="tab-follow" aria-controls="panel-follow" aria-selected="false">7 · Follow-through</button>
+          <button role="tab" id="tab-recovery" aria-controls="panel-recovery" aria-selected="false">8 · Recovery</button>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-ready" aria-labelledby="tab-ready">
+          <span class="verdict">Observed from the reel</span>
+          <h3>Ready position &mdash; split, balanced, two hands on</h3>
+          <ul>
+            <li>Sinner waits behind the baseline in an athletic stance, both hands on the racket, split-stepping as the opponent strikes. The ready position is neutral and repeatable across all three forehands in the crop.</li>
+            <li>Nothing in the ready position is distinctive &mdash; which is the point: the signature of this forehand starts at the take-back, not the turn.</li>
+          </ul>
+          <p class="src">Source: reel frames (observed only).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-turn" aria-labelledby="tab-turn" hidden>
+          <span class="verdict">Observed + coaching consensus</span>
+          <h3>Unit turn &mdash; full turn, non-hitting arm as spacing sensor</h3>
+          <ul>
+            <li>The shoulders turn as a unit before the bounce; the non-hitting arm extends across the body, which coaching analyses describe as a spacing sensor that keeps the contact point at a consistent distance.</li>
+            <li>Elite benchmark (not a Sinner measurement): in the mature backswing the hips reach ~90&deg; and shoulders ~110&deg; from the baseline, a hip&ndash;shoulder separation of roughly 20&ndash;30&deg; (Reid, Elliott &amp; Crespo 2013, via canon).</li>
+          </ul>
+          <p class="src">Sources: reel frames; Sinner Forehand Research (canon) &mdash; unit-turn cue and elite separation benchmarks.</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-takeback" aria-labelledby="tab-takeback" hidden>
+          <span class="verdict">Observed + coaching consensus</span>
+          <h3>Take-back &mdash; elbow-led, face to the back fence</h3>
+          <ul>
+            <li>The backswing is led by the elbow rather than the hand: the racket head rises close to the body and the hitting face turns away from the net, toward the back fence &mdash; the &ldquo;inverted&rdquo; preparation that defines this forehand in coaching analysis (Brian Gordon via TennisPlayer; Mouratoglou; OTI, via canon).</li>
+            <li>The take-back stays compact: the racket does not loop far behind the back. In the dense frames the racket head stays within the body&rsquo;s silhouette through the turn.</li>
+            <li>Contrast with Alcaraz: also elbow-led, but with the racket tip pointing down-court and the left hand staying on the throat longer for extra coil (Alcaraz canon). Both preparations are built to flip into lag; the shapes differ.</li>
+          </ul>
+          <p class="src">Sources: reel frames; Sinner Forehand Research and Alcaraz Forehand Research (canon coaching analyses).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-drop" aria-labelledby="tab-drop" hidden>
+          <span class="verdict">Observed + coaching consensus</span>
+          <h3>Drop &mdash; the flip into the slot</h3>
+          <ul>
+            <li>From the inverted position the racket flips back and drops below the incoming ball before the forward swing &mdash; visible in the dense frames as the racket head falls under the ball&rsquo;s height with the butt cap leading toward the target.</li>
+            <li>The flip is what creates Sinner&rsquo;s lag: the racket head trails behind the hand as the hips start to rotate. Coaching sources flag the flip as timing-demanding and wrist-loading for amateurs &mdash; a by-product of his structure, not a drill to copy (canon).</li>
+            <li>Alcaraz drops deep too &mdash; &ldquo;significantly lower than, for example, Djokovic&rdquo; (canon) &mdash; but arrives on time because his preparation starts earlier, before the bounce.</li>
+          </ul>
+          <p class="src">Sources: reel frames; Sinner/Alcaraz Forehand Research (canon).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-path" aria-labelledby="tab-path" hidden>
+          <span class="verdict">Observed + elite benchmarks</span>
+          <h3>Forward swing path &mdash; low to high, out to the target</h3>
+          <ul>
+            <li>The forward swing travels from below the ball upward and outward: a low-to-high path that brushes up the back of the ball while driving through it. Elite benchmark: racket path at impact for topspin is ~40&deg; above horizontal (Takahashi et al. 1996, via canon) &mdash; a group figure, not measured on Sinner.</li>
+            <li>The chain fires proximal-to-distal &mdash; hips, trunk, shoulder, arm, racket. Elite timing (Landlinger et al. 2010, via canon): peak pelvis velocity ~75 ms and trunk ~57 ms before impact; shoulder internal rotation peaks after impact. Sinner&rsquo;s ball data sits in this neighbourhood; his own sequencing has not been published.</li>
+            <li>Stance in this clip is predominantly semi-open, weight transferring forward through contact. Canon notes Sinner&rsquo;s front-foot habit (stepping in when time allows) as expert observation, not a counted dataset.</li>
+          </ul>
+          <p class="src">Sources: reel frames; Sinner Forehand Research (canon) &mdash; Landlinger/Reid benchmarks labelled as elite-group data.</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-contact" aria-labelledby="tab-contact" hidden>
+          <span class="verdict">Observed + coaching consensus + tracking</span>
+          <h3>Contact &mdash; in front, on the rise, double-bend</h3>
+          <ul>
+            <li>Contact is made in front of the body, around waist-to-chest height, frequently on the rise &mdash; the ball is visible at the strings in the dense frames with the body still driving forward.</li>
+            <li>Arm structure: the weight of coaching analysis says slightly bent elbow + laid-back wrist at contact (double-bend). One frame-tracing source says &ldquo;nearly straight&rdquo;; the disagreement is unresolved and no angle in degrees exists for Sinner (canon).</li>
+            <li>What tracking proves (ATP/TDI 2024): 78 mph average forehand speed (tour 73), 3,049 rpm average topspin (tour 2,708), net clearance ~2 cm lower than the field, Forehand Shot Quality 8.87 &mdash; #1 on tour. These are ball outcomes, not joint measurements.</li>
+            <li>Grip: coaching and photo-based sources consistently report semi-western, index knuckle on bevel 4 &mdash; never confirmed by a primary measurement (canon). Not readable from this reel.</li>
+          </ul>
+          <p class="src">Sources: reel frames; Sinner Forehand Research (canon) &mdash; ATP/TDI tracking, grip evidence table.</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-follow" aria-labelledby="tab-follow" hidden>
+          <span class="verdict">Observed + coaching consensus</span>
+          <h3>Follow-through &mdash; full wrap over the opposite shoulder</h3>
+          <ul>
+            <li>On the fuller swings in this clip the racket wraps high over the left (opposite) shoulder and behind the head &mdash; a full, unhurried deceleration path, not a posed finish. Canon coaching guidance: let the finish happen from the swing path; its only job is deceleration.</li>
+            <li>Contrast with Alcaraz: his default finish is a windshield-wiper around or just below the opposite shoulder; the lasso/buggy-whip appears situationally (defensive, late, heavy topspin) per canon. Sinner&rsquo;s wrap in this clip finishes higher than Alcaraz&rsquo;s default wiper.</li>
+            <li>Neither finish is a target to pose: both are readouts of the path that produced them &mdash; Sinner&rsquo;s from the flip-and-slot, Alcaraz&rsquo;s from the deep drop and straight-arm lever.</li>
+          </ul>
+          <p class="src">Sources: reel frames; Sinner/Alcaraz Forehand Research (canon finish analyses).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-recovery" aria-labelledby="tab-recovery" hidden>
+          <span class="verdict">Observed from the reel</span>
+          <h3>Recovery &mdash; immediate, back toward the middle</h3>
+          <ul>
+            <li>After contact Sinner recovers with quick adjustment steps toward the centre of the court, racket back in front with two hands before the next ball. The recovery is part of the same rhythm as the preparation: early turn, compact path, balanced finish, reset.</li>
+            <li>Stance frequencies across matches (% open / semi-open / neutral) have not been counted in any published dataset (canon) &mdash; this clip shows semi-open dominance in one practice point only.</li>
+          </ul>
+          <p class="src">Source: reel frames (observed only); canon could-not-verify list for stance frequencies.</p>
+        </div>
+      </section>
+
+      <section id="compare">
+        <h2>Sinner vs Alcaraz &mdash; swing path and follow-through</h2>
+        <p class="sec-intro">Both columns are grounded in the library canon: ATP/TDI tracking for ball data, coaching consensus for structure. Where the sources disagree or stop, the table says so.</p>
+        <div class="plain-list">
+          <ul>
+            <li><strong>Take-back:</strong> Sinner &mdash; elbow-led, hitting face turns to the back fence (inverted), compact. Alcaraz &mdash; elbow-led, racket tip down-court, left hand stays on the throat longer for coil; preparation starts before the bounce.</li>
+            <li><strong>Drop &amp; lag:</strong> Sinner &mdash; flip from inverted into the slot; lag created by the flip. Alcaraz &mdash; deep drop (deeper than Djokovic&rsquo;s per canon), wrist loosens and drops before contact; on time because of the early start.</li>
+            <li><strong>Arm at contact:</strong> Sinner &mdash; double-bend (slightly bent elbow, laid-back wrist; one source dissents, no angle published). Alcaraz &mdash; straight arm, extended well before contact and kept extended; contact far in front, often on the rise.</li>
+            <li><strong>Ball data (ATP/TDI 2024):</strong> identical average speed, 78 mph each. Alcaraz spins it more: 3,208 rpm vs 3,049 rpm. Sinner&rsquo;s composite Shot Quality is higher: 8.87 vs 8.54 (carried by depth, width, opponent impact). Sinner&rsquo;s net clearance is ~2 cm lower than the field &mdash; heavy spin, flatter window.</li>
+            <li><strong>Follow-through:</strong> Sinner &mdash; full wrap over the opposite shoulder in this clip; finish as deceleration readout. Alcaraz &mdash; windshield-wiper around/just below the opposite shoulder by default; lasso situational.</li>
+            <li><strong>Grip:</strong> both reported semi-western, index knuckle on bevel 4 &mdash; Sinner&rsquo;s by coaching/photo consensus (never measured), Alcaraz&rsquo;s by photo bevel analysis (TennisCraft, via canon). Neither is a primary measurement.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="drills">
+        <h2>Club-player translation &mdash; 3.0 to 5.0 NTRP</h2>
+        <p class="sec-intro">Reputable coaching sources converge on teaching the <em>functions</em> of Sinner&rsquo;s forehand &mdash; early turn, passive lag, contact in front, balanced finish &mdash; rather than copying his inverted flip, which several coaches flag as timing-demanding and wrist-loading for amateurs (canon). Three practices built from those checkpoints:</p>
+        <div class="drill-grid">
+          <div class="drill">
+            <h3>1 · Pat-the-dog drop</h3>
+            <p>From a shortened take-back (racket head below shoulder height), drop the racket strings-down (&ldquo;pat the dog&rdquo;) and swing low-to-high through a hand-fed ball. The unit turn does the work &mdash; don&rsquo;t pull back with the hitting arm.</p>
+            <ul>
+              <li>10 hand feeds, semi-open stance, contact in front of the lead hip.</li>
+              <li>Constraint version: stand near the back fence so a big loop is physically impossible.</li>
+            </ul>
+          </div>
+          <div class="drill">
+            <h3>2 · Contact-in-front marker</h3>
+            <p>Place a cone or towel 6&ndash;12 inches in front of your lead hip line. Rally cross-court and check that contact happens at or beyond the marker, between hip and shoulder height.</p>
+            <ul>
+              <li>Counts of 10 consecutive cross-court balls past the service line.</li>
+              <li>Cue: &ldquo;the ball goes where the strings point&rdquo; &mdash; strings to target at contact.</li>
+            </ul>
+          </div>
+          <div class="drill">
+            <h3>3 · Path-first finish check</h3>
+            <p>Film five forehands from behind. Check the path, not the pose: racket below the ball before the forward swing, then a finish that wraps over the opposite shoulder <em>because</em> the path sent it there.</p>
+            <ul>
+              <li>If the finish is manufactured (posed over the shoulder with a flat path), shorten the take-back and re-check the drop.</li>
+              <li>Cue: &ldquo;drop below, brush up, let it wrap.&rdquo;</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="limits">
+        <h2>Frame-reading limits</h2>
+        <div class="plain-list">
+          <ul>
+            <li>The reel is a 17.1-second courtside phone clip (1440&times;2560, 30 fps) of a <strong>practice point</strong>, posted by an aggregator page. The rear three-quarter view makes the swing path unusually readable, but 30 fps means contact spans about one frame: lag depth and wrist layback can be described qualitatively only.</li>
+            <li><strong>Cannot be read from these frames:</strong> grip bevels, spin rpm, ball speed, joint angles (including Sinner&rsquo;s elbow angle in degrees), racket-head speed, exact contact distance or height. Every such figure on this page comes from ATP/TDI tracking or elite-group benchmarks via the canon, labelled as such.</li>
+            <li>Practice intensity is not match intensity: the 2024 season averages (78 mph, 3,049 rpm) describe tour match play, not this 2023 practice point. Do not equate them.</li>
+            <li>Slow motion here is a uniform 0.5&times; stretch of 30 fps footage. It aids viewing but adds no temporal resolution.</li>
+            <li>The Alcaraz column of the comparison comes from the Alcaraz forehand canon (coaching analyses + ATP/TDI), not from footage on this page.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="unverified">
+        <h2>Could not verify</h2>
+        <p class="sec-intro">Stated plainly, so nothing on this page borrows authority it does not have:</p>
+        <div class="plain-list">
+          <ul>
+            <li>Sinner&rsquo;s <strong>exact grip</strong> &mdash; bevel-4 semi-western is coaching/photo consensus; no primary measurement exists, and one careful source declines to state a grip at all (canon).</li>
+            <li>Any <strong>Sinner-specific joint angle</strong> &mdash; elbow angle at contact in degrees, separation angle, angular velocities, racket-head speed, contact height/distance. None published; all degree figures here are elite-group benchmarks.</li>
+            <li>Whether Sinner&rsquo;s elbow is &ldquo;nearly straight&rdquo; on some balls &mdash; one frame-tracing source says so; plausible situational variation, unquantified (canon).</li>
+            <li><strong>Stance frequencies</strong> (% open / semi-open / neutral) across Sinner&rsquo;s matches &mdash; no counted dataset found (canon).</li>
+            <li>Sinner&rsquo;s <strong>maximum forehand speed</strong> &mdash; no official career max published; single-shot broadcast readings of 101&ndash;102 mph exist (canon).</li>
+            <li>The <strong>ball speed or spin of any shot in this clip</strong> &mdash; no tracking data accompanies practice footage.</li>
+            <li>The exact <strong>date and session</strong> of the clip &mdash; &ldquo;2023 Indian Wells, practice point with Cam Norrie&rdquo; is the posting page&rsquo;s caption, not independently verified.</li>
+            <li>Drill <strong>efficacy</strong> &mdash; the practices above are checkpoint translations from canon coaching guidance; no controlled study of them was sourced.</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer>
+        Research compiled 2026-11-29. Swing-path observations are from the Indian Wells practice reel (Baseline Highlights, aggregator page; real footage, user-supplied link); structure and comparison claims trace to the Sinner Forehand Research and Alcaraz Forehand Research canon pages, whose figures are ATP/TDI tracking and peer-reviewed elite benchmarks, labelled as such. Related reading: <a href="sinner-forehand-research.html">Sinner Forehand Research</a> · <a href="alcaraz-forehand-research.html">Alcaraz Forehand Research</a>.
+      </footer>
+    </div>
+
+<script>
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.phase-tabs [role="tab"]'));
+        function select(tab) {
+          tabs.forEach(function (t) {
+            var on = t === tab;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            var panel = document.getElementById(t.getAttribute('aria-controls'));
+            if (panel) panel.hidden = !on;
+          });
+        }
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener('click', function () { select(tab); });
+          tab.addEventListener('keydown', function (e) {
+            var j = null;
+            if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+            if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+            if (j !== null) { e.preventDefault(); select(tabs[j]); tabs[j].focus(); }
+          });
+        });
+      })();
+    </script>
+  
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Research navigation">
+      <a href="index.html">← Research Index</a>
+      <a href="index.html">All Research</a>
+      <a href="sinner-forehand-research.html">Sinner Forehand Research →</a>
+    </nav>
+
+    <footer class="tu-footer">
+      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Unified Library · Tennis Future Lab · <a href="index.html">Research Index</a></div>
+    </footer>
+  </div>
+</body>
+</html>
