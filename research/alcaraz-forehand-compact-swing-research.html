@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<link rel="stylesheet" href="../styles.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Alcaraz Forehand Research: Compact Swing, Full Follow-Through</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f6f4ee;
+        --surface: #fffdf8;
+        --surface-2: #efeadf;
+        --ink: #1c2420;
+        --ink-soft: #45514a;
+        --line: #d8d2c2;
+        --court: #1e5c40;
+        --court-deep: #14402c;
+        --gold: #a97c1f;
+        --gold-soft: #f0e3c2;
+        --warn-bg: #f7ecd4;
+        --warn-line: #c9a44a;
+        --blue: #24506e;
+        --chip-bg: #e7ecdf;
+        --shadow: 0 1px 3px rgba(28,36,32,.10), 0 8px 24px rgba(28,36,32,.06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121714;
+          --surface: #1a201c;
+          --surface-2: #232a25;
+          --ink: #ece9df;
+          --ink-soft: #b3bcb2;
+          --line: #3a423a;
+          --court: #4fae7f;
+          --court-deep: #8fd0ae;
+          --gold: #d9ab4e;
+          --gold-soft: #3a3220;
+          --warn-bg: #2e2817;
+          --warn-line: #8a7335;
+          --blue: #7fb3d5;
+          --chip-bg: #26332a;
+          --shadow: 0 1px 3px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.62;
+      }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px 72px; }
+      h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; line-height: 1.15; margin: 0; }
+      h2 { font-size: clamp(1.55rem, 3.4vw, 2.05rem); font-weight: 700; margin-bottom: 10px; }
+      h3 { font-size: 1.18rem; font-weight: 600; }
+      p { margin: 0 0 12px; }
+      a { color: var(--court); text-underline-offset: 3px; }
+      @media (prefers-color-scheme: dark) { a { color: var(--court); } }
+      section { margin-top: 56px; }
+      .sec-intro { color: var(--ink-soft); max-width: 68ch; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 44px 0 8px; }
+      .hero .kicker {
+        font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+        color: var(--court); margin-bottom: 14px;
+      }
+      .hero h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); font-weight: 700; max-width: 16ch; }
+      .hero .lede { font-size: 1.13rem; color: var(--ink-soft); max-width: 64ch; margin-top: 16px; }
+      .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+      .chip {
+        background: var(--chip-bg); border: 1px solid var(--line); border-radius: 999px;
+        padding: 6px 13px; font-size: .85rem; font-weight: 600;
+      }
+      .chip b { color: var(--court-deep); }
+      @media (prefers-color-scheme: dark) { .chip b { color: var(--court); } }
+      .honesty {
+        margin-top: 22px; border: 1px solid var(--warn-line); background: var(--warn-bg);
+        border-radius: 10px; padding: 14px 18px; font-size: .95rem; max-width: 76ch;
+      }
+      .honesty b { display: block; margin-bottom: 4px; }
+
+      /* ---------- Video ---------- */
+      .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+      @media (max-width: 720px) { .video-grid { grid-template-columns: 1fr; } }
+      figure.vid { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+      figure.vid video { width: 100%; display: block; aspect-ratio: 9/16; max-height: 560px; background: #000; object-fit: contain; }
+      figure.vid figcaption { padding: 12px 16px 14px; }
+      figure.vid figcaption b { display: block; font-size: .98rem; }
+      figure.vid figcaption span { color: var(--ink-soft); font-size: .88rem; }
+      .dl { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 2px; font-weight: 600; font-size: .9rem; }
+      .contact { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+      .contact img { width: 100%; display: block; }
+      .contact figcaption { padding: 12px 16px 14px; font-size: .9rem; color: var(--ink-soft); margin: 0; }
+      .contact figcaption b { color: var(--ink); }
+
+      /* ---------- Takeaways ---------- */
+      .takeaways { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
+      @media (max-width: 720px) { .takeaways { grid-template-columns: 1fr; } }
+      .take {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 16px 18px; box-shadow: var(--shadow);
+      }
+      .take .n { font-family: "IBM Plex Mono", monospace; font-size: .8rem; color: var(--gold); font-weight: 500; }
+      .take h3 { margin: 4px 0 6px; }
+      .take p { font-size: .95rem; color: var(--ink-soft); margin: 0; }
+
+      /* ---------- Phase tabs ---------- */
+      .phase-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+      .phase-tabs button {
+        font: inherit; font-weight: 600; font-size: .92rem; cursor: pointer;
+        min-height: 40px; padding: 8px 15px; border-radius: 999px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      }
+      .phase-tabs button[aria-selected="true"] { background: var(--court); border-color: var(--court); color: #10160f; }
+      @media (prefers-color-scheme: dark) { .phase-tabs button[aria-selected="true"] { color: #0e1512; } }
+      .phase-panel {
+        margin-top: 14px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 12px; padding: 22px 24px; box-shadow: var(--shadow);
+      }
+      .phase-panel h3 { font-size: 1.3rem; margin-bottom: 8px; }
+      .phase-panel ul { margin: 8px 0 12px; padding-left: 20px; }
+      .phase-panel li { margin-bottom: 6px; }
+      .src { font-size: .85rem; color: var(--ink-soft); }
+      .verdict {
+        display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+        padding: 3px 10px; border-radius: 999px; background: var(--gold-soft); color: var(--gold);
+        border: 1px solid var(--warn-line); margin-bottom: 10px;
+      }
+
+      /* ---------- Tables & stats ---------- */
+      .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); margin-top: 14px; }
+      table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+      th, td { padding: 11px 14px; text-align: left; vertical-align: top; }
+      th { background: var(--surface-2); font-weight: 700; border-bottom: 2px solid var(--line); white-space: nowrap; }
+      td { border-bottom: 1px solid var(--line); }
+      tr:last-child td { border-bottom: none; }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+      @media (max-width: 900px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 480px) { .stat-grid { grid-template-columns: 1fr; } }
+      .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .stat .big { font-family: "Source Serif 4", Georgia, serif; font-size: 2rem; font-weight: 700; color: var(--court-deep); line-height: 1.05; }
+      @media (prefers-color-scheme: dark) { .stat .big { color: var(--court); } }
+      .stat .lab { font-weight: 700; font-size: .92rem; margin-top: 4px; }
+      .stat .note { font-size: .84rem; color: var(--ink-soft); margin-top: 4px; }
+      .frame-note {
+        border: 1px solid var(--line); border-left: 5px solid var(--court);
+        background: var(--surface); border-radius: 8px; padding: 14px 18px; margin-top: 16px; font-size: .95rem;
+      }
+      .chart-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; box-shadow: var(--shadow); margin-top: 16px; }
+      .chart-card h3 { margin-bottom: 4px; }
+      .chart-card .cap { font-size: .87rem; color: var(--ink-soft); margin-bottom: 14px; }
+      .chart-card svg { width: 100%; height: auto; display: block; }
+
+      /* ---------- Drills ---------- */
+      .drill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
+      @media (max-width: 720px) { .drill-grid { grid-template-columns: 1fr; } }
+      .drill { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .drill h3 { margin-bottom: 6px; }
+      .drill p, .drill li { font-size: .95rem; color: var(--ink-soft); }
+      .drill ul { margin: 6px 0 0; padding-left: 20px; }
+      .dont { border: 1px solid var(--warn-line); background: var(--warn-bg); border-radius: 12px; padding: 18px 20px; margin-top: 16px; }
+      .dont h3 { margin-bottom: 8px; }
+      .dont ul { margin: 0; padding-left: 20px; }
+      .dont li { margin-bottom: 5px; font-size: .95rem; }
+
+      .plain-list { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; box-shadow: var(--shadow); margin-top: 14px; }
+      .plain-list ul { margin: 0; padding-left: 20px; }
+      .plain-list li { margin-bottom: 8px; font-size: .95rem; }
+      .plain-list li:last-child { margin-bottom: 0; }
+
+      .sources { font-size: .92rem; }
+      .sources li { margin-bottom: 10px; }
+      .sources .tag { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--gold); }
+      footer { margin-top: 64px; border-top: 1px solid var(--line); padding-top: 18px; font-size: .87rem; color: var(--ink-soft); }
+      /* ---------- Tables stack on phones (no sideways scroll) ---------- */
+      @media (max-width: 640px) {
+        .tbl-wrap { overflow-x: visible; }
+        .tbl-wrap table, .tbl-wrap thead, .tbl-wrap tbody, .tbl-wrap tr, .tbl-wrap th, .tbl-wrap td { display: block; width: auto; }
+        .tbl-wrap thead { position: absolute; left: -9999px; top: -9999px; }
+        .tbl-wrap tr { padding: 10px 14px 12px; border-bottom: 1px solid var(--line); }
+        .tbl-wrap tr:last-child { border-bottom: none; }
+        .tbl-wrap td { border-bottom: none; padding: 3px 0; white-space: normal; }
+        .tbl-wrap td.num { text-align: left; }
+        .tbl-wrap td[data-label]::before {
+          content: attr(data-label); display: block; font-size: .72rem; font-weight: 700;
+          text-transform: uppercase; letter-spacing: .06em; color: var(--gold); margin-bottom: 1px;
+        }
+      }
+
+      button, a { -webkit-tap-highlight-color: transparent; }
+    </style>
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="canonical" href="https://protennis-player.github.io/research/alcaraz-forehand-compact-swing-research.html">
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/alcaraz-forehand-compact-swing-research.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/alcaraz-forehand-compact-swing-research-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/alcaraz-forehand-compact-swing-research.html">
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1,.hero h1{color:#14201a}.hero p,.meta{color:#44503f}.tu-footer__credit{color:#54656f}.phase-tabs button[aria-selected="true"]{color:#f6f4ee}}</style>
+</head>
+
+<body>
+  <header class="site-top">
+    <a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../index.html">Tennis Research</a>
+      <a class="active" href="index.html">Research Index</a>
+      <a href="../index.html#stroke-guides">Stroke Guides</a>
+      <a href="taichi-volley.html">Taichi Volley</a>
+      <span class="lang-toggle"><a href="alcaraz-forehand-compact-swing-research.html" aria-current="page">EN</a> | <a href="alcaraz-forehand-compact-swing-research-vi.html">VI</a></span>
+          </nav>
+    <div class="site-right">Tennis Unified Library</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Alcaraz Forehand: Compact Swing, Full Follow-Through</div>
+  </div>
+
+    <div class="wrap">
+
+      <header class="hero">
+        <div class="kicker">Deep Research · Forehand Only</div>
+        <h1>Alcaraz&rsquo;s Forehand: Compact Swing, Full Follow-Through</h1>
+        <p class="lede">A forehand-only analysis of Carlos Alcaraz practice footage from the Davis Cup &mdash; the shortest take-back paired with one of the longest finishes &mdash; read against the library&rsquo;s forehand canon and published ATP tracking. The frames show the shape of the swing; the mechanics come from canon.</p>
+        <div class="hero-meta">
+          <span class="chip">Take-back (observed): <b>racket just past the right shoulder</b></span>
+          <span class="chip">Topspin forehand, ATP 2024: <b>78 mph · 3,208 rpm</b></span>
+          <span class="chip">Tour average: <b>75 mph · 2,708 rpm</b></span>
+          <span class="chip">Finish (observed): <b>full wrap over the left shoulder</b></span>
+        </div>
+        <div class="honesty">
+          <b>Read this first</b>
+          The source is courtside phone footage of a practice session (720&times;1280, 30 fps), not measurement footage. It documents the shape of the swing &mdash; take-back length, lag, finish path, stance &mdash; but it cannot measure ball speed, spin, joint angles, or contact distance. Every number on this page is either ATP/TDI season tracking or a general elite benchmark from the library canon, labelled as such. No peer-reviewed, Alcaraz-specific biomechanics study exists in the sources found.
+        </div>
+      </header>
+
+      <section id="video">
+        <h2>The source reel</h2>
+        <p class="sec-intro">A 7.6-second crop from a 19.3-second courtside clip of Alcaraz hitting forehands in practice at the Davis Cup &mdash; indoor hard court, Spain team members watching from behind the baseline. The crop contains two full forehands: compact take-back, lag, full wrap finish, recovery &mdash; then a second forehand hit airborne with the same finish. Real practice footage; no AI-generated material.</p>
+        <div class="video-grid">
+          <figure class="vid">
+            <video controls playsinline preload="metadata" src="../media/alcaraz-forehand-compact-swing-research/forehand_reel.mp4"></video>
+            <figcaption>
+              <b>Original reel &mdash; 7.6 s</b>
+              <span>720&times;1280, 30 fps. Two forehands from a courtside angle behind the baseline: compact take-back, full wrap finish, recovery, airborne second forehand.</span><br />
+              <a class="dl" href="../media/alcaraz-forehand-compact-swing-research/forehand_reel.mp4" download>Download original (MP4)</a>
+            </figcaption>
+          </figure>
+          <figure class="vid">
+            <video controls playsinline preload="metadata" src="../media/alcaraz-forehand-compact-swing-research/forehand_slowmotion_0.5x.mp4"></video>
+            <figcaption>
+              <b>Slow motion &mdash; 0.5&times;</b>
+              <span>15.2 s. Best view of the compact take-back &mdash; racket close to the body at full coil &mdash; and of the wrap finish over the left shoulder.</span><br />
+              <a class="dl" href="../media/alcaraz-forehand-compact-swing-research/forehand_slowmotion_0.5x.mp4" download>Download slow motion (MP4)</a>
+            </figcaption>
+          </figure>
+        </div>
+        <figure class="contact">
+          <img src="../media/alcaraz-forehand-compact-swing-research/contact_sheet.jpg" alt="Contact sheet of the reel: Alcaraz in a black kit and red shoes hitting forehands in Davis Cup practice — ready position, unit turn, compact take-back, lag, contact, full follow-through wrapping over the left shoulder, recovery, and a second airborne forehand" loading="lazy" />
+          <figcaption><b>Contact sheet &mdash; frames every 1/3 second across the 7.6-second crop.</b> Read in order: ready position, unit turn, compact take-back with the racket close to the body, lag, contact in front, full follow-through wrapping over the left shoulder, recovery &mdash; then the second forehand. Source: Davis Cup practice footage via <a href="https://www.facebook.com/reel/1368048171961468/">SpinAce Tennis</a> (Facebook reel). Mechanics: John Yandell, <a href="https://tenniskb.github.io/stroke-analysis/advanced-tennis/the-myth-of-lag-and-snap/">&ldquo;The Myth of Lag and Snap&rdquo;</a> and <a href="https://tenniskb.github.io/stroke-analysis/advanced-tennis/john-yandell-your-forehand-and-the-modern-forehand-preparation/">&ldquo;Your Forehand and the Modern Forehand: Preparation&rdquo;</a>, Tennis Unified Library. Related: <a href="alcaraz-forehand-research.html">Alcaraz Forehand Research (ATP Finals)</a>.</figcaption>
+        </figure>
+      </section>
+
+      <section id="takeaways">
+        <h2>Executive takeaways</h2>
+        <div class="takeaways">
+          <div class="take">
+            <div class="n">01</div>
+            <h3>The coil is in the shoulders, not the arm</h3>
+            <p>At full turn the racket sits just behind the right shoulder &mdash; elbow bent, hand at shoulder height. The take-back is short because the unit turn does the winding: shoulders and hips rotate together, non-hitting arm extended across the body. The frames match Mouratoglou&rsquo;s description: Alcaraz &ldquo;starts his forehand motion very early&hellip; His preparation is short and simple.&rdquo;</p>
+          </div>
+          <div class="take">
+            <div class="n">02</div>
+            <h3>Lag is a consequence, not a snap</h3>
+            <p>As the hips fire, the racket head drops below the hand and trails &mdash; the visible lag. Canon is explicit: lag is produced by the flip (external rotation of the upper arm) with a relaxed wrist, not by a conscious delay, and the wrist stays laid back before, during, and after contact. Top players restrain the snap; they do not chase it.</p>
+          </div>
+          <div class="take">
+            <div class="n">03</div>
+            <h3>The finish is full &mdash; high, across, wrapped</h3>
+            <p>The opposite of the compact start: the racket finishes above head height, travels across to the left, and wraps around the back of the neck and left shoulder, the left hand meeting the racket near the throat. On the second forehand in the crop he leaves the ground during the swing and still completes the same wrap.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="phases">
+        <h2>Phase by phase</h2>
+        <p class="sec-intro">Eight phases, from ready position to recovery. Swing-shape phases are observed from the reel frames; mechanism phases follow the library canon. General elite benchmarks are labelled as such &mdash; none of the laboratory numbers were measured on Alcaraz.</p>
+        <div class="phase-tabs" role="tablist" aria-label="Forehand phases">
+          <button role="tab" id="tab-ready" aria-controls="panel-ready" aria-selected="true">1 · Ready position</button>
+          <button role="tab" id="tab-turn" aria-controls="panel-turn" aria-selected="false">2 · Unit turn</button>
+          <button role="tab" id="tab-backswing" aria-controls="panel-backswing" aria-selected="false">3 · Compact backswing</button>
+          <button role="tab" id="tab-lag" aria-controls="panel-lag" aria-selected="false">4 · Lag / drop</button>
+          <button role="tab" id="tab-swing" aria-controls="panel-swing" aria-selected="false">5 · Forward swing</button>
+          <button role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false">6 · Contact</button>
+          <button role="tab" id="tab-finish" aria-controls="panel-finish" aria-selected="false">7 · Full follow-through</button>
+          <button role="tab" id="tab-recovery" aria-controls="panel-recovery" aria-selected="false">8 · Recovery</button>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-ready" aria-labelledby="tab-ready">
+          <span class="verdict">Observed from the reel</span>
+          <h3>Ready position &mdash; balanced, racket up</h3>
+          <ul>
+            <li>Racket held up in front of the body, both hands on it, weight balanced on the balls of the feet with a small split-step hop as the ball approaches.</li>
+            <li>The stance is semi-open to open on both forehands in the crop, loading the outside (right) leg &mdash; the base from which the unit turn coils.</li>
+          </ul>
+          <p class="src">Source: reel frames (observed only).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-turn" aria-labelledby="tab-turn" hidden>
+          <span class="verdict">Observed + canon</span>
+          <h3>Unit turn &mdash; shoulders and hips as one piece</h3>
+          <ul>
+            <li>Shoulders and hips rotate together; the non-hitting (left) arm extends across the body, and the turn is completed before the racket drops. In the frames the coil is finished while the racket is still close to the body.</li>
+            <li>Canon (FH-02, Preparation): turn before the bounce &mdash; the unit turn sets the kinetic chain. Published analysis adds the detail that Alcaraz&rsquo;s left hand stays on the racket throat until it reaches or passes the line of his right shoulder, building extra trunk tension before release.</li>
+          </ul>
+          <p class="src">Sources: reel frames; Yandell, &ldquo;Your Forehand and the Modern Forehand: Preparation&rdquo;; Konov via Alcaraz Forehand Research (ATP Finals).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-backswing" aria-labelledby="tab-backswing" hidden>
+          <span class="verdict">Observed from the reel</span>
+          <h3>Compact backswing &mdash; the signature of this clip</h3>
+          <ul>
+            <li>At full coil the racket head is just behind the right shoulder: elbow bent, hand roughly at shoulder height, racket close to the body. There is no big loop behind the back, and the racket does not travel far past the body&rsquo;s right side.</li>
+            <li>The backswing is short because the coil comes from shoulder rotation, not from a long arm swing &mdash; the &ldquo;short and simple&rdquo; preparation Mouratoglou describes. A compact take-back is also what buys time for the deep racket drop that follows.</li>
+          </ul>
+          <p class="src">Sources: reel frames (full-coil position, observed); Mouratoglou via Tennis.com 2022, summarised in Alcaraz Forehand Research (ATP Finals).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-lag" aria-labelledby="tab-lag" hidden>
+          <span class="verdict">Observed + canon</span>
+          <h3>Lag / drop &mdash; a consequence of the flip</h3>
+          <ul>
+            <li>As the hips start to rotate, the racket head drops below the hand and trails behind the arm &mdash; the lag position visible in the frames, with the left arm extended for balance.</li>
+            <li>Canon (Yandell, &ldquo;The Myth of Lag and Snap&rdquo;): lag is not created intentionally. With a relaxed wrist at the top of the backswing, the wrist lays back naturally as the upper arm externally rotates &mdash; the &ldquo;flip&rdquo;. Players then actively restrain the forward snap to keep the racket face aligned; the wrist stays laid back before, during, and after contact on the vast majority of pro forehands.</li>
+            <li>Published analysis notes Alcaraz lets the racket fall very deep &mdash; significantly lower than, for example, Djokovic &mdash; and arrives on time only because the start is early.</li>
+          </ul>
+          <p class="src">Sources: reel frames; Yandell, &ldquo;The Myth of Lag and Snap&rdquo; (Brian Gordon&rsquo;s framework); Tennisresor 2025 via Alcaraz Forehand Research (ATP Finals).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-swing" aria-labelledby="tab-swing" hidden>
+          <span class="verdict">Canon: elite-general benchmarks</span>
+          <h3>Forward swing &mdash; the chain fires in order</h3>
+          <ul>
+            <li>The forward swing is a proximal-to-distal sequence: legs and hips, then trunk, then shoulder, then arm and racket. In the frames this reads as hip rotation leading, the arm and racket trailing, then extending through the hitting zone.</li>
+            <li><strong>Elite-general benchmarks (not Alcaraz measurements):</strong> Landlinger et al. measured pelvis rotation peaking 75 ms before impact, trunk rotation 57 ms before, and shoulder internal rotation peaking 24 ms after impact, with average hip&ndash;shoulder separation of &minus;27&deg;. No equivalent measurement of Alcaraz exists in the sources found &mdash; his long left-hand hold is a qualitative coil maximiser, not a measured X-factor.</li>
+            <li>Canon cue for the whole motion: &ldquo;coil and extend&rdquo; &mdash; full turn in preparation, full extension in the forward swing. The flip and lag then happen automatically.</li>
+          </ul>
+          <p class="src">Sources: Landlinger et al. 2010 (elite-general, via Alcaraz Forehand Research); Yandell, &ldquo;The Myth of Lag and Snap&rdquo; (coil and extend).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-contact" aria-labelledby="tab-contact" hidden>
+          <span class="verdict">Observed + ATP tracking</span>
+          <h3>Contact &mdash; in front, arm extended</h3>
+          <ul>
+            <li>Contact is in front of the body with the arm extended through the hitting zone and the body rotated to face the net. The exact distance from the body cannot be measured from this camera angle &mdash; only &ldquo;in front&rdquo; is claimed. Canon (FH-05): contact in front, with height, distance, and face angle set at impact.</li>
+            <li>Mouratoglou: Alcaraz &ldquo;extends his right arm long before he hits and keeps it extended until the end of his motion&rdquo; &mdash; a straight arm on a strong semi-western grip, which the general literature (Reid 2013: ~100&deg; elbow for western grips vs ~130&deg; for eastern) treats as the exception, not the rule.</li>
+            <li><strong>Verified tracking (ATP/TDI, 2024 season averages, not this clip):</strong> Alcaraz&rsquo;s topspin forehand averaged 78 mph and 3,208 rpm against tour averages of 75 mph and 2,708 rpm &mdash; heavier than tour average on speed and spin at once. Forehand Shot Quality 8.62, second only to Sinner&rsquo;s 8.80.</li>
+          </ul>
+          <p class="src">Sources: reel frames (in-front contact, observed); Yandell, &ldquo;The Contact Point&rdquo;; ATP Insights 2024 via Alcaraz Forehand Research (ATP Finals).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-finish" aria-labelledby="tab-finish" hidden>
+          <span class="verdict">Observed from the reel</span>
+          <h3>Full follow-through &mdash; high, across, wrapped</h3>
+          <ul>
+            <li>The racket finishes above head height, travelling across to the left and wrapping around the back of the neck and left shoulder; the left hand comes up to meet the racket near the throat at the end of the wrap. The finish is long and complete &mdash; no abbreviated stop.</li>
+            <li>On the second forehand he leaves the ground during the swing &mdash; both feet off the court &mdash; and still completes the same full wrap, showing the finish is not shortened when the base is airborne.</li>
+            <li>Published analysis describes his default finish as a classic &ldquo;wiper&rdquo; around or just below shoulder height on the left side, with the lasso/buggy-whip used situationally (defensive, late, heavy topspin). The wrap seen here sits at the fuller end of that range.</li>
+          </ul>
+          <p class="src">Sources: reel frames (wrap finish, airborne second forehand, observed); Tennisresor 2025 via Alcaraz Forehand Research (ATP Finals).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-recovery" aria-labelledby="tab-recovery" hidden>
+          <span class="verdict">Observed from the reel</span>
+          <h3>Recovery &mdash; back to ready before the next ball</h3>
+          <ul>
+            <li>Recovery steps begin immediately after the finish, moving back toward the middle of the court; the ready position &mdash; racket up, balanced base &mdash; is re-established before the next ball arrives.</li>
+            <li>Small adjustment steps precede each swing, keeping the contact point in front rather than reaching or crowding the ball.</li>
+          </ul>
+          <p class="src">Source: reel frames (observed only).</p>
+        </div>
+      </section>
+
+      <section id="drills">
+        <h2>Club-player translation &mdash; 3.0 to 5.0 NTRP</h2>
+        <p class="sec-intro">Three practices built from the checkpoints above &mdash; shadow work first, no ball &mdash; so the compact-to-full shape can be felt at slow speed before it is asked for at rally speed. Treat them as coaching translations of the analysis, not as tested interventions.</p>
+        <div class="drill-grid">
+          <div class="drill">
+            <h3>1 · Compact-to-full shadow swings</h3>
+            <p>Without a ball: take the racket back only to your right shoulder &mdash; elbow bent, racket close &mdash; then swing through and finish with the racket over your left shoulder, wrapped.</p>
+            <ul>
+              <li>3&times;10 slow shadow swings, freezing once at full coil to check the racket is close to the body.</li>
+              <li>Cue: &ldquo;short back, long finish.&rdquo;</li>
+              <li>If the take-back creeps behind your back, shorten it &mdash; the shoulders, not the arm, should do the winding.</li>
+            </ul>
+          </div>
+          <div class="drill">
+            <h3>2 · Unit-turn freeze</h3>
+            <p>Turn shoulders and hips together, left arm extended across, and freeze before the racket drops. Check: chest facing the side fence, racket still close, weight loaded on the outside leg. Then complete the swing.</p>
+            <ul>
+              <li>5 freezes, then 5 continuous shadow swings keeping the same early turn.</li>
+              <li>The turn must finish before the racket drops &mdash; that order is what makes the compact backswing possible.</li>
+            </ul>
+          </div>
+          <div class="drill">
+            <h3>3 · Coil-and-extend rally</h3>
+            <p>Rally at 60% effort with one thought: &ldquo;coil and extend&rdquo;. Full turn in preparation, full extension through contact, finish high across the body. Keep the wrist quiet &mdash; do not chase lag or snap.</p>
+            <ul>
+              <li>3&ndash;5 minutes crosscourt; count only forehands that finish wrapped over the opposite shoulder.</li>
+              <li>If contact drifts beside your body, the turn was late &mdash; start the unit turn earlier, before the bounce.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="limits">
+        <h2>Frame-reading limits</h2>
+        <div class="plain-list">
+          <ul>
+            <li>The source is a 7.6-second crop of a 19.3-second courtside phone clip (720&times;1280, 30 fps) containing <strong>two</strong> forehands. Swing shape is readable; nothing in it is frame-measured, and no measurements should be inferred from it.</li>
+            <li><strong>Grip bevels cannot be read</strong> from these frames &mdash; the hand is too small in frame. The bevel-4, strong semi-western figure in the related research comes from photo analysis of other footage, not from this clip.</li>
+            <li><strong>Contact distance and height cannot be measured</strong> from this angle (courtside, slightly behind). Only &ldquo;contact in front of the body&rdquo; is supportable.</li>
+            <li>Slow motion here is a uniform 0.5&times; stretch of 30 fps footage. It aids viewing but adds no temporal resolution: millisecond sequencing from the canon benchmarks cannot be confirmed or refuted from this reel.</li>
+            <li>This is <strong>practice footage</strong>. Swing intent and ball quality may differ from match play; the clip does not show whether balls were fed or rallied at match intensity.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="unverified">
+        <h2>Could not verify</h2>
+        <p class="sec-intro">Stated plainly, so nothing on this page borrows authority it does not have:</p>
+        <div class="plain-list">
+          <ul>
+            <li><strong>Ball speed, spin rate, or launch angle</strong> of the two forehands in this clip &mdash; no tracking data; the 78 mph / 3,208 rpm figures are ATP/TDI 2024 season averages, not these shots.</li>
+            <li><strong>Grip bevels from these frames</strong> &mdash; not readable at this resolution; no grip claim is made from this footage.</li>
+            <li><strong>Contact point distance or height in centimetres</strong>, and any <strong>joint angles in degrees for Alcaraz</strong> &mdash; no Alcaraz-specific laboratory biomechanics study was found; laboratory figures here are elite-general benchmarks.</li>
+            <li><strong>Match context</strong> &mdash; the clip caption says &ldquo;before semi final&rdquo;; the event round, opponent, and date were not independently verified.</li>
+            <li>Whether the practice balls were <strong>fed or rallied at match intensity</strong>.</li>
+            <li>Drill <strong>efficacy</strong> &mdash; the practices above are checkpoint translations; no controlled study of them was sourced.</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer>
+        Research compiled 2026-11-29. Swing shape observed from Davis Cup practice footage (via SpinAce Tennis); mechanics from library canon (Yandell) and ATP/TDI tracking as labelled. No Alcaraz-specific laboratory measurements are claimed.
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.phase-tabs [role="tab"]'));
+        function select(tab) {
+          tabs.forEach(function (t) {
+            var on = t === tab;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            var panel = document.getElementById(t.getAttribute('aria-controls'));
+            if (panel) panel.hidden = !on;
+          });
+        }
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener('click', function () { select(tab); });
+          tab.addEventListener('keydown', function (e) {
+            var j = null;
+            if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+            if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+            if (j !== null) { e.preventDefault(); select(tabs[j]); tabs[j].focus(); }
+          });
+        });
+      })();
+    </script>
+  
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Research navigation">
+      <a href="index.html">← Research Index</a>
+      <a href="index.html">All Research</a>
+      <a href="alcaraz-forehand-research.html">Alcaraz Forehand Research →</a>
+    </nav>
+
+    <footer class="tu-footer">
+      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Unified Library · Tennis Future Lab · <a href="index.html">Research Index</a></div>
+    </footer>
+  </div>
+</body>
+</html>
