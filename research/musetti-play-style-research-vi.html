@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+<link rel="stylesheet" href="../styles.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Nghiên cứu lối chơi Musetti: Trái tay một tay cổ điển, động cơ hiện đại</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f6f4ee;
+        --surface: #fffdf8;
+        --surface-2: #efeadf;
+        --ink: #1c2420;
+        --ink-soft: #45514a;
+        --line: #d8d2c2;
+        --court: #1e5c40;
+        --court-deep: #14402c;
+        --gold: #a97c1f;
+        --gold-soft: #f0e3c2;
+        --warn-bg: #f7ecd4;
+        --warn-line: #c9a44a;
+        --blue: #24506e;
+        --chip-bg: #e7ecdf;
+        --shadow: 0 1px 3px rgba(28,36,32,.10), 0 8px 24px rgba(28,36,32,.06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121714;
+          --surface: #1a201c;
+          --surface-2: #232a25;
+          --ink: #ece9df;
+          --ink-soft: #b3bcb2;
+          --line: #3a423a;
+          --court: #4fae7f;
+          --court-deep: #8fd0ae;
+          --gold: #d9ab4e;
+          --gold-soft: #3a3220;
+          --warn-bg: #2e2817;
+          --warn-line: #8a7335;
+          --blue: #7fb3d5;
+          --chip-bg: #26332a;
+          --shadow: 0 1px 3px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.62;
+      }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px 72px; }
+      h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; line-height: 1.15; margin: 0; }
+      h2 { font-size: clamp(1.55rem, 3.4vw, 2.05rem); font-weight: 700; margin-bottom: 10px; }
+      h3 { font-size: 1.18rem; font-weight: 600; }
+      p { margin: 0 0 12px; }
+      a { color: var(--court); text-underline-offset: 3px; }
+      @media (prefers-color-scheme: dark) { a { color: var(--court); } }
+      section { margin-top: 56px; }
+      .sec-intro { color: var(--ink-soft); max-width: 68ch; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 44px 0 8px; }
+      .hero .kicker {
+        font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+        color: var(--court); margin-bottom: 14px;
+      }
+      .hero h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); font-weight: 700; max-width: 16ch; }
+      .hero .lede { font-size: 1.13rem; color: var(--ink-soft); max-width: 64ch; margin-top: 16px; }
+      .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+      .chip {
+        background: var(--chip-bg); border: 1px solid var(--line); border-radius: 999px;
+        padding: 6px 13px; font-size: .85rem; font-weight: 600;
+      }
+      .chip b { color: var(--court-deep); }
+      @media (prefers-color-scheme: dark) { .chip b { color: var(--court); } }
+      .honesty {
+        margin-top: 22px; border: 1px solid var(--warn-line); background: var(--warn-bg);
+        border-radius: 10px; padding: 14px 18px; font-size: .95rem; max-width: 76ch;
+      }
+      .honesty b { display: block; margin-bottom: 4px; }
+
+      /* ---------- Video ---------- */
+      .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+      @media (max-width: 720px) { .video-grid { grid-template-columns: 1fr; } }
+      figure.vid { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+      figure.vid video { width: 100%; display: block; aspect-ratio: 9/16; max-height: 560px; background: #000; object-fit: contain; }
+      figure.vid figcaption { padding: 12px 16px 14px; }
+      figure.vid figcaption b { display: block; font-size: .98rem; }
+      figure.vid figcaption span { color: var(--ink-soft); font-size: .88rem; }
+      .dl { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 2px; font-weight: 600; font-size: .9rem; }
+      .contact { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+      .contact img { width: 100%; display: block; }
+      .contact figcaption { padding: 12px 16px 14px; font-size: .9rem; color: var(--ink-soft); margin: 0; }
+      .contact figcaption b { color: var(--ink); }
+
+      /* ---------- Takeaways ---------- */
+      .takeaways { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
+      @media (max-width: 720px) { .takeaways { grid-template-columns: 1fr; } }
+      .take {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 16px 18px; box-shadow: var(--shadow);
+      }
+      .take .n { font-family: "IBM Plex Mono", monospace; font-size: .8rem; color: var(--gold); font-weight: 500; }
+      .take h3 { margin: 4px 0 6px; }
+      .take p { font-size: .95rem; color: var(--ink-soft); margin: 0; }
+
+      /* ---------- Phase tabs ---------- */
+      .phase-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+      .phase-tabs button {
+        font: inherit; font-weight: 600; font-size: .92rem; cursor: pointer;
+        min-height: 40px; padding: 8px 15px; border-radius: 999px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      }
+      .phase-tabs button[aria-selected="true"] { background: var(--court); border-color: var(--court); color: #10160f; }
+      @media (prefers-color-scheme: dark) { .phase-tabs button[aria-selected="true"] { color: #0e1512; } }
+      .phase-panel {
+        margin-top: 14px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 12px; padding: 22px 24px; box-shadow: var(--shadow);
+      }
+      .phase-panel h3 { font-size: 1.3rem; margin-bottom: 8px; }
+      .phase-panel ul { margin: 8px 0 12px; padding-left: 20px; }
+      .phase-panel li { margin-bottom: 6px; }
+      .src { font-size: .85rem; color: var(--ink-soft); }
+      .verdict {
+        display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+        padding: 3px 10px; border-radius: 999px; background: var(--gold-soft); color: var(--gold);
+        border: 1px solid var(--warn-line); margin-bottom: 10px;
+      }
+
+      /* ---------- Tables & stats ---------- */
+      .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); margin-top: 14px; }
+      table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+      th, td { padding: 11px 14px; text-align: left; vertical-align: top; }
+      th { background: var(--surface-2); font-weight: 700; border-bottom: 2px solid var(--line); white-space: nowrap; }
+      td { border-bottom: 1px solid var(--line); }
+      tr:last-child td { border-bottom: none; }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+      @media (max-width: 900px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 480px) { .stat-grid { grid-template-columns: 1fr; } }
+      .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .stat .big { font-family: "Source Serif 4", Georgia, serif; font-size: 2rem; font-weight: 700; color: var(--court-deep); line-height: 1.05; }
+      @media (prefers-color-scheme: dark) { .stat .big { color: var(--court); } }
+      .stat .lab { font-weight: 700; font-size: .92rem; margin-top: 4px; }
+      .stat .note { font-size: .84rem; color: var(--ink-soft); margin-top: 4px; }
+      .frame-note {
+        border: 1px solid var(--line); border-left: 5px solid var(--court);
+        background: var(--surface); border-radius: 8px; padding: 14px 18px; margin-top: 16px; font-size: .95rem;
+      }
+      .chart-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; box-shadow: var(--shadow); margin-top: 16px; }
+      .chart-card h3 { margin-bottom: 4px; }
+      .chart-card .cap { font-size: .87rem; color: var(--ink-soft); margin-bottom: 14px; }
+      .chart-card svg { width: 100%; height: auto; display: block; }
+
+      /* ---------- Drills ---------- */
+      .drill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
+      @media (max-width: 720px) { .drill-grid { grid-template-columns: 1fr; } }
+      .drill { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .drill h3 { margin-bottom: 6px; }
+      .drill p, .drill li { font-size: .95rem; color: var(--ink-soft); }
+      .drill ul { margin: 6px 0 0; padding-left: 20px; }
+      .dont { border: 1px solid var(--warn-line); background: var(--warn-bg); border-radius: 12px; padding: 18px 20px; margin-top: 16px; }
+      .dont h3 { margin-bottom: 8px; }
+      .dont ul { margin: 0; padding-left: 20px; }
+      .dont li { margin-bottom: 5px; font-size: .95rem; }
+
+      .plain-list { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; box-shadow: var(--shadow); margin-top: 14px; }
+      .plain-list ul { margin: 0; padding-left: 20px; }
+      .plain-list li { margin-bottom: 8px; font-size: .95rem; }
+      .plain-list li:last-child { margin-bottom: 0; }
+
+      .sources { font-size: .92rem; }
+      .sources li { margin-bottom: 10px; }
+      .sources .tag { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--gold); }
+      footer { margin-top: 64px; border-top: 1px solid var(--line); padding-top: 18px; font-size: .87rem; color: var(--ink-soft); }
+      /* ---------- Tables stack on phones (no sideways scroll) ---------- */
+      @media (max-width: 640px) {
+        .tbl-wrap { overflow-x: visible; }
+        .tbl-wrap table, .tbl-wrap thead, .tbl-wrap tbody, .tbl-wrap tr, .tbl-wrap th, .tbl-wrap td { display: block; width: auto; }
+        .tbl-wrap thead { position: absolute; left: -9999px; top: -9999px; }
+        .tbl-wrap tr { padding: 10px 14px 12px; border-bottom: 1px solid var(--line); }
+        .tbl-wrap tr:last-child { border-bottom: none; }
+        .tbl-wrap td { border-bottom: none; padding: 3px 0; white-space: normal; }
+        .tbl-wrap td.num { text-align: left; }
+        .tbl-wrap td[data-label]::before {
+          content: attr(data-label); display: block; font-size: .72rem; font-weight: 700;
+          text-transform: uppercase; letter-spacing: .06em; color: var(--gold); margin-bottom: 1px;
+        }
+      }
+
+      button, a { -webkit-tap-highlight-color: transparent; }
+    </style>
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  
+  <link rel="canonical" href="https://protennis-player.github.io/research/musetti-play-style-research-vi.html">
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/musetti-play-style-research.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/musetti-play-style-research-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/musetti-play-style-research.html">
+
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1,.hero h1{color:#14201a}.hero p,.meta{color:#44503f}.tu-footer__credit{color:#54656f}.phase-tabs button[aria-selected="true"]{color:#f6f4ee}}</style>
+</head>
+<body>
+  <header class="site-top">
+    <a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a>
+    <nav class="site-nav" aria-label="Các mục">
+      <a href="../index-vi.html">Nghiên cứu quần vợt</a>
+      <a class="active" href="index-vi.html">Mục lục nghiên cứu</a>
+      <a href="../index-vi.html#stroke-guides">Hướng dẫn cú đánh</a>
+      <a href="taichi-volley-vi.html">Volley Thái Cực</a>
+      <a href="../podcast/index-vi.html">Podcast</a>
+      <span class="lang-toggle"><a href="musetti-play-style-research.html">EN</a> | <a href="musetti-play-style-research-vi.html" aria-current="page">VI</a></span>
+          </nav>
+    <div class="site-right">Tennis Unified Library</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index-vi.html">Nghiên cứu quần vợt</a> / <a href="index-vi.html">Mục lục nghiên cứu</a> / Nghiên cứu lối chơi Musetti</div>
+  </div>
+
+    <div class="wrap">
+
+            <header class="hero">
+        <div class="kicker">Nghiên cứu sâu · Lối chơi</div>
+        <h1>Lối chơi của Musetti: Trái tay một tay cổ điển, động cơ hiện đại</h1>
+        <p class="lede">Một pha bóng dài tại Davis Cup được đọc từng khung hình: cú trái tay một tay cổ điển với hai số &mdash; đánh xoáy và cắt bóng &mdash; cú thuận tay xoáy cuộn hiện đại, và bộ chân mua thời gian cho cú một tay, đối đầu cú trái tay hai tay gọn gàng bên kia lưới. Cơ chế cú đánh lấy từ nghiên cứu trái tay một tay của thư viện; reel cho thấy cấu trúc pha bóng, vị trí sân và lựa chọn cú đánh xung quanh chúng.</p>
+        <div class="hero-meta">
+          <span class="chip">Cách cầm vợt trái tay: <b>Eastern</b> (tự thuật)</span>
+          <span class="chip">Độ xoáy trái tay: <b>2.324 rpm</b> (TennisViz, nguồn thứ cấp)</span>
+          <span class="chip">Cú cắt sự nghiệp: <b>36,0%</b> cú trái tay (MCP)</span>
+          <span class="chip">Độ cao qua lưới: <b>1,06 m</b> (tập dữ liệu TennisViz)</span>
+        </div>
+        <div class="honesty">
+          <b>Đọc phần này trước</b>
+          Hai loại bằng chứng được giữ tách biệt trên trang này. Reel Davis Cup là hình ảnh truyền hình góc rộng: cấu trúc pha bóng, bộ chân, tư thế đứng và lựa chọn cú đánh đọc được; cách cầm vợt, độ xoáy và tốc độ bóng thì không. Mọi con số dưới đây đến từ nghiên cứu trái tay một tay của thư viện &mdash; các mốc cơ sinh học bình duyệt từ mẫu sinh viên và huấn luyện viên (ghi rõ là mốc tham chiếu, không bao giờ là số đo trên Musetti), dữ liệu theo dõi giải đấu, và tự thuật trong buổi học của chính Musetti. Không tồn tại nghiên cứu cơ sinh học bình duyệt nào về riêng Musetti.
+        </div>
+      </header>
+
+      <section id="video">
+        <h2>Reel nguồn</h2>
+        <p class="sec-intro">Đoạn cắt 24 giây từ reel Facebook chính thức của Davis Cup &mdash; &ldquo;Musetti is on fire&rdquo; &mdash; một pha bóng cuối sân kéo dài tại Final 8 ở Bologna (chữ EMILIA-ROMAGNA trên sân), Musetti áo xanh của Ý đối đầu đối thủ áo đỏ. Đoạn cắt chạy từ giữa pha bóng đến cú thắng điểm của Musetti; reel đầy đủ kết thúc bằng các cảnh cận ăn mừng. Hình ảnh trận đấu thật; không có chất liệu AI.</p>
+        <div class="video-grid">
+          <figure class="vid">
+            <video controls playsinline preload="metadata" src="../media/musetti-play-style-research/rally_reel.mp4"></video>
+            <figcaption>
+              <b>Reel gốc &mdash; 24,0 giây</b>
+              <span>1080&times;1920, 30 fps. Một pha bóng dài: Musetti phòng thủ sâu, khai thác góc trái tay và giành điểm; đối thủ áo đỏ đáp trả từ thế đứng gọn.</span><br />
+              <a class="dl" href="../media/musetti-play-style-research/rally_reel.mp4" download>Tải bản gốc (MP4)</a>
+            </figcaption>
+          </figure>
+          <figure class="vid">
+            <video controls playsinline preload="metadata" src="../media/musetti-play-style-research/rally_slowmotion_0.5x.mp4"></video>
+            <figcaption>
+              <b>Quay chậm &mdash; 0,5&times;</b>
+              <span>48,0 giây. Góc nhìn tốt nhất về căn thời điểm bước nhảy tách chân, nhịp xoay đồng bộ trái tay và các cú cắt đổi nhịp khi bị kéo giãn.</span><br />
+              <a class="dl" href="../media/musetti-play-style-research/rally_slowmotion_0.5x.mp4" download>Tải bản quay chậm (MP4)</a>
+            </figcaption>
+          </figure>
+        </div>
+        <figure class="contact">
+          <img src="../media/musetti-play-style-research/contact_sheet.jpg" alt="Bảng khung hình của pha bóng: Musetti áo xanh ở phía xa và đối thủ áo đỏ ở phía gần trao đổi cú cuối sân tại Davis Cup Final 8 ở Bologna" loading="lazy" />
+          <figcaption><b>Bảng khung hình &mdash; các khung dọc đoạn cắt 24 giây.</b> Góc truyền hình rộng đọc được cấu trúc pha bóng, vị trí sân và bộ chân; các mặt vợt cầm, độ xoáy và tốc độ bóng không đọc được từ những khung này. Nguồn: <a href="https://www.facebook.com/reel/2638106060001774/">reel Davis Cup</a> (trang chính thức). Cơ chế: <a href="musetti-one-handed-backhand-research-vi.html">Nghiên cứu trái tay một tay Musetti</a> và <a href="musetti-footwork-research-vi.html">Nghiên cứu bộ chân Musetti</a>, Thư Viện Tennis Unified.</figcaption>
+        </figure>
+      </section>
+
+      <section id="takeaways">
+        <h2>Kết luận chính</h2>
+        <div class="takeaways">
+          <div class="take">
+            <div class="n">01</div>
+            <h3>Trái tay một tay cổ điển có hai số</h3>
+            <p>Cú trái tay của Musetti dùng cách cầm Eastern (đốt ngón tay trên mặt trên cùng, theo lời kể trong buổi học của anh), do tay trái thiết lập &mdash; tay trái đổi cách cầm và kéo vợt ra sau. Từ cùng một nhịp xoay, anh đánh với điểm tiếp xúc phía trước hoặc cắt bóng để đổi nhịp &mdash; 36,0% cú trái tay sự nghiệp là cú cắt (Match Charting Project), 40% trong tập dữ liệu TennisViz.</p>
+          </div>
+          <div class="take">
+            <div class="n">02</div>
+            <h3>Cú thuận tay hoàn toàn hiện đại</h3>
+            <p>Nạp lực tư thế bán mở, độ trễ của vợt khi hông xoay, hình dạng xoáy cuộn nặng với độ cao qua lưới lớn (1,06 m trong tập dữ liệu Top-30 của TennisViz, cao nhất được liệt kê), và kết thúc vung trọn. Cảnh cận cuối reel cho thấy rõ pha vung trọn: tay vắt qua cơ thể, vợt kết thúc ở phía tay không đánh.</p>
+          </div>
+          <div class="take">
+            <div class="n">03</div>
+            <h3>Bộ chân mua thời gian mà cú một tay cần</h3>
+            <p>Cú trái tay một tay cần điểm tiếp xúc xa phía trước &mdash; 0,59 m trước cơ thể trong mốc tham chiếu sinh viên, so với 0,40 m của cú hai tay. Bước nhảy tách chân, các bước điều chỉnh và thu hồi vị trí của Musetti tạo ra khoảng không đó trước một đối thủ mà cú hai tay vận hành với vung sau ngắn hơn và thế đứng gọn hơn.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="phases">
+        <h2>Theo từng giai đoạn</h2>
+        <p class="sec-intro">Tám giai đoạn dọc pha bóng. Các giai đoạn ghi &ldquo;quan sát&rdquo; đến từ khung hình reel; cơ chế và con số đến từ nghiên cứu trái tay một tay của thư viện, với nhãn quần thể giữ rõ ràng &mdash; mốc sinh viên không phải số đo trên Musetti.</p>
+        <div class="phase-tabs" role="tablist" aria-label="Các giai đoạn lối chơi">
+          <button role="tab" id="tab-split" aria-controls="panel-split" aria-selected="true">1 · Bước nhảy tách chân &amp; đọc bóng</button>
+          <button role="tab" id="tab-turn" aria-controls="panel-turn" aria-selected="false">2 · Xoay đồng bộ</button>
+          <button role="tab" id="tab-drive" aria-controls="panel-drive" aria-selected="false">3 · Trái tay đánh xoáy</button>
+          <button role="tab" id="tab-slice" aria-controls="panel-slice" aria-selected="false">4 · Cắt bóng đổi nhịp</button>
+          <button role="tab" id="tab-fhload" aria-controls="panel-fhload" aria-selected="false">5 · Thuận tay nạp lực &amp; độ trễ</button>
+          <button role="tab" id="tab-fhcontact" aria-controls="panel-fhcontact" aria-selected="false">6 · Thuận tay tiếp xúc &amp; vung trọn</button>
+          <button role="tab" id="tab-recovery" aria-controls="panel-recovery" aria-selected="false">7 · Thu hồi vị trí</button>
+          <button role="tab" id="tab-opponent" aria-controls="panel-opponent" aria-selected="false">8 · Bên kia lưới</button>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-split" aria-labelledby="tab-split">
+          <span class="verdict">Quan sát từ reel</span>
+          <h3>Bước nhảy tách chân &amp; đọc bóng &mdash; máy đếm nhịp của pha bóng</h3>
+          <ul>
+            <li>Musetti thực hiện bước nhảy tách chân khi đối thủ đánh, đáp xuống cân bằng trên hai chân và di chuyển đầu tiên bằng chân ngoài &mdash; thấy rõ ở gần như mọi pha trao đổi trong đoạn cắt. Căn thời điểm đáp xuống khớp mẫu nhóm đỡ giao bóng đỉnh cao trong nghiên cứu bộ chân của thư viện: bật lên quanh thời điểm đối thủ chạm bóng, đáp xuống khoảng 130&ndash;160 ms sau đó (dữ liệu đỉnh cao chung, không phải số đo trên Musetti).</li>
+            <li>Vị trí sẵn sàng của anh lùi một bước sau đường cuối sân khi phòng thủ và tiến lên khi bóng pha bóng rơi ngắn &mdash; vị trí sân được quản lý theo từng cú, không cố định.</li>
+          </ul>
+          <p class="src">Nguồn: khung hình reel Davis Cup (quan sát); Nghiên cứu bộ chân Musetti (mốc căn thời điểm bước nhảy tách chân, đỉnh cao chung).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-turn" aria-labelledby="tab-turn" hidden>
+          <span class="verdict">Tự thuật của tay vợt + quan sát</span>
+          <h3>Xoay đồng bộ &mdash; tay trái làm phần chuẩn bị</h3>
+          <ul>
+            <li>Lời kể trong buổi học của chính Musetti: anh chờ ở cách cầm trung tính, rồi <strong>tay trái trên cổ vợt đổi cách cầm và kéo vợt ra sau</strong> &mdash; &ldquo;không phải tay phải&rdquo; &mdash; trong khi vai xoay và chân đi theo. Các pha chuẩn bị trái tay trong reel cho thấy đúng điều đó: tay không đánh giữ trên cổ vợt suốt nhịp xoay.</li>
+            <li>Độ sâu cuộn: các tay vợt một tay cấp sinh viên đạt 117&ndash;130&deg; căn chỉnh vai ở cuối vung sau (90&deg; = vuông góc với đường cuối sân). Đó là khoảng mốc tham chiếu, không phải số đo trên Musetti &mdash; nhưng khung hình cho thấy nhịp xoay đầy đủ, cằm hướng về vai trước, trước khi vung về phía trước bắt đầu.</li>
+            <li>Tư thế đứng đi theo thời gian có sẵn, cũng theo buổi học của anh: đóng khi có thời gian, mở và thấp-rộng khi bị vội.</li>
+          </ul>
+          <p class="src">Nguồn: tóm tắt buổi học của Musetti (tự thuật); Genevois 2015 / Reid &amp; Elliott 2002 (mốc cuộn, sinh viên); khung hình reel Davis Cup (nhịp xoay, quan sát).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-drive" aria-labelledby="tab-drive" hidden>
+          <span class="verdict">Mốc chuẩn thư viện + quan sát</span>
+          <h3>Trái tay đánh xoáy &mdash; đòn bẩy dài, tiếp xúc phía trước</h3>
+          <ul>
+            <li><strong>Cách cầm vợt:</strong> Eastern trái tay, đốt ngón tay trỏ trên mặt trên cùng, dịch nhẹ theo mục tiêu &mdash; mở hơn một chút khi đánh chéo, gần Continental hơn khi đánh dọc biên (tự thuật). Thời trẻ anh gần Continental; các khẳng định về cách cầm &ldquo;cực đoan&rdquo; bị chính lời kể của anh bác bỏ.</li>
+            <li><strong>Điểm tiếp xúc:</strong> xa phía trước chân trước, tay duỗi nhưng không khóa &mdash; góc khuỷu tay đo được lúc chạm bóng là ~164&deg; với cú một tay xoáy cuộn (mốc sinh viên), không phải khóa 180&deg; và không phải mô hình 135&deg; đôi khi được dạy. Mốc điểm tiếp xúc sinh viên là 0,59 m trước cơ thể.</li>
+            <li><strong>Độ xoáy:</strong> 2.324 rpm trái tay xoáy cuộn (TennisViz, nguồn thứ cấp, cửa sổ ATP 52 tuần) với tỉ lệ 60/40 xoáy/cắt trong cùng tập dữ liệu. Cú trái tay dọc biên là, theo lời anh, &ldquo;vũ khí chết người&rdquo; &mdash; tỉ lệ tổng hợp từ dữ liệu ghi chép không kiểm chứng được.</li>
+            <li><strong>Cổ tay:</strong> dữ liệu đo được cho thấy các tay vợt một tay giỏi giữ cổ tay tương đối cố định và duỗi qua lúc chạm bóng để ổn định &mdash; không tồn tại sự kiện &ldquo;vẩy vào xoay ngửa&rdquo; được đo, bất kể gợi ý huấn luyện nói gì.</li>
+          </ul>
+          <p class="src">Nguồn: buổi học của Musetti (cách cầm, tự thuật); Genevois 2015, Reid &amp; Elliott 2002, Wang &amp; Lin 2005 (mốc tham chiếu); TennisViz qua Fault or Fiction (độ xoáy, thứ cấp); khung hình reel Davis Cup (hình dạng cú đánh, quan sát).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-slice" aria-labelledby="tab-slice" hidden>
+          <span class="verdict">Dữ liệu thư viện + quan sát</span>
+          <h3>Cắt bóng đổi nhịp &mdash; số thứ hai</h3>
+          <ul>
+            <li>Ở những quả bóng phía trái tay bị kéo giãn trong reel, Musetti hạ xuống cú cắt một tay: đầu vợt từ cao xuống thấp, bóng giữ thấp và trượt, mua thời gian thu hồi vị trí và phá nhịp pha bóng. Đó là công cụ nhịp điệu trước, công cụ phòng thủ sau.</li>
+            <li>Tần suất có dữ liệu hậu thuẫn: 36,0% cú trái tay sự nghiệp là cú cắt (Match Charting Project, 153 trận) và 40% trong tập dữ liệu TennisViz &mdash; hai tập dữ liệu, hai giai đoạn; cả hai đều nói cú cắt là một số cốt lõi, không phải cú khẩn cấp.</li>
+            <li>Về cơ chế, cú một tay xoáy cuộn và cú cắt khác nhau chủ yếu ở vai (gập + dạng so với duỗi + dạng); góc khuỷu lúc chạm bóng ~170&deg; với xoáy ngược so với ~164&deg; với xoáy cuộn (mốc sinh viên). &ldquo;Ngụy trang từ cùng nhịp xoay vai&rdquo; là quan sát huấn luyện &mdash; không tìm thấy bằng chứng đo được.</li>
+          </ul>
+          <p class="src">Nguồn: MCP career leaders; tập dữ liệu TennisViz (thứ cấp); King 2011 qua Genevois 2015 (mốc vai/khuỷu); khung hình reel Davis Cup (dùng cú cắt, quan sát).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-fhload" aria-labelledby="tab-fhload" hidden>
+          <span class="verdict">Quan sát từ reel</span>
+          <h3>Thuận tay nạp lực &amp; độ trễ &mdash; nửa hiện đại</h3>
+          <ul>
+            <li>Trong khi trái tay mang tính cổ điển, cú thuận tay hoàn toàn đương đại: nạp lực tư thế bán mở trên chân ngoài, xoay đồng bộ với vợt được đưa ra sau bởi độ cuộn của cơ thể chứ không phải tay, rồi độ trễ thấy rõ &mdash; đầu vợt đi sau khi hông xoay &mdash; trước cú vung về phía trước.</li>
+            <li>Khung hình cho thấy pha hạ vợt dưới bóng và đường vung thấp-lên-cao tạo nên hình dạng nặng của anh: bóng qua lưới với khoảng dư và cắm xuống, nhất quán với độ cao qua lưới trung bình 1,06 m trong tập dữ liệu Top-30 của TennisViz (cao nhất được liệt kê; con số tập dữ liệu, không đo từ pha bóng này).</li>
+          </ul>
+          <p class="src">Nguồn: khung hình reel Davis Cup (nạp lực/độ trễ/đường vung, quan sát); tập dữ liệu TennisViz qua Fault or Fiction (độ cao qua lưới, thứ cấp).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-fhcontact" aria-labelledby="tab-fhcontact" hidden>
+          <span class="verdict">Quan sát từ reel</span>
+          <h3>Thuận tay tiếp xúc &amp; vung trọn &mdash; kết thúc đầy đủ</h3>
+          <ul>
+            <li>Điểm tiếp xúc ở phía trước, trên đường lên từ tư thế bán mở, và pha kết thúc là vung trọn hiện đại đầy đủ: tay vắt qua cơ thể, vợt kết thúc ở phía tay không đánh. Cảnh cận cuối reel (~47 giây) cho thấy pha vung trọn giữa chừng &mdash; khung hình rõ nhất của cú đánh trong clip.</li>
+            <li>Tốc độ và độ xoáy bóng của những cú thuận tay này không đọc được từ khung hình truyền hình và không được khẳng định. Cú thuận tay được mô tả bằng hình dạng và đường vung mà thôi.</li>
+          </ul>
+          <p class="src">Nguồn: khung hình reel Davis Cup (vùng tiếp xúc và kết thúc, quan sát).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-recovery" aria-labelledby="tab-recovery" hidden>
+          <span class="verdict">Quan sát từ reel</span>
+          <h3>Thu hồi vị trí &mdash; một phần ba của bộ chân</h3>
+          <ul>
+            <li>Sau những quả bóng rộng, Musetti thu hồi bằng bước chéo về phía giữa, nhảy tách chân lại, và cân bằng trước pha chạm bóng tiếp theo của đối thủ &mdash; mẫu hình mà nghiên cứu bộ chân của thư viện gọi là một phần ba của bộ chân: cú đánh chỉ hoàn thành khi pha thu hồi hoàn thành.</li>
+            <li>Qua một pha bóng hơn 30 cú, đây là khác biệt thấy rõ: anh liên tục vào thế đủ sớm để chọn đánh xoáy hay cắt bóng, thay vì phản ứng muộn với cú nào vừa tay.</li>
+          </ul>
+          <p class="src">Nguồn: khung hình reel Davis Cup (mẫu thu hồi, quan sát); Nghiên cứu bộ chân Musetti (khung thu hồi vị trí).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-opponent" aria-labelledby="tab-opponent" hidden>
+          <span class="verdict">Quan sát + mốc tham chiếu; danh tính chưa kiểm chứng</span>
+          <h3>Bên kia lưới &mdash; cú hai tay gọn gàng</h3>
+          <ul>
+            <li>Đối thủ (áo đỏ; danh tính không đọc được từ khung hình &mdash; không có bảng tỉ số hay đồ họa tên) chuẩn bị cú trái tay với cả hai tay giữ trên cán vợt qua vung sau ngắn hơn, và tiếp xúc gần cơ thể hơn từ thế đứng gọn. Khoảng cách mốc đo được: tiếp xúc hai tay ~0,40 m trước cơ thể so với ~0,59 m của một tay (sinh viên).</li>
+            <li>Góc tách vai-hông lúc chạm bóng kể cùng câu chuyện: cú hai tay trung bình &minus;6,4&deg; (vai xoay vượt hông) so với +9,2&deg; của một tay (Stepien 2011, mẫu huấn luyện viên) &mdash; cú hai tay có thể xoay qua điểm tiếp xúc với tay thứ hai ổn định vợt; cú một tay phải thắng điểm tiếp xúc bằng bộ chân và chuẩn bị sớm thay vào đó.</li>
+            <li>Điều cú hai tay đánh đổi trong pha bóng này là sự đa dạng: không thấy số cắt bóng nào ở phía đó, và thế đứng gọn bao phủ ít sân hơn mỗi bước so với sải thu hồi dài hơn của Musetti.</li>
+          </ul>
+          <p class="src">Nguồn: khung hình reel Davis Cup (chuẩn bị/thế đứng, quan sát); Reid &amp; Elliott 2002, Stepien 2011 (mốc tiếp xúc/góc tách). Danh tính đối thủ: không kiểm chứng được.</p>
+        </div>
+      </section>
+
+      <section id="contrast">
+        <h2>Một tay đối hai tay &mdash; đối chiếu bằng con số</h2>
+        <p class="sec-intro">Các mốc từ nghiên cứu trái tay một tay của thư viện. Nhãn quần thể rất quan trọng: đây là mẫu sinh viên và huấn luyện viên cộng dữ liệu theo dõi giải đấu &mdash; không phải số đo trên tay vợt nào trong pha bóng này.</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>Chỉ số</th><th>Một tay (phía Musetti)</th><th>Hai tay (phía đối thủ)</th><th>Nguồn / quần thể</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="Chỉ số">Điểm tiếp xúc trước cơ thể</td><td data-label="Một tay">0,59 m</td><td data-label="Hai tay">0,40 m</td><td data-label="Nguồn">Reid &amp; Elliott 2002, 18 sinh viên nam</td></tr>
+              <tr><td data-label="Chỉ số">Góc tách vai-hông lúc chạm bóng</td><td data-label="Một tay">+9,2&deg; (vai sau hông)</td><td data-label="Hai tay">&minus;6,4&deg; (vai vượt hông)</td><td data-label="Nguồn">Stepien 2011, mẫu huấn luyện viên</td></tr>
+              <tr><td data-label="Chỉ số">Góc khuỷu lúc chạm bóng (xoáy cuộn)</td><td data-label="Một tay">~164&deg; (không khóa)</td><td data-label="Hai tay">&mdash;</td><td data-label="Nguồn">Tổng quan Genevois 2015, sinh viên</td></tr>
+              <tr><td data-label="Chỉ số">Tỉ lệ cú cắt trong trái tay</td><td data-label="Một tay">36,0% sự nghiệp (MCP); 40% (TennisViz)</td><td data-label="Hai tay">Không thấy số cắt trong pha bóng này</td><td data-label="Nguồn">MCP career leaders; tập dữ liệu TennisViz</td></tr>
+              <tr><td data-label="Chỉ số">Độ xoáy trái tay</td><td data-label="Một tay">2.324 rpm xoáy cuộn (TennisViz, thứ cấp)</td><td data-label="Hai tay">Chưa đo cho đối thủ này</td><td data-label="Nguồn">TennisViz cửa sổ ATP 52 tuần</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="src">Định nghĩa độ xoáy khác nhau giữa các tập dữ liệu (toàn bộ trái tay gồm cú cắt so với chỉ xoáy cuộn) &mdash; không bao giờ so sánh chéo định nghĩa. MCP = ghi chép tình nguyện, không phải theo dõi chính thức.</p>
+      </section>
+
+      <section id="drills">
+        <h2>Chuyển hóa cho tay vợt phong trào &mdash; 3.0 đến 5.0 NTRP</h2>
+        <p class="sec-intro">Ba bài tập rút từ các điểm kiểm tra trên. Mỗi bài được ghi nhãn theo loại bằng chứng &mdash; tự thuật của tay vợt, nền tảng đo được, hay chuyển hóa huấn luyện &mdash; để không bài nào mượn thẩm quyền nó không có.</p>
+        <div class="drill-grid">
+          <div class="drill">
+            <h3>1 · Bài tập kéo vợt bằng tay trái <span class="src">(tự thuật của tay vợt)</span></h3>
+            <p>Gợi ý chuẩn bị của chính Musetti: tay trái đổi cách cầm và kéo vợt ra sau; tay đánh chỉ đi theo. Tập bóng ma trước: vị trí sẵn sàng, tay trái trên cổ vợt, xoay và kéo ra sau, đóng băng với vai trước hướng về lưới.</p>
+            <ul>
+              <li>10 lần bóng ma, rồi 10 quả bóng ném tay ở 50% nhịp.</li>
+              <li>Gợi ý: &ldquo;tay trái xoay, tay phải thả lỏng.&rdquo;</li>
+              <li>Kiểm tra cách cầm về Eastern (đốt ngón tay trên mặt trên cùng) mà không nhìn.</li>
+            </ul>
+          </div>
+          <div class="drill">
+            <h3>2 · Cùng nhịp xoay, hai cách kết thúc <span class="src">(chuyển hóa huấn luyện)</span></h3>
+            <p>Từ một nhịp xoay đồng bộ, luân phiên cú đánh xoáy (tiếp xúc xa phía trước, kết thúc cao) và cú cắt (đầu vợt cao xuống thấp, bóng thấp và trượt). Cùng chuẩn bị, hai số &mdash; sự đa dạng khiến cú một tay khó đọc.</p>
+            <ul>
+              <li>5 đánh, 5 cắt, lặp lại &times;3 từ góc trái tay.</li>
+              <li>Mục tiêu đánh: sâu chéo sân. Mục tiêu cắt: thấp, rơi trong dải sâu của ô giao bóng.</li>
+              <li>Nếu cú cắt bay bổng, đầu vợt đã bắt đầu quá thấp &mdash; bắt đầu trên bóng.</li>
+            </ul>
+          </div>
+          <div class="drill">
+            <h3>3 · Vòng bước nhảy tách chân + thu hồi <span class="src">(bộ chân nền tảng đo được)</span></h3>
+            <p>Điểm tiếp xúc của cú một tay (mốc 0,59 m) được giành bằng chân, không phải tay. Bạn tập cho bóng luân phiên hai góc; nhảy tách chân lúc họ chạm bóng, đánh, thu hồi chéo về giữa, nhảy tách lại trước quả cho tiếp theo.</p>
+            <ul>
+              <li>3 hiệp 8 bóng, nghỉ đầy đủ giữa các hiệp.</li>
+              <li>Tự chấm theo việc cân bằng lúc chạm bóng, không theo cú thắng điểm.</li>
+              <li>Muộn và bị kéo giãn? Đó là quả cắt bóng &mdash; dùng số hai, rồi thu hồi.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="dont">
+          <h3>Điều không nên sao chép</h3>
+          <ul>
+            <li><strong>Khuỷu khóa 180&deg; hay đòn bẩy 135&deg;</strong> &mdash; khuỷu lúc chạm bóng đo được là ~164&deg;/170&deg;; mô hình tay khóa mâu thuẫn với dữ liệu bình duyệt.</li>
+            <li><strong>Cách cầm trái tay cực đoan</strong> &mdash; Musetti chủ động rời xa cực đoan; cách cầm của anh là Eastern và dịch nhẹ theo mục tiêu.</li>
+            <li><strong>&ldquo;Vẩy&rdquo; cổ tay chủ động</strong> &mdash; mẫu đo được là cổ tay ổn định, duỗi; xoay ngửa xảy ra bên trong hệ đó, không phải cú vẩy có ý thức.</li>
+            <li><strong>Đóng băng vai ngang qua lúc chạm bóng</strong> &mdash; độ xoay đo được tới lúc chạm bóng là ~51&deg; trong mốc sinh viên; hãy để độ xoay kết thúc sau điểm tiếp xúc.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="limits">
+        <h2>Giới hạn đọc khung hình</h2>
+        <div class="plain-list">
+          <ul>
+            <li>Reel nguồn là đoạn cắt 24 giây từ bản dựng nổi bật 48,8 giây. Nó chứa <strong>một pha bóng</strong>; cấu trúc pha bóng, vị trí sân, tư thế đứng và lựa chọn cú đánh đọc được, và đó là toàn bộ điều hình ảnh tự nó xác lập.</li>
+            <li>Musetti chơi phần lớn pha bóng ở <strong>phía xa</strong> trong góc truyền hình rộng. Các mặt vợt cầm, chiều cao tiếp xúc chính xác và góc khớp <strong>không đọc tin cậy được</strong> ở khoảng cách đó; mọi con số như vậy trên trang này đến từ nghiên cứu thư viện, ghi nhãn theo quần thể.</li>
+            <li>Quay chậm ở đây là kéo giãn đồng nhất 0,5&times; của hình 30 fps. Nó hỗ trợ xem nhưng không thêm độ phân giải thời gian: các sự kiện ở khung chạm bóng không phân giải được từ nó.</li>
+            <li>Chuẩn bị trái tay của đối thủ <strong>nhất quán với</strong> cú trái tay hai tay (cả hai tay trên cán qua vung sau ở các khung thấy được), nhưng hai tay lúc chạm bóng không chứng minh được từ góc này &mdash; và danh tính đối thủ hoàn toàn không đọc được (không bảng tỉ số hay đồ họa tên).</li>
+            <li>Tốc độ, độ xoáy và góc phóng của mọi cú trong pha bóng <strong>không đo được</strong> từ những khung này. Các con số 2.324 rpm và 1,06 m là giá trị tập dữ liệu (TennisViz), không phải số đọc từ điểm này.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="unverified">
+        <h2>Không kiểm chứng được</h2>
+        <p class="sec-intro">Nói thẳng, để không điều gì trên trang này mượn thẩm quyền nó không có:</p>
+        <div class="plain-list">
+          <ul>
+            <li><strong>Danh tính đối thủ</strong> &mdash; không bảng tỉ số, đồ họa tên hay chú thích nào trong reel xác định anh ta; anh ta chỉ được mô tả là tay vợt thuận tay phải áo đỏ.</li>
+            <li>Rằng cú trái tay của đối thủ là hai tay <strong>lúc chạm bóng</strong> &mdash; khung chuẩn bị nhất quán với điều đó; góc rộng không chứng minh được.</li>
+            <li><strong>Tốc độ trái tay trung bình chính xác</strong> của Musetti &mdash; nguồn TennisViz chỉ mang nó dưới dạng hình biểu đồ; không trích xuất được và không được trích dẫn.</li>
+            <li>Bất kỳ <strong>góc khớp riêng của Musetti</strong> (khuỷu, vai, cổ tay) &mdash; không tồn tại cơ sinh học bình duyệt về riêng anh; mọi góc ở đây là mốc sinh viên/huấn luyện viên.</li>
+            <li><strong>Tỉ lệ trái tay dọc biên tổng hợp</strong> của Musetti &mdash; tổng hợp ghi chép không kiểm chứng được; chỉ tự thuật của anh (&ldquo;vũ khí chết người&rdquo;) được nêu.</li>
+            <li><strong>Tốc độ, độ xoáy hay vị trí</strong> bóng của bất kỳ cú nào trong pha bóng này, và bối cảnh tỉ số của pha bóng ngoài thương hiệu Final 8.</li>
+            <li>Liệu cú cắt có thật sự được <strong>ngụy trang từ cùng nhịp xoay vai</strong> như một sự kiện đo được &mdash; chỉ là quan sát huấn luyện; không tìm thấy bằng chứng đo được.</li>
+            <li><strong>Hiệu quả</strong> bài tập &mdash; các bài trên là chuyển hóa từ điểm kiểm tra; không có nghiên cứu kiểm soát nào về chúng được tìm nguồn.</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer>
+        Nghiên cứu tổng hợp 2026-11-29. Cơ chế, mốc tham chiếu và số liệu theo dõi lấy từ nghiên cứu trái tay một tay của Thư Viện Tennis Unified (báo cáo nghiên cứu Guide #05, 2026-11-28) với nhãn quần thể được giữ nguyên; reel Davis Cup Final 8 chỉ ghi lại cấu trúc pha bóng, bộ chân và lựa chọn cú đánh. Đọc thêm: <a href="musetti-footwork-research-vi.html">Nghiên cứu bộ chân Musetti</a> · <a href="musetti-one-handed-backhand-research-vi.html">Nghiên cứu trái tay một tay Musetti</a> · <a href="../posts/05_one_handed_bh-vi.html">Guide #05: 5 bài học bậc thầy về trái tay một tay</a>.
+      </footer>
+
+    </div>
+
+    <script>
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.phase-tabs [role="tab"]'));
+        function select(tab) {
+          tabs.forEach(function (t) {
+            var on = t === tab;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            var panel = document.getElementById(t.getAttribute('aria-controls'));
+            if (panel) panel.hidden = !on;
+          });
+        }
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener('click', function () { select(tab); });
+          tab.addEventListener('keydown', function (e) {
+            var j = null;
+            if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+            if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+            if (j !== null) { e.preventDefault(); select(tabs[j]); tabs[j].focus(); }
+          });
+        });
+      })();
+    </script>
+  
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Điều hướng nghiên cứu">
+      <a href="index-vi.html">← Mục lục nghiên cứu</a>
+      <a href="index-vi.html">Tất cả nghiên cứu</a>
+      <a href="musetti-one-handed-backhand-research-vi.html">Nghiên cứu trái tay một tay Musetti →</a>
+    </nav>
+
+    <footer class="tu-footer">
+      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Unified Library · Tennis Future Lab · <a href="index-vi.html">Mục lục nghiên cứu</a></div>
+    </footer>
+  </div>
+</body>
+</html>
