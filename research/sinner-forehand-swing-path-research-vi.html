@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+<link rel="stylesheet" href="../styles.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Nghiên cứu đường vung cú thuận tay Sinner: Lật, vào rãnh, vung trọn</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f6f4ee;
+        --surface: #fffdf8;
+        --surface-2: #efeadf;
+        --ink: #1c2420;
+        --ink-soft: #45514a;
+        --line: #d8d2c2;
+        --court: #1e5c40;
+        --court-deep: #14402c;
+        --gold: #a97c1f;
+        --gold-soft: #f0e3c2;
+        --warn-bg: #f7ecd4;
+        --warn-line: #c9a44a;
+        --blue: #24506e;
+        --chip-bg: #e7ecdf;
+        --shadow: 0 1px 3px rgba(28,36,32,.10), 0 8px 24px rgba(28,36,32,.06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121714;
+          --surface: #1a201c;
+          --surface-2: #232a25;
+          --ink: #ece9df;
+          --ink-soft: #b3bcb2;
+          --line: #3a423a;
+          --court: #4fae7f;
+          --court-deep: #8fd0ae;
+          --gold: #d9ab4e;
+          --gold-soft: #3a3220;
+          --warn-bg: #2e2817;
+          --warn-line: #8a7335;
+          --blue: #7fb3d5;
+          --chip-bg: #26332a;
+          --shadow: 0 1px 3px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.62;
+      }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px 72px; }
+      h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; line-height: 1.15; margin: 0; }
+      h2 { font-size: clamp(1.55rem, 3.4vw, 2.05rem); font-weight: 700; margin-bottom: 10px; }
+      h3 { font-size: 1.18rem; font-weight: 600; }
+      p { margin: 0 0 12px; }
+      a { color: var(--court); text-underline-offset: 3px; }
+      @media (prefers-color-scheme: dark) { a { color: var(--court); } }
+      section { margin-top: 56px; }
+      .sec-intro { color: var(--ink-soft); max-width: 68ch; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 44px 0 8px; }
+      .hero .kicker {
+        font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+        color: var(--court); margin-bottom: 14px;
+      }
+      .hero h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); font-weight: 700; max-width: 16ch; }
+      .hero .lede { font-size: 1.13rem; color: var(--ink-soft); max-width: 64ch; margin-top: 16px; }
+      .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+      .chip {
+        background: var(--chip-bg); border: 1px solid var(--line); border-radius: 999px;
+        padding: 6px 13px; font-size: .85rem; font-weight: 600;
+      }
+      .chip b { color: var(--court-deep); }
+      @media (prefers-color-scheme: dark) { .chip b { color: var(--court); } }
+      .honesty {
+        margin-top: 22px; border: 1px solid var(--warn-line); background: var(--warn-bg);
+        border-radius: 10px; padding: 14px 18px; font-size: .95rem; max-width: 76ch;
+      }
+      .honesty b { display: block; margin-bottom: 4px; }
+
+      /* ---------- Video ---------- */
+      .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+      @media (max-width: 720px) { .video-grid { grid-template-columns: 1fr; } }
+      figure.vid { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+      figure.vid video { width: 100%; display: block; aspect-ratio: 9/16; max-height: 560px; background: #000; object-fit: contain; }
+      figure.vid figcaption { padding: 12px 16px 14px; }
+      figure.vid figcaption b { display: block; font-size: .98rem; }
+      figure.vid figcaption span { color: var(--ink-soft); font-size: .88rem; }
+      .dl { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 2px; font-weight: 600; font-size: .9rem; }
+      .contact { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+      .contact img { width: 100%; display: block; }
+      .contact figcaption { padding: 12px 16px 14px; font-size: .9rem; color: var(--ink-soft); margin: 0; }
+      .contact figcaption b { color: var(--ink); }
+
+      /* ---------- Takeaways ---------- */
+      .takeaways { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
+      @media (max-width: 720px) { .takeaways { grid-template-columns: 1fr; } }
+      .take {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 16px 18px; box-shadow: var(--shadow);
+      }
+      .take .n { font-family: "IBM Plex Mono", monospace; font-size: .8rem; color: var(--gold); font-weight: 500; }
+      .take h3 { margin: 4px 0 6px; }
+      .take p { font-size: .95rem; color: var(--ink-soft); margin: 0; }
+
+      /* ---------- Phase tabs ---------- */
+      .phase-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+      .phase-tabs button {
+        font: inherit; font-weight: 600; font-size: .92rem; cursor: pointer;
+        min-height: 40px; padding: 8px 15px; border-radius: 999px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      }
+      .phase-tabs button[aria-selected="true"] { background: var(--court); border-color: var(--court); color: #10160f; }
+      @media (prefers-color-scheme: dark) { .phase-tabs button[aria-selected="true"] { color: #0e1512; } }
+      .phase-panel {
+        margin-top: 14px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 12px; padding: 22px 24px; box-shadow: var(--shadow);
+      }
+      .phase-panel h3 { font-size: 1.3rem; margin-bottom: 8px; }
+      .phase-panel ul { margin: 8px 0 12px; padding-left: 20px; }
+      .phase-panel li { margin-bottom: 6px; }
+      .src { font-size: .85rem; color: var(--ink-soft); }
+      .verdict {
+        display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+        padding: 3px 10px; border-radius: 999px; background: var(--gold-soft); color: var(--gold);
+        border: 1px solid var(--warn-line); margin-bottom: 10px;
+      }
+
+      /* ---------- Tables & stats ---------- */
+      .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); margin-top: 14px; }
+      table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+      th, td { padding: 11px 14px; text-align: left; vertical-align: top; }
+      th { background: var(--surface-2); font-weight: 700; border-bottom: 2px solid var(--line); white-space: nowrap; }
+      td { border-bottom: 1px solid var(--line); }
+      tr:last-child td { border-bottom: none; }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+      @media (max-width: 900px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 480px) { .stat-grid { grid-template-columns: 1fr; } }
+      .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .stat .big { font-family: "Source Serif 4", Georgia, serif; font-size: 2rem; font-weight: 700; color: var(--court-deep); line-height: 1.05; }
+      @media (prefers-color-scheme: dark) { .stat .big { color: var(--court); } }
+      .stat .lab { font-weight: 700; font-size: .92rem; margin-top: 4px; }
+      .stat .note { font-size: .84rem; color: var(--ink-soft); margin-top: 4px; }
+      .frame-note {
+        border: 1px solid var(--line); border-left: 5px solid var(--court);
+        background: var(--surface); border-radius: 8px; padding: 14px 18px; margin-top: 16px; font-size: .95rem;
+      }
+      .chart-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; box-shadow: var(--shadow); margin-top: 16px; }
+      .chart-card h3 { margin-bottom: 4px; }
+      .chart-card .cap { font-size: .87rem; color: var(--ink-soft); margin-bottom: 14px; }
+      .chart-card svg { width: 100%; height: auto; display: block; }
+
+      /* ---------- Drills ---------- */
+      .drill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
+      @media (max-width: 720px) { .drill-grid { grid-template-columns: 1fr; } }
+      .drill { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .drill h3 { margin-bottom: 6px; }
+      .drill p, .drill li { font-size: .95rem; color: var(--ink-soft); }
+      .drill ul { margin: 6px 0 0; padding-left: 20px; }
+      .dont { border: 1px solid var(--warn-line); background: var(--warn-bg); border-radius: 12px; padding: 18px 20px; margin-top: 16px; }
+      .dont h3 { margin-bottom: 8px; }
+      .dont ul { margin: 0; padding-left: 20px; }
+      .dont li { margin-bottom: 5px; font-size: .95rem; }
+
+      .plain-list { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; box-shadow: var(--shadow); margin-top: 14px; }
+      .plain-list ul { margin: 0; padding-left: 20px; }
+      .plain-list li { margin-bottom: 8px; font-size: .95rem; }
+      .plain-list li:last-child { margin-bottom: 0; }
+
+      .sources { font-size: .92rem; }
+      .sources li { margin-bottom: 10px; }
+      .sources .tag { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--gold); }
+      footer { margin-top: 64px; border-top: 1px solid var(--line); padding-top: 18px; font-size: .87rem; color: var(--ink-soft); }
+      /* ---------- Tables stack on phones (no sideways scroll) ---------- */
+      @media (max-width: 640px) {
+        .tbl-wrap { overflow-x: visible; }
+        .tbl-wrap table, .tbl-wrap thead, .tbl-wrap tbody, .tbl-wrap tr, .tbl-wrap th, .tbl-wrap td { display: block; width: auto; }
+        .tbl-wrap thead { position: absolute; left: -9999px; top: -9999px; }
+        .tbl-wrap tr { padding: 10px 14px 12px; border-bottom: 1px solid var(--line); }
+        .tbl-wrap tr:last-child { border-bottom: none; }
+        .tbl-wrap td { border-bottom: none; padding: 3px 0; white-space: normal; }
+        .tbl-wrap td.num { text-align: left; }
+        .tbl-wrap td[data-label]::before {
+          content: attr(data-label); display: block; font-size: .72rem; font-weight: 700;
+          text-transform: uppercase; letter-spacing: .06em; color: var(--gold); margin-bottom: 1px;
+        }
+      }
+
+      button, a { -webkit-tap-highlight-color: transparent; }
+    </style>
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  
+  <link rel="canonical" href="https://protennis-player.github.io/research/sinner-forehand-swing-path-research-vi.html">
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/sinner-forehand-swing-path-research.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/sinner-forehand-swing-path-research-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/sinner-forehand-swing-path-research.html">
+
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1,.hero h1{color:#14201a}.hero p,.meta{color:#44503f}.tu-footer__credit{color:#54656f}.phase-tabs button[aria-selected="true"]{color:#f6f4ee}}</style>
+</head>
+<body>
+  <header class="site-top">
+    <a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a>
+    <nav class="site-nav" aria-label="Các mục">
+      <a href="../index-vi.html">Nghiên cứu quần vợt</a>
+      <a class="active" href="index-vi.html">Mục lục nghiên cứu</a>
+      <a href="../index-vi.html#stroke-guides">Hướng dẫn cú đánh</a>
+      <a href="taichi-volley-vi.html">Volley Thái Cực</a>
+      <span class="lang-toggle"><a href="sinner-forehand-swing-path-research.html">EN</a> | <a href="sinner-forehand-swing-path-research-vi.html" aria-current="page">VI</a></span>
+          </nav>
+    <div class="site-right">Tennis Unified Library</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index-vi.html">Nghiên cứu quần vợt</a> / <a href="index-vi.html">Mục lục nghiên cứu</a> / Nghiên cứu đường vung cú thuận tay Sinner</div>
+  </div>
+
+    <div class="wrap">
+
+            <header class="hero">
+        <div class="kicker">Nghiên cứu sâu · Đường vung cú thuận tay</div>
+        <h1>Đường vung cú thuận tay của Sinner: Lật, vào rãnh, vung trọn</h1>
+        <p class="lede">Đường vung và động tác kết thúc cú thuận tay của Jannik Sinner, đọc từng khung hình từ reel tập luyện tại Indian Wells và đặt cạnh cú thuận tay của Carlos Alcaraz &mdash; hai cú thuận tay cùng đạt tốc độ trung bình 78 mph theo dữ liệu theo dõi ATP, nhưng xây trên hai kiểu kéo vợt, hai cấu trúc tay khi tiếp xúc và hai kiểu kết thúc khác nhau. Cơ học dưới đây lấy từ kho chuẩn Tennis Unified Library và dữ liệu ATP/TDI; reel cho thấy chính đường vung đó.</p>
+        <div class="hero-meta">
+          <span class="chip">Cú thuận tay trung bình: <b>78 mph</b> (TDI 2024)</span>
+          <span class="chip">Xoáy cuộn: <b>3.049 rpm</b> (tour 2.708)</span>
+          <span class="chip">Shot Quality: <b>8,87</b> &mdash; số 1 tour</span>
+          <span class="chip">Cấu trúc khi tiếp xúc: <b>gập đôi</b></span>
+        </div>
+        <div class="honesty">
+          <b>Đọc phần này trước</b>
+          Tư liệu là clip 17,1 giây quay bên sân trong một điểm tập tại Indian Wells (chú thích: Sinner với Cam Norrie, 2023), do trang Baseline Highlights đăng &mdash; một trang tổng hợp, không phải trang chính thức của tour; liên kết do người dùng cung cấp cho nghiên cứu này. Đây là hình ảnh thật, không phải AI tạo, và đường vung đọc được rõ bất thường nhờ góc quay sau chếch 3/4 ở độ phân giải 1440&times;2560. Nhưng đây là tư liệu tập luyện ở 30 fps: cách cầm vợt theo bevel, độ xoáy, tốc độ bóng và góc khớp không đo được từ đó. Mọi con số trên trang này đều từ dữ liệu theo dõi bóng ATP/TDI hoặc chuẩn ưu tú qua nghiên cứu khoa học trong kho chuẩn, đều được ghi nhãn. Không tồn tại nghiên cứu cơ sinh học phòng thí nghiệm nào về chính Sinner trong nguồn công khai.
+        </div>
+      </header>
+
+      <section id="video">
+        <h2>Reel nguồn</h2>
+        <p class="sec-intro">Đoạn cắt 9 giây từ reel &mdash; Sinner đánh liên tiếp các cú thuận tay từ sau đường cuối sân trên sân tập Indian Wells (biển BNP Paribas, phông nền sa mạc). Góc quay từ phía sau giữ trọn đường vung trong khung: xoay người, kéo vợt dẫn bằng khuỷu, hạ vợt xuống dưới bóng, tiếp xúc phía trước và kết thúc vung cao qua vai. Hình ảnh tập luyện thật; không có tư liệu AI tạo.</p>
+        <div class="video-grid">
+          <figure class="vid">
+            <video controls playsinline preload="metadata" src="../media/sinner-forehand-swing-path-research/forehand_reel.mp4"></video>
+            <figcaption>
+              <b>Reel gốc &mdash; 9,0 s</b>
+              <span>1440&times;2560, 30 fps. Ba cú thuận tay trọn vẹn từ tư thế sẵn sàng đến hồi phục.</span><br />
+              <a class="dl" href="../media/sinner-forehand-swing-path-research/forehand_reel.mp4" download>Tải bản gốc (MP4)</a>
+            </figcaption>
+          </figure>
+          <figure class="vid">
+            <video controls playsinline preload="metadata" src="../media/sinner-forehand-swing-path-research/forehand_slowmotion_0.5x.mp4"></video>
+            <figcaption>
+              <b>Chậm &mdash; 0,5&times;</b>
+              <span>18,0 s. Góc nhìn tốt nhất về kiểu kéo vợt đảo ngược, pha hạ vợt xuống dưới bóng và pha vung qua vai đối diện.</span><br />
+              <a class="dl" href="../media/sinner-forehand-swing-path-research/forehand_slowmotion_0.5x.mp4" download>Tải bản chậm (MP4)</a>
+            </figcaption>
+          </figure>
+        </div>
+        <figure class="contact">
+          <img src="../media/sinner-forehand-swing-path-research/contact_sheet.jpg" alt="Bảng khung hình của reel: Jannik Sinner áo trắng mũ xanh ngọc đánh cú thuận tay trên sân tập Indian Wells, góc quay từ phía sau" loading="lazy" />
+          <figcaption><b>Bảng khung hình &mdash; các khung trải dọc đoạn cắt 9 giây.</b> Đường vung đọc được suốt đoạn: xoay người hai tay, kéo vợt dẫn bằng khuỷu với mặt vợt quay đi, vợt hạ xuống dưới bóng, tiếp xúc phía trước cơ thể, kết thúc vung qua vai trái. Cách cầm vợt theo bevel và khoảng cách tiếp xúc chính xác không đọc được ở cự ly này. Nguồn: <a href="https://www.facebook.com/reel/1666131115255825/">reel Baseline Highlights</a> (trang tổng hợp; tư liệu tập Indian Wells). Cơ học: <a href="sinner-forehand-research-vi.html">Nghiên cứu cú thuận tay Sinner</a> và <a href="alcaraz-forehand-research-vi.html">Nghiên cứu cú thuận tay Alcaraz</a>, kho chuẩn Tennis Unified Library.</figcaption>
+        </figure>
+      </section>
+
+      <section id="takeaways">
+        <h2>Điểm chính điều hành</h2>
+        <div class="takeaways">
+          <div class="take">
+            <div class="n">01</div>
+            <h3>Kéo vợt đảo ngược, dẫn bằng khuỷu</h3>
+            <p>Sinner chuẩn bị bằng cú xoay người đầy đủ như mọi người &mdash; điểm khác thường nằm ở pha kéo vợt: dẫn bằng khuỷu tay, mặt vợt quay về phía hàng rào sau và phải lật trở lại vào rãnh trước khi tiếp xúc. Pha lật tạo thêm độ trễ với cái giá là nhiễu thời điểm. Bạn có thể thấy mặt vợt quay đi rồi lật lại trong clip chậm ở trên.</p>
+          </div>
+          <div class="take">
+            <div class="n">02</div>
+            <h3>Tiếp xúc gập đôi &mdash; ngược với Alcaraz</h3>
+            <p>Các phân tích huấn luyện thống nhất rằng Sinner tiếp xúc với khuỷu hơi cong và cổ tay ngửa ra sau (kiểu &ldquo;gập đôi&rdquo;), khác Federer, Nadal và Alcaraz &mdash; những người tiếp xúc thẳng tay xa phía trước. Cùng tốc độ trung bình trên tour, khác đòn bẩy: đường vung của Sinner ngắn và muộn hơn; của Alcaraz dài và sớm hơn.</p>
+          </div>
+          <div class="take">
+            <div class="n">03</div>
+            <h3>Xoáy nặng qua cửa sổ phẳng, kết thúc vung trọn</h3>
+            <p>ATP/TDI 2024: Sinner trung bình 78 mph và 3.049 rpm với độ cao qua lưới thấp hơn mặt bằng tour ~2 cm &mdash; độ xoáy cỡ Nadal qua một cửa sổ phẳng hơn, và chỉ số Forehand Shot Quality số 1 tour (8,87). Alcaraz xoáy nhiều hơn (3.208 rpm) và mặc định kết thúc gạt ngang; kết thúc của Sinner trong clip này vung cao qua vai đối diện.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="phases">
+        <h2>Từng giai đoạn</h2>
+        <p class="sec-intro">Tám giai đoạn, từ tư thế sẵn sàng đến hồi phục. Các giai đoạn mô tả những gì reel cho thấy, đọc cùng các phân tích chuẩn; khi một nhận định đến từ dữ liệu theo dõi hoặc chuẩn nhóm ưu tú chứ không phải từ các khung hình này, nó được ghi nhãn. Không giai đoạn nào khẳng định góc khớp riêng của Sinner &mdash; không tồn tại số liệu như vậy trong nguồn công khai.</p>
+        <div class="phase-tabs" role="tablist" aria-label="Các giai đoạn đường vung cú thuận tay">
+          <button role="tab" id="tab-ready" aria-controls="panel-ready" aria-selected="true">1 · Tư thế sẵn sàng</button>
+          <button role="tab" id="tab-turn" aria-controls="panel-turn" aria-selected="false">2 · Xoay người</button>
+          <button role="tab" id="tab-takeback" aria-controls="panel-takeback" aria-selected="false">3 · Kéo vợt</button>
+          <button role="tab" id="tab-drop" aria-controls="panel-drop" aria-selected="false">4 · Hạ vợt</button>
+          <button role="tab" id="tab-path" aria-controls="panel-path" aria-selected="false">5 · Đường vung tới</button>
+          <button role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false">6 · Tiếp xúc</button>
+          <button role="tab" id="tab-follow" aria-controls="panel-follow" aria-selected="false">7 · Động tác kết thúc</button>
+          <button role="tab" id="tab-recovery" aria-controls="panel-recovery" aria-selected="false">8 · Hồi phục</button>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-ready" aria-labelledby="tab-ready">
+          <span class="verdict">Quan sát từ reel</span>
+          <h3>Tư thế sẵn sàng &mdash; tách chân, cân bằng, hai tay trên vợt</h3>
+          <ul>
+            <li>Sinner chờ sau đường cuối sân trong tư thế thể thao, hai tay trên vợt, thực hiện bước nhảy tách chân khi đối thủ đánh bóng. Tư thế sẵn sàng trung tính và lặp lại giống nhau ở cả ba cú thuận tay trong đoạn cắt.</li>
+            <li>Không có gì đặc biệt ở tư thế sẵn sàng &mdash; và đó chính là điểm: dấu ấn của cú thuận tay này bắt đầu ở pha kéo vợt, không phải ở cú xoay người.</li>
+          </ul>
+          <p class="src">Nguồn: khung hình reel (chỉ quan sát).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-turn" aria-labelledby="tab-turn" hidden>
+          <span class="verdict">Quan sát + thống nhất huấn luyện</span>
+          <h3>Xoay người &mdash; xoay trọn, tay không cầm vợt làm cảm biến khoảng cách</h3>
+          <ul>
+            <li>Vai xoay thành một khối trước khi bóng nảy; tay không cầm vợt duỗi ngang cơ thể, điều mà các phân tích huấn luyện mô tả là cảm biến khoảng cách giữ điểm tiếp xúc ở cự ly nhất quán.</li>
+            <li>Chuẩn ưu tú (không phải số đo của Sinner): ở pha kéo vợt trưởng thành, hông đạt ~90&deg; và vai ~110&deg; so với đường cuối sân, độ tách hông&ndash;vai khoảng 20&ndash;30&deg; (Reid, Elliott &amp; Crespo 2013, qua kho chuẩn).</li>
+          </ul>
+          <p class="src">Nguồn: khung hình reel; Nghiên cứu cú thuận tay Sinner (chuẩn) &mdash; gợi ý xoay người và chuẩn tách hông&ndash;vai ưu tú.</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-takeback" aria-labelledby="tab-takeback" hidden>
+          <span class="verdict">Quan sát + thống nhất huấn luyện</span>
+          <h3>Kéo vợt &mdash; dẫn bằng khuỷu, mặt vợt về hàng rào sau</h3>
+          <ul>
+            <li>Pha kéo vợt do khuỷu tay dẫn dắt chứ không phải bàn tay: đầu vợt nâng lên sát cơ thể và mặt vợt quay khỏi lưới, hướng về hàng rào sau &mdash; kiểu chuẩn bị &ldquo;đảo ngược&rdquo; định hình cú thuận tay này trong phân tích huấn luyện (Brian Gordon qua TennisPlayer; Mouratoglou; OTI, qua kho chuẩn).</li>
+            <li>Pha kéo vợt giữ gọn: vợt không vòng xa ra sau lưng. Trong các khung hình dày, đầu vợt nằm trong bóng silhouette của cơ thể suốt cú xoay.</li>
+            <li>Tương phản với Alcaraz: cũng dẫn bằng khuỷu, nhưng đầu vợt hướng xuống sân và tay trái giữ trên cổ vợt lâu hơn để tăng độ xoắn (chuẩn Alcaraz). Cả hai kiểu chuẩn bị đều được xây để lật vào độ trễ; hình dạng thì khác nhau.</li>
+          </ul>
+          <p class="src">Nguồn: khung hình reel; Nghiên cứu cú thuận tay Sinner và Alcaraz (phân tích huấn luyện chuẩn).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-drop" aria-labelledby="tab-drop" hidden>
+          <span class="verdict">Quan sát + thống nhất huấn luyện</span>
+          <h3>Hạ vợt &mdash; pha lật vào rãnh</h3>
+          <ul>
+            <li>Từ vị trí đảo ngược, vợt lật trở lại và hạ xuống dưới bóng đang tới trước cú vung tới &mdash; thấy rõ trong các khung hình dày khi đầu vợt rơi xuống dưới độ cao của bóng với cán vợt dẫn hướng về mục tiêu.</li>
+            <li>Pha lật là thứ tạo độ trễ của Sinner: đầu vợt tụt lại sau bàn tay khi hông bắt đầu xoay. Các nguồn huấn luyện cảnh báo pha lật đòi hỏi thời điểm chính xác và gây tải cổ tay với người chơi phong trào &mdash; sản phẩm phụ của cấu trúc của anh, không phải bài tập để sao chép (chuẩn).</li>
+            <li>Alcaraz cũng hạ vợt sâu &mdash; &ldquo;sâu hơn đáng kể so với, ví dụ, Djokovic&rdquo; (chuẩn) &mdash; nhưng kịp thời vì pha chuẩn bị của anh bắt đầu sớm hơn, trước khi bóng nảy.</li>
+          </ul>
+          <p class="src">Nguồn: khung hình reel; Nghiên cứu cú thuận tay Sinner/Alcaraz (chuẩn).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-path" aria-labelledby="tab-path" hidden>
+          <span class="verdict">Quan sát + chuẩn ưu tú</span>
+          <h3>Đường vung tới &mdash; từ thấp lên cao, hướng ra mục tiêu</h3>
+          <ul>
+            <li>Cú vung tới đi từ dưới bóng lên trên và ra ngoài: đường vung thấp&ndash;cao chải lên mặt sau của bóng đồng thời xuyên qua nó. Chuẩn ưu tú: đường vợt khi chạm bóng cho xoáy cuộn khoảng 40&deg; trên phương ngang (Takahashi và cộng sự 1996, qua kho chuẩn) &mdash; số liệu nhóm, không đo trên Sinner.</li>
+            <li>Chuỗi động lực kích hoạt từ gần đến xa &mdash; hông, thân, vai, tay, vợt. Thời điểm ưu tú (Landlinger và cộng sự 2010, qua kho chuẩn): vận tốc hông đạt đỉnh ~75 ms và thân ~57 ms trước khi chạm bóng; xoay trong của vai đạt đỉnh sau khi chạm bóng. Dữ liệu bóng của Sinner nằm trong vùng lân cận này; trình tự riêng của anh chưa được công bố.</li>
+            <li>Tư thế trong clip này chủ yếu là mở một phần, trọng lượng chuyển về phía trước qua điểm tiếp xúc. Kho chuẩn ghi nhận thói quen bước chân trước của Sinner (bước vào khi có thời gian) là quan sát chuyên gia, không phải bộ dữ liệu đếm được.</li>
+          </ul>
+          <p class="src">Nguồn: khung hình reel; Nghiên cứu cú thuận tay Sinner (chuẩn) &mdash; chuẩn Landlinger/Reid ghi nhãn dữ liệu nhóm ưu tú.</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-contact" aria-labelledby="tab-contact" hidden>
+          <span class="verdict">Quan sát + thống nhất huấn luyện + theo dõi</span>
+          <h3>Tiếp xúc &mdash; phía trước, khi bóng đang lên, gập đôi</h3>
+          <ul>
+            <li>Tiếp xúc diễn ra phía trước cơ thể, quanh độ cao từ thắt lưng đến ngực, thường khi bóng đang lên &mdash; bóng hiện rõ ở mặt vợt trong các khung hình dày khi cơ thể vẫn lao về phía trước.</li>
+            <li>Cấu trúc tay: trọng lượng phân tích huấn luyện cho rằng khuỷu hơi cong + cổ tay ngửa ra sau khi tiếp xúc (gập đôi). Một nguồn truy vết khung hình nói &ldquo;gần như thẳng&rdquo;; bất đồng chưa được giải quyết và không tồn tại góc độ theo độ cho Sinner (chuẩn).</li>
+            <li>Điều dữ liệu theo dõi chứng minh (ATP/TDI 2024): tốc độ cú thuận tay trung bình 78 mph (tour 73), xoáy cuộn trung bình 3.049 rpm (tour 2.708), độ cao qua lưới thấp hơn mặt bằng ~2 cm, Forehand Shot Quality 8,87 &mdash; số 1 tour. Đây là kết quả của bóng, không phải số đo khớp.</li>
+            <li>Cách cầm vợt: các nguồn huấn luyện và dựa trên ảnh nhất quán báo cáo semi-western, khớp ngón trỏ trên bevel 4 &mdash; chưa bao giờ được xác nhận bằng đo lường sơ cấp (chuẩn). Không đọc được từ reel này.</li>
+          </ul>
+          <p class="src">Nguồn: khung hình reel; Nghiên cứu cú thuận tay Sinner (chuẩn) &mdash; theo dõi ATP/TDI, bảng bằng chứng cách cầm vợt.</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-follow" aria-labelledby="tab-follow" hidden>
+          <span class="verdict">Quan sát + thống nhất huấn luyện</span>
+          <h3>Động tác kết thúc &mdash; vung trọn qua vai đối diện</h3>
+          <ul>
+            <li>Ở những cú vung đầy đủ hơn trong clip này, vợt vung cao qua vai trái (đối diện) và ra sau đầu &mdash; một đường giảm tốc trọn vẹn, không vội, không phải kết thúc tạo dáng. Hướng dẫn huấn luyện chuẩn: để kết thúc diễn ra từ đường vung; nhiệm vụ duy nhất của nó là giảm tốc.</li>
+            <li>Tương phản với Alcaraz: kết thúc mặc định của anh là gạt ngang quanh hoặc ngay dưới vai đối diện; kiểu lasso/buggy-whip xuất hiện theo tình huống (phòng thủ, muộn, xoáy nặng) theo kho chuẩn. Pha vung của Sinner trong clip này kết thúc cao hơn kiểu gạt mặc định của Alcaraz.</li>
+            <li>Cả hai kiểu kết thúc đều không phải mục tiêu để tạo dáng: chúng là kết quả đọc ra từ đường vung đã tạo nên chúng &mdash; của Sinner từ pha lật-vào-rãnh, của Alcaraz từ pha hạ sâu và đòn bẩy thẳng tay.</li>
+          </ul>
+          <p class="src">Nguồn: khung hình reel; Nghiên cứu cú thuận tay Sinner/Alcaraz (phân tích kết thúc chuẩn).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-recovery" aria-labelledby="tab-recovery" hidden>
+          <span class="verdict">Quan sát từ reel</span>
+          <h3>Hồi phục &mdash; tức thì, trở về giữa sân</h3>
+          <ul>
+            <li>Sau khi tiếp xúc, Sinner hồi phục bằng các bước điều chỉnh nhanh về phía giữa sân, vợt trở lại phía trước với hai tay trước bóng tiếp theo. Pha hồi phục là một phần của cùng nhịp với pha chuẩn bị: xoay sớm, đường vung gọn, kết thúc cân bằng, đặt lại.</li>
+            <li>Tần suất tư thế qua các trận (% mở / mở một phần / trung tính) chưa được đếm trong bất kỳ bộ dữ liệu công bố nào (chuẩn) &mdash; clip này chỉ cho thấy sự chiếm ưu thế của tư thế mở một phần trong một điểm tập.</li>
+          </ul>
+          <p class="src">Nguồn: khung hình reel (chỉ quan sát); danh sách không-thể-xác-minh của kho chuẩn về tần suất tư thế.</p>
+        </div>
+      </section>
+
+      <section id="compare">
+        <h2>Sinner vs Alcaraz &mdash; đường vung và động tác kết thúc</h2>
+        <p class="sec-intro">Cả hai cột đều dựa trên kho chuẩn thư viện: theo dõi ATP/TDI cho dữ liệu bóng, thống nhất huấn luyện cho cấu trúc. Khi nguồn bất đồng hoặc dừng lại, bảng sẽ nói rõ.</p>
+        <div class="plain-list">
+          <ul>
+            <li><strong>Kéo vợt:</strong> Sinner &mdash; dẫn bằng khuỷu, mặt vợt quay về hàng rào sau (đảo ngược), gọn. Alcaraz &mdash; dẫn bằng khuỷu, đầu vợt hướng xuống sân, tay trái giữ trên cổ vợt lâu hơn để xoắn; chuẩn bị bắt đầu trước khi bóng nảy.</li>
+            <li><strong>Hạ vợt &amp; độ trễ:</strong> Sinner &mdash; lật từ đảo ngược vào rãnh; độ trễ do pha lật tạo ra. Alcaraz &mdash; hạ sâu (sâu hơn Djokovic theo kho chuẩn), cổ tay thả lỏng và hạ xuống trước khi tiếp xúc; kịp thời nhờ bắt đầu sớm.</li>
+            <li><strong>Tay khi tiếp xúc:</strong> Sinner &mdash; gập đôi (khuỷu hơi cong, cổ tay ngửa; một nguồn bất đồng, không có góc độ công bố). Alcaraz &mdash; thẳng tay, duỗi thẳng từ lâu trước khi tiếp xúc và giữ nguyên; tiếp xúc xa phía trước, thường khi bóng đang lên.</li>
+            <li><strong>Dữ liệu bóng (ATP/TDI 2024):</strong> tốc độ trung bình giống hệt, 78 mph mỗi người. Alcaraz xoáy nhiều hơn: 3.208 rpm so với 3.049 rpm. Shot Quality tổng hợp của Sinner cao hơn: 8,87 so với 8,54 (nhờ độ sâu, độ rộng, tác động lên đối thủ). Độ cao qua lưới của Sinner thấp hơn mặt bằng ~2 cm &mdash; xoáy nặng, cửa sổ phẳng hơn.</li>
+            <li><strong>Động tác kết thúc:</strong> Sinner &mdash; vung trọn qua vai đối diện trong clip này; kết thúc là kết quả giảm tốc. Alcaraz &mdash; gạt ngang quanh/ngay dưới vai đối diện theo mặc định; lasso theo tình huống.</li>
+            <li><strong>Cách cầm vợt:</strong> cả hai được báo cáo semi-western, khớp ngón trỏ trên bevel 4 &mdash; của Sinner theo thống nhất huấn luyện/ảnh (chưa đo), của Alcaraz theo phân tích bevel qua ảnh (TennisCraft, qua kho chuẩn). Không cái nào là đo lường sơ cấp.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="drills">
+        <h2>Chuyển đổi cho tay vợt phong trào &mdash; 3.0 đến 5.0 NTRP</h2>
+        <p class="sec-intro">Các nguồn huấn luyện uy tín thống nhất dạy các <em>chức năng</em> của cú thuận tay Sinner &mdash; xoay sớm, độ trễ thụ động, tiếp xúc phía trước, kết thúc cân bằng &mdash; thay vì sao chép pha lật đảo ngược của anh, điều mà nhiều huấn luyện viên cảnh báo đòi hỏi thời điểm chính xác và gây tải cổ tay cho người chơi phong trào (chuẩn). Ba bài tập xây từ các điểm kiểm tra đó:</p>
+        <div class="drill-grid">
+          <div class="drill">
+            <h3>1 · Hạ vợt kiểu &ldquo;vỗ chó&rdquo;</h3>
+            <p>Từ pha kéo vợt rút ngắn (đầu vợt dưới độ cao vai), hạ vợt mặt dây hướng xuống (&ldquo;vỗ chó&rdquo;) và vung từ thấp lên cao qua bóng ném tay. Cú xoay người làm việc &mdash; đừng kéo ra sau bằng tay cầm vợt.</p>
+            <ul>
+              <li>10 bóng ném tay, tư thế mở một phần, tiếp xúc phía trước hông dẫn.</li>
+              <li>Biến thể ràng buộc: đứng gần hàng rào sau để vòng lặp lớn là không thể về mặt vật lý.</li>
+            </ul>
+          </div>
+          <div class="drill">
+            <h3>2 · Mốc tiếp xúc phía trước</h3>
+            <p>Đặt một nón hoặc khăn cách đường hông dẫn của bạn 6&ndash;12 inch về phía trước. Đánh chéo sân và kiểm tra tiếp xúc diễn ra tại hoặc xa hơn mốc, giữa độ cao hông và vai.</p>
+            <ul>
+              <li>Đếm 10 bóng chéo sân liên tiếp qua vạch giao bóng.</li>
+              <li>Gợi ý: &ldquo;bóng đi theo hướng mặt vợt chỉ&rdquo; &mdash; mặt vợt hướng mục tiêu khi tiếp xúc.</li>
+            </ul>
+          </div>
+          <div class="drill">
+            <h3>3 · Kiểm tra kết thúc theo đường vung</h3>
+            <p>Quay năm cú thuận tay từ phía sau. Kiểm tra đường vung, không phải tư thế: vợt dưới bóng trước cú vung tới, rồi kết thúc vung qua vai đối diện <em>vì</em> đường vung đã đưa nó tới đó.</p>
+            <ul>
+              <li>Nếu kết thúc bị tạo dáng (đặt qua vai với đường vung phẳng), rút ngắn pha kéo vợt và kiểm tra lại pha hạ.</li>
+              <li>Gợi ý: &ldquo;hạ xuống dưới, chải lên, để nó vung trọn.&rdquo;</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="limits">
+        <h2>Giới hạn đọc khung hình</h2>
+        <div class="plain-list">
+          <ul>
+            <li>Reel là clip điện thoại bên sân 17,1 giây (1440&times;2560, 30 fps) của một <strong>điểm tập</strong>, do trang tổng hợp đăng. Góc quay sau chếch 3/4 khiến đường vung đọc được rõ bất thường, nhưng 30 fps nghĩa là tiếp xúc chỉ khoảng một khung hình: độ sâu độ trễ và độ ngửa cổ tay chỉ mô tả định tính được.</li>
+            <li><strong>Không đọc được từ các khung hình này:</strong> cách cầm vợt theo bevel, độ xoáy rpm, tốc độ bóng, góc khớp (kể cả góc khuỷu của Sinner theo độ), tốc độ đầu vợt, khoảng cách hay độ cao tiếp xúc chính xác. Mọi con số như vậy trên trang này đều từ theo dõi ATP/TDI hoặc chuẩn nhóm ưu tú qua kho chuẩn, đều ghi nhãn.</li>
+            <li>Cường độ tập luyện không phải cường độ thi đấu: trung bình mùa 2024 (78 mph, 3.049 rpm) mô tả thi đấu tour, không phải điểm tập 2023 này. Đừng đánh đồng chúng.</li>
+            <li>Chậm ở đây là kéo giãn đồng nhất 0,5&times; của tư liệu 30 fps. Nó hỗ trợ quan sát nhưng không thêm độ phân giải thời gian.</li>
+            <li>Cột Alcaraz trong phần so sánh đến từ kho chuẩn cú thuận tay Alcaraz (phân tích huấn luyện + ATP/TDI), không phải từ tư liệu trên trang này.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="unverified">
+        <h2>Không thể xác minh</h2>
+        <p class="sec-intro">Nói thẳng, để không điều gì trên trang này mượn uy tín mà nó không có:</p>
+        <div class="plain-list">
+          <ul>
+            <li><strong>Cách cầm vợt chính xác</strong> của Sinner &mdash; semi-western bevel 4 là thống nhất huấn luyện/ảnh; không tồn tại đo lường sơ cấp, và một nguồn cẩn trọng từ chối nêu cách cầm vợt (chuẩn).</li>
+            <li>Bất kỳ <strong>góc khớp riêng của Sinner</strong> nào &mdash; góc khuỷu khi tiếp xúc theo độ, góc tách, vận tốc góc, tốc độ đầu vợt, độ cao/khoảng cách tiếp xúc. Không có số liệu công bố; mọi con số độ ở đây là chuẩn nhóm ưu tú.</li>
+            <li>Liệu khuỷu của Sinner có &ldquo;gần như thẳng&rdquo; ở một số bóng hay không &mdash; một nguồn truy vết khung hình nói vậy; biến thiên theo tình huống là hợp lý nhưng chưa định lượng (chuẩn).</li>
+            <li><strong>Tần suất tư thế</strong> (% mở / mở một phần / trung tính) qua các trận của Sinner &mdash; không tìm thấy bộ dữ liệu đếm được (chuẩn).</li>
+            <li><strong>Tốc độ cú thuận tay tối đa</strong> của Sinner &mdash; không có kỷ lục chính thức công bố; tồn tại các số đọc phát sóng đơn lẻ 101&ndash;102 mph (chuẩn).</li>
+            <li><strong>Tốc độ bóng hay độ xoáy của bất kỳ cú đánh nào trong clip này</strong> &mdash; không có dữ liệu theo dõi đi kèm tư liệu tập luyện.</li>
+            <li><strong>Ngày và buổi tập chính xác</strong> của clip &mdash; &ldquo;Indian Wells 2023, điểm tập với Cam Norrie&rdquo; là chú thích của trang đăng, chưa được xác minh độc lập.</li>
+            <li><strong>Hiệu quả bài tập</strong> &mdash; các bài tập trên là chuyển đổi điểm kiểm tra từ hướng dẫn huấn luyện chuẩn; không tìm được nghiên cứu có kiểm soát về chúng.</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer>
+        Nghiên cứu biên soạn 2026-11-29. Quan sát đường vung từ reel tập Indian Wells (Baseline Highlights, trang tổng hợp; hình ảnh thật, liên kết do người dùng cung cấp); nhận định cấu trúc và so sánh truy về các trang chuẩn Nghiên cứu cú thuận tay Sinner và Nghiên cứu cú thuận tay Alcaraz, mà số liệu của chúng là theo dõi ATP/TDI và chuẩn ưu tú qua nghiên cứu khoa học, đều ghi nhãn. Đọc thêm: <a href="sinner-forehand-research-vi.html">Nghiên cứu cú thuận tay Sinner</a> · <a href="alcaraz-forehand-research-vi.html">Nghiên cứu cú thuận tay Alcaraz</a>.
+      </footer>
+    </div>
+
+<script>
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.phase-tabs [role="tab"]'));
+        function select(tab) {
+          tabs.forEach(function (t) {
+            var on = t === tab;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            var panel = document.getElementById(t.getAttribute('aria-controls'));
+            if (panel) panel.hidden = !on;
+          });
+        }
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener('click', function () { select(tab); });
+          tab.addEventListener('keydown', function (e) {
+            var j = null;
+            if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+            if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+            if (j !== null) { e.preventDefault(); select(tabs[j]); tabs[j].focus(); }
+          });
+        });
+      })();
+    </script>
+  
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Điều hướng nghiên cứu">
+      <a href="index-vi.html">← Mục lục nghiên cứu</a>
+      <a href="index-vi.html">Tất cả nghiên cứu</a>
+      <a href="elite-serve-biomechanics-vi.html">Cơ sinh học giao bóng đỉnh cao →</a>
+    </nav>
+
+    <footer class="tu-footer">
+      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Unified Library · Tennis Future Lab · <a href="index-vi.html">Mục lục nghiên cứu</a></div>
+    </footer>
+  </div>
+</body>
+</html>
