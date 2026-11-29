@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+<link rel="stylesheet" href="../styles.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Nghiên cứu cú thuận tay Alcaraz: Vung gọn, Kết thúc đầy đủ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f6f4ee;
+        --surface: #fffdf8;
+        --surface-2: #efeadf;
+        --ink: #1c2420;
+        --ink-soft: #45514a;
+        --line: #d8d2c2;
+        --court: #1e5c40;
+        --court-deep: #14402c;
+        --gold: #a97c1f;
+        --gold-soft: #f0e3c2;
+        --warn-bg: #f7ecd4;
+        --warn-line: #c9a44a;
+        --blue: #24506e;
+        --chip-bg: #e7ecdf;
+        --shadow: 0 1px 3px rgba(28,36,32,.10), 0 8px 24px rgba(28,36,32,.06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121714;
+          --surface: #1a201c;
+          --surface-2: #232a25;
+          --ink: #ece9df;
+          --ink-soft: #b3bcb2;
+          --line: #3a423a;
+          --court: #4fae7f;
+          --court-deep: #8fd0ae;
+          --gold: #d9ab4e;
+          --gold-soft: #3a3220;
+          --warn-bg: #2e2817;
+          --warn-line: #8a7335;
+          --blue: #7fb3d5;
+          --chip-bg: #26332a;
+          --shadow: 0 1px 3px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.62;
+      }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px 72px; }
+      h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; line-height: 1.15; margin: 0; }
+      h2 { font-size: clamp(1.55rem, 3.4vw, 2.05rem); font-weight: 700; margin-bottom: 10px; }
+      h3 { font-size: 1.18rem; font-weight: 600; }
+      p { margin: 0 0 12px; }
+      a { color: var(--court); text-underline-offset: 3px; }
+      @media (prefers-color-scheme: dark) { a { color: var(--court); } }
+      section { margin-top: 56px; }
+      .sec-intro { color: var(--ink-soft); max-width: 68ch; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 44px 0 8px; }
+      .hero .kicker {
+        font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+        color: var(--court); margin-bottom: 14px;
+      }
+      .hero h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); font-weight: 700; max-width: 16ch; }
+      .hero .lede { font-size: 1.13rem; color: var(--ink-soft); max-width: 64ch; margin-top: 16px; }
+      .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+      .chip {
+        background: var(--chip-bg); border: 1px solid var(--line); border-radius: 999px;
+        padding: 6px 13px; font-size: .85rem; font-weight: 600;
+      }
+      .chip b { color: var(--court-deep); }
+      @media (prefers-color-scheme: dark) { .chip b { color: var(--court); } }
+      .honesty {
+        margin-top: 22px; border: 1px solid var(--warn-line); background: var(--warn-bg);
+        border-radius: 10px; padding: 14px 18px; font-size: .95rem; max-width: 76ch;
+      }
+      .honesty b { display: block; margin-bottom: 4px; }
+
+      /* ---------- Video ---------- */
+      .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+      @media (max-width: 720px) { .video-grid { grid-template-columns: 1fr; } }
+      figure.vid { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+      figure.vid video { width: 100%; display: block; aspect-ratio: 9/16; max-height: 560px; background: #000; object-fit: contain; }
+      figure.vid figcaption { padding: 12px 16px 14px; }
+      figure.vid figcaption b { display: block; font-size: .98rem; }
+      figure.vid figcaption span { color: var(--ink-soft); font-size: .88rem; }
+      .dl { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 2px; font-weight: 600; font-size: .9rem; }
+      .contact { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+      .contact img { width: 100%; display: block; }
+      .contact figcaption { padding: 12px 16px 14px; font-size: .9rem; color: var(--ink-soft); margin: 0; }
+      .contact figcaption b { color: var(--ink); }
+
+      /* ---------- Takeaways ---------- */
+      .takeaways { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
+      @media (max-width: 720px) { .takeaways { grid-template-columns: 1fr; } }
+      .take {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 16px 18px; box-shadow: var(--shadow);
+      }
+      .take .n { font-family: "IBM Plex Mono", monospace; font-size: .8rem; color: var(--gold); font-weight: 500; }
+      .take h3 { margin: 4px 0 6px; }
+      .take p { font-size: .95rem; color: var(--ink-soft); margin: 0; }
+
+      /* ---------- Phase tabs ---------- */
+      .phase-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+      .phase-tabs button {
+        font: inherit; font-weight: 600; font-size: .92rem; cursor: pointer;
+        min-height: 40px; padding: 8px 15px; border-radius: 999px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      }
+      .phase-tabs button[aria-selected="true"] { background: var(--court); border-color: var(--court); color: #10160f; }
+      @media (prefers-color-scheme: dark) { .phase-tabs button[aria-selected="true"] { color: #0e1512; } }
+      .phase-panel {
+        margin-top: 14px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 12px; padding: 22px 24px; box-shadow: var(--shadow);
+      }
+      .phase-panel h3 { font-size: 1.3rem; margin-bottom: 8px; }
+      .phase-panel ul { margin: 8px 0 12px; padding-left: 20px; }
+      .phase-panel li { margin-bottom: 6px; }
+      .src { font-size: .85rem; color: var(--ink-soft); }
+      .verdict {
+        display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+        padding: 3px 10px; border-radius: 999px; background: var(--gold-soft); color: var(--gold);
+        border: 1px solid var(--warn-line); margin-bottom: 10px;
+      }
+
+      /* ---------- Tables & stats ---------- */
+      .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); margin-top: 14px; }
+      table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+      th, td { padding: 11px 14px; text-align: left; vertical-align: top; }
+      th { background: var(--surface-2); font-weight: 700; border-bottom: 2px solid var(--line); white-space: nowrap; }
+      td { border-bottom: 1px solid var(--line); }
+      tr:last-child td { border-bottom: none; }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+      @media (max-width: 900px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 480px) { .stat-grid { grid-template-columns: 1fr; } }
+      .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .stat .big { font-family: "Source Serif 4", Georgia, serif; font-size: 2rem; font-weight: 700; color: var(--court-deep); line-height: 1.05; }
+      @media (prefers-color-scheme: dark) { .stat .big { color: var(--court); } }
+      .stat .lab { font-weight: 700; font-size: .92rem; margin-top: 4px; }
+      .stat .note { font-size: .84rem; color: var(--ink-soft); margin-top: 4px; }
+      .frame-note {
+        border: 1px solid var(--line); border-left: 5px solid var(--court);
+        background: var(--surface); border-radius: 8px; padding: 14px 18px; margin-top: 16px; font-size: .95rem;
+      }
+      .chart-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; box-shadow: var(--shadow); margin-top: 16px; }
+      .chart-card h3 { margin-bottom: 4px; }
+      .chart-card .cap { font-size: .87rem; color: var(--ink-soft); margin-bottom: 14px; }
+      .chart-card svg { width: 100%; height: auto; display: block; }
+
+      /* ---------- Drills ---------- */
+      .drill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
+      @media (max-width: 720px) { .drill-grid { grid-template-columns: 1fr; } }
+      .drill { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .drill h3 { margin-bottom: 6px; }
+      .drill p, .drill li { font-size: .95rem; color: var(--ink-soft); }
+      .drill ul { margin: 6px 0 0; padding-left: 20px; }
+      .dont { border: 1px solid var(--warn-line); background: var(--warn-bg); border-radius: 12px; padding: 18px 20px; margin-top: 16px; }
+      .dont h3 { margin-bottom: 8px; }
+      .dont ul { margin: 0; padding-left: 20px; }
+      .dont li { margin-bottom: 5px; font-size: .95rem; }
+
+      .plain-list { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; box-shadow: var(--shadow); margin-top: 14px; }
+      .plain-list ul { margin: 0; padding-left: 20px; }
+      .plain-list li { margin-bottom: 8px; font-size: .95rem; }
+      .plain-list li:last-child { margin-bottom: 0; }
+
+      .sources { font-size: .92rem; }
+      .sources li { margin-bottom: 10px; }
+      .sources .tag { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--gold); }
+      footer { margin-top: 64px; border-top: 1px solid var(--line); padding-top: 18px; font-size: .87rem; color: var(--ink-soft); }
+      /* ---------- Tables stack on phones (no sideways scroll) ---------- */
+      @media (max-width: 640px) {
+        .tbl-wrap { overflow-x: visible; }
+        .tbl-wrap table, .tbl-wrap thead, .tbl-wrap tbody, .tbl-wrap tr, .tbl-wrap th, .tbl-wrap td { display: block; width: auto; }
+        .tbl-wrap thead { position: absolute; left: -9999px; top: -9999px; }
+        .tbl-wrap tr { padding: 10px 14px 12px; border-bottom: 1px solid var(--line); }
+        .tbl-wrap tr:last-child { border-bottom: none; }
+        .tbl-wrap td { border-bottom: none; padding: 3px 0; white-space: normal; }
+        .tbl-wrap td.num { text-align: left; }
+        .tbl-wrap td[data-label]::before {
+          content: attr(data-label); display: block; font-size: .72rem; font-weight: 700;
+          text-transform: uppercase; letter-spacing: .06em; color: var(--gold); margin-bottom: 1px;
+        }
+      }
+
+      button, a { -webkit-tap-highlight-color: transparent; }
+    </style>
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="canonical" href="https://protennis-player.github.io/research/alcaraz-forehand-compact-swing-research-vi.html">
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/alcaraz-forehand-compact-swing-research.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/alcaraz-forehand-compact-swing-research-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/alcaraz-forehand-compact-swing-research.html">
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1,.hero h1{color:#14201a}.hero p,.meta{color:#44503f}.tu-footer__credit{color:#54656f}.phase-tabs button[aria-selected="true"]{color:#f6f4ee}}</style>
+</head>
+
+<body>
+  <header class="site-top">
+    <a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a>
+    <nav class="site-nav" aria-label="Các mục">
+      <a href="../index-vi.html">Nghiên cứu quần vợt</a>
+      <a class="active" href="index-vi.html">Mục lục nghiên cứu</a>
+      <a href="../index-vi.html#stroke-guides">Hướng dẫn cú đánh</a>
+      <a href="taichi-volley-vi.html">Volley Thái Cực</a>
+      <span class="lang-toggle"><a href="alcaraz-forehand-compact-swing-research.html">EN</a> | <a href="alcaraz-forehand-compact-swing-research-vi.html" aria-current="page">VI</a></span>
+          </nav>
+    <div class="site-right">Tennis Unified Library</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index-vi.html">Nghiên cứu quần vợt</a> / <a href="index-vi.html">Mục lục nghiên cứu</a> / Cú thuận tay Alcaraz: vung gọn, kết thúc đầy đủ</div>
+  </div>
+
+    <div class="wrap">
+
+      <header class="hero">
+        <div class="kicker">Nghiên cứu chuyên sâu · Chỉ cú thuận tay</div>
+        <h1>Cú thuận tay của Alcaraz: vung gọn, kết thúc đầy đủ</h1>
+        <p class="lede">Một phân tích chỉ về cú thuận tay từ hình ảnh tập luyện của Carlos Alcaraz tại Davis Cup &mdash; vung sau ngắn nhất kết hợp với một trong những động tác kết thúc dài nhất &mdash; đọc đối chiếu với chuẩn mực cú thuận tay của thư viện và dữ liệu theo dõi ATP đã công bố. Các khung hình cho thấy hình dáng của cú vung; cơ chế đến từ chuẩn mực thư viện.</p>
+        <div class="hero-meta">
+          <span class="chip">Vung sau (quan sát): <b>vợt chỉ vừa qua vai phải</b></span>
+          <span class="chip">Cú thuận tay xoáy cuộn, ATP 2024: <b>78 mph · 3.208 rpm</b></span>
+          <span class="chip">Trung bình tour: <b>75 mph · 2.708 rpm</b></span>
+          <span class="chip">Kết thúc (quan sát): <b>quấn trọn qua vai trái</b></span>
+        </div>
+        <div class="honesty">
+          <b>Đọc phần này trước</b>
+          Nguồn là hình ảnh điện thoại bên sân của một buổi tập (720&times;1280, 30 fps), không phải tư liệu đo lường. Nó ghi lại hình dáng của cú vung &mdash; độ dài vung sau, độ trễ (lag), đường kết thúc, tư thế đứng &mdash; nhưng không thể đo tốc độ bóng, độ xoáy, góc khớp hay khoảng cách tiếp xúc. Mọi con số trên trang này là dữ liệu theo dõi mùa giải ATP/TDI hoặc chuẩn mực đỉnh cao tổng quát từ chuẩn mực thư viện, đều được ghi nhãn như vậy. Không tồn tại nghiên cứu cơ sinh học bình duyệt nào riêng về Alcaraz trong các nguồn đã tìm.
+        </div>
+      </header>
+
+      <section id="video">
+        <h2>Reel nguồn</h2>
+        <p class="sec-intro">Một đoạn cắt 7,6 giây từ clip bên sân dài 19,3 giây ghi cảnh Alcaraz đánh cú thuận tay trong buổi tập tại Davis Cup &mdash; sân cứng trong nhà, các thành viên đội Tây Ban Nha quan sát phía sau đường cuối sân. Đoạn cắt chứa hai cú thuận tay đầy đủ: vung sau gọn, độ trễ, kết thúc quấn trọn, thu hồi vị trí &mdash; rồi một cú thuận tay thứ hai đánh trên không với cùng động tác kết thúc. Hình ảnh tập luyện thật; không có chất liệu do AI tạo.</p>
+        <div class="video-grid">
+          <figure class="vid">
+            <video controls playsinline preload="metadata" src="../media/alcaraz-forehand-compact-swing-research/forehand_reel.mp4"></video>
+            <figcaption>
+              <b>Reel gốc &mdash; 7,6 giây</b>
+              <span>720&times;1280, 30 fps. Hai cú thuận tay từ góc bên sân phía sau đường cuối sân: vung sau gọn, kết thúc quấn trọn, thu hồi vị trí, cú thuận tay thứ hai trên không.</span><br />
+              <a class="dl" href="../media/alcaraz-forehand-compact-swing-research/forehand_reel.mp4" download>Tải bản gốc (MP4)</a>
+            </figcaption>
+          </figure>
+          <figure class="vid">
+            <video controls playsinline preload="metadata" src="../media/alcaraz-forehand-compact-swing-research/forehand_slowmotion_0.5x.mp4"></video>
+            <figcaption>
+              <b>Chuyển động chậm &mdash; 0,5&times;</b>
+              <span>15,2 giây. Góc nhìn tốt nhất về vung sau gọn &mdash; vợt gần cơ thể khi cuộn tối đa &mdash; và về động tác kết thúc quấn qua vai trái.</span><br />
+              <a class="dl" href="../media/alcaraz-forehand-compact-swing-research/forehand_slowmotion_0.5x.mp4" download>Tải bản chậm (MP4)</a>
+            </figcaption>
+          </figure>
+        </div>
+        <figure class="contact">
+          <img src="../media/alcaraz-forehand-compact-swing-research/contact_sheet.jpg" alt="Bảng khung hình của reel: Alcaraz trong trang phục đen và giày đỏ đánh cú thuận tay trong buổi tập Davis Cup — tư thế sẵn sàng, xoay người đồng bộ, vung sau gọn, độ trễ, tiếp xúc, kết thúc đầy đủ quấn qua vai trái, thu hồi vị trí và cú thuận tay thứ hai trên không" loading="lazy" />
+          <figcaption><b>Bảng khung hình &mdash; các khung cách nhau 1/3 giây trong đoạn cắt 7,6 giây.</b> Đọc theo thứ tự: tư thế sẵn sàng, xoay người đồng bộ, vung sau gọn với vợt gần cơ thể, độ trễ, tiếp xúc phía trước, kết thúc đầy đủ quấn qua vai trái, thu hồi vị trí &mdash; rồi cú thuận tay thứ hai. Nguồn: hình ảnh tập luyện Davis Cup qua <a href="https://www.facebook.com/reel/1368048171961468/">SpinAce Tennis</a> (reel Facebook). Cơ chế: John Yandell, <a href="https://tenniskb.github.io/stroke-analysis/advanced-tennis/the-myth-of-lag-and-snap/">&ldquo;Huyền thoại về Lag và Snap&rdquo;</a> và <a href="https://tenniskb.github.io/stroke-analysis/advanced-tennis/john-yandell-your-forehand-and-the-modern-forehand-preparation/">&ldquo;Cú thuận tay của bạn và cú thuận tay hiện đại: Chuẩn bị&rdquo;</a>, Tennis Unified Library. Liên quan: <a href="alcaraz-forehand-research-vi.html">Nghiên cứu cú thuận tay Alcaraz (ATP Finals)</a>.</figcaption>
+        </figure>
+      </section>
+
+      <section id="takeaways">
+        <h2>Điểm chính điều hành</h2>
+        <div class="takeaways">
+          <div class="take">
+            <div class="n">01</div>
+            <h3>Độ cuộn nằm ở vai, không ở cánh tay</h3>
+            <p>Khi xoay tối đa, vợt nằm ngay sau vai phải &mdash; khuỷu tay gập, bàn tay ở chiều cao vai. Vung sau ngắn vì xoay người đồng bộ thực hiện việc cuộn: vai và hông xoay cùng nhau, tay không cầm vợt duỗi qua cơ thể. Các khung hình khớp với mô tả của Mouratoglou: Alcaraz &ldquo;bắt đầu chuyển động cú thuận tay rất sớm&hellip; Sự chuẩn bị của anh ngắn và đơn giản.&rdquo;</p>
+          </div>
+          <div class="take">
+            <div class="n">02</div>
+            <h3>Độ trễ là hệ quả, không phải cú giật</h3>
+            <p>Khi hông xoay, đầu vợt rơi xuống dưới bàn tay và trễ lại &mdash; độ trễ nhìn thấy được. Chuẩn mực thư viện nói rõ: độ trễ được tạo ra bởi cú lật (xoay ngoài của cánh tay trên) với cổ tay thả lỏng, không phải bởi sự trì hoãn có chủ ý, và cổ tay vẫn ngửa ra sau trước, trong và sau tiếp xúc. Người chơi đỉnh cao kìm hãm cú giật; họ không theo đuổi nó.</p>
+          </div>
+          <div class="take">
+            <div class="n">03</div>
+            <h3>Kết thúc đầy đủ &mdash; cao, vắt qua, quấn trọn</h3>
+            <p>Ngược lại với khởi đầu gọn: vợt kết thúc trên chiều cao đầu, di chuyển vắt qua phía trái và quấn quanh sau cổ và vai trái, tay trái đưa lên gặp vợt gần cổ vợt. Ở cú thuận tay thứ hai trong đoạn cắt, anh rời mặt đất trong lúc vung và vẫn hoàn thành cùng động tác quấn.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="phases">
+        <h2>Theo từng giai đoạn</h2>
+        <p class="sec-intro">Tám giai đoạn, từ tư thế sẵn sàng đến thu hồi vị trí. Các giai đoạn về hình dáng cú vung được quan sát từ khung hình của reel; các giai đoạn về cơ chế tuân theo chuẩn mực thư viện. Các chuẩn mực đỉnh cao tổng quát được ghi nhãn như vậy &mdash; không con số phòng thí nghiệm nào được đo trên Alcaraz.</p>
+        <div class="phase-tabs" role="tablist" aria-label="Các giai đoạn cú thuận tay">
+          <button role="tab" id="tab-ready" aria-controls="panel-ready" aria-selected="true">1 · Tư thế sẵn sàng</button>
+          <button role="tab" id="tab-turn" aria-controls="panel-turn" aria-selected="false">2 · Xoay người đồng bộ</button>
+          <button role="tab" id="tab-backswing" aria-controls="panel-backswing" aria-selected="false">3 · Vung sau gọn</button>
+          <button role="tab" id="tab-lag" aria-controls="panel-lag" aria-selected="false">4 · Độ trễ / rơi vợt</button>
+          <button role="tab" id="tab-swing" aria-controls="panel-swing" aria-selected="false">5 · Vung về phía trước</button>
+          <button role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false">6 · Tiếp xúc</button>
+          <button role="tab" id="tab-finish" aria-controls="panel-finish" aria-selected="false">7 · Kết thúc đầy đủ</button>
+          <button role="tab" id="tab-recovery" aria-controls="panel-recovery" aria-selected="false">8 · Thu hồi vị trí</button>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-ready" aria-labelledby="tab-ready">
+          <span class="verdict">Quan sát từ reel</span>
+          <h3>Tư thế sẵn sàng &mdash; cân bằng, vợt đưa lên</h3>
+          <ul>
+            <li>Vợt giữ phía trước cơ thể, cả hai tay cầm, trọng lượng cân bằng trên phần trước bàn chân với một bước nhảy tách chân nhỏ khi bóng đến gần.</li>
+            <li>Tư thế đứng nửa mở đến mở ở cả hai cú thuận tay trong đoạn cắt, dồn lực lên chân ngoài (phải) &mdash; nền tảng để xoay người đồng bộ cuộn lại.</li>
+          </ul>
+          <p class="src">Nguồn: khung hình reel (chỉ quan sát).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-turn" aria-labelledby="tab-turn" hidden>
+          <span class="verdict">Quan sát + chuẩn mực</span>
+          <h3>Xoay người đồng bộ &mdash; vai và hông như một khối</h3>
+          <ul>
+            <li>Vai và hông xoay cùng nhau; tay không cầm vợt (trái) duỗi qua cơ thể, và động tác xoay hoàn thành trước khi vợt rơi xuống. Trong các khung hình, độ cuộn hoàn tất trong khi vợt vẫn gần cơ thể.</li>
+            <li>Chuẩn mực (FH-02, Chuẩn bị): xoay trước khi bóng nảy &mdash; xoay người đồng bộ thiết lập chuỗi động lực. Phân tích đã công bố bổ sung chi tiết: tay trái của Alcaraz giữ trên cổ vợt cho đến khi chạm hoặc vượt qua đường vai phải, tạo thêm độ căng thân người trước khi thả.</li>
+          </ul>
+          <p class="src">Nguồn: khung hình reel; Yandell, &ldquo;Cú thuận tay của bạn và cú thuận tay hiện đại: Chuẩn bị&rdquo;; Konov qua Nghiên cứu cú thuận tay Alcaraz (ATP Finals).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-backswing" aria-labelledby="tab-backswing" hidden>
+          <span class="verdict">Quan sát từ reel</span>
+          <h3>Vung sau gọn &mdash; dấu ấn của clip này</h3>
+          <ul>
+            <li>Khi cuộn tối đa, đầu vợt nằm ngay sau vai phải: khuỷu tay gập, bàn tay khoảng chiều cao vai, vợt gần cơ thể. Không có vòng lớn phía sau lưng, và vợt không đi xa qua phía phải của cơ thể.</li>
+            <li>Vung sau ngắn vì độ cuộn đến từ độ xoay vai, không phải từ cú vung tay dài &mdash; sự chuẩn bị &ldquo;ngắn và đơn giản&rdquo; mà Mouratoglou mô tả. Vung sau gọn cũng là thứ tạo thời gian cho cú rơi vợt sâu tiếp theo.</li>
+          </ul>
+          <p class="src">Nguồn: khung hình reel (vị trí cuộn tối đa, quan sát); Mouratoglou qua Tennis.com 2022, tóm tắt trong Nghiên cứu cú thuận tay Alcaraz (ATP Finals).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-lag" aria-labelledby="tab-lag" hidden>
+          <span class="verdict">Quan sát + chuẩn mực</span>
+          <h3>Độ trễ / rơi vợt &mdash; hệ quả của cú lật</h3>
+          <ul>
+            <li>Khi hông bắt đầu xoay, đầu vợt rơi xuống dưới bàn tay và trễ lại sau cánh tay &mdash; vị trí trễ nhìn thấy trong các khung hình, với tay trái duỗi ra để cân bằng.</li>
+            <li>Chuẩn mực (Yandell, &ldquo;Huyền thoại về Lag và Snap&rdquo;): độ trễ không được tạo ra có chủ ý. Với cổ tay thả lỏng ở đỉnh vung sau, cổ tay tự nhiên ngửa ra sau khi cánh tay trên xoay ngoài &mdash; &ldquo;cú lật&rdquo;. Sau đó người chơi chủ động kìm hãm cú giật về phía trước để giữ mặt vợt thẳng hàng; cổ tay vẫn ngửa ra sau trước, trong và sau tiếp xúc ở đại đa số cú thuận tay chuyên nghiệp.</li>
+            <li>Phân tích đã công bố ghi nhận Alcaraz để vợt rơi rất sâu &mdash; thấp hơn đáng kể so với, ví dụ, Djokovic &mdash; và chỉ đến kịp vì khởi đầu sớm.</li>
+          </ul>
+          <p class="src">Nguồn: khung hình reel; Yandell, &ldquo;Huyền thoại về Lag và Snap&rdquo; (khung của Brian Gordon); Tennisresor 2025 qua Nghiên cứu cú thuận tay Alcaraz (ATP Finals).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-swing" aria-labelledby="tab-swing" hidden>
+          <span class="verdict">Chuẩn mực: chuẩn đỉnh cao tổng quát</span>
+          <h3>Vung về phía trước &mdash; chuỗi động lực phát theo thứ tự</h3>
+          <ul>
+            <li>Cú vung về phía trước là một chuỗi từ gần đến xa: chân và hông, rồi thân người, rồi vai, rồi cánh tay và vợt. Trong các khung hình, điều này thể hiện là độ xoay hông dẫn đầu, cánh tay và vợt trễ lại, rồi duỗi qua vùng đánh.</li>
+            <li><strong>Chuẩn đỉnh cao tổng quát (không phải đo trên Alcaraz):</strong> Landlinger và cộng sự đo được độ xoay xương chậu đạt đỉnh 75 ms trước tiếp xúc, độ xoay thân người 57 ms trước, và xoay trong của vai đạt đỉnh 24 ms sau tiếp xúc, với độ tách hông&ndash;vai trung bình &minus;27&deg;. Không tồn tại phép đo tương đương nào về Alcaraz trong các nguồn đã tìm &mdash; việc giữ tay trái lâu của anh là yếu tố tối đa hóa độ cuộn định tính, không phải hệ số X đã đo.</li>
+            <li>Câu gợi ý của chuẩn mực cho toàn bộ chuyển động: &ldquo;cuộn và duỗi&rdquo; &mdash; xoay đầy đủ trong chuẩn bị, duỗi đầy đủ trong cú vung về phía trước. Cú lật và độ trễ sau đó tự xảy ra.</li>
+          </ul>
+          <p class="src">Nguồn: Landlinger và cộng sự 2010 (đỉnh cao tổng quát, qua Nghiên cứu cú thuận tay Alcaraz); Yandell, &ldquo;Huyền thoại về Lag và Snap&rdquo; (cuộn và duỗi).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-contact" aria-labelledby="tab-contact" hidden>
+          <span class="verdict">Quan sát + theo dõi ATP</span>
+          <h3>Tiếp xúc &mdash; phía trước, tay duỗi thẳng</h3>
+          <ul>
+            <li>Tiếp xúc ở phía trước cơ thể với cánh tay duỗi qua vùng đánh và cơ thể xoay đối diện lưới. Khoảng cách chính xác từ cơ thể không thể đo từ góc máy này &mdash; chỉ khẳng định &ldquo;phía trước&rdquo;. Chuẩn mực (FH-05): tiếp xúc phía trước, với chiều cao, khoảng cách và góc mặt vợt được thiết lập tại thời điểm chạm.</li>
+            <li>Mouratoglou: Alcaraz &ldquo;duỗi tay phải từ rất lâu trước khi đánh và giữ duỗi cho đến cuối chuyển động&rdquo; &mdash; cánh tay thẳng trên cách cầm vợt semi-western mạnh, điều mà tài liệu tổng quát (Reid 2013: khuỷu tay ~100&deg; cho cách cầm western so với ~130&deg; cho eastern) coi là ngoại lệ, không phải quy luật.</li>
+            <li><strong>Dữ liệu theo dõi đã xác minh (ATP/TDI, trung bình mùa 2024, không phải clip này):</strong> cú thuận tay xoáy cuộn của Alcaraz trung bình 78 mph và 3.208 rpm so với trung bình tour 75 mph và 2.708 rpm &mdash; nặng hơn trung bình tour ở cả tốc độ và độ xoáy cùng lúc. Chất lượng cú đánh (Shot Quality) của cú thuận tay 8,62, chỉ đứng sau 8,80 của Sinner.</li>
+          </ul>
+          <p class="src">Nguồn: khung hình reel (tiếp xúc phía trước, quan sát); Yandell, &ldquo;Điểm tiếp xúc&rdquo;; ATP Insights 2024 qua Nghiên cứu cú thuận tay Alcaraz (ATP Finals).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-finish" aria-labelledby="tab-finish" hidden>
+          <span class="verdict">Quan sát từ reel</span>
+          <h3>Kết thúc đầy đủ &mdash; cao, vắt qua, quấn trọn</h3>
+          <ul>
+            <li>Vợt kết thúc trên chiều cao đầu, di chuyển vắt qua phía trái và quấn quanh sau cổ và vai trái; tay trái đưa lên gặp vợt gần cổ vợt ở cuối động tác quấn. Kết thúc dài và trọn vẹn &mdash; không có điểm dừng rút ngắn.</li>
+            <li>Ở cú thuận tay thứ hai, anh rời mặt đất trong lúc vung &mdash; cả hai chân rời sân &mdash; và vẫn hoàn thành cùng động tác quấn đầy đủ, cho thấy kết thúc không bị rút ngắn khi nền tảng ở trên không.</li>
+            <li>Phân tích đã công bố mô tả động tác kết thúc mặc định của anh là &ldquo;gạt kính&rdquo; cổ điển quanh hoặc ngay dưới chiều cao vai ở phía trái, với lasso/buggy-whip dùng theo tình huống (phòng thủ, muộn, xoáy cuộn nặng). Động tác quấn thấy ở đây nằm ở đầu đầy đủ hơn của dải đó.</li>
+          </ul>
+          <p class="src">Nguồn: khung hình reel (kết thúc quấn, cú thuận tay thứ hai trên không, quan sát); Tennisresor 2025 qua Nghiên cứu cú thuận tay Alcaraz (ATP Finals).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-recovery" aria-labelledby="tab-recovery" hidden>
+          <span class="verdict">Quan sát từ reel</span>
+          <h3>Thu hồi vị trí &mdash; trở lại sẵn sàng trước bóng tiếp theo</h3>
+          <ul>
+            <li>Các bước thu hồi vị trí bắt đầu ngay sau kết thúc, di chuyển trở lại phía giữa sân; tư thế sẵn sàng &mdash; vợt đưa lên, nền tảng cân bằng &mdash; được thiết lập lại trước khi bóng tiếp theo đến.</li>
+            <li>Các bước điều chỉnh nhỏ đi trước mỗi cú vung, giữ điểm tiếp xúc ở phía trước thay vì với tới hoặc bị ép sát bóng.</li>
+          </ul>
+          <p class="src">Nguồn: khung hình reel (chỉ quan sát).</p>
+        </div>
+      </section>
+
+      <section id="drills">
+        <h2>Ứng dụng cho người chơi phong trào &mdash; 3.0 đến 5.0 NTRP</h2>
+        <p class="sec-intro">Ba bài tập được xây dựng từ các điểm kiểm tra trên &mdash; tập vung bóng ma trước, không bóng &mdash; để hình dáng gọn-đến-đầy-đủ được cảm nhận ở tốc độ chậm trước khi được yêu cầu ở tốc độ rally. Hãy coi chúng là bản dịch huấn luyện của phân tích, không phải can thiệp đã được kiểm chứng.</p>
+        <div class="drill-grid">
+          <div class="drill">
+            <h3>1 · Vung bóng ma gọn-đến-đầy-đủ</h3>
+            <p>Không bóng: chỉ vung vợt ra sau đến vai phải &mdash; khuỷu tay gập, vợt gần cơ thể &mdash; rồi vung qua và kết thúc với vợt qua vai trái, quấn trọn.</p>
+            <ul>
+              <li>3&times;10 vung bóng ma chậm, đóng băng một lần ở độ cuộn tối đa để kiểm tra vợt gần cơ thể.</li>
+              <li>Câu gợi ý: &ldquo;sau ngắn, kết thúc dài.&rdquo;</li>
+              <li>Nếu vung sau lấn ra sau lưng, hãy rút ngắn lại &mdash; vai, không phải cánh tay, nên thực hiện việc cuộn.</li>
+            </ul>
+          </div>
+          <div class="drill">
+            <h3>2 · Đóng băng xoay người đồng bộ</h3>
+            <p>Xoay vai và hông cùng nhau, tay trái duỗi qua, và đóng băng trước khi vợt rơi xuống. Kiểm tra: ngực hướng về hàng rào bên, vợt vẫn gần, trọng lượng dồn lên chân ngoài. Rồi hoàn thành cú vung.</p>
+            <ul>
+              <li>5 lần đóng băng, rồi 5 vung bóng ma liên tục giữ cùng động tác xoay sớm.</li>
+              <li>Động tác xoay phải kết thúc trước khi vợt rơi xuống &mdash; thứ tự đó là điều làm cho vung sau gọn khả thi.</li>
+            </ul>
+          </div>
+          <div class="drill">
+            <h3>3 · Rally cuộn-và-duỗi</h3>
+            <p>Rally ở 60% nỗ lực với một ý nghĩ duy nhất: &ldquo;cuộn và duỗi&rdquo;. Xoay đầy đủ trong chuẩn bị, duỗi đầy đủ qua tiếp xúc, kết thúc cao vắt qua cơ thể. Giữ cổ tay yên &mdash; đừng theo đuổi độ trễ hay cú giật.</p>
+            <ul>
+              <li>3&ndash;5 phút chéo sân; chỉ đếm những cú thuận tay kết thúc quấn qua vai đối diện.</li>
+              <li>Nếu tiếp xúc trôi sang bên cơ thể, động tác xoay đã muộn &mdash; hãy bắt đầu xoay người đồng bộ sớm hơn, trước khi bóng nảy.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="limits">
+        <h2>Giới hạn đọc khung hình</h2>
+        <div class="plain-list">
+          <ul>
+            <li>Nguồn là đoạn cắt 7,6 giây từ clip điện thoại bên sân dài 19,3 giây (720&times;1280, 30 fps) chứa <strong>hai</strong> cú thuận tay. Hình dáng cú vung đọc được; không có gì trong đó được đo theo khung hình, và không nên suy ra phép đo nào từ nó.</li>
+            <li><strong>Các cạnh cầm vợt không thể đọc</strong> từ các khung hình này &mdash; bàn tay quá nhỏ trong khung. Con số cạnh 4, semi-western mạnh trong nghiên cứu liên quan đến từ phân tích ảnh của hình ảnh khác, không phải clip này.</li>
+            <li><strong>Khoảng cách và chiều cao tiếp xúc không thể đo</strong> từ góc này (bên sân, hơi phía sau). Chỉ &ldquo;tiếp xúc phía trước cơ thể&rdquo; là có thể khẳng định.</li>
+            <li>Chuyển động chậm ở đây là kéo giãn đồng nhất 0,5&times; của hình ảnh 30 fps. Nó hỗ trợ quan sát nhưng không tăng độ phân giải thời gian: trình tự mili giây từ các chuẩn mực không thể được xác nhận hay bác bỏ từ reel này.</li>
+            <li>Đây là <strong>hình ảnh tập luyện</strong>. Ý đồ vung và chất lượng bóng có thể khác với thi đấu; clip không cho thấy bóng được cấp hay rally ở cường độ thi đấu.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="unverified">
+        <h2>Không thể xác minh</h2>
+        <p class="sec-intro">Nói thẳng, để không điều gì trên trang này mượn uy tín mà nó không có:</p>
+        <div class="plain-list">
+          <ul>
+            <li><strong>Tốc độ bóng, tốc độ xoáy hay góc phóng</strong> của hai cú thuận tay trong clip này &mdash; không có dữ liệu theo dõi; các con số 78 mph / 3.208 rpm là trung bình mùa 2024 của ATP/TDI, không phải những cú đánh này.</li>
+            <li><strong>Các cạnh cầm vợt từ các khung hình này</strong> &mdash; không đọc được ở độ phân giải này; không có khẳng định cách cầm vợt nào được đưa ra từ hình ảnh này.</li>
+            <li><strong>Khoảng cách hay chiều cao điểm tiếp xúc tính bằng cm</strong>, và bất kỳ <strong>góc khớp nào tính bằng độ cho Alcaraz</strong> &mdash; không tìm thấy nghiên cứu cơ sinh học phòng thí nghiệm riêng về Alcaraz; các con số phòng thí nghiệm ở đây là chuẩn đỉnh cao tổng quát.</li>
+            <li><strong>Bối cảnh trận đấu</strong> &mdash; chú thích clip ghi &ldquo;trước bán kết&rdquo;; vòng đấu, đối thủ và ngày tháng không được xác minh độc lập.</li>
+            <li>Liệu các quả bóng tập được <strong>cấp hay rally ở cường độ thi đấu</strong>.</li>
+            <li><strong>Hiệu quả</strong> của bài tập &mdash; các bài tập trên là bản dịch từ điểm kiểm tra; không có nghiên cứu có kiểm soát nào về chúng được tìm nguồn.</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer>
+        Nghiên cứu biên soạn 2026-11-29. Hình dáng cú vung quan sát từ hình ảnh tập luyện Davis Cup (qua SpinAce Tennis); cơ chế từ chuẩn mực thư viện (Yandell) và theo dõi ATP/TDI như đã ghi nhãn. Không có phép đo phòng thí nghiệm riêng về Alcaraz nào được khẳng định.
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.phase-tabs [role="tab"]'));
+        function select(tab) {
+          tabs.forEach(function (t) {
+            var on = t === tab;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            var panel = document.getElementById(t.getAttribute('aria-controls'));
+            if (panel) panel.hidden = !on;
+          });
+        }
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener('click', function () { select(tab); });
+          tab.addEventListener('keydown', function (e) {
+            var j = null;
+            if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+            if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+            if (j !== null) { e.preventDefault(); select(tabs[j]); tabs[j].focus(); }
+          });
+        });
+      })();
+    </script>
+  
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Điều hướng nghiên cứu">
+      <a href="index-vi.html">← Mục lục nghiên cứu</a>
+      <a href="index-vi.html">Tất cả nghiên cứu</a>
+      <a href="alcaraz-forehand-research-vi.html">Nghiên cứu cú thuận tay Alcaraz →</a>
+    </nav>
+
+    <footer class="tu-footer">
+      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Unified Library · Tennis Future Lab · <a href="index.html">Research Index</a></div>
+    </footer>
+  </div>
+</body>
+</html>
