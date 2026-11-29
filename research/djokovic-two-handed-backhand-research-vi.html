@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+<link rel="stylesheet" href="../styles.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Nghiên cứu cú trái tay hai tay Djokovic: Tay dưới khóa, tay trên phủi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f6f4ee;
+        --surface: #fffdf8;
+        --surface-2: #efeadf;
+        --ink: #1c2420;
+        --ink-soft: #45514a;
+        --line: #d8d2c2;
+        --court: #1e5c40;
+        --court-deep: #14402c;
+        --gold: #a97c1f;
+        --gold-soft: #f0e3c2;
+        --warn-bg: #f7ecd4;
+        --warn-line: #c9a44a;
+        --blue: #24506e;
+        --chip-bg: #e7ecdf;
+        --shadow: 0 1px 3px rgba(28,36,32,.10), 0 8px 24px rgba(28,36,32,.06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121714;
+          --surface: #1a201c;
+          --surface-2: #232a25;
+          --ink: #ece9df;
+          --ink-soft: #b3bcb2;
+          --line: #3a423a;
+          --court: #4fae7f;
+          --court-deep: #8fd0ae;
+          --gold: #d9ab4e;
+          --gold-soft: #3a3220;
+          --warn-bg: #2e2817;
+          --warn-line: #8a7335;
+          --blue: #7fb3d5;
+          --chip-bg: #26332a;
+          --shadow: 0 1px 3px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.62;
+      }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px 72px; }
+      h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; line-height: 1.15; margin: 0; }
+      h2 { font-size: clamp(1.55rem, 3.4vw, 2.05rem); font-weight: 700; margin-bottom: 10px; }
+      h3 { font-size: 1.18rem; font-weight: 600; }
+      p { margin: 0 0 12px; }
+      a { color: var(--court); text-underline-offset: 3px; }
+      @media (prefers-color-scheme: dark) { a { color: var(--court); } }
+      section { margin-top: 56px; }
+      .sec-intro { color: var(--ink-soft); max-width: 68ch; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 44px 0 8px; }
+      .hero .kicker {
+        font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+        color: var(--court); margin-bottom: 14px;
+      }
+      .hero h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); font-weight: 700; max-width: 16ch; }
+      .hero .lede { font-size: 1.13rem; color: var(--ink-soft); max-width: 64ch; margin-top: 16px; }
+      .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+      .chip {
+        background: var(--chip-bg); border: 1px solid var(--line); border-radius: 999px;
+        padding: 6px 13px; font-size: .85rem; font-weight: 600;
+      }
+      .chip b { color: var(--court-deep); }
+      @media (prefers-color-scheme: dark) { .chip b { color: var(--court); } }
+      .honesty {
+        margin-top: 22px; border: 1px solid var(--warn-line); background: var(--warn-bg);
+        border-radius: 10px; padding: 14px 18px; font-size: .95rem; max-width: 76ch;
+      }
+      .honesty b { display: block; margin-bottom: 4px; }
+
+      /* ---------- Video ---------- */
+      .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+      @media (max-width: 720px) { .video-grid { grid-template-columns: 1fr; } }
+      figure.vid { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+      figure.vid video { width: 100%; display: block; aspect-ratio: 9/16; max-height: 560px; background: #000; object-fit: contain; }
+      figure.vid figcaption { padding: 12px 16px 14px; }
+      figure.vid figcaption b { display: block; font-size: .98rem; }
+      figure.vid figcaption span { color: var(--ink-soft); font-size: .88rem; }
+      .dl { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 2px; font-weight: 600; font-size: .9rem; }
+      .contact { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+      .contact img { width: 100%; display: block; }
+      .contact figcaption { padding: 12px 16px 14px; font-size: .9rem; color: var(--ink-soft); margin: 0; }
+      .contact figcaption b { color: var(--ink); }
+
+      /* ---------- Takeaways ---------- */
+      .takeaways { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
+      @media (max-width: 720px) { .takeaways { grid-template-columns: 1fr; } }
+      .take {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 16px 18px; box-shadow: var(--shadow);
+      }
+      .take .n { font-family: "IBM Plex Mono", monospace; font-size: .8rem; color: var(--gold); font-weight: 500; }
+      .take h3 { margin: 4px 0 6px; }
+      .take p { font-size: .95rem; color: var(--ink-soft); margin: 0; }
+
+      /* ---------- Phase tabs ---------- */
+      .phase-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+      .phase-tabs button {
+        font: inherit; font-weight: 600; font-size: .92rem; cursor: pointer;
+        min-height: 40px; padding: 8px 15px; border-radius: 999px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      }
+      .phase-tabs button[aria-selected="true"] { background: var(--court); border-color: var(--court); color: #10160f; }
+      @media (prefers-color-scheme: dark) { .phase-tabs button[aria-selected="true"] { color: #0e1512; } }
+      .phase-panel {
+        margin-top: 14px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 12px; padding: 22px 24px; box-shadow: var(--shadow);
+      }
+      .phase-panel h3 { font-size: 1.3rem; margin-bottom: 8px; }
+      .phase-panel ul { margin: 8px 0 12px; padding-left: 20px; }
+      .phase-panel li { margin-bottom: 6px; }
+      .src { font-size: .85rem; color: var(--ink-soft); }
+      .verdict {
+        display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+        padding: 3px 10px; border-radius: 999px; background: var(--gold-soft); color: var(--gold);
+        border: 1px solid var(--warn-line); margin-bottom: 10px;
+      }
+
+      /* ---------- Tables & stats ---------- */
+      .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); margin-top: 14px; }
+      table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+      th, td { padding: 11px 14px; text-align: left; vertical-align: top; }
+      th { background: var(--surface-2); font-weight: 700; border-bottom: 2px solid var(--line); white-space: nowrap; }
+      td { border-bottom: 1px solid var(--line); }
+      tr:last-child td { border-bottom: none; }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+      @media (max-width: 900px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 480px) { .stat-grid { grid-template-columns: 1fr; } }
+      .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .stat .big { font-family: "Source Serif 4", Georgia, serif; font-size: 2rem; font-weight: 700; color: var(--court-deep); line-height: 1.05; }
+      @media (prefers-color-scheme: dark) { .stat .big { color: var(--court); } }
+      .stat .lab { font-weight: 700; font-size: .92rem; margin-top: 4px; }
+      .stat .note { font-size: .84rem; color: var(--ink-soft); margin-top: 4px; }
+      .frame-note {
+        border: 1px solid var(--line); border-left: 5px solid var(--court);
+        background: var(--surface); border-radius: 8px; padding: 14px 18px; margin-top: 16px; font-size: .95rem;
+      }
+      .chart-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; box-shadow: var(--shadow); margin-top: 16px; }
+      .chart-card h3 { margin-bottom: 4px; }
+      .chart-card .cap { font-size: .87rem; color: var(--ink-soft); margin-bottom: 14px; }
+      .chart-card svg { width: 100%; height: auto; display: block; }
+
+      /* ---------- Drills ---------- */
+      .drill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
+      @media (max-width: 720px) { .drill-grid { grid-template-columns: 1fr; } }
+      .drill { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .drill h3 { margin-bottom: 6px; }
+      .drill p, .drill li { font-size: .95rem; color: var(--ink-soft); }
+      .drill ul { margin: 6px 0 0; padding-left: 20px; }
+      .dont { border: 1px solid var(--warn-line); background: var(--warn-bg); border-radius: 12px; padding: 18px 20px; margin-top: 16px; }
+      .dont h3 { margin-bottom: 8px; }
+      .dont ul { margin: 0; padding-left: 20px; }
+      .dont li { margin-bottom: 5px; font-size: .95rem; }
+
+      .plain-list { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; box-shadow: var(--shadow); margin-top: 14px; }
+      .plain-list ul { margin: 0; padding-left: 20px; }
+      .plain-list li { margin-bottom: 8px; font-size: .95rem; }
+      .plain-list li:last-child { margin-bottom: 0; }
+
+      .sources { font-size: .92rem; }
+      .sources li { margin-bottom: 10px; }
+      .sources .tag { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--gold); }
+      footer { margin-top: 64px; border-top: 1px solid var(--line); padding-top: 18px; font-size: .87rem; color: var(--ink-soft); }
+      /* ---------- Tables stack on phones (no sideways scroll) ---------- */
+      @media (max-width: 640px) {
+        .tbl-wrap { overflow-x: visible; }
+        .tbl-wrap table, .tbl-wrap thead, .tbl-wrap tbody, .tbl-wrap tr, .tbl-wrap th, .tbl-wrap td { display: block; width: auto; }
+        .tbl-wrap thead { position: absolute; left: -9999px; top: -9999px; }
+        .tbl-wrap tr { padding: 10px 14px 12px; border-bottom: 1px solid var(--line); }
+        .tbl-wrap tr:last-child { border-bottom: none; }
+        .tbl-wrap td { border-bottom: none; padding: 3px 0; white-space: normal; }
+        .tbl-wrap td.num { text-align: left; }
+        .tbl-wrap td[data-label]::before {
+          content: attr(data-label); display: block; font-size: .72rem; font-weight: 700;
+          text-transform: uppercase; letter-spacing: .06em; color: var(--gold); margin-bottom: 1px;
+        }
+      }
+
+      button, a { -webkit-tap-highlight-color: transparent; }
+    </style>
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  
+  <link rel="canonical" href="https://protennis-player.github.io/research/djokovic-two-handed-backhand-research-vi.html">
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/djokovic-two-handed-backhand-research.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/djokovic-two-handed-backhand-research-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/djokovic-two-handed-backhand-research.html">
+
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1,.hero h1{color:#14201a}.hero p,.meta{color:#44503f}.tu-footer__credit{color:#54656f}.phase-tabs button[aria-selected="true"]{color:#f6f4ee}}</style>
+</head>
+<body>
+<header class="site-top">
+    <a class="brand" href="https://tenniskb.github.io/">Tennis Unified</a>
+    <nav class="site-nav" aria-label="Các mục">
+      <a href="../index-vi.html">Nghiên cứu quần vợt</a>
+      <a class="active" href="index-vi.html">Mục lục nghiên cứu</a>
+      <a href="../index-vi.html#stroke-guides">Hướng dẫn cú đánh</a>
+      <a href="taichi-volley-vi.html">Volley Thái Cực</a>
+      <span class="lang-toggle"><a href="djokovic-two-handed-backhand-research.html">EN</a> | <a href="djokovic-two-handed-backhand-research-vi.html" aria-current="page">VI</a></span>
+          </nav>
+    <div class="site-right">Tennis Unified Library</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index-vi.html">Nghiên cứu quần vợt</a> / <a href="index-vi.html">Mục lục nghiên cứu</a> / Nghiên cứu cú trái tay hai tay Djokovic</div>
+  </div>
+
+    <div class="wrap">
+
+      <header class="hero">
+        <div class="kicker">Nghiên cứu chuyên sâu · Chỉ cú trái tay hai tay</div>
+        <h1>Cú trái tay hai tay của Djokovic: Tay dưới khóa, tay trên phủi</h1>
+        <p class="lede">Những gì chuẩn cú trái tay hai tay của Tennis Unified Library (Bài 434) xác lập về cú drive hai tay &mdash; tay dưới tạo sự ổn định, tay trên tạo xoáy top-spin và điều khiển hướng bóng &mdash; đi kèm reel tập luyện ROLAND-GARROS về Djokovic đánh các cú trái tay hai tay lặp lại từ một góc ngang sạch. Các cơ chế dưới đây lấy từ bài viết chuẩn của thư viện; reel cho thấy toàn bộ chu trình cú đánh lặp lại, lần lặp này nối lần lặp khác.</p>
+        <div class="hero-meta">
+          <span class="chip">Tay dưới: <b>mốc 2/3</b> &mdash; ổn định</span>
+          <span class="chip">Tay trên: <b>Eastern FH mốc 5/6</b> &mdash; xoáy top-spin</span>
+          <span class="chip">Khoảng trống hai tay: <b>2&ndash;3 cm</b> giải phóng cổ tay</span>
+          <span class="chip">Tiếp xúc: <b>phía trước, ngang hông, một cánh tay</b></span>
+        </div>
+        <div class="honesty">
+          <b>Đọc phần này trước</b>
+          Các con số tay cầm trên trang này &mdash; mốc 2/3 và 5/6, khoảng trống 2&ndash;3 cm &mdash; lấy từ bài viết chuẩn Bài 434 của thư viện, bài viết mô tả cú drive hai tay nói chung. Không nguồn nào đo mốc cầm hay khoảng trống hai tay của chính Djokovic, và reel tập luyện 360p dưới đây không thể xác minh chúng từ khung hình. Điều reel ghi lại là chu trình cú đánh: xoay người với cả hai tay trên vợt, đặt tư thế chân, đường vung hạ thấp &mdash; nâng cao, tiếp xúc phía trước cơ thể, đuôi vung trên vai, và hồi vị về sẵn sàng &mdash; lặp lại ở nhịp tập luyện từ một góc ngang.
+        </div>
+      </header>
+
+      <section id="video">
+        <h2>Reel nguồn</h2>
+        <p class="sec-intro">Đoạn clip 11 giây từ trang Facebook chính thức của ROLAND-GARROS &mdash; Djokovic trong buổi tập trên sân cứng, quay từ phía ngang. Các cú trái tay hai tay kiểu drive lặp lại: cả hai tay ở trên vợt xuyên suốt cú xoay người, tư thế chân được đặt, đường vung chạy hạ thấp &mdash; nâng cao, tiếp xúc diễn ra phía trước cơ thể, đuôi vung kết thúc trên vai, và anh ấy hồi vị về sẵn sàng giữa các lần lặp. Hình ảnh tập luyện thật; không có chất liệu do AI tạo.</p>
+        <div class="video-grid">
+          <figure class="vid">
+            <video controls playsinline preload="metadata" src="../media/djokovic-two-handed-backhand-research/backhand_reel.mp4"></video>
+            <figcaption>
+              <b>Reel gốc &mdash; 10,9 giây</b>
+              <span>360&times;640, 30 fps. Toàn bộ chu trình cú đánh mỗi lần lặp, góc ngang, cả hai tay thấy được trên vợt xuyên suốt.</span><br />
+              <a class="dl" href="../media/djokovic-two-handed-backhand-research/backhand_reel.mp4" download>Tải bản gốc (MP4)</a>
+            </figcaption>
+          </figure>
+          <figure class="vid">
+            <video controls playsinline preload="metadata" src="../media/djokovic-two-handed-backhand-research/backhand_slowmotion_0.5x.mp4"></video>
+            <figcaption>
+              <b>Chuyển động chậm &mdash; 0,5&times;</b>
+              <span>21,7 giây. Góc nhìn tốt nhất về đường vung hạ thấp &mdash; nâng cao và hai tay làm việc cùng nhau xuyên qua tiếp xúc.</span><br />
+              <a class="dl" href="../media/djokovic-two-handed-backhand-research/backhand_slowmotion_0.5x.mp4" download>Tải bản chậm (MP4)</a>
+            </figcaption>
+          </figure>
+        </div>
+        <figure class="contact">
+          <img src="../media/djokovic-two-handed-backhand-research/contact_sheet.jpg" alt="Bảng khung hình của reel: Djokovic đánh các cú trái tay hai tay lặp lại trong tập luyện — xoay người, đặt tư thế chân, đường vung hạ thấp nâng cao, tiếp xúc phía trước, đuôi vung trên vai, hồi vị về sẵn sàng" loading="lazy" />
+          <figcaption><b>Bảng khung hình &mdash; các khung dọc đoạn clip 11 giây.</b> Trình tự đọc từ trái sang phải: vị trí sẵn sàng, xoay người với cả hai tay trên vợt, đặt tư thế chân, đường vung hạ thấp &mdash; nâng cao, tiếp xúc phía trước cơ thể, đuôi vung trên vai, hồi vị về sẵn sàng &mdash; rồi lần lặp tiếp theo. Ở 360p, các mốc cầm và khoảng trống giữa hai tay không thể đọc từ các khung này. Nguồn: <a href="https://www.facebook.com/reel/1367014581842274/">reel ROLAND-GARROS</a> (trang chính thức). Nguyên lý: <a href="https://tenniskb.github.io/vi/Tenniskb-10%20Pillars/article.html?p=ART-434_VN.md&amp;lang=vi">&ldquo;Bài 434: Đánh Backhand Hai Tay Kiểu Drive&rdquo;</a>, Tennis Unified Library.</figcaption>
+        </figure>
+      </section>
+
+      <section id="takeaways">
+        <h2>Điểm rút ra chính</h2>
+        <div class="takeaways">
+          <div class="take">
+            <div class="n">01</div>
+            <h3>Tay dưới mốc 2/3; tay trên Eastern FH mốc 5/6; khoảng trống 2&ndash;3 cm giải phóng cổ tay</h3>
+            <p>Chuẩn: tay dưới đặt ở phần dưới cùng của cán vợt ở mốc 2 hoặc 3, tạo sự ổn định và khả năng đánh slice; tay trên đặt ở phía trên theo tư thế Eastern forehand, mốc 5 hoặc 6, tạo ra xoáy top-spin. Hai tay sát liền nhau tối đa hóa sự thống nhất nhưng hạn chế sự tự do của cổ tay; một khoảng trống 2&ndash;3 cm cho phép cổ tay hoạt động độc lập, điều một số tay vợt ưa chuộng để đa dạng hóa cú đánh slice.</p>
+          </div>
+          <div class="take">
+            <div class="n">02</div>
+            <h3>Chân đẩy, hông/vai xoay; tư thế chân đóng = xoay tối đa</h3>
+            <p>Chuẩn: hai chân đẩy từ mặt đất, hông xoay, vai quay, và cả hai cánh tay duỗi thẳng qua bóng. Tư thế chân đóng phổ biến vì nó cho phép xoay tối đa và trọng lượng chuyển đổi hiệu quả; tư thế chân mở cũng hiệu quả, nơi tay phụ tạo ra sự ổn định mà backhand một tay không có.</p>
+          </div>
+          <div class="take">
+            <div class="n">03</div>
+            <h3>Tiếp xúc phía trước, ngang hông, một cánh tay; hạ thấp &mdash; nâng cao trên vai</h3>
+            <p>Chuẩn: điểm chạm lý tưởng là phía trước cơ thể, ở độ cao hông, và khoảng cách một cánh tay từ thân người &mdash; thường nằm hơi phía trước so với điểm chạm của cú đánh một tay. Vợt hạ thấp xuống dưới bóng rồi nâng lên qua điểm chạm, và đuôi vung duỗi về phía trước và lên trên, kết thúc phía trên vai.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="phases">
+        <h2>Từng giai đoạn</h2>
+        <p class="sec-intro">Tám giai đoạn, từ đặt tay cầm tới hồi vị. Bài viết chuẩn cung cấp cơ chế; reel ghi lại trình tự ở nhịp tập luyện. Ở nơi bài viết gán vai trò cho hai tay, trang này giữ ngôn ngữ tay dưới/tay trên của bài viết và ghi nhận khẳng định cho bài viết &mdash; xem ghi chú thuật ngữ dưới mục &ldquo;Không thể xác minh&rdquo;.</p>
+        <div class="phase-tabs" role="tablist" aria-label="Các giai đoạn cú trái tay hai tay">
+          <button role="tab" id="tab-grip" aria-controls="panel-grip" aria-selected="true">1 · Đặt tay cầm</button>
+          <button role="tab" id="tab-turn" aria-controls="panel-turn" aria-selected="false">2 · Xoay người</button>
+          <button role="tab" id="tab-stance" aria-controls="panel-stance" aria-selected="false">3 · Tư thế chân &amp; nạp lực</button>
+          <button role="tab" id="tab-drive" aria-controls="panel-drive" aria-selected="false">4 · Đẩy chân + xoay</button>
+          <button role="tab" id="tab-swing" aria-controls="panel-swing" aria-selected="false">5 · Đường vung hạ thấp &mdash; nâng cao</button>
+          <button role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false">6 · Tiếp xúc</button>
+          <button role="tab" id="tab-follow" aria-controls="panel-follow" aria-selected="false">7 · Đuôi vung</button>
+          <button role="tab" id="tab-recovery" aria-controls="panel-recovery" aria-selected="false">8 · Hồi vị</button>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-grip" aria-labelledby="tab-grip">
+          <span class="verdict">Chuẩn: bài viết thư viện</span>
+          <h3>Đặt tay cầm &mdash; hai tay, hai việc, một quyết định khoảng trống</h3>
+          <ul>
+            <li><strong>Chuẩn:</strong> tay dưới đặt ở phần dưới cùng của cán vợt ở mốc 2 hoặc 3, tạo sự ổn định và khả năng đánh slice. Tay trên đặt ở phía trên theo tư thế Eastern forehand, mốc 5 hoặc 6, tạo ra xoáy top-spin. Tóm tắt của bài viết: tay dưới tạo sự ổn định và tay trên tạo xoáy top-spin và điều khiển hướng bóng.</li>
+            <li><strong>Chuẩn:</strong> khoảng cách giữa hai tay là một quyết định kiểm soát. Hai tay sát liền nhau tối đa hóa sự thống nhất nhưng hạn chế sự tự do của cổ tay; một khoảng trống 2&ndash;3 cm cho phép cổ tay hoạt động độc lập, điều một số tay vợt ưa chuộng để đa dạng hóa cú đánh slice. Ma trận chẩn đoán của bài viết thêm trường hợp đối xứng: hai tay khóa chặt lại với nhau, không có khoảng trống, có thể chặn khả năng tạo slice và góc đánh.</li>
+            <li>Bài đăng Facebook đã hỏi: &ldquo;Sát hay hở 2&ndash;3 cm &mdash; xoáy hơn?&rdquo; Theo chính điều khoản của chuẩn, khoảng trống là về sự tự do của cổ tay và đa dạng slice, còn sát liền là về sự thống nhất &mdash; bài viết không khẳng định lựa chọn nào cộng thêm xoáy. Xoáy trong bài viết đến từ vị trí của tay trên và đường hạ thấp &mdash; nâng cao (giai đoạn 5).</li>
+            <li>Không điều nào trong số này đo được trên Djokovic từ reel: ở 360p, hai tay đọc như các khối trên cán vợt, không phải như vị trí mốc. Các con số mốc và khoảng trống ở đây là thông số chung của chuẩn, được ghi nhãn như vậy.</li>
+          </ul>
+          <p class="src">Nguồn: &ldquo;Bài 434: Đánh Backhand Hai Tay Kiểu Drive&rdquo;, Tennis Unified Library (thông số tay cầm); khung hình reel ROLAND-GARROS (hai tay thấy được, mốc không đọc được).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-turn" aria-labelledby="tab-turn" hidden>
+          <span class="verdict">Nguyên lý chuẩn, quan sát trong reel</span>
+          <h3>Xoay người &mdash; cả hai tay đưa vợt ra sau cùng nhau</h3>
+          <ul>
+            <li><strong>Chuẩn:</strong> trong Bài Tập Vai Trò Hai Tay của bài viết, tay dưới khởi xướng đường lùi và tay trên dẫn dắt vung vợt về phía trước &mdash; điểm kiểm tra là hai tay làm việc cùng nhau, không đối kháng với nhau.</li>
+            <li>Reel cho thấy nửa quan sát được của nguyên lý đó: cả hai tay ở trên vợt xuyên suốt cú xoay ở mỗi lần lặp. Không có đường lùi một tay với tay thứ hai nhập vào muộn; vợt ra sau như một khối hai tay, điều làm vung về phía trước thành cú vung hai tay ngay từ đầu.</li>
+            <li>Tay nào khởi xướng không thể căn thời gian từ hình ảnh tập luyện 30 fps &mdash; khẳng định khởi xướng là mô hình huấn luyện của chuẩn, được ghi nhận cho bài viết, không phải số đo khung hình.</li>
+          </ul>
+          <p class="src">Nguồn: &ldquo;Bài 434: Đánh Backhand Hai Tay Kiểu Drive&rdquo;, Tennis Unified Library (Bài Tập Vai Trò Hai Tay); khung hình reel ROLAND-GARROS (quan sát).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-stance" aria-labelledby="tab-stance" hidden>
+          <span class="verdict">Nguyên lý chuẩn, quan sát trong reel</span>
+          <h3>Tư thế chân &amp; nạp lực &mdash; tư thế chân đóng được đặt trước cú vung</h3>
+          <ul>
+            <li><strong>Chuẩn:</strong> tư thế chân đóng phổ biến cho cú đánh hai tay vì nó cho phép xoay tối đa và trọng lượng chuyển đổi hiệu quả. Tư thế chân mở cũng hiệu quả, nơi tay phụ tạo ra sự ổn định mà backhand một tay không có &mdash; tay thứ hai là điều làm tư thế chân mở khả thi ở cánh này.</li>
+            <li>Các khung cho thấy tư thế chân đóng/trung tính được đặt trước mỗi lần lặp, trọng lượng đã nạp để cú xoay ở giai đoạn 4 có điểm tựa để xoay. Việc đặt diễn ra sớm; cú vung không bắt đầu trong lúc bàn chân vẫn đang đến.</li>
+            <li>Không số đo tư thế chân nào (góc bàn chân, độ rộng đế, phân bổ trọng lượng) được khẳng định &mdash; một góc ngang ở nhịp tập luyện cho thấy việc đặt, không phải các lực.</li>
+          </ul>
+          <p class="src">Nguồn: &ldquo;Bài 434: Đánh Backhand Hai Tay Kiểu Drive&rdquo;, Tennis Unified Library (tư thế chân); khung hình reel ROLAND-GARROS (quan sát).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-drive" aria-labelledby="tab-drive" hidden>
+          <span class="verdict">Chuẩn: bài viết thư viện</span>
+          <h3>Đẩy chân + xoay &mdash; cơ thể vung, cánh tay duỗi</h3>
+          <ul>
+            <li><strong>Chuẩn:</strong> backhand hai tay sử dụng cả hai cánh tay và toàn bộ cơ thể để tạo ra sức mạnh: hai chân đẩy từ mặt đất, hông xoay, vai quay, và cả hai cánh tay duỗi thẳng qua bóng. Bài viết nhấn mạnh cánh tay dưới đặc biệt quan trọng, nói rằng nó kéo cơ thể vào cú đánh và tạo sự ổn định.</li>
+            <li><strong>Mô hình lỗi của chuẩn:</strong> không xoay cơ thể đủ dẫn đến vung vợt chủ yếu bằng cánh tay &mdash; ma trận chẩn đoán của bài viết ghép &ldquo;cú đánh thiếu sức mạnh&rdquo; với không đủ xoay cơ thể và kê đơn tập xoay hông và vai trong tư thế chân đóng.</li>
+            <li>Reel nhất quán với trình tự &mdash; đẩy chân và xoay thân đi trước duỗi cánh tay ở mỗi lần lặp &mdash; nhưng khung hình nhịp tập luyện không thể phân bổ lực giữa chân, thân và cánh tay. Không phần trăm nào được khẳng định ở bất cứ đâu trên trang này.</li>
+          </ul>
+          <p class="src">Nguồn: &ldquo;Bài 434: Đánh Backhand Hai Tay Kiểu Drive&rdquo;, Tennis Unified Library (cơ chế cơ thể và ma trận chẩn đoán).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-swing" aria-labelledby="tab-swing" hidden>
+          <span class="verdict">Nguyên lý chuẩn, quan sát trong reel</span>
+          <h3>Đường vung hạ thấp &mdash; nâng cao &mdash; tay trên kéo vợt qua bóng</h3>
+          <ul>
+            <li><strong>Chuẩn:</strong> đối với cú drive có top-spin, vợt hạ thấp xuống dưới bóng rồi nâng lên qua điểm chạm, phủi mặt sau của bóng từ dưới lên trên. Đường hạ thấp &mdash; nâng cao chủ yếu được tạo bởi tay trên, kéo vợt qua bóng.</li>
+            <li><strong>Chuẩn:</strong> vung vợt hai tay thường dài hơn và mạnh hơn so với vung một tay vì cả hai tay đều đóng góp vào việc tăng tốc đầu vợt; vung vợt dài hơn có thể tạo ra nhiều xoáy top-spin hơn nhưng đòi hỏi nhiều thời gian hơn để thực hiện.</li>
+            <li><strong>Mô hình lỗi của chuẩn:</strong> để tay dưới lấn át dẫn đến cú đánh phẳng với ít xoáy top-spin &mdash; ma trận ghép &ldquo;cú đánh thiếu xoáy top-spin&rdquo; với tay dưới lấn át hoặc đường vung vợt quá phẳng và kê đơn kích hoạt tay trên trong vung vợt về phía trước.</li>
+            <li>Bản cắt chuyển động chậm cho thấy đường vung rõ ràng: đầu vợt dưới bóng, nâng lên xuyên qua vùng tiếp xúc. Bản thân tốc độ xoáy không đo được từ các khung này và không được khẳng định.</li>
+          </ul>
+          <p class="src">Nguồn: &ldquo;Bài 434: Đánh Backhand Hai Tay Kiểu Drive&rdquo;, Tennis Unified Library (đường vung vợt); khung hình reel ROLAND-GARROS (quan sát).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-contact" aria-labelledby="tab-contact" hidden>
+          <span class="verdict">Nguyên lý chuẩn, quan sát trong reel</span>
+          <h3>Tiếp xúc &mdash; phía trước, ngang hông, một cánh tay</h3>
+          <ul>
+            <li><strong>Chuẩn:</strong> điểm chạm lý tưởng cho cú đánh drive hai tay là phía trước cơ thể, ở độ cao hông, và khoảng cách một cánh tay từ thân người. Điểm chạm của cú đánh hai tay thường nằm hơi phía trước so với cú đánh một tay, vì tay phụ cung cấp thêm tầm với.</li>
+            <li><strong>Chuẩn:</strong> người chơi tiếp xúc bóng quá về phía sau thường khó tạo ra sức mạnh và xoáy; di chuyển điểm chạm về phía trước, ngay cả chỉ vài cm, có thể cải thiện đáng kể chất lượng cú đánh. Điểm chạm không nhất quán &mdash; điểm chạm thay đổi &mdash; làm cú đánh lanh quanh, thiếu chính xác.</li>
+            <li>Góc ngang là góc nhìn duy nhất đọc tốt giai đoạn này: tiếp xúc diễn ra phía trước thân người ở mỗi lần lặp, ở khoảng độ cao hông, với cánh tay duỗi ra thay vì bị ép sát. Độ cao và khoảng cách chính xác tính bằng cm không đo được từ khung hình chưa hiệu chuẩn và không được khẳng định.</li>
+          </ul>
+          <p class="src">Nguồn: &ldquo;Bài 434: Đánh Backhand Hai Tay Kiểu Drive&rdquo;, Tennis Unified Library (điểm chạm); khung hình reel ROLAND-GARROS (quan sát).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-follow" aria-labelledby="tab-follow" hidden>
+          <span class="verdict">Nguyên lý chuẩn, quan sát trong reel</span>
+          <h3>Đuôi vung &mdash; về phía trước và lên trên, trên vai</h3>
+          <ul>
+            <li><strong>Chuẩn:</strong> đuôi vung duỗi về phía trước và lên trên, kết thúc phía trên vai hoặc gần đầu, với vợt tiếp tục nâng lên và duy trì đường hạ thấp &mdash; nâng cao. Tay trên thường buông lỏng hoặc nới lỏng trong đuôi vung, cho phép vợt duỗi ra một cách tự nhiên.</li>
+            <li><strong>Chuẩn:</strong> người chơi rút ngắn đuôi vung hoặc giảm tốc trước khi chạm bóng sẽ mất xoáy và sức mạnh; thực hành đuôi vung đầy đủ, duỗi dài giúp hình thành thói quen tăng tốc xuyên suốt bóng.</li>
+            <li>Các khung cho thấy điểm kết thúc trên vai ở mỗi lần lặp &mdash; đầu thấy được của cùng đường hạ thấp &mdash; nâng cao bắt đầu dưới bóng. Việc tay trên có buông lỏng ở các lần lặp này không thể phân giải ở 360p và không được khẳng định theo hướng nào.</li>
+          </ul>
+          <p class="src">Nguồn: &ldquo;Bài 434: Đánh Backhand Hai Tay Kiểu Drive&rdquo;, Tennis Unified Library (đuôi vung); khung hình reel ROLAND-GARROS (quan sát).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-recovery" aria-labelledby="tab-recovery" hidden>
+          <span class="verdict">Quan sát từ reel</span>
+          <h3>Hồi vị &mdash; về sẵn sàng, hai tay đặt lại</h3>
+          <ul>
+            <li>Trình bày của bài viết chuẩn kết thúc ở đuôi vung; reel đi xa hơn một bước. Sau mỗi điểm kết thúc, Djokovic hồi vị về vị trí sẵn sàng với cả hai tay trở lại trên vợt trước lần cho bóng tiếp theo &mdash; việc đặt tay cầm của giai đoạn 1 được thiết lập lại, không được giả định.</li>
+            <li>Việc đặt lại đó là mắt xích thực tế giữa các lần lặp: khối hai tay xoay ở giai đoạn 2 chỉ tồn tại nếu cả hai tay đã trở lại trên cán vợt trước quả bóng tiếp theo. Trong các khung, chúng đã trở lại.</li>
+            <li>Không số đo thời gian hay vị trí hồi vị nào được khẳng định &mdash; các lần cho bóng tập luyện đặt nhịp ở đây, không phải một đối thủ.</li>
+          </ul>
+          <p class="src">Nguồn: khung hình reel ROLAND-GARROS (chỉ quan sát).</p>
+        </div>
+      </section>
+
+      <section id="drills">
+        <h2>Chuyển hóa cho tay vợt phong trào &mdash; 3.0 đến 5.0 NTRP</h2>
+        <p class="sec-intro">Bài viết chuẩn nêu trực tiếp một bài tập &mdash; Bài Tập Vai Trò Hai Tay. Hai bài thực hành còn lại dưới đây chuyển hóa các nguyên lý điểm chạm và khoảng cách hai tay của bài viết thành các điểm kiểm tra. Hãy xem các chuyển hóa là ứng dụng huấn luyện của các nguyên lý, không phải can thiệp đã được kiểm chứng.</p>
+        <div class="drill-grid">
+          <div class="drill">
+            <h3>1 · Bài Tập Vai Trò Hai Tay (chuẩn)</h3>
+            <p>Vung vợt bóng ma backhand hai tay trước gương. Tay dưới khởi xướng đường lùi; tay trên dẫn dắt vung vợt về phía trước. Kiểm tra xem hai tay có làm việc cùng nhau, không đối kháng với nhau.</p>
+            <ul>
+              <li>Lặp lại cho đến khi vai trò hai tay trở nên tự động, sau đó thực hành với bóng thật.</li>
+              <li>Điểm kiểm tra: nếu cú đánh phẳng đi, tay dưới đang lấn át &mdash; kích hoạt lại tay trên trong vung vợt về phía trước.</li>
+              <li>Điểm kiểm tra: nếu cú vung toàn cánh tay, cú xoay đang thiếu &mdash; xoay hông và vai, đừng kéo mạnh hơn.</li>
+            </ul>
+          </div>
+          <div class="drill">
+            <h3>2 · Kiểm tra đóng băng điểm chạm</h3>
+            <p>Bạn tập cho bóng sang phía trái tay. Mỗi vài lần lặp, đóng băng tại tiếp xúc và kiểm tra ba tọa độ của chuẩn: phía trước cơ thể, ngang hông, một cánh tay từ thân người.</p>
+            <ul>
+              <li>2&ndash;3 hiệp 10 lần, đóng băng ở lần lặp 3, 6 và 9.</li>
+              <li>Nếu tiếp xúc đã trôi về phía sau, di chuyển nó về phía trước vài cm &mdash; cách sửa nhỏ nhất của chuẩn với hiệu quả lớn nhất.</li>
+              <li>Tiến triển bằng cách bỏ đóng băng và chỉ hô &ldquo;phía trước&rdquo; khi tiếp xúc thật sự ở phía trước.</li>
+            </ul>
+          </div>
+          <div class="drill">
+            <h3>3 · Thử khoảng trống: sát so với 2&ndash;3 cm</h3>
+            <p>Đánh 10 cú drive với hai tay sát nhau, rồi 10 cú với khoảng trống 2&ndash;3 cm. Cảm nhận mỗi cách đặt mua được gì: sự thống nhất khi hai tay sát nhau, sự tự do của cổ tay và đa dạng slice khi có khoảng trống.</p>
+            <ul>
+              <li>Thêm 5 cú trái tay slice ở mỗi cách đặt &mdash; chuẩn ghép &ldquo;không thể tạo slice&rdquo; với hai tay khóa chặt lại với nhau.</li>
+              <li>Theo dõi lực cầm vợt: nếu cả hai tay siết chặt, nới lỏng tay trên và chuyển lực cầm sang tay dưới.</li>
+              <li>Chọn theo ý định, không theo thói quen &mdash; khoảng trống là một công cụ, không phải một quy tắc.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="limits">
+        <h2>Giới hạn đọc khung hình</h2>
+        <div class="plain-list">
+          <ul>
+            <li>Reel nguồn là đoạn clip <strong>tập luyện</strong> 11 giây ở <strong>360p (360&times;640)</strong> từ <strong>một góc ngang</strong>. Nó ghi lại chu trình cú đánh ở nhịp tập luyện pha bóng; nó không cho thấy cú trái tay trong điều kiện thi đấu &mdash; khi đỡ giao bóng, khi chạy, hay khi bị kéo rộng.</li>
+            <li><strong>Các mốc cầm và khoảng trống giữa hai tay không thể xác minh</strong> từ các khung này. Hai tay thấy được như các khối trên cán vợt; vị trí ngón tay trên các mốc cụ thể và khoảng cách 2&ndash;3 cm nằm dưới độ phân giải của hình ảnh. Mọi con số mốc và khoảng trống trên trang này là thông số chung của bài viết chuẩn.</li>
+            <li><strong>Không số đo tốc độ bóng, độ xoáy hay vị trí</strong> nào khả thi từ hình ảnh tập luyện chưa hiệu chuẩn, và không có dữ liệu theo dõi đi kèm reel. Độ cao và khoảng cách tiếp xúc được đọc tương đối so với cơ thể, không tính bằng cm.</li>
+            <li>Chuyển động chậm ở đây là kéo giãn đồng nhất 0,5&times; của hình ảnh 30 fps. Nó hỗ trợ quan sát nhưng không thêm độ phân giải thời gian: tay nào khởi xướng, và lực được chia sẻ giữa hai tay thế nào, không thể được phân giải, xác nhận hay bác bỏ từ reel này.</li>
+            <li>Điều hình ảnh xác lập, nó xác lập tốt: góc ngang giữ toàn thân và cả hai tay trong khung hình, nên trình tự &mdash; xoay, tư thế chân, đường vung, vị trí tiếp xúc, điểm kết thúc, hồi vị &mdash; đọc được từ đầu tới cuối, lần lặp này nối lần lặp khác. Chu trình được ghi lại; các con số tay cầm là của chuẩn, và được ghi nhãn là của chuẩn.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="unverified">
+        <h2>Không thể xác minh</h2>
+        <p class="sec-intro">Nêu rõ ràng, để không điều gì trên trang này mượn uy tín mà nó không có:</p>
+        <div class="plain-list">
+          <ul>
+            <li><strong>Mốc cầm và khoảng trống hai tay của chính Djokovic.</strong> Mốc 2/3 và 5/6 cùng khoảng trống 2&ndash;3 cm là thông số chung của Bài 434 cho cú đánh. Không nguồn nào được tham khảo đo tay cầm của Djokovic, và các khung 360p không thể.</li>
+            <li><strong>Tỉ lệ lực giữa hai tay.</strong> Chuẩn gán vai trò định tính &mdash; tay dưới ổn định, tay trên xoáy top-spin và hướng &mdash; và không đưa ra phần trăm nào. Không nguồn nào được tham khảo định lượng mỗi tay đóng góp bao nhiêu, cho Djokovic hay nói chung.</li>
+            <li><strong>Tốc độ bóng và độ xoáy</strong> cho các lần lặp tập luyện này &mdash; không có dữ liệu theo dõi đi kèm reel, và hình ảnh tập luyện không thể cung cấp chúng.</li>
+            <li><strong>Một điểm thuật ngữ, nêu trung thực:</strong> Bài 434 gọi tay dưới là &ldquo;tay không thuận&rdquo; và tay trên là &ldquo;tay thuận&rdquo; đối với người thuận phải. Điều đó ngược với quy ước thông thường, theo đó tay dưới của cú hai tay của người thuận phải là tay phải (tay thuận). Để tránh nhập sự nhầm lẫn, trang này chỉ dùng <strong>tay dưới/tay trên</strong>, và ghi nhận mọi khẳng định vai trò cho bài viết.</li>
+            <li>Liệu các <strong>lần lặp tập luyện này có đại diện</strong> cho cú trái tay thi đấu của Djokovic &mdash; vị trí đỡ giao bóng, phòng thủ tư thế chân mở, và các quả bóng rộng bị kéo là những vấn đề khác mà một đoạn clip tập luyện không thể nói thay.</li>
+            <li><strong>Hiệu quả</strong> của bài tập &mdash; Bài Tập Vai Trò Hai Tay được bài viết chuẩn nêu tên; hai bài thực hành điểm kiểm tra là chuyển hóa nguyên lý. Không có nghiên cứu đối chứng nào về chúng được tìm.</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer>
+        Nghiên cứu tổng hợp 2026-11-29. Các cơ chế lấy từ chuẩn cú trái tay hai tay Bài 434 của Tennis Unified Library; các con số tay cầm mô tả cú đánh nói chung và không đo trên Djokovic. Reel tập luyện ROLAND-GARROS chỉ ghi lại chu trình cú đánh.
+      </footer>
+    </div>
+
+
+    <script>
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.phase-tabs [role="tab"]'));
+        function select(tab) {
+          tabs.forEach(function (t) {
+            var on = t === tab;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            var panel = document.getElementById(t.getAttribute('aria-controls'));
+            if (panel) panel.hidden = !on;
+          });
+        }
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener('click', function () { select(tab); });
+          tab.addEventListener('keydown', function (e) {
+            var j = null;
+            if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+            if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+            if (j !== null) { e.preventDefault(); select(tabs[j]); tabs[j].focus(); }
+          });
+        });
+      })();
+    </script>
+  
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Điều hướng nghiên cứu">
+      <a href="index-vi.html">← Mục lục nghiên cứu</a>
+      <a href="index-vi.html">Tất cả nghiên cứu</a>
+      <a href="zverev-two-handed-backhand-research-vi.html">Nghiên cứu cú trái tay hai tay Zverev →</a>
+    </nav>
+
+    <footer class="tu-footer">
+      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Unified Library · Tennis Future Lab · <a href="index-vi.html">Mục lục nghiên cứu</a></div>
+    </footer>
+  </div>
+</body>
+</html>
