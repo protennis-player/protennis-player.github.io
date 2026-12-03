@@ -4,7 +4,7 @@
   --card-strong: #1d3140;
   --border: #2b4858;
   --ink: #edf4f7;
-  --ink-muted: #a7b7c2;
+  --ink-muted: #c6d4de;
   --accent: #d4ff14;
   --accent-dark: #a7c600;
   --teal: #67bbba;
@@ -20,8 +20,8 @@ a:hover { color: #f0ff8d; text-decoration: underline; }
 .site-top { min-height: 58px; display: flex; align-items: center; gap: 20px; padding: 10px clamp(16px, 4vw, 52px); background: #0c131a; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
 .brand { color: var(--accent); font: 700 1.15rem/1 "Jost", sans-serif; letter-spacing: .04em; white-space: nowrap; }
 .site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: .88rem; }
-.site-nav a { color: #7f94a6; font-weight: 400; }
-.site-nav > span { color: #7f94a6; font-weight: 400; }
+.site-nav a { color: #a9bac7; font-weight: 400; }
+.site-nav > span { color: #a9bac7; font-weight: 400; }
 .site-nav a:hover { color: var(--ink); }
 .site-nav a.active { color: var(--accent); font-weight: 700; }
 .site-right { margin-left: auto; color: var(--ink-muted); font-size: .8rem; white-space: nowrap; }
