@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<link rel="stylesheet" href="../styles.css">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Nghiên cứu cú lob kỳ diệu của Learner Tien</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#eef2ec; --ink:#1a241c; --muted:#5a6b5e; --line:#d8ddd4;
+  --accent:#1f5c3a; --accent2:#b7792b; --accent-soft:#e3efe6; --warn:#8a2f1f; --warn-bg:#fbeae6;
+  --tag-peer:#1f5c3a; --tag-track:#7a4d12; --tag-coach:#315a7a;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121713; --surface:#1b221c; --surface2:#222b23; --ink:#eef2ec; --muted:#a8b8ab; --line:#334037; --accent:#7bc99a; --accent2:#e0a84f; --accent-soft:#24382a; --warn:#ff9a86; --warn-bg:#3a211c; --tag-peer:#7bc99a; --tag-track:#e0a84f; --tag-coach:#8fc1e8; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.15;margin:0}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+.hero{padding:36px 0 8px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:700;margin:10px 0 12px;max-width:18ch}
+.lede{font-size:1.15rem;color:var(--muted);max-width:68ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.meta span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.85rem}
+section{margin-top:44px}
+section>h2{font-size:1.7rem;margin-bottom:6px}
+section>p.intro{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h3{font-size:1.1rem;margin-bottom:8px}
+.card p{margin:0 0 8px}
+.video-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.video-card video{width:100%;display:block;background:#000;aspect-ratio:9/16;max-height:560px;object-fit:contain}
+.video-body{padding:14px 16px}
+.video-body h3{font-size:1.05rem}
+.video-body p{color:var(--muted);font-size:.93rem;margin:6px 0 10px}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;background:var(--accent);color:#10160f;text-decoration:none;font-weight:700;font-size:.92rem}
+@media(prefers-color-scheme:dark){.btn{color:#0f1a12}}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.sheet{width:100%;border-radius:var(--radius);border:1px solid var(--line);display:block}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid var(--line);margin-bottom:8px;font-weight:500}
+.tag.peer{color:var(--tag-peer);border-color:var(--tag-peer)}
+.tag.track{color:var(--tag-track);border-color:var(--tag-track)}
+.tag.coach{color:var(--tag-coach);border-color:var(--tag-coach)}
+.tag.warn{color:var(--warn);border-color:var(--warn)}
+.takeaways{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.takeaways{grid-template-columns:1fr}}
+.take{border-top:3px solid var(--accent);background:var(--surface);padding:16px;border-radius:0 0 var(--radius) var(--radius);border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.take strong{display:block;font-size:1.02rem;margin-bottom:6px}
+.take p{margin:0;color:var(--muted);font-size:.96rem}
+.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+@media(max-width:760px){.statrow{grid-template-columns:1fr 1fr}}
+.stat{background:var(--accent-soft);border-radius:var(--radius);padding:16px;text-align:center}
+.stat b{display:block;font-family:"Fraunces",serif;font-size:1.7rem;line-height:1}
+.stat span{display:block;font-size:.82rem;color:var(--muted);margin-top:6px}
+.phase{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.phase-num{width:48px;height:48px;border-radius:50%;background:var(--accent);color:#10160f;display:flex;align-items:center;justify-content:center;font-family:"Fraunces",serif;font-weight:700;font-size:1.2rem}
+@media(prefers-color-scheme:dark){.phase-num{color:#0f1a12}}
+.phase h3{font-size:1.2rem;margin-bottom:4px}
+.phase p{margin:0 0 8px}
+.phase ul{margin:6px 0;padding-left:20px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:.95rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--surface2);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+caption{text-align:left;font-weight:700;padding:10px 2px}
+.note{background:var(--surface2);border-radius:var(--radius);padding:14px 16px;font-size:.94rem;margin:14px 0}
+.warnbox{background:var(--warn-bg);border:1px solid var(--warn);border-radius:var(--radius);padding:16px 18px}
+.warnbox h3{color:var(--warn)}
+.warnbox ul{margin:8px 0;padding-left:20px}
+.drill{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.drill-num{flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700}
+ol.sources{padding-left:22px}
+ol.sources li{margin-bottom:10px;font-size:.95rem}
+.small{font-size:.88rem;color:var(--muted)}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.9rem}
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:6px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px;display:flex;align-items:center}
+</style>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  
+  <link rel="canonical" href="https://protennis-player.github.io/research/learner-tien-magic-lob-research-vi.html">
+  <link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/learner-tien-magic-lob-research.html">
+  <link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/learner-tien-magic-lob-research-vi.html">
+  <link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/learner-tien-magic-lob-research.html">
+
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1{color:#14201a}}</style>
+</head>
+<body>
+  <header class="site-top">
+    <span class="brand">Tennis Future Lab</span>
+    <nav class="site-nav" aria-label="Các mục">
+      <a href="../index-vi.html">Nghiên cứu quần vợt</a>
+      <a class="active" href="index-vi.html">Mục lục nghiên cứu</a>
+      <a href="../index-vi.html#stroke-guides">Hướng dẫn cú đánh</a>
+      <a href="taichi-volley-vi.html">Volley Thái Cực</a>
+      <a href="../podcast/index-vi.html">Podcast</a><a href="../library/index-vi.html">Thư Viện Tennis Unified</a>
+      <span class="lang-toggle"><a href="learner-tien-magic-lob-research.html">EN</a> | <a href="learner-tien-magic-lob-research-vi.html" aria-current="page">VI</a></span>
+          </nav>
+    <div class="site-right">Tennis Future Lab</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index-vi.html">Nghiên cứu quần vợt</a> / <a href="index-vi.html">Mục lục nghiên cứu</a> / Nghiên cứu cú lob kỳ diệu của Learner Tien</div>
+  </div>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">Nghiên cứu chuyên sâu · Nghiên cứu tay vợt · Cú lob phòng thủ &amp; cú trái tay hai tay</div>
+  <h1>Nghiên cứu cú lob kỳ diệu của Learner Tien</h1>
+  <p class="lede">Dữ liệu theo dõi, cơ sinh học bình duyệt và một điểm số tại US Open thực sự cho thấy điều gì về tay vợt thuận tay trái 20 tuổi, người đỡ giao bóng như tay vợt top 10 nhưng giao bóng như tay vợt vòng loại — và tay vợt phong trào nên (và không nên) sao chép điều gì từ anh.</p>
+  <div class="meta">
+    <span>Tay vợt: Learner Tien (Mỹ)</span>
+    <span>Ngày nghiên cứu: 3 Dec 2026</span>
+    <span>Đối tượng: Tay vợt phong trào 3.0–5.0, vận động viên trẻ &amp; huấn luyện viên</span>
+    <span>Được gắn nhãn bằng chứng xuyên suốt</span>
+  </div>
+</header>
+
+<!-- VIDEOS FIRST -->
+<section id="video">
+  <h2>Xem trước: điểm số đặc trưng</h2>
+  <p class="intro">Video Facebook US Open, đăng 2 Dec 2026, chú thích “A piece of magic from Learner Tien!”, chữ trên màn hình “Learner Tien 🤝 Entertainment”. Việc xác định trận đấu dưới đây được <strong>suy ra từ bảng tỉ số trên màn hình</strong> — đối thủ không bao giờ được nêu tên trên màn hình. Bảng tỉ số ghi 7–5, 4–6, 3–3, lợi thế thuộc về Tien: Khachanov thắng set 1 7–5, Tien thắng set 2 6–4, và điểm này là break point trên lượt giao bóng của Khachanov ở tỉ số 3–3 trong set 3. Khachanov thắng trận 7–5, 4–6, 6–7(6), 6–1, 6–4 trong 3 giờ 50 phút. Video này chỉ là điểm neo hình ảnh — xem các giới hạn đọc khung hình bên dưới.</p>
+  <div class="grid2">
+    <div class="video-card">
+      <video controls playsinline preload="metadata" src="../media/learner-tien-research/tien_magic_lob.mp4"></video>
+      <div class="video-body">
+        <h3>Tốc độ gốc</h3>
+        <p>22.6 giây · 720×1280 · 30 fps · Video Facebook US Open, 2 Dec 2026</p>
+        <a class="btn" href="../media/learner-tien-research/tien_magic_lob.mp4" download>Tải xuống bản gốc</a>
+      </div>
+    </div>
+    <div class="video-card">
+      <video controls playsinline preload="metadata" src="../media/learner-tien-research/tien_magic_lob_slowmotion_0.5x.mp4"></video>
+      <div class="video-body">
+        <h3>Chuyển động chậm — 0.5×</h3>
+        <p>Cùng điểm số ở nửa tốc độ. Hãy quan sát cú vươn người sang phải, tư thế khom thấp phía sau đường cuối sân, cú xúc bóng hai tay, và đoạn phát lại cho thấy Khachanov chạy vội về đường cuối sân của mình.</p>
+        <a class="btn ghost" href="../media/learner-tien-research/tien_magic_lob_slowmotion_0.5x.mp4" download>Tải xuống chuyển động chậm</a>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:16px">
+    <img class="sheet" src="../media/learner-tien-research/contact_sheet.jpg" alt="Bảng tiếp xúc các khung hình từ điểm số Tien vs Khachanov tại US Open, cho thấy giao bóng, pha bóng, bảng tỉ số ở 3–3 với lợi thế thuộc về Tien, và cú lob phòng thủ"/>
+    <p class="small" style="margin-top:8px">Bảng tiếp xúc — 23 khung hình ở 1 fps từ video. Góc phát sóng rộng từ phía sau đường cuối sân; bảng tỉ số hiện rõ trong các khung hình giữa.</p>
+  </div>
+  <div class="warnbox" style="margin-top:16px">
+    <h3>Giới hạn đọc khung hình — đọc trước khi rút ra kết luận</h3>
+    <ul>
+      <li>Các mặt vát cách cầm vợt, góc khuỷu tay, điểm tiếp xúc và đường vợt <strong>không thể</strong> kiểm chứng từ các khung hình này.</li>
+      <li>Việc cú lob mang xoáy cuộn, xoáy cắt hay quỹ đạo phẳng cũng <strong>không thể</strong> kiểm chứng bằng khung hình — trái bóng rời khỏi khung hình trong đoạn phát lại.</li>
+      <li>Một điểm số từ một trận đấu không chứng minh điều gì về kỹ thuật. Toàn bộ cơ sinh học trên trang này đến từ nghiên cứu bên dưới — các nghiên cứu bình duyệt về cú hai tay và cú lob cộng với nguồn theo dõi và huấn luyện dành riêng cho Tien.</li>
+      <li>Không có phép đo khớp dành riêng cho Tien nào được biết là tồn tại. Không con số khuỷu tay, vai hay khoảng cách tiếp xúc nào trên trang này là phép đo của Tien.</li>
+      <li>Trận đấu chỉ được xác định từ bảng tỉ số. Video không có bình luận nói — chỉ có tiếng đám đông và âm thanh môi trường. Câu bình luận (“Oh he's made it!”) thấy trong một số bản tóm tắt thuộc về âm thanh của bài đăng chéo trên Instagram, không phải video này.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- EXECUTIVE TAKEAWAYS -->
+<section id="takeaways">
+  <h2>Điểm rút ra chính</h2>
+  <p class="intro">Sáu phát hiện, mỗi phát hiện được gắn nhãn theo loại bằng chứng. Ý kiến huấn luyện không bao giờ được trình bày như phép đo.</p>
+  <div class="statrow">
+    <div class="stat"><b>38.9%</b><span>Điểm đỡ giao bóng thắng — hạng 14 trong 163 tay vợt, ảnh chụp 52 tuần lăn (The Drop Shot)</span></div>
+    <div class="stat"><b>177 km/h</b><span>Tốc độ giao bóng một trung bình — hạng 118 trong 130 (The Drop Shot)</span></div>
+    <div class="stat"><b>56.1%</b><span>Tỉ lệ thắng trong các pha bóng từ 10 cú trở lên — pha bóng càng dài càng hay (Tennis Abstract MCP)</span></div>
+    <div class="stat"><b>4,294.7 m</b><span>Quãng đường di chuyển trước Khachanov — hơn đối thủ 411 m (IBM SlamTracker)</span></div>
+  </div>
+  <div class="takeaways">
+    <div class="take"><span class="tag track">Theo dõi thứ cấp</span><strong>Cú đỡ giao bóng là vũ khí</strong><p>Điểm đỡ giao bóng thắng <strong>38.9%</strong> (hạng 14 trong 163 tay vợt) trong ảnh chụp 52 tuần lăn của The Drop Shot (51 trận có số liệu chi tiết, Dec 2024 – Dec 2026); game đỡ giao bóng thắng <strong>24.8%</strong> so với trung bình giải đấu 21%. Dữ liệu do tình nguyện viên ghi chép (Tennis Abstract Match Charting Project, 20 trận) đồng ý về hình dạng: <strong>71.9%</strong> cú đỡ vào sân, <strong>51.6%</strong> trong số đó thắng điểm; đỡ giao bóng hai <strong>86.9%</strong> vào sân và <strong>58.3%</strong> thắng điểm.</p></div>
+    <div class="take"><span class="tag track">Theo dõi thứ cấp</span><strong>Cú giao bóng là cái giá phải trả</strong><p>Giao bóng một trung bình <strong>177 km/h (110 mph)</strong> — hạng 118 trong 130 tay vợt được theo dõi — với giao bóng hai ở 148 km/h. Defector (Jan 2026, theo số liệu ATP) đặt tốc độ tối đa của giao bóng một vào khoảng 110–115 mph, “chậm hơn khoảng một tá mph so với các tay vợt giao bóng mạnh nhất giải đấu”, với số ace ngang số lỗi kép trong năm qua và 78.1% game giao bóng được giữ, hạng 64 toàn giải. Trong năm 2026 anh giữ 79.0% (Tennis Abstract).</p></div>
+    <div class="take"><span class="tag track">Bối cảnh trận đấu</span><strong>Pha bóng càng dài, anh càng hay</strong><p>Dữ liệu pha bóng được ghi chép (Tennis Abstract MCP, 52 tuần gần nhất, 20 trận): tỉ lệ thắng của anh <strong>tăng theo độ dài pha bóng</strong> — 50.3% trong các pha 1–3 cú, 52.8% trong các pha 4–6, 53.1% trong các pha 7–9, và <strong>56.1% trong các pha từ 10 cú trở lên</strong>. Trong trận gặp Khachanov anh di chuyển <strong>4,294.7 m</strong> so với 3,883.6 m của Khachanov (13.3 so với 12.0 m mỗi điểm) — anh chạy nhiều hơn mà vẫn thắng các pha trao đổi dài hơn.</p></div>
+    <div class="take"><span class="tag peer">Bình duyệt</span><strong>Cú hai tay là cú đánh dùng thân người</strong><p>Vận tốc góc khung chậu trung bình trong cú vung về phía trước là <strong>538.5 ± 194.8 °/s</strong> đối với cú hai tay so với 280.7 ± 108.8 °/s đối với cú một tay, với độ xoắn thân người 29.4° so với 20.1° (Genevois et al. 2015). Động cơ thân người đó là thứ giúp một tay vợt đang vươn người, khom thấp vẫn nâng được trái bóng lên cao — nhưng đây là các đối tượng phòng thí nghiệm (tay vợt đại học, huấn luyện viên giàu kinh nghiệm), không phải Tien.</p></div>
+    <div class="take"><span class="tag coach">Huấn luyện</span><strong>Cú lob là vũ khí phòng thủ, không phải pha bóng nổi bật</strong><p>Cú lob phòng thủ mua thời gian từ tư thế thấp, bị kéo giãn: mặt vợt mở, vung về sau tối thiểu, nâng bóng từ chân cong, khâu chuẩn bị giống hệt để ngụy trang, nhắm cao và sâu — lý tưởng là qua phía trái tay của đối thủ (hướng dẫn huấn luyện; tenniskb ART-364). Cú lob xoáy cuộn rơi xuống nhờ hiệu ứng Magnus; cú lob ngắn là món quà cho cú đập. Điểm số kỳ diệu là hình học cú lob phòng thủ chuẩn mực, được thực hiện dưới áp lực của break point.</p></div>
+    <div class="take"><span class="tag warn">Đính chính quan trọng</span><strong>Anh KHÔNG thắng Next Gen ATP Finals 2024</strong><p>Một số bản tóm tắt gọi Tien là nhà vô địch Next Gen 2024. Anh là <strong>á quân</strong> tại Jeddah năm 2024, thua trận chung kết trước João Fonseca 2–4, 4–3(10–8), 4–0, 4–2. Anh <strong>thắng giải năm 2025</strong>, đánh bại Alexander Blockx 4–3(4), 4–2, 4–1 với tư cách hạt giống số một — nhà vô địch thứ 8, và người Mỹ thứ 2 sau Brandon Nakashima (2022). Bất kỳ nguồn nào gọi anh là nhà vô địch 2024 đều sai.</p></div>
+  </div>
+</section>
+
+<!-- PHASE BREAKDOWN -->
+<section id="phases">
+  <h2>Phân tích theo từng giai đoạn</h2>
+  <p class="intro">Điểm số, chia thành sáu giai đoạn, cùng kỹ thuật đằng sau mỗi giai đoạn. Sự thật trận đấu có nguồn từ IBM / US Open; cơ chế đến từ huấn luyện và bình duyệt — không điều nào được đo trên Tien.</p>
+
+  <div class="phase"><div class="phase-num">1</div><div>
+    <span class="tag track">Bối cảnh trận đấu · có nguồn</span>
+    <h3>Cú giao bóng và pha bóng</h3>
+    <p>Khachanov giao bóng ở tỉ số 3–3 trong set ba, đang bị break point. Màn hình IBM trên sân ghi tốc độ giao bóng trực tiếp là <strong>125 mph</strong> (97 mph trong phần phát lại). Một pha bóng từ đường cuối sân hình thành; Khachanov, tay vợt đánh mạnh hơn, quyết định tiến lên lưới và đến khoảng đường giao bóng xa. Quyết định đó là toàn bộ điểm số: một tay vợt lên lưới đối đầu một tay vợt cứu bóng, với tay vợt cứu bóng bị kéo giãn và khoảng trống phía sau tay vợt lên lưới đang mở.</p>
+    <p>Bối cảnh từ số liệu trận đấu: Khachanov giao bóng mạnh hơn (9 ace so với 8 của Tien) nhưng Tien thắng nhiều cú thắng điểm hơn (55 so với 48) và tận dụng 5 trong 14 break point. Điểm này là một trong năm điểm đó.</p>
+  </div></div>
+
+  <div class="phase"><div class="phase-num">2</div><div>
+    <span class="tag coach">Huấn luyện · cú lob phòng thủ</span>
+    <h3>Cú vươn người</h3>
+    <p>Tien bị kéo rộng sang phải và xuống thấp, phía sau đường cuối sân của mình, trong tư thế khom. Đây là vị trí quen thuộc của cú lob phòng thủ: bóng đến nhanh, tay vợt mất thăng bằng, và một cú đánh qua người dọc dây hay chéo sân sẽ cần một cú đánh sạch mà anh không có thời gian thực hiện. Các hướng dẫn huấn luyện đồng ý về nhiệm vụ ở đây — <strong>mua thời gian</strong>: nâng bóng lên cao và sâu, thu hồi về giữa sân trong khi bóng còn trên không, và để đối thủ xử lý một trái bóng rơi xuống từ trên cao.</p>
+    <p>Lý do Tien giỏi ở đúng vị trí này: lối chơi của anh được xây dựng trên khả năng cứu bóng. Defector gọi anh là một “tay vợt phản công cừ khôi”, người chuyển hướng các cú đánh mạnh một cách có chủ đích, “luôn đánh từ tư thế mở và duy trì nhiều trạng thái cân bằng kết hợp trong khi chạy nước rút.” Cú vươn người không phải tai nạn trong lối chơi của anh; đó là nơi anh sống.</p>
+  </div></div>
+
+  <div class="phase"><div class="phase-num">3</div><div>
+    <span class="tag coach">Huấn luyện + bình duyệt</span>
+    <h3>Cú xúc bóng — hai tay, thấp, nâng lên</h3>
+    <p>Từ tư thế khom, Tien xúc trái bóng lên bằng <strong>cả hai tay vẫn giữ trên vợt</strong> và nâng nó cao qua tay vợt trên lưới. Đây không phải cú đánh qua hai chân — anh đối mặt với lưới trong suốt cú đánh — và không phải cú bỏ nhỏ: Khachanov đã ở trên lưới, và Tien quan sát một trái bóng cao rơi xuống phía sau đối thủ.</p>
+    <p>Bối cảnh bình duyệt cho lý do hai tay quan trọng ở đây: cú hai tay là chuỗi động lực kín, tạo ra nhiều tốc độ vợt từ độ xoay thân người hơn cú một tay (Stepien et al. 2011: vận tốc cán vợt từ độ xoay thân người lúc tiếp xúc là 2.09 m/s đối với cú hai tay so với 0.94 m/s đối với cú một tay). Một tay vợt bị kéo giãn với ít khoảng trống cho cánh tay vẫn có thể nâng bóng nếu thân người làm công việc — đó là lý do cấu trúc khiến cú lob phòng thủ hai tay là cú đánh có tỉ lệ thành công cao hơn cú lob một tay từ cùng tư thế khom. <em>Đó là sự thật về họ cú đánh, không phải phép đo của Tien.</em></p>
+  </div></div>
+
+  <div class="phase"><div class="phase-num">4</div><div>
+    <span class="tag peer">Bình duyệt + huấn luyện</span>
+    <h3>Quỹ đạo — độ cao, độ xoáy và cú rơi</h3>
+    <p>Cú lob bay cao đến mức đoạn phát lại, quay từ góc cao bên hông, cho thấy sân trống với trái bóng ra ngoài khung hình phía trên. Nguồn huấn luyện về cú lob xoáy cuộn (tenniskb ART-364, cú thuận tay): vợt bắt đầu 0.5–1.0 m dưới điểm tiếp xúc, đường vung 35–50° so với mặt ngang, mặt vợt hơi đóng 5–10°, điểm tiếp xúc hơi lùi hơn so với cú đánh — và độ xoáy cuộn sau đó làm bóng rơi xuống nhờ hiệu ứng Magnus, điều khiến cú lob xoáy cuộn rơi vào trong đường cuối sân thay vì bay dài ra ngoài.</p>
+    <p>Bằng chứng bình duyệt gần nhất là liên quan đến cú lob, không phải nghiên cứu về cú lob: Rigozzi et al. (2021, <em>Int J Sports Sci Coach</em>) đo hoạt động cơ cẳng tay qua các cú thuận tay phẳng, xoáy cuộn và lob ở 8–9 tay vợt trưởng thành giàu kinh nghiệm. Hoạt động cơ duỗi cổ tay quay (extensor carpi radialis) chuẩn hóa đỉnh là 121 (phẳng), 272 (xoáy cuộn) và <strong>273 (lob)</strong>; cơ gấp cổ tay quay (flexor carpi radialis) là 125 / 301 / <strong>303</strong>. Cú lob đòi hỏi cẳng tay gần như cùng mức nỗ lực như cú thuận tay xoáy cuộn — nó không phải cú đánh nhẹ — trong khi tốc độ bóng xếp hạng phẳng nhanh nhất, rồi xoáy cuộn, rồi lob. <em>Nghiên cứu cú thuận tay, người trưởng thành giàu kinh nghiệm, thiết bị đeo — không phải Tien, không phải cú trái tay, và không phải cú lob phòng thủ dưới áp lực thi đấu.</em></p>
+    <ul>
+      <li>Cú lob phòng thủ (huấn luyện): quỹ đạo phẳng, độ cao và độ sâu tối đa, mua thời gian; ngụy trang bằng khâu chuẩn bị giống hệt.</li>
+      <li>Cú lob xoáy cuộn tấn công (huấn luyện): thấp hơn và nhanh hơn, rơi xuống nhanh; hiệu quả nhất khi đối thủ ở trong khoảng 2–3 m từ lưới.</li>
+      <li>Mục tiêu (huấn luyện): nhắm qua phía trái tay của đối thủ — cú đập yếu hơn — và đủ sâu để cú đập phải được đánh trong khi di chuyển lùi.</li>
+    </ul>
+  </div></div>
+
+  <div class="phase"><div class="phase-num">5</div><div>
+    <span class="tag track">Bối cảnh trận đấu · có nguồn</span>
+    <h3>Cú rơi — và break point</h3>
+    <p>Đoạn phát lại cho thấy Khachanov chạy vội về đường cuối sân của mình, mờ nhòe, trong khi trái bóng vẫn còn trên sân. Cận cảnh cho thấy Tien nhìn lên, cánh tay phải duỗi thẳng, miệng mở, dõi theo trái bóng. Đám đông reo lên. Tien thắng điểm — break point, dẫn 4–3 trong set ba.</p>
+    <p>Điều điểm số không quyết định: set đấu. Khachanov đòi lại break và thắng loạt tiebreak set ba 7–6(6) — Tien đã dẫn 4–1 trong đó — rồi thắng 16 trong 21 điểm đầu tiên của set bốn và khép lại trận đấu 7–5, 4–6, 6–7(6), 6–1, 6–4. Điểm số kỳ diệu là một break point đã thắng, không phải một trận đấu đã thắng, và bài viết nói rõ điều đó: thất bại đầu tiên trong sự nghiệp của Tien ở set năm, sau khi đi 5–0 ở các trận năm set.</p>
+  </div></div>
+
+  <div class="phase"><div class="phase-num">6</div><div>
+    <span class="tag warn">Cảnh báo</span>
+    <h3>Điều điểm số KHÔNG cho thấy</h3>
+    <p>Không mặt vát cách cầm vợt, không góc khớp, không tốc độ xoáy, không góc phóng, không điểm rơi — trái bóng ra ngoài khung hình trong đoạn phát lại, vì vậy điểm rơi chính xác không thể đọc được từ video. Độ xoáy của cú lob được suy ra từ mô tả huấn luyện về họ cú đánh, không phải được đo. Điểm số là một break point trong một trận đấu; nó chứng minh Tien có thể đánh cú này dưới áp lực, và không chứng minh điều gì về tần suất anh đánh nó, tần suất nó thành công, hay cú lob trung bình của anh trông như thế nào. Không có số liệu thống kê nào về tần suất hay tỉ lệ thành công của cú lob của Tien trong bất kỳ bộ dữ liệu công khai nào được tìm thấy.</p>
+  </div></div>
+</section>
+
+<!-- BENCHMARKS -->
+<section id="benchmarks">
+  <h2>Bảng chuẩn — số liệu chính xác có nguồn</h2>
+  <p class="intro">Ba loại bằng chứng khác nhau. Bảng A là chính Tien, từ theo dõi thứ cấp. Bảng B là trận đấu, từ SlamTracker chính thức của IBM. Bảng C–D là các chuẩn họ cú đánh bình duyệt — đối tượng phòng thí nghiệm. Không bao giờ đọc một con số phòng thí nghiệm như một con số của Tien.</p>
+
+  <table>
+    <caption>A · Theo dõi mùa giải Tien — ảnh chụp lăn của The Drop Shot (các giải từ 3 Dec 2024 – 2 Dec 2026; 51 trận có số liệu chi tiết) và các mùa giải đấu của Tennis Abstract <span class="tag track">Theo dõi thứ cấp</span></caption>
+    <thead><tr><th>Chỉ số</th><th class="num">Tien</th><th>Bối cảnh trong cùng bộ dữ liệu</th></tr></thead>
+    <tbody>
+      <tr><td>Điểm đỡ giao bóng thắng</td><td class="num"><strong>38.9%</strong></td><td>Hạng 14 trong 163 tay vợt; điểm đỡ giao bóng thắng (sân lợi thế) 41.1%, hạng 22 trong 232</td></tr>
+      <tr><td>Game đỡ giao bóng thắng</td><td class="num"><strong>24.8%</strong></td><td>Trung bình giải đấu 21% (predictionist, 54 trận); break point tận dụng 42.8%</td></tr>
+      <tr><td>Điểm đỡ giao bóng một thắng / điểm đỡ giao bóng hai thắng</td><td class="num"><strong>31.2% / 51.7%</strong></td><td>Đỡ giao bóng hai là con số đẳng cấp — hơn một nửa điểm đỡ giao bóng hai được thắng</td></tr>
+      <tr><td>Tốc độ giao bóng một trung bình</td><td class="num"><strong>177 km/h</strong></td><td>Hạng 118 trong 130 tay vợt; giao bóng hai 148 km/h</td></tr>
+      <tr><td>Mùa giải 2026 (Tennis Abstract)</td><td class="num"><strong>34–22 (60.7%)</strong></td><td>56 trận; giữ giao bóng 79.0%, phá giao bóng 24.4%; giao bóng một vào 62.2%, thắng điểm giao bóng một 71.3%, thắng điểm giao bóng hai 49.9%; SPW 63.2%, RPW 38.3%, TPW 50.7%, DR 1.04; kết quả tốt nhất vô địch Geneva</td></tr>
+      <tr><td>Mùa giải 2025 (Tennis Abstract)</td><td class="num"><strong>36–23 (61.0%)</strong></td><td>59 trận; giữ giao bóng 77.7%, phá giao bóng 24.1%; RPW 37.4%; kết quả tốt nhất vô địch (2×) — Metz + Next Gen Finals</td></tr>
+      <tr><td>Sự nghiệp, cấp độ giải đấu (Tennis Abstract)</td><td class="num"><strong>76–52 (59.4%)</strong></td><td>128 trận; giữ giao bóng 77.6%, phá giao bóng 23.7%; RPW 37.6%; DR 1.00</td></tr>
+      <tr><td>Cân bằng giao bóng / đỡ giao bóng (predictionist, 54 trận)</td><td class="num">Giữ 79% / phá 24%</td><td>Trung bình giải đấu giữ 82% / phá 21% — kém 3 điểm ở giao bóng, hơn 3 điểm ở đỡ giao bóng; ace 5.9/trận so với 6.4 toàn giải; lỗi kép 4.0/trận so với 2.6 toàn giải</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Phạm vi bao phủ khác nhau theo nguồn và không được trộn lẫn: các mùa giải đấu của Tennis Abstract (56 trận năm 2026) bao gồm Davis Cup; thành tích chỉ vòng đấu chính của TennisDB là 32–20 năm 2026 (52 trận) và 67–47 cả sự nghiệp; 36–24 của predictionist (60 trận) bao gồm các giải đấu đồng đội. Trang này sử dụng Tennis Abstract cho bảng mùa giải và nêu rõ điều đó. Con số 32–19 của The Drop Shot là cửa sổ 51 trận có số liệu chi tiết của riêng họ.</p>
+
+  <table style="margin-top:20px">
+    <caption>B · Trận gặp Khachanov — IBM SlamTracker, vòng 16 US Open, sân Louis Armstrong, thứ Hai 7 Sep 2026 (các cột: Khachanov | Tien) <span class="tag track">Bối cảnh trận đấu</span></caption>
+    <thead><tr><th>Chỉ số</th><th class="num">Khachanov</th><th class="num">Tien</th><th>Ghi chú</th></tr></thead>
+    <tbody>
+      <tr><td>Ace / Lỗi kép</td><td class="num">9 / 7</td><td class="num">8 / 8</td><td>Giao bóng ngang nhau, lỗi gần ngang nhau</td></tr>
+      <tr><td>Giao bóng một vào sân</td><td class="num">105/168 (63%)</td><td class="num">93/155 (60%)</td><td>—</td></tr>
+      <tr><td>% thắng điểm giao bóng một</td><td class="num">77/105 (73%)</td><td class="num">66/93 (71%)</td><td>—</td></tr>
+      <tr><td>% thắng điểm giao bóng hai</td><td class="num">28/63 (44%)</td><td class="num">28/62 (45%)</td><td>—</td></tr>
+      <tr><td>Điểm trên lưới thắng</td><td class="num">25/41 (61%)</td><td class="num"><strong>34/43 (79%)</strong></td><td>Tien lên lưới nhiều hơn — và thắng nhiều hơn ở đó. Việc gán cột đã được kiểm chứng với một nguồn thứ hai; cách hiển thị của trang IBM bị xáo trộn.</td></tr>
+      <tr><td>Break point thắng</td><td class="num">9/12 (75%)</td><td class="num">5/14 (36%)</td><td>Tien tạo ra nhiều cơ hội hơn, tận dụng ít hơn</td></tr>
+      <tr><td>Điểm đỡ giao bóng thắng</td><td class="num">61/155 (39%)</td><td class="num">63/168 (38%)</td><td>—</td></tr>
+      <tr><td>Cú thắng điểm / Lỗi tự đánh hỏng</td><td class="num">48 / 56</td><td class="num"><strong>55</strong> / 55</td><td>Tien đánh nhiều cú thắng điểm hơn với cùng số lỗi</td></tr>
+      <tr><td>Tổng điểm thắng</td><td class="num">166</td><td class="num">157</td><td>Tổng cộng 323 điểm</td></tr>
+      <tr><td>Quãng đường di chuyển</td><td class="num">3,883.6 m</td><td class="num"><strong>4,294.7 m</strong></td><td>12.0 m so với 13.3 m mỗi điểm — Tien chạy nhiều hơn 411 m</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Tỉ số chung cuộc: Khachanov thắng Tien 7–5, 4–6, 6–7(6), 6–1, 6–4 trong 3 giờ 50 phút. Tien dẫn 4–1 trong loạt tiebreak set ba; Khachanov thắng 16 trong 21 điểm đầu tiên của set bốn.</p>
+
+  <div class="note"><strong>Dữ liệu đỡ giao bóng &amp; pha bóng được ghi chép — Tennis Abstract Match Charting Project, 52 tuần gần nhất, cập nhật 30 Nov 2026 (20 trận được ghi chép — <em>do tình nguyện viên ghi chép, KHÔNG phải chính thức</em>):</strong> đỡ giao bóng vào sân <strong>71.9%</strong>, đỡ giao bóng vào sân thắng điểm <strong>51.6%</strong>, cú thắng điểm khi đỡ 2.6%, chỉ số thống trị khi đỡ 2.30, cú cắt khi đỡ 9.6%; đỡ giao bóng một vào sân 67.7%, thắng 47.4%, RDI 2.27; đỡ giao bóng hai vào sân <strong>86.9%</strong>, thắng <strong>58.3%</strong>, RDI 2.33. Độ dài pha bóng 4.5 cú; tỉ lệ thắng theo độ dài pha bóng 1–3: <strong>50.3%</strong>, 4–6: <strong>52.8%</strong>, 7–9: <strong>53.1%</strong>, 10+: <strong>56.1%</strong>; cú thắng điểm thuận tay mỗi trận 7.3, cú thắng điểm trái tay mỗi trận 4.6; cú cắt trái tay 11.1%.</div>
+
+  <table style="margin-top:20px">
+    <caption>C · Chuẩn cú hai tay so với cú một tay — tổng quan Genevois et al. 2015 <span class="tag peer">Bình duyệt</span></caption>
+    <thead><tr><th>Phép đo</th><th class="num">Một tay</th><th class="num">Hai tay</th><th>Nguồn / mẫu</th></tr></thead>
+    <tbody>
+      <tr><td>Vận tốc góc khung chậu trung bình, vung về phía trước</td><td class="num">280.7 ± 108.8 °/s</td><td class="num"><strong>538.5 ± 194.8 °/s</strong></td><td>Akutagawa &amp; Kojima 2005, qua Genevois — khoảng gấp đôi đối với cú hai tay</td></tr>
+      <tr><td>Độ xoắn thân người</td><td class="num">20.1°</td><td class="num">29.4°</td><td>Fanchiang et al. 2013, qua Genevois</td></tr>
+      <tr><td>Góc tách lúc tiếp xúc</td><td class="num">+9.2 ± 7.2°</td><td class="num">−6.4 ± 4.3°</td><td>Stepien et al. 2011, qua Genevois (định nghĩa theo phép trừ của tổng quan)</td></tr>
+      <tr><td>Độ xoay vai cần thiết khi tăng tốc</td><td class="num" colspan="2">Cú hai tay cần độ xoay vai nhiều hơn 12% so với cú một tay</td><td>Fanchiang et al. 2013, via Genevois</td></tr>
+      <tr><td>Góc khuỷu tay lúc va chạm — xoáy cuộn (chỉ báo cáo cú một tay)</td><td class="num"><strong>≈164°</strong></td><td class="num">—</td><td>Elliott et al. 1989; Reid &amp; Elliott 2002, qua Genevois — duỗi thẳng, rõ ràng không khóa cứng</td></tr>
+      <tr><td>Vận tốc cán vợt từ độ xoay thân người lúc tiếp xúc</td><td class="num">0.94 m/s (SD 0.61)</td><td class="num"><strong>2.09 m/s (SD 0.50)</strong></td><td>Stepien et al. 2011 (10 huấn luyện viên, phòng thí nghiệm, bóng xốp, tư thế đứng đóng, chỉ giai đoạn tăng tốc)</td></tr>
+    </tbody>
+  </table>
+
+  <table style="margin-top:20px">
+    <caption>D · Độ căn chỉnh vai &amp; hông ở cuối vung về sau, và độ xoay góc trong quá trình tăng tốc — Reid &amp; Elliott 2002 / Bảng 2 Genevois <span class="tag peer">Bình duyệt</span></caption>
+    <thead><tr><th>Phép đo</th><th class="num">Một tay</th><th class="num">Hai tay</th><th>Nguồn / mẫu</th></tr></thead>
+    <tbody>
+      <tr><td>Độ căn chỉnh vai, cuối vung về sau — đánh chéo / dọc dây</td><td class="num">117.2° / 120.9°</td><td class="num">79.5° / 87.2°</td><td>Reid &amp; Elliott 2002, 18 tay vợt đại học nam, trên sân (qua Genevois 2015)</td></tr>
+      <tr><td>Độ căn chỉnh hông, cuối vung về sau — đánh chéo / dọc dây</td><td class="num">90.1° / 88.5°</td><td class="num">58.0° / 68.8°</td><td>Cùng nghiên cứu — cú hai tay xoay hông ít hơn nhiều</td></tr>
+      <tr><td>Độ xoay vai trong quá trình tăng tốc — Stepien 2011 (DL)</td><td class="num">30.1° (10.6)</td><td class="num">71.1° (13.8)</td><td>9 huấn luyện viên nam giàu kinh nghiệm (bảng tổng quan)</td></tr>
+      <tr><td>Độ xoay hông trong quá trình tăng tốc — Stepien 2011 (DL)</td><td class="num">19.0° (6.9)</td><td class="num">47.4° (10.3)</td><td>Cùng nghiên cứu</td></tr>
+      <tr><td>Độ xoay vai trong quá trình tăng tốc — Fanchiang 2013 (DL, nam)</td><td class="num">51.0° (16.0)</td><td class="num">85.0° (12.0)</td><td>5 tay vợt đại học nam</td></tr>
+      <tr><td>Độ xoay hông trong quá trình tăng tốc — Fanchiang 2013 (DL, nam)</td><td class="num">26.0° (22.0)</td><td class="num">59.0° (12.0)</td><td>Cùng nghiên cứu</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Trung bình (SD) ở nơi được hiển thị. Sức mạnh của cú hai tay đến từ độ xoay thân người và vai; sức mạnh của cú một tay đến từ các đoạn cánh tay. Tải trọng cột sống chạy theo chiều ngược lại: lớn hơn ở cú hai tay so với cú một tay (Kawasaki et al. 2005, qua Genevois).</p>
+
+  <div class="grid2" style="margin-top:16px">
+    <div class="card"><span class="tag peer">Bình duyệt · Rigozzi 2021</span><h3>Cú lob không phải cú đánh nhẹ</h3><p>Rigozzi, Cox, Vio, Martens &amp; Poronnik (2021, <em>Int J Sports Sci Coach</em> 17:123–133): 8–9 tay vợt trưởng thành giàu kinh nghiệm, thiết bị đeo, cú thuận tay. Hoạt động cơ cẳng tay chuẩn hóa đỉnh — cơ duỗi cổ tay quay: phẳng <strong>121</strong>, xoáy cuộn <strong>272</strong>, lob <strong>273</strong>; cơ gấp cổ tay quay: phẳng <strong>125</strong>, xoáy cuộn <strong>301</strong>, lob <strong>303</strong>. Tốc độ bóng xếp hạng phẳng nhanh nhất, rồi xoáy cuộn, rồi lob. Một cú lob tốn cẳng tay gần như cùng mức nỗ lực như cú thuận tay xoáy cuộn — khác biệt là quỹ đạo, không phải nỗ lực.</p><p class="small">Không tìm thấy nghiên cứu cơ sinh học cú lob phòng thủ chuyên dụng nào được bình duyệt. Bằng chứng hệ thống gần nhất là Siboro et al. (2026) về cơ sinh học xoáy cuộn — 7 nghiên cứu (3 thuận tay, 3 trái tay, 1 giao bóng) — không tách riêng cú lob.</p></div>
+    <div class="card"><span class="tag track">Theo dõi thứ cấp · Fault or Fiction</span><h3>Cú trái tay của anh nằm ở đâu</h3><p>Fault or Fiction / TennisViz (TDI), “Backhand Breakdown”, 7 Aug 2026 (trung bình ATP 52 tuần, loại trừ Grand Slams): Tien nằm ở <strong>đầu phẳng hơn của phổ tốc độ–độ xoáy của cú trái tay</strong>, cùng với Tommy Paul và Ugo Humbert. Tốc độ cú trái tay trung bình chính xác (mph) và độ xoáy (rpm) của anh chỉ xuất hiện trong hình ảnh biểu đồ phân tán, không phải trong văn bản bài báo — vì vậy chúng <strong>không được trích dẫn ở đây</strong>, theo cùng quy tắc như nghiên cứu Musetti.</p><p class="small">Mô tả của nhà phân tích (Hugh Clarke, TennisViz, Dec 2024, chung kết Next Gen): cú thuận tay “chuẩn mực hiện đại”, làm phẳng tốt với vung về sau dài hơn và cổ tay yên tĩnh; giao bóng là cú trượt 165 km/h (102 mph), “cú trượt 162 km/h lén lút”; “sử dụng lợi thế tay trái tốt để kéo giãn tay vợt thuận tay phải và khiến họ phải bỏ một tay khỏi cú trái tay.” Ý kiến, không phải phép đo.</p></div>
+  </div>
+
+  <div class="note"><strong>Các nghiên cứu mới hơn (sau 2015).</strong> Ruiz-Malagón et al. (2022, 20 tay vợt thi đấu nam, cảm biến quán tính): không có khác biệt đáng kể 1HBH so với 2HBH về tốc độ bóng hay độ chính xác. Không tìm thấy nghiên cứu cơ sinh học bình duyệt nào về chính Tien. Không tìm thấy nghiên cứu cơ sinh học cú lob phòng thủ bình duyệt nào.</div>
+</section>
+
+<!-- GRIP -->
+<section id="grip">
+  <h2>Cách cầm vợt — và những điều chưa được xác lập</h2>
+  <p class="intro">Không có bài học cầm vợt của Tien, không có phỏng vấn thiết bị của Tien, và không có phép đo mặt vát nào được công bố. Phần này nêu điều đã biết, điều là huấn luyện chung, và điều không nguồn nào xác lập.</p>
+  <div class="grid3">
+    <div class="card"><span class="tag track">Bối cảnh trận đấu · có nguồn</span><h3>Điều đã biết</h3><p><strong>Thuận tay trái, trái tay hai tay</strong> — hồ sơ thi đấu của ATP/Wikipedia. Chiều cao <strong>5 ft 11 in (1.80 m)</strong>, 160 lbs. Cú thuận tay của anh được mô tả (tóm tắt lối chơi của Wikipedia, thứ cấp) là cú vung dài tạo độ cao qua lưới và độ xoáy; cú trái tay của anh tương đối phẳng hơn cú thuận tay — đôi khi kém ổn định hơn, nhưng ít bị tấn công hơn trong các pha bóng. Anh ưa thích cú trái tay dọc dây và chuyển hướng nhịp độ của đối thủ thay vì tự tạo nhịp độ.</p><p><strong>Giao bóng:</strong> cú trượt tay trái ra ngoài là mẫu mà các nhà phân tích mô tả — Clarke (Dec 2024): cú trượt 165 km/h (102 mph), “cú trượt 162 km/h lén lút”, dùng để kéo giãn tay vợt thuận tay phải. Vị trí giao bóng mang tính khái quát hơn là chính xác từng điểm (lối chơi Wikipedia).</p></div>
+    <div class="card"><span class="tag coach">Đồng thuận huấn luyện</span><h3>Huấn luyện chung nói gì (không phải Tien)</h3><p>Cặp cách cầm vợt hai tay tiêu chuẩn trong tài liệu huấn luyện là tay thuận gần continental với tay không thuận Eastern thuận tay, điều chỉnh theo mục tiêu. Đồng thuận về cách cầm vợt cho cú lob phòng thủ là continental đến eastern với mặt vợt mở lúc tiếp xúc, vung về sau tối thiểu, và nâng bóng từ chân cong. <strong>Không điều nào trong số này được đo trên Tien.</strong> Đó là mặc định của họ cú đánh, được đưa vào để độc giả biết tiêu chuẩn là gì — và rằng các mặt vát của chính Tien là chưa biết.</p><p><strong>Cách cầm vợt thuận tay:</strong> không tìm thấy nguồn nào nêu mặt vát thuận tay của Tien. Không khẳng định semi-western, western hay eastern cho anh.</p></div>
+    <div class="card"><span class="tag warn">Không thể kiểm chứng</span><h3>Điều không nguồn nào xác lập</h3><p><strong>Các mặt vát cách cầm vợt:</strong> thuận tay, trái tay (cả hai tay), cú cắt và cú lob — không mặt vát nào được đo hay ước tính đáng tin cậy qua ảnh cho Tien.</p><p><strong>Vị trí ngón cái, độ xòe ngón tay, mặt vát gót tay:</strong> không tìm thấy nguồn uy tín nào.</p><p><strong>Kích thước cách cầm vợt, mẫu vợt, dây vợt và độ căng:</strong> không tìm thấy thông số kỹ thuật nào được xác nhận công khai.</p><p><strong>Tốc độ và độ xoáy cú trái tay dưới dạng con số văn bản:</strong> chỉ có trên biểu đồ trong biểu đồ phân tán của Fault or Fiction — không được trích dẫn. Bất kỳ con số mph/rpm cú trái tay nào của Tien trên mạng mà không trích dẫn bộ dữ liệu gốc đều chưa được kiểm chứng.</p></div>
+  </div>
+</section>
+
+<!-- MATCH CONTEXT + BACKGROUND -->
+<section id="context">
+  <h2>Trong các trận đấu và cách anh đến đây</h2>
+  <div class="grid2">
+    <div class="card"><span class="tag track">Bối cảnh trận đấu · có nguồn</span><h3>Hành trình US Open 2026 — và trận đấu đã kết thúc nó</h3>
+      <p><strong>Vòng 1:</strong> thắng Nuno Borges 6–4, 6–1, 6–2. <strong>Vòng 2:</strong> thắng Gaël Monfils 6–3, 6–4, 6–3 — trận Grand Slam thứ 201 và cuối cùng của Monfils; Monfils vừa bước sang tuổi 40, tay vợt lớn tuổi nhất thắng một trận US Open kể từ Jimmy Connors năm 1992. <strong>Vòng 3:</strong> thắng Jakub Mensik (hạt giống 17) 6–3, 1–6, 6–7(2), 6–3, 6–4 trong 3 giờ 24 phút. <strong>Vòng 4:</strong> thua Karen Khachanov 7–5, 4–6, 6–7(6), 6–1, 6–4 trong 3 giờ 50 phút, sân Louis Armstrong, thứ Hai 7 Sep 2026.</p>
+      <p><strong>Tay vợt Mỹ trẻ nhất vào vòng 4 US Open kể từ Andy Roddick năm 2002.</strong> Anh đã 5–0 trong các trận năm set trước trận này; đây là thất bại đầu tiên trong sự nghiệp của anh ở set năm (hiện 5–1 ở các trận năm set tại Slam).</p>
+      <p><strong>Mùa giải 2026 (Tennis Abstract):</strong> 34–22, kết quả tốt nhất là vô địch Geneva. Các kết quả khác năm 2026: bán kết Canadian Open (kết quả Masters tốt nhất; thua Ben Shelton), vòng 4 Indian Wells (thua Sinner), chung kết Bắc Kinh (thua Sinner), bán kết Delray Beach, Davis Cup gặp Czechia (thắng Mensik, thua Lehečka), Laver Cup (thắng Cobolli, thua Zverev), Six Kings Slam tại Riyadh (thay Sinner bị chấn thương), vòng 16 Vienna, vòng 16 Thượng Hải, vòng 32 Paris Masters (trận cuối cùng trước nghiên cứu này, thua Van Assche 7–6(4), 6–4 ngày 4 Nov 2026).</p>
+      <p><strong>Hồ sơ thời khắc quyết định (predictionist, 2026):</strong> set quyết định 16–7, tiebreak 19–7 — những pha kết thúc căng thẳng là nơi anh hay nhất.</p>
+    </div>
+    <div class="card"><span class="tag coach">Bối cảnh phát triển</span><h3>Từ sân cộng đồng Irvine đến hạng 12</h3>
+      <p><strong>Sinh ngày 2 Dec 2005, Irvine, California</strong> — anh bước sang tuổi 21 vào ngày video này được đăng, và 20 tuổi tại trận đấu ngày 7 Sep. Cha Khuong Dan Tien (luật sư bất động sản) và mẹ Huyen Tien (giáo viên toán), người tị nạn Hoa — người Hoa gốc Việt — đã rời miền Nam Việt Nam. Tên của anh, Learner, tôn vinh nghề dạy học của mẹ; em gái anh tên Justice, theo nghề luật của cha. Cha anh huấn luyện anh đến khoảng 10–11 tuổi trên các sân cộng đồng ở Irvine; anh thắng giải đấu đầu tiên lúc 5 tuổi tại Racquet Club of Irvine.</p>
+      <p><strong>Học tại nhà, tốt nghiệp trung học lúc 16 tuổi;</strong> vô địch USTA Boys' 18s tại Kalamazoo năm 2022 và 2023 (suất đặc cách vào US Open; lần ra mắt vòng đấu chính năm 2022 là tay vợt nam trẻ nhất kể từ Donald Young năm 2005); theo học USC; chuyển sang chuyên nghiệp tháng Nov 2023. Chung kết đơn trẻ Grand Slam năm 2023: Australian Open (thua Blockx) và US Open.</p>
+      <p><strong>Huấn luyện viên:</strong> Michael Chang (gia nhập tháng Jul 2025) và huấn luyện viên đồng hành Erik Kortland (từ tháng Jul 2025); trước đó là Eric Diaz (–2025). Ảnh hưởng của Chang, theo hồ sơ: cải thiện lối chơi toàn sân và tư duy chuyển đổi / tiếp cận lưới — phần lối chơi mà cú lob này thuộc về.</p>
+      <p><strong>Thứ hạng cao nhất trong sự nghiệp hạng 12 vào ngày 10 Aug 2026; hạng 22 tính đến 3 Dec 2026; người Mỹ hạng 6.</strong> Hai danh hiệu ATP: Metz 2025 (thắng Cameron Norrie 6–3, 3–6, 7–6(6), từ thế bị dẫn 1–5 trong loạt tiebreak quyết định — thiếu niên Mỹ đầu tiên vô địch một giải ATP kể từ Andy Roddick năm 2002) và Geneva 2026 (thắng Mariano Navone 3–6, 6–3, 7–5 ngày 23 May 2026, danh hiệu sân đất nện đầu tiên, nhà vô địch Geneva trẻ nhất kể từ Marc Rosset năm 1989). Australian Open 2025: thắng hạt giống số 5 Daniil Medvedev ở vòng 2 trong năm set (6–3, 7–6(4), 6–7(8), 1–6, 7–6(10–7), 4 giờ 50 phút, kết thúc lúc 3 giờ sáng), vào vòng 4 (thua Sonego). Australian Open 2026: thắng Medvedev lần nữa ở vòng 4, 6–4, 6–0, 6–3 — set 6–0 đầu tiên Medvedev từng thua tại một giải major — và vào tứ kết Slam đầu tiên, tay vợt nam trẻ nhất vào tứ kết Australian Open kể từ Nick Kyrgios năm 2015 (thua Zverev). Đối đầu với Medvedev 3–1.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DRILLS -->
+<section id="drills">
+  <h2>Chuyển đổi cho tay vợt phong trào: sao chép cú đỡ giao bóng và khả năng cứu bóng</h2>
+  <p class="intro">Dành cho tay vợt 3.0–5.0 NTRP. Các bài tập này là tài liệu từ nguồn huấn luyện — không phải chương trình tập luyện cá nhân của Tien, vốn không được công bố.</p>
+
+  <div class="drill"><div class="drill-num">1</div><div><span class="tag coach">Bài tập đỡ giao bóng</span><h3 style="font-size:1.05rem">Đỡ được cú đầu tiên — sâu về phía trái tay</h3><p style="margin:4px 0">Đồng đội giao bóng từ đường cuối sân; nhiệm vụ duy nhất của bạn là đưa cú đỡ vào sân, sâu, về góc trái tay của người giao bóng. <strong>3 hiệp 12 lần.</strong> Tỉ lệ đỡ giao bóng vào sân được ghi chép của Tien là 71.9% — kỹ năng đầu tiên không phải sức mạnh, mà là sự hiện diện.</p></div></div>
+  <div class="drill"><div class="drill-num">2</div><div><span class="tag coach">Bài tập lob</span><h3 style="font-size:1.05rem">Cú lob bị kéo giãn — cao và sâu</h3><p style="margin:4px 0">Đồng đội ở trên lưới đưa bóng rộng và thấp cho bạn; từ tư thế khom, nâng bóng lên cao và sâu qua phía trái tay của họ, rồi thu hồi về giữa sân trong khi bóng còn trên không. <strong>15 lần lặp lại.</strong> Độ cao trước, độ sâu sau, ngụy trang bằng cách giữ khâu chuẩn bị giống hệt cú đánh qua người.</p></div></div>
+  <div class="drill"><div class="drill-num">3</div><div><span class="tag coach">Bài tập pha bóng</span><h3 style="font-size:1.05rem">Thang độ dài pha bóng</h3><p style="margin:4px 0">Pha bóng hợp tác: điểm chỉ được thắng khi nó vượt qua 10 cú. Tỉ lệ thắng của Tien tăng theo độ dài pha bóng (50.3% ở 1–3 cú, 56.1% ở 10+) — hãy tập ở lại trong điểm thay vì kết thúc sớm. <strong>Ai đến 5 điểm trước thì thắng.</strong></p></div></div>
+  <div class="drill"><div class="drill-num">4</div><div><span class="tag coach">Bài tập phòng thủ</span><h3 style="font-size:1.05rem">Đặt lại, đừng đánh liều</h3><p style="margin:4px 0">Đồng đội đánh mạnh vào các góc của bạn; khi bị kéo rộng và thấp, không cố đánh qua người — nâng một cú lob phòng thủ cao, thu hồi, và chơi cú tiếp theo. Đếm xem bạn kéo dài được bao nhiêu pha bóng quá 8 cú. <strong>20 trái bóng.</strong></p></div></div>
+  <div class="drill"><div class="drill-num">5</div><div><span class="tag coach">Bài tập tay vợt lên lưới</span><h3 style="font-size:1.05rem">Lob tay vợt giao bóng–lên lưới</h3><p style="margin:4px 0">Đồng đội giao bóng và theo lên lưới; cú đỡ của bạn là cú lob xoáy cuộn chìm qua phía trái tay của họ. Đối thủ phải ở trong khoảng 2–3 m từ lưới thì cú lob xoáy cuộn mới phát huy tác dụng. <strong>15 lần đỡ.</strong></p></div></div>
+
+  <div class="card" style="margin-top:20px"><h3>Suy nghĩ vung vợt phù hợp với bằng chứng</h3>
+    <ul style="margin:6px 0;padding-left:20px">
+      <li>Đỡ giao bóng sâu và đưa được bóng đầu tiên vào sân — 71.9% vào sân là nền tảng; các cú thắng điểm đến sau trong pha bóng, không phải từ cú đỡ.</li>
+      <li>Khi bị kéo giãn rộng và thấp, hãy nâng bóng lên — đừng hất cổ tay cho một cú đánh qua người mà bạn không thể thực hiện. Độ cao và độ sâu mua thời gian mà chân bạn cần.</li>
+      <li>Nhắm cú lob qua phía trái tay và sâu. Cú lob ngắn là món quà cho cú đập; cú lob sâu buộc đối thủ phải đập trong khi di chuyển lùi.</li>
+      <li>Ngụy trang cú lob bằng khâu chuẩn bị giống hệt — cùng động tác đưa vợt về sau như cú đánh, rồi nâng bóng. Nếu tay vợt trên lưới đọc được sớm, họ đã lùi về.</li>
+      <li>Thu hồi trong khi bóng còn trên không. Giá trị của cú lob là thời gian nó mua được; hãy dùng thời gian đó để trở về giữa sân.</li>
+      <li>Ở lại trong các pha bóng. Tỉ lệ thắng của anh tăng theo độ dài pha bóng — kiên nhẫn là vũ khí, không phải phương án dự phòng.</li>
+    </ul>
+  </div>
+
+  <div class="warnbox" style="margin-top:16px"><h3>KHÔNG sao chép</h3>
+    <ul>
+      <li><strong>Không sao chép cú giao bóng.</strong> Giao bóng một trung bình 177 km/h và tốc độ tối đa ~110–115 mph là phần yếu nhất trong lối chơi của anh — sao chép nó có nghĩa là sao chép cái giá phải trả, không phải vũ khí. Cú giao bóng của anh hiệu quả vì cú đỡ và pha bóng của anh trả giá cho nó; của bạn sẽ không làm được vậy.</li>
+      <li><strong>Không đánh cú lob ngắn.</strong> Đồng thuận huấn luyện nói thẳng: cú lob ngắn là món quà cho cú đập. Nếu bạn không thể nâng bóng sâu, hãy chặn bóng thấp thay vào đó.</li>
+      <li><strong>Không hất cổ tay trên các trái bóng bị kéo giãn.</strong> Một cú hất muộn thêm một bộ phận chuyển động đúng lúc tiếp xúc cần sạch — và cú lob vốn đã đòi hỏi nỗ lực cẳng tay ở mức xoáy cuộn (Rigozzi 2021).</li>
+      <li><strong>Không đuổi theo các con số đỡ giao bóng của anh.</strong> 38.9% điểm đỡ giao bóng thắng (hạng 14 trong 163) và 86.9% cú đỡ giao bóng hai vào sân là đầu ra đẳng cấp giải đấu. Hãy đuổi theo hình dạng — sâu, vào sân, về phía trái tay — không phải các tỉ lệ phần trăm.</li>
+      <li><strong>Không cho rằng độ xoay thân người của cú hai tay là miễn phí.</strong> Genevois: tải trọng cột sống lớn hơn ở cú hai tay so với cú một tay. Hãy xây dựng sức mạnh thân người trước khi đuổi theo độ xoay.</li>
+      <li><strong>Không coi một điểm số là một hệ thống.</strong> Cú lob kỳ diệu là một break point trong một trận đấu mà anh đã thua. Hãy sao chép khả năng cứu bóng và cú đỡ; pha bóng nổi bật là phần thưởng, không phải phương pháp.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- DISAGREEMENTS + COULD NOT VERIFY -->
+<section id="limits">
+  <h2>Bất đồng &amp; không thể kiểm chứng</h2>
+  <p class="intro">Được công bố rõ ràng, để không điều gì trên trang này ám chỉ sự chắc chắn hơn mức các nguồn mang lại.</p>
+  <details open><summary>Bất đồng giữa các nguồn</summary>
+    <ul>
+      <li><strong>Năm vô địch Next Gen:</strong> một số bản tóm tắt gọi Tien là nhà vô địch Next Gen ATP Finals 2024. Anh là á quân năm 2024 (thua Fonseca) và vô địch năm 2025 (thắng Blockx). Khẳng định năm 2024 là sai.</li>
+      <li><strong>Số cú thắng điểm, trận Khachanov:</strong> IBM SlamTracker ghi 48–55 (Khachanov–Tien). Một bản tóm tắt thứ cấp báo cáo 77–66 nghiêng về Khachanov. Hai con số không thể cùng đúng; IBM là nguồn chính và được sử dụng ở đây.</li>
+      <li><strong>Điểm trên lưới thắng, trận Khachanov:</strong> cách hiển thị của trang IBM xen kẽ các giá trị; việc gán được sử dụng ở đây (Khachanov 25/41, Tien 34/43) đã được kiểm chứng chéo với nguồn thứ hai qua break point và tổng điểm.</li>
+      <li><strong>Thành tích mùa giải theo phạm vi bao phủ:</strong> năm 2026 là 34–22 (Tennis Abstract, cấp độ giải đấu bao gồm Davis Cup), 32–20 (TennisDB, chỉ vòng đấu chính), và 36–24 (predictionist, bao gồm các giải đấu đồng đội). Các cửa sổ bao phủ khác nhau, không phải mâu thuẫn. Không bao giờ trộn lẫn chúng.</li>
+      <li><strong>Tiền thưởng:</strong> Wikipedia liệt kê $5,874,440 (cập nhật 2 Nov 2026); TennisDB liệt kê $5,925,218 (cập nhật 3 Dec 2026). Ngày khác nhau; con số mới hơn được sử dụng trong phần bối cảnh cùng với ngày của nó.</li>
+      <li><strong>Cách diễn đạt tốc độ giao bóng:</strong> “tốc độ tối đa ~100–115 mph” (lối chơi Wikipedia) so với “giao bóng một trung bình 177 km/h” (The Drop Shot) so với “dao động quanh 110–115 mph vào ngày tốt” (Defector) — tốc độ tối đa so với trung bình, không phải mâu thuẫn. Không trích dẫn cái này như cái kia.</li>
+      <li><strong>Số danh hiệu sự nghiệp:</strong> 2 danh hiệu ATP (Metz 2025, Geneva 2026). Một số trang theo dõi liệt kê 3, tính cả danh hiệu Next Gen ATP Finals 2025. Trang này chỉ tính danh hiệu ATP.</li>
+    </ul>
+  </details>
+  <details open><summary>Không thể kiểm chứng</summary>
+    <ul>
+      <li>Tốc độ cú trái tay trung bình chính xác của Tien (mph) và độ xoáy (rpm) dưới dạng con số đã kiểm chứng văn bản; cú thắng điểm / lỗi tự đánh hỏng trái tay chính xác của anh mỗi trận; bất kỳ % đánh chéo so với dọc dây nào của mùa giải; bất kỳ trung bình cú trái tay dành riêng cho Slam nào của Hawk-Eye / Infosys.</li>
+      <li>Các mặt vát cách cầm vợt (thuận tay, trái tay cả hai tay, cú cắt, cú lob), vị trí ngón cái, độ xòe ngón tay, mặt vát gót tay, kích thước cách cầm vợt, mẫu vợt, dây vợt và độ căng.</li>
+      <li>Góc khớp, tốc độ đầu vợt, khoảng cách tiếp xúc, góc phóng hay điểm rơi của cú lob kỳ diệu — hay của bất kỳ cú đánh nào của Tien — dưới dạng phép đo cá nhân.</li>
+      <li>Bất kỳ nghiên cứu cơ sinh học cú lob phòng thủ bình duyệt nào; bất kỳ nghiên cứu cơ sinh học bình duyệt nào dành riêng cho Tien; tần suất hay tỉ lệ thành công của cú lob của Tien.</li>
+      <li>Cơ chế cú bỏ nhỏ với chi tiết kỹ thuật cho Tien.</li>
+      <li>Điểm rơi chính xác của cú lob trong video (trái bóng ra ngoài khung hình trong đoạn phát lại).</li>
+      <li>Các con số đồ họa thông tin trên mạng xã hội / Tennis Insights cho Tien (chỉ mục lục, không có phương pháp, không có bảng dữ liệu chính).</li>
+    </ul>
+  </details>
+</section>
+
+<!-- SOURCES -->
+<section id="sources">
+  <h2>Nguồn</h2>
+  <p class="intro">Mọi con số trên trang này đã được đọc trên một trang trực tiếp vào 3 Dec 2026. “Đã kiểm chứng trực tiếp” = đọc trong trình duyệt nghiên cứu; “mục lục” = đọc qua truy xuất mục lục web.</p>
+  <h3 style="margin:14px 0 8px">Bình duyệt</h3>
+  <ol class="sources">
+    <li>Genevois C, Reid M, Rogowski I, Crespo M. Performance Factors Related to the Different Tennis Backhand Groundstrokes: A Review. <em>J Sports Sci Med</em> 2015;14(1):194–202. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4306773/">pmc.ncbi.nlm.nih.gov/articles/PMC4306773</a> — đã kiểm chứng trực tiếp.</li>
+    <li>Stepien A, Bober T, Zawadzki J. The Kinematics of Trunk and Upper Extremities in One-Handed and Two-Handed Backhand Stroke. <em>J Hum Kinetics</em> 2011;30:37–47. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3588639/">pmc.ncbi.nlm.nih.gov/articles/PMC3588639</a> — mục lục.</li>
+    <li>Ruiz-Malagón EJ et al. Kinematics differences between one-handed and two-handed tennis backhand using gyroscopes. <em>Int J Racket Sports Sci</em> 2022;4(1):16–24. <a href="https://investigacion.unirioja.es/documentos/6306e5e3a6b0df1b17fc333a?lang=en">investigacion.unirioja.es</a> — mục lục.</li>
+    <li>Rigozzi C, Cox J, Vio GA, Martens WL, Poronnik P. The effect of spin level and ball exit speed on forearm muscle activity in the tennis forehand stroke. <em>Int J Sports Sci Coach</em> 2021;17:123–133. DOI 10.1177/17479541211007611 — mục lục.</li>
+    <li>Siboro et al. Tổng quan hệ thống về cơ sinh học xoáy cuộn, 2026 (7 nghiên cứu: 3 thuận tay, 3 trái tay, 1 giao bóng) — mục lục. Không tách riêng cú lob.</li>
+  </ol>
+  <h3 style="margin:14px 0 8px">Dữ liệu dành riêng cho Tien (theo dõi thứ cấp)</h3>
+  <ol class="sources" start="6">
+    <li>The Drop Shot. Learner Tien Stats — ảnh chụp lăn, các giải từ 3 Dec 2024 – 2 Dec 2026; 51 trận có số liệu chi tiết. <a href="https://dropshotft.com/players/learner-tien/stats?mode=atp">dropshotft.com/players/learner-tien/stats</a> — đã kiểm chứng trực tiếp.</li>
+    <li>Tennis Abstract. Learner Tien — Match Results, Splits, and Analysis; Tour-Level Seasons; Match Charting Project về đỡ giao bóng &amp; pha bóng (52 tuần gần nhất, cập nhật 30 Nov 2026, 20 trận được ghi chép). <a href="https://www.tennisabstract.com/cgi-bin/player.cgi?p=LearnerTien">tennisabstract.com/cgi-bin/player.cgi?p=LearnerTien</a> — đã kiểm chứng trực tiếp.</li>
+    <li>IBM SlamTracker / US Open. Khachanov vs Tien, vòng 16, 7 Sep 2026 — số liệu trận đấu. <a href="https://www.usopen.org/en_US/scores/stats/1403.html">usopen.org/en_US/scores/stats/1403.html</a> — đã kiểm chứng trực tiếp.</li>
+    <li>Reed A. Backhand Breakdown. Fault or Fiction, 7 Aug 2026 (Insights by TennisViz, powered by TDI). <a href="https://faultorfiction.substack.com/p/backhand-breakdown">faultorfiction.substack.com/p/backhand-breakdown</a> — đã kiểm chứng trực tiếp.</li>
+    <li>TennisDB. Learner Tien ATP Singles Ranking, Stats &amp; Match Record (cập nhật 3 Dec 2026). <a href="https://tennis-db.com/players/26/learner-tien">tennis-db.com/players/26/learner-tien</a> — mục lục.</li>
+    <li>predictionist. Learner Tien: Ranking, Stats &amp; Results (cập nhật 24 Nov 2026). <a href="https://predictionist.com/tennis/players/learner-tien/">predictionist.com/tennis/players/learner-tien</a> — mục lục.</li>
+  </ol>
+  <h3 style="margin:14px 0 8px">Báo cáo giải đấu &amp; uy tín</h3>
+  <ol class="sources" start="12">
+    <li>Learner Tien. Wikipedia (tóm tắt thứ cấp; tiểu sử, lối chơi, sự nghiệp). <a href="https://en.wikipedia.org/wiki/Learner_Tien">en.wikipedia.org/wiki/Learner_Tien</a> — đã kiểm chứng trực tiếp.</li>
+    <li>ATP Staff. Learner Tien finds late surge to overcome Cameron Norrie and capture maiden ATP Tour title in Metz. ATP Tour, 8 Nov 2025. <a href="https://www.atptour.com/en/news/tien-norrie-metz-2025-final">atptour.com</a> — đã kiểm chứng trực tiếp.</li>
+    <li>Báo cáo trận đấu US Open: Tien thắng Monfils, thắng Mensik; Khachanov thắng Tien, vòng 16, 7 Sep 2026 — usopen.org — mục lục.</li>
+  </ol>
+  <h3 style="margin:14px 0 8px">Nguồn huấn luyện &amp; phân tích</h3>
+  <ol class="sources" start="15">
+    <li>Defector. Learner Tien Is The Brightest Pupil, 22 Jan 2026. <a href="https://defector.com/learner-tien-is-the-brightest-pupil">defector.com</a> — đã kiểm chứng trực tiếp.</li>
+    <li>Clarke H. Phân tích Next Gen ATP Finals (cú thuận tay, cú trượt giao bóng, lợi thế tay trái của Tien). TennisViz, Dec 2024 — mục lục. (Mô tả của nhà phân tích, không phải phép đo.)</li>
+    <li>Tennis Knowledgebase. The Forehand Topspin Lob — Arcing the Ball Over Opponents (ART-364). <a href="https://tenniskb.github.io/Tenniskb-10%20Pillars/ART-364-forehand-topspin-lob-arcing-ball-over-opponents.html">tenniskb.github.io</a> — mục lục.</li>
+    <li>Tennis Knowledgebase. Chapter 11: Aerial Conquest — The Topspin Lob and the Scissor-Kick Smash. <a href="https://tenniskb.github.io/book/TUC/chapter-11-aerial-conquest/">tenniskb.github.io/book/TUC/chapter-11-aerial-conquest</a> — mục lục.</li>
+    <li>MyTennisExpert. Tennis Lob: Offensive and Defensive Technique Guide — mục lục. (Huấn luyện; cú lob phòng thủ so với cú lob xoáy cuộn, ngụy trang, mặt vợt mở, nâng bóng từ chân cong.)</li>
+    <li>WhatCanU. Hướng dẫn Tennis Lob — mục lục. (Huấn luyện; cú lob phòng thủ cao và sâu, nhắm qua phía trái tay, cú lob ngắn là món quà cho cú đập.)</li>
+  </ol>
+  <p class="small">Video: Video Facebook US Open 2394370264722465, đăng 2 Dec 2026 — Tien vs Khachanov (suy ra từ bảng tỉ số), 7–5, 4–6, 3–3, lợi thế thuộc về Tien. Bài đăng chéo: video Instagram DgdGHpdRxfW. Ảnh bìa: Learner Tien tại US Open 2024, tác giả Hameltion, Wikimedia Commons, CC BY-SA 4.0.</p>
+</section>
+
+<footer>
+  <p>Nghiên cứu cú lob kỳ diệu của Learner Tien · Nghiên cứu chuyên sâu được biên soạn 3 Dec 2026 · Quy tắc bằng chứng: các chuẩn bình duyệt, dữ liệu dành riêng cho Tien đã kiểm chứng và mô tả huấn luyện được giữ riêng biệt xuyên suốt; các khẳng định không thể kiểm chứng được liệt kê, không bao giờ trộn lẫn.</p>
+</footer>
+
+</div>
+
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Điều hướng nghiên cứu">
+      <a href="index-vi.html">← Mục lục nghiên cứu</a>
+      <a href="index-vi.html">Tất cả nghiên cứu</a>
+      <a href="zverev-two-handed-backhand-research-vi.html">Nghiên cứu cú trái tay hai tay của Zverev →</a>
+    </nav>
+
+    <footer class="tu-footer">
+      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Future Lab · <a href="index-vi.html">Mục lục nghiên cứu</a></div>
+    </footer>
+  </div>
+</body>
+</html>

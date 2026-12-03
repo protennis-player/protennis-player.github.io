@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../styles.css">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Learner Tien Magic Lob Research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#eef2ec; --ink:#1a241c; --muted:#5a6b5e; --line:#d8ddd4;
+  --accent:#1f5c3a; --accent2:#b7792b; --accent-soft:#e3efe6; --warn:#8a2f1f; --warn-bg:#fbeae6;
+  --tag-peer:#1f5c3a; --tag-track:#7a4d12; --tag-coach:#315a7a;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121713; --surface:#1b221c; --surface2:#222b23; --ink:#eef2ec; --muted:#a8b8ab; --line:#334037; --accent:#7bc99a; --accent2:#e0a84f; --accent-soft:#24382a; --warn:#ff9a86; --warn-bg:#3a211c; --tag-peer:#7bc99a; --tag-track:#e0a84f; --tag-coach:#8fc1e8; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.15;margin:0}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+.hero{padding:36px 0 8px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:700;margin:10px 0 12px;max-width:18ch}
+.lede{font-size:1.15rem;color:var(--muted);max-width:68ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.meta span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.85rem}
+section{margin-top:44px}
+section>h2{font-size:1.7rem;margin-bottom:6px}
+section>p.intro{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h3{font-size:1.1rem;margin-bottom:8px}
+.card p{margin:0 0 8px}
+.video-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.video-card video{width:100%;display:block;background:#000;aspect-ratio:9/16;max-height:560px;object-fit:contain}
+.video-body{padding:14px 16px}
+.video-body h3{font-size:1.05rem}
+.video-body p{color:var(--muted);font-size:.93rem;margin:6px 0 10px}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;background:var(--accent);color:#10160f;text-decoration:none;font-weight:700;font-size:.92rem}
+@media(prefers-color-scheme:dark){.btn{color:#0f1a12}}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.sheet{width:100%;border-radius:var(--radius);border:1px solid var(--line);display:block}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid var(--line);margin-bottom:8px;font-weight:500}
+.tag.peer{color:var(--tag-peer);border-color:var(--tag-peer)}
+.tag.track{color:var(--tag-track);border-color:var(--tag-track)}
+.tag.coach{color:var(--tag-coach);border-color:var(--tag-coach)}
+.tag.warn{color:var(--warn);border-color:var(--warn)}
+.takeaways{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.takeaways{grid-template-columns:1fr}}
+.take{border-top:3px solid var(--accent);background:var(--surface);padding:16px;border-radius:0 0 var(--radius) var(--radius);border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.take strong{display:block;font-size:1.02rem;margin-bottom:6px}
+.take p{margin:0;color:var(--muted);font-size:.96rem}
+.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+@media(max-width:760px){.statrow{grid-template-columns:1fr 1fr}}
+.stat{background:var(--accent-soft);border-radius:var(--radius);padding:16px;text-align:center}
+.stat b{display:block;font-family:"Fraunces",serif;font-size:1.7rem;line-height:1}
+.stat span{display:block;font-size:.82rem;color:var(--muted);margin-top:6px}
+.phase{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.phase-num{width:48px;height:48px;border-radius:50%;background:var(--accent);color:#10160f;display:flex;align-items:center;justify-content:center;font-family:"Fraunces",serif;font-weight:700;font-size:1.2rem}
+@media(prefers-color-scheme:dark){.phase-num{color:#0f1a12}}
+.phase h3{font-size:1.2rem;margin-bottom:4px}
+.phase p{margin:0 0 8px}
+.phase ul{margin:6px 0;padding-left:20px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:.95rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--surface2);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+caption{text-align:left;font-weight:700;padding:10px 2px}
+.note{background:var(--surface2);border-radius:var(--radius);padding:14px 16px;font-size:.94rem;margin:14px 0}
+.warnbox{background:var(--warn-bg);border:1px solid var(--warn);border-radius:var(--radius);padding:16px 18px}
+.warnbox h3{color:var(--warn)}
+.warnbox ul{margin:8px 0;padding-left:20px}
+.drill{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.drill-num{flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700}
+ol.sources{padding-left:22px}
+ol.sources li{margin-bottom:10px;font-size:.95rem}
+.small{font-size:.88rem;color:var(--muted)}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.9rem}
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:6px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px;display:flex;align-items:center}
+</style>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  
+  <link rel="canonical" href="https://protennis-player.github.io/research/learner-tien-magic-lob-research.html">
+  <link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/learner-tien-magic-lob-research.html">
+  <link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/learner-tien-magic-lob-research-vi.html">
+  <link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/learner-tien-magic-lob-research.html">
+
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1{color:#14201a}}</style>
+</head>
+<body>
+  <header class="site-top">
+    <span class="brand">Tennis Future Lab</span>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../index.html">Tennis Research</a>
+      <a class="active" href="index.html">Research Index</a>
+      <a href="../index.html#stroke-guides">Stroke Guides</a>
+      <a href="taichi-volley.html">Taichi Volley</a>
+      <a href="../podcast/index.html">Podcast</a><a href="../library/index.html">Tennis Unified Library</a>
+      <span class="lang-toggle"><a href="learner-tien-magic-lob-research.html" aria-current="page">EN</a> | <a href="learner-tien-magic-lob-research-vi.html">VI</a></span>
+          </nav>
+    <div class="site-right">Tennis Future Lab</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Learner Tien Magic Lob Research</div>
+  </div>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">Deep Research · Player Study · Defensive Lob &amp; the Two-Handed Backhand</div>
+  <h1>Learner Tien Magic Lob Research</h1>
+  <p class="lede">What the tracking data, peer-reviewed biomechanics, and one US Open point actually show about the 20-year-old left-hander who returns like a top-10 player and serves like a qualifier — and what club players should (and should not) copy from him.</p>
+  <div class="meta">
+    <span>Player: Learner Tien (USA)</span>
+    <span>Research date: 3 Dec 2026</span>
+    <span>Audience: Club players 3.0–5.0, juniors &amp; coaches</span>
+    <span>Evidence-labelled throughout</span>
+  </div>
+</header>
+
+<!-- VIDEOS FIRST -->
+<section id="video">
+  <h2>Watch first: the signature point</h2>
+  <p class="intro">US Open Facebook reel, posted 2 Dec 2026, captioned “A piece of magic from Learner Tien!”, overlay “Learner Tien 🤝 Entertainment”. The match identification below is <strong>inferred from the on-screen score bug</strong> — the opponent is never named on screen. Score bug reads 7–5, 4–6, 3–3, AD to Tien: Khachanov took set 1 7–5, Tien set 2 6–4, and this point is a break point on Khachanov's serve at 3–3 in set 3. Khachanov won the match 7–5, 4–6, 6–7(6), 6–1, 6–4 in 3 h 50 min. This reel is a visual anchor only — see the frame-reading limits below.</p>
+  <div class="grid2">
+    <div class="video-card">
+      <video controls playsinline preload="metadata" src="../media/learner-tien-research/tien_magic_lob.mp4"></video>
+      <div class="video-body">
+        <h3>Original speed</h3>
+        <p>22.6 seconds · 720×1280 · 30 fps · US Open Facebook reel, 2 Dec 2026</p>
+        <a class="btn" href="../media/learner-tien-research/tien_magic_lob.mp4" download>Download original</a>
+      </div>
+    </div>
+    <div class="video-card">
+      <video controls playsinline preload="metadata" src="../media/learner-tien-research/tien_magic_lob_slowmotion_0.5x.mp4"></video>
+      <div class="video-body">
+        <h3>Slow motion — 0.5×</h3>
+        <p>Same point at half speed. Watch the stretch wide to his right, the low crouch behind the baseline, the two-handed scoop, and the replay that shows Khachanov sprinting back toward his own baseline.</p>
+        <a class="btn ghost" href="../media/learner-tien-research/tien_magic_lob_slowmotion_0.5x.mp4" download>Download slow-mo</a>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:16px">
+    <img class="sheet" src="../media/learner-tien-research/contact_sheet.jpg" alt="Contact sheet of frames from the Tien vs Khachanov US Open point, showing the serve, the rally, the score bug at 3–3 with advantage to Tien, and the defensive lob"/>
+    <p class="small" style="margin-top:8px">Contact sheet — 23 frames at 1 fps from the reel. Wide broadcast angle from behind the baseline; the score bug is visible in the middle frames.</p>
+  </div>
+  <div class="warnbox" style="margin-top:16px">
+    <h3>Frame-reading limits — read before drawing conclusions</h3>
+    <ul>
+      <li>Grip bevels, elbow angle, contact point, and racket path <strong>cannot</strong> be verified from these frames.</li>
+      <li>Whether the lob carries topspin, slice, or flat trajectory <strong>cannot</strong> be frame-verified either — the ball leaves the frame in the replay.</li>
+      <li>One point from one match proves nothing about technique. All biomechanics on this page come from the research below — peer-reviewed two-hander and lob studies plus Tien-specific tracking and coaching sources.</li>
+      <li>No Tien-specific joint measurements are known to exist. No elbow, shoulder, or contact-distance number on this page is a measurement of Tien.</li>
+      <li>The match is identified from the score bug only. The reel has no spoken commentary — crowd and ambient audio only. A commentary line (“Oh he's made it!”) seen in some summaries belongs to the Instagram cross-post's audio, not this reel.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- EXECUTIVE TAKEAWAYS -->
+<section id="takeaways">
+  <h2>Executive takeaways</h2>
+  <p class="intro">Six findings, each labelled by evidence type. Coaching opinion is never presented as measurement.</p>
+  <div class="statrow">
+    <div class="stat"><b>38.9%</b><span>Return points won — #14 of 163, rolling 52-week snapshot (The Drop Shot)</span></div>
+    <div class="stat"><b>177 km/h</b><span>Average 1st-serve speed — #118 of 130 (The Drop Shot)</span></div>
+    <div class="stat"><b>56.1%</b><span>Win rate in rallies of 10+ shots — longest rallies are his best (Tennis Abstract MCP)</span></div>
+    <div class="stat"><b>4,294.7 m</b><span>Distance covered vs Khachanov — 411 m more than his opponent (IBM SlamTracker)</span></div>
+  </div>
+  <div class="takeaways">
+    <div class="take"><span class="tag track">Secondary tracking</span><strong>The return is the weapon</strong><p>Return points won <strong>38.9%</strong> (#14 of 163 players) in The Drop Shot's rolling 52-week snapshot (51 matches with detailed stats, Dec 2024 – Dec 2026); return games won <strong>24.8%</strong> vs a 21% tour average. Volunteer-charted data (Tennis Abstract Match Charting Project, 20 matches) agrees on the shape: <strong>71.9%</strong> of returns in play, <strong>51.6%</strong> of those won; second-serve returns <strong>86.9%</strong> in play and <strong>58.3%</strong> won.</p></div>
+    <div class="take"><span class="tag track">Secondary tracking</span><strong>The serve is the cost</strong><p>Average first serve <strong>177 km/h (110 mph)</strong> — #118 of 130 players tracked — with a second serve at 148 km/h. Defector (Jan 2026, per ATP stats) puts his top first-serve speed at ~110–115 mph, “roughly a dozen mph slower than the tour's biggest guns,” with as many aces as double faults over the past year and 78.1% of service games held, 64th on Tour. In 2026 he held 79.0% (Tennis Abstract).</p></div>
+    <div class="take"><span class="tag track">Match context</span><strong>The longer the rally, the better he gets</strong><p>Charted rally data (Tennis Abstract MCP, last 52 weeks, 20 matches): his win rate <strong>rises with rally length</strong> — 50.3% in 1–3 shot rallies, 52.8% in 4–6, 53.1% in 7–9, and <strong>56.1% in rallies of 10+ shots</strong>. In the Khachanov match he covered <strong>4,294.7 m</strong> to Khachanov's 3,883.6 m (13.3 vs 12.0 m per point) — he ran more and still won the longer exchanges.</p></div>
+    <div class="take"><span class="tag peer">Peer-reviewed</span><strong>The two-hander is a trunk-driven stroke</strong><p>Mean pelvis angular velocity in the forward swing is <strong>538.5 ± 194.8 °/s</strong> for the two-hander vs 280.7 ± 108.8 °/s for the one-hander, with trunk twist 29.4° vs 20.1° (Genevois et al. 2015). That trunk engine is what lets a stretched, crouched player still lift a ball high — but these are lab populations (collegiate players, experienced coaches), not Tien.</p></div>
+    <div class="take"><span class="tag coach">Coaching</span><strong>The lob is a defensive weapon, not a highlight</strong><p>A defensive lob buys time from a low, stretched position: open face, minimal backswing, lift from bent legs, identical preparation to disguise it, aimed high and deep — ideally over the opponent's backhand side (coaching guides; tenniskb ART-364). A topspin lob dips via the Magnus effect; a short lob is a gift for a smash. The magic point is textbook defensive-lob geometry, executed under break-point pressure.</p></div>
+    <div class="take"><span class="tag warn">Correction that matters</span><strong>He did NOT win the 2024 Next Gen ATP Finals</strong><p>Several briefs call Tien the 2024 Next Gen champion. He was <strong>runner-up</strong> in Jeddah in 2024, losing the final to João Fonseca 2–4, 4–3(10–8), 4–0, 4–2. He <strong>won the 2025 edition</strong>, beating Alexander Blockx 4–3(4), 4–2, 4–1 as top seed — the 8th champion, and the 2nd American after Brandon Nakashima (2022). Any source calling him the 2024 champion is wrong.</p></div>
+  </div>
+</section>
+
+<!-- PHASE BREAKDOWN -->
+<section id="phases">
+  <h2>Phase-by-phase breakdown</h2>
+  <p class="intro">The point, in six phases, with the technique behind each one. Match facts are IBM / US Open sourced; the mechanics are coaching and peer-reviewed context — none of it measured on Tien.</p>
+
+  <div class="phase"><div class="phase-num">1</div><div>
+    <span class="tag track">Match context · sourced</span>
+    <h3>The serve and the rally</h3>
+    <p>Khachanov serving at 3–3 in the third set, break point down. The IBM serve display on screen reads <strong>125 mph</strong> on the live serve (97 mph in the replay section). A baseline rally develops; Khachanov, the bigger hitter, decides to come forward and reaches around the far service line. That decision is the whole point: a net-rusher against a retriever, with the retriever stretched and the net open behind the rusher.</p>
+    <p>Context from the match stats: Khachanov won the first-set tiebreak pattern by serving bigger (9 aces to Tien's 8) but Tien won more total winners (55 to 48) and converted 5 of 14 break points. This point is one of those five.</p>
+  </div></div>
+
+  <div class="phase"><div class="phase-num">2</div><div>
+    <span class="tag coach">Coaching · defensive lob</span>
+    <h3>The stretch</h3>
+    <p>Tien is pulled wide to his right and low, behind his own baseline, in a crouch. This is the defensive lob's home position: the ball is arriving fast, the player is off balance, and a passing shot down the line or crosscourt would need a clean strike he does not have time for. Coaching guides agree on the job here — <strong>buy time</strong>: lift the ball high and deep, recover to the middle while it is in the air, and let the opponent deal with a ball dropping from height.</p>
+    <p>Why Tien is good at this specific position: his game is built on retrieval. Defector calls him a “tremendous counterpuncher” who redirects hard shots with purpose, “always hitting out of an open stance and maintaining various conjoined equilibria while at a dead sprint.” The stretch is not an accident in his game; it is where he lives.</p>
+  </div></div>
+
+  <div class="phase"><div class="phase-num">3</div><div>
+    <span class="tag coach">Coaching + peer-reviewed context</span>
+    <h3>The scoop — two hands, low, lifting</h3>
+    <p>From the crouch, Tien scoops the ball up with <strong>both hands still on the racket</strong> and lifts it high over the net player. It is not a tweener — he faces the net throughout — and not a drop shot: Khachanov is already at the net, and Tien watches a high ball drop in behind him.</p>
+    <p>Peer-reviewed context for why two hands matter here: the two-hander is a closed kinetic chain that generates more of its racket speed from trunk rotation than the one-hander does (Stepien et al. 2011: racket-handle velocity from trunk rotation at contact 2.09 m/s for the two-hander vs 0.94 m/s for the one-hander). A stretched player with little arm room can still lift a ball if the trunk does the work — which is the structural reason a two-handed defensive lob is a higher-percentage shot than a one-handed one from the same crouch. <em>That is a stroke-family fact, not a Tien measurement.</em></p>
+  </div></div>
+
+  <div class="phase"><div class="phase-num">4</div><div>
+    <span class="tag peer">Peer-reviewed + coaching</span>
+    <h3>The arc — height, spin, and the dip</h3>
+    <p>The lob goes high enough that the replay, shot from a high side angle, shows the court empty with the ball out of frame above it. Coaching sources for the topspin lob (tenniskb ART-364, forehand): racket starts 0.5–1.0 m below contact, swing path 35–50° above horizontal, face slightly closed 5–10°, contact slightly further back than a drive — and the topspin then dips the ball via the Magnus effect, which is what makes a topspin lob land inside the baseline instead of sailing long.</p>
+    <p>The closest peer-reviewed evidence is lob-adjacent, not a lob study: Rigozzi et al. (2021, <em>Int J Sports Sci Coach</em>) measured forearm muscle activity across flat, topspin and lob forehands in 8–9 experienced adult players. Peak normalised extensor carpi radialis activity was 121 (flat), 272 (topspin) and <strong>273 (lob)</strong>; flexor carpi radialis 125 / 301 / <strong>303</strong>. The lob demands essentially the same forearm effort as a topspin forehand — it is not a soft shot — while ball speed ranks flat fastest, then topspin, then lob. <em>Forehand study, experienced adults, wearable device — not Tien, not a backhand, and not a defensive lob under match pressure.</em></p>
+    <ul>
+      <li>Defensive lob (coaching): flat trajectory, maximum height and depth, buys time; disguise by identical preparation.</li>
+      <li>Offensive topspin lob (coaching): lower and faster, dips quickly; most effective when the opponent is within 2–3 m of the net.</li>
+      <li>Target (coaching): aim over the opponent's backhand side — the weaker overhead — and deep enough that a smash must be hit moving backwards.</li>
+    </ul>
+  </div></div>
+
+  <div class="phase"><div class="phase-num">5</div><div>
+    <span class="tag track">Match context · sourced</span>
+    <h3>The landing — and the break</h3>
+    <p>The replay shows Khachanov sprinting back toward his own baseline, blurred, while the ball is still above the court. The close-up shows Tien looking up, right arm extended, mouth open, tracking the ball. The crowd swells. Tien takes the point — the break, 4–3 in the third set.</p>
+    <p>What the point did not decide: the set. Khachanov broke back and won the third-set tiebreak 7–6(6) — Tien had led 4–1 in it — then won 16 of the first 21 points in set 4 and closed the match 7–5, 4–6, 6–7(6), 6–1, 6–4. The magic point is a break won, not a match won, and the article says so plainly: Tien's first career loss in a fifth set, after going 5–0 in five-setters.</p>
+  </div></div>
+
+  <div class="phase"><div class="phase-num">6</div><div>
+    <span class="tag warn">Warning</span>
+    <h3>What the point does NOT show</h3>
+    <p>No grip bevels, no joint angles, no spin rate, no launch angle, no landing spot — the ball is out of frame in the replay, so the exact landing point cannot be read from the video. The lob's spin is inferred from coaching description of the stroke family, not measured. The point is one break point in one match; it proves Tien can hit this shot under pressure, and nothing about how often he hits it, how often it works, or what his average lob looks like. No lob-frequency or lob-success statistic for Tien exists in any public dataset found.</p>
+  </div></div>
+</section>
+
+<!-- BENCHMARKS -->
+<section id="benchmarks">
+  <h2>Benchmark tables — exact sourced figures</h2>
+  <p class="intro">Three different kinds of evidence. Table A is Tien himself, from secondary tracking. Table B is the match, from IBM's official SlamTracker. Tables C–D are peer-reviewed stroke-family benchmarks — lab populations. Never read a lab number as a Tien number.</p>
+
+  <table>
+    <caption>A · Tien season tracking — The Drop Shot rolling snapshot (events Dec 3, 2024 – Dec 2, 2026; 51 matches with detailed stats) and Tennis Abstract tour-level seasons <span class="tag track">Secondary tracking</span></caption>
+    <thead><tr><th>Metric</th><th class="num">Tien</th><th>Context in same dataset</th></tr></thead>
+    <tbody>
+      <tr><td>Return points won</td><td class="num"><strong>38.9%</strong></td><td>#14 of 163 players; return points won (ad court) 41.1%, #22 of 232</td></tr>
+      <tr><td>Return games won</td><td class="num"><strong>24.8%</strong></td><td>Tour average 21% (predictionist, 54 matches); break points converted 42.8%</td></tr>
+      <tr><td>1st-serve return points won / 2nd-serve return points won</td><td class="num"><strong>31.2% / 51.7%</strong></td><td>2nd-serve return is the elite number — over half of second-serve return points won</td></tr>
+      <tr><td>Average 1st-serve speed</td><td class="num"><strong>177 km/h</strong></td><td>#118 of 130 players; 2nd serve 148 km/h</td></tr>
+      <tr><td>2026 season (Tennis Abstract)</td><td class="num"><strong>34–22 (60.7%)</strong></td><td>56 matches; hold 79.0%, break 24.4%; 1st in 62.2%, 1st% 71.3%, 2nd% 49.9%; SPW 63.2%, RPW 38.3%, TPW 50.7%, DR 1.04; best result W Geneva</td></tr>
+      <tr><td>2025 season (Tennis Abstract)</td><td class="num"><strong>36–23 (61.0%)</strong></td><td>59 matches; hold 77.7%, break 24.1%; RPW 37.4%; best result W (2×) — Metz + Next Gen Finals</td></tr>
+      <tr><td>Career, tour level (Tennis Abstract)</td><td class="num"><strong>76–52 (59.4%)</strong></td><td>128 matches; hold 77.6%, break 23.7%; RPW 37.6%; DR 1.00</td></tr>
+      <tr><td>Serve / return balance (predictionist, 54 matches)</td><td class="num">79% held / 24% broken</td><td>Tour average 82% held / 21% broken — 3 points worse on serve, 3 points better on return; aces 5.9/match vs 6.4 tour; double faults 4.0/match vs 2.6 tour</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Coverage differs by source and must not be mixed: Tennis Abstract's tour-level seasons (56 matches in 2026) include Davis Cup; TennisDB's main-draw-only record is 32–20 in 2026 (52 matches) and 67–47 career; predictionist's 36–24 (60 matches) includes team events. This page uses Tennis Abstract for the season table and says so. The Drop Shot's 32–19 is its own 51-match detailed-stats window.</p>
+
+  <table style="margin-top:20px">
+    <caption>B · The Khachanov match — IBM SlamTracker, US Open round of 16, Louis Armstrong Stadium, Mon 7 Sep 2026 (columns: Khachanov | Tien) <span class="tag track">Match context</span></caption>
+    <thead><tr><th>Metric</th><th class="num">Khachanov</th><th class="num">Tien</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>Aces / Double faults</td><td class="num">9 / 7</td><td class="num">8 / 8</td><td>Even serving, near-even faulting</td></tr>
+      <tr><td>1st serve in</td><td class="num">105/168 (63%)</td><td class="num">93/155 (60%)</td><td>—</td></tr>
+      <tr><td>Win % on 1st serve</td><td class="num">77/105 (73%)</td><td class="num">66/93 (71%)</td><td>—</td></tr>
+      <tr><td>Win % on 2nd serve</td><td class="num">28/63 (44%)</td><td class="num">28/62 (45%)</td><td>—</td></tr>
+      <tr><td>Net points won</td><td class="num">25/41 (61%)</td><td class="num"><strong>34/43 (79%)</strong></td><td>Tien came forward more — and won more there. Column assignment verified against a second source; the IBM page's rendering is jumbled.</td></tr>
+      <tr><td>Break points won</td><td class="num">9/12 (75%)</td><td class="num">5/14 (36%)</td><td>Tien created more chances, converted fewer</td></tr>
+      <tr><td>Receiving points won</td><td class="num">61/155 (39%)</td><td class="num">63/168 (38%)</td><td>—</td></tr>
+      <tr><td>Winners / Unforced errors</td><td class="num">48 / 56</td><td class="num"><strong>55</strong> / 55</td><td>Tien hit more winners with the same error count</td></tr>
+      <tr><td>Total points won</td><td class="num">166</td><td class="num">157</td><td>323 points total</td></tr>
+      <tr><td>Distance covered</td><td class="num">3,883.6 m</td><td class="num"><strong>4,294.7 m</strong></td><td>12.0 m vs 13.3 m per point — Tien ran 411 m more</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Final score: Khachanov d. Tien 7–5, 4–6, 6–7(6), 6–1, 6–4 in 3 h 50 min. Tien led 4–1 in the third-set tiebreak; Khachanov won 16 of the first 21 points in set 4.</p>
+
+  <div class="note"><strong>Charted return &amp; rally data — Tennis Abstract Match Charting Project, last 52 weeks, updated 30 Nov 2026 (20 charted matches — <em>volunteer-charted, NOT official</em>):</strong> return in play <strong>71.9%</strong>, return in play won <strong>51.6%</strong>, return winners 2.6%, return dominance index 2.30, slice on return 9.6%; 1st-serve return in play 67.7%, won 47.4%, RDI 2.27; 2nd-serve return in play <strong>86.9%</strong>, won <strong>58.3%</strong>, RDI 2.33. Rally length 4.5 shots; win% by rally length 1–3: <strong>50.3%</strong>, 4–6: <strong>52.8%</strong>, 7–9: <strong>53.1%</strong>, 10+: <strong>56.1%</strong>; forehand winners per match 7.3, backhand winners per match 4.6; backhand slice 11.1%.</div>
+
+  <table style="margin-top:20px">
+    <caption>C · Two-hander vs one-hander benchmarks — Genevois et al. 2015 review <span class="tag peer">Peer-reviewed</span></caption>
+    <thead><tr><th>Measure</th><th class="num">One-handed</th><th class="num">Two-handed</th><th>Source / sample</th></tr></thead>
+    <tbody>
+      <tr><td>Mean pelvis angular velocity, forward swing</td><td class="num">280.7 ± 108.8 °/s</td><td class="num"><strong>538.5 ± 194.8 °/s</strong></td><td>Akutagawa &amp; Kojima 2005, via Genevois — roughly double for the two-hander</td></tr>
+      <tr><td>Trunk twist</td><td class="num">20.1°</td><td class="num">29.4°</td><td>Fanchiang et al. 2013, via Genevois</td></tr>
+      <tr><td>Separation angle at contact</td><td class="num">+9.2 ± 7.2°</td><td class="num">−6.4 ± 4.3°</td><td>Stepien et al. 2011, via Genevois (definition per review's subtraction)</td></tr>
+      <tr><td>Shoulder rotation required in acceleration</td><td class="num" colspan="2">Two-hander required 12% more shoulder rotation than one-hander</td><td>Fanchiang et al. 2013, via Genevois</td></tr>
+      <tr><td>Elbow angle at impact — topspin (one-hander only reported)</td><td class="num"><strong>≈164°</strong></td><td class="num">—</td><td>Elliott et al. 1989; Reid &amp; Elliott 2002, via Genevois — extended, explicitly not locked</td></tr>
+      <tr><td>Racket-handle velocity from trunk rotation at contact</td><td class="num">0.94 m/s (SD 0.61)</td><td class="num"><strong>2.09 m/s (SD 0.50)</strong></td><td>Stepien et al. 2011 (10 coaches, lab, sponge ball, closed stance, acceleration phase only)</td></tr>
+    </tbody>
+  </table>
+
+  <table style="margin-top:20px">
+    <caption>D · Shoulder &amp; hip alignment at end of backswing, and angular rotation during acceleration — Reid &amp; Elliott 2002 / Genevois Table 2 <span class="tag peer">Peer-reviewed</span></caption>
+    <thead><tr><th>Measure</th><th class="num">One-handed</th><th class="num">Two-handed</th><th>Source / sample</th></tr></thead>
+    <tbody>
+      <tr><td>Shoulder alignment, end of backswing — crosscourt / down the line</td><td class="num">117.2° / 120.9°</td><td class="num">79.5° / 87.2°</td><td>Reid &amp; Elliott 2002, 18 male collegiate players, on-court (via Genevois 2015)</td></tr>
+      <tr><td>Hip alignment, end of backswing — crosscourt / down the line</td><td class="num">90.1° / 88.5°</td><td class="num">58.0° / 68.8°</td><td>Same study — the two-hander turns far less at the hips</td></tr>
+      <tr><td>Shoulder rotation during acceleration — Stepien 2011 (DL)</td><td class="num">30.1° (10.6)</td><td class="num">71.1° (13.8)</td><td>9 male experienced coaches (review table)</td></tr>
+      <tr><td>Hip rotation during acceleration — Stepien 2011 (DL)</td><td class="num">19.0° (6.9)</td><td class="num">47.4° (10.3)</td><td>Same study</td></tr>
+      <tr><td>Shoulder rotation during acceleration — Fanchiang 2013 (DL, men)</td><td class="num">51.0° (16.0)</td><td class="num">85.0° (12.0)</td><td>5 male collegiate players</td></tr>
+      <tr><td>Hip rotation during acceleration — Fanchiang 2013 (DL, men)</td><td class="num">26.0° (22.0)</td><td class="num">59.0° (12.0)</td><td>Same study</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Mean (SD) where shown. The two-hander's power comes from trunk and shoulder rotation; the one-hander's from the arm segments. Spinal loads run the other way: larger in the two-hander than the one-hander (Kawasaki et al. 2005, via Genevois).</p>
+
+  <div class="grid2" style="margin-top:16px">
+    <div class="card"><span class="tag peer">Peer-reviewed · Rigozzi 2021</span><h3>The lob is not a soft shot</h3><p>Rigozzi, Cox, Vio, Martens &amp; Poronnik (2021, <em>Int J Sports Sci Coach</em> 17:123–133): 8–9 experienced adult players, wearable device, forehand. Peak normalised forearm muscle activity — extensor carpi radialis: flat <strong>121</strong>, topspin <strong>272</strong>, lob <strong>273</strong>; flexor carpi radialis: flat <strong>125</strong>, topspin <strong>301</strong>, lob <strong>303</strong>. Ball speed ranked flat fastest, then topspin, then lob. A lob costs the forearm essentially the same effort as a topspin drive — the difference is trajectory, not effort.</p><p class="small">No dedicated peer-reviewed defensive-lob biomechanics study was found. The closest systematic evidence is Siboro et al. (2026) on topspin biomechanics — 7 studies (3 forehand, 3 backhand, 1 serve) — which does not isolate the lob.</p></div>
+    <div class="card"><span class="tag track">Secondary tracking · Fault or Fiction</span><h3>Where his backhand sits</h3><p>Fault or Fiction / TennisViz (TDI), “Backhand Breakdown”, 7 Aug 2026 (52-week ATP averages, Grand Slams excluded): Tien sits on the <strong>flatter end of the backhand speed-vs-spin spectrum</strong>, with Tommy Paul and Ugo Humbert. His exact average backhand speed (mph) and spin (rpm) appear only in the scatterplot image, not in the article text — so they are <strong>not quoted here</strong>, by the same rule as the Musetti study.</p><p class="small">Analyst description (Hugh Clarke, TennisViz, Dec 2024 Next Gen final): forehand “textbook modern”, flattens well with a longer backswing and quiet wrist; serve a 165 km/h (102 mph) slider, “sneaky 162 km/h slider”; “uses his left-handed advantage well to stretch the right hander and get them taking a hand off their backhands.” Opinion, not measurement.</p></div>
+  </div>
+
+  <div class="note"><strong>Newer studies (post-2015).</strong> Ruiz-Malagón et al. (2022, 20 male competition players, inertial sensors): no significant 1HBH vs 2HBH difference in ball speed or accuracy. No peer-reviewed biomechanical study of Tien himself was found. No peer-reviewed defensive-lob biomechanics study was found.</div>
+</section>
+
+<!-- GRIP -->
+<section id="grip">
+  <h2>The grips — and what isn't established</h2>
+  <p class="intro">There is no Tien grip lesson, no Tien gear interview, and no published bevel measurement. This section states what is known, what is general coaching, and what no source establishes at all.</p>
+  <div class="grid3">
+    <div class="card"><span class="tag track">Match context · sourced</span><h3>What is known</h3><p><strong>Left-handed, two-handed backhand</strong> — the ATP/Wikipedia playing profile. Height <strong>5 ft 11 in (1.80 m)</strong>, 160 lbs. His forehand is described (Wikipedia playing-style summary, secondary) as a long windup that generates height over the net and topspin; his backhand as comparatively flatter than his forehand — occasionally less consistent, but less attackable in rallies. He favours backhand down the line and redirects opponents' pace rather than generating his own.</p><p><strong>Serve:</strong> left-handed slider out wide is the pattern analysts describe — Clarke (Dec 2024): a 165 km/h (102 mph) slider, “sneaky 162 km/h slider,” used to stretch right-handers. Placement is generalised rather than pinpoint (Wikipedia playing style).</p></div>
+    <div class="card"><span class="tag coach">Coaching consensus</span><h3>What general coaching says (not Tien)</h3><p>The standard two-hander grip pairing in coaching literature is a continental-ish dominant hand with an Eastern-forehand non-dominant hand, adjusted by target. The defensive lob's grip consensus is continental-to-eastern with an open face at contact, minimal backswing, and lift from bent legs. <strong>None of this is Tien-measured.</strong> It is the stroke-family default, included so readers know what the standard is — and that Tien's own bevels are unknown.</p><p><strong>Forehand grip:</strong> no source found naming Tien's forehand bevel. Do not claim semi-western, western, or eastern for him.</p></div>
+    <div class="card"><span class="tag warn">Unverifiable</span><h3>What no source establishes</h3><p><strong>Grip bevels:</strong> forehand, backhand (either hand), slice, and lob bevels — none measured or reliably photo-estimated for Tien.</p><p><strong>Thumb position, finger spread, heel-pad bevel:</strong> no reputable source found.</p><p><strong>Grip size, racket model, string and tension:</strong> no publicly confirmed specification found.</p><p><strong>Backhand speed and spin as text numbers:</strong> chart-only in the Fault or Fiction scatterplot — not quoted. Any Tien backhand mph/rpm number on the internet that does not cite a primary dataset is unverified.</p></div>
+  </div>
+</section>
+
+<!-- MATCH CONTEXT + BACKGROUND -->
+<section id="context">
+  <h2>In matches, and how he got here</h2>
+  <div class="grid2">
+    <div class="card"><span class="tag track">Match context · sourced</span><h3>The 2026 US Open run — and the match that ended it</h3>
+      <p><strong>R1:</strong> d. Nuno Borges 6–4, 6–1, 6–2. <strong>R2:</strong> d. Gaël Monfils 6–3, 6–4, 6–3 — Monfils's 201st and final Grand Slam match; Monfils had just turned 40, the oldest man to win a US Open match since Jimmy Connors in 1992. <strong>R3:</strong> d. Jakub Mensik (17th seed) 6–3, 1–6, 6–7(2), 6–3, 6–4 in 3 h 24 min. <strong>R4:</strong> lost to Karen Khachanov 7–5, 4–6, 6–7(6), 6–1, 6–4 in 3 h 50 min, Louis Armstrong Stadium, Mon 7 Sep 2026.</p>
+      <p><strong>Youngest American man into a US Open fourth round since Andy Roddick in 2002.</strong> He was 5–0 in five-set matches before this one; this was his first career loss in a fifth set (now 5–1 in Slam five-setters).</p>
+      <p><strong>2026 season (Tennis Abstract):</strong> 34–22, best result Geneva (title). Other 2026 results: Canadian Open semifinal (best Masters result; lost to Ben Shelton), Indian Wells 4R (lost to Sinner), Beijing final (lost to Sinner), Delray Beach semifinal, Davis Cup vs Czechia (beat Mensik, lost to Lehečka), Laver Cup (beat Cobolli, lost to Zverev), Six Kings Slam in Riyadh (replacing the injured Sinner), Vienna R16, Shanghai R16, Paris Masters R32 (last match before this study, lost to Van Assche 7–6(4), 6–4 on 4 Nov 2026).</p>
+      <p><strong>Clutch profile (predictionist, 2026):</strong> deciding sets 16–7, tiebreaks 19–7 — the tight finishes are where he is at his best.</p>
+    </div>
+    <div class="card"><span class="tag coach">Development background</span><h3>From Irvine community courts to No. 12</h3>
+      <p><strong>Born 2 Dec 2005, Irvine, California</strong> — he turned 21 on the day this reel was posted, and was 20 at the Sep 7 match. Parents Khuong Dan Tien (real estate lawyer) and Huyen Tien (math teacher), Hoa refugees — ethnic Chinese from Vietnam — who fled South Vietnam. His first name, Learner, honours his mother's teaching profession; his sister is named Justice, after their father's law. His father coached him until about age 10–11 on community courts in Irvine; he won his first tournament at age 5 at the Racquet Club of Irvine.</p>
+      <p><strong>Homeschooled, finished high school at 16;</strong> won the USTA Boys' 18s at Kalamazoo in 2022 and 2023 (wildcards into the US Open; 2022 main-draw debut the youngest man since Donald Young in 2005); attended USC; turned pro Nov 2023. Junior Grand Slam singles finals in 2023: Australian Open (lost to Blockx) and US Open.</p>
+      <p><strong>Coaches:</strong> Michael Chang (joined Jul 2025) and travelling coach Erik Kortland (from Jul 2025); previously Eric Diaz (–2025). Chang's influence, per the record: improving the all-court game and the transition / net-approach mentality — the part of his game this lob belongs to.</p>
+      <p><strong>Career-high No. 12 on 10 Aug 2026; No. 22 as of 3 Dec 2026; No. 6 American.</strong> Two ATP titles: Metz 2025 (beat Cameron Norrie 6–3, 3–6, 7–6(6), from 1–5 down in the deciding tiebreak — first American teenager to win an ATP title since Andy Roddick in 2002) and Geneva 2026 (beat Mariano Navone 3–6, 6–3, 7–5 on 23 May 2026, his first clay title, youngest Geneva champion since Marc Rosset in 1989). Australian Open 2025: beat 5th seed Daniil Medvedev in the 2nd round in five sets (6–3, 7–6(4), 6–7(8), 1–6, 7–6(10–7), 4 h 50 min, ending at 3 am), reached the 4R (lost to Sonego). Australian Open 2026: beat Medvedev again in the 4R, 6–4, 6–0, 6–3 — the first 6–0 set Medvedev ever lost at a major — and reached his maiden Slam quarterfinal, the youngest AO men's quarterfinalist since Nick Kyrgios in 2015 (lost to Zverev). Head-to-head vs Medvedev 3–1.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DRILLS -->
+<section id="drills">
+  <h2>Club-player translation: copy the return and the retrieval</h2>
+  <p class="intro">For 3.0–5.0 NTRP players. These drills are coaching-source material — not Tien's personal training programme, which is not published.</p>
+
+  <div class="drill"><div class="drill-num">1</div><div><span class="tag coach">Return drill</span><h3 style="font-size:1.05rem">Make the first return — deep to the backhand</h3><p style="margin:4px 0">Partner serves from the baseline; your only job is to put the return in play, deep, to the server's backhand corner. <strong>3 sets of 12.</strong> Tien's charted return-in-play rate is 71.9% — the first skill is not power, it is presence.</p></div></div>
+  <div class="drill"><div class="drill-num">2</div><div><span class="tag coach">Lob drill</span><h3 style="font-size:1.05rem">The stretched lob — high and deep</h3><p style="margin:4px 0">Partner at the net feeds you wide and low; from a crouch, lift the ball high and deep over their backhand side, then recover to the middle while it is in the air. <strong>15 reps.</strong> Height first, depth second, disguise by keeping the preparation identical to a passing shot.</p></div></div>
+  <div class="drill"><div class="drill-num">3</div><div><span class="tag coach">Rally drill</span><h3 style="font-size:1.05rem">Rally-length ladder</h3><p style="margin:4px 0">Cooperative rally: the point is only won once it passes 10 shots. Tien's win rate rises with rally length (50.3% at 1–3 shots, 56.1% at 10+) — practise staying in the point instead of ending it early. <strong>First to 5 points.</strong></p></div></div>
+  <div class="drill"><div class="drill-num">4</div><div><span class="tag coach">Defence drill</span><h3 style="font-size:1.05rem">Reset, don't hero-ball</h3><p style="margin:4px 0">Partner hits hard to your corners; when pulled wide and low, no passing-shot attempt — lift a high defensive lob, recover, and play the next ball. Count how many rallies you extend past 8 shots. <strong>20 balls.</strong></p></div></div>
+  <div class="drill"><div class="drill-num">5</div><div><span class="tag coach">Net-rusher drill</span><h3 style="font-size:1.05rem">Lob the serve-and-volleyer</h3><p style="margin:4px 0">Partner serves and follows it in; your return is a dipping topspin lob over their backhand side. The opponent must be within 2–3 m of the net for the topspin lob to bite. <strong>15 returns.</strong></p></div></div>
+
+  <div class="card" style="margin-top:20px"><h3>Swing thoughts that match the evidence</h3>
+    <ul style="margin:6px 0;padding-left:20px">
+      <li>Return deep and make the first ball — 71.9% in play is the foundation; the winners come later in the rally, not off the return.</li>
+      <li>When stretched wide and low, lift — do not flick the wrist for a passing shot you cannot make. Height and depth buy the time your legs need.</li>
+      <li>Aim the lob over the backhand side and deep. A short lob is a gift for a smash; a deep one forces the opponent to hit moving backwards.</li>
+      <li>Disguise the lob with identical preparation — the same takeback as a drive, then lift. If the net player reads it early, they are already back.</li>
+      <li>Recover while the ball is in the air. The lob's value is the time it buys; spend that time getting back to the middle.</li>
+      <li>Stay in rallies. His win rate climbs with rally length — patience is a weapon, not a fallback.</li>
+    </ul>
+  </div>
+
+  <div class="warnbox" style="margin-top:16px"><h3>Do NOT copy</h3>
+    <ul>
+      <li><strong>Do not copy the serve.</strong> A 177 km/h average first serve and ~110–115 mph top speed is the weakest part of his game — copying it means copying the cost, not the weapon. His serve works because his return and rally game pay for it; yours will not.</li>
+      <li><strong>Do not hit the lob short.</strong> Coaching consensus is blunt: a short lob is a gift for a smash. If you cannot lift it deep, block it low instead.</li>
+      <li><strong>Do not flick the wrist on stretched balls.</strong> A late flick adds a moving part exactly when contact needs to be clean — and the lob already demands topspin-level forearm effort (Rigozzi 2021).</li>
+      <li><strong>Do not chase his return numbers.</strong> 38.9% return points won (#14 of 163) and 86.9% of second-serve returns in play are tour-elite outputs. Chase the shape — deep, in play, to the backhand — not the percentages.</li>
+      <li><strong>Do not assume the two-hander's trunk rotation is free.</strong> Genevois: spinal loads are larger in the two-hander than the one-hander. Build the trunk strength before chasing the rotation.</li>
+      <li><strong>Do not treat one point as a system.</strong> The magic lob is one break point in one match he lost. Copy the retrieval and the return; the highlight is the reward, not the method.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- DISAGREEMENTS + COULD NOT VERIFY -->
+<section id="limits">
+  <h2>Disagreements &amp; could not verify</h2>
+  <p class="intro">Published plainly, so nothing on this page implies more certainty than the sources carry.</p>
+  <details open><summary>Disagreements between sources</summary>
+    <ul>
+      <li><strong>Next Gen champion year:</strong> some briefs call Tien the 2024 Next Gen ATP Finals champion. He was runner-up in 2024 (lost to Fonseca) and champion in 2025 (beat Blockx). The 2024 claim is wrong.</li>
+      <li><strong>Winners count, Khachanov match:</strong> IBM SlamTracker gives 48–55 (Khachanov–Tien). A secondary recap reported 77–66 to Khachanov. The two cannot both be right; IBM is the primary source and is used here.</li>
+      <li><strong>Net points won, Khachanov match:</strong> the IBM page's rendering interleaves the values; the assignment used here (Khachanov 25/41, Tien 34/43) was verified against a second source's break-point and totals cross-check.</li>
+      <li><strong>Season records by coverage:</strong> 2026 is 34–22 (Tennis Abstract, tour level incl. Davis Cup), 32–20 (TennisDB, main-draw only), and 36–24 (predictionist, incl. team events). Different coverage windows, not a contradiction. Never mix them.</li>
+      <li><strong>Prize money:</strong> Wikipedia lists $5,874,440 (updated 2 Nov 2026); TennisDB lists $5,925,218 (updated 3 Dec 2026). Different dates; the newer figure is used in the background section with its date.</li>
+      <li><strong>Serve speed framing:</strong> “top speed ~100–115 mph” (Wikipedia playing style) vs “average 1st serve 177 km/h” (The Drop Shot) vs “hovers around 110–115 mph on a good day” (Defector) — top speed vs average, not a contradiction. Do not quote one as the other.</li>
+      <li><strong>Career titles count:</strong> 2 ATP titles (Metz 2025, Geneva 2026). Some trackers list 3, counting the 2025 Next Gen ATP Finals title. This page counts ATP titles only.</li>
+    </ul>
+  </details>
+  <details open><summary>Could not verify</summary>
+    <ul>
+      <li>Tien's exact average backhand speed (mph) and spin (rpm) as text-verified numbers; his exact backhand winners / unforced errors per match; any season crosscourt vs down-the-line %; any Hawk-Eye / Infosys Slam-specific backhand averages.</li>
+      <li>Grip bevels (forehand, backhand either hand, slice, lob), thumb position, finger spread, heel-pad bevel, grip size, racket model, string and tension.</li>
+      <li>Joint angles, racket-head speed, contact distance, launch angle, or landing spot for the magic lob — or for any Tien shot — as personal measurements.</li>
+      <li>Any peer-reviewed defensive-lob biomechanics study; any peer-reviewed Tien-specific biomechanics study; lob frequency or lob success rate for Tien.</li>
+      <li>Drop-shot mechanics in technical detail for Tien.</li>
+      <li>The exact landing spot of the lob in the reel (the ball is out of frame in the replay).</li>
+      <li>The Tennis Insights / social-media infographic numbers for Tien (index-only, no methods, no primary data table).</li>
+    </ul>
+  </details>
+</section>
+
+<!-- SOURCES -->
+<section id="sources">
+  <h2>Sources</h2>
+  <p class="intro">Every number on this page was read on a live page on 3 Dec 2026. “Verified live” = read in the research browser; “index” = read via web-index fetch.</p>
+  <h3 style="margin:14px 0 8px">Peer-reviewed</h3>
+  <ol class="sources">
+    <li>Genevois C, Reid M, Rogowski I, Crespo M. Performance Factors Related to the Different Tennis Backhand Groundstrokes: A Review. <em>J Sports Sci Med</em> 2015;14(1):194–202. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4306773/">pmc.ncbi.nlm.nih.gov/articles/PMC4306773</a> — verified live.</li>
+    <li>Stepien A, Bober T, Zawadzki J. The Kinematics of Trunk and Upper Extremities in One-Handed and Two-Handed Backhand Stroke. <em>J Hum Kinetics</em> 2011;30:37–47. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3588639/">pmc.ncbi.nlm.nih.gov/articles/PMC3588639</a> — index.</li>
+    <li>Ruiz-Malagón EJ et al. Kinematics differences between one-handed and two-handed tennis backhand using gyroscopes. <em>Int J Racket Sports Sci</em> 2022;4(1):16–24. <a href="https://investigacion.unirioja.es/documentos/6306e5e3a6b0df1b17fc333a?lang=en">investigacion.unirioja.es</a> — index.</li>
+    <li>Rigozzi C, Cox J, Vio GA, Martens WL, Poronnik P. The effect of spin level and ball exit speed on forearm muscle activity in the tennis forehand stroke. <em>Int J Sports Sci Coach</em> 2021;17:123–133. DOI 10.1177/17479541211007611 — index.</li>
+    <li>Siboro et al. Systematic review of topspin biomechanics, 2026 (7 studies: 3 forehand, 3 backhand, 1 serve) — index. Does not isolate the lob.</li>
+  </ol>
+  <h3 style="margin:14px 0 8px">Tien-specific data (secondary tracking)</h3>
+  <ol class="sources" start="6">
+    <li>The Drop Shot. Learner Tien Stats — rolling snapshot, events Dec 3, 2024 – Dec 2, 2026; 51 matches with detailed stats. <a href="https://dropshotft.com/players/learner-tien/stats?mode=atp">dropshotft.com/players/learner-tien/stats</a> — verified live.</li>
+    <li>Tennis Abstract. Learner Tien — Match Results, Splits, and Analysis; Tour-Level Seasons; Match Charting Project return &amp; rally leaders (last 52 weeks, updated 30 Nov 2026, 20 charted matches). <a href="https://www.tennisabstract.com/cgi-bin/player.cgi?p=LearnerTien">tennisabstract.com/cgi-bin/player.cgi?p=LearnerTien</a> — verified live.</li>
+    <li>IBM SlamTracker / US Open. Khachanov vs Tien, round of 16, 7 Sep 2026 — match statistics. <a href="https://www.usopen.org/en_US/scores/stats/1403.html">usopen.org/en_US/scores/stats/1403.html</a> — verified live.</li>
+    <li>Reed A. Backhand Breakdown. Fault or Fiction, 7 Aug 2026 (Insights by TennisViz, powered by TDI). <a href="https://faultorfiction.substack.com/p/backhand-breakdown">faultorfiction.substack.com/p/backhand-breakdown</a> — verified live.</li>
+    <li>TennisDB. Learner Tien ATP Singles Ranking, Stats &amp; Match Record (updated 3 Dec 2026). <a href="https://tennis-db.com/players/26/learner-tien">tennis-db.com/players/26/learner-tien</a> — index.</li>
+    <li>predictionist. Learner Tien: Ranking, Stats &amp; Results (updated 24 Nov 2026). <a href="https://predictionist.com/tennis/players/learner-tien/">predictionist.com/tennis/players/learner-tien</a> — index.</li>
+  </ol>
+  <h3 style="margin:14px 0 8px">Tour &amp; reputable reporting</h3>
+  <ol class="sources" start="12">
+    <li>Learner Tien. Wikipedia (secondary summary; bio, playing style, career). <a href="https://en.wikipedia.org/wiki/Learner_Tien">en.wikipedia.org/wiki/Learner_Tien</a> — verified live.</li>
+    <li>ATP Staff. Learner Tien finds late surge to overcome Cameron Norrie and capture maiden ATP Tour title in Metz. ATP Tour, 8 Nov 2025. <a href="https://www.atptour.com/en/news/tien-norrie-metz-2025-final">atptour.com</a> — verified live.</li>
+    <li>US Open match report: Tien d. Monfils, d. Mensik; Khachanov d. Tien, round of 16, 7 Sep 2026 — usopen.org — index.</li>
+  </ol>
+  <h3 style="margin:14px 0 8px">Coaching &amp; analysis sources</h3>
+  <ol class="sources" start="15">
+    <li>Defector. Learner Tien Is The Brightest Pupil, 22 Jan 2026. <a href="https://defector.com/learner-tien-is-the-brightest-pupil">defector.com</a> — verified live.</li>
+    <li>Clarke H. Next Gen ATP Finals analysis (Tien forehand, serve slider, lefty advantage). TennisViz, Dec 2024 — index. (Analyst description, not measurement.)</li>
+    <li>Tennis Knowledgebase. The Forehand Topspin Lob — Arcing the Ball Over Opponents (ART-364). <a href="https://tenniskb.github.io/Tenniskb-10%20Pillars/ART-364-forehand-topspin-lob-arcing-ball-over-opponents.html">tenniskb.github.io</a> — index.</li>
+    <li>Tennis Knowledgebase. Chapter 11: Aerial Conquest — The Topspin Lob and the Scissor-Kick Smash. <a href="https://tenniskb.github.io/book/TUC/chapter-11-aerial-conquest/">tenniskb.github.io/book/TUC/chapter-11-aerial-conquest</a> — index.</li>
+    <li>MyTennisExpert. Tennis Lob: Offensive and Defensive Technique Guide — index. (Coaching; defensive vs topspin lob, disguise, open face, lift from bent legs.)</li>
+    <li>WhatCanU. Tennis Lob guide — index. (Coaching; defensive lob high and deep, aim over the backhand side, short lob as a gift for a smash.)</li>
+  </ol>
+  <p class="small">Video: US Open Facebook reel 2394370264722465, posted 2 Dec 2026 — Tien vs Khachanov (inferred from score bug), 7–5, 4–6, 3–3, AD to Tien. Cross-post: Instagram reel DgdGHpdRxfW. Cover photo: Learner Tien at the 2024 US Open, by Hameltion, Wikimedia Commons, CC BY-SA 4.0.</p>
+</section>
+
+<footer>
+  <p>Learner Tien Magic Lob Research · Deep research compiled 3 Dec 2026 · Evidence rule: peer-reviewed benchmarks, verified Tien-specific data, and coaching descriptions are kept separate throughout; unverifiable claims are listed, never blended in.</p>
+</footer>
+
+</div>
+
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Research navigation">
+      <a href="index.html">← Research Index</a>
+      <a href="index.html">All Research</a>
+      <a href="zverev-two-handed-backhand-research.html">Zverev Two-Handed Backhand Research →</a>
+    </nav>
+
+    <footer class="tu-footer">
+      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Future Lab · <a href="index.html">Research Index</a></div>
+    </footer>
+  </div>
+</body>
+</html>
