@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../styles.css">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Defying Science: Djokovic's 26-Shot Rally and the Fall at Indian Wells</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#eef2ec; --ink:#1a241c; --muted:#5a6b5e; --line:#d8ddd4;
+  --accent:#1f5c3a; --accent2:#b7792b; --accent-soft:#e3efe6; --warn:#8a2f1f; --warn-bg:#fbeae6;
+  --tag-peer:#1f5c3a; --tag-track:#7a4d12; --tag-coach:#315a7a;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121713; --surface:#1b221c; --surface2:#222b23; --ink:#eef2ec; --muted:#a8b8ab; --line:#334037; --accent:#7bc99a; --accent2:#e0a84f; --accent-soft:#24382a; --warn:#ff9a86; --warn-bg:#3a211c; --tag-peer:#7bc99a; --tag-track:#e0a84f; --tag-coach:#8fc1e8; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.15;margin:0}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+.hero{padding:36px 0 8px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:700;margin:10px 0 12px;max-width:18ch}
+.lede{font-size:1.15rem;color:var(--muted);max-width:68ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.meta span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.85rem}
+section{margin-top:44px}
+section>h2{font-size:1.7rem;margin-bottom:6px}
+section>p.intro{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h3{font-size:1.1rem;margin-bottom:8px}
+.card p{margin:0 0 8px}
+.video-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.video-card video{width:100%;display:block;background:#000;aspect-ratio:9/16;max-height:560px;object-fit:contain}
+.video-body{padding:14px 16px}
+.video-body h3{font-size:1.05rem}
+.video-body p{color:var(--muted);font-size:.93rem;margin:6px 0 10px}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;background:var(--accent);color:#10160f;text-decoration:none;font-weight:700;font-size:.92rem}
+@media(prefers-color-scheme:dark){.btn{color:#0f1a12}}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.sheet{width:100%;border-radius:var(--radius);border:1px solid var(--line);display:block}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid var(--line);margin-bottom:8px;font-weight:500}
+.tag.peer{color:var(--tag-peer);border-color:var(--tag-peer)}
+.tag.track{color:var(--tag-track);border-color:var(--tag-track)}
+.tag.coach{color:var(--tag-coach);border-color:var(--tag-coach)}
+.tag.warn{color:var(--warn);border-color:var(--warn)}
+.takeaways{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.takeaways{grid-template-columns:1fr}}
+.take{border-top:3px solid var(--accent);background:var(--surface);padding:16px;border-radius:0 0 var(--radius) var(--radius);border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.take strong{display:block;font-size:1.02rem;margin-bottom:6px}
+.take p{margin:0;color:var(--muted);font-size:.96rem}
+.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+@media(max-width:760px){.statrow{grid-template-columns:1fr 1fr}}
+.stat{background:var(--accent-soft);border-radius:var(--radius);padding:16px;text-align:center}
+.stat b{display:block;font-family:"Fraunces",serif;font-size:1.7rem;line-height:1}
+.stat span{display:block;font-size:.82rem;color:var(--muted);margin-top:6px}
+.phase{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.phase-num{width:48px;height:48px;border-radius:50%;background:var(--accent);color:#10160f;display:flex;align-items:center;justify-content:center;font-family:"Fraunces",serif;font-weight:700;font-size:1.2rem}
+@media(prefers-color-scheme:dark){.phase-num{color:#0f1a12}}
+.phase h3{font-size:1.2rem;margin-bottom:4px}
+.phase p{margin:0 0 8px}
+.phase ul{margin:6px 0;padding-left:20px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:.95rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--surface2);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+caption{text-align:left;font-weight:700;padding:10px 2px}
+.note{background:var(--surface2);border-radius:var(--radius);padding:14px 16px;font-size:.94rem;margin:14px 0}
+.warnbox{background:var(--warn-bg);border:1px solid var(--warn);border-radius:var(--radius);padding:16px 18px}
+.warnbox h3{color:var(--warn)}
+.warnbox ul{margin:8px 0;padding-left:20px}
+.drill{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.drill-num{flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700}
+ol.sources{padding-left:22px}
+ol.sources li{margin-bottom:10px;font-size:.95rem}
+.small{font-size:.88rem;color:var(--muted)}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.9rem}
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:6px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px;display:flex;align-items:center}
+
+/* Header/hero legibility fix (2026-12-03): styles.css is a dark theme - its .hero p / .meta rules use pale var(--ink-muted), and its .brand / .site-nav a.active use var(--accent), which this light template redefines to dark green. Without these, the hero lede + meta chips are pale-on-light and the brand/active nav are dark-on-dark. */
+.hero p.lede{color:var(--ink)}
+.meta{color:var(--ink)}
+.site-top .brand,.site-top .site-nav a.active{color:#d4ff14}
+.site-top .site-nav a:hover{color:#edf4f7}
+.site-top .site-right{color:#c3d2dc}
+</style>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+
+  <link rel="canonical" href="https://protennis-player.github.io/research/djokovic-defying-science-indian-wells-highlight.html">
+  <link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/djokovic-defying-science-indian-wells-highlight.html">
+  <link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/djokovic-defying-science-indian-wells-highlight-vi.html">
+  <link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/djokovic-defying-science-indian-wells-highlight.html">
+
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1{color:#14201a}}</style>
+</head>
+<body>
+  <header class="site-top">
+    <span class="brand">Tennis Future Lab</span>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../index.html">Tennis Research</a>
+      <a class="active" href="index.html">Research Index</a>
+      <a href="../index.html#stroke-guides">Stroke Guides</a>
+      <a href="taichi-volley.html">Taichi Volley</a>
+      <a href="../podcast/index.html">Podcast</a><a href="../library/index.html">Tennis Unified Library</a>
+      <span class="lang-toggle"><a href="djokovic-defying-science-indian-wells-highlight.html" aria-current="page">EN</a> | <a href="djokovic-defying-science-indian-wells-highlight-vi.html">VI</a></span>
+          </nav>
+    <div class="site-right">Tennis Future Lab</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Defying Science: Djokovic's 26-Shot Rally</div>
+  </div>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">Highlight · Indian Wells · 26-Shot Rally</div>
+  <h1>Defying Science: Djokovic's 26-Shot Rally and the Fall at Indian Wells</h1>
+  <p class="lede">Thirty-all, opening game of the third set, Indian Wells. Twenty-six shots later, a 38-year-old Novak Djokovic is flat on his back on the purple hard court — and the point is his. This is the rally Tennis TV captioned “Defying science”, and the match it set alight.</p>
+  <div class="meta">
+    <span>Match: Djokovic vs Draper · Indian Wells R16, 11 Mar 2026</span>
+    <span>Highlight date: 4 Dec 2026</span>
+    <span>The point: 26 shots · 30–30 · first game of set 3</span>
+    <span>Evidence-labelled throughout</span>
+  </div>
+</header>
+
+<!-- VIDEOS FIRST -->
+<section id="video">
+  <h2>Watch first: the moment</h2>
+  <p class="intro">Tennis TV Facebook reel, posted March 2026, captioned “Defying science”, on-screen text “HAVE YOU EVER SEEN ANYTHING LIKE IT?!” About 755 reactions, 31 comments and 30 shares when viewed on 4 Dec 2026. Crowd and ambient audio only — no commentary. The clip opens with the fall itself, then replays the full rally. The match is identified from the on-screen score bug: Djokovic 6–4, 4–6, 0–0, 30–30, serving. Venue: Indian Wells Tennis Garden — BNP Paribas and Rolex hoardings, purple hard court with a green surround.</p>
+  <div class="grid2">
+    <div class="video-card">
+      <video controls playsinline preload="metadata" src="../media/djokovic-indian-wells-highlight/djokovic_26_shot_rally.mp4"></video>
+      <div class="video-body">
+        <h3>Original speed</h3>
+        <p>63.5 seconds · 720×1280 · 30 fps · Tennis TV Facebook reel</p>
+        <a class="btn" href="../media/djokovic-indian-wells-highlight/djokovic_26_shot_rally.mp4" download>Download original</a>
+      </div>
+    </div>
+    <div class="video-card">
+      <video controls playsinline preload="metadata" src="../media/djokovic-indian-wells-highlight/djokovic_26_shot_rally_slowmotion_0.5x.mp4"></video>
+      <div class="video-body">
+        <h3>Slow motion — 0.5×</h3>
+        <p>Same rally at half speed (127 seconds). Watch the sprint forward, the low slide into the forehand, the fall — and the crowd rising as the score bug flips to 40–30.</p>
+        <a class="btn ghost" href="../media/djokovic-indian-wells-highlight/djokovic_26_shot_rally_slowmotion_0.5x.mp4" download>Download slow-mo</a>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:16px">
+    <img class="sheet" src="../media/djokovic-indian-wells-highlight/contact_sheet.jpg" alt="Contact sheet of frames from the Djokovic vs Draper Indian Wells rally, showing the fall, the serve, the baseline exchange, the sprint and slide, the crowd reaction, and the close-up"/>
+    <p class="small" style="margin-top:8px">Contact sheet — 21 frames, one every 3 seconds. The cold-open fall, the serve, the baseline exchange, the sprint and slide, the crowd, and the close-up.</p>
+  </div>
+  <div class="warnbox" style="margin-top:16px">
+    <h3>Frame-reading limits — read before drawing conclusions</h3>
+    <ul>
+      <li>The ball's exact landing spot <strong>cannot</strong> be read from these frames — the final forehand's landing is not clearly visible. This page does not claim it.</li>
+      <li>No serve speeds, rally speeds, distances run, or joint angles were in any source — none appear on this page.</li>
+      <li>The reel's reaction, comment and share counts are a snapshot from 4 Dec 2026 and change over time.</li>
+      <li>The clip is an edited highlight: it opens with the fall, then replays the rally. The fall is the <em>end</em> of the point, shown first.</li>
+      <li>One point from one match proves nothing about technique. What follows is what the footage shows plus match context — no measurements of Djokovic.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- WHAT HAPPENED -->
+<section id="what-happened">
+  <h2>What happened</h2>
+  <p class="intro">The point, in four phases — then the match it set alight. Match facts are ATP-sourced; the point itself is frame observation plus the score bug.</p>
+
+  <div class="phase"><div class="phase-num">1</div><div>
+    <span class="tag track">Match context · sourced</span>
+    <h3>The serve and the rally</h3>
+    <p>Djokovic serving at 30–30 in the opening game of the third set, sets split 6–4, 4–6. A baseline exchange builds — <strong>26 shots</strong> in all, per ATP. The LTA's match report calls it cat-and-mouse tennis: big baseline hitting, lobs, incredible court coverage. ATP said the rally would rank among the best of the season, earned a standing ovation, and set the tone for the rest of the match.</p>
+  </div></div>
+
+  <div class="phase"><div class="phase-num">2</div><div>
+    <span class="tag track">Frame observation</span>
+    <h3>The sprint and the slide</h3>
+    <p>A short ball lands near the net / service-line area, and Djokovic sprints forward and to his right, slides and lunges low, and hits a low full-stretch forehand. The LTA's account describes the finish as a drop shot off the net cord. Either way, it is a shot hit at full stretch, off balance, with the body already going down.</p>
+  </div></div>
+
+  <div class="phase"><div class="phase-num">3</div><div>
+    <span class="tag track">Frame observation + score bug</span>
+    <h3>The fall — and the point</h3>
+    <p>The momentum takes him down flat on his back — legs kicked straight up, then lying flat on the purple court, eyes closed, mouth open. The crowd erupts; a spectator's fist pumps in the foreground. The score bug updates to <strong>40–30 Djokovic</strong>: he won the point. Where the ball landed is not clearly visible in the frames, and this page does not claim it.</p>
+  </div></div>
+
+  <div class="phase"><div class="phase-num">4</div><div>
+    <span class="tag track">Match context · sourced</span>
+    <h3>The match it set alight</h3>
+    <p>Djokovic himself said afterwards that the point cost him: he “ran completely out of gas”, and Draper broke him at 1–1. Draper then served for the match at 5–4 — Djokovic took a 0–40 lead and broke. In the tiebreak Djokovic fought back from 1–3 down, led 4–3, levelled at 5–5, and lost it 7–5. Draper won <strong>4–6, 6–4, 7–6(5) in 2 h 35 min</strong> — his first win over Djokovic; head-to-head now 1–1, their first meeting since Wimbledon 2021.</p>
+    <p>Context: Djokovic, 38, was chasing a 10th Indian Wells quarter-final — only Federer (13) and Nadal (12) have reached 10. He arrived with 101 tour-level titles, a 7–2 season record, and an Australian Open final behind him (lost to Alcaraz). Afterwards he spoke of a “bitter feeling” — but was proud of fighting and giving it all.</p>
+  </div></div>
+</section>
+
+<!-- WHY IT STICKS -->
+<section id="why-it-sticks">
+  <h2>Why it sticks</h2>
+  <p class="intro">Four facts, each labelled by evidence type. The fall is the image; the numbers are the story.</p>
+  <div class="statrow">
+    <div class="stat"><b>26</b><span>Shots in the rally — at 30–30, first game of the decider (ATP)</span></div>
+    <div class="stat"><b>99–98</b><span>Points won, Djokovic–Draper — Djokovic won one more and lost (OptaAce)</span></div>
+    <div class="stat"><b>13–4</b><span>Aces, Draper–Djokovic (OptaAce)</span></div>
+    <div class="stat"><b>38</b><span>Djokovic's age — chasing a 10th Indian Wells quarter-final (ATP)</span></div>
+  </div>
+  <div class="takeaways">
+    <div class="take"><span class="tag track">Match context · sourced</span><strong>The rally</strong><p>Twenty-six shots at 30–30 in the first game of the decider — the exact moment a third set tilts. ATP said it would rank among the best rallies of the season and set the tone for the rest of the match; the crowd gave it a standing ovation. The LTA's account adds lobs and a finishing drop shot off the net cord. It is the point the whole match is now remembered by.</p></div>
+    <div class="take"><span class="tag track">Match context · sourced</span><strong>The point that cost him</strong><p>Djokovic said afterwards he “ran completely out of gas” after the point, and Draper broke him at 1–1. The highlight won the point and may have lost him the match — the cruellest kind of highlight. As Djokovic put it, it was great winning that point in that game; it cost him a break after.</p></div>
+    <div class="take"><span class="tag track">Match context · sourced</span><strong>99–98</strong><p>Djokovic won one more point than Draper — 99 to 98 — and lost the match (OptaAce via tennishead). Aces went 13–4 to Draper, first-serve points won 73%–65% to Draper. The match turned on the points that mattered, not the count: the 5–4 service game Draper failed to close, then the tiebreak 7–5.</p></div>
+    <div class="take"><span class="tag track">Match context · sourced</span><strong>The comeback</strong><p>Only Draper's second ATP event since the US Open in August 2025. He shut down his 2025 season in September with an arm injury, returned through a Davis Cup tie against Norway, then Dubai. At 24, the defending champion and 14th seed, he beat Djokovic for the first time. “To come out here against Novak, for me the greatest tennis player there is, and someone I've been admiring and watching since I was a little kid. To do that, I'm just incredibly proud of myself.”</p></div>
+  </div>
+</section>
+
+<!-- MATCH STATS -->
+<section id="stats">
+  <h2>Match stats — the numbers behind the highlight</h2>
+  <p class="intro">One table, one source family. Stats are OptaAce via tennishead; the scoreline is ATP.</p>
+  <table>
+    <caption>BNP Paribas Open, Indian Wells, round of 16, Wed 11 Mar 2026 (evening) — Draper d. Djokovic 4–6, 6–4, 7–6(5), 2 h 35 min <span class="tag track">Match context</span></caption>
+    <thead><tr><th>Metric</th><th class="num">Djokovic</th><th class="num">Draper</th></tr></thead>
+    <tbody>
+      <tr><td>Aces</td><td class="num">4</td><td class="num"><strong>13</strong></td></tr>
+      <tr><td>Double faults</td><td class="num">2</td><td class="num">5</td></tr>
+      <tr><td>1st serve in</td><td class="num"><strong>66%</strong></td><td class="num">64%</td></tr>
+      <tr><td>1st-serve points won</td><td class="num">65%</td><td class="num"><strong>73%</strong></td></tr>
+      <tr><td>2nd-serve points won</td><td class="num"><strong>66%</strong></td><td class="num">43%</td></tr>
+      <tr><td>Break points won</td><td class="num">3/6</td><td class="num">3/7</td></tr>
+      <tr><td>Total points won</td><td class="num"><strong>99</strong></td><td class="num">98</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Draper's serve decided it: 13 aces and 73% of first-serve points won, against Djokovic's 65%. Djokovic won more points overall and both players broke three times — the difference was the tiebreak.</p>
+</section>
+
+<!-- WHAT TO WATCH FOR -->
+<section id="watch-for">
+  <h2>What to watch for: the club-player takeaway</h2>
+  <p class="intro">For 3.0–5.0 NTRP players. Three drills from what the footage actually shows — and what not to copy.</p>
+
+  <div class="drill"><div class="drill-num">1</div><div><span class="tag coach">Footwork drill</span><h3 style="font-size:1.05rem">Sprint forward on the short ball — first step beats the slide</h3><p style="margin:4px 0">Partner feeds a short ball; your job is the first explosive step forward, low centre of gravity, racket out in front. <strong>15 reps.</strong> The slide is the last resort, not the plan — Djokovic sprinted first and slid because the ball demanded it.</p></div></div>
+  <div class="drill"><div class="drill-num">2</div><div><span class="tag coach">Recovery drill</span><h3 style="font-size:1.05rem">Recover after the stretch — the next point starts at 40–30</h3><p style="margin:4px 0">After any stretch, dive or fall in practice, get up, reset to the baseline and play the next ball. Djokovic won the point, then had to serve again. <strong>10 reps.</strong> The point is only worth it if the next one is playable.</p></div></div>
+  <div class="drill"><div class="drill-num">3</div><div><span class="tag coach">Rally drill</span><h3 style="font-size:1.05rem">Build the short ball — 26 shots of patience</h3><p style="margin:4px 0">Cooperative rally: the point is only won once it passes 10 shots. The short ball comes from sustained pressure, not from the first strike. <strong>First to 5 points.</strong></p></div></div>
+
+  <div class="warnbox" style="margin-top:16px"><h3>Do NOT copy</h3>
+    <ul>
+      <li><strong>Do not dive or slide on hard court to copy a highlight.</strong> The fall is the cost of full commitment, not a technique. Slides on hard court need training, the right shoes and a court you trust — without them, you get the fall without the point.</li>
+      <li><strong>Do not chase the 26-shot rally as a target.</strong> It was one point, built by two players. Patience is the lesson; the number is not.</li>
+      <li><strong>Do not read the fall as injury.</strong> Djokovic got up and played on to a tiebreak. The image is effort, not damage — and by his own account the real cost was the gas it took, not the landing.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- COULD NOT VERIFY -->
+<section id="limits">
+  <h2>Could not verify</h2>
+  <p class="intro">Published plainly, so nothing on this page implies more certainty than the sources carry.</p>
+  <details open><summary>Could not verify</summary>
+    <ul>
+      <li>The exact landing spot of the final forehand — not clearly visible in the frames.</li>
+      <li>Serve speeds, rally speeds, distances run, or joint angles for any player in this match.</li>
+      <li>The reel's exact reaction, comment and share counts beyond the as-viewed snapshot on 4 Dec 2026.</li>
+      <li>Any Hawk-Eye or tracking data for this point.</li>
+      <li>Whether the final shot is best described as a forehand or a drop shot — the frame observation says low full-stretch forehand; the LTA's report says a drop shot off the net cord. Both descriptions are carried, neither is settled here.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- SOURCES -->
+<section id="sources">
+  <h2>Sources</h2>
+  <p class="intro">Match facts and stats were verified against the sources below on 4 Dec 2026; the reel was watched logged-out the same day.</p>
+  <ol class="sources">
+    <li>ATP Staff. Draper downs Djokovic in gruelling Indian Wells thriller. ATP Tour, 12 Mar 2026. <a href="https://www.atptour.com/en/news/djokovic-draper-indian-wells-2026-wednesday">atptour.com/en/news/djokovic-draper-indian-wells-2026-wednesday</a> — match report: the 26-shot rally, the standing ovation, the 0–40 lead at 5–4, the tiebreak, head-to-head 1–1.</li>
+    <li>ATP Staff. Novak Djokovic following Jack Draper defeat: “I have a bitter feeling”. ATP Tour, 12 Mar 2026. <a href="https://www.atptour.com/en/news/djokovic-indian-wells-2026-reaction-r4">atptour.com/en/news/djokovic-indian-wells-2026-reaction-r4</a> — Djokovic's reaction: the point cost him a break, he ran out of gas, “bitter feeling”.</li>
+    <li>Tennis TV. “Defying science” — Facebook reel 1713490556802092. <a href="https://www.facebook.com/reel/1713490556802092">facebook.com/reel/1713490556802092</a> — watched 4 Dec 2026: the point, the fall, the score bug, the crowd.</li>
+    <li>Tennishead. Novak Djokovic shares the “one highlight” he'll take from defeat to Jack Draper at Indian Wells. <a href="https://tennishead.net/novak-djokovic-shares-the-one-highlight-hell-take-from-defeat-to-jack-draper-at-indian-wells/">tennishead.net</a> — match stats table (OptaAce): aces 4–13, points won 99–98.</li>
+    <li>LTA. Indian Wells 2026: Jack Draper beats Novak Djokovic in epic fourth round battle. <a href="https://www.lta.org.uk/news/bnp-paribas-open-indian-wells-2026-jack-draper-beats-novak-djokovic-in-epic-fourth-round-battle/">lta.org.uk</a> — point description (lobs, drop shot off the net cord), second event since injury.</li>
+    <li>TNT Sports. “Emotional” Jack Draper stuns tennis idol Novak Djokovic in Indian Wells thriller. <a href="https://www.tntsports.co.uk/tennis/atp-indian-wells/2026/jack-draper-novak-djokovic-reaction-tie-break-decider-comeback_sto23280077/story.shtml">tntsports.co.uk</a> — Draper's on-court quote.</li>
+  </ol>
+  <p class="small">Video: Tennis TV Facebook reel 1713490556802092, posted March 2026 — Djokovic vs Draper, Indian Wells round of 16, 30–30 in the first game of the third set. Cover photo: Novak Djokovic serving at Indian Wells 2024, by RayaJogi, Wikimedia Commons, CC0.</p>
+</section>
+
+<footer>
+  <p>Defying Science: Djokovic's 26-Shot Rally and the Fall at Indian Wells · Highlight compiled 4 Dec 2026 · Evidence rule: match facts, frame observations and sourced stats are kept separate throughout; unverifiable claims are listed, never blended in.</p>
+</footer>
+
+</div>
+
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Research navigation">
+      <a href="index.html">← Research Index</a>
+      <a href="index.html">All Research</a>
+      <a href="learner-tien-magic-lob-research.html">Learner Tien Magic Lob Research →</a>
+    </nav>
+
+    <footer class="tu-footer">
+      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Future Lab · <a href="index.html">Research Index</a></div>
+    </footer>
+  </div>
+</body>
+</html>
