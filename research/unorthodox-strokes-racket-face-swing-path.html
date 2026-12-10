@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../styles.css">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Unorthodox Strokes: Why Racket Face and Swing Path Beat Pretty Technique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#eef2ec; --ink:#1a241c; --muted:#5a6b5e; --line:#d8ddd4;
+  --accent:#1f5c3a; --accent2:#b7792b; --accent-soft:#e3efe6; --warn:#8a2f1f; --warn-bg:#fbeae6;
+  --tag-peer:#1f5c3a; --tag-track:#7a4d12; --tag-coach:#315a7a;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121713; --surface:#1b221c; --surface2:#222b23; --ink:#eef2ec; --muted:#a8b8ab; --line:#334037; --accent:#7bc99a; --accent2:#e0a84f; --accent-soft:#24382a; --warn:#ff9a86; --warn-bg:#3a211c; --tag-peer:#7bc99a; --tag-track:#e0a84f; --tag-coach:#8fc1e8; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.15;margin:0}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+.hero{padding:36px 0 8px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:700;margin:10px 0 12px;max-width:18ch}
+.lede{font-size:1.15rem;color:var(--muted);max-width:68ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.meta span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.85rem}
+section{margin-top:44px}
+section>h2{font-size:1.7rem;margin-bottom:6px}
+section>p.intro{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h3{font-size:1.1rem;margin-bottom:8px}
+.card p{margin:0 0 8px}
+.video-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.video-card video{width:100%;display:block;background:#000;aspect-ratio:9/16;max-height:560px;object-fit:contain}
+.video-card.land video{aspect-ratio:16/9;max-height:none}
+.video-body{padding:14px 16px}
+.video-body h3{font-size:1.05rem}
+.video-body p{color:var(--muted);font-size:.93rem;margin:6px 0 10px}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;background:var(--accent);color:#10160f;text-decoration:none;font-weight:700;font-size:.92rem}
+@media(prefers-color-scheme:dark){.btn{color:#0f1a12}}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.sheet{width:100%;border-radius:var(--radius);border:1px solid var(--line);display:block}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid var(--line);margin-bottom:8px;font-weight:500}
+.tag.peer{color:var(--tag-peer);border-color:var(--tag-peer)}
+.tag.track{color:var(--tag-track);border-color:var(--tag-track)}
+.tag.coach{color:var(--tag-coach);border-color:var(--tag-coach)}
+.tag.warn{color:var(--warn);border-color:var(--warn)}
+.takeaways{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.takeaways{grid-template-columns:1fr}}
+.take{border-top:3px solid var(--accent);background:var(--surface);padding:16px;border-radius:0 0 var(--radius) var(--radius);border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.take strong{display:block;font-size:1.02rem;margin-bottom:6px}
+.take p{margin:0;color:var(--muted);font-size:.96rem}
+.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+@media(max-width:760px){.statrow{grid-template-columns:1fr 1fr}}
+.stat{background:var(--accent-soft);border-radius:var(--radius);padding:16px;text-align:center}
+.stat b{display:block;font-family:"Fraunces",serif;font-size:1.7rem;line-height:1}
+.stat span{display:block;font-size:.82rem;color:var(--muted);margin-top:6px}
+.phase{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.phase-num{width:48px;height:48px;border-radius:50%;background:var(--accent);color:#10160f;display:flex;align-items:center;justify-content:center;font-family:"Fraunces",serif;font-weight:700;font-size:1.2rem}
+@media(prefers-color-scheme:dark){.phase-num{color:#0f1a12}}
+.phase h3{font-size:1.2rem;margin-bottom:4px}
+.phase p{margin:0 0 8px}
+.phase ul{margin:6px 0;padding-left:20px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:.95rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--surface2);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+caption{text-align:left;font-weight:700;padding:10px 2px}
+.note{background:var(--surface2);border-radius:var(--radius);padding:14px 16px;font-size:.94rem;margin:14px 0}
+.warnbox{background:var(--warn-bg);border:1px solid var(--warn);border-radius:var(--radius);padding:16px 18px}
+.warnbox h3{color:var(--warn)}
+.warnbox ul{margin:8px 0;padding-left:20px}
+.drill{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.drill-num{flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700}
+ol.sources{padding-left:22px}
+ol.sources li{margin-bottom:10px;font-size:.95rem}
+.small{font-size:.88rem;color:var(--muted)}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.9rem}
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:6px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px;display:flex;align-items:center}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 20px;margin-top:22px}
+.toc a{display:inline-block;padding:6px 4px;min-height:2.25rem}
+.toc li{margin-bottom:2px}
+
+/* Header/hero legibility fix (2026-12-03): styles.css is a dark theme - its .hero p / .meta rules use pale var(--ink-muted), and its .brand / .site-nav a.active use var(--accent), which this light template redefines to dark green. Without these, the hero lede + meta chips are pale-on-light and the brand/active nav are dark-on-dark. */
+.hero p.lede{color:var(--ink)}
+.meta{color:var(--ink)}
+.site-top .brand,.site-top .site-nav a.active{color:#d4ff14}
+.site-top .site-nav a:hover{color:#edf4f7}
+.site-top .site-right{color:#c3d2dc}
+</style>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+
+  <link rel="canonical" href="https://protennis-player.github.io/research/unorthodox-strokes-racket-face-swing-path.html">
+  <link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/unorthodox-strokes-racket-face-swing-path.html">
+  <link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/unorthodox-strokes-racket-face-swing-path.html">
+
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1{color:#14201a}}</style>
+</head>
+<body>
+  <header class="site-top">
+    <span class="brand">Tennis Future Lab</span>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../index.html">Tennis Research</a>
+      <a class="active" href="index.html">Research Index</a>
+      <a href="../index.html#stroke-guides">Stroke Guides</a>
+      <a href="taichi-volley.html">Taichi Volley</a>
+      <a href="../podcast/index.html">Podcast</a><a href="../library/index.html">Tennis Unified Library</a>
+      <span class="lang-toggle"><a href="unorthodox-strokes-racket-face-swing-path.html" aria-current="page">EN</a></span>
+          </nav>
+    <div class="site-right">Tennis Future Lab</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Unorthodox Strokes</div>
+  </div>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">Deep Research · Unorthodox Strokes · 10 Strokes</div>
+  <h1>Unorthodox Strokes: Why Racket Face and Swing Path Beat Pretty Technique</h1>
+  <p class="lede">A bending return that leaves the court and lands on the line. An underarm serve on the biggest point of a 17-year-old's life. A forehand hit with two hands, a serve hit facing the wrong way, a buggy-whip finish that wraps over the head. Ten strokes that look wrong — and every one of them works for the same two reasons: the racket face angle at contact, and the swing path through contact. Pretty is preparation. Effective is contact.</p>
+  <div class="meta">
+    <span>10 strokes · 1984–2026</span>
+    <span>First: Vacherot's bending return, Australian Open 2026</span>
+    <span>Thesis: face + path, not looks</span>
+    <span>Evidence-labelled throughout</span>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Contents">
+  <strong>On this page</strong>
+  <ol>
+    <li><a href="#thesis">The thesis: two variables decide every stroke</a></li>
+    <li><a href="#stroke-1">1 · Vacherot's bending return — Australian Open 2026</a></li>
+    <li><a href="#stroke-2">2 · Chang's underarm serve — Roland Garros 1989</a></li>
+    <li><a href="#stroke-3">3 · Santoro's two-handed forehand — Roland Garros 2004</a></li>
+    <li><a href="#stroke-4">4 · Bartoli's two-handed strokes — Wimbledon 2013</a></li>
+    <li><a href="#stroke-5">5 · Nadal's buggy-whip forehand — Wimbledon 2008</a></li>
+    <li><a href="#stroke-6">6 · Federer's squash shot — Toronto 2014</a></li>
+    <li><a href="#stroke-7">7 · Medvedev's flat groundstrokes — Miami &amp; New York</a></li>
+    <li><a href="#stroke-8">8 · Sock's Western-grip forehand — Paris 2017</a></li>
+    <li><a href="#stroke-9">9 · Brown's trick shots — Wimbledon 2015</a></li>
+    <li><a href="#stroke-10">10 · McEnroe's platform serve — Wimbledon 1984</a></li>
+    <li><a href="#club">Club-player takeaway</a></li>
+    <li><a href="#limits">Could not verify</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+</nav>
+
+<!-- THESIS -->
+<section id="thesis">
+  <h2>The thesis: two variables decide every stroke</h2>
+  <p class="intro">Before the ten strokes, the claim they all test. A tennis stroke is judged by the eye on its preparation — the stance, the backswing, the balance, the finish. But a ball only ever meets the strings for about five milliseconds, and in those five milliseconds only two things decide where it goes.</p>
+  <div class="takeaways">
+    <div class="take"><span class="tag peer">Variable 1</span><strong>Racket face angle at contact</strong><p>The strings' orientation at the instant of impact sets the ball's launch direction and the tilt of its spin axis. A square face sends the ball at the target; a closed face sends it down with topspin; an open face lifts it with underspin. Everything else in the swing exists to deliver the face to the ball at the right angle.</p></div>
+    <div class="take"><span class="tag peer">Variable 2</span><strong>Swing path through contact</strong><p>The direction the racket head travels through the hitting zone decides the spin: low-to-high brushes up the back of the ball for topspin, high-to-low chops under it for underspin, across-the-body adds sidespin that bends the flight. Path plus face is the whole ball flight — direction, arc, spin, bounce.</p></div>
+  </div>
+  <p>That is why an ugly stroke can work and a pretty one can fail. The ugly parts of a stroke — a missing backswing, a sideways stance, a finish over the wrong shoulder, a second hand on the grip — are preparation and follow-through. They cost power, reach, and margin. They do not, by themselves, decide direction. What decides direction is the face and the path in the five milliseconds of contact — and in all ten strokes below, those two were right when everything else looked wrong. Each stroke below is presented the same way: the moment, why it looks wrong, the face and the path that made it work, and one thing to take to the court. The background mechanics — face angle and contact point, forehand paths, return and serve mechanics — are covered in depth in the site's <a href="contact-point-architecture.html">Contact Point Architecture</a> research, <a href="../posts/03_forehand_top5.html">Guide 03 — Five Elite Forehands</a>, <a href="../posts/06_return_of_serve.html">Guide 06 — Elite Return Mechanics</a> and <a href="../posts/01_serve_chain.html">Guide 01 — the Serve Chain</a>.</p>
+  <div class="warnbox">
+    <h3>How to read this article</h3>
+    <ul>
+      <li>Match facts are sourced; what the footage shows is labelled frame observation; the mechanics sections are coaching analysis built on those two — not laboratory measurement. Where a number comes from a source, the source is named.</li>
+      <li>Nothing here is a recommendation to copy a stroke wholesale. Each section ends with what to borrow and what not to copy.</li>
+      <li>One return from one match, or one serve from one final, proves nothing about technique in general. What the ten strokes prove together is narrower and stronger: the same two variables explain all ten.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- STROKE 1 — VACHEROT -->
+<section id="stroke-1">
+  <h2>1 · Vacherot's bending return — Australian Open 2026</h2>
+  <p class="intro">The shot that started this article. First set, 3–3, 40–0 to Vacherot on Shelton's serve. Shelton hit an out-wide lefty serve that kicked high and caught Vacherot jammed, racket up near his face — and the return bent wildly, appeared to be a double hit, curved outside the court and landed on the alley line. The Australian Open account called it "We see it, but we don't believe it" and one commentator said "It's one of the best shots I've ever seen."</p>
+  <div class="meta">
+    <span>Match: Australian Open 2026, men's 3rd round, Margaret Court Arena</span>
+    <span>Date: Sat 24 Jan 2026</span>
+    <span>Score: Shelton d. Vacherot 6–4, 6–4, 7–6(7–5)</span>
+    <span>Match time: ~2h17m · Shelton 15 aces</span>
+  </div>
+
+  <div class="grid2" style="margin-top:16px">
+    <div class="video-card">
+      <video controls preload="metadata" poster="../media/vacherot-unorthodox-return/contact_sheet.jpg" src="../media/vacherot-unorthodox-return/vacherot_return.mp4" width="360" height="640" playsinline aria-label="Vacherot's bending forehand return against Shelton, original footage, 57 seconds">
+        <a href="../media/vacherot-unorthodox-return/vacherot_return.mp4" download>Download the video (41 MB)</a>
+      </video>
+      <div class="video-body">
+        <h3>Original clip — 57 seconds</h3>
+        <p>Facebook reel, Wide World of Sports — "25 Most Viewed of 2026: #22 — How about this return from Vacherot?" Replays from several angles: the jammed forehand, the bend, the alley-line landing, and Shelton's composed reaction. <a href="https://www.facebook.com/reel/1877842120020547/" target="_blank" rel="noopener">Original reel</a></p>
+        <a class="btn" href="../media/vacherot-unorthodox-return/vacherot_return.mp4" download>Download the clip (41 MB)</a>
+        <a class="btn ghost" href="https://www.facebook.com/reel/1877842120020547/" target="_blank" rel="noopener">Watch the original reel</a>
+      </div>
+    </div>
+    <div class="video-card">
+      <video controls preload="metadata" poster="../media/vacherot-unorthodox-return/contact_sheet.jpg" src="../media/vacherot-unorthodox-return/vacherot_return_slowmotion_0.5x.mp4" width="360" height="640" playsinline aria-label="Vacherot's bending return at half speed, 114 seconds">
+        <a href="../media/vacherot-unorthodox-return/vacherot_return_slowmotion_0.5x.mp4" download>Download the half-speed video (50 MB)</a>
+      </video>
+      <div class="video-body">
+        <h3>Half-speed — 114 seconds</h3>
+        <p>Same clip at 0.5×. Watch the racket face at contact: held up near the face, barely open, strings on the ball for the instant it matters. The swing path is a short, rising chop across the ball, not a full forehand arc — the path that bent it. <a href="https://www.facebook.com/reel/1877842120020547/" target="_blank" rel="noopener">Original reel</a></p>
+        <a class="btn" href="../media/vacherot-unorthodox-return/vacherot_return_slowmotion_0.5x.mp4" download>Download half-speed (50 MB)</a>
+        <a class="btn ghost" href="../media/vacherot-unorthodox-return/vacherot_return_slowmotion_0.5x.mp4" target="_blank" rel="noopener">Play in a new tab</a>
+      </div>
+    </div>
+  </div>
+
+  <p><img class="sheet" style="margin-top:16px" src="../media/vacherot-unorthodox-return/contact_sheet.jpg" alt="19 frames of the Vacherot return clip, one every 3 seconds: the jammed forehand, the bending flight and the alley-line landing"></p>
+  <p class="small">Frame strip: the whole 57-second clip, one frame every 3 seconds. Click the video above for the moving version.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <span class="tag warn">What the footage shows</span>
+      <h3>Why it looks wrong</h3>
+      <p>Vacherot is jammed by the serve: the ball arrives high on his forehand side, close to his body, and the racket is up near his face — not out in front where a forehand is supposed to be hit. The swing looks like a panic block. The ball's flight then breaks the other expectation: it bends in the air, wobbling "like a googly", and appears to leave the court before curving back to land on the alley line. A ball that moves like that reads to the eye as a double hit or a mishit — as though the frame, not the strings, caught it twice.</p>
+    </div>
+    <div class="card">
+      <span class="tag peer">Evidence: match reports + footage</span>
+      <h3>The moment, verified</h3>
+      <p>The reports agree on the outcome of the point, and it is not what the reel's triumph implies. TennisTemple (24 Jan 2026) records the rally precisely: "The return bends like you would not believe… and then Shelton responds with a backhand slice. Vacherot's next forehand is just long." ArchySport's match report says the same — Shelton won the point. <strong>The return landed, but Shelton won the point.</strong> The return is still the story: the shot that looks like an accident and lands on the line is worth understanding, not because it won a point it didn't win, but because it shows what actually decides a stroke.</p>
+    </div>
+  </div>
+
+  <div class="statrow">
+    <div class="stat"><b>57 s</b><span>reel length</span></div>
+    <div class="stat"><b>6–4, 6–4, 7–6(7–5)</b><span>final score</span></div>
+    <div class="stat"><b>2h17m</b><span>match duration</span></div>
+    <div class="stat"><b>No. 26</b><span>Vacherot's career-high ranking after the Australian Open</span></div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <span class="tag coach">The mechanics</span>
+    <h3>Face + path: why the return landed</h3>
+    <p>The ball's sideways bend comes from the racket face meeting the ball at an angle and the strings brushing across it, so the spin axis is tilted and the ball curves — the same physics as a slice serve bending away. What the clip shows, frame by frame, is not a mishit but a contact that held up: the face, though high and close to the body, was barely open and met the ball square enough to send it forward, and the short rising chop across the ball put the sidespin on it. The swing path is what saved it — the racket travelled up and across the ball, not straight at it — so the spin did the bending and the face did the placing. A double hit is what it looked like; a glancing, spin-loaded contact is what it was.</p>
+    <p>The match context makes the point sharper. Vacherot, 27, ranked around No. 31, had come into this match as the surprise of the season — the 2025 Shanghai Masters champion as a qualifier, the lowest-ranked champion in that event's history, beating his cousin Arthur Rinderknech in the final. Shelton, 23, left-handed, the higher seed, served 15 aces and won in straights. The return didn't change the match. It changed how the moment looked — and it is the cleanest illustration in this article of the thesis: the look is the preparation, the result is the contact.</p>
+  </div>
+
+  <div class="takeaways">
+    <div class="take"><span class="tag coach">Takeaway</span><strong>Drill: jammed-ball contact</strong><p>Stand close to the net, have a partner feed balls at your body from short range, and return them with a short, controlled swing — face held, path up and across. The drill is not about power; it is about keeping the face steady when the ball is too close to hit properly. Cue: <em>face first, then swing.</em></p></div>
+    <div class="take"><span class="tag warn">Do NOT copy</span><strong>Don't play the jammed return</strong><p>Do not practise hitting returns with the racket at your face. Vacherot's return was a rescue, not a technique. What to copy is the principle — a steady face and a path that puts spin on the ball — in a normal contact position, where you have the space to use it.</p></div>
+  </div>
+</section>
+
+<!-- STROKE 2 — CHANG -->
+<section id="stroke-2">
+  <h2>2 · Chang's underarm serve — Roland Garros 1989</h2>
+  <p class="intro">The most famous underarm serve in tennis history — hit on the biggest point of a 17-year-old's life, against the world No. 1, at a Grand Slam, while cramping. It was not a trick. It was a contact decision.</p>
+  <div class="meta">
+    <span>Match: Roland Garros 1989, fourth round (round of 16)</span>
+    <span>Date: Mon 5 Jun 1989</span>
+    <span>Score: Chang d. Lendl 4–6, 4–6, 6–3, 6–3, 6–3</span>
+    <span>Match time: ~4h38m · Chang 17, 15th seed; Lendl world No. 1</span>
+  </div>
+  <div class="video-card land" style="margin-top:16px">
+    <video controls preload="metadata" src="../media/chang-underarm-serve/chang_lendl_underarm_serve_1989.mp4" width="1280" height="720" playsinline aria-label="Chang vs Lendl, Roland Garros 1989 — match highlights including the underarm serve, 3 minutes 49 seconds">
+      <a href="../media/chang-underarm-serve/chang_lendl_underarm_serve_1989.mp4" download>Download the video (26 MB)</a>
+    </video>
+    <div class="video-body">
+      <h3>Match highlights — 3:49 · 1280×720</h3>
+      <p>Chang vs Lendl, Roland Garros 1989 — the underarm serve at 4–3, 15–30 in the fifth, the passing shot that followed, and the match point that ended on a Lendl double fault. Source: YouTube <code>u0NkCiZsAJ4</code> / Roland Garros official video.</p>
+      <a class="btn" href="../media/chang-underarm-serve/chang_lendl_underarm_serve_1989.mp4" download>Download the video (26 MB)</a>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card">
+      <span class="tag warn">What the footage shows</span>
+      <h3>Why it looks wrong</h3>
+      <p>A serve is supposed to go overarm, with a full toss and a full swing. An underarm serve reads as gamesmanship at best and a surrender at worst — a cramping teenager admitting he cannot serve properly. It looks weak, and it looks disrespectful. Lendl certainly thought so: he was rattled by it, and by the moonballs that preceded it.</p>
+    </div>
+    <div class="card">
+      <span class="tag peer">Evidence: match reports + footage</span>
+      <h3>The moment, verified</h3>
+      <p>Lendl took the first two sets 6–4, 6–4. Chang won the next two 6–3, 6–3, then began cramping in the fifth. At 4–3, 15–30, Chang hit an underarm serve — something he had never done before, not even in practice — with side-spin. Lendl rushed in, returned weakly, and Chang passed him down the line. Chang held for 5–3. On match point at 3–5, 15–40, Lendl double-faulted. Final score 4–6, 4–6, 6–3, 6–3, 6–3 in about 4 hours 38 minutes. Six days later Chang beat Stefan Edberg in the final to become the youngest men's Grand Slam champion ever at 17 years 110 days — a record that still stands. One correction to the record: this was the <strong>fourth round</strong>, not the semi-final as it is often misremembered.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <span class="tag coach">The mechanics</span>
+    <h3>Face + path: why the serve worked</h3>
+    <p><strong>Face:</strong> Chang opened the face and sliced across the ball, putting sidespin and underspin on it. On clay the ball skidded low — a returner has to lift a low ball from below net height, and from a position he did not expect to be in. <strong>Path:</strong> the underarm swing is short and low, and because Chang served from the same stance as a normal serve, there was no tell — Lendl read it late, then had to run forward to a ball that stayed low. The serve's purpose was not pace; it was to move the returner out of position and force a weak reply, and the passing shot that followed did the damage. The same face-and-path logic drives every change-up serve: spin and placement, not speed.</p>
+  </div>
+  <div class="takeaways">
+    <div class="take"><span class="tag coach">Takeaway</span><strong>Drill: the change-up serve</strong><p>Twenty serves with spin and placement as the only goals — underarm or a slow sliced serve — against a partner who stands deep. Use it once a set at most, against a returner who has camped behind the baseline. Cue: <em>spin and spot, not speed.</em></p></div>
+    <div class="take"><span class="tag warn">Do NOT copy</span><strong>Don't serve underarm from fatigue</strong><p>Do not use it because you are tired or losing. Chang used it from a winning position in the fifth set, with a plan for the next ball. A flat underarm serve with no spin is a gift; a spun one with a plan is a tactic.</p></div>
+  </div>
+</section>
+
+<!-- STROKE 3 — SANTORO -->
+<section id="stroke-3">
+  <h2>3 · Santoro's two-handed forehand — Roland Garros 2004</h2>
+  <p class="intro">Two hands on the forehand and two hands on the backhand, for an entire career, at the top of the game. Fabrice Santoro played that way because as a six-year-old the adult rackets were too heavy — and he never stopped.</p>
+  <div class="meta">
+    <span>Match: Roland Garros 2004, first round</span>
+    <span>Date: 24–25 May 2004</span>
+    <span>Score: Santoro d. Clément 6–4, 6–3, 6–7(5), 3–6, 16–14</span>
+    <span>Match time: 6h33m over two days · longest match in French Open history</span>
+  </div>
+  <div class="video-card land" style="margin-top:16px">
+    <video controls preload="metadata" src="../media/santoro-two-handed-forehand/santoro_two_handed_magician.mp4" width="1280" height="720" playsinline aria-label="Fabrice Santoro career compilation — the two-handed forehand and backhand, 4 minutes 13 seconds">
+      <a href="../media/santoro-two-handed-forehand/santoro_two_handed_magician.mp4" download>Download the video (37 MB)</a>
+    </video>
+    <div class="video-body">
+      <h3>Career compilation — 4:13 · 1280×720</h3>
+      <p>"The Magician" — Santoro's two-handed forehand and backhand, the slice forehand hit with his left hand, and the disguise that made the same preparation produce three different balls. Source: YouTube <code>ZQaIuq5puFw</code>. No broadcast clip of the 2004 marathon itself is publicly available; the compilation is the verified footage of the stroke.</p>
+      <a class="btn" href="../media/santoro-two-handed-forehand/santoro_two_handed_magician.mp4" download>Download the video (37 MB)</a>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card">
+      <span class="tag warn">What the footage shows</span>
+      <h3>Why it looks wrong</h3>
+      <p>Two hands on a forehand reads as a beginner's stroke: no reach, no power, locked wrists and a short swing. A one-handed forehand has the range to cover the court; Santoro's forehand looks like it cannot. It looks like a limitation that a professional should have grown out of — and it looks, at a glance, like he is hitting every ball defensively.</p>
+    </div>
+    <div class="card">
+      <span class="tag peer">Evidence: match reports + footage</span>
+      <h3>The moment, verified</h3>
+      <p>Santoro, born 9 December 1972 in Tahiti, turned professional in 1989 and played until 2010 — 6 singles titles, 24 doubles titles, and 70 Grand Slam singles appearances, an ATP record. Pete Sampras nicknamed him "The Magician". The anchor match is the first round at Roland Garros 2004 against Arnaud Clément: Santoro won 6–4, 6–3, 6–7(5), 3–6, 16–14 in 6 hours 33 minutes over two days, suspended at 5-all in the fifth for darkness after 4 hours 38 minutes, saving two match points. It was the longest match in French Open history and the longest in the Open era at the time.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <span class="tag coach">The mechanics</span>
+    <h3>Face + path: why two hands worked</h3>
+    <p><strong>Face:</strong> the second hand braces the racket face through contact. The face stays stable as the ball arrives, so Santoro could redirect pace instead of generating it — and because the same preparation could produce a flat ball, a slice, or a lob, the face's angle at the last instant was the whole disguise. <strong>Path:</strong> the swing is short, compact and early — Santoro took the ball on the rise, meeting it before it got big, and the left hand could even slice a forehand on its own. The stroke's weakness was real (less reach, less power), but its strength was exactly the thesis: a braced face and a short early path made every contact clean, and a clean contact with disguise beats a big swing with a late one.</p>
+  </div>
+  <div class="takeaways">
+    <div class="take"><span class="tag coach">Takeaway</span><strong>Drill: brace the face</strong><p>Take twenty shadow swings with both hands on the grip, feeling the face stay square through the hitting zone; then hit twenty one-handed balls trying to reproduce the same face stability. Cue: <em>brace the face, then swing.</em></p></div>
+    <div class="take"><span class="tag warn">Do NOT copy</span><strong>Don't switch to two hands as an adult</strong><p>Do not rebuild your forehand two-handed. Santoro's stroke was built from age six, over a lifetime. What transfers is the principle — a stable face at contact and an early, short path — not the grip.</p></div>
+  </div>
+</section>
+
+<!-- STROKE 4 — BARTOLI -->
+<section id="stroke-4">
+  <h2>4 · Bartoli's two-handed strokes — Wimbledon 2013</h2>
+  <p class="intro">Marion Bartoli won Wimbledon with two hands on both wings, a hopping, shadow-swinging service routine, and no top-ten opponent faced all tournament. The tennis world called it a fluke. The mechanics say otherwise.</p>
+  <div class="meta">
+    <span>Match: Wimbledon 2013, final</span>
+    <span>Date: Sat 6 Jul 2013</span>
+    <span>Score: Bartoli d. Lisicki 6–1, 6–4</span>
+    <span>15th seed · 47th Grand Slam · 14 straight sets, no tiebreaks</span>
+  </div>
+  <div class="video-card land" style="margin-top:16px">
+    <video controls preload="metadata" src="../media/bartoli-two-handed-strokes/bartoli_wimbledon_2013_final_highlights.mp4" width="1280" height="720" playsinline aria-label="Bartoli vs Lisicki, Wimbledon 2013 final highlights — 3 minutes 5 seconds">
+      <a href="../media/bartoli-two-handed-strokes/bartoli_wimbledon_2013_final_highlights.mp4" download>Download the video (43 MB)</a>
+    </video>
+    <div class="video-body">
+      <h3>Final highlights — 3:05 · 1280×720</h3>
+      <p>Bartoli vs Sabine Lisicki, Wimbledon 2013 final — the two-handed groundstrokes, the returns taken from inside the baseline, and the ace that closed it on the fourth championship point. Source: YouTube <code>1sDbuOE6iuQ</code>.</p>
+      <a class="btn" href="../media/bartoli-two-handed-strokes/bartoli_wimbledon_2013_final_highlights.mp4" download>Download the video (43 MB)</a>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card">
+      <span class="tag warn">What the footage shows</span>
+      <h3>Why it looks wrong</h3>
+      <p>Two hands on both wings on grass — the surface that rewards reach and slice — looks like the wrong equipment for the job. Add the package around it: the hopping between points, the practice swings, the crossed-arms serve set-up, and a draw that never asked her to beat a top-ten player, and the whole tournament reads as an accident waiting to be corrected.</p>
+    </div>
+    <div class="card">
+      <span class="tag peer">Evidence: match reports + footage</span>
+      <h3>The moment, verified</h3>
+      <p>Bartoli, born 2 October 1984 in Le Puy-en-Velay, was coached by her father Walter and took two hands on both wings after watching Monica Seles beat Steffi Graf in the 1992 Roland Garros final. At Wimbledon 2013, the 15th seed, she won seven matches in 14 straight sets without a tiebreak; her highest-ranked opponent was No. 17 Sloane Stephens, beaten 6–4, 7–5 in the quarter-finals, and she became the first woman in the Open era to win Wimbledon without facing a top-ten seed. In the final she beat 23rd seed Sabine Lisicki — who had beaten Serena Williams in the fourth round — 6–1, 6–4, winning 11 of 12 games across the end of the first set and the start of the second, returning serves of 110 mph and more from inside the baseline, and winning 9 of 11 trips to the net. She closed with an ace on her fourth championship point, and retired forty days later, on 14 August 2013.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <span class="tag coach">The mechanics</span>
+    <h3>Face + path: why two hands worked on grass</h3>
+    <p><strong>Face:</strong> two hands braced the face square on both wings, so Bartoli's balls were flat, deep and true — and on grass a flat ball stays low and skids, which is a weapon, not a weakness. <strong>Path:</strong> the swings are short and the contact is early — she stood inside the baseline and took the ball on the rise, so power came from rotation and timing rather than a long swing, and the short path left her balanced to move forward (9 of 11 net trips won). Grass rewarded exactly what her stroke did: flat, early, low. The draw was kind; the mechanics were not a fluke.</p>
+  </div>
+  <div class="takeaways">
+    <div class="take"><span class="tag coach">Takeaway</span><strong>Drill: take it early</strong><p>Stand one step inside the baseline and meet twenty balls on the rise, with a short swing and a square face. The goal is not power — it is contact in front of the body, before the ball gets big. Cue: <em>meet it early, keep the face square.</em></p></div>
+    <div class="take"><span class="tag warn">Do NOT copy</span><strong>Don't rebuild both wings two-handed</strong><p>Do not rebuild your groundstrokes two-handed as an adult, and do not copy the service set-up — the serve was the weakest part of her game. Borrow the early contact and the flat, deep ball; leave the grip alone.</p></div>
+  </div>
+</section>
+
+<!-- STROKE 5 — NADAL -->
+<section id="stroke-5">
+  <h2>5 · Nadal's buggy-whip forehand — Wimbledon 2008</h2>
+  <p class="intro">The finish goes the wrong way — over the head, like a lasso — and the wrist looks broken. It is the most copied forehand in tennis, and the most misunderstood: the finish is not the shot. The shot is the face and the path that came before it.</p>
+  <div class="meta">
+    <span>Match: Wimbledon 2008, final</span>
+    <span>Date: Sun 6 Jul 2008</span>
+    <span>Score: Nadal d. Federer 6–4, 6–4, 6–7(5), 6–7(8), 9–7</span>
+    <span>Match time: 4h48m · ended Federer's 40-match Wimbledon streak</span>
+  </div>
+  <div class="video-card land" style="margin-top:16px">
+    <video controls preload="metadata" src="../media/nadal-buggy-whip-forehand/nadal_buggy_whip_forehand.mp4" width="1280" height="720" playsinline aria-label="Nadal forehand, extreme wrist articulation in slow motion — 25 seconds">
+      <a href="../media/nadal-buggy-whip-forehand/nadal_buggy_whip_forehand.mp4" download>Download the video (3 MB)</a>
+    </video>
+    <div class="video-body">
+      <h3>Slow motion — 25 seconds · 1280×720</h3>
+      <p>"Nadal forehand — Extreme wrist articulation" (Anatoly Antipin). Watch the wrist lay back as the racket drops, the face staying closed through the take-back, and the steep upward path that produces the spin. Source: YouTube <code>rfyDZhNQz8A</code>.</p>
+      <a class="btn" href="../media/nadal-buggy-whip-forehand/nadal_buggy_whip_forehand.mp4" download>Download the video (3 MB)</a>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card">
+      <span class="tag warn">What the footage shows</span>
+      <h3>Why it looks wrong</h3>
+      <p>The finish goes over the head instead of across the body, the wrist is laid back to an angle that looks injured, and the stroke looks late every time — as though Nadal is rescuing balls he should have hit sooner. It looks wasteful: all that effort, and the racket ends up somewhere a forehand is not supposed to finish.</p>
+    </div>
+    <div class="card">
+      <span class="tag peer">Evidence: match reports + footage</span>
+      <h3>The moment, verified</h3>
+      <p>The Wimbledon final on 6 July 2008: Nadal beat Federer 6–4, 6–4, 6–7(5), 6–7(8), 9–7 in 4 hours 48 minutes for his first Wimbledon title, ending Federer's 40-match winning streak at the tournament. The first point of the match was won with a whipping forehand down the line after a 14-stroke rally — the tone for the day. The pattern was the heavy left-handed forehand to Federer's one-handed backhand: 12 backhand unforced errors in the first set alone, the same tactic Nadal had used in the Roland Garros final four weeks earlier (6–1, 6–3, 6–0). His forehand averaged about 3,200 rpm of topspin, peaking near 5,000 — against roughly 2,500–2,700 for his peers. He would finish with 22 Grand Slam titles, 14 of them at Roland Garros.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <span class="tag coach">The mechanics</span>
+    <h3>Face + path: why the whip worked</h3>
+    <p><strong>Face:</strong> a strong semi-western grip holds the face closed through the take-back, so the strings brush up the back of the ball instead of slapping it flat — the closed face is what converts the swing into topspin rather than a mishit. <strong>Path:</strong> the swing is steep and low-to-high, the wrist laid back so the racket head lags and then whips upward; when contact is late, the reverse finish — pulling the racket up over the head — uses the vertical space to keep the ball in the court and recruits the trunk rotation that a late contact would otherwise lose. The finish itself has no effect on the ball: it is the rescue, not the cause. The height is the weapon: a shoulder-high ball to a one-handed backhand is the hardest ball in tennis to attack.</p>
+  </div>
+  <div class="takeaways">
+    <div class="take"><span class="tag coach">Takeaway</span><strong>Drill: brush, don't slap</strong><p>Twenty forehands with a low-to-high path and a closed face, finishing over the opposite shoulder — the goal is height over the net and a ball that kicks after the bounce, not pace. Cue: <em>brush up the back of the ball.</em></p></div>
+    <div class="take"><span class="tag warn">Do NOT copy</span><strong>Don't make the buggy whip your default</strong><p>Do not finish every forehand over your head, do not force the wrist lay-back, and do not switch to a full-western grip for spin. The whip is a rescue for late contact; the spin comes from the face and the path, not the finish.</p></div>
+  </div>
+</section>
+
+<!-- STROKE 6 — FEDERER -->
+<section id="stroke-6">
+  <h2>6 · Federer's squash shot — Toronto 2014</h2>
+  <p class="intro">At full stretch, off balance, with no time to set up, Federer played a sliced forehand with an open stance and almost no backswing — the shot squash players hit when they are beaten. He made it a weapon, and by the end of his career the whole tour had copied it.</p>
+  <div class="meta">
+    <span>Match: Rogers Cup 2014, quarter-final, Toronto</span>
+    <span>Date: Fri 8 Aug 2014 — Federer's 33rd birthday</span>
+    <span>Score: Federer d. Ferrer 6–3, 4–6, 6–3</span>
+    <span>Match time: 1h53m · 15th straight win over Ferrer (15–0)</span>
+  </div>
+  <div class="video-card land" style="margin-top:16px">
+    <video controls preload="metadata" src="../media/federer-squash-shot/federer_squash_shots.mp4" width="1280" height="720" playsinline aria-label="Roger Federer squash shots compilation — 3 minutes 39 seconds">
+      <a href="../media/federer-squash-shot/federer_squash_shots.mp4" download>Download the video (36 MB)</a>
+    </video>
+    <div class="video-body">
+      <h3>Compilation — 3:39 · 1280×720</h3>
+      <p>"Roger Federer – Squash Shots (HD)" (MarioTennisBoss): the full-stretch sliced forehand, the open stance, the wrist doing the work the legs cannot. Source: YouTube <code>m2vQPHkAB-U</code>.</p>
+      <a class="btn" href="../media/federer-squash-shot/federer_squash_shots.mp4" download>Download the video (36 MB)</a>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card">
+      <span class="tag warn">What the footage shows</span>
+      <h3>Why it looks wrong</h3>
+      <p>The stance is open at full stretch, so there is no weight transfer into the ball. The shot is a slice on the forehand side, which reads as giving up on the point. There is almost no backswing — the racket barely moves before it meets the ball. It looks, as one commentator put it, like losing slowly: a last-resort play from a player who has run out of options.</p>
+    </div>
+    <div class="card">
+      <span class="tag peer">Evidence: match reports + footage</span>
+      <h3>The moment, verified</h3>
+      <p>Rogers Cup quarter-final, Toronto, 8 August 2014 — Federer's 33rd birthday. He beat David Ferrer 6–3, 4–6, 6–3 in 1 hour 53 minutes, his 15th straight win over Ferrer (15–0 head-to-head). Down 0–30 in the opening game of the deciding set, he held with a full-stretch squash shot; one report describes a squash-shot forehand pass at 40–30 to hold. He saved a break point at 2–2, broke for 4–2 and served it out, out-acing Ferrer 7–0. The shot's afterlife is documented too: by Wimbledon 2021 it was a tour staple — Clarey wrote in the New York Times that Federer had popularised it, and Barbora Krejčíková, Ons Jabeur (on match point against Garbiñe Muguruza), Alizé Cornet and Anastasija Sevastova all used it that year. Federer had played squash growing up; the transfer was literal.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <span class="tag coach">The mechanics</span>
+    <h3>Face + path: why the squash shot worked</h3>
+    <p><strong>Face:</strong> an open face slicing under the ball puts heavy underspin on it from a position where a topspin drive is impossible — the face does the work the body cannot. <strong>Path:</strong> the racket travels high-to-low with a short wrist slap, the wrist replacing the hips and trunk as the power source; the ball comes off low and skids, which is hard to volley and hard to drive, and buys the time to recover. The point is not the winner — it is the low ball that keeps the rally alive and the recovery that follows. A low ball beats a hard ball when you are out of position.</p>
+  </div>
+  <div class="takeaways">
+    <div class="take"><span class="tag coach">Takeaway</span><strong>Drill: the chop</strong><p>Fifteen balls at full stretch: open face, high-to-low path, deep cross-court, then sprint back to the centre mark. The drill is the shot plus the recovery — the recovery is half the stroke. Cue: <em>chop it low, then run.</em></p></div>
+    <div class="take"><span class="tag warn">Do NOT copy</span><strong>Don't use it when you have time</strong><p>Do not play the squash shot from a set position. It is a rescue for when the ball has beaten you to the corner. And do not admire it — recover. The shot's job is to buy the next ball, not to win the point.</p></div>
+  </div>
+</section>
+
+<!-- STROKE 7 — MEDVEDEV -->
+<section id="stroke-7">
+  <h2>7 · Medvedev's flat groundstrokes — Miami &amp; New York</h2>
+  <p class="intro">Almost no topspin. Standing impossibly deep. A swing so short it looks passive. Daniil Medvedev's groundstrokes look like they should not work at the top of the game — and the numbers say they work better than almost anyone's.</p>
+  <div class="meta">
+    <span>Matches: Miami Open final 2023 · US Open final 2021</span>
+    <span>Miami: Medvedev d. Sinner 7–5, 6–3 · US Open: Medvedev d. Djokovic 6–4, 6–4, 6–4</span>
+    <span>6′6″ (1.98 m) · tallest ever world No. 1 · 16 weeks at No. 1 in 2022</span>
+  </div>
+  <div class="video-card land" style="margin-top:16px">
+    <video controls preload="metadata" src="../media/medvedev-flat-strokes/medvedev_flat_backhand.mp4" width="1280" height="720" playsinline aria-label="Daniil Medvedev's flat backhand — 1 minute 30 seconds">
+      <a href="../media/medvedev-flat-strokes/medvedev_flat_backhand.mp4" download>Download the video (15 MB)</a>
+    </video>
+    <div class="video-body">
+      <h3>Backhand analysis — 1:30 · 1280×720</h3>
+      <p>"Daniil Medvedev's Backhand Is Unbelievable" (Tennis Nearer the Gods): the flat, compact stroke, the square face held through contact, the ball driven through the court with almost no lift. Source: YouTube <code>jFl4ctfXi2Y</code>.</p>
+      <a class="btn" href="../media/medvedev-flat-strokes/medvedev_flat_backhand.mp4" download>Download the video (15 MB)</a>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card">
+      <span class="tag warn">What the footage shows</span>
+      <h3>Why it looks wrong</h3>
+      <p>The ball is flat — almost no topspin, so there is almost no margin over the net. Medvedev stands impossibly deep, often more than two metres behind the baseline, which looks like giving up court. The limbs make the whole thing look awkward — Kim Clijsters said the longer limbs leave "not a lot of room for error" and that it is "not one that you would teach the kids" — and the backswing is so short that the stroke looks passive, as though he is redirecting rather than hitting. Sam Querrey called it a "perfected… ugly game".</p>
+    </div>
+    <div class="card">
+      <span class="tag peer">Evidence: ATP Brain Game data + match reports</span>
+      <h3>The moment, verified</h3>
+      <p>The pattern runs across two finals. Miami Open final, 2 April 2023: Medvedev beat Jannik Sinner 7–5, 6–3. The ATP Brain Game analysis is precise: Medvedev hit 97 backhands and made 5 errors — one per 18 — against Sinner's 19 errors from 92 (one per 5); his first 30 backhands of the match all landed; he extracted 12 backhand errors from Sinner against 1 of his own. 46% of his backhands came from more than two metres behind the baseline (Sinner: 16%); 20% came from inside the baseline (Sinner: 11%). He hit 10 run-around forehands in the Ad court against Sinner's 41. US Open final, 12 September 2021: Medvedev beat Novak Djokovic 6–4, 6–4, 6–4, denying the calendar Grand Slam — Djokovic was 27–0 in Slams that year — with 16 aces and 38 winners, having lost one set in the whole tournament. At 6′6″ (1.98 m) he is the tallest world No. 1 ever, holding the ranking for 16 weeks in 2022.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <span class="tag coach">The mechanics</span>
+    <h3>Face + path: why flat worked</h3>
+    <p><strong>Face:</strong> the face stays square for longer through contact, so the ball is driven through the court with pace and almost no lift — and the margin is smaller, which is why the control is remarkable: 5 errors in 97 backhands is not luck, it is a face held steady. <strong>Path:</strong> the swing is level and compact, a short drive through the ball that uses the opponent's pace instead of generating its own — which is why it works from deep, where a big swing would be late. And a flat ball is hard to play against: it skids low, it does not sit up, and it gives the opponent nothing to work with — a knuckle-ball that is difficult to attack. The depth is the other half: from two metres back he has time; from inside the baseline, on 20% of his backhands, he has the angle.</p>
+  </div>
+  <div class="takeaways">
+    <div class="take"><span class="tag coach">Takeaway</span><strong>Drill: flat and deep</strong><p>Twenty balls at 70% pace, aimed at the back third of the court, with a level swing and a square face. The goal is depth without height — a ball that lands deep and stays low. Cue: <em>drive through it, don't lift it.</em></p></div>
+    <div class="take"><span class="tag warn">Do NOT copy</span><strong>Don't make flat your default</strong><p>Do not make the flat ball your default — the margin is too small — and do not copy the deep position, which only works with Medvedev's anticipation and wingspan. Clijsters was right: this is not a stroke to teach. Borrow the compact path and the square face; leave the rest.</p></div>
+  </div>
+</section>
+
+<!-- STROKE 8 — SOCK -->
+<section id="stroke-8">
+  <h2>8 · Sock's Western-grip forehand — Paris 2017</h2>
+  <p class="intro">The hand is so far under the handle that the face is closed before the swing starts. The take-back points the racket at the sky. The finish whips across the body. And it produced more topspin than any forehand ever measured — including Rafael Nadal's.</p>
+  <div class="meta">
+    <span>Match: Rolex Paris Masters final 2017</span>
+    <span>Date: Sun 5 Nov 2017</span>
+    <span>Score: Sock d. Krajinovic 5–7, 6–4, 6–1</span>
+    <span>First Masters 1000 title · broke into the top 10 (No. 9) · clinched the last ATP Finals spot</span>
+  </div>
+  <div class="video-card land" style="margin-top:16px">
+    <video controls preload="metadata" src="../media/sock-western-grip-forehand/sock_forehand_slow_motion.mp4" width="1280" height="720" playsinline aria-label="Jack Sock forehand in slow motion — 26 seconds">
+      <a href="../media/sock-western-grip-forehand/sock_forehand_slow_motion.mp4" download>Download the video (6 MB)</a>
+    </video>
+    <div class="video-body">
+      <h3>Slow motion — 26 seconds · 1280×720 · 60 fps</h3>
+      <p>"Jack Sock Forehand in Slow Motion – 1000 fps" — frames from the Citi Open in Washington confirm the high take-back, the flared elbow and the windshield-wiper finish. Watch the wrist lay back so the closed face arrives square at contact. Source: YouTube <code>R4bHM20UvAI</code>.</p>
+      <a class="btn" href="../media/sock-western-grip-forehand/sock_forehand_slow_motion.mp4" download>Download the video (6 MB)</a>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card">
+      <span class="tag warn">What the footage shows</span>
+      <h3>Why it looks wrong</h3>
+      <p>The grip is a Western — index knuckle on bevel 5, the hand so far under the handle that the face is heavily closed at rest. A closed face at rest looks like a ball that must go into the net. The take-back is huge and loopy, the racket head pointing skyward and almost touching his head, the elbow flared — it looks slow, and late, and like too much is happening for a ball that arrives in half a second.</p>
+    </div>
+    <div class="card">
+      <span class="tag peer">Evidence: measurement + match reports</span>
+      <h3>The moment, verified</h3>
+      <p>Sock's forehand was measured at an average of about 3,800 rpm in 2015, peaking around 5,000 rpm — above Rafael Nadal's peak average of about 3,200 rpm — and it is the only forehand recorded as producing more topspin than Nadal's (tennis.com). The showcase match is the Rolex Paris Masters final on 5 November 2017: Sock beat Filip Krajinovic 5–7, 6–4, 6–1 for his first Masters 1000 title, his biggest career title, breaking into the top 10 at No. 9 and clinching the last ATP Finals spot — after trailing 5–1 in the third set of his opener against Kyle Edmund. Reports credit the inside-out forehand and its topspin for turning the final (37 winners; a running forehand winner secured the decisive break in the third). Patrick Mouratoglou's breakdown calls it "very unorthodox but super efficient" — the extreme grip, the racket head pointing skyward almost touching his head, and the wrist speed creating an "extreme whip effect" — and warns the wrist tension is an injury risk.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <span class="tag coach">The mechanics</span>
+    <h3>Face + path: why the closed face worked</h3>
+    <p><strong>Face:</strong> the wrist lays back so the face, closed through the take-back, arrives square-to-slightly-closed at contact — so the ball still goes forward, not into the net. The closed face at rest is not the contact face; the wrist is the adjustment. <strong>Path:</strong> a steep low-to-high, across-the-body windshield-wiper path brushes up the back of the ball, converting the closed face into topspin rather than a mishit. The payoff is a high arc and a vicious kick after the bounce; the trade-off is less penetration through the court and real trouble on low balls, where the closed face has no room to work.</p>
+  </div>
+  <div class="takeaways">
+    <div class="take"><span class="tag coach">Takeaway</span><strong>Drill: the topspin ladder</strong><p>Cross-court forehands clearing the net by 1 metre, then 2, then 3 — same swing, only the finish height changes. The drill teaches the path, not the grip. Cue: <em>brush up the back of the ball, finish over the opposite shoulder.</em></p></div>
+    <div class="take"><span class="tag warn">Do NOT copy</span><strong>Don't copy the grip</strong><p>Do not copy the full Western grip plus the wrist snap without conditioning — it loads the wrist and elbow hard, and Mouratoglou's warning about injury is real. Copy the path; leave the grip.</p></div>
+  </div>
+</section>
+
+<!-- STROKE 9 — BROWN -->
+<section id="stroke-9">
+  <h2>9 · Brown's trick shots — Wimbledon 2015</h2>
+  <p class="intro">Serve-and-volley on grass in 2015, against Rafael Nadal, on Centre Court — with drop volleys, feathered half-volleys and reflex shots at the net, and a repertoire of tweeners and diving volleys behind it. It looked like showboating. It was a game plan.</p>
+  <div class="meta">
+    <span>Match: Wimbledon 2015, second round, Centre Court</span>
+    <span>Date: Thu 2 Jul 2015</span>
+    <span>Score: Brown d. Nadal 7–5, 3–6, 6–4, 6–4</span>
+    <span>Brown 30, No. 102, qualifier · Nadal 10th seed, two-time champion</span>
+  </div>
+  <div class="video-card land" style="margin-top:16px">
+    <video controls preload="metadata" src="../media/brown-trick-shots-wimbledon/brown_nadal_wimbledon_2015_highlights.mp4" width="854" height="480" playsinline aria-label="Brown vs Nadal, Wimbledon 2015 — official extended highlights, 26 minutes">
+      <a href="../media/brown-trick-shots-wimbledon/brown_nadal_wimbledon_2015_highlights.mp4" download>Download the video</a>
+    </video>
+    <div class="video-body">
+      <h3>Official extended highlights — 26:09 · 854×480</h3>
+      <p>Wimbledon's extended highlights of the match — the serve-and-volley pressure, the drop volleys and half-volleys at the net, and the match point closed with Brown's 13th ace. Source: YouTube <code>g2-CAWnLa1Y</code> (official Wimbledon). Note: no source pins a specific diving volley or between-the-legs shot to a specific point in this match — the article does not claim one.</p>
+      <a class="btn" href="../media/brown-trick-shots-wimbledon/brown_nadal_wimbledon_2015_highlights.mp4" download>Download the highlights</a>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card">
+      <span class="tag warn">What the footage shows</span>
+      <h3>Why it looks wrong</h3>
+      <p>Serve-and-volley on grass in 2015 looks suicidal — the surface had slowed, the returns had improved, and nobody won Slams that way any more. Add the improvisation — drop volleys, feathered half-volleys, squash-style reflex shots, and a career repertoire of tweeners, behind-the-back shots and diving volleys — and the whole match reads as a man showboating his way through a second-round match he should lose.</p>
+    </div>
+    <div class="card">
+      <span class="tag peer">Evidence: match reports + footage</span>
+      <h3>The moment, verified</h3>
+      <p>Wimbledon, second round, Centre Court, Thursday 2 July 2015: Dustin Brown, 30, ranked No. 102, a qualifier, beat Rafael Nadal, 10th seed and two-time champion, 7–5, 3–6, 6–4, 6–4. It was his second win over Nadal (Halle 2014, 6–4, 6–1). Brown serve-and-volleyed on 99 of 114 service points, winning 71 of them; he hit 58 winners to Nadal's 42, 13 aces, serves up to 133 mph (215 km/h), and 208 of the 249 points lasted under five shots. The turning point came at 2–2 in the third, when Nadal double-faulted twice and Brown broke with a drop-volley winner. Nadal saved two match points serving at 3–5 in the fourth; Brown served it out with his 13th ace. It was Nadal's first-ever loss to a qualifier at a Grand Slam. Brown lost the next round to Viktor Troicki. Nadal said afterwards that Brown never let him hit three balls the same way.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <span class="tag coach">The mechanics</span>
+    <h3>Face + path: why the improvisation worked</h3>
+    <p>The verified improvisation in this match is drop volleys, feathered half-volleys, drop shots and squash-style reflex shots at the net — not a rehearsed stroke but a series of contact solutions, and the thesis holds at each one. <strong>Face:</strong> on the drop volley the face stays open and still, slightly under the ball, so pace is absorbed and the ball dies over the net; on the flicked passing replies the open face with a short wristy path lifts the ball with spin. <strong>Path:</strong> almost no backswing — a short forward-down path, or a short upward flick. The weirdness is the missing preparation; the contact itself is textbook for the shot intended. The same logic drove the match plan: short points, no rhythm, and a returner who never knew which ball was coming next.</p>
+  </div>
+  <div class="takeaways">
+    <div class="take"><span class="tag coach">Takeaway</span><strong>Drill: soft-hands drop volley</strong><p>Partner feeds firm balls at the net; volley with a still racket, no swing, and let the ball drop dead on the other side. The drill is the face, not the arm. Cue: <em>catch the ball on the strings.</em></p></div>
+    <div class="take"><span class="tag warn">Do NOT copy</span><strong>Don't copy the dives</strong><p>Do not copy diving volleys — on hard court, untrained, you get the fall without the point. The dives were the show; the drop volleys were the match.</p></div>
+  </div>
+</section>
+
+<!-- STROKE 10 — MCENROE -->
+<section id="stroke-10">
+  <h2>10 · McEnroe's platform serve — Wimbledon 1984</h2>
+  <p class="intro">Both feet along the baseline, shoulders and hips almost parallel to it, back partly turned to the net — a serve that starts facing the wrong way. A modern coach would square him up. The 1984 season says the coach would be wrong.</p>
+  <div class="meta">
+    <span>Match: Wimbledon 1984, final</span>
+    <span>Date: Sun 8 Jul 1984</span>
+    <span>Score: McEnroe d. Connors 6–1, 6–1, 6–2</span>
+    <span>80 minutes · two unforced errors · 1984 season: 82–3, 13 titles</span>
+  </div>
+  <div class="video-card land" style="margin-top:16px">
+    <video controls preload="metadata" src="../media/mcenroe-platform-serve/mcenroe_serve_slow_motion.mp4" width="1280" height="720" playsinline aria-label="John McEnroe serve in slow motion — 2 minutes 42 seconds">
+      <a href="../media/mcenroe-platform-serve/mcenroe_serve_slow_motion.mp4" download>Download the video (10 MB)</a>
+    </video>
+    <div class="video-body">
+      <h3>Slow motion — 2:42 · 1280×720</h3>
+      <p>"John McEnroe Serve Slow Motion" — vintage footage: the sideways stance, the back to the net, the deep knee bend, the arched back and the racket drop. The exact tournament of this footage is not confirmed; it is described here as vintage serve footage, not a specific match. Source: YouTube <code>kyEgKjGoi5Y</code>.</p>
+      <a class="btn" href="../media/mcenroe-platform-serve/mcenroe_serve_slow_motion.mp4" download>Download the video (10 MB)</a>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card">
+      <span class="tag warn">What the footage shows</span>
+      <h3>Why it looks wrong</h3>
+      <p>The stance looks like the player is facing the wrong way — feet along the baseline, chest pointing at the side fence, back partly to the net. There is no step-up: the platform stance keeps both feet where they started. The deep back-bend looks like it must hurt. A modern coach, watching the start of the motion, would square the player up before the toss.</p>
+    </div>
+    <div class="card">
+      <span class="tag peer">Evidence: video analysis + match reports</span>
+      <h3>The moment, verified</h3>
+      <p>John Yandell's TennisONE video analysis documents the motion: both feet along the baseline, shoulders and hips almost parallel to the baseline at the start, back partly turned to the net, then a slow rocking motion and an uncoil producing roughly 180° of hip and shoulder rotation — about double the roughly 90° of a conventional motion — while the arm and racket stay in the plane of the shoulders through the wind-up. Yandell stresses the rest of the motion is "completely and perfectly classic". The career proof is the 1984 season — 82–3, 13 titles — and the Wimbledon final on 8 July 1984: McEnroe beat Jimmy Connors 6–1, 6–1, 6–2 in 80 minutes, with two unforced errors. He won Wimbledon in 1981, 1983 and 1984 and the US Open in 1979, 1980, 1981 and 1984. The left-handed slice serve swung wide on the Ad court, dragging right-handers off the court, and set up the net rush.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <span class="tag coach">The mechanics</span>
+    <h3>Face + path: why the sideways serve worked</h3>
+    <p><strong>Face:</strong> after the deep coil, the racket drops edge-on and pronates through contact, the face arriving square at the last instant — so the serve is placed and spinning rather than muscled. The sideways start also hides the face, so returners get almost no read on direction. <strong>Path:</strong> the platform stance (feet stay put, no step-up) plus the 180° uncoil turns the whole torso into the swing, and the upward path with lefty slice makes the ball curve away on the Ad court. The platform keeps him balanced to move straight forward into the volley — the serve was the first half of a combination, not a standalone weapon.</p>
+  </div>
+  <div class="takeaways">
+    <div class="take"><span class="tag coach">Takeaway</span><strong>Drill: the coil principle</strong><p>Serve practice with a slightly more closed stance and a full shoulder turn — chest pointing at the side fence — while keeping toss and contact unchanged. Twenty serves; feel the uncoil do the work. Cue: <em>turn your back to the net, then uncoil.</em></p></div>
+    <div class="take"><span class="tag warn">Do NOT copy</span><strong>Don't copy the full 180° coil</strong><p>Do not copy the deep back-bend and the extreme coil without flexibility work — it demands a supple back and shoulders. Copy the coil principle: a full shoulder turn that lets the torso, not the arm, power the serve.</p></div>
+  </div>
+</section>
+
+<!-- CLUB TAKEAWAY -->
+<section id="club">
+  <h2>Club-player takeaway: borrow the contact, not the look</h2>
+  <p class="intro">Ten strokes, ten different kinds of wrong-looking — and one lesson. The look is preparation and follow-through; the result is the five milliseconds of contact. Here is what to take from each, and what to leave.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>What to borrow</h3>
+      <ul>
+        <li><strong>Face first, then swing.</strong> In every stroke above, the face was right when the rest was wrong. Practise holding the face steady through contact — the brace-the-face shadow drill from Santoro, the jammed-ball drill from Vacherot.</li>
+        <li><strong>Path decides spin.</strong> Low-to-high for topspin (Nadal, Sock), high-to-low for slice (Federer, McEnroe), level and through for flat (Medvedev), short and still for the drop volley (Brown). Pick the path for the ball you want, not the swing you like.</li>
+        <li><strong>Take it early.</strong> Bartoli and Santoro both won by meeting the ball on the rise, in front of the body, with a short swing. Early contact is the most transferable skill in this article.</li>
+        <li><strong>Use spin and placement as weapons.</strong> Chang's underarm serve and McEnroe's slice serve both won by moving the opponent, not by overpowering him.</li>
+        <li><strong>Recover.</strong> Federer's squash shot and Brown's drop volleys were only half the stroke — the other half was getting back to position.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>What to leave</h3>
+      <ul>
+        <li><strong>The grips.</strong> Sock's Western, the two-handed forehand, the sideways platform stance — all were built over years, and all load the body in ways that hurt without conditioning.</li>
+        <li><strong>The finishes.</strong> Nadal's buggy whip is a rescue, not a default; the finish has no effect on the ball.</li>
+        <li><strong>The dives and the jammed returns.</strong> Brown's diving volleys and Vacherot's face-high return were rescues. Practise the principle in a normal contact position.</li>
+        <li><strong>The change-up as a habit.</strong> Chang's underarm serve worked once, from a winning position, with a plan for the next ball. A tactic used twice stops being a surprise.</li>
+        <li><strong>The deep position.</strong> Medvedev's court position only works with his anticipation and wingspan. Stand where you can cover the court.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="drill" style="margin-top:20px">
+    <div class="drill-num">1</div>
+    <div><strong>Face check — 10 minutes.</strong> Shadow swings in front of a mirror or a phone camera: stop at contact and look at the face. Square for flat, slightly closed for topspin, open for slice. If the face is right at the stop, the swing is doing its job.</div>
+  </div>
+  <div class="drill">
+    <div class="drill-num">2</div>
+    <div><strong>Path ladder — 10 minutes.</strong> Cross-court forehands clearing the net by 1 metre, then 2, then 3 (Sock's ladder). Same swing, only the finish height changes. Feel how the path, not the effort, makes the arc.</div>
+  </div>
+  <div class="drill">
+    <div class="drill-num">3</div>
+    <div><strong>Early ball — 10 minutes.</strong> Stand one step inside the baseline and meet twenty balls on the rise (Bartoli's drill). Short swing, square face, contact in front of the body.</div>
+  </div>
+  <div class="drill">
+    <div class="drill-num">4</div>
+    <div><strong>Soft hands — 10 minutes.</strong> At the net, let a partner feed firm balls and catch them on the strings with a still racket (Brown's drill). No swing. The ball should drop dead on the other side.</div>
+  </div>
+  <p class="small" style="margin-top:14px">The thesis, one line: <strong>when a stroke looks wrong and works anyway, look at the face and the path — they are the stroke.</strong></p>
+</section>
+
+<!-- LIMITS -->
+<section id="limits">
+  <h2>Could not verify</h2>
+  <p class="intro">Honest limits, stroke by stroke. Anything below is not stated in the article as fact.</p>
+  <div class="warnbox">
+    <ul>
+      <li><strong>Vacherot:</strong> the reel shows the return but not the full point; the point's outcome (Shelton won it) comes from the written reports, not the footage. Shelton's exact ranking at the time is not stated — sources differ (No. 7 vs No. 8). No spin or speed measurement of the return exists.</li>
+      <li><strong>Chang:</strong> the underarm serve's game score is reported as 4–3 in most sources but 4–2 in one (tennis.com); the article follows 4–3. Match duration is reported as both 4h37m and 4h38m. Whether the passing shot skimmed the tape is unverified, and no serve-speed or spin data for the underarm serve exists.</li>
+      <li><strong>Santoro:</strong> no broadcast clip of the 2004 marathon itself is publicly available — the video is a career compilation. The final game's 0–40 detail is single-sourced, and the next-match opponent is disputed between sources. No biomechanics measurements of the two-handed forehand exist.</li>
+      <li><strong>Bartoli:</strong> the final's duration is unverified. Return speeds are reported as 110 mph and above (ESPN) with no per-serve data. The 9-of-11 net-trips figure is single-sourced, and no biomechanics measurements exist.</li>
+      <li><strong>Nadal:</strong> no per-shot spin or speed figures for the 2008 final are published; the rpm figures are career averages. Whether a specific forehand in the final used the reverse finish is unverified, and grip-bevel sources split (the article follows the majority: strong semi-western).</li>
+      <li><strong>Federer:</strong> which exact ball in the 0–30 game the squash shot came on differs between reports in wording; whether it was a winner or a rally-extender is not settled.</li>
+      <li><strong>Medvedev:</strong> no spin rpm figures are published; exact grip bevels are not documented; the ATP forehand-specific error counts for Miami are not published (the Brain Game numbers are backhand-only).</li>
+      <li><strong>Sock:</strong> the rpm of any single forehand in the Paris final is not published — only season averages. Whether the grip is "full Western" or "extreme Western" differs between sources (the article uses bevel-5 Western per the Topspin Tennis analysis).</li>
+      <li><strong>Brown:</strong> no source pins a specific diving volley or between-the-legs shot to a specific point or score in the Nadal match, and none is visible in the sampled frames — the article does not claim one. Serve-and-volley counts differ slightly between sources (SI: 99 approaches, 71 won; Tennis Abstract via Last Word: 70 of 95); the article uses SI's figures as primary.</li>
+      <li><strong>McEnroe:</strong> serve speeds for the 1984 final are not published in the sources used. The specific tournament of the slow-motion footage is unconfirmed — it is described as vintage serve footage, not a specific match. The ATP bio text misprints the 1984 final score as 6–1, 6–2, 6–2 in one passage; the article uses 6–1, 6–1, 6–2 per Tennis Abstract, the Hall of Fame and VAVEL.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SOURCES -->
+<section id="sources">
+  <h2>Sources</h2>
+  <ol class="sources">
+    <li><strong>Vacherot return.</strong> Facebook reel — Wide World of Sports, "25 Most Viewed of 2026: #22 — How about this return from Vacherot?", posted 9 Dec 2026: <a href="https://www.facebook.com/reel/1877842120020547/" target="_blank" rel="noopener">facebook.com/reel/1877842120020547</a> · TennisTemple, "Australian Open 2026: Shelton d. Vacherot" (24 Jan 2026) · ArchySport, Australian Open 2026 match reports · ATR Tennis.</li>
+    <li><strong>Chang underarm serve.</strong> tennis.com (two articles on the 1989 Lendl match) · tennishead · Tennis Abstract · Roland-Garros official · YouTube <code>u0NkCiZsAJ4</code> (Roland Garros official video).</li>
+    <li><strong>Santoro two-handed forehand.</strong> Wikipedia, "Fabrice Santoro" · tennis.com (two articles) · Tennis Majors · YouTube <code>ZQaIuq5puFw</code>.</li>
+    <li><strong>Bartoli two-handed strokes.</strong> Wikipedia, "Marion Bartoli" · ESPN · Bleacher Report · Tenispedia · Sky Sports · World Tennis Magazine · YouTube <code>1sDbuOE6iuQ</code>.</li>
+    <li><strong>Nadal buggy-whip forehand.</strong> Tennis World USA · Fault Tolerant Tennis · Tennis Instruction · CPTA · The SportsRush · YouTube <code>rfyDZhNQz8A</code> ("Nadal forehand — Extreme wrist articulation", Anatoly Antipin).</li>
+    <li><strong>Federer squash shot.</strong> tennis.com · Perfect Tennis · Clarey, New York Times (via kenyandigest reprint) · Sports Pundit · Sportsnet · YouTube <code>m2vQPHkAB-U</code> ("Roger Federer – Squash Shots (HD)", MarioTennisBoss).</li>
+    <li><strong>Medvedev flat groundstrokes.</strong> ATP, "Brain Game: Medvedev's backhand masterclass vs Sinner, Miami 2023" and US Open final report · Tennishead · Tennis Infinity · Roland-Garros · YouTube <code>jFl4ctfXi2Y</code> ("Daniil Medvedev's Backhand Is Unbelievable", Tennis Nearer the Gods).</li>
+    <li><strong>Sock Western-grip forehand.</strong> Topspin Tennis, "Jack Sock Forehand Analysis" (<a href="https://topspintennis.com/jack-sock-forehand-analysis/" target="_blank" rel="noopener">topspintennis.com</a>) · tennis.com, "Sock's topspin exceeds Nadal's" · Sportsnet, "Sock beats Krajinovic, Paris Masters" · Tennis World USA, Paris final report · Mouratoglou Instagram reel (<a href="https://www.instagram.com/reel/DQRDG_JDP9S/" target="_blank" rel="noopener">instagram.com/reel/DQRDG_JDP9S</a>) · YouTube <code>R4bHM20UvAI</code> ("Jack Sock Forehand in Slow Motion – 1000 fps").</li>
+    <li><strong>Brown trick shots.</strong> Sports Illustrated, "Rafael Nadal loses to Dustin Brown, Wimbledon second round" (<a href="https://www.si.com/tennis/2015/07/02/rafael-nadal-loses-dustin-brown-wimbledon-second-round" target="_blank" rel="noopener">si.com</a>) · Sportsnet · TSN · Sky Sports, "Who is Dustin Brown and how did he beat Rafa Nadal at Wimbledon?" · Last Word on Sports · Wikiwand, "Dustin Brown (tennis)" · YouTube <code>g2-CAWnLa1Y</code> (official Wimbledon extended highlights).</li>
+    <li><strong>McEnroe platform serve.</strong> John Yandell, TennisONE, "The McEnroe Serve" (<a href="https://tennisone.tennisplayer.net/content/Newsletter/Newsletter.sample.4.98.html" target="_blank" rel="noopener">tennisone.tennisplayer.net</a>) and "Visual Tennis, Part 2: The McEnroe Case Study" · Tennis Abstract, "The Tennis 128: No. 13, John McEnroe" · ATP bio, John McEnroe · International Tennis Hall of Fame, John McEnroe · Encyclopedia.com, McEnroe bio · YouTube <code>kyEgKjGoi5Y</code> ("John McEnroe Serve Slow Motion").</li>
+    <li><strong>Site mechanics material.</strong> <a href="contact-point-architecture.html">Contact Point Architecture</a> · <a href="../posts/03_forehand_top5.html">Guide 03 — Five Elite Forehands</a> · <a href="../posts/06_return_of_serve.html">Guide 06 — Elite Return Mechanics</a> · <a href="../posts/01_serve_chain.html">Guide 01 — the Serve Chain</a> · <a href="../posts/07_volley_net_play.html">Guide 07 — Volley &amp; Net Play</a>.</li>
+  </ol>
+  <p class="small">Photos: the article's cover image is a real photograph of Valentin Vacherot at the Swiss Indoors 2026 (Skyscraper2010 / Peter Arnold, CC BY-SA 4.0, via Wikimedia Commons). No AI-generated images are used anywhere in this article.</p>
+</section>
+
+<footer class="tu-footer">
+  <p>Written 2026-12-10 · Deep research · 10 strokes, 1984–2026 · All match facts sourced; mechanics sections are coaching analysis on the sourced evidence; limits are listed under <a href="#limits">Could not verify</a>.</p>
+  <p><a href="index.html">← Back to Research Index</a> · <a href="../index.html">Tennis Research home</a></p>
+</footer>
+
+</div>
+
+<div class="wrap">
+  <nav class="post-nav" aria-label="Next articles">
+    <a href="djokovic-defying-science-indian-wells-highlight.html">← Previous: Djokovic — Defying Science</a>
+  </nav>
+</div>
+
+</body>
+</html>
