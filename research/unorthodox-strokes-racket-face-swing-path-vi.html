@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<link rel="stylesheet" href="../styles.css">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Những Cú Đánh Không Theo Khuôn Mẫu: Vì Sao Mặt Vợt và Đường Vung Quan Trọng Hơn Kỹ Thuật Đẹp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#eef2ec; --ink:#1a241c; --muted:#5a6b5e; --line:#d8ddd4;
+  --accent:#1f5c3a; --accent2:#b7792b; --accent-soft:#e3efe6; --warn:#8a2f1f; --warn-bg:#fbeae6;
+  --tag-peer:#1f5c3a; --tag-track:#7a4d12; --tag-coach:#315a7a;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121713; --surface:#1b221c; --surface2:#222b23; --ink:#eef2ec; --muted:#a8b8ab; --line:#334037; --accent:#7bc99a; --accent2:#e0a84f; --accent-soft:#24382a; --warn:#ff9a86; --warn-bg:#3a211c; --tag-peer:#7bc99a; --tag-track:#e0a84f; --tag-coach:#8fc1e8; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.15;margin:0;color:var(--accent)}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+.hero{padding:36px 0 8px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:700;margin:10px 0 12px;max-width:18ch}
+.lede{font-size:1.15rem;color:var(--muted);max-width:68ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.meta span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.85rem}
+section{margin-top:44px}
+section>h2{font-size:1.7rem;margin-bottom:6px}
+section>p.intro{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h3{font-size:1.1rem;margin-bottom:8px}
+.card p{margin:0 0 8px}
+.video-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.video-card video{width:100%;display:block;background:#000;aspect-ratio:9/16;max-height:560px;object-fit:contain}
+.video-card.land video{aspect-ratio:16/9;max-height:none}
+.video-body{padding:14px 16px}
+.video-body h3{font-size:1.05rem}
+.video-body p{color:var(--muted);font-size:.93rem;margin:6px 0 10px}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;background:var(--accent);color:#f4f8f2;text-decoration:none;font-weight:700;font-size:.92rem}
+@media(prefers-color-scheme:dark){.btn{color:#0f1a12}}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.sheet{width:100%;border-radius:var(--radius);border:1px solid var(--line);display:block}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid var(--line);margin-bottom:8px;font-weight:500;background:var(--accent-soft)}
+.tag.peer{color:var(--tag-peer);border-color:var(--tag-peer)}
+.tag.track{color:var(--tag-track);border-color:var(--tag-track)}
+.tag.coach{color:var(--tag-coach);border-color:var(--tag-coach)}
+.tag.warn{color:var(--warn);border-color:var(--warn)}
+.takeaways{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.takeaways{grid-template-columns:1fr}}
+.take{border-top:3px solid var(--accent);background:var(--surface);padding:16px;border-radius:0 0 var(--radius) var(--radius);border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.take strong{display:block;font-size:1.02rem;margin-bottom:6px}
+.take p{margin:0;color:var(--muted);font-size:.96rem}
+.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+@media(max-width:760px){.statrow{grid-template-columns:1fr 1fr}}
+.stat{background:var(--accent-soft);border-radius:var(--radius);padding:16px;text-align:center}
+.stat b{display:block;font-family:"Fraunces",serif;font-size:1.7rem;line-height:1}
+.stat span{display:block;font-size:.82rem;color:var(--muted);margin-top:6px}
+.phase{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.phase-num{width:48px;height:48px;border-radius:50%;background:var(--accent);color:#f4f8f2;display:flex;align-items:center;justify-content:center;font-family:"Fraunces",serif;font-weight:700;font-size:1.2rem}
+@media(prefers-color-scheme:dark){.phase-num{color:#0f1a12}}
+.phase h3{font-size:1.2rem;margin-bottom:4px}
+.phase p{margin:0 0 8px}
+.phase ul{margin:6px 0;padding-left:20px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:.95rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--surface2);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+caption{text-align:left;font-weight:700;padding:10px 2px}
+.note{background:var(--surface2);border-radius:var(--radius);padding:14px 16px;font-size:.94rem;margin:14px 0}
+.warnbox{background:var(--warn-bg);border:1px solid var(--warn);border-radius:var(--radius);padding:16px 18px}
+.warnbox h3{color:var(--warn)}
+.warnbox ul{margin:8px 0;padding-left:20px}
+.drill{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.drill-num{flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700}
+ol.sources{padding-left:22px}
+ol.sources li{margin-bottom:10px;font-size:.95rem}
+.small{font-size:.88rem;color:var(--muted)}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.9rem}
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:6px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px;display:flex;align-items:center}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 20px;margin-top:22px}
+.toc a{display:inline-block;padding:6px 4px;min-height:2.25rem}
+.toc li{margin-bottom:2px}
+
+/* Header/hero legibility fix (2026-12-03): styles.css is a dark theme - its .hero p / .meta rules use pale var(--ink-muted), and its .brand / .site-nav a.active use var(--accent), which this light template redefines to dark green. Without these, the hero lede + meta chips are pale-on-light and the brand/active nav are dark-on-dark. */
+.hero p.lede{color:var(--ink)}
+.meta{color:var(--ink)}
+.site-top .brand,.site-top .site-nav a.active{color:#d4ff14}
+.site-top .site-nav a:hover{color:#edf4f7}
+.site-top .site-right{color:#c3d2dc}
+</style>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+
+  <link rel="canonical" href="https://protennis-player.github.io/research/unorthodox-strokes-racket-face-swing-path-vi.html">
+  <link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/unorthodox-strokes-racket-face-swing-path.html">
+  <link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/unorthodox-strokes-racket-face-swing-path-vi.html">
+  <link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/unorthodox-strokes-racket-face-swing-path.html">
+
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}</style>
+</head>
+<body>
+  <header class="site-top">
+    <span class="brand">Tennis Future Lab</span>
+    <nav class="site-nav" aria-label="Chính">
+      <a href="../index-vi.html">Nghiên cứu quần vợt</a>
+      <a class="active" href="index-vi.html">Mục lục nghiên cứu</a>
+      <a href="../index-vi.html#stroke-guides">Hướng dẫn cú đánh</a>
+      <a href="taichi-volley-vi.html">Volley Thái Cực</a>
+      <a href="../podcast/index-vi.html">Podcast</a><a href="../library/index-vi.html">Thư Viện Tennis Unified</a>
+      <span class="lang-toggle"><a href="unorthodox-strokes-racket-face-swing-path.html">EN</a> | <a href="unorthodox-strokes-racket-face-swing-path-vi.html" aria-current="page">VI</a></span>
+          </nav>
+    <div class="site-right">Tennis Future Lab</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index-vi.html">Nghiên cứu quần vợt</a> / <a href="index-vi.html">Mục lục nghiên cứu</a> / Những cú đánh không theo khuôn mẫu</div>
+  </div>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">Nghiên cứu chuyên sâu · Những cú đánh không theo khuôn mẫu · 10 cú đánh</div>
+  <h1>Những Cú Đánh Không Theo Khuôn Mẫu: Vì Sao Mặt Vợt và Đường Vung Quan Trọng Hơn Kỹ Thuật Đẹp</h1>
+  <p class="lede">Một cú trả giao bóng cong vút, bay ra ngoài sân rồi lại rơi vào đúng vạch biên. Một cú giao bóng dưới tay ở điểm quan trọng nhất trong đời một cậu bé 17 tuổi. Một cú thuận tay đánh bằng hai tay, một cú giao bóng quay lưng về phía lưới, một cú kết thúc vung roi quấn qua đầu. Mười cú đánh trông sai lè — nhưng cú nào cũng hiệu quả vì cùng hai lý do: góc mặt vợt lúc tiếp xúc, và đường vung qua điểm tiếp xúc. Đẹp là khâu chuẩn bị. Hiệu quả là khâu tiếp xúc.</p>
+  <div class="meta">
+    <span>10 cú đánh · 1984–2026</span>
+    <span>Mở đầu: cú trả bóng cong của Vacherot, Úc mở rộng 2026</span>
+    <span>Luận điểm: mặt vợt + đường vung, không phải vẻ ngoài</span>
+    <span>Bằng chứng được ghi nhãn xuyên suốt</span>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Mục lục">
+  <strong>Trong bài này</strong>
+  <ol>
+    <li><a href="#thesis">Luận điểm: hai biến số quyết định mọi cú đánh</a></li>
+    <li><a href="#stroke-1">1 · Cú trả giao bóng cong của Vacherot — Úc mở rộng 2026</a></li>
+    <li><a href="#stroke-2">2 · Cú giao bóng dưới tay của Chang — Roland Garros 1989</a></li>
+    <li><a href="#stroke-3">3 · Cú thuận tay hai tay của Santoro — Roland Garros 2004</a></li>
+    <li><a href="#stroke-4">4 · Những cú đánh hai tay của Bartoli — Wimbledon 2013</a></li>
+    <li><a href="#stroke-5">5 · Cú thuận tay vung roi của Nadal — Wimbledon 2008</a></li>
+    <li><a href="#stroke-6">6 · Cú “squash” của Federer — Toronto 2014</a></li>
+    <li><a href="#stroke-7">7 · Những cú đánh phẳng của Medvedev — Miami &amp; New York</a></li>
+    <li><a href="#stroke-8">8 · Cú thuận tay cầm vợt kiểu Western của Sock — Paris 2017</a></li>
+    <li><a href="#stroke-9">9 · Những cú đánh “ảo thuật” của Brown — Wimbledon 2015</a></li>
+    <li><a href="#stroke-10">10 · Cú giao bóng kiểu platform của McEnroe — Wimbledon 1984</a></li>
+    <li><a href="#club">Bài học cho người chơi phong trào</a></li>
+    <li><a href="#limits">Không thể xác minh</a></li>
+    <li><a href="#sources">Nguồn</a></li>
+  </ol>
+</nav>
+
+<!-- THESIS -->
+<section id="thesis">
+  <h2>Luận điểm: hai biến số quyết định mọi cú đánh</h2>
+  <p class="intro">Trước mười cú đánh, là luận điểm mà tất cả chúng đều kiểm chứng. Một cú đánh tennis được mắt người đánh giá qua khâu chuẩn bị — thế đứng, động tác vung vợt ra sau, thăng bằng, động tác kết thúc. Nhưng quả bóng chỉ chạm mặt vợt khoảng năm mili-giây, và trong năm mili-giây đó chỉ có hai thứ quyết định nó bay đi đâu.</p>
+  <div class="takeaways">
+    <div class="take"><span class="tag peer">Biến số 1</span><strong>Góc mặt vợt lúc tiếp xúc</strong><p>Hướng của mặt vợt ngay thời điểm va chạm quyết định hướng bóng bay và độ nghiêng của trục xoáy. Mặt vợt vuông góc đưa bóng thẳng tới mục tiêu; mặt vợt đóng đưa bóng đi xuống kèm xoáy lên; mặt vợt mở nâng bóng lên kèm xoáy xuống. Mọi thứ còn lại trong cú vung chỉ để đưa mặt vợt tới gặp bóng ở đúng góc.</p></div>
+    <div class="take"><span class="tag peer">Biến số 2</span><strong>Đường vung qua điểm tiếp xúc</strong><p>Hướng đầu vợt di chuyển qua vùng đánh bóng quyết định độ xoáy: từ dưới lên chải lên mặt sau quả bóng để tạo xoáy lên, từ trên xuống chặt dưới bóng để tạo xoáy xuống, vung ngang người thêm xoáy ngang làm bóng bay cong. Đường vung cộng mặt vợt là toàn bộ đường bay của bóng — hướng, vòng cung, độ xoáy, cú nảy.</p></div>
+  </div>
+  <p>Đó là lý do một cú đánh xấu vẫn hiệu quả còn một cú đánh đẹp vẫn hỏng. Những phần xấu của cú đánh — thiếu động tác vung ra sau, đứng ngang người, kết thúc qua vai sai, thêm một tay lên cán vợt — đều thuộc khâu chuẩn bị và kết thúc. Chúng làm mất lực, mất tầm với, mất biên độ an toàn. Nhưng tự chúng không quyết định hướng bóng. Thứ quyết định hướng bóng là mặt vợt và đường vung trong năm mili-giây tiếp xúc — và trong cả mười cú đánh dưới đây, hai thứ đó đều đúng lúc mọi thứ khác trông đều sai. Mỗi cú đánh dưới đây được trình bày theo cùng một cách: khoảnh khắc, vì sao trông nó sai, mặt vợt và đường vung đã làm nó hiệu quả ra sao, và một điều mang ra sân. Cơ chế nền tảng — góc mặt vợt và điểm tiếp xúc, đường vung cú thuận tay, cơ chế trả giao bóng và giao bóng — được phân tích sâu trong bài nghiên cứu <a href="contact-point-architecture-vi.html">Kiến trúc điểm tiếp xúc</a>, <a href="../posts/03_forehand_top5-vi.html">Hướng dẫn 03 — Năm cú thuận tay đỉnh cao</a>, <a href="../posts/06_return_of_serve-vi.html">Hướng dẫn 06 — Cơ chế đỡ giao bóng đỉnh cao</a> và <a href="../posts/01_serve_chain-vi.html">Hướng dẫn 01 — Chuỗi động lực khi giao bóng</a>.</p>
+  <div class="warnbox">
+    <h3>Cách đọc bài này</h3>
+    <ul>
+      <li>Số liệu trận đấu đều có nguồn; những gì hình ảnh cho thấy được ghi nhãn là quan sát khung hình; các phần cơ chế là phân tích huấn luyện dựa trên hai thứ đó — không phải đo lường trong phòng thí nghiệm. Con số nào lấy từ nguồn nào đều ghi rõ nguồn.</li>
+      <li>Không có gì ở đây là lời khuyên bắt chước nguyên xi một cú đánh. Mỗi phần kết thúc bằng điều nên học và điều không nên bắt chước.</li>
+      <li>Một cú trả bóng trong một trận đấu, hay một cú giao bóng trong một trận chung kết, không chứng minh được gì về kỹ thuật nói chung. Điều mười cú đánh cùng chứng minh thì hẹp hơn nhưng chắc hơn: cùng hai biến số giải thích được cả mười cú.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- STROKE 1 — VACHEROT -->
+<section id="stroke-1">
+  <h2>1 · Cú trả giao bóng cong của Vacherot — Úc mở rộng 2026</h2>
+  <p class="intro">Cú đánh mở đầu bài này. Set 1, tỷ số 3–3, 40–0 cho Vacherot trong game giao bóng của Shelton. Shelton giao một quả bóng xoáy ra ngoài sân, nảy cao, khiến Vacherot bị ép sát người, vợt giơ cao gần mặt — và cú trả bóng cong vút dữ dội, trông như đánh chạm vợt hai lần, bay ra ngoài sân rồi rơi xuống đúng vạch biên dọc. Tài khoản Úc mở rộng gọi đó là “Thấy rồi mà vẫn không tin được”, còn một bình luận viên nói “Đó là một trong những cú đánh hay nhất tôi từng thấy.”</p>
+  <div class="meta">
+    <span>Trận đấu: Úc mở rộng 2026, vòng 3 đơn nam, sân Margaret Court</span>
+    <span>Ngày: Thứ Bảy, 24 tháng 1 năm 2026</span>
+    <span>Tỷ số: Shelton thắng Vacherot 6–4, 6–4, 7–6(7–5)</span>
+    <span>Thời gian: ~2 giờ 17 phút · Shelton 15 ace</span>
+  </div>
+
+  <div class="grid2" style="margin-top:16px">
+    <div class="video-card">
+      <video controls preload="metadata" poster="../media/vacherot-unorthodox-return/contact_sheet.jpg" src="../media/vacherot-unorthodox-return/vacherot_return.mp4" width="360" height="640" playsinline aria-label="Cú trả thuận tay cong của Vacherot trước Shelton, hình ảnh gốc, 57 giây">
+        <a href="../media/vacherot-unorthodox-return/vacherot_return.mp4" download>Tải video (41 MB)</a>
+      </video>
+      <div class="video-body">
+        <h3>Clip gốc — 57 giây</h3>
+        <p>Reel Facebook, Wide World of Sports — “25 video được xem nhiều nhất 2026: #22 — Cú trả bóng này của Vacherot thì sao?” Chiếu lại từ nhiều góc: cú thuận tay bị ép, độ cong, cú rơi xuống vạch biên dọc, và phản ứng bình tĩnh của Shelton. <a href="https://www.facebook.com/reel/1877842120020547/" target="_blank" rel="noopener">Reel gốc</a></p>
+        <a class="btn" href="../media/vacherot-unorthodox-return/vacherot_return.mp4" download>Tải clip (41 MB)</a>
+        <a class="btn ghost" href="https://www.facebook.com/reel/1877842120020547/" target="_blank" rel="noopener">Xem reel gốc</a>
+      </div>
+    </div>
+    <div class="video-card">
+      <video controls preload="metadata" poster="../media/vacherot-unorthodox-return/contact_sheet.jpg" src="../media/vacherot-unorthodox-return/vacherot_return_slowmotion_0.5x.mp4" width="360" height="640" playsinline aria-label="Cú trả bóng cong của Vacherot ở tốc độ một nửa, 114 giây">
+        <a href="../media/vacherot-unorthodox-return/vacherot_return_slowmotion_0.5x.mp4" download>Tải video chậm một nửa (50 MB)</a>
+      </video>
+      <div class="video-body">
+        <h3>Chậm một nửa — 114 giây</h3>
+        <p>Cùng clip ở tốc độ 0,5×. Hãy nhìn mặt vợt lúc tiếp xúc: giơ cao gần mặt, chỉ hơi mở, mặt vợt chạm bóng đúng khoảnh khắc quyết định. Đường vung là một cú chặt ngắn, đi lên, chéo qua bóng, không phải một vòng thuận tay đầy đủ — chính đường vung đó đã làm bóng cong. <a href="https://www.facebook.com/reel/1877842120020547/" target="_blank" rel="noopener">Reel gốc</a></p>
+        <a class="btn" href="../media/vacherot-unorthodox-return/vacherot_return_slowmotion_0.5x.mp4" download>Tải bản chậm một nửa (50 MB)</a>
+        <a class="btn ghost" href="../media/vacherot-unorthodox-return/vacherot_return_slowmotion_0.5x.mp4" target="_blank" rel="noopener">Mở trong tab mới</a>
+      </div>
+    </div>
+  </div>
+
+  <p><img class="sheet" style="margin-top:16px" src="../media/vacherot-unorthodox-return/contact_sheet.jpg" alt="19 khung hình của clip cú trả bóng Vacherot, mỗi 3 giây một khung: cú thuận tay bị ép, đường bay cong và cú rơi xuống vạch biên dọc"></p>
+  <p class="small">Dải khung hình: toàn bộ clip 57 giây, mỗi 3 giây một khung. Bấm vào video phía trên để xem bản chuyển động.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <span class="tag warn">Hình ảnh cho thấy</span>
+      <h3>Vì sao trông nó sai</h3>
+      <p>Vacherot bị giao bóng ép sát: bóng tới cao ở phía thuận tay, sát người, vợt giơ lên gần mặt — không phải ở phía trước, nơi một cú thuận tay đáng ra phải đánh. Cú vung trông như một pha đỡ bóng trong hoảng loạn. Đường bay của bóng sau đó phá vỡ nốt kỳ vọng còn lại: nó cong trong không trung, lắc lư “như một quả bóng googly”, dường như bay ra khỏi sân rồi mới vòng lại rơi xuống vạch biên dọc. Một quả bóng di chuyển như vậy, nhìn bằng mắt, giống như đánh chạm vợt hai lần hay đánh trượt — như thể khung vợt, chứ không phải mặt vợt, đã chạm bóng hai lần.</p>
+    </div>
+    <div class="card">
+      <span class="tag peer">Bằng chứng: tường thuật trận đấu + hình ảnh</span>
+      <h3>Khoảnh khắc, đã xác minh</h3>
+      <p>Các bài tường thuật đều thống nhất về kết quả của điểm bóng đó, và nó không giống như những gì reel ăn mừng. TennisTemple (24 tháng 1 năm 2026) ghi lại pha bóng rất chính xác: “Cú trả bóng cong đến mức khó tin… rồi Shelton đáp lại bằng một cú cắt trái tay. Cú thuận tay tiếp theo của Vacherot chỉ dài một chút.” Bài tường thuật của ArchySport cũng nói như vậy — Shelton thắng điểm đó. <strong>Cú trả bóng vào sân, nhưng Shelton thắng điểm.</strong> Cú trả bóng vẫn là câu chuyện đáng kể: cú đánh trông như một tai nạn nhưng lại rơi đúng vạch biên đáng để tìm hiểu, không phải vì nó thắng một điểm mà nó không thắng, mà vì nó cho thấy điều gì thật sự quyết định một cú đánh.</p>
+    </div>
+  </div>
+
+  <div class="statrow">
+    <div class="stat"><b>57 giây</b><span>độ dài reel</span></div>
+    <div class="stat"><b>6–4, 6–4, 7–6(7–5)</b><span>tỷ số chung cuộc</span></div>
+    <div class="stat"><b>2 giờ 17 phút</b><span>thời gian trận đấu</span></div>
+    <div class="stat"><b>Hạng 26</b><span>thứ hạng cao nhất sự nghiệp của Vacherot sau Úc mở rộng</span></div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <span class="tag coach">Cơ chế</span>
+    <h3>Mặt vợt + đường vung: vì sao cú trả bóng vào sân</h3>
+    <p>Độ cong ngang của bóng đến từ mặt vợt gặp bóng ở một góc và mặt vợt chải ngang qua bóng, khiến trục xoáy bị nghiêng và bóng bay cong — cùng nguyên lý với cú giao bóng cắt bay cong ra ngoài. Những gì clip cho thấy, từng khung hình, không phải là đánh trượt mà là một cú tiếp xúc giữ vững được: mặt vợt tuy cao và sát người nhưng chỉ hơi mở, gặp bóng đủ vuông để đưa bóng đi về phía trước, và cú chặt ngắn đi lên, chéo qua bóng đã tạo ra xoáy ngang. Đường vung mới là thứ cứu cú đánh — vợt đi lên và chéo qua bóng, chứ không đâm thẳng vào bóng — nên độ xoáy làm bóng cong còn mặt vợt làm bóng rơi đúng chỗ. Đánh chạm vợt hai lần chỉ là vẻ ngoài; thực chất đó là một cú tiếp xúc sượt, đầy xoáy.</p>
+    <p>Bối cảnh trận đấu càng làm rõ luận điểm. Vacherot, 27 tuổi, xếp khoảng hạng 31, bước vào trận này với tư cách bất ngờ của mùa giải — nhà vô địch Shanghai Masters 2025 từ vòng loại, nhà vô địch có thứ hạng thấp nhất trong lịch sử giải, đánh bại người anh em họ Arthur Rinderknech trong trận chung kết. Shelton, 23 tuổi, thuận tay trái, hạt giống cao hơn, giao 15 ace và thắng ba set trắng. Cú trả bóng không thay đổi trận đấu. Nó thay đổi cách khoảnh khắc đó trông như thế nào — và đó là minh họa rõ ràng nhất trong bài này cho luận điểm: vẻ ngoài là khâu chuẩn bị, kết quả là khâu tiếp xúc.</p>
+  </div>
+
+  <div class="takeaways">
+    <div class="take"><span class="tag coach">Bài học</span><strong>Bài tập: tiếp xúc bóng bị ép</strong><p>Đứng gần lưới, nhờ bạn tập đưa bóng về phía người bạn từ cự ly ngắn, và trả bóng bằng một cú vung ngắn, có kiểm soát — giữ mặt vợt, đường vung đi lên và chéo qua. Bài tập không phải về lực; nó là về giữ mặt vợt ổn định khi bóng quá gần để đánh đúng cách. Gợi ý: <em>mặt vợt trước, rồi mới vung.</em></p></div>
+    <div class="take"><span class="tag warn">Đừng bắt chước</span><strong>Đừng đánh cú trả bóng bị ép</strong><p>Đừng tập đánh trả bóng với vợt giơ ngay mặt. Cú trả bóng của Vacherot là một pha cứu bóng, không phải một kỹ thuật. Điều nên học là nguyên tắc — mặt vợt ổn định và đường vung tạo xoáy cho bóng — ở vị trí tiếp xúc bình thường, nơi bạn có đủ khoảng trống để dùng nó.</p></div>
+  </div>
+</section>
+
+<!-- STROKE 2 — CHANG -->
+<section id="stroke-2">
+  <h2>2 · Cú giao bóng dưới tay của Chang — Roland Garros 1989</h2>
+  <p class="intro">Cú giao bóng dưới tay nổi tiếng nhất lịch sử quần vợt — đánh ở điểm quan trọng nhất trong đời một cậu bé 17 tuổi, trước tay vợt số 1 thế giới, tại một giải Grand Slam, trong lúc đang bị chuột rút. Đó không phải một trò mánh. Đó là một quyết định về tiếp xúc.</p>
+  <div class="meta">
+    <span>Trận đấu: Roland Garros 1989, vòng 4 (vòng 1/8)</span>
+    <span>Ngày: Thứ Hai, 5 tháng 6 năm 1989</span>
+    <span>Tỷ số: Chang thắng Lendl 4–6, 4–6, 6–3, 6–3, 6–3</span>
+    <span>Thời gian: ~4 giờ 38 phút · Chang 17 tuổi, hạt giống số 15; Lendl số 1 thế giới</span>
+  </div>
+  <div class="video-card land" style="margin-top:16px">
+    <video controls preload="metadata" src="../media/chang-underarm-serve/chang_lendl_underarm_serve_1989.mp4" width="1280" height="720" playsinline aria-label="Chang gặp Lendl, Roland Garros 1989 — tổng hợp trận đấu gồm cú giao bóng dưới tay, 3 phút 49 giây">
+      <a href="../media/chang-underarm-serve/chang_lendl_underarm_serve_1989.mp4" download>Tải video (26 MB)</a>
+    </video>
+    <div class="video-body">
+      <h3>Tổng hợp trận đấu — 3:49 · 1280×720</h3>
+      <p>Chang gặp Lendl, Roland Garros 1989 — cú giao bóng dưới tay ở tỷ số 4–3, 15–30 trong set 5, cú passing tiếp theo, và điểm match kết thúc bằng lỗi kép của Lendl. Nguồn: YouTube <code>u0NkCiZsAJ4</code> / video chính thức của Roland Garros.</p>
+      <a class="btn" href="../media/chang-underarm-serve/chang_lendl_underarm_serve_1989.mp4" download>Tải video (26 MB)</a>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card">
+      <span class="tag warn">Hình ảnh cho thấy</span>
+      <h3>Vì sao trông nó sai</h3>
+      <p>Một cú giao bóng đáng ra phải đánh từ trên cao, tung bóng đầy đủ và vung vợt trọn vẹn. Giao bóng dưới tay, trong trường hợp tốt nhất, bị xem là chơi chiêu, còn tệ nhất là đầu hàng — một cậu bé đang chuột rút thừa nhận mình không giao bóng nổi. Trông nó yếu ớt, và trông nó thiếu tôn trọng. Lendl chắc chắn nghĩ vậy: ông bị rối bởi nó, và bởi những quả bóng bổng trước đó.</p>
+    </div>
+    <div class="card">
+      <span class="tag peer">Bằng chứng: tường thuật trận đấu + hình ảnh</span>
+      <h3>Khoảnh khắc, đã xác minh</h3>
+      <p>Lendl thắng hai set đầu 6–4, 6–4. Chang thắng hai set tiếp theo 6–3, 6–3, rồi bắt đầu bị chuột rút trong set 5. Ở tỷ số 4–3, 15–30, Chang giao bóng dưới tay — điều cậu chưa từng làm trước đây, ngay cả trong tập luyện — kèm xoáy ngang. Lendl lao lên, trả bóng yếu, và Chang passing dọc dây. Chang giữ game giao bóng, dẫn 5–3. Ở điểm match khi Lendl giao bóng, tỷ số 3–5, 15–40, Lendl mắc lỗi kép. Tỷ số chung cuộc 4–6, 4–6, 6–3, 6–3, 6–3 sau khoảng 4 giờ 38 phút. Sáu ngày sau, Chang đánh bại Stefan Edberg trong trận chung kết để trở thành nhà vô địch Grand Slam đơn nam trẻ nhất lịch sử ở tuổi 17 năm 110 ngày — kỷ lục vẫn còn đến nay. Một điểm cần đính chính: đây là <strong>vòng 4</strong>, không phải bán kết như nhiều người vẫn nhớ nhầm.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <span class="tag coach">Cơ chế</span>
+    <h3>Mặt vợt + đường vung: vì sao cú giao bóng hiệu quả</h3>
+    <p><strong>Mặt vợt:</strong> Chang mở mặt vợt và cắt ngang qua bóng, tạo xoáy ngang và xoáy xuống. Trên sân đất nện, bóng trượt thấp — người trả giao bóng phải nâng một quả bóng thấp từ dưới chiều cao lưới, và từ một vị trí mà anh ta không ngờ mình phải đứng. <strong>Đường vung:</strong> cú vung dưới tay ngắn và thấp, và vì Chang giao bóng từ cùng tư thế như giao bóng bình thường, không có dấu hiệu báo trước — Lendl đọc tình huống muộn, rồi phải chạy lên đón một quả bóng vẫn bay thấp. Mục đích của cú giao bóng không phải tốc độ; mà là kéo người trả giao bóng ra khỏi vị trí và buộc anh ta trả bóng yếu, rồi cú passing tiếp theo mới gây sát thương. Cùng logic mặt vợt và đường vung đó chi phối mọi cú giao bóng đổi nhịp: xoáy và vị trí, không phải tốc độ.</p>
+  </div>
+  <div class="takeaways">
+    <div class="take"><span class="tag coach">Bài học</span><strong>Bài tập: giao bóng đổi nhịp</strong><p>Hai mươi cú giao bóng mà mục tiêu duy nhất là xoáy và vị trí — giao dưới tay hoặc giao cắt chậm — trước một bạn tập đứng sâu. Chỉ dùng tối đa một lần mỗi set, trước một người trả giao bóng đã đứng lùi sâu sau vạch cuối sân. Gợi ý: <em>xoáy và điểm rơi, không phải tốc độ.</em></p></div>
+    <div class="take"><span class="tag warn">Đừng bắt chước</span><strong>Đừng giao bóng dưới tay vì mệt</strong><p>Đừng dùng nó vì bạn mệt hay đang thua. Chang dùng nó từ thế đang dẫn trong set 5, với sẵn kế hoạch cho cú bóng tiếp theo. Một cú giao bóng dưới tay phẳng, không xoáy là một món quà; một cú có xoáy và có kế hoạch là một chiến thuật.</p></div>
+  </div>
+</section>
+
+<!-- STROKE 3 — SANTORO -->
+<section id="stroke-3">
+  <h2>3 · Cú thuận tay hai tay của Santoro — Roland Garros 2004</h2>
+  <p class="intro">Hai tay trên cú thuận tay và hai tay trên cú trái tay, suốt cả sự nghiệp, ở đỉnh cao của làng quần vợt. Fabrice Santoro đánh như vậy vì hồi sáu tuổi, vợt người lớn quá nặng với cậu — và cậu không bao giờ dừng lại.</p>
+  <div class="meta">
+    <span>Trận đấu: Roland Garros 2004, vòng 1</span>
+    <span>Ngày: 24–25 tháng 5 năm 2004</span>
+    <span>Tỷ số: Santoro thắng Clément 6–4, 6–3, 6–7(5), 3–6, 16–14</span>
+    <span>Thời gian: 6 giờ 33 phút trong hai ngày · trận đấu dài nhất lịch sử Pháp mở rộng</span>
+  </div>
+  <div class="video-card land" style="margin-top:16px">
+    <video controls preload="metadata" src="../media/santoro-two-handed-forehand/santoro_two_handed_magician.mp4" width="1280" height="720" playsinline aria-label="Tổng hợp sự nghiệp Fabrice Santoro — cú thuận tay và trái tay hai tay, 4 phút 13 giây">
+      <a href="../media/santoro-two-handed-forehand/santoro_two_handed_magician.mp4" download>Tải video (37 MB)</a>
+    </video>
+    <div class="video-body">
+      <h3>Tổng hợp sự nghiệp — 4:13 · 1280×720</h3>
+      <p>“Ảo thuật gia” — cú thuận tay và trái tay hai tay của Santoro, cú thuận tay cắt bằng tay trái, và khả năng ngụy trang khiến cùng một động tác chuẩn bị tạo ra ba loại bóng khác nhau. Nguồn: YouTube <code>ZQaIuq5puFw</code>. Không có clip truyền hình nào của chính trận marathon 2004 được công bố; bản tổng hợp này là hình ảnh đã xác minh của cú đánh.</p>
+      <a class="btn" href="../media/santoro-two-handed-forehand/santoro_two_handed_magician.mp4" download>Tải video (37 MB)</a>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card">
+      <span class="tag warn">Hình ảnh cho thấy</span>
+      <h3>Vì sao trông nó sai</h3>
+      <p>Hai tay trên cú thuận tay trông như cú đánh của người mới chơi: không tầm với, không lực, cổ tay khóa cứng và cú vung ngắn. Một cú thuận tay một tay có tầm bao quát sân; cú thuận tay của Santoro trông như không làm được điều đó. Nó trông như một hạn chế mà một tay vợt chuyên nghiệp đáng ra phải vượt qua từ lâu — và nhìn thoáng qua, cứ như anh đang đánh mọi quả bóng trong thế phòng thủ.</p>
+    </div>
+    <div class="card">
+      <span class="tag peer">Bằng chứng: tường thuật trận đấu + hình ảnh</span>
+      <h3>Khoảnh khắc, đã xác minh</h3>
+      <p>Santoro, sinh ngày 9 tháng 12 năm 1972 tại Tahiti, chuyển sang thi đấu chuyên nghiệp năm 1989 và thi đấu đến năm 2010 — 6 danh hiệu đơn, 24 danh hiệu đôi, và 70 lần dự Grand Slam nội dung đơn, một kỷ lục ATP. Pete Sampras đặt biệt danh cho anh là “Ảo thuật gia”. Trận đấu tiêu biểu là vòng 1 Roland Garros 2004 gặp Arnaud Clément: Santoro thắng 6–4, 6–3, 6–7(5), 3–6, 16–14 sau 6 giờ 33 phút trong hai ngày, trận đấu bị hoãn khi tỷ số 5–5 trong set 5 vì trời tối, sau 4 giờ 38 phút thi đấu, cứu hai điểm match. Đó là trận đấu dài nhất lịch sử Pháp mở rộng và dài nhất kỷ nguyên Mở vào thời điểm đó.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <span class="tag coach">Cơ chế</span>
+    <h3>Mặt vợt + đường vung: vì sao hai tay hiệu quả</h3>
+    <p><strong>Mặt vợt:</strong> bàn tay thứ hai giữ vững mặt vợt trong lúc tiếp xúc. Mặt vợt ổn định khi bóng tới, nên Santoro có thể chuyển hướng tốc độ của bóng thay vì phải tự tạo ra nó — và vì cùng một động tác chuẩn bị có thể tạo ra bóng phẳng, bóng cắt, hay bóng bổng, góc mặt vợt ở khoảnh khắc cuối cùng chính là toàn bộ sự ngụy trang. <strong>Đường vung:</strong> cú vung ngắn, gọn và sớm — Santoro đón bóng ngay khi vừa nảy lên, gặp bóng trước khi nó bay lớn, và tay trái thậm chí có thể tự cắt một cú thuận tay. Điểm yếu của cú đánh là có thật (ít tầm với, ít lực hơn), nhưng điểm mạnh của nó đúng với luận điểm: mặt vợt được giữ vững và đường vung ngắn, sớm khiến mọi cú tiếp xúc đều sạch, và một cú tiếp xúc sạch kèm ngụy trang thắng một cú vung lớn nhưng tiếp xúc muộn.</p>
+  </div>
+  <div class="takeaways">
+    <div class="take"><span class="tag coach">Bài học</span><strong>Bài tập: giữ vững mặt vợt</strong><p>Vung vợt không bóng hai mươi lần với cả hai tay trên cán vợt, cảm nhận mặt vợt giữ vuông góc suốt vùng đánh bóng; rồi đánh hai mươi quả một tay, cố tái tạo đúng độ ổn định mặt vợt đó. Gợi ý: <em>giữ vững mặt vợt, rồi mới vung.</em></p></div>
+    <div class="take"><span class="tag warn">Đừng bắt chước</span><strong>Đừng chuyển sang hai tay khi đã lớn</strong><p>Đừng xây lại cú thuận tay của bạn thành hai tay. Cú đánh của Santoro được xây dựng từ năm sáu tuổi, trong cả một đời người. Điều chuyển sang được là nguyên tắc — mặt vợt ổn định lúc tiếp xúc và đường vung sớm, ngắn — chứ không phải cách cầm vợt.</p></div>
+  </div>
+</section>
+
+<!-- STROKE 4 — BARTOLI -->
+<section id="stroke-4">
+  <h2>4 · Những cú đánh hai tay của Bartoli — Wimbledon 2013</h2>
+  <p class="intro">Marion Bartoli vô địch Wimbledon với hai tay ở cả hai bên, một thói quen giao bóng vừa nhảy vừa vung vợt không bóng, và không phải đối đầu tay vợt top 10 nào trong cả giải. Làng quần vợt gọi đó là may mắn. Cơ chế thì nói khác.</p>
+  <div class="meta">
+    <span>Trận đấu: Wimbledon 2013, chung kết</span>
+    <span>Ngày: Thứ Bảy, 6 tháng 7 năm 2013</span>
+    <span>Tỷ số: Bartoli thắng Lisicki 6–1, 6–4</span>
+    <span>Hạt giống số 15 · Grand Slam thứ 47 · Thắng 14 set liên tiếp, không tie-break nào</span>
+  </div>
+  <div class="video-card land" style="margin-top:16px">
+    <video controls preload="metadata" src="../media/bartoli-two-handed-strokes/bartoli_wimbledon_2013_final_highlights.mp4" width="1280" height="720" playsinline aria-label="Bartoli gặp Lisicki, tổng hợp chung kết Wimbledon 2013 — 3 phút 5 giây">
+      <a href="../media/bartoli-two-handed-strokes/bartoli_wimbledon_2013_final_highlights.mp4" download>Tải video (43 MB)</a>
+    </video>
+    <div class="video-body">
+      <h3>Tổng hợp trận chung kết — 3:05 · 1280×720</h3>
+      <p>Bartoli gặp Sabine Lisicki, chung kết Wimbledon 2013 — những cú đánh hai tay từ cuối sân, những cú trả giao bóng đón từ trong vạch cuối sân, và quả ace kết thúc trận ở điểm vô địch thứ tư. Nguồn: YouTube <code>1sDbuOE6iuQ</code>.</p>
+      <a class="btn" href="../media/bartoli-two-handed-strokes/bartoli_wimbledon_2013_final_highlights.mp4" download>Tải video (43 MB)</a>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card">
+      <span class="tag warn">Hình ảnh cho thấy</span>
+      <h3>Vì sao trông nó sai</h3>
+      <p>Hai tay ở cả hai bên trên mặt sân cỏ — mặt sân thưởng cho tầm với và cú cắt — trông như dùng nhầm dụng cụ cho công việc. Thêm vào đó cả gói đi kèm: nhảy nhót giữa các điểm, vung vợt tập, tư thế giao bóng khoanh tay, và một nhánh đấu không hề bắt cô phải thắng tay vợt top 10 nào, cả giải đấu trông như một tai nạn đang chờ bị sửa sai.</p>
+    </div>
+    <div class="card">
+      <span class="tag peer">Bằng chứng: tường thuật trận đấu + hình ảnh</span>
+      <h3>Khoảnh khắc, đã xác minh</h3>
+      <p>Bartoli, sinh ngày 2 tháng 10 năm 1984 tại Le Puy-en-Velay, được cha mình là Walter huấn luyện, và chuyển sang đánh hai tay cả hai bên sau khi xem Monica Seles đánh bại Steffi Graf trong trận chung kết Roland Garros 1992. Tại Wimbledon 2013, với tư cách hạt giống số 15, cô thắng bảy trận trong 14 set liên tiếp mà không cần tie-break nào; đối thủ xếp hạng cao nhất của cô là hạng 17 Sloane Stephens, thua 6–4, 7–5 ở tứ kết, và cô trở thành người phụ nữ đầu tiên trong kỷ nguyên Mở vô địch Wimbledon mà không phải đối đầu hạt giống top 10 nào. Trong trận chung kết, cô đánh bại hạt giống số 23 Sabine Lisicki — người đã thắng Serena Williams ở vòng 4 — với tỷ số 6–1, 6–4, thắng 11 trong 12 game cuối set 1 và đầu set 2, đỡ những cú giao bóng 177 km/h trở lên từ trong vạch cuối sân, và thắng 9 trong 11 lần lên lưới. Cô kết thúc bằng một quả ace ở điểm vô địch thứ tư, và giải nghệ bốn mươi ngày sau đó, vào 14 tháng 8 năm 2013.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <span class="tag coach">Cơ chế</span>
+    <h3>Mặt vợt + đường vung: vì sao hai tay hiệu quả trên sân cỏ</h3>
+    <p><strong>Mặt vợt:</strong> hai tay giữ mặt vợt vuông góc ở cả hai bên, nên bóng của Bartoli phẳng, sâu và chuẩn — và trên sân cỏ, bóng phẳng bay thấp và trượt, đó là vũ khí chứ không phải điểm yếu. <strong>Đường vung:</strong> cú vung ngắn và tiếp xúc sớm — cô đứng trong vạch cuối sân và đón bóng ngay khi vừa nảy lên, nên lực đến từ xoay người và thời điểm chứ không phải cú vung dài, và đường vung ngắn giúp cô giữ thăng bằng để tiến lên (thắng 9 trong 11 lần lên lưới). Sân cỏ thưởng đúng những gì cú đánh của cô làm: phẳng, sớm, thấp. Nhánh đấu thì dễ; cơ chế thì không phải may mắn.</p>
+  </div>
+  <div class="takeaways">
+    <div class="take"><span class="tag coach">Bài học</span><strong>Bài tập: đón bóng sớm</strong><p>Đứng một bước trong vạch cuối sân và đón hai mươi quả bóng ngay khi vừa nảy lên, với cú vung ngắn và mặt vợt vuông góc. Mục tiêu không phải lực — mà là tiếp xúc phía trước người, trước khi bóng bay lớn. Gợi ý: <em>đón sớm, giữ mặt vợt vuông góc.</em></p></div>
+    <div class="take"><span class="tag warn">Đừng bắt chước</span><strong>Đừng xây lại cả hai bên thành hai tay</strong><p>Đừng xây lại các cú đánh cuối sân của bạn thành hai tay khi đã lớn, và đừng bắt chước tư thế giao bóng — giao bóng là phần yếu nhất trong lối chơi của cô. Hãy học cách tiếp xúc sớm và quả bóng phẳng, sâu; còn cách cầm vợt thì để nguyên.</p></div>
+  </div>
+</section>
+
+<!-- STROKE 5 — NADAL -->
+<section id="stroke-5">
+  <h2>5 · Cú thuận tay vung roi của Nadal — Wimbledon 2008</h2>
+  <p class="intro">Động tác kết thúc đi sai hướng — qua đầu, như quăng dây thòng lọng — và cổ tay trông như bị gãy. Đây là cú thuận tay được bắt chước nhiều nhất trong quần vợt, và cũng bị hiểu sai nhiều nhất: động tác kết thúc không phải là cú đánh. Cú đánh là mặt vợt và đường vung đến trước nó.</p>
+  <div class="meta">
+    <span>Trận đấu: Wimbledon 2008, chung kết</span>
+    <span>Ngày: Chủ Nhật, 6 tháng 7 năm 2008</span>
+    <span>Tỷ số: Nadal thắng Federer 6–4, 6–4, 6–7(5), 6–7(8), 9–7</span>
+    <span>Thời gian: 4 giờ 48 phút · chấm dứt chuỗi 40 trận thắng liên tiếp của Federer tại Wimbledon</span>
+  </div>
+  <div class="video-card land" style="margin-top:16px">
+    <video controls preload="metadata" src="../media/nadal-buggy-whip-forehand/nadal_buggy_whip_forehand.mp4" width="1280" height="720" playsinline aria-label="Cú thuận tay của Nadal, cổ tay gập cực mạnh quay chậm — 25 giây">
+      <a href="../media/nadal-buggy-whip-forehand/nadal_buggy_whip_forehand.mp4" download>Tải video (3 MB)</a>
+    </video>
+    <div class="video-body">
+      <h3>Quay chậm — 25 giây · 1280×720</h3>
+      <p>“Cú thuận tay của Nadal — Cổ tay gập cực mạnh” (Anatoly Antipin). Hãy nhìn cổ tay ngửa ra khi vợt hạ xuống, mặt vợt giữ đóng suốt giai đoạn vung ra sau, và đường vung dốc đi lên tạo ra độ xoáy. Nguồn: YouTube <code>rfyDZhNQz8A</code>.</p>
+      <a class="btn" href="../media/nadal-buggy-whip-forehand/nadal_buggy_whip_forehand.mp4" download>Tải video (3 MB)</a>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card">
+      <span class="tag warn">Hình ảnh cho thấy</span>
+      <h3>Vì sao trông nó sai</h3>
+      <p>Động tác kết thúc đi qua đầu thay vì ngang người, cổ tay ngửa ra ở một góc trông như bị chấn thương, và cú đánh lúc nào cũng trông như bị muộn — cứ như Nadal đang cứu những quả bóng mà lẽ ra anh phải đánh sớm hơn. Trông nó thật lãng phí: bao nhiêu nỗ lực, để rồi vợt kết thúc ở chỗ mà một cú thuận tay không nên kết thúc.</p>
+    </div>
+    <div class="card">
+      <span class="tag peer">Bằng chứng: tường thuật trận đấu + hình ảnh</span>
+      <h3>Khoảnh khắc, đã xác minh</h3>
+      <p>Chung kết Wimbledon ngày 6 tháng 7 năm 2008: Nadal đánh bại Federer 6–4, 6–4, 6–7(5), 6–7(8), 9–7 sau 4 giờ 48 phút để giành danh hiệu Wimbledon đầu tiên, chấm dứt chuỗi 40 trận thắng liên tiếp của Federer tại giải. Điểm đầu tiên của trận đấu được thắng bằng một cú thuận tay quất dọc dây sau pha bóng 14 cú đánh — định tông cho cả ngày. Chiến thuật là cú thuận tay trái nặng nề đánh vào cú trái tay một tay của Federer: 12 lỗi tự đánh hỏng bằng trái tay chỉ trong set 1, cùng chiến thuật Nadal đã dùng trong trận chung kết Roland Garros bốn tuần trước đó (6–1, 6–3, 6–0). Cú thuận tay của anh trung bình khoảng 3.200 vòng/phút xoáy lên, cao nhất gần 5.000 — so với khoảng 2.500–2.700 của các đồng nghiệp. Anh kết thúc sự nghiệp với 22 danh hiệu Grand Slam, trong đó 14 ở Roland Garros.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <span class="tag coach">Cơ chế</span>
+    <h3>Mặt vợt + đường vung: vì sao cú quất hiệu quả</h3>
+    <p><strong>Mặt vợt:</strong> cách cầm vợt semi-western mạnh giữ mặt vợt đóng suốt giai đoạn vung ra sau, nên mặt vợt chải lên mặt sau quả bóng thay vì đập phẳng vào nó — mặt vợt đóng chính là thứ biến cú vung thành xoáy lên chứ không phải đánh trượt. <strong>Đường vung:</strong> cú vung dốc, từ dưới lên, cổ tay ngửa ra để đầu vợt tụt lại rồi quất lên; khi tiếp xúc muộn, động tác kết thúc ngược — kéo vợt lên qua đầu — dùng không gian thẳng đứng để giữ bóng trong sân và huy động lực xoay thân mà một cú tiếp xúc muộn đáng ra đã mất. Bản thân động tác kết thúc không ảnh hưởng gì đến bóng: nó là pha cứu bóng, không phải nguyên nhân. Độ cao mới là vũ khí: một quả bóng cao ngang vai đánh vào cú trái tay một tay là quả bóng khó tấn công nhất trong quần vợt.</p>
+  </div>
+  <div class="takeaways">
+    <div class="take"><span class="tag coach">Bài học</span><strong>Bài tập: chải bóng, đừng đập bóng</strong><p>Hai mươi cú thuận tay với đường vung từ dưới lên và mặt vợt đóng, kết thúc qua vai đối diện — mục tiêu là độ cao qua lưới và quả bóng nảy vọt lên sau khi chạm đất, không phải tốc độ. Gợi ý: <em>chải lên mặt sau quả bóng.</em></p></div>
+    <div class="take"><span class="tag warn">Đừng bắt chước</span><strong>Đừng lấy cú vung roi làm mặc định</strong><p>Đừng kết thúc mọi cú thuận tay qua đầu, đừng cố ép cổ tay ngửa ra, và đừng chuyển sang cầm vợt Western hoàn toàn chỉ để tạo xoáy. Cú quất là pha cứu bóng cho tiếp xúc muộn; độ xoáy đến từ mặt vợt và đường vung, không phải từ động tác kết thúc.</p></div>
+  </div>
+</section>
+
+<!-- STROKE 6 — FEDERER -->
+<section id="stroke-6">
+  <h2>6 · Cú “squash” của Federer — Toronto 2014</h2>
+  <p class="intro">Ở trạng thái vươn hết cỡ, mất thăng bằng, không có thời gian chuẩn bị, Federer đánh một cú thuận tay cắt với thế đứng mở và gần như không có động tác vung ra sau — cú đánh mà người chơi squash dùng khi đã bị dồn ép. Anh biến nó thành vũ khí, và đến cuối sự nghiệp, cả làng quần vợt đã bắt chước nó.</p>
+  <div class="meta">
+    <span>Trận đấu: Rogers Cup 2014, tứ kết, Toronto</span>
+    <span>Ngày: Thứ Sáu, 8 tháng 8 năm 2014 — sinh nhật lần thứ 33 của Federer</span>
+    <span>Tỷ số: Federer thắng Ferrer 6–3, 4–6, 6–3</span>
+    <span>Thời gian: 1 giờ 53 phút · Thắng Ferrer lần thứ 15 liên tiếp (15–0)</span>
+  </div>
+  <div class="video-card land" style="margin-top:16px">
+    <video controls preload="metadata" src="../media/federer-squash-shot/federer_squash_shots.mp4" width="1280" height="720" playsinline aria-label="Tổng hợp những cú “squash” của Roger Federer — 3 phút 39 giây">
+      <a href="../media/federer-squash-shot/federer_squash_shots.mp4" download>Tải video (36 MB)</a>
+    </video>
+    <div class="video-body">
+      <h3>Tổng hợp — 3:39 · 1280×720</h3>
+      <p>“Roger Federer – Squash Shots (HD)” (MarioTennisBoss): cú thuận tay cắt khi vươn hết cỡ, thế đứng mở, cổ tay làm công việc mà chân không làm được. Nguồn: YouTube <code>m2vQPHkAB-U</code>.</p>
+      <a class="btn" href="../media/federer-squash-shot/federer_squash_shots.mp4" download>Tải video (36 MB)</a>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card">
+      <span class="tag warn">Hình ảnh cho thấy</span>
+      <h3>Vì sao trông nó sai</h3>
+      <p>Thế đứng mở khi vươn hết cỡ, nên không có chuyển trọng lượng vào bóng. Cú đánh là một cú cắt ở phía thuận tay, trông như đã bỏ điểm. Gần như không có động tác vung ra sau — vợt hầu như không di chuyển trước khi gặp bóng. Nó trông, như một bình luận viên đã nói, như đang thua một cách chậm rãi: một pha đánh đường cùng của một tay vợt đã hết lựa chọn.</p>
+    </div>
+    <div class="card">
+      <span class="tag peer">Bằng chứng: tường thuật trận đấu + hình ảnh</span>
+      <h3>Khoảnh khắc, đã xác minh</h3>
+      <p>Tứ kết Rogers Cup, Toronto, 8 tháng 8 năm 2014 — sinh nhật lần thứ 33 của Federer. Anh đánh bại David Ferrer 6–3, 4–6, 6–3 sau 1 giờ 53 phút, chiến thắng thứ 15 liên tiếp trước Ferrer (đối đầu trực tiếp 15–0). Bị dẫn 0–30 trong game đầu tiên của set quyết định, anh giữ game giao bóng bằng một cú “squash” vươn hết cỡ; một bài tường thuật mô tả một cú passing thuận tay kiểu squash ở tỷ số 40–30 để giữ game. Anh cứu một điểm break ở tỷ số 2–2, bẻ game dẫn 4–2 rồi giao bóng kết thúc trận, hơn Ferrer 7–0 về số ace. “Đời sau” của cú đánh cũng được ghi lại: đến Wimbledon 2021, nó đã thành món quen thuộc của cả tour — Clarey viết trên New York Times rằng Federer đã phổ biến nó, và Barbora Krejčíková, Ons Jabeur (ở điểm match trước Garbiñe Muguruza), Alizé Cornet và Anastasija Sevastova đều đã dùng nó trong năm đó. Federer từng chơi squash từ nhỏ; sự chuyển đổi này là theo nghĩa đen.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <span class="tag coach">Cơ chế</span>
+    <h3>Mặt vợt + đường vung: vì sao cú “squash” hiệu quả</h3>
+    <p><strong>Mặt vợt:</strong> mặt vợt mở cắt dưới bóng tạo xoáy xuống mạnh từ một vị trí mà cú đánh xoáy lên là không thể — mặt vợt làm công việc mà cơ thể không làm được. <strong>Đường vung:</strong> vợt đi từ trên xuống với một cú vẩy cổ tay ngắn, cổ tay thay hông và thân làm nguồn lực; bóng bay thấp và trượt, khó vô-lê và khó đánh mạnh, và giúp bạn có thời gian hồi vị. Vấn đề không phải cú thắng điểm — mà là quả bóng thấp giữ pha bóng tiếp diễn và pha hồi vị sau đó. Một quả bóng thấp thắng một quả bóng mạnh khi bạn đã mất vị trí.</p>
+  </div>
+  <div class="takeaways">
+    <div class="take"><span class="tag coach">Bài học</span><strong>Bài tập: cú chặt</strong><p>Mười lăm quả bóng khi vươn hết cỡ: mặt vợt mở, đường vung từ trên xuống, đánh sâu chéo sân, rồi chạy nước rút về vạch giữa sân. Bài tập là cú đánh cộng pha hồi vị — hồi vị là một nửa cú đánh. Gợi ý: <em>chặt bóng thấp, rồi chạy.</em></p></div>
+    <div class="take"><span class="tag warn">Đừng bắt chước</span><strong>Đừng dùng nó khi bạn có thời gian</strong><p>Đừng đánh cú “squash” từ tư thế đã chuẩn bị sẵn. Nó là pha cứu bóng cho lúc bóng đã dồn bạn vào góc. Và đừng đứng ngắm nó — hãy hồi vị. Nhiệm vụ của cú đánh là mua quả bóng tiếp theo, không phải thắng điểm.</p></div>
+  </div>
+</section>
+
+<!-- STROKE 7 — MEDVEDEV -->
+<section id="stroke-7">
+  <h2>7 · Những cú đánh phẳng của Medvedev — Miami &amp; New York</h2>
+  <p class="intro">Gần như không có xoáy lên. Đứng sâu đến mức khó tin. Cú vung ngắn đến mức trông như bị động. Những cú đánh cuối sân của Daniil Medvedev trông như không thể hiệu quả ở đỉnh cao — nhưng các con số nói rằng chúng hiệu quả hơn gần như mọi tay vợt khác.</p>
+  <div class="meta">
+    <span>Các trận: chung kết Miami Open 2023 · chung kết Mỹ mở rộng 2021</span>
+    <span>Miami: Medvedev thắng Sinner 7–5, 6–3 · Mỹ mở rộng: Medvedev thắng Djokovic 6–4, 6–4, 6–4</span>
+    <span>Cao 1,98 m · tay vợt cao nhất từng đứng số 1 thế giới · 16 tuần ở vị trí số 1 năm 2022</span>
+  </div>
+  <div class="video-card land" style="margin-top:16px">
+    <video controls preload="metadata" src="../media/medvedev-flat-strokes/medvedev_flat_backhand.mp4" width="1280" height="720" playsinline aria-label="Cú trái tay phẳng của Daniil Medvedev — 1 phút 30 giây">
+      <a href="../media/medvedev-flat-strokes/medvedev_flat_backhand.mp4" download>Tải video (15 MB)</a>
+    </video>
+    <div class="video-body">
+      <h3>Phân tích cú trái tay — 1:30 · 1280×720</h3>
+      <p>“Cú trái tay của Daniil Medvedev thật không thể tin được” (Tennis Nearer the Gods): cú đánh phẳng, gọn, mặt vợt vuông góc giữ suốt lúc tiếp xúc, bóng xuyên qua sân gần như không bay cao. Nguồn: YouTube <code>jFl4ctfXi2Y</code>.</p>
+      <a class="btn" href="../media/medvedev-flat-strokes/medvedev_flat_backhand.mp4" download>Tải video (15 MB)</a>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card">
+      <span class="tag warn">Hình ảnh cho thấy</span>
+      <h3>Vì sao trông nó sai</h3>
+      <p>Bóng bay phẳng — gần như không có xoáy lên, nên gần như không có biên độ an toàn qua lưới. Medvedev đứng sâu đến mức khó tin, thường hơn hai mét sau vạch cuối sân, trông như đang nhường sân. Tay chân dài khiến toàn bộ trông vụng về — Kim Clijsters nói tay chân dài khiến “không còn nhiều chỗ cho sai sót” và đó “không phải cú đánh mà bạn dạy cho trẻ em” — và động tác vung ra sau ngắn đến mức cú đánh trông bị động, như thể anh chỉ đang chuyển hướng bóng chứ không đánh bóng. Sam Querrey gọi đó là “lối chơi xấu… đã hoàn hảo”.</p>
+    </div>
+    <div class="card">
+      <span class="tag peer">Bằng chứng: dữ liệu ATP Brain Game + tường thuật trận đấu</span>
+      <h3>Khoảnh khắc, đã xác minh</h3>
+      <p>Xu hướng này xuyên suốt hai trận chung kết. Chung kết Miami Open, 2 tháng 4 năm 2023: Medvedev đánh bại Jannik Sinner 7–5, 6–3. Phân tích ATP Brain Game rất chính xác: Medvedev đánh 97 cú trái tay và chỉ mắc 5 lỗi — một lỗi sau 18 cú — so với 19 lỗi trong 92 cú của Sinner (một lỗi sau 5 cú); 30 cú trái tay đầu tiên của anh trong trận đều vào sân; anh buộc Sinner mắc 12 lỗi trái tay trong khi mình chỉ mắc 1. 46% cú trái tay của anh đánh từ hơn hai mét sau vạch cuối sân (Sinner: 16%); 20% đánh từ trong vạch cuối sân (Sinner: 11%). Anh đánh 10 cú thuận tay chạy vòng ở ô Ad so với 41 của Sinner. Chung kết Mỹ mở rộng, 12 tháng 9 năm 2021: Medvedev đánh bại Novak Djokovic 6–4, 6–4, 6–4, chặn đứng Grand Slam cả năm dương lịch — Djokovic đang 27–0 ở các Grand Slam năm đó — với 16 ace và 38 cú thắng điểm, chỉ thua một set trong cả giải. Với chiều cao 1,98 m, anh là tay vợt cao nhất từng đứng số 1 thế giới, giữ vị trí này 16 tuần trong năm 2022.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <span class="tag coach">Cơ chế</span>
+    <h3>Mặt vợt + đường vung: vì sao đánh phẳng hiệu quả</h3>
+    <p><strong>Mặt vợt:</strong> mặt vợt giữ vuông góc lâu hơn trong lúc tiếp xúc, nên bóng xuyên qua sân với tốc độ và gần như không bay cao — và biên độ an toàn nhỏ hơn, đó chính là lý do khả năng kiểm soát này đáng nể: 5 lỗi trong 97 cú trái tay không phải may mắn, mà là mặt vợt được giữ vững. <strong>Đường vung:</strong> cú vung ngang và gọn, một cú đẩy ngắn xuyên qua bóng, dùng tốc độ của đối thủ thay vì tự tạo ra — đó là lý do nó hiệu quả khi đứng sâu, nơi một cú vung lớn sẽ bị muộn. Và một quả bóng phẳng rất khó đối phó: nó trượt thấp, không nảy cao, và không cho đối thủ gì để xử lý — một quả bóng bay liệng khó lường, khó tấn công. Vị trí đứng sâu là nửa còn lại: từ hai mét sau vạch cuối sân, anh có thời gian; từ trong vạch cuối sân, ở 20% cú trái tay, anh có góc đánh.</p>
+  </div>
+  <div class="takeaways">
+    <div class="take"><span class="tag coach">Bài học</span><strong>Bài tập: phẳng và sâu</strong><p>Hai mươi quả bóng ở 70% lực, nhắm vào một phần ba cuối sân, với cú vung ngang và mặt vợt vuông góc. Mục tiêu là độ sâu mà không cần độ cao — quả bóng rơi sâu và bay thấp. Gợi ý: <em>đẩy xuyên qua bóng, đừng nâng bóng lên.</em></p></div>
+    <div class="take"><span class="tag warn">Đừng bắt chước</span><strong>Đừng lấy đánh phẳng làm mặc định</strong><p>Đừng lấy bóng phẳng làm mặc định — biên độ an toàn quá nhỏ — và đừng bắt chước vị trí đứng sâu, vốn chỉ hiệu quả nhờ khả năng phán đoán và sải tay của Medvedev. Clijsters đã đúng: đây không phải cú đánh để dạy. Hãy học đường vung gọn và mặt vợt vuông góc; còn lại thì bỏ qua.</p></div>
+  </div>
+</section>
+
+<!-- STROKE 8 — SOCK -->
+<section id="stroke-8">
+  <h2>8 · Cú thuận tay cầm vợt kiểu Western của Sock — Paris 2017</h2>
+  <p class="intro">Bàn tay nằm sâu dưới cán vợt đến mức mặt vợt đã đóng trước khi cú vung bắt đầu. Động tác vung ra sau chỉ đầu vợt lên trời. Động tác kết thúc quất ngang người. Và nó tạo ra nhiều xoáy lên hơn bất kỳ cú thuận tay nào từng được đo — kể cả của Rafael Nadal.</p>
+  <div class="meta">
+    <span>Trận đấu: chung kết Rolex Paris Masters 2017</span>
+    <span>Ngày: Chủ Nhật, 5 tháng 11 năm 2017</span>
+    <span>Tỷ số: Sock thắng Krajinovic 5–7, 6–4, 6–1</span>
+    <span>Danh hiệu Masters 1000 đầu tiên · lần đầu vào top 10 (hạng 9) · giành suất cuối dự ATP Finals</span>
+  </div>
+  <div class="video-card land" style="margin-top:16px">
+    <video controls preload="metadata" src="../media/sock-western-grip-forehand/sock_forehand_slow_motion.mp4" width="1280" height="720" playsinline aria-label="Cú thuận tay của Jack Sock quay chậm — 26 giây">
+      <a href="../media/sock-western-grip-forehand/sock_forehand_slow_motion.mp4" download>Tải video (6 MB)</a>
+    </video>
+    <div class="video-body">
+      <h3>Quay chậm — 26 giây · 1280×720 · 60 fps</h3>
+      <p>“Cú thuận tay của Jack Sock quay chậm – 1000 fps” — các khung hình từ Citi Open ở Washington xác nhận động tác vung ra sau cao, khuỷu tay dang ra và động tác kết thúc kiểu gạt nước. Hãy nhìn cổ tay ngửa ra để mặt vợt đang đóng tới điểm tiếp xúc ở trạng thái vuông góc. Nguồn: YouTube <code>R4bHM20UvAI</code>.</p>
+      <a class="btn" href="../media/sock-western-grip-forehand/sock_forehand_slow_motion.mp4" download>Tải video (6 MB)</a>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card">
+      <span class="tag warn">Hình ảnh cho thấy</span>
+      <h3>Vì sao trông nó sai</h3>
+      <p>Cách cầm vợt là kiểu Western — khớp ngón trỏ đặt ở cạnh số 5, bàn tay nằm sâu dưới cán vợt đến mức mặt vợt đóng chặt khi nghỉ. Mặt vợt đóng khi nghỉ trông như quả bóng chắc chắn sẽ bay vào lưới. Động tác vung ra sau lớn và vòng, đầu vợt chỉ lên trời, gần chạm đầu, khuỷu tay dang ra — trông chậm, trông muộn, và trông như có quá nhiều thứ diễn ra với một quả bóng chỉ mất nửa giây để tới.</p>
+    </div>
+    <div class="card">
+      <span class="tag peer">Bằng chứng: số liệu đo + tường thuật trận đấu</span>
+      <h3>Khoảnh khắc, đã xác minh</h3>
+      <p>Cú thuận tay của Sock được đo trung bình khoảng 3.800 vòng/phút năm 2015, cao nhất khoảng 5.000 vòng/phút — cao hơn mức trung bình cao nhất của Rafael Nadal khoảng 3.200 vòng/phút — và đó là cú thuận tay duy nhất được ghi nhận tạo ra nhiều xoáy lên hơn Nadal (tennis.com). Trận đấu tiêu biểu là chung kết Rolex Paris Masters ngày 5 tháng 11 năm 2017: Sock đánh bại Filip Krajinovic 5–7, 6–4, 6–1 để giành danh hiệu Masters 1000 đầu tiên, danh hiệu lớn nhất sự nghiệp, lần đầu vào top 10 ở hạng 9 và giành suất cuối dự ATP Finals — sau khi bị dẫn 5–1 trong set 3 trận mở màn gặp Kyle Edmund. Các bài tường thuật ghi công cú thuận tay inside-out và độ xoáy của nó đã xoay chuyển trận chung kết (37 cú thắng điểm; một cú thuận tay thắng điểm khi đang di chuyển đã mang về break quyết định trong set 3). Phân tích của Patrick Mouratoglou gọi nó là “rất không theo khuôn mẫu nhưng siêu hiệu quả” — cách cầm vợt cực đoan, đầu vợt chỉ lên trời gần chạm đầu, và tốc độ cổ tay tạo ra “hiệu ứng quất cực mạnh” — đồng thời cảnh báo căng thẳng ở cổ tay có nguy cơ chấn thương.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <span class="tag coach">Cơ chế</span>
+    <h3>Mặt vợt + đường vung: vì sao mặt vợt đóng vẫn hiệu quả</h3>
+    <p><strong>Mặt vợt:</strong> cổ tay ngửa ra để mặt vợt, vốn đóng suốt giai đoạn vung ra sau, tới điểm tiếp xúc ở trạng thái vuông góc đến hơi đóng — nên bóng vẫn bay về phía trước, chứ không bay vào lưới. Mặt vợt đóng khi nghỉ không phải mặt vợt lúc tiếp xúc; cổ tay là bộ phận điều chỉnh. <strong>Đường vung:</strong> đường vung dốc từ dưới lên, ngang người kiểu gạt nước, chải lên mặt sau quả bóng, biến mặt vợt đóng thành xoáy lên thay vì đánh trượt. Kết quả là vòng cung cao và cú nảy vọt mạnh sau khi chạm đất; đánh đổi là ít xuyên sân hơn và thực sự khó khăn với bóng thấp, nơi mặt vợt đóng không còn chỗ để xoay xở.</p>
+  </div>
+  <div class="takeaways">
+    <div class="take"><span class="tag coach">Bài học</span><strong>Bài tập: thang xoáy lên</strong><p>Thuận tay chéo sân, bóng qua lưới cao 1 mét, rồi 2, rồi 3 — cùng một cú vung, chỉ thay đổi độ cao kết thúc. Bài tập dạy đường vung, không dạy cách cầm vợt. Gợi ý: <em>chải lên mặt sau quả bóng, kết thúc qua vai đối diện.</em></p></div>
+    <div class="take"><span class="tag warn">Đừng bắt chước</span><strong>Đừng bắt chước cách cầm vợt</strong><p>Đừng bắt chước cách cầm vợt Western hoàn toàn cộng với cú bẻ cổ tay khi chưa rèn luyện thể lực — nó dồn lực rất mạnh lên cổ tay và khuỷu tay, và cảnh báo chấn thương của Mouratoglou là có thật. Hãy học đường vung; còn cách cầm vợt thì bỏ qua.</p></div>
+  </div>
+</section>
+
+<!-- STROKE 9 — BROWN -->
+<section id="stroke-9">
+  <h2>9 · Những cú đánh “ảo thuật” của Brown — Wimbledon 2015</h2>
+  <p class="intro">Giao bóng lên lưới trên sân cỏ năm 2015, trước Rafael Nadal, trên sân Trung tâm — với vô-lê bỏ nhỏ, nửa vô-lê nhẹ nhàng và những cú phản xạ ở lưới, cùng cả một kho cú đánh qua hai chân và vô-lê lao người phía sau. Trông như đang khoe mẽ. Nhưng đó là một kế hoạch thi đấu.</p>
+  <div class="meta">
+    <span>Trận đấu: Wimbledon 2015, vòng 2, sân Trung tâm</span>
+    <span>Ngày: Thứ Năm, 2 tháng 7 năm 2015</span>
+    <span>Tỷ số: Brown thắng Nadal 7–5, 3–6, 6–4, 6–4</span>
+    <span>Brown 30 tuổi, hạng 102, vượt qua vòng loại · Nadal hạt giống số 10, hai lần vô địch</span>
+  </div>
+  <div class="video-card land" style="margin-top:16px">
+    <video controls preload="metadata" src="../media/brown-trick-shots-wimbledon/brown_nadal_wimbledon_2015_highlights.mp4" width="854" height="480" playsinline aria-label="Brown gặp Nadal, Wimbledon 2015 — video tổng hợp chính thức kéo dài, 26 phút">
+      <a href="../media/brown-trick-shots-wimbledon/brown_nadal_wimbledon_2015_highlights.mp4" download>Tải video</a>
+    </video>
+    <div class="video-body">
+      <h3>Video tổng hợp chính thức kéo dài — 26:09 · 854×480</h3>
+      <p>Video tổng hợp kéo dài của Wimbledon về trận đấu — sức ép giao bóng lên lưới, những cú vô-lê bỏ nhỏ và nửa vô-lê ở lưới, và điểm match kết thúc bằng ace thứ 13 của Brown. Nguồn: YouTube <code>g2-CAWnLa1Y</code> (Wimbledon chính thức). Lưu ý: không nguồn nào gắn một cú vô-lê lao người hay cú đánh qua hai chân cụ thể với một điểm bóng trong trận này — bài này không khẳng định có cú nào.</p>
+      <a class="btn" href="../media/brown-trick-shots-wimbledon/brown_nadal_wimbledon_2015_highlights.mp4" download>Tải video tổng hợp</a>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card">
+      <span class="tag warn">Hình ảnh cho thấy</span>
+      <h3>Vì sao trông nó sai</h3>
+      <p>Giao bóng lên lưới trên sân cỏ năm 2015 trông như tự sát — mặt sân đã chậm lại, khả năng trả giao bóng đã tốt lên, và không ai còn vô địch Grand Slam bằng cách đó nữa. Thêm vào đó sự ứng biến — vô-lê bỏ nhỏ, nửa vô-lê nhẹ nhàng, những cú phản xạ kiểu squash, và cả kho cú đánh qua hai chân, đánh sau lưng và vô-lê lao người trong sự nghiệp — cả trận đấu trông như một người đang khoe mẽ để vượt qua một trận vòng 2 mà lẽ ra anh phải thua.</p>
+    </div>
+    <div class="card">
+      <span class="tag peer">Bằng chứng: tường thuật trận đấu + hình ảnh</span>
+      <h3>Khoảnh khắc, đã xác minh</h3>
+      <p>Wimbledon, vòng 2, sân Trung tâm, thứ Năm ngày 2 tháng 7 năm 2015: Dustin Brown, 30 tuổi, hạng 102, vượt qua vòng loại, đánh bại Rafael Nadal, hạt giống số 10 và hai lần vô địch, với tỷ số 7–5, 3–6, 6–4, 6–4. Đây là chiến thắng thứ hai của anh trước Nadal (Halle 2014, 6–4, 6–1). Brown giao bóng lên lưới trong 99 trên 114 điểm giao bóng, thắng 71 điểm; anh đánh 58 cú thắng điểm so với 42 của Nadal, 13 ace, giao bóng nhanh nhất 215 km/h, và 208 trong 249 điểm kết thúc dưới 5 cú đánh. Bước ngoặt đến ở tỷ số 2–2 trong set 3, khi Nadal mắc lỗi kép hai lần và Brown bẻ game bằng một cú vô-lê bỏ nhỏ thắng điểm. Nadal cứu hai điểm match khi giao bóng ở tỷ số 3–5 trong set 4; Brown giao bóng kết thúc trận bằng ace thứ 13. Đây là lần đầu tiên Nadal thua một tay vợt vượt qua vòng loại tại Grand Slam. Brown thua vòng tiếp theo trước Viktor Troicki. Nadal nói sau đó rằng Brown không bao giờ để anh đánh ba quả bóng giống nhau.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <span class="tag coach">Cơ chế</span>
+    <h3>Mặt vợt + đường vung: vì sao sự ứng biến hiệu quả</h3>
+    <p>Những pha ứng biến đã xác minh trong trận này là vô-lê bỏ nhỏ, nửa vô-lê nhẹ nhàng, bóng bỏ nhỏ và những cú phản xạ kiểu squash ở lưới — không phải cú đánh đã tập dượt mà là một loạt giải pháp tiếp xúc, và luận điểm đúng ở từng pha. <strong>Mặt vợt:</strong> ở cú vô-lê bỏ nhỏ, mặt vợt giữ mở và yên, hơi ở dưới bóng, nên tốc độ được hấp thụ và bóng rơi chết qua lưới; ở những cú passing vẩy cổ tay, mặt vợt mở với đường vung ngắn bằng cổ tay nâng bóng lên kèm xoáy. <strong>Đường vung:</strong> gần như không có động tác vung ra sau — một đường vung ngắn về phía trước-xuống, hoặc một cú hất ngắn lên trên. Điểm lạ là khâu chuẩn bị bị thiếu; còn bản thân cú tiếp xúc thì chuẩn mực cho cú đánh định đánh. Cùng logic đó dẫn dắt kế hoạch trận đấu: điểm ngắn, không nhịp, và một người trả giao bóng không bao giờ biết quả bóng tiếp theo sẽ là gì.</p>
+  </div>
+  <div class="takeaways">
+    <div class="take"><span class="tag coach">Bài học</span><strong>Bài tập: vô-lê bỏ nhỏ tay mềm</strong><p>Bạn tập đưa bóng mạnh ở lưới; vô-lê bằng vợt giữ yên, không vung vợt, và để bóng rơi chết ở phía bên kia. Bài tập là về mặt vợt, không phải cánh tay. Gợi ý: <em>đón bóng trên mặt vợt.</em></p></div>
+    <div class="take"><span class="tag warn">Đừng bắt chước</span><strong>Đừng bắt chước những cú lao người</strong><p>Đừng bắt chước vô-lê lao người — trên sân cứng, khi chưa tập luyện, bạn chỉ nhận cú ngã mà không có điểm. Những cú lao người là để trình diễn; vô-lê bỏ nhỏ mới là thứ thắng trận.</p></div>
+  </div>
+</section>
+
+<!-- STROKE 10 — MCENROE -->
+<section id="stroke-10">
+  <h2>10 · Cú giao bóng kiểu platform của McEnroe — Wimbledon 1984</h2>
+  <p class="intro">Cả hai chân dọc theo vạch cuối sân, vai và hông gần như song song với nó, lưng hơi quay về phía lưới — một cú giao bóng bắt đầu bằng cách quay mặt sai hướng. Một huấn luyện viên hiện đại sẽ chỉnh anh đứng vuông góc lại. Mùa giải 1984 nói rằng huấn luyện viên đó đã sai.</p>
+  <div class="meta">
+    <span>Trận đấu: Wimbledon 1984, chung kết</span>
+    <span>Ngày: Chủ Nhật, 8 tháng 7 năm 1984</span>
+    <span>Tỷ số: McEnroe thắng Connors 6–1, 6–1, 6–2</span>
+    <span>80 phút · hai lỗi tự đánh hỏng · Mùa 1984: 82–3, 13 danh hiệu</span>
+  </div>
+  <div class="video-card land" style="margin-top:16px">
+    <video controls preload="metadata" src="../media/mcenroe-platform-serve/mcenroe_serve_slow_motion.mp4" width="1280" height="720" playsinline aria-label="Cú giao bóng của John McEnroe quay chậm — 2 phút 42 giây">
+      <a href="../media/mcenroe-platform-serve/mcenroe_serve_slow_motion.mp4" download>Tải video (10 MB)</a>
+    </video>
+    <div class="video-body">
+      <h3>Quay chậm — 2:42 · 1280×720</h3>
+      <p>“Cú giao bóng của John McEnroe quay chậm” — phim cổ điển: thế đứng quay ngang, lưng hướng về lưới, gối gập sâu, lưng cong và vợt hạ xuống. Giải đấu cụ thể của đoạn phim này chưa được xác nhận; ở đây nó được mô tả là phim giao bóng cổ điển, không phải một trận đấu cụ thể. Nguồn: YouTube <code>kyEgKjGoi5Y</code>.</p>
+      <a class="btn" href="../media/mcenroe-platform-serve/mcenroe_serve_slow_motion.mp4" download>Tải video (10 MB)</a>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card">
+      <span class="tag warn">Hình ảnh cho thấy</span>
+      <h3>Vì sao trông nó sai</h3>
+      <p>Thế đứng trông như người chơi đang quay mặt sai hướng — chân dọc theo vạch cuối sân, ngực hướng về hàng rào bên, lưng hơi quay về lưới. Không có bước tiến lên: thế đứng platform giữ cả hai chân ở nguyên chỗ bắt đầu. Cú gập lưng sâu trông như phải đau lắm. Một huấn luyện viên hiện đại, nhìn vào lúc bắt đầu động tác, sẽ chỉnh người chơi đứng vuông góc lại trước khi tung bóng.</p>
+    </div>
+    <div class="card">
+      <span class="tag peer">Bằng chứng: phân tích video + tường thuật trận đấu</span>
+      <h3>Khoảnh khắc, đã xác minh</h3>
+      <p>Phân tích video TennisONE của John Yandell ghi lại động tác: cả hai chân dọc theo vạch cuối sân, vai và hông gần như song song với vạch cuối sân lúc bắt đầu, lưng hơi quay về lưới, rồi một động tác đung đưa chậm và bung ra tạo ra khoảng 180° xoay hông và vai — gấp đôi khoảng 90° của động tác thông thường — trong khi cánh tay và vợt giữ trong mặt phẳng của vai suốt giai đoạn lấy đà. Yandell nhấn mạnh phần còn lại của động tác “hoàn toàn và tuyệt đối cổ điển”. Bằng chứng sự nghiệp là mùa giải 1984 — 82–3, 13 danh hiệu — và trận chung kết Wimbledon ngày 8 tháng 7 năm 1984: McEnroe đánh bại Jimmy Connors 6–1, 6–1, 6–2 trong 80 phút, với hai lỗi tự đánh hỏng. Anh vô địch Wimbledon các năm 1981, 1983 và 1984, và Mỹ mở rộng các năm 1979, 1980, 1981 và 1984. Cú giao bóng cắt tay trái bay rộng ở ô Ad, kéo các tay vợt thuận tay phải ra khỏi sân, và dọn đường cho pha lên lưới.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <span class="tag coach">Cơ chế</span>
+    <h3>Mặt vợt + đường vung: vì sao cú giao bóng quay ngang hiệu quả</h3>
+    <p><strong>Mặt vợt:</strong> sau cú cuộn người sâu, vợt hạ xuống theo cạnh và xoay sấp qua điểm tiếp xúc, mặt vợt tới trạng thái vuông góc ở khoảnh khắc cuối cùng — nên cú giao bóng được đặt đúng chỗ và có xoáy thay vì dùng sức. Tư thế bắt đầu quay ngang cũng giấu mặt vợt, nên người trả giao bóng gần như không đọc được hướng bóng. <strong>Đường vung:</strong> thế đứng platform (chân đứng yên, không bước lên) cộng với cú bung 180° biến toàn bộ thân trên thành cú vung, và đường vung đi lên kèm cắt tay trái khiến bóng cong ra ngoài ở ô Ad. Thế platform giúp anh giữ thăng bằng để tiến thẳng lên vô-lê — cú giao bóng là nửa đầu của một tổ hợp, không phải vũ khí độc lập.</p>
+  </div>
+  <div class="takeaways">
+    <div class="take"><span class="tag coach">Bài học</span><strong>Bài tập: nguyên tắc cuộn người</strong><p>Tập giao bóng với thế đứng khép hơn một chút và xoay vai trọn vẹn — ngực hướng về hàng rào bên — trong khi giữ nguyên cách tung bóng và tiếp xúc. Hai mươi cú giao bóng; hãy cảm nhận cú bung người làm việc. Gợi ý: <em>quay lưng về phía lưới, rồi bung ra.</em></p></div>
+    <div class="take"><span class="tag warn">Đừng bắt chước</span><strong>Đừng bắt chước cú cuộn 180° hoàn toàn</strong><p>Đừng bắt chước cú gập lưng sâu và cú cuộn cực đoan khi chưa tập dẻo — nó đòi hỏi lưng và vai dẻo dai. Hãy học nguyên tắc cuộn người: xoay vai trọn vẹn để thân người, chứ không phải cánh tay, tạo lực cho cú giao bóng.</p></div>
+  </div>
+</section>
+
+<!-- CLUB TAKEAWAY -->
+<section id="club">
+  <h2>Bài học cho người chơi phong trào: học điểm tiếp xúc, đừng học vẻ ngoài</h2>
+  <p class="intro">Mười cú đánh, mười kiểu trông sai khác nhau — và một bài học. Vẻ ngoài là khâu chuẩn bị và kết thúc; kết quả là năm mili-giây tiếp xúc. Dưới đây là điều nên học từ mỗi cú, và điều nên bỏ.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>Nên học gì</h3>
+      <ul>
+        <li><strong>Mặt vợt trước, rồi mới vung.</strong> Trong mọi cú đánh trên đây, mặt vợt đều đúng lúc phần còn lại đều sai. Hãy tập giữ mặt vợt ổn định trong lúc tiếp xúc — bài tập vung vợt không bóng giữ vững mặt vợt của Santoro, bài tập tiếp xúc bóng bị ép của Vacherot.</li>
+        <li><strong>Đường vung quyết định độ xoáy.</strong> Từ dưới lên để tạo xoáy lên (Nadal, Sock), từ trên xuống để cắt (Federer, McEnroe), ngang và xuyên qua để đánh phẳng (Medvedev), ngắn và giữ yên cho vô-lê bỏ nhỏ (Brown). Hãy chọn đường vung theo quả bóng bạn muốn, không phải theo cú vung bạn thích.</li>
+        <li><strong>Đón bóng sớm.</strong> Bartoli và Santoro đều thắng nhờ đón bóng ngay khi vừa nảy lên, phía trước người, với cú vung ngắn. Tiếp xúc sớm là kỹ năng dễ chuyển sang nhất trong bài này.</li>
+        <li><strong>Dùng xoáy và vị trí làm vũ khí.</strong> Cú giao bóng dưới tay của Chang và cú giao bóng cắt của McEnroe đều thắng bằng cách kéo đối thủ di chuyển, không phải bằng cách áp đảo sức mạnh.</li>
+        <li><strong>Hồi vị.</strong> Cú “squash” của Federer và những cú vô-lê bỏ nhỏ của Brown chỉ là một nửa cú đánh — nửa còn lại là quay về vị trí.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Nên bỏ gì</h3>
+      <ul>
+        <li><strong>Cách cầm vợt.</strong> Kiểu Western của Sock, cú thuận tay hai tay, thế đứng platform quay ngang — tất cả đều được xây dựng qua nhiều năm, và đều dồn lực lên cơ thể theo cách gây hại nếu không rèn luyện thể lực.</li>
+        <li><strong>Động tác kết thúc.</strong> Cú vung roi của Nadal là pha cứu bóng, không phải mặc định; động tác kết thúc không ảnh hưởng gì đến bóng.</li>
+        <li><strong>Những cú lao người và trả bóng bị ép.</strong> Vô-lê lao người của Brown và cú trả bóng cao ngang mặt của Vacherot đều là pha cứu bóng. Hãy tập nguyên tắc ở vị trí tiếp xúc bình thường.</li>
+        <li><strong>Đổi nhịp thành thói quen.</strong> Cú giao bóng dưới tay của Chang hiệu quả một lần, từ thế đang dẫn, với sẵn kế hoạch cho cú bóng tiếp theo. Một chiến thuật dùng lần thứ hai sẽ không còn bất ngờ.</li>
+        <li><strong>Vị trí đứng sâu.</strong> Vị trí trên sân của Medvedev chỉ hiệu quả nhờ khả năng phán đoán và sải tay của anh. Hãy đứng ở nơi bạn bao quát được sân.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="drill" style="margin-top:20px">
+    <div class="drill-num">1</div>
+    <div><strong>Kiểm tra mặt vợt — 10 phút.</strong> Vung vợt không bóng trước gương hoặc camera điện thoại: dừng lại ở điểm tiếp xúc và nhìn mặt vợt. Vuông góc cho bóng phẳng, hơi đóng cho xoáy lên, mở cho cú cắt. Nếu mặt vợt đúng ở điểm dừng, cú vung đang làm đúng việc của nó.</div>
+  </div>
+  <div class="drill">
+    <div class="drill-num">2</div>
+    <div><strong>Thang đường vung — 10 phút.</strong> Thuận tay chéo sân, bóng qua lưới cao 1 mét, rồi 2, rồi 3 (thang của Sock). Cùng một cú vung, chỉ thay đổi độ cao kết thúc. Hãy cảm nhận đường vung, chứ không phải sức lực, tạo ra vòng cung.</div>
+  </div>
+  <div class="drill">
+    <div class="drill-num">3</div>
+    <div><strong>Bóng sớm — 10 phút.</strong> Đứng một bước trong vạch cuối sân và đón hai mươi quả bóng ngay khi vừa nảy lên (bài tập của Bartoli). Vung ngắn, mặt vợt vuông góc, tiếp xúc phía trước người.</div>
+  </div>
+  <div class="drill">
+    <div class="drill-num">4</div>
+    <div><strong>Tay mềm — 10 phút.</strong> Ở lưới, nhờ bạn tập đưa bóng mạnh và đỡ bóng bằng vợt giữ yên (bài tập của Brown). Không vung vợt. Bóng nên rơi chết ở phía bên kia.</div>
+  </div>
+  <p class="small" style="margin-top:14px">Luận điểm, gói trong một câu: <strong>khi một cú đánh trông sai mà vẫn hiệu quả, hãy nhìn mặt vợt và đường vung — chúng chính là cú đánh.</strong></p>
+</section>
+
+<!-- LIMITS -->
+<section id="limits">
+  <h2>Không thể xác minh</h2>
+  <p class="intro">Những giới hạn trung thực, từng cú một. Bất cứ điều gì dưới đây đều không được khẳng định trong bài như một sự thật.</p>
+  <div class="warnbox">
+    <ul>
+      <li><strong>Vacherot:</strong> reel chỉ cho thấy cú trả bóng chứ không phải toàn bộ điểm bóng; kết quả của điểm bóng (Shelton thắng) lấy từ các bài tường thuật, không phải từ hình ảnh. Thứ hạng chính xác của Shelton lúc đó không được nêu — các nguồn khác nhau (hạng 7 so với hạng 8). Không có số liệu đo độ xoáy hay tốc độ của cú trả bóng.</li>
+      <li><strong>Chang:</strong> tỷ số game của cú giao bóng dưới tay được đa số nguồn ghi là 4–3 nhưng một nguồn (tennis.com) ghi 4–2; bài này theo 4–3. Thời gian trận đấu được ghi cả 4 giờ 37 phút lẫn 4 giờ 38 phút. Việc cú passing có sượt lưới hay không chưa được xác minh, và không có dữ liệu tốc độ hay độ xoáy của cú giao bóng dưới tay.</li>
+      <li><strong>Santoro:</strong> không có clip truyền hình nào của chính trận marathon 2004 được công bố — video là bản tổng hợp sự nghiệp. Chi tiết 0–40 của game cuối cùng chỉ có một nguồn, và đối thủ ở trận tiếp theo còn gây tranh cãi giữa các nguồn. Không có số liệu cơ sinh học nào về cú thuận tay hai tay.</li>
+      <li><strong>Bartoli:</strong> thời gian trận chung kết chưa được xác minh. Tốc độ giao bóng được ghi là 177 km/h trở lên (ESPN) nhưng không có dữ liệu từng cú giao bóng. Con số 9 trong 11 lần lên lưới chỉ có một nguồn, và không có số liệu cơ sinh học nào.</li>
+      <li><strong>Nadal:</strong> không có số liệu xoáy hay tốc độ từng cú đánh cho trận chung kết 2008 được công bố; các con số vòng/phút là trung bình sự nghiệp. Việc một cú thuận tay cụ thể nào trong trận chung kết có dùng động tác kết thúc ngược hay không chưa được xác minh, và các nguồn về cạnh cầm vợt không thống nhất (bài này theo đa số: semi-western mạnh).</li>
+      <li><strong>Federer:</strong> các bài tường thuật diễn đạt khác nhau về việc cú “squash” đến ở quả bóng nào trong game 0–30; việc nó là cú thắng điểm hay cú kéo dài pha bóng vẫn chưa ngã ngũ.</li>
+      <li><strong>Medvedev:</strong> không có số liệu vòng/phút xoáy được công bố; các cạnh cầm vợt chính xác không được ghi lại; số lỗi riêng cho cú thuận tay của ATP tại Miami không được công bố (các con số Brain Game chỉ tính cú trái tay).</li>
+      <li><strong>Sock:</strong> số vòng/phút của bất kỳ cú thuận tay đơn lẻ nào trong trận chung kết Paris không được công bố — chỉ có trung bình cả mùa. Việc cách cầm vợt là “Western hoàn toàn” hay “Western cực đoan” khác nhau giữa các nguồn (bài này dùng Western cạnh số 5 theo phân tích của Topspin Tennis).</li>
+      <li><strong>Brown:</strong> không nguồn nào gắn một cú vô-lê lao người hay cú đánh qua hai chân cụ thể với một điểm bóng hay tỷ số cụ thể trong trận gặp Nadal, và không cú nào xuất hiện trong các khung hình đã xem — bài này không khẳng định có cú nào. Số lần giao bóng lên lưới khác nhau đôi chút giữa các nguồn (SI: 99 lần lên lưới, thắng 71; Tennis Abstract qua Last Word: 70 trong 95); bài này lấy số liệu của SI làm chính.</li>
+      <li><strong>McEnroe:</strong> tốc độ giao bóng của trận chung kết 1984 không được công bố trong các nguồn đã dùng. Giải đấu cụ thể của đoạn phim quay chậm chưa được xác nhận — nó được mô tả là phim giao bóng cổ điển, không phải một trận đấu cụ thể. Văn bản tiểu sử ATP in sai tỷ số chung kết 1984 thành 6–1, 6–2, 6–2 ở một đoạn; bài này dùng 6–1, 6–1, 6–2 theo Tennis Abstract, Đại sảnh Danh vọng và VAVEL.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SOURCES -->
+<section id="sources">
+  <h2>Nguồn</h2>
+  <ol class="sources">
+    <li><strong>Cú trả bóng của Vacherot.</strong> Reel Facebook — Wide World of Sports, “25 video được xem nhiều nhất 2026: #22 — Cú trả bóng này của Vacherot thì sao?”, đăng ngày 9 tháng 12 năm 2026: <a href="https://www.facebook.com/reel/1877842120020547/" target="_blank" rel="noopener">facebook.com/reel/1877842120020547</a> · TennisTemple, “Úc mở rộng 2026: Shelton thắng Vacherot” (24 tháng 1 năm 2026) · ArchySport, tường thuật trận đấu Úc mở rộng 2026 · ATR Tennis.</li>
+    <li><strong>Cú giao bóng dưới tay của Chang.</strong> tennis.com (hai bài về trận gặp Lendl 1989) · tennishead · Tennis Abstract · Trang chính thức Roland-Garros · YouTube <code>u0NkCiZsAJ4</code> (video chính thức của Roland Garros).</li>
+    <li><strong>Cú thuận tay hai tay của Santoro.</strong> Wikipedia, “Fabrice Santoro” · tennis.com (hai bài) · Tennis Majors · YouTube <code>ZQaIuq5puFw</code>.</li>
+    <li><strong>Những cú đánh hai tay của Bartoli.</strong> Wikipedia, “Marion Bartoli” · ESPN · Bleacher Report · Tenispedia · Sky Sports · World Tennis Magazine · YouTube <code>1sDbuOE6iuQ</code>.</li>
+    <li><strong>Cú thuận tay vung roi của Nadal.</strong> Tennis World USA · Fault Tolerant Tennis · Tennis Instruction · CPTA · The SportsRush · YouTube <code>rfyDZhNQz8A</code> (“Nadal forehand — Extreme wrist articulation”, Anatoly Antipin).</li>
+    <li><strong>Cú “squash” của Federer.</strong> tennis.com · Perfect Tennis · Clarey, New York Times (bản đăng lại trên kenyandigest) · Sports Pundit · Sportsnet · YouTube <code>m2vQPHkAB-U</code> (“Roger Federer – Squash Shots (HD)”, MarioTennisBoss).</li>
+    <li><strong>Những cú đánh phẳng của Medvedev.</strong> ATP, “Brain Game: Medvedev's backhand masterclass vs Sinner, Miami 2023” và tường thuật chung kết Mỹ mở rộng · Tennishead · Tennis Infinity · Roland-Garros · YouTube <code>jFl4ctfXi2Y</code> (“Daniil Medvedev's Backhand Is Unbelievable”, Tennis Nearer the Gods).</li>
+    <li><strong>Cú thuận tay cầm vợt kiểu Western của Sock.</strong> Topspin Tennis, “Jack Sock Forehand Analysis” (<a href="https://topspintennis.com/jack-sock-forehand-analysis/" target="_blank" rel="noopener">topspintennis.com</a>) · tennis.com, “Sock's topspin exceeds Nadal's” · Sportsnet, “Sock beats Krajinovic, Paris Masters” · Tennis World USA, tường thuật chung kết Paris · Reel Instagram của Mouratoglou (<a href="https://www.instagram.com/reel/DQRDG_JDP9S/" target="_blank" rel="noopener">instagram.com/reel/DQRDG_JDP9S</a>) · YouTube <code>R4bHM20UvAI</code> (“Jack Sock Forehand in Slow Motion – 1000 fps”).</li>
+    <li><strong>Những cú đánh “ảo thuật” của Brown.</strong> Sports Illustrated, “Rafael Nadal loses to Dustin Brown, Wimbledon second round” (<a href="https://www.si.com/tennis/2015/07/02/rafael-nadal-loses-dustin-brown-wimbledon-second-round" target="_blank" rel="noopener">si.com</a>) · Sportsnet · TSN · Sky Sports, “Who is Dustin Brown and how did he beat Rafa Nadal at Wimbledon?” · Last Word on Sports · Wikiwand, “Dustin Brown (tennis)” · YouTube <code>g2-CAWnLa1Y</code> (video tổng hợp kéo dài chính thức của Wimbledon).</li>
+    <li><strong>Cú giao bóng kiểu platform của McEnroe.</strong> John Yandell, TennisONE, “The McEnroe Serve” (<a href="https://tennisone.tennisplayer.net/content/Newsletter/Newsletter.sample.4.98.html" target="_blank" rel="noopener">tennisone.tennisplayer.net</a>) và “Visual Tennis, Part 2: The McEnroe Case Study” · Tennis Abstract, “The Tennis 128: No. 13, John McEnroe” · Tiểu sử ATP, John McEnroe · International Tennis Hall of Fame, John McEnroe · Encyclopedia.com, tiểu sử McEnroe · YouTube <code>kyEgKjGoi5Y</code> (“John McEnroe Serve Slow Motion”).</li>
+    <li><strong>Tài liệu cơ chế trên trang.</strong> <a href="contact-point-architecture-vi.html">Kiến trúc điểm tiếp xúc</a> · <a href="../posts/03_forehand_top5-vi.html">Hướng dẫn 03 — Năm cú thuận tay đỉnh cao</a> · <a href="../posts/06_return_of_serve-vi.html">Hướng dẫn 06 — Cơ chế đỡ giao bóng đỉnh cao</a> · <a href="../posts/01_serve_chain-vi.html">Hướng dẫn 01 — Chuỗi động lực khi giao bóng</a> · <a href="../posts/07_volley_net_play-vi.html">Hướng dẫn 07 — Cơ học lưới đỉnh cao</a>.</li>
+  </ol>
+  <p class="small">Ảnh: ảnh bìa của bài là ảnh thật của Valentin Vacherot tại Swiss Indoors 2026 (Skyscraper2010 / Peter Arnold, CC BY-SA 4.0, qua Wikimedia Commons). Bài này không sử dụng ảnh do AI tạo ra ở bất cứ đâu.</p>
+</section>
+
+<footer class="tu-footer">
+  <p>Viết ngày 2026-12-10 · Nghiên cứu chuyên sâu · 10 cú đánh, 1984–2026 · Mọi số liệu trận đấu đều có nguồn; các phần cơ chế là phân tích huấn luyện dựa trên bằng chứng có nguồn; các giới hạn được liệt kê trong <a href="#limits">Không thể xác minh</a>. · Bản tiếng Việt của bài <a href="unorthodox-strokes-racket-face-swing-path.html">Unorthodox Strokes: Why Racket Face and Swing Path Beat Pretty Technique</a>.</p>
+  <p><a href="index-vi.html">← Quay lại Mục lục nghiên cứu</a> · <a href="../index-vi.html">Trang chủ Nghiên cứu quần vợt</a></p>
+</footer>
+
+</div>
+
+<div class="wrap">
+  <nav class="post-nav" aria-label="Các bài tiếp theo">
+    <a href="djokovic-defying-science-indian-wells-highlight-vi.html">← Trước: Djokovic — Bất Chấp Khoa Học</a>
+  </nav>
+</div>
+
+</body>
+</html>
