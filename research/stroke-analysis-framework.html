@@ -1,500 +1,215 @@
 <!doctype html>
 <html lang="en">
 <head>
-<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../styles.css">
-<link rel="canonical" href="https://protennis-player.github.io/research/stroke-analysis-framework.html">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Fix Your Stroke Like a Coach: Log, Film, Change One Thing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#eef2ec; --ink:#1a241c; --muted:#5a6b5e; --line:#d8ddd4;
+  --accent:#1f5c3a; --accent2:#b7792b; --accent-soft:#e3efe6; --warn:#8a2f1f; --warn-bg:#fbeae6;
+  --tag-peer:#1f5c3a; --tag-track:#7a4d12; --tag-coach:#315a7a;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121713; --surface:#1b221c; --surface2:#222b23; --ink:#eef2ec; --muted:#a8b8ab; --line:#334037; --accent:#7bc99a; --accent2:#e0a84f; --accent-soft:#24382a; --warn:#ff9a86; --warn-bg:#3a211c; --tag-peer:#7bc99a; --tag-track:#e0a84f; --tag-coach:#8fc1e8; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.15;margin:0}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+.hero{padding:36px 0 8px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:700;margin:10px 0 12px;max-width:18ch}
+.lede{font-size:1.15rem;color:var(--muted);max-width:68ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.meta span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.85rem}
+section{margin-top:44px}
+section>h2{font-size:1.7rem;margin-bottom:6px}
+section>p.intro{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h3{font-size:1.1rem;margin-bottom:8px}
+.card p{margin:0 0 8px}
+.video-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.video-card video{width:100%;display:block;background:#000;aspect-ratio:9/16;max-height:560px;object-fit:contain}
+.video-body{padding:14px 16px}
+.video-body h3{font-size:1.05rem}
+.video-body p{color:var(--muted);font-size:.93rem;margin:6px 0 10px}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;background:var(--accent);color:#10160f;text-decoration:none;font-weight:700;font-size:.92rem}
+@media(prefers-color-scheme:dark){.btn{color:#0f1a12}}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.sheet{width:100%;border-radius:var(--radius);border:1px solid var(--line);display:block}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid var(--line);margin-bottom:8px;font-weight:500}
+.tag.peer{color:var(--tag-peer);border-color:var(--tag-peer)}
+.tag.track{color:var(--tag-track);border-color:var(--tag-track)}
+.tag.coach{color:var(--tag-coach);border-color:var(--tag-coach)}
+.tag.warn{color:var(--warn);border-color:var(--warn)}
+.takeaways{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.takeaways{grid-template-columns:1fr}}
+.take{border-top:3px solid var(--accent);background:var(--surface);padding:16px;border-radius:0 0 var(--radius) var(--radius);border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.take strong{display:block;font-size:1.02rem;margin-bottom:6px}
+.take p{margin:0;color:var(--muted);font-size:.96rem}
+.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+@media(max-width:760px){.statrow{grid-template-columns:1fr 1fr}}
+.stat{background:var(--accent-soft);border-radius:var(--radius);padding:16px;text-align:center}
+.stat b{display:block;font-family:"Fraunces",serif;font-size:1.7rem;line-height:1}
+.stat span{display:block;font-size:.82rem;color:var(--muted);margin-top:6px}
+.phase{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.phase-num{width:48px;height:48px;border-radius:50%;background:var(--accent);color:#10160f;display:flex;align-items:center;justify-content:center;font-family:"Fraunces",serif;font-weight:700;font-size:1.2rem}
+@media(prefers-color-scheme:dark){.phase-num{color:#0f1a12}}
+.phase h3{font-size:1.2rem;margin-bottom:4px}
+.phase p{margin:0 0 8px}
+.phase ul{margin:6px 0;padding-left:20px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:.95rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--surface2);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+caption{text-align:left;font-weight:700;padding:10px 2px}
+.note{background:var(--surface2);border-radius:var(--radius);padding:14px 16px;font-size:.94rem;margin:14px 0}
+.warnbox{background:var(--warn-bg);border:1px solid var(--warn);border-radius:var(--radius);padding:16px 18px}
+.warnbox h3{color:var(--warn)}
+.warnbox ul{margin:8px 0;padding-left:20px}
+.drill{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.drill-num{flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700}
+ol.sources{padding-left:22px}
+ol.sources li{margin-bottom:10px;font-size:.95rem}
+.small{font-size:.88rem;color:var(--muted)}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.9rem}
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:6px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px;display:flex;align-items:center}
+
+/* Header/hero legibility fix (2026-12-03): styles.css is a dark theme - its .hero p / .meta rules use pale var(--ink-muted), and its .brand / .site-nav a.active use var(--accent), which this light template redefines to dark green. Without these, the hero lede + meta chips are pale-on-light and the brand/active nav are dark-on-dark. */
+.hero p.lede{color:var(--ink)}
+.meta{color:var(--ink)}
+.site-top .brand,.site-top .site-nav a.active{color:#d4ff14}
+.site-top .site-nav a:hover{color:#edf4f7}
+.site-top .site-right{color:#c3d2dc}
+</style>
+<style>
+.article{max-width:760px;margin:0 auto}
+.article p{font-size:1.06rem;margin:0 0 16px}
+.article h2{margin:40px 0 12px}
+figure{margin:26px 0}
+figure img{width:100%;border-radius:var(--radius);border:1px solid var(--line)}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:8px}
+.cue{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;padding:14px 18px;margin:20px 0}
+.cue b{color:var(--accent)}
+.keys{background:var(--surface);border:2px solid var(--accent);border-radius:var(--radius);padding:22px 26px;margin:36px 0}
+.keys h2{margin-top:0}
+.keys ol{margin:0;padding-left:22px}
+.keys li{margin:10px 0;font-size:1.05rem}
+.mistake{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin:14px 0}
+.mistake h3{margin-bottom:6px}
+.mistake p{margin:0;color:var(--muted)}
+.sources{font-size:.9rem;color:var(--muted);margin-top:36px}
+</style>
 <link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/stroke-analysis-framework.html">
 <link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/stroke-analysis-framework-vi.html">
 <link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/stroke-analysis-framework.html">
-<style>
-.breadcrumb{max-width:880px;margin:0 auto;padding:22px 20px 0}
-.breadcrumb,.breadcrumb a{color:#54656f}
-.hero p,.section-head p,.meta{color:#44503f}
-.eyebrow{color:#17573a}
-.site-top .site-brand,.site-top .brand{color:#d4ff14}
-.site-top .site-nav a.active{color:#d4ff14}
-.post-nav{max-width:880px;margin-left:auto;margin-right:auto;padding-left:20px;padding-right:20px}
-.tu-footer,.tu-footer p,.tu-footer a{color:#54656f}
-h1{color:#14201a}
-@media (prefers-color-scheme: dark){
-.breadcrumb,.breadcrumb a{color:#a7b7c2}
-.hero p,.section-head p,.meta{color:#c3ccb8}
-.eyebrow{color:#8fd0a8}
-.tu-footer,.tu-footer p,.tu-footer a{color:#a7b7c2}
-h1{color:#edf4f7}
-}
-</style>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
-<link rel="icon" href="data:," />
-<title>Stroke Analysis Framework — Deep Research</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700;8..60,900&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#f7f5ef; --bg2:#efece2; --card:#ffffff; --card2:#f2efe6;
-  --ink:#1c2420; --ink2:#3d4a43; --muted:#5c6a62;
-  --line:#d8d2c2; --line2:#c4bda6;
-  --accent:#1f5c3d; --accent-ink:#ffffff; --accent-soft:#e3efe6;
-  --warn:#8a4b12; --warn-bg:#fbeedd; --warn-line:#e3b77e;
-  --bad:#8f2d22; --bad-bg:#fbe9e5; --bad-line:#dfa49b;
-  --good:#1f5c3d; --good-bg:#e3efe6; --good-line:#9fc4a9;
-  --mid:#6b5410; --mid-bg:#f7efcd; --mid-line:#d3bd6a;
-  --chip:#e9e4d4;
-  --shadow:0 1px 3px rgba(28,36,32,.08),0 8px 24px rgba(28,36,32,.06);
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#121714; --bg2:#0d100e; --card:#1b211d; --card2:#222a25;
-    --ink:#eef2ec; --ink2:#cdd8cf; --muted:#a7b5a9;
-    --line:#334038; --line2:#46584c;
-    --accent:#7fc79b; --accent-ink:#0f1a13; --accent-soft:#22392b;
-    --warn:#f0b26b; --warn-bg:#3a2a16; --warn-line:#7a5a2e;
-    --bad:#f09585; --bad-bg:#3d211c; --bad-line:#7d463c;
-    --good:#8fd3a8; --good-bg:#22392b; --good-line:#4a7a5c;
-    --mid:#e6cd7a; --mid-bg:#38300f; --mid-line:#7a6a2e;
-    --chip:#2a332c;
-    --shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
-  }
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Libre Franklin",system-ui,-apple-system,Segoe UI,sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-underline-offset:3px}
-a:hover{text-decoration-thickness:2px}
-.wrap{max-width:1060px;margin:0 auto;padding:0 20px 72px}
-h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.15;color:var(--ink)}
-h2{font-size:clamp(1.55rem,3.4vw,2.1rem);margin:0 0 10px;font-weight:900}
-h3{font-size:1.22rem;margin:0 0 8px;font-weight:700}
-p{margin:0 0 14px;color:var(--ink2)}
-strong{color:var(--ink)}
-small{color:var(--muted)}
-button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-
-/* Hero */
-.hero{padding:44px 0 8px}
-.kicker{display:inline-block;background:var(--accent-soft);color:var(--accent);border:1px solid var(--line);font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;border-radius:999px;margin-bottom:18px}
-.hero h1{font-size:clamp(2.1rem,5.6vw,3.4rem);font-weight:900;margin:0 0 16px;max-width:18em}
-.lede{font-size:clamp(1.05rem,2.2vw,1.22rem);max-width:44em}
-.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 6px}
-.hero-meta span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:.86rem;font-weight:600;color:var(--ink2)}
-.verdict-box{background:var(--card);border:1px solid var(--line2);border-left:6px solid var(--accent);border-radius:10px;padding:18px 20px;margin:22px 0 0;box-shadow:var(--shadow)}
-.verdict-box p{margin:0}
-.verdict-box .vb-label{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
-
-/* Sections */
-section{padding:38px 0 6px;border-top:1px solid var(--line);margin-top:38px}
-section:first-of-type{border-top:none;margin-top:10px}
-.sec-intro{max-width:46em;margin-bottom:20px}
-.label-tag{display:inline-block;font-size:.74rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink2);margin-bottom:10px}
-
-/* Video */
-.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-@media(max-width:720px){.video-grid{grid-template-columns:1fr}}
-.vid{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
-.vid video{width:100%;display:block;background:#000;aspect-ratio:16/10;object-fit:cover}
-.vid figcaption{padding:14px 16px}
-.vid figcaption h3{margin-bottom:4px}
-.vid figcaption p{font-size:.92rem;margin:0}
-.sheet{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
-.sheet img{width:100%;display:block}
-.sheet figcaption{padding:14px 16px;font-size:.92rem;color:var(--ink2)}
-.notice{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:10px;padding:15px 17px;margin-top:18px}
-.notice p{margin:0;color:var(--ink2);font-size:.95rem}
-.notice strong{color:var(--warn)}
-
-/* Takeaways */
-.takeaways{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.takeaways li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px 16px 52px;position:relative;box-shadow:var(--shadow);color:var(--ink2)}
-.takeaways li::before{content:attr(data-n);position:absolute;left:16px;top:15px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
-.takeaways strong{color:var(--ink)}
-.claim{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px;box-shadow:var(--shadow)}
-.claim-head{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
-.claim-head h3{flex:1 1 260px;margin:0}
-.badge{flex:none;font-size:.76rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:6px 11px;border-radius:999px;border:1px solid}
-.badge.partial{background:var(--mid-bg);color:var(--mid);border-color:var(--mid-line)}
-.badge.refuted{background:var(--bad-bg);color:var(--bad);border-color:var(--bad-line)}
-.badge.house{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-line)}
-.badge.over{background:var(--mid-bg);color:var(--mid);border-color:var(--mid-line)}
-.quote{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:1.05rem;color:var(--ink);background:var(--card2);border-radius:8px;padding:13px 15px;margin:0 0 12px}
-.rewrite{background:var(--accent-soft);border-radius:8px;padding:13px 15px;margin-top:12px}
-.rewrite p{margin:0;font-size:.95rem}
-.rewrite .rw-label{font-size:.74rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:4px}
-
-/* Tables -> responsive */
-.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:var(--shadow)}
-table{border-collapse:collapse;width:100%;min-width:640px;font-size:.94rem}
-th,td{text-align:left;padding:13px 15px;vertical-align:top;border-bottom:1px solid var(--line)}
-th{background:var(--card2);color:var(--ink);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
-tr:last-child td{border-bottom:none}
-td{color:var(--ink2)} td strong{color:var(--ink)}
-.stat{font-weight:800;color:var(--ink);white-space:nowrap}
-@media(max-width:640px){
-  table{min-width:0}
-  thead{display:none}
-  tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
-  tr:last-child{border-bottom:none}
-  td{display:block;border-bottom:none;padding:5px 15px}
-  td::before{content:attr(data-th);display:block;font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
-}
-
-/* Cards grid */
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:720px){.grid{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:19px;box-shadow:var(--shadow)}
-.card p:last-child{margin-bottom:0}
-.card .big{font-family:"Source Serif 4",Georgia,serif;font-size:2rem;font-weight:900;color:var(--ink);line-height:1.05;display:block;margin-bottom:4px}
-.card .cap{font-size:.85rem;color:var(--muted);display:block;margin-bottom:10px}
-
-/* Workflow */
-.steps{list-style:none;margin:0;padding:0;counter-reset:step}
-.step{display:flex;gap:16px;margin-bottom:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow)}
-.step-num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:1.05rem;margin-top:2px}
-.step-body{flex:1;min-width:0}
-.step-body h3{margin-bottom:5px}
-.step-body p{font-size:.96rem}
-.step-body p:last-child{margin-bottom:0}
-.ev{font-size:.74rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink2);display:inline-block;margin-bottom:8px}
-.ev.valid{background:var(--good-bg);color:var(--good);border-color:var(--good-line)}
-.ev.supp{background:var(--accent-soft);color:var(--accent);border-color:var(--line2)}
-.ev.house2{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-line)}
-
-/* Do not do */
-.dont{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.dont li{background:var(--bad-bg);border:1px solid var(--bad-line);border-radius:10px;padding:14px 16px 14px 46px;position:relative;color:var(--ink2)}
-.dont li::before{content:"✕";position:absolute;left:16px;top:13px;width:22px;height:22px;border-radius:50%;background:var(--bad);color:#fff;font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center}
-@media (prefers-color-scheme: dark){.dont li::before{color:#1c0f0c}}
-
-/* Lists */
-ul.plain{margin:0 0 14px;padding-left:22px;color:var(--ink2)}
-ul.plain li{margin-bottom:8px}
-details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 18px;margin-bottom:12px}
-summary{cursor:pointer;font-weight:700;color:var(--ink);padding:10px 0}
-details p,details li{font-size:.95rem}
-.sources{font-size:.9rem;overflow-wrap:anywhere}
-.sources li{margin-bottom:9px;color:var(--ink2)}
-footer{margin-top:48px;border-top:1px solid var(--line);padding-top:22px}
-footer p{font-size:.88rem;color:var(--muted)}
-.crosslinks{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
-.crosslinks a{background:var(--card);border:1px solid var(--line2);border-radius:999px;padding:10px 16px;font-weight:700;font-size:.9rem;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-.crosslinks a:hover{border-color:var(--accent)}
-</style>
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1{color:#14201a}}</style>
 </head>
 <body>
-<header class="site-top">
-<span class="site-brand"><img src="../assets/tfl_logo.png" alt="Tennis Future Lab logo"><span>Tennis Future Lab</span></span>
-<nav class="site-nav" aria-label="Primary">
-<a href="../index.html">Tennis Research</a>
-<a href="index.html" class="active">Research Index</a>
-<a href="../index.html#stroke-guides">Stroke Guides</a>
-<a href="taichi-volley.html">Taichi Volley</a>
-<a href="../podcast/index.html">Podcast</a><a href="../library/index.html">Tennis Unified Library</a>
-<span class="lang-toggle"><a href="stroke-analysis-framework.html" aria-current="page">EN</a> | <a href="stroke-analysis-framework-vi.html">VI</a></span>
-</nav>
-<div class="site-right">Tennis Future Lab</div>
-</header>
-<nav class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Total Stroke Analysis Framework</nav>
+  <header class="site-top">
+    <span class="brand">Tennis Future Lab</span>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../index.html">Tennis Research</a>
+      <a class="active" href="index.html">Research Index</a>
+      <a href="../index.html#stroke-guides">Stroke Guides</a>
+      <a href="taichi-volley.html">Taichi Volley</a>
+      <a href="../podcast/index.html">Podcast</a><a href="../library/index.html">Tennis Unified Library</a>
+      <span class="lang-toggle"><a href="stroke-analysis-framework.html" aria-current="page">EN</a> | <a href="stroke-analysis-framework-vi.html">VI</a></span>
+          </nav>
+    <div class="site-right">Tennis Future Lab</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Stroke Analysis</div>
+  </div>
 <div class="wrap">
-
 <header class="hero">
-  <span class="kicker">Deep Research · Coaching Science</span>
-  <h1>Stroke Analysis Framework: What Is Validated, What Is House Practice</h1>
-  <p class="lede">This page examines a repeatable diagnostic sequence — contact first, chain backward, one variable at a time — a “Four Control Systems” practice model, and a five-step audit against peer-reviewed coaching and motor-learning research, and labels what is validated and what is house framework.</p>
-  <div class="hero-meta">
-    <span>Audience: NTRP 3.0–5.0, juniors, coaches</span>
-    <span>Evidence checked 28 Nov 2026</span>
-    <span>Every number carries its population</span>
-  </div>
-  <div class="verdict-box">
-    <p class="vb-label">Bottom line</p>
-    <p>There is <strong>no validated, universal “diagnose contact first” sequence</strong> and no ITF or USTA contact-first audit order. What exists is a validated <em>process</em> (Knudson &amp; Morrison), two narrow observational tools with reliability data (OTSA for the serve, GTATT for junior groundstrokes), and an evidence-labelled workflow built from those disciplines — labelled step by step so you always know what is science and what is house practice.</p>
-  </div>
-  <nav class="crosslinks" aria-label="Related research">
-    <a href="https://protennis-player.github.io/research/sinner-forehand-research.html">Sinner Forehand Research →</a>
-    <a href="https://protennis-player.github.io/research/contact-point-architecture.html">Contact Point Architecture →</a>
-  </nav>
+  <div class="kicker">Coaching · Practice design · Coaching article</div>
+  <h1>Fix Your Stroke Like a Coach: Log, Film, Change One Thing</h1>
+  <p class="lede">Most stroke fixes fail because we change five things at once based on one slow-motion clip. Good coaches work in order: log the misses, film the contact, find the earliest break, then train one cue. Here is that order, made simple.</p>
 </header>
+<div class="article">
 
-<!-- 2. VIDEOS FIRST -->
-<section id="video">
-  <span class="label-tag">Watch first</span>
-  <h2>The Visual Anchor: Sinner’s Forehand</h2>
-  <p class="sec-intro">The same Tennis TV reel used on the Sinner forehand and contact-point pages: Sinner vs Michelsen, a repeatable rally forehand. Use it to practise <em>looking</em> — contact, spacing, recovery — not to measure anything.</p>
-  <div class="video-grid">
-    <figure class="vid" style="margin:0">
-      <video controls playsinline preload="metadata" src="../media/stroke-analysis-framework-research/sinner_forehand_crop.mp4"></video>
-      <figcaption>
-        <h3>Reel — full speed</h3>
-        <p>Tennis TV reel (Facebook reel 969511942679473), cropped rally segment, Sinner vs Michelsen.</p>
-      </figcaption>
-    </figure>
-    <figure class="vid" style="margin:0">
-      <video controls playsinline preload="metadata" src="../media/stroke-analysis-framework-research/sinner_forehand_crop_slowmotion_0.5x.mp4"></video>
-      <figcaption>
-        <h3>Slow motion — 0.5×</h3>
-        <p>The same segment slowed. Watch where contact happens relative to the body and how quickly the recovery starts — as an observation exercise only.</p>
-      </figcaption>
-    </figure>
-  </div>
-  <figure class="sheet" style="margin-left:0;margin-right:0;margin-bottom:0">
-    <img src="../media/stroke-analysis-framework-research/contact_sheet.jpg" alt="Contact sheet of frames from the Sinner forehand rally reel, showing preparation, swing and contact positions" loading="lazy">
-    <figcaption>Frame contact sheet from the same rally. Useful for discussing preparation and recovery shape — not for extracting angles or timings.</figcaption>
-  </figure>
-  
-</section>
+<p>Every club player knows the ritual. A forehand breaks down, someone films one swing in slow motion, and suddenly you have a new grip, a new take-back, a new stance and a new finish — all before the next basket of balls. Two weeks later the forehand is worse and nobody knows which change did it.</p>
+<p>Coaching science offers a calmer method. There is no magic diagnostic order handed down by the federations, but there is a reliable process: prepare, observe, diagnose, intervene, then look again. This article turns that process into a workflow you can run on your own game.</p>
 
-<!-- 3. EXECUTIVE TAKEAWAYS -->
-<section id="takeaways">
-  <span class="label-tag">Summary</span>
-  <h2>Executive Takeaways</h2>
-  <ol class="takeaways">
-    <li data-n="1"><strong>No validated diagnostic sequence exists for club players.</strong> Knudson &amp; Morrison’s prepare–observe–evaluate/diagnose–intervene model is a professional process, not a stroke-order algorithm — and it explicitly notes there is little research on how to prioritise diagnoses.</li>
-    <li data-n="2"><strong>“One variable at a time” needs rewriting.</strong> Blocked practice helps novices immediately; random/variable practice and contextual interference win on retention and transfer for advanced players. The defensible rule: <em>one external cue, varied conditions, speed ladder.</em></li>
-    <li data-n="3"><strong>Grip biases contact — players compensate.</strong> Forcing a semi-western grip closed the racket face by only ~4° at impact (Busuttil 2023, n=11 skilled players), because shoulder, elbow and wrist reorganised. Grip is a cost/height bias, not a verdict you can read off a grip photo.</li>
-    <li data-n="4"><strong>Waiter’s-tray serves load the shoulder and wrist without adding speed.</strong> No trial shows any cue “eliminates” the pattern. In 18 elite juniors (12–15y), waiter’s-serve players carried higher shoulder and wrist loads with <em>no</em> velocity gain (Touzard 2019) — and the main driver of serve racket speed is shoulder internal rotation (~54%, Elliott 1995), not pronation alone.</li>
-    <li data-n="5"><strong>“Four Control Systems” is a house mnemonic, not a model.</strong> Meinel &amp; Schnabel list <em>seven</em> coordinative capacities; Hirtz lists <em>five</em>. Balance and rhythm are on those lists; “coordination” is the umbrella term, and recovery is not a coordinative capacity in either taxonomy.</li>
-    <li data-n="6"><strong>Five explicit audit steps are fragile under pressure.</strong> Smeeton et al. (2005, N=33 intermediate juniors, anticipation task): explicit instruction learned fast but degraded significantly under anxiety, while guided discovery did not. Checklists belong in video review — not as self-talk during play.</li>
-    <li data-n="7"><strong>No club error-cause frequencies exist.</strong> Nobody has published what percentage of NTRP 3.5–5.0 errors are grip vs spacing vs timing. Log outcomes you <em>can</em> observe — shot, miss direction, court position, time pressure — and never quote invented cause percentages.</li>
-  </ol>
-</section>
+<figure><img src="../media/stroke-analysis-framework/prep-check.jpg" alt="Novak Djokovic preparing a forehand with shoulders turned">
+<figcaption>Preparation is where most diagnoses actually live: turned early, spacing set, racket back. Film this part too, not just the contact. Photo: <a href="https://commons.wikimedia.org/wiki/File%3ANole_Forehand_1.jpg">Nikko5555</a>, CC BY-SA 3.0, via Wikimedia Commons.</figcaption></figure>
 
+<h2>Step one: log the misses before touching the mechanics</h2>
+<p>Start with outcomes, not opinions. Chart a couple of matches or filmed sets: which shot, which way it missed — net, long or wide — where you were on court, and whether you were set or stretched. Then pick the single most frequent error pattern. That pattern is your project.</p>
+<p>Why log first? Because nobody actually knows what share of club errors come from grip versus spacing versus timing — those percentages floating around the internet are invented. Your own log is real data about your game, and it stops you fixing a shot that was never the problem.</p>
+<div class="cue"><b>Try this:</b> for your next two matches, tally just three columns — shot, miss direction, set or stretched. The biggest number in the table is where you start.</div>
 
+<h2>Step two: film for contact, not for beauty</h2>
+<p>Film eight to ten reps of the target shot, including the misses, from behind and from the side. Freeze at contact and check four things: height relative to your hip, distance in front of your body, racket-face tilt, and balance. Contact is the most repeatable frame in the swing, which makes it a good measuring anchor — even though the cause of a bad contact usually happened earlier.</p>
+<p>One slow-motion clip proves almost nothing. The observational tools researchers trust — for the serve and for junior groundstrokes — rely on trained raters, clear yes-or-no criteria and multiple trials. Borrow that discipline: many reps, simple checks, no verdicts from a single frame.</p>
 
-<!-- 4. WHAT IS VALIDATED -->
-<section id="validated">
-  <span class="label-tag">Evidence base</span>
-  <h2>What IS Validated</h2>
-  <p class="sec-intro">Four instruments and models with actual reliability or validity data — each narrow, each with its population attached. Narrow and real beats broad and invented.</p>
-  <div class="tbl-wrap">
-    <table>
-      <thead><tr><th>Tool / model</th><th>What it is</th><th>Reliability / validity</th><th>Population &amp; limits</th></tr></thead>
-      <tbody>
-        <tr>
-          <td data-th="Tool"><strong>Knudson &amp; Morrison qualitative analysis</strong> (2002)</td>
-          <td data-th="What it is">Four tasks: prepare → observe → evaluate/diagnose → intervene, then re-observe. Define <em>critical features</em> first; diagnosis means prioritising likely causes.</td>
-          <td data-th="Reliability"><span class="stat">Process model</span> — no stroke-order algorithm; authors note little research exists on diagnostic prioritisation rules.</td>
-          <td data-th="Limits">Coaching science generally. Does <strong>not</strong> prescribe contact-first or any fixed audit order.</td>
-        </tr>
-        <tr>
-          <td data-th="Tool"><strong>OTSA — Observational Tennis Serve Analysis</strong> (Myers et al. 2017)</td>
-          <td data-th="What it is">9 serve components — 8 body-position nodes at maximal knee flexion + 1 composite-motion item — scored present/absent, total /9. ≥5 = good mechanics, ≤4 = poor.</td>
-          <td data-th="Reliability">Inter-observer <span class="stat">kappa 0.36–1.0</span>, majority &gt;0.61 (substantial). Intra-observer composite <span class="stat">ICC 0.95</span> (95% CI 0.84–0.98). Good-mechanics group: greater backward trunk flexibility (p=0.02), rotational power (p=0.02), single-leg countermovement jump (p=0.05).</td>
-          <td data-th="Limits">Reliability from 28 professional women’s serve videos, rated by the tool’s own developers. Validity sample: 33 non-professionals — “good” group averaged USTA NTR 6±0.6, “poor” 4±1.0, above the 3.5–5.0 band. Level of Evidence 3. No trial shows OTSA-guided coaching improves velocity or reduces injury.</td>
-        </tr>
-        <tr>
-          <td data-th="Tool"><strong>GTATT — Groundstroke Technique Assessment Test Tool</strong> (Diler et al. 2024)</td>
-          <td data-th="What it is">12 items derived from the ITF Groundstroke Correction Checklist — grip, ready position, split step, shoulder rotation, footwork, racket reversal, racket head/wrist under ball, ball meeting point, racket speed, rhythm/path, balance, footwork/recovery — each rated weak/middle/good.</td>
-          <td data-th="Reliability">Test–retest <span class="stat">r &gt; .90</span> (p &lt; .01) for forehand and backhand, week 1 vs week 2; authors report excellent intra-/inter-rater agreement.</td>
-          <td data-th="Limits"><strong>Ages 10–12 only</strong> (60 children, ≥2 years’ training; 15 level-3+ Turkish federation coaches). No adult club validation, no outcome trial. A useful prompt list — not adult standards.</td>
-        </tr>
-        <tr>
-          <td data-th="Tool"><strong>Technical-tactical charting instrument</strong> (Torres-Luque et al. 2018)</td>
-          <td data-th="What it is">23 variables per stroke (context, result, game), validated in five phases with 23 expert judges. Charts <em>what shot, where, with what outcome</em>.</td>
-          <td data-th="Reliability">Content validity minimum <span class="stat">Aiken’s V ≥ 0.94</span>; lowest reliability <span class="stat">kappa ≥ 0.81</span>.</td>
-          <td data-th="Limits">Validates <strong>match charting, not mechanics</strong> — it does not assess grip or chain sequencing. It is the right model for error logging, the wrong citation for biomechanical checklists.</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <p style="margin-top:16px">And the federation models: ITF coach education and USTA Player Development organise development by performance factors (technical, tactical, physical, psychological) and age/stage progressions. These are curricula and competency frameworks — <strong>no ITF/USTA publication found prescribes a contact→grip→chain→path→margin audit order.</strong></p>
-  <p>The pattern across all four: observational analysis <em>can</em> be reliable when raters are trained, criteria are binary or anchored, and multiple trials and views are used. It is not reliable as untrained, single-clip, five-step self-diagnosis.</p>
-</section>
+<figure><img src="../media/stroke-analysis-framework/contact-check.jpg" alt="Andy Murray meeting a forehand low and in front of his body">
+<figcaption>Contact in front, below hip height, face organised. Freeze your own video here and compare height, distance and face before blaming the swing. Photo: <a href="https://commons.wikimedia.org/wiki/File%3AAndy_Murray_2010_Forehand_%288%29.jpg">johnwnguyen</a>, CC BY 2.0, via Wikimedia Commons.</figcaption></figure>
 
-<!-- 5. GRIP AND CONTACT -->
-<section id="grip">
-  <span class="label-tag">Mechanics</span>
-  <h2>Grip and Contact, Honestly</h2>
-  <p class="sec-intro">Grip matters — as a bias on where contact is comfortable and what the face costs to square. It does not determine the error, because the arm reorganises around it.</p>
-  <div class="grid">
-    <div class="card">
-      <span class="big">~10 cm</span>
-      <span class="cap">Contact-height difference relative to the hip, by grip — skilled players (Reid, Elliott &amp; Crespo 2013, reviewing Elliott et al. 1989)</span>
-      <p>Eastern forehand contact sits about <strong>4 cm below hip height</strong>; semi-western/western contact sits <strong>≥6 cm above the hip</strong>. That is the grip’s “window”: repeatedly contact well outside it — an eastern grip stretched up to high heavy balls, a western grip jammed on low skidding balls — and the stroke pays for it somewhere.</p>
-    </div>
-    <div class="card">
-      <span class="big">~4°</span>
-      <span class="cap">Acute racket-face change when grip was forced — Busuttil et al. 2023, n=11 skilled players, 22-camera 240 Hz capture</span>
-      <p>Fixing players into a semi-western grip with a constraint tool closed the face by only about 4° at impact (−3.2±2.8° vs preferred 0.6±2.6°, p=.005), because shoulder, elbow and wrist rotations varied to compensate. Shot accuracy fell ~10% (not significant). Acute effect only — the authors warn against extrapolating to long-term adaptation.</p>
-    </div>
-    <div class="card">
-      <span class="big">~54%</span>
-      <span class="cap">Share of forward racket speed at impact from shoulder internal rotation — serve (Elliott, Marshall &amp; Noffal 1995)</span>
-      <p>Peak internal rotation reached 36.5 rad/s, 5 ms before impact; the forehand figure is ~40%. This is why “pronate to square the face” is careless cue language: it credits the forearm for work the shoulder does. Read any pronation cue as <em>allow shoulder rotation plus pronation to rotate the racket</em>.</p>
-    </div>
-    <div class="card">
-      <span class="big">No base rates</span>
-      <span class="cap">Error-cause frequencies for club players — searched, not found</span>
-      <p>What does exist: outcome patterns. Under low time pressure most elite groundstroke errors went long; under high time pressure, into the net (Pieper 2007; Weber 2007, via Reid et al. 2013). About 45% of hard-court strokes vs ~30% on clay were played under time pressure at high level. And ~70% of elite groundstrokes involve covering ~3–4 m — spacing is usually part of the task, which is exactly why single-cause attribution from one clip is unsound. None of this is NTRP 3.5–5.0 cause data.</p>
-    </div>
-  </div>
-  <div class="notice">
-    <p><strong>The honest rule:</strong> causes interact. Log the outcome pattern first, film contact second, and treat grip, spacing and chain timing as competing hypotheses — never as a verdict read off a grip photo.</p>
-  </div>
-</section>
+<h2>Step three: check spacing and height before grip</h2>
+<p>Before judging technique, ask what the ball asked of you. Were you set, stretched or late? Most elite groundstrokes involve covering several metres, so spacing is part of almost every shot. A contact that looks wrong on a stretched ball may be a perfectly good emergency solution. Diagnose the set balls; forgive the desperate ones.</p>
+<p>Then check your grip's window. Eastern grips are comfortable contacting a little below hip height; semi-western and western grips prefer contact above the hip — roughly a hand's width of difference. If you keep meeting balls well outside your grip's window, adjust in order of disruption: first your spacing and shot selection, then swing path, and only then trial a grip change. Players compensate around grip changes anyway — forcing a new grip in one study barely changed the racket face at contact, because the arm reorganised. Grip is a bias, not a verdict.</p>
 
-<!-- 6. PRACTICE STRUCTURE -->
-<section id="practice">
-  <span class="label-tag">Motor learning</span>
-  <h2>Practice Structure: What the Evidence Actually Says</h2>
-  <div class="tbl-wrap">
-    <table>
-      <thead><tr><th>Question</th><th>Finding</th><th>Population / limits</th></tr></thead>
-      <tbody>
-        <tr>
-          <td data-th="Question"><strong>Blocked vs random</strong></td>
-          <td data-th="Finding">Blocked (low-variability) practice produced better <em>immediate</em> forehand gains for younger/less-skilled players (Farrow &amp; Maschette 1997); random practice benefited adult/advanced players (Douvis 2005) — synthesis in Reid et al. 2013.</td>
-          <td data-th="Limits">Skill-dependent. Novices appear to need basic proficiency before less predictable practice helps.</td>
-        </tr>
-        <tr>
-          <td data-th="Question"><strong>Contextual interference — perception</strong></td>
-          <td data-th="Finding">Random practice beat blocked for anticipation accuracy at 7-day retention, with faster decision times in field transfer (Broadbent et al. 2015); retention advantage replicated in 2017 follow-up work.</td>
-          <td data-th="Limits">Perceptual-cognitive task (reading the opponent), <strong>not</strong> stroke execution.</td>
-        </tr>
-        <tr>
-          <td data-th="Question"><strong>Contextual interference — strokes</strong></td>
-          <td data-th="Finding">Both blocked and random improved during learning across 4 shots, 12 sessions over 3 weeks (192 shots/session); retention differences depended on shot type and elapsed time — no blanket superiority (Menayo et al. 2010).</td>
-          <td data-th="Limits">n=8. Do not over-claim in either direction.</td>
-        </tr>
-        <tr>
-          <td data-th="Question"><strong>Variable practice</strong></td>
-          <td data-th="Finding">Variable forehand practice (alternating targets/distances) beat constant/specialised practice on transfer after 72h; effects were age-dependent (18 sessions over 40 days).</td>
-          <td data-th="Limits">40 boys aged 9–10 + 40 males aged 18–19. Differential learning’s tennis trial base is thin — present it as an approach with indirect support, not a tennis-proven protocol.</td>
-        </tr>
-        <tr>
-          <td data-th="Question"><strong>External vs internal focus</strong></td>
-          <td data-th="Finding">External-focus instructions (attend to racket movement) produced greater target accuracy than internal-focus (attend to arm) at retention, and greater than internal at transfer (Hadler, Chiviacowsky &amp; Wulf 2014).</td>
-          <td data-th="Limits">11-year-olds learning the forehand. Direction is consistent with the wider attentional-focus literature; one external cue beats a list of body-part instructions.</td>
-        </tr>
-        <tr>
-          <td data-th="Question"><strong>Explicit instruction under pressure</strong></td>
-          <td data-th="Finding">Explicit instruction and guided discovery both acquired faster than discovery alone — but under anxiety-provoking transfer, the explicit group degraded significantly while guided discovery did not (Smeeton et al. 2005).</td>
-          <td data-th="Limits">N=33 intermediate juniors; anticipation task, not stroke mechanics. Extrapolation to technical instruction is indirect — but it is the best available warning against checklist self-talk in play.</td>
-        </tr>
-        <tr>
-          <td data-th="Question"><strong>Slow-speed drills → full speed</strong></td>
-          <td data-th="Finding"><strong>No adult tennis effect sizes exist.</strong> Youth equipment scaling (slower balls, smaller courts) increases hitting success and can improve leg drive — that is task scaling, not slow swinging. Piano work (Furuya 2013, n=6+6) shows slow→fast transfer is possible but narrow: it transferred within the trained hand, not across hands. Slow-velocity strength training did not improve high-velocity torque (House et al. 2010), and practising at one speed biases later preferred speed toward it.</td>
-          <td data-th="Limits">Slow reps are a scaffold to <em>find</em> a coordination for minutes — then climb 50% → 75% → full speed → time pressure in the same session. Never end on slow-only reps.</td>
-        </tr>
-        <tr>
-          <td data-th="Question"><strong>Constraint-led practice</strong></td>
-          <td data-th="Finding">The strongest tennis evidence is youth equipment/court scaling. As representative practice design (preserve opponent information and time pressure) CLA is well-argued theoretically — but direct RCTs in adult club stroke training were not found.</td>
-          <td data-th="Limits">Watch the disagreement: ecological-dynamics sources say constraints should <em>afford</em> solutions; coach content that uses “constraints” to force one ideal body position contradicts that premise.</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <p style="margin-top:16px"><strong>Disagreement kept visible:</strong> ITF Tennis 10s / Play and Stay favours immediate game-based, random repetition for novices, against the blocked-first finding. Reid et al. note the tension and point to scaling as a reconciliation — <em>simplify the task</em> rather than <em>block the repetitions</em>.</p>
-</section>
+<h2>Step four: find the earliest break in the chain</h2>
+<p>Now scan the swing from the ground up: feet and base, hip rotation, trunk, shoulder, arm, racket. You are looking for the earliest visible breakdown that explains the contact error — a late unit turn, no split step, hips and shoulders rotating together with no separation, an arm-only swing. Fix the earliest break and the later ones often fix themselves.</p>
+<p>Pick one link per training block. That prioritising is coaching judgement, and it is the honest core of the method: one cause, tested properly, beats five causes changed at once.</p>
 
-<!-- 7. WORKFLOW -->
-<section id="workflow">
-  <span class="label-tag">Workflow</span>
-  <h2>An Evidence-Labelled Workflow for 3.5–5.0 Players</h2>
-  <p class="sec-intro">Every step carries its evidence label — validated categories, supported practice, or house prioritisation — so nothing borrows authority it hasn’t earned.</p>
-  <ol class="steps">
-    <li class="step"><span class="step-num">0</span><div class="step-body">
-      <span class="ev valid">Validated categories</span>
-      <h3>Log outcomes before diagnosing mechanics</h3>
-      <p>Chart 2–3 matches (or filmed sets): shot (FH/BH/serve/return/volley), miss direction (net/long/wide), court position (defensive/neutral/attacking), time pressure (set vs stretched/late), rally context. Use one consistent forced/unforced definition (time + position + control). Pick the <strong>single most frequent</strong> error pattern. Assign no grip or chain causes yet — no base rates exist.</p>
-    </div></li>
-    <li class="step"><span class="step-num">1</span><div class="step-body">
-      <span class="ev supp">Supported</span>
-      <h3>Film for contact, not for beauty</h3>
-      <p>Two angles (behind-baseline elevated + side-on), 240 fps if available, minimum 8–10 reps of the target shot including misses. Freeze at contact: height relative to hip, distance in front of the body, racket-face tilt, balance. Contact is the <em>measurement anchor</em> — the most repeatable frame — not proof that contact is the cause. Let the player choose when to view the video, with one attentional cue per viewing: self-controlled video feedback beat yoked feedback for tactical learning in 23 intermediate players (post-test and 1-week retention, 2024).</p>
-    </div></li>
-    <li class="step"><span class="step-num">2</span><div class="step-body">
-      <span class="ev supp">Supported</span>
-      <h3>Check spacing and height context</h3>
-      <p>Before judging grip or chain: was the player set, stretched, or late? About 70% of elite groundstrokes involve covering ~3–4 m, so spacing is usually part of the task. A contact that looks “wrong” on a stretched ball may be the correct emergency solution — and a clean-looking contact on a set ball is where diagnosis actually bites.</p>
-    </div></li>
-    <li class="step"><span class="step-num">3</span><div class="step-body">
-      <span class="ev supp">Supported</span>
-      <h3>Test grip-window fit</h3>
-      <p>Record the grip (bevel under index knuckle <em>and</em> heel pad) and compare with contact: eastern ≈4 cm below hip vs semi-western/western ≥6 cm above in skilled players; a forced grip shift moves the face only ~4° acutely because the arm compensates. Ask only: <em>is this player repeatedly contacting well outside their grip’s comfortable window?</em> If yes, adjust in order of disruption — (a) spacing/height selection, (b) swing path/face, (c) trial a grip shift. Never diagnose “grip-to-contact mismatch” from grip photos alone.</p>
-    </div></li>
-    <li class="step"><span class="step-num">4</span><div class="step-body">
-      <span class="ev house2">Supported biomechanics · house prioritisation</span>
-      <h3>Find the earliest chain break</h3>
-      <p>Scan proximal-to-distal (feet/base → knee/hip rotation → trunk → shoulder → elbow/forearm → racket) for the <em>earliest</em> visible breakdown that explains the contact error: late unit turn, no split step, hips and shoulders rotating together with no separation, arm-only swing. Borrow OTSA’s binary present/absent discipline for the serve and GTATT’s 12 items as a junior groundstroke prompt list — not their pro or preadolescent norms. Prioritise <strong>one</strong> link per training block; the prioritisation itself is professional judgment, not validated science (Knudson).</p>
-    </div></li>
-    <li class="step"><span class="step-num">5</span><div class="step-body">
-      <span class="ev supp">Supported</span>
-      <h3>Train: one cue, varied conditions, speed ladder</h3>
-      <p>One external-focus cue per block; guided-discovery prompts (“what did you see when it went long?”) over explicit rule lists. New or unstable pattern: brief blocked, simplified reps (hand feeds, service-line serves, scaled targets) → within the same session add variability (heights, depths, targets) → interleave other shots → representative rally and point play. Slow reps only as a 2–5 minute scaffold, then climb 50% → 75% → full speed → time pressure. Design constraints that afford the solution — bigger target windows, height gates over the net, scoring that rewards the wanted ball flight.</p>
-    </div></li>
-    <li class="step"><span class="step-num">6</span><div class="step-body">
-      <span class="ev supp">Supported</span>
-      <h3>Re-test under pressure</h3>
-      <p>Retention and transfer check after ≥48 hours and in scored points — not just fed balls. Explicit-knowledge-heavy fixes that look good in drills are exactly what Smeeton predicts will degrade under anxiety. If the fix vanishes in points, the problem is practice representativeness, not player effort.</p>
-    </div></li>
-  </ol>
+<figure><img src="../media/stroke-analysis-framework/finish-check.jpg" alt="Novak Djokovic finishing a forehand with the racket wrapped across">
+<figcaption>The finish is a readout of the path, useful as a check — but diagnose from contact and preparation, not from the pose at the end. Photo: <a href="https://commons.wikimedia.org/wiki/File%3ANole_Forehand_5.jpg">Nikko5555</a>, CC BY-SA 3.0, via Wikimedia Commons.</figcaption></figure>
 
-  <h3 style="margin:26px 0 12px">Do Not Do</h3>
-  <ul class="dont">
-    <li><strong>Change five things at once.</strong> Grip + toss + footwork + swing path in the same week is unattributable and overloads working memory — and it violates the one-cue evidence.</li>
-    <li><strong>Diagnose from one slow-motion clip.</strong> OTSA and GTATT reliability required trained raters, defined criteria and multiple trials. Single-clip self-diagnosis has no reliability data.</li>
-    <li><strong>Copy pro positions as targets.</strong> Contact heights, stances and trophy poses describe elite solutions under elite time pressure. Scale to the player’s grip, strength and incoming ball.</li>
-    <li><strong>Run the audit during play.</strong> Five explicit internal steps between points is a reinvestment risk. On court: external focus, one cue. The checklist lives in video review and practice design.</li>
-    <li><strong>Quote numbers that don’t exist.</strong> No error-cause percentages, no slow-drill effect sizes, no “Four Control Systems” as science.</li>
-  </ul>
-</section>
+<h2>Step five: one cue, varied conditions, speed ladder</h2>
+<p>Train with a single external cue — something about the racket or the ball flight, not a list of body parts. Attention research consistently favours one external focus over internal checklists, and there is a warning worth heeding: players taught with long explicit rule lists performed well in practice but fell apart under pressure, while guided discovery held up. Checklists belong in video review, not in your head between points.</p>
+<p>Shape the practice like this: a few blocked, simplified reps to find the pattern, then within the same session add variety — heights, depths, targets — then rally and point play. Slow reps are a scaffold for a few minutes to feel a coordination; then climb the speed ladder back to full pace and time pressure in the same session. Never end practice on slow-only reps, or slow is what you will own.</p>
+<div class="cue"><b>Try this:</b> one cue, written on a ball or a sticky note. If you catch yourself reciting three instructions, stop and pick the one that matters most.</div>
 
+<h2>Step six: re-test under pressure</h2>
+<p>Check the fix again after a couple of days, in scored points, not just fed balls. A change that only works when the feed is kind has not been learned yet — it has been borrowed. If it vanishes in points, the answer is usually more representative practice, not more effort or more cues.</p>
 
+<h2>Common mistakes</h2>
+<div class="mistake"><h3>Changing five things at once</h3><p>Grip, toss, footwork and path in the same week cannot be attributed and overloads your head. One variable, tested.</p></div>
+<div class="mistake"><h3>Diagnosing from one clip</h3><p>Single-clip self-diagnosis has no reliability behind it. Film many reps, including misses, from two angles.</p></div>
+<div class="mistake"><h3>Copying pro positions</h3><p>Elite contact heights and trophy poses are solutions to elite time pressure. Scale to your grip, strength and incoming ball.</p></div>
+<div class="mistake"><h3>Running the audit during play</h3><p>Five internal steps between points is a recipe for tight tennis. On court: one external cue. The checklist lives in review.</p></div>
 
+<div class="keys">
+<h2>5 keys to remember</h2>
+<ol>
+<li><b>Log outcomes first.</b> Shot, miss direction, set or stretched — then pick the biggest pattern.</li>
+<li><b>Film contact, many reps.</b> Height, distance in front, face, balance; never one clip.</li>
+<li><b>Spacing before grip.</b> Check what the ball asked, then whether contact fits your grip's window.</li>
+<li><b>Earliest break wins.</b> Scan ground-up and fix the first link that explains the error.</li>
+<li><b>One cue, then pressure.</b> Varied practice, speed ladder, and a re-test in scored points.</li>
+</ol>
+</div>
 
-
-<!-- 10. SOURCES -->
-<section id="sources">
-  <span class="label-tag">Sources</span>
-  <h2>Full Sources</h2>
-  <p class="sec-intro">All read on the live web on 2026-11-28 for the deep-research report behind this page. Where a full text was paywalled, only abstract-level figures are used above, and that limit is stated.</p>
-  <ol class="sources">
-    <li>Myers et al. (2017), OTSA reliability/validity, <em>Int J Sports Phys Ther</em> — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5455193/">pmc.ncbi.nlm.nih.gov/articles/PMC5455193</a></li>
-    <li>Diler, Şahan &amp; Erman (2024), GTATT groundstroke tool, <em>Frontiers in Sports and Active Living</em> — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11026554/">pmc.ncbi.nlm.nih.gov/articles/PMC11026554</a></li>
-    <li>Torres-Luque et al. (2018), Observational instrument for technical-tactical actions in singles tennis, <em>Frontiers in Psychology</em> — <a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2018.02418/full">frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2018.02418/full</a></li>
-    <li>Smeeton, Williams, Hodges &amp; Ward (2005), Instructional approaches and anticipation skill, <em>J Exp Psychol Appl</em> (PubMed abstract) — <a href="https://pubmed.ncbi.nlm.nih.gov/15998182/?dopt=Abstract">pubmed.ncbi.nlm.nih.gov/15998182</a></li>
-    <li>Touzard et al. (2019), Waiter’s serve biomechanics, <em>Eur J Sport Sci</em> (HAL record; DOI 10.1080/17461391.2018.1539527) — <a href="https://hal.science/hal-01940362/">hal.science/hal-01940362</a></li>
-    <li>Busuttil et al. (2023), Grip-constraint tool forehand kinematics, <em>ISBS Proceedings</em> — <a href="https://commons.nmu.edu/isbs/vol41/iss1/16/">commons.nmu.edu/isbs/vol41/iss1/16</a></li>
-    <li>Reid, Elliott &amp; Crespo (2013), Mechanics and learning practices of the tennis forehand: a review, <em>J Sports Sci Med</em> — <a href="http://miguelcrespo.net/wp-content/uploads/2020/01/2013-Reid-Elliott-Crespo-Mechanics-forehand-JSSM-.pdf">miguelcrespo.net — Reid/Elliott/Crespo 2013 (PDF)</a></li>
-    <li>Knudson (2006), Applying biomechanics to qualitative analysis of the forehand, ISBS (Knudson &amp; Morrison 2002 model) — <a href="https://ojs.ub.uni-konstanz.de/cpa/article/download/346/302">ojs.ub.uni-konstanz.de/cpa/article/download/346/302</a></li>
-    <li>Broadbent et al. (2015), Contextual interference in perceptual-cognitive skills training, <em>Med Sci Sports Exerc</em> (author manuscript) — <a href="https://cris.brighton.ac.uk/ws/portalfiles/portal/391213/Contextual+interference+effect+in+perceptual-cognitive+skills+training.pdf">cris.brighton.ac.uk — Broadbent et al. 2015 (PDF)</a></li>
-    <li>Menayo et al. (2010), Simultaneous treatment effects in learning four tennis shots in CI conditions, <em>Percept Mot Skills</em> (abstract) — <a href="https://journals.sagepub.com/doi/10.2466/pms.110.2.661-673?icid=int.sj-abstract.citing-articles.18&">journals.sagepub.com/doi/10.2466/pms.110.2.661-673</a></li>
-    <li>Variable practice in learning the forehand drive in tennis (2005, abstract record) — <a href="https://www.scilit.com/publications/540235e294147fbc011b16faa565864b">scilit.com/publications/540235e294147fbc011b16faa565864b</a></li>
-    <li>Hadler, Chiviacowsky &amp; Wulf (2014), External focus and children’s tennis learning, <em>Motriz</em> — <a href="https://www.scielo.br/j/motriz/a/VqBC5tDTN8YBhPNTXqcSfXx/?format=pdf&lang=en&ilang=pt_BR">scielo.br/j/motriz — Hadler et al. 2014 (PDF)</a></li>
-    <li>Furuya, Nakamura &amp; Nagata (2013), Transfer of piano practice in fast finger movements, <em>BMC Neurosci</em> — <a href="https://link.springer.com/article/10.1186/1471-2202-14-133">link.springer.com/article/10.1186/1471-2202-14-133</a></li>
-    <li>Movement speed is biased by prior experience (2014, <em>J Neurophysiol</em>, PMC) — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4527989/">pmc.ncbi.nlm.nih.gov/articles/PMC4527989</a></li>
-    <li>House et al. (2010), slow-velocity isokinetic summary, ACSM via SDSU Coaching Science Abstracts — <a href="https://coachsci.sdsu.edu/csa/vol193/house.htm">coachsci.sdsu.edu/csa/vol193/house.htm</a></li>
-    <li>Touzard et al. (2023), Racket scaling and serve biomechanics (8–11y), <em>Frontiers in Psychology</em> — <a href="https://www.frontiersin.org/articles/10.3389/fpsyg.2023.1104146/pdf">frontiersin.org/articles/10.3389/fpsyg.2023.1104146 (PDF)</a></li>
-    <li>Fadier et al. (2022), Serve distance/net height and serve biomechanics (9–12y), <em>Int J Sports Sci Coach</em> — <a href="https://www.caromartin-tennis.com/wp-content/uploads/2023/05/Fadier-IJSSC-Service-Avance-2022-serve-distance.pdf">caromartin-tennis.com — Fadier et al. 2022 (PDF)</a></li>
-    <li>Elliott, Takahashi &amp; Marshall, Internal rotation of the upper arm in the kinematic chain, ISBS — <a href="https://ojs.ub.uni-konstanz.de/cpa/article/view/2695/2533">ojs.ub.uni-konstanz.de/cpa/article/view/2695/2533</a></li>
-    <li>Zetou et al. (2012), Coordination training program and learning tennis skills, <em>The Sport Journal</em> — <a href="https://www.slideshare.net/slideshow/the-sports-journal2012/70258454">slideshare.net — Zetou et al. 2012</a></li>
-    <li>Micó &amp; Martínez-Gallego (2019), Practical proposal for development of rhythm in tennis training, <em>ITF Coaching Review</em> — <a href="https://www.researchgate.net/publication/335589465_Practical_proposal_for_the_development_of_the_rhythm_with_tennis_players_in_training">researchgate.net/publication/335589465</a></li>
-    <li>Self-controlled video feedback facilitates learning of tactical skills in tennis (2024, PubMed abstract) — <a href="https://pubmed.ncbi.nlm.nih.gov/38100576/">pubmed.ncbi.nlm.nih.gov/38100576</a></li>
-    <li>ITF Level 2 Coaching Course: awareness of standards and analysis of players (2007) — <a href="https://d1kfumg357g937.cloudfront.net/documents/d5fb11396cef43f0591fef70ebf1126de5bfd807e92a0ae75b8cda4738ea110d.pdf?Expires=1794751980&Signature=cLX5~ul3VKSrNJ1dUHMLyNT8vcbdKstt1qzMpD0u6aT-xVyPmUr8BMJ5FRl5hG2wG6w1vTKgOE8W6JvEmvSJe1grb~sME36RN8IRYSTv4dE3TXqtjL~-GvDk8sFMlaIpGU1T4p2nxvMZKK1ovEn5-lPemVMo9Qrj00r6APAdFw2jmESPRim1iAvUbdlB3yJBZb-1ycrPuQCyj~wbmm5oZTHkjg29WDfLXV3eGT~zhcx1f479l5jatzaPEnMqMZjSOwiwi3ptkOVPLbzfB1jj1F~Gm2ccr2pp165hnwHAwbjE4-9qrJUKlNSzgB4X7-F0hqGqvg5n-6WYT0M-nJmEDjcQ__&Key-Pair-Id=K2K2EKT1SV8NTC">ITF Level 2 Coaching Course document (PDF)</a></li>
-    <li>USTA Developing Tennis Players ages 4–11 (Player Development poster, 2017) — <a href="https://s3.amazonaws.com/usta../media/stroke-analysis-framework-research/../media/stroke-analysis-framework-research/689/15/14104_playerdevelopment_10u_poster_2017.pdf">s3.amazonaws.com/ustaassets — USTA Player Development poster (PDF)</a></li>
-  </ol>
-  <p>Video source: Tennis TV reel via Facebook — <a href="https://www.facebook.com/reel/969511942679473">facebook.com/reel/969511942679473</a> (Sinner vs Michelsen rally segment).</p>
-</section>
-
-<footer>
-  <p>Deep-research page on the Stroke Analysis Framework. House frameworks on this page are labelled as house frameworks; validated claims carry their study, population and limits. Researched and evidence-checked 28 November 2026.</p>
-  <nav class="crosslinks" aria-label="Related research">
-    <a href="https://protennis-player.github.io/research/sinner-forehand-research.html">Sinner Forehand Research →</a>
-    <a href="https://protennis-player.github.io/research/contact-point-architecture.html">Contact Point Architecture →</a>
-    <a href="#video">Back to the video ↑</a>
-  </nav>
-</footer>
+<p>You do not need a lab to analyse your strokes like a coach. You need a tally sheet, a phone camera, and the discipline to change one thing at a time. Log, film, fix, re-test — your future self will thank you for the order.</p>
+<p class="sources">Friendly rewrite of our earlier deep-research page, drawing on Knudson and Morrison's qualitative analysis model, Reid, Elliott and Crespo's forehand review, and motor-learning research on practice structure and attentional focus. Photos credited in captions.</p>
 
 </div>
-<nav class="post-nav"><a href="head-position-balance.html">← Head Position &amp; The Balance Control System</a><a href="index.html">All Research</a><a href="../index.html#stroke-guides">Stroke Guides →</a></nav>
-<footer class="tu-footer">
-<p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
-<p class="meta">Tennis Unified Library · Tennis Future Lab · Research Index</p>
-</footer>
+</div>
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Research navigation">
+      <a href="index.html">← Research Index</a>
+      <a href="index.html">All Research</a>
+      <a href="index.html">All Research →</a>
+    </nav>
+    <footer class="tu-footer">
+      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Future Lab · <a href="index.html">Research Index</a></div>
+    </footer>
+  </div>
 </body>
 </html>
