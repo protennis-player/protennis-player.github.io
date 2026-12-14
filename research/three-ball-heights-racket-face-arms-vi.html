@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<link rel="stylesheet" href="../styles.css">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Ba Độ Cao Bóng: Mặt Vợt Và Hai Tay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#eef2ec; --ink:#1a241c; --muted:#5a6b5e; --line:#d8ddd4;
+  --accent:#1f5c3a; --accent2:#b7792b; --accent-soft:#e3efe6; --warn:#8a2f1f; --warn-bg:#fbeae6;
+  --tag-peer:#1f5c3a; --tag-track:#7a4d12; --tag-coach:#315a7a;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121713; --surface:#1b221c; --surface2:#222b23; --ink:#eef2ec; --muted:#a8b8ab; --line:#334037; --accent:#7bc99a; --accent2:#e0a84f; --accent-soft:#24382a; --warn:#ff9a86; --warn-bg:#3a211c; --tag-peer:#7bc99a; --tag-track:#e0a84f; --tag-coach:#8fc1e8; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.15;margin:0}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+.hero{padding:36px 0 8px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:700;margin:10px 0 12px;max-width:18ch}
+.lede{font-size:1.15rem;color:var(--muted);max-width:68ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.meta span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.85rem}
+section{margin-top:44px}
+section>h2{font-size:1.7rem;margin-bottom:6px}
+section>p.intro{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h3{font-size:1.1rem;margin-bottom:8px}
+.card p{margin:0 0 8px}
+.video-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.video-card video{width:100%;display:block;background:#000;aspect-ratio:9/16;max-height:560px;object-fit:contain}
+.video-body{padding:14px 16px}
+.video-body h3{font-size:1.05rem}
+.video-body p{color:var(--muted);font-size:.93rem;margin:6px 0 10px}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;background:var(--accent);color:#10160f;text-decoration:none;font-weight:700;font-size:.92rem}
+@media(prefers-color-scheme:dark){.btn{color:#0f1a12}}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.sheet{width:100%;border-radius:var(--radius);border:1px solid var(--line);display:block}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid var(--line);margin-bottom:8px;font-weight:500}
+.tag.peer{color:var(--tag-peer);border-color:var(--tag-peer)}
+.tag.track{color:var(--tag-track);border-color:var(--tag-track)}
+.tag.coach{color:var(--tag-coach);border-color:var(--tag-coach)}
+.tag.warn{color:var(--warn);border-color:var(--warn)}
+.takeaways{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.takeaways{grid-template-columns:1fr}}
+.take{border-top:3px solid var(--accent);background:var(--surface);padding:16px;border-radius:0 0 var(--radius) var(--radius);border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.take strong{display:block;font-size:1.02rem;margin-bottom:6px}
+.take p{margin:0;color:var(--muted);font-size:.96rem}
+.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+@media(max-width:760px){.statrow{grid-template-columns:1fr 1fr}}
+.stat{background:var(--accent-soft);border-radius:var(--radius);padding:16px;text-align:center}
+.stat b{display:block;font-family:"Fraunces",serif;font-size:1.7rem;line-height:1}
+.stat span{display:block;font-size:.82rem;color:var(--muted);margin-top:6px}
+.phase{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.phase-num{width:48px;height:48px;border-radius:50%;background:var(--accent);color:#10160f;display:flex;align-items:center;justify-content:center;font-family:"Fraunces",serif;font-weight:700;font-size:1.2rem}
+@media(prefers-color-scheme:dark){.phase-num{color:#0f1a12}}
+.phase h3{font-size:1.2rem;margin-bottom:4px}
+.phase p{margin:0 0 8px}
+.phase ul{margin:6px 0;padding-left:20px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:.95rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--surface2);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+caption{text-align:left;font-weight:700;padding:10px 2px}
+.note{background:var(--surface2);border-radius:var(--radius);padding:14px 16px;font-size:.94rem;margin:14px 0}
+.warnbox{background:var(--warn-bg);border:1px solid var(--warn);border-radius:var(--radius);padding:16px 18px}
+.warnbox h3{color:var(--warn)}
+.warnbox ul{margin:8px 0;padding-left:20px}
+.drill{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.drill-num{flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700}
+ol.sources{padding-left:22px}
+ol.sources li{margin-bottom:10px;font-size:.95rem}
+.small{font-size:.88rem;color:var(--muted)}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.9rem}
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:6px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px;display:flex;align-items:center}
+
+/* Header/hero legibility fix (2026-12-03): styles.css is a dark theme - its .hero p / .meta rules use pale var(--ink-muted), and its .brand / .site-nav a.active use var(--accent), which this light template redefines to dark green. Without these, the hero lede + meta chips are pale-on-light and the brand/active nav are dark-on-dark. */
+.hero p.lede{color:var(--ink)}
+.meta{color:var(--ink)}
+.site-top .brand,.site-top .site-nav a.active{color:#d4ff14}
+.site-top .site-nav a:hover{color:#edf4f7}
+.site-top .site-right{color:#c3d2dc}
+</style>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+
+  <link rel="canonical" href="https://protennis-player.github.io/research/three-ball-heights-racket-face-arms-vi.html">
+  <link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/three-ball-heights-racket-face-arms.html">
+  <link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/three-ball-heights-racket-face-arms-vi.html">
+  <link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/three-ball-heights-racket-face-arms.html">
+
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1{color:#14201a}}</style>
+</head>
+<body>
+  <header class="site-top">
+    <span class="brand">Tennis Future Lab</span>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../index-vi.html">Nghiên cứu quần vợt</a>
+      <a class="active" href="index-vi.html">Mục lục nghiên cứu</a>
+      <a href="../index-vi.html#stroke-guides">Hướng dẫn cú đánh</a>
+      <a href="taichi-volley-vi.html">Volley Thái Cực</a>
+      <a href="../podcast/index-vi.html">Podcast</a><a href="../library/index-vi.html">Thư Viện Tennis Unified</a>
+      <span class="lang-toggle"><a href="three-ball-heights-racket-face-arms.html">EN</a> | <a href="three-ball-heights-racket-face-arms-vi.html" aria-current="page">VI</a></span>
+          </nav>
+    <div class="site-right">Tennis Future Lab</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index-vi.html">Nghiên cứu quần vợt</a> / <a href="index-vi.html">Mục lục nghiên cứu</a> / Ba Độ Cao Bóng</div>
+  </div>
+
+<div class="wrap">
+
+
+<header class="hero">
+  <div class="kicker">Ghi chú huấn luyện · Độ cao bóng · Mặt vợt · Hai tay</div>
+  <h1>Ba Độ Cao Bóng: Mặt Vợt Và Hai Tay</h1>
+  <p class="lede">Bóng thấp, bóng trung, bóng cao — mặt vợt và hai tay làm một việc khác nhau ở mỗi độ cao. Một đoạn rally tập luyện 27 giây trên sân đất nện cho thấy cả ba điểm chạm bóng, và quy luật đó cũng chính là quy luật của cú volley trên lưới.</p>
+  <div class="meta">
+    <span>Video của AH Song · Đăng 11/12/2026</span>
+    <span>Rally tập luyện sân đất nện · 27 giây</span>
+    <span>Trọng tâm: góc mặt vợt + tay trái so với tay phải</span>
+  </div>
+</header>
+
+<section id="honest-note">
+  <h2>Trước hết, nói thật về đoạn video</h2>
+  <p>Đây là một đoạn rally tập luyện từ cuối sân trên mặt đất nện — các cú đánh cuối sân, không phải volley trên lưới. Người chơi (video không nêu tên, nên trang này cũng không nêu) rally quanh vạch cuối sân: backhand hai tay, forehand, bước nhảy tách chân, một pha rướn người cứu bóng thấp. Trong video không có cú volley nào. Nhưng cả ba độ cao bóng đều có mặt, và logic mặt vợt–hai tay ở mỗi độ cao cũng chính là logic người chơi volley dùng trên lưới — nên ghi chú này đọc theo cách đó: điều video cho thấy, rồi điều đó có nghĩa gì cho volley, ghi rõ ràng.</p>
+</section>
+
+<section id="low">
+  <h2>Bóng thấp: mặt vợt mở, tay phải rướn, tay trái giữ thăng bằng</h2>
+  <p class="intro">Khoảnh khắc rõ nhất trong video: một quả bóng rộng và thấp kéo ra phía forehand.</p>
+  <p><strong>Mặt vợt: mở.</strong> Để nâng một quả bóng thấp hơn lưới, mặt vợt ngửa ra sau — mặt lưới hướng hơi lên trên — để bóng bay vọt qua lưới thay vì đâm vào lưới. Trong pha rướn người cứu bóng ở video này, bạn thấy mặt vợt mở ra khi vợt luồn xuống dưới bóng.</p>
+  <p><strong>Tay phải: dài và thấp.</strong> Tay đánh duỗi hết, rướn xuống và ra ngoài; hai chân khuỵu sâu để tay không phải chặt xuống bóng. <strong>Tay trái: vung ra sau.</strong> Khi phía phải rướn ra, tay trái vung về sau lưng như một đối trọng — đó là thứ giữ thăng bằng khi rướn hết cỡ và ngăn ngực đổ sụp về phía bóng.</p>
+  <p><em>Trên lưới (kỹ thuật đã được xác lập, không có trong video này):</em> cú volley thấp là cùng một hình ảnh thu nhỏ — mặt vợt mở để nâng bóng, đầu vợt thấp hơn tay, khuỵu gối chứ không gập eo, tay không đánh đưa ra sau giữ thăng bằng. Đóng mặt vợt với bóng thấp là bóng vào lưới; đó là lỗi volley thấp phổ biến nhất.</p>
+</section>
+
+<section id="mid">
+  <h2>Bóng trung: mặt vợt trung tính, hai tay cùng chia việc</h2>
+  <p class="intro">Phần lớn đoạn rally nằm ở đây — độ cao từ eo đến ngực, đặc biệt là cú backhand hai tay.</p>
+  <p><strong>Mặt vợt: trung tính đến hơi đóng.</strong> Ở độ cao thoải mái, bóng không cần nâng cũng không cần hãm, nên mặt vợt gần như thẳng đứng, hơi úp một chút khi anh ấy đánh xuyên qua bóng để tạo xoáy trên và kiểm soát.</p>
+  <p><strong>Cả hai tay trên vợt.</strong> Ở cú backhand hai tay, tay trái không phải hành khách — nó đánh xuyên qua bóng cùng tay phải, vì thế cú đánh gọn và ổn định ngay cả khi đánh bóng sớm lúc bóng đang lên. Ở cú forehand độ cao này, tay trái đưa ra trước trong lúc xoay người, chỉ ngang thân, rồi thu vào khi tay phải vung — một chuyển động ngược giữ cho vai không xoay mở quá sớm.</p>
+  <p><em>Trên lưới:</em> volley trung là quả bóng cơ bản — mặt vợt gần thẳng đứng, hơi xoáy dưới, cổ tay chắc, đấm ngắn. Tay không đánh giữ ở phía trước để thăng bằng và giữ vai xoay; nó không vung loạn.</p>
+</section>
+
+<section id="high">
+  <h2>Bóng cao: mặt vợt đóng, tay phải đánh trên đỉnh bóng, tay trái thu sát</h2>
+  <p class="intro">Khi bóng lên tới độ cao vai, mọi thứ đảo ngược.</p>
+  <p><strong>Mặt vợt: đóng.</strong> Bóng cao phải được đưa xuống trong sân, nên mặt vợt úp về trước — mặt lưới hướng hơi xuống — và anh ấy đánh trên đỉnh quả bóng. Để mặt vợt mở ở độ cao này là bóng bay dài ra ngoài.</p>
+  <p><strong>Tay phải: cao và đánh qua đỉnh.</strong> Điểm chạm bóng ở ngang vai, tay duỗi xuyên qua, kết thúc vắt ngang thân. <strong>Tay trái: thu sát.</strong> Nó kéo sát vào sườn khi xoay người — không cần đối trọng vì đã thăng bằng và đang tấn công; việc thu tay còn làm vòng xoay nhanh hơn.</p>
+  <p><em>Trên lưới:</em> volley cao là cú kết thúc — mặt vợt hơi đóng, đánh xuống và xuyên qua, tay không đánh thu sát để không chắn đường vung. Lỗi thường gặp là xử lý nó như bóng thấp: mặt vợt mở, bóng bay dài hoặc nảy lên cho đối thủ.</p>
+</section>
+
+<section id="pattern">
+  <h2>Quy luật cần nhớ</h2>
+  <table>
+    <tr><th>Độ cao bóng</th><th>Mặt vợt</th><th>Tay phải (tay đánh)</th><th>Tay trái</th></tr>
+    <tr><td>Thấp (dưới lưới)</td><td>Mở — nâng bóng lên</td><td>Dài, thấp, rướn ra; chân khuỵu</td><td>Ra sau, làm đối trọng</td></tr>
+    <tr><td>Trung (eo–ngực)</td><td>Trung tính, hơi đóng</td><td>Đánh xuyên qua; hai tay ở backhand</td><td>Ra trước khi xoay, rồi thu vào</td></tr>
+    <tr><td>Cao (ngang vai trở lên)</td><td>Đóng — đưa bóng xuống</td><td>Cao, trên đỉnh bóng, vắt ngang thân</td><td>Thu sát vào sườn</td></tr>
+  </table>
+  <p><strong>Nói ngắn gọn:</strong> mặt vợt đi theo độ cao — mở để nâng, trung tính để đánh xuyên, đóng để kết thúc — và tay trái cho bạn biết tình huống: ra sau khi bị kéo giãn, ra trước khi đã vào thế, thu sát khi tấn công.</p>
+</section>
+
+<section id="try-it">
+  <h2>Tự thử xem</h2>
+  <p>Nhờ bạn tập tung bóng ba độ cao lần lượt — thấp ngang dây giày, trung ngang eo, cao ngang vai — trước từ cuối sân, rồi làm volley trên lưới. Hô mặt vợt trước mỗi quả: "mở, trung tính, đóng." Rồi quay video điện thoại kiểm tra tay trái: ra sau ở pha bóng thấp rướn người, ra trước ở bóng trung, thu sát ở bóng cao. Nếu tay trái làm cùng một việc ở cả ba quả, đó là điều cần sửa.</p>
+</section>
+
+<section id="watch">
+  <h2>Xem video</h2>
+  <p class="intro">Đoạn rally, như đã đăng.</p>
+  <div class="video-wrap" style="aspect-ratio:9/16;max-width:400px">
+    <video controls preload="metadata" src="../media/clay-practice-rally/clay_practice_rally.mp4"></video>
+  </div>
+  <p class="small">Video: của AH Song, đăng 11/12/2026. <a href="https://www.facebook.com/reel/4646547468824928/">Xem trên Facebook</a></p>
+  <div class="note">Điều trang này không khẳng định: video không nêu tên người chơi hay địa điểm, và không chứa cú volley nào — các ghi chú về volley ở trên là kỹ thuật đã xác lập áp dụng cho ba độ cao mà video cho thấy. Không có tốc độ, độ xoáy hay số đo nào được đưa ra, vì video không có.</div>
+</section>
+
+<footer>
+  <p>Ba Độ Cao Bóng · Ghi chú huấn luyện biên soạn 13/12/2026 · Dựa trên video như đã đăng — không thêm số đo.</p>
+</footer>
+
+</div>
+
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Research navigation">
+      <a href="index-vi.html">← Mục lục nghiên cứu</a>
+      <a href="index-vi.html">Tất cả nghiên cứu</a>
+      <a href="index-vi.html">Nghiên cứu cú thuận tay của Alcaraz →</a>
+    </nav>
+
+    <footer class="tu-footer">
+      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Future Lab · <a href="index-vi.html">Mục lục nghiên cứu</a></div>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../styles.css">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Three Ball Heights: Racket Face and the Two Arms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#eef2ec; --ink:#1a241c; --muted:#5a6b5e; --line:#d8ddd4;
+  --accent:#1f5c3a; --accent2:#b7792b; --accent-soft:#e3efe6; --warn:#8a2f1f; --warn-bg:#fbeae6;
+  --tag-peer:#1f5c3a; --tag-track:#7a4d12; --tag-coach:#315a7a;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121713; --surface:#1b221c; --surface2:#222b23; --ink:#eef2ec; --muted:#a8b8ab; --line:#334037; --accent:#7bc99a; --accent2:#e0a84f; --accent-soft:#24382a; --warn:#ff9a86; --warn-bg:#3a211c; --tag-peer:#7bc99a; --tag-track:#e0a84f; --tag-coach:#8fc1e8; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.15;margin:0}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+.hero{padding:36px 0 8px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:700;margin:10px 0 12px;max-width:18ch}
+.lede{font-size:1.15rem;color:var(--muted);max-width:68ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.meta span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.85rem}
+section{margin-top:44px}
+section>h2{font-size:1.7rem;margin-bottom:6px}
+section>p.intro{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h3{font-size:1.1rem;margin-bottom:8px}
+.card p{margin:0 0 8px}
+.video-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.video-card video{width:100%;display:block;background:#000;aspect-ratio:9/16;max-height:560px;object-fit:contain}
+.video-body{padding:14px 16px}
+.video-body h3{font-size:1.05rem}
+.video-body p{color:var(--muted);font-size:.93rem;margin:6px 0 10px}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;background:var(--accent);color:#10160f;text-decoration:none;font-weight:700;font-size:.92rem}
+@media(prefers-color-scheme:dark){.btn{color:#0f1a12}}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.sheet{width:100%;border-radius:var(--radius);border:1px solid var(--line);display:block}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid var(--line);margin-bottom:8px;font-weight:500}
+.tag.peer{color:var(--tag-peer);border-color:var(--tag-peer)}
+.tag.track{color:var(--tag-track);border-color:var(--tag-track)}
+.tag.coach{color:var(--tag-coach);border-color:var(--tag-coach)}
+.tag.warn{color:var(--warn);border-color:var(--warn)}
+.takeaways{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.takeaways{grid-template-columns:1fr}}
+.take{border-top:3px solid var(--accent);background:var(--surface);padding:16px;border-radius:0 0 var(--radius) var(--radius);border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.take strong{display:block;font-size:1.02rem;margin-bottom:6px}
+.take p{margin:0;color:var(--muted);font-size:.96rem}
+.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+@media(max-width:760px){.statrow{grid-template-columns:1fr 1fr}}
+.stat{background:var(--accent-soft);border-radius:var(--radius);padding:16px;text-align:center}
+.stat b{display:block;font-family:"Fraunces",serif;font-size:1.7rem;line-height:1}
+.stat span{display:block;font-size:.82rem;color:var(--muted);margin-top:6px}
+.phase{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.phase-num{width:48px;height:48px;border-radius:50%;background:var(--accent);color:#10160f;display:flex;align-items:center;justify-content:center;font-family:"Fraunces",serif;font-weight:700;font-size:1.2rem}
+@media(prefers-color-scheme:dark){.phase-num{color:#0f1a12}}
+.phase h3{font-size:1.2rem;margin-bottom:4px}
+.phase p{margin:0 0 8px}
+.phase ul{margin:6px 0;padding-left:20px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:.95rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--surface2);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+caption{text-align:left;font-weight:700;padding:10px 2px}
+.note{background:var(--surface2);border-radius:var(--radius);padding:14px 16px;font-size:.94rem;margin:14px 0}
+.warnbox{background:var(--warn-bg);border:1px solid var(--warn);border-radius:var(--radius);padding:16px 18px}
+.warnbox h3{color:var(--warn)}
+.warnbox ul{margin:8px 0;padding-left:20px}
+.drill{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.drill-num{flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700}
+ol.sources{padding-left:22px}
+ol.sources li{margin-bottom:10px;font-size:.95rem}
+.small{font-size:.88rem;color:var(--muted)}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.9rem}
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:6px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px;display:flex;align-items:center}
+
+/* Header/hero legibility fix (2026-12-03): styles.css is a dark theme - its .hero p / .meta rules use pale var(--ink-muted), and its .brand / .site-nav a.active use var(--accent), which this light template redefines to dark green. Without these, the hero lede + meta chips are pale-on-light and the brand/active nav are dark-on-dark. */
+.hero p.lede{color:var(--ink)}
+.meta{color:var(--ink)}
+.site-top .brand,.site-top .site-nav a.active{color:#d4ff14}
+.site-top .site-nav a:hover{color:#edf4f7}
+.site-top .site-right{color:#c3d2dc}
+</style>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+
+  <link rel="canonical" href="https://protennis-player.github.io/research/three-ball-heights-racket-face-arms.html">
+  <link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/three-ball-heights-racket-face-arms.html">
+  <link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/three-ball-heights-racket-face-arms-vi.html">
+  <link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/three-ball-heights-racket-face-arms.html">
+
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1{color:#14201a}}</style>
+</head>
+<body>
+  <header class="site-top">
+    <span class="brand">Tennis Future Lab</span>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../index.html">Tennis Research</a>
+      <a class="active" href="index.html">Research Index</a>
+      <a href="../index.html#stroke-guides">Stroke Guides</a>
+      <a href="taichi-volley.html">Taichi Volley</a>
+      <a href="../podcast/index.html">Podcast</a><a href="../library/index.html">Tennis Unified Library</a>
+      <span class="lang-toggle"><a href="three-ball-heights-racket-face-arms.html" aria-current="page">EN</a> | <a href="three-ball-heights-racket-face-arms-vi.html">VI</a></span>
+          </nav>
+    <div class="site-right">Tennis Future Lab</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Three Ball Heights</div>
+  </div>
+
+<div class="wrap">
+
+
+<header class="hero">
+  <div class="kicker">Coaching note · Ball height · Racket face · Arms</div>
+  <h1>Three Ball Heights: Racket Face and the Two Arms</h1>
+  <p class="lede">Low ball, mid ball, high ball — the racket face and the two arms do a different job at each height. A 27-second clay-court practice rally shows all three contacts, and the pattern is the same one that governs the volley at the net.</p>
+  <div class="meta">
+    <span>Reel by AH Song · Posted 11 Dec 2026</span>
+    <span>Clay practice rally · 27 seconds</span>
+    <span>Focus: face angle + left vs right arm</span>
+  </div>
+</header>
+
+<section id="honest-note">
+  <h2>First, an honest note about the clip</h2>
+  <p>This reel is a baseline practice rally on clay — groundstrokes, not net volleys. The player (the reel does not name him, so neither does this page) rallies from around the baseline: two-handed backhands, forehands, split steps, one full-stretch low defensive reach. There is no volley in the clip. But the three ball heights are all here, and the face-and-arms logic at each height is exactly the logic a volleyer uses at the net — so that is how this note reads it: what the clip shows, then what it means for the volley, clearly labelled.</p>
+</section>
+
+<section id="low">
+  <h2>Low ball: open face, right arm reaches, left arm balances</h2>
+  <p class="intro">The clearest moment in the clip: a wide, low ball pulled out to the forehand side.</p>
+  <p><strong>Racket face: open.</strong> To lift a ball that is below net height, the face tilts back — strings pointing slightly up — so the ball launches upward over the net instead of into it. On the stretch reach in this clip you can see the face laid open as the racket gets under the ball.</p>
+  <p><strong>Right arm: long and low.</strong> The hitting arm extends fully, reaching down and out; the legs bend deep so the arm does not have to chop down at the ball. <strong>Left arm: thrown back.</strong> As the right side reaches, the left arm swings behind the body as a counterweight — it is what keeps him balanced at full stretch and stops the chest from collapsing toward the ball.</p>
+  <p><em>At the net (established technique, not in this clip):</em> the low volley is the same picture in miniature — open face to lift, racket head below the hand, knees bent rather than waist bent, non-hitting arm back for balance. Close the face on a low ball and you net it; that is the most common low-volley error.</p>
+</section>
+
+<section id="mid">
+  <h2>Mid ball: neutral face, both arms share the work</h2>
+  <p class="intro">Most of the rally lives here — waist-to-chest height, the two-handed backhand especially.</p>
+  <p><strong>Racket face: neutral to slightly closed.</strong> At comfortable height the ball needs no lifting and no taming, so the face stands almost vertical, tipping a touch closed as he drives through it for topspin and control.</p>
+  <p><strong>Both arms on the racket.</strong> On the two-hander the left arm is not a passenger — it drives through the ball alongside the right, which is why the shot stays compact and stable even when he takes it on the rise. On the forehand at this height, the left arm stays out in front during the turn, pointing across the body, then tucks in as the right arm swings — a counter-rotation that keeps the shoulders from spinning open too early.</p>
+  <p><em>At the net:</em> the mid volley is the bread-and-butter ball — face near vertical, slight underspin, firm wrist, short punch. The non-hitting arm stays in front for balance and to keep the shoulders turned; it does not flail.</p>
+</section>
+
+<section id="high">
+  <h2>High ball: closed face, right arm over the top, left arm tucked</h2>
+  <p class="intro">When the ball climbs to shoulder height, everything flips.</p>
+  <p><strong>Racket face: closed.</strong> A high ball must be brought down into the court, so the face tips forward — strings pointing slightly down — and he hits over the top of the ball. Leave the face open up here and the ball sails long.</p>
+  <p><strong>Right arm: high and over.</strong> Contact is up at shoulder level with the arm extended through, finishing across the body. <strong>Left arm: tucked tight.</strong> It pulls in close to the ribs as he rotates — no counterweight needed, because he is balanced and attacking; the tuck actually speeds the rotation.</p>
+  <p><em>At the net:</em> the high volley is a put-away — face slightly closed, hit down and through, non-hitting arm tucked so it does not block the swing. The error is treating it like a low ball: open face, ball floats long or sits up.</p>
+</section>
+
+<section id="pattern">
+  <h2>The pattern to remember</h2>
+  <table>
+    <tr><th>Ball height</th><th>Racket face</th><th>Right (hitting) arm</th><th>Left arm</th></tr>
+    <tr><td>Low (below net)</td><td>Open — lift it</td><td>Long, low, reaching; legs bend</td><td>Back, as counterweight</td></tr>
+    <tr><td>Mid (waist–chest)</td><td>Neutral, a touch closed</td><td>Drives through; both arms on the two-hander</td><td>Out front on the turn, then tucks</td></tr>
+    <tr><td>High (shoulder+)</td><td>Closed — bring it down</td><td>High, over the top, across the body</td><td>Tucked tight to the ribs</td></tr>
+  </table>
+  <p><strong>The short version:</strong> the face follows the height — open to lift, neutral to drive, closed to finish — and the left arm tells you the situation: back when stretched, out front when set, tucked when attacking.</p>
+</section>
+
+<section id="try-it">
+  <h2>Try it yourself</h2>
+  <p>Have a partner feed three heights in turn — low at your shoelaces, mid at your waist, high at your shoulder — first from the baseline, then as volleys at the net. Call the face before each ball: "open, neutral, closed." Then check your left arm in a phone video: back on the low stretch, out front on the mid ball, tucked on the high one. If the left arm is doing the same thing on all three, that is the thing to fix.</p>
+</section>
+
+<section id="watch">
+  <h2>Watch the reel</h2>
+  <p class="intro">The rally, as posted.</p>
+  <div class="video-wrap" style="aspect-ratio:9/16;max-width:400px">
+    <video controls preload="metadata" src="../media/clay-practice-rally/clay_practice_rally.mp4"></video>
+  </div>
+  <p class="small">Video: reel by AH Song, posted 11 Dec 2026. <a href="https://www.facebook.com/reel/4646547468824928/">Watch on Facebook</a></p>
+  <div class="note">What this page does not claim: the reel does not name the player or the venue, and it contains no volleys — the volley notes above are established technique applied to the three heights the clip does show. No speeds, spin rates or measurements are given, because the reel gives none.</div>
+</section>
+
+<footer>
+  <p>Three Ball Heights · Coaching note compiled 13 Dec 2026 · Based on the reel as posted — no added measurements.</p>
+</footer>
+
+</div>
+
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Research navigation">
+      <a href="index.html">← Research Index</a>
+      <a href="index.html">All Research</a>
+      <a href="index.html">All Research →</a>
+    </nav>
+
+    <footer class="tu-footer">
+      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Future Lab · <a href="index.html">Research Index</a></div>
+    </footer>
+  </div>
+</body>
+</html>
