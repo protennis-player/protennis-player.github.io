@@ -2,91 +2,90 @@
 <html lang="en">
 <head>
 <link rel="stylesheet" href="../styles.css">
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
-<link rel="icon" href="data:," />
-<title>Elite One-Handed Backhand Research: Dimitrov, Wawrinka &amp; Federer Compared</title>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Three Great One-Handers: Power, Spin and Early Contact</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f7f5f0; --surface:#ffffff; --surface2:#efece4; --ink:#1c2420; --muted:#55615a;
-  --line:#d8d3c6; --accent:#1d5c3f; --accent-ink:#ffffff; --amber:#9a5b12; --amber-bg:#fdf0dc;
-  --red:#9c2b1e; --red-bg:#fbe7e2; --green:#1d5c3f; --green-bg:#e3efe7; --blue:#245a7a; --blue-bg:#e2edf4;
-  --chip:#e9e5d8; --video-bg:#101613;
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#eef2ec; --ink:#1a241c; --muted:#5a6b5e; --line:#d8ddd4;
+  --accent:#1f5c3a; --accent2:#b7792b; --accent-soft:#e3efe6; --warn:#8a2f1f; --warn-bg:#fbeae6;
+  --tag-peer:#1f5c3a; --tag-track:#7a4d12; --tag-coach:#315a7a;
+  --radius:14px;
 }
 @media (prefers-color-scheme: dark){
-  :root{
-    --bg:#141816; --surface:#1e2421; --surface2:#262d29; --ink:#eef0ec; --muted:#a9b3ac;
-    --line:#3a423d; --accent:#5fc98e; --accent-ink:#0d1f15; --amber:#e0a84e; --amber-bg:#3a2d16;
-    --red:#f08a7a; --red-bg:#3d211c; --green:#7fd6a4; --green-bg:#1d3327; --blue:#8fc3e0; --blue-bg:#1d303d;
-    --chip:#2c332f; --video-bg:#000000;
-  }
+  :root{ --bg:#121713; --surface:#1b221c; --surface2:#222b23; --ink:#eef2ec; --muted:#a8b8ab; --line:#334037; --accent:#7bc99a; --accent2:#e0a84f; --accent-soft:#24382a; --warn:#ff9a86; --warn-bg:#3a211c; --tag-peer:#7bc99a; --tag-track:#e0a84f; --tag-coach:#8fc1e8; }
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
-body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;font-size:16.5px}
-.wrap{max-width:880px;margin:0 auto;padding:0 18px 64px}
-h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;color:var(--ink)}
-h1{font-size:clamp(28px,5.5vw,42px);margin:0 0 12px}
-h2{font-size:clamp(22px,4vw,29px);margin:44px 0 12px;padding-top:26px;border-top:2px solid var(--line)}
-h3{font-size:19px;margin:22px 0 8px}
-p{margin:0 0 12px}
-a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
-button{min-height:44px}
-.hero{padding:34px 0 6px}
-.kicker{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 10px}
-.lede{font-size:18.5px;color:var(--muted);max-width:46em}
-.meta{font-size:13.5px;color:var(--muted);margin-top:14px}
-.label{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--ink);vertical-align:middle;white-space:nowrap}
-.label.meas{background:var(--green-bg);color:var(--green)}
-.label.chart{background:var(--blue-bg);color:var(--blue)}
-.label.bench{background:var(--amber-bg);color:var(--amber)}
-.label.coach{background:var(--chip);color:var(--ink)}
-.verdict{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:4px}
-.v-ok{background:var(--green-bg);color:var(--green)}
-.v-part{background:var(--amber-bg);color:var(--amber)}
-.v-no{background:var(--red-bg);color:var(--red)}
-.v-unv{background:var(--chip);color:var(--muted)}
-.videos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0 8px}
-@media (max-width:640px){.videos{grid-template-columns:1fr}}
-.vid{background:var(--video-bg);border-radius:10px;padding:10px}
-.vid video{width:100%;aspect-ratio:9/16;max-height:520px;object-fit:contain;display:block;background:#000;border-radius:6px}
-.vid p{color:#dfe6e1;font-size:13.5px;margin:8px 2px 2px}
-.note{background:var(--surface2);border-radius:8px;padding:14px 16px;font-size:14.5px;margin:14px 0}
-.note strong{color:var(--ink)}
-.takeaways{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px 8px;margin:16px 0}
-.takeaways li{margin-bottom:12px}
-.claim{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
-.claim .q{font-style:italic;color:var(--muted);margin:8px 0 10px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
-.tabs button{flex:1 1 150px;padding:12px 10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}
-.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-top:12px}
-.panel h3{margin-top:0}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
-.stat{background:var(--surface2);border-radius:8px;padding:12px 14px}
-.stat .n{font-family:Georgia,serif;font-size:24px;font-weight:700;display:block;line-height:1.15}
-.stat .d{font-size:13px;color:var(--muted)}
-table{width:100%;border-collapse:collapse;font-size:14.5px;margin:14px 0;background:var(--surface)}
-th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
-th{background:var(--surface2);color:var(--ink)}
-@media (max-width:640px){
-  table,thead,tbody,tr,td{display:block}
-  thead{display:none}
-  tr{border:1px solid var(--line);margin-bottom:12px;border-radius:8px;overflow:hidden}
-  td{border:none;border-bottom:1px solid var(--line)}
-  td::before{content:attr(data-l);display:block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
-  td:last-child{border-bottom:none}
-}
-ul,ol{padding-left:22px}
-li{margin-bottom:8px}
-.warn{background:var(--red-bg);border-radius:8px;padding:14px 16px;font-size:15px;margin:14px 0;color:var(--ink)}
-.sheet{width:100%;border-radius:10px;display:block;margin:14px 0}
-.sources{font-size:14px}
-.sources li{margin-bottom:10px;word-break:break-word}
-footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--line);font-size:13.5px;color:var(--muted)}
-.small{font-size:14px;color:var(--muted)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.15;margin:0}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+.hero{padding:36px 0 8px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:700;margin:10px 0 12px;max-width:18ch}
+.lede{font-size:1.15rem;color:var(--muted);max-width:68ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.meta span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.85rem}
+section{margin-top:44px}
+section>h2{font-size:1.7rem;margin-bottom:6px}
+section>p.intro{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h3{font-size:1.1rem;margin-bottom:8px}
+.card p{margin:0 0 8px}
+.video-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.video-card video{width:100%;display:block;background:#000;aspect-ratio:9/16;max-height:560px;object-fit:contain}
+.video-body{padding:14px 16px}
+.video-body h3{font-size:1.05rem}
+.video-body p{color:var(--muted);font-size:.93rem;margin:6px 0 10px}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;background:var(--accent);color:#10160f;text-decoration:none;font-weight:700;font-size:.92rem}
+@media(prefers-color-scheme:dark){.btn{color:#0f1a12}}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.sheet{width:100%;border-radius:var(--radius);border:1px solid var(--line);display:block}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid var(--line);margin-bottom:8px;font-weight:500}
+.tag.peer{color:var(--tag-peer);border-color:var(--tag-peer)}
+.tag.track{color:var(--tag-track);border-color:var(--tag-track)}
+.tag.coach{color:var(--tag-coach);border-color:var(--tag-coach)}
+.tag.warn{color:var(--warn);border-color:var(--warn)}
+.takeaways{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.takeaways{grid-template-columns:1fr}}
+.take{border-top:3px solid var(--accent);background:var(--surface);padding:16px;border-radius:0 0 var(--radius) var(--radius);border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.take strong{display:block;font-size:1.02rem;margin-bottom:6px}
+.take p{margin:0;color:var(--muted);font-size:.96rem}
+.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+@media(max-width:760px){.statrow{grid-template-columns:1fr 1fr}}
+.stat{background:var(--accent-soft);border-radius:var(--radius);padding:16px;text-align:center}
+.stat b{display:block;font-family:"Fraunces",serif;font-size:1.7rem;line-height:1}
+.stat span{display:block;font-size:.82rem;color:var(--muted);margin-top:6px}
+.phase{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.phase-num{width:48px;height:48px;border-radius:50%;background:var(--accent);color:#10160f;display:flex;align-items:center;justify-content:center;font-family:"Fraunces",serif;font-weight:700;font-size:1.2rem}
+@media(prefers-color-scheme:dark){.phase-num{color:#0f1a12}}
+.phase h3{font-size:1.2rem;margin-bottom:4px}
+.phase p{margin:0 0 8px}
+.phase ul{margin:6px 0;padding-left:20px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:.95rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--surface2);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+caption{text-align:left;font-weight:700;padding:10px 2px}
+.note{background:var(--surface2);border-radius:var(--radius);padding:14px 16px;font-size:.94rem;margin:14px 0}
+.warnbox{background:var(--warn-bg);border:1px solid var(--warn);border-radius:var(--radius);padding:16px 18px}
+.warnbox h3{color:var(--warn)}
+.warnbox ul{margin:8px 0;padding-left:20px}
+.drill{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.drill-num{flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700}
+ol.sources{padding-left:22px}
+ol.sources li{margin-bottom:10px;font-size:.95rem}
+.small{font-size:.88rem;color:var(--muted)}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.9rem}
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:6px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px;display:flex;align-items:center}
 
 /* Header/hero legibility fix (2026-12-03): styles.css is a dark theme - its .hero p / .meta rules use pale var(--ink-muted), and its .brand / .site-nav a.active use var(--accent), which this light template redefines to dark green. Without these, the hero lede + meta chips are pale-on-light and the brand/active nav are dark-on-dark. */
 .hero p.lede{color:var(--ink)}
@@ -95,275 +94,104 @@ footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--line);font-si
 .site-top .site-nav a:hover{color:#edf4f7}
 .site-top .site-right{color:#c3d2dc}
 </style>
-<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-<link rel="canonical" href="https://protennis-player.github.io/research/one-handed-backhand-elite.html">
+<style>
+.article{max-width:760px;margin:0 auto}
+.article p{font-size:1.06rem;margin:0 0 16px}
+.article h2{margin:40px 0 12px}
+figure{margin:26px 0}
+figure img{width:100%;border-radius:var(--radius);border:1px solid var(--line)}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:8px}
+.cue{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;padding:14px 18px;margin:20px 0}
+.cue b{color:var(--accent)}
+.keys{background:var(--surface);border:2px solid var(--accent);border-radius:var(--radius);padding:22px 26px;margin:36px 0}
+.keys h2{margin-top:0}
+.keys ol{margin:0;padding-left:22px}
+.keys li{margin:10px 0;font-size:1.05rem}
+.mistake{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin:14px 0}
+.mistake h3{margin-bottom:6px}
+.mistake p{margin:0;color:var(--muted)}
+.sources{font-size:.9rem;color:var(--muted);margin-top:36px}
+</style>
 <link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/one-handed-backhand-elite.html">
 <link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/one-handed-backhand-elite-vi.html">
 <link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/one-handed-backhand-elite.html">
-<style>
-.breadcrumb{max-width:880px;margin:0 auto;padding:22px 20px 0}
-.breadcrumb,.breadcrumb a{color:#54656f}
-.hero p,.section-head p,.meta{color:#44503f}
-.eyebrow{color:#17573a}
-.site-top .site-brand,.site-top .brand{color:#d4ff14}
-.site-top .site-nav a.active{color:#d4ff14}
-.post-nav{max-width:880px;margin-left:auto;margin-right:auto;padding-left:20px;padding-right:20px}
-.tu-footer,.tu-footer p,.tu-footer a{color:#54656f}
-@media (prefers-color-scheme: dark){
-.breadcrumb,.breadcrumb a{color:#a7b7c2}
-.hero p,.section-head p,.meta{color:#c3ccb8}
-.eyebrow{color:#8fd0a8}
-.tu-footer,.tu-footer p,.tu-footer a{color:#a7b7c2}
-}
-</style>
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1{color:#14201a}}</style>
 </head>
 <body>
-<header class="site-top">
-  <span class="brand">Tennis Future Lab</span>
-  <nav class="site-nav" aria-label="Sections">
-    <a href="../index.html">Tennis Research</a>
-    <a href="index.html" class="active">Research Index</a>
-    <a href="../index.html#stroke-guides">Stroke Guides</a>
-    <a href="taichi-volley.html">Taichi Volley</a>
-    <a href="../podcast/index.html">Podcast</a><a href="../library/index.html">Tennis Unified Library</a>
-    <span class="lang-toggle"><a href="one-handed-backhand-elite.html" aria-current="page">EN</a> | <a href="one-handed-backhand-elite-vi.html">VI</a></span>
-      </nav>
-  <div class="site-right">Tennis Future Lab</div>
-</header>
-<div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Elite One-Handed Backhand: Dimitrov, Wawrinka &amp; Federer Compared</div>
-
+  <header class="site-top">
+    <span class="brand">Tennis Future Lab</span>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../index.html">Tennis Research</a>
+      <a class="active" href="index.html">Research Index</a>
+      <a href="../index.html#stroke-guides">Stroke Guides</a>
+      <a href="taichi-volley.html">Taichi Volley</a>
+      <a href="../podcast/index.html">Podcast</a><a href="../library/index.html">Tennis Unified Library</a>
+      <span class="lang-toggle"><a href="one-handed-backhand-elite.html" aria-current="page">EN</a> | <a href="one-handed-backhand-elite-vi.html">VI</a></span>
+          </nav>
+    <div class="site-right">Tennis Future Lab</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Elite One-Handers</div>
+  </div>
 <div class="wrap">
-
 <header class="hero">
-<p class="kicker">Deep research · Three-way comparison</p>
-<h1>The Elite One-Handed Backhand: Dimitrov, Wawrinka &amp; Federer Compared</h1>
-<p class="lede">Three of the finest one-handers ever played — measured and charted. Wawrinka is the pace outlier, Dimitrov the spin-and-slice outlier, Federer the early-contact and direction-change outlier. Everything below separates what tracking actually measured from what lab studies of <em>other</em> players show, and from coaching opinion.</p>
-<p class="meta">Built from the deep-research report of 28 Nov 2026. Labels used throughout: <span class="label meas">Measured – player</span> Hawk-Eye / ATP Infosys tracking of that player · <span class="label chart">Charted – player</span> Match Charting Project / Brain Game · <span class="label bench">Benchmark – lab</span> peer-reviewed studies of collegiate/coach samples, never these three pros · <span class="label coach">Coaching</span> coach or photo analysis.</p>
+  <div class="kicker">One-handed backhand · Wawrinka · Dimitrov · Federer · Coaching article</div>
+  <h1>Three Great One-Handers: Power, Spin and Early Contact</h1>
+  <p class="lede">Wawrinka hits through you, Dimitrov spins and slices around you, Federer takes your time away. Three models, three lessons — pick the one that fits your game.</p>
 </header>
+<div class="article">
 
-<h2>Watch first: the one-handers compilation</h2>
-<p>Source: Tennis TV (verified, 4M followers), Facebook reel “Long live the one-handers”, posted 7 Sep 2026 — <a href="https://www.facebook.com/reel/1048844761110019/">facebook.com/reel/1048844761110019</a>. Clips include Federer, Dimitrov, Wawrinka, Gasquet, Musetti, Tsitsipas, Sampras and others across eras and surfaces.</p>
-<div class="videos">
-  <div class="vid">
-    <video controls preload="metadata" poster="../media/one-handed-backhand-elite-research/contact_sheet.jpg" src="../media/one-handed-backhand-elite-research/backhand_reel.mp4" aria-label="Tennis TV one-handed backhand compilation, original speed"></video>
-    <p>Original reel — 62.5 s, 1080×1920, 25 fps.</p>
-  </div>
-  <div class="vid">
-    <video controls preload="metadata" poster="../media/one-handed-backhand-elite-research/contact_sheet.jpg" src="../media/one-handed-backhand-elite-research/backhand_slowmotion_720p.mp4" aria-label="Tennis TV one-handed backhand compilation at half speed"></video>
-    <p>0.5× slow motion (720p) — watch the unit turn, contact in front of the front leg, and the non-hitting arm trailing as counterweight.</p>
-  </div>
-</div>
-
-<img class="sheet" src="../media/one-handed-backhand-elite-research/contact_sheet.jpg" alt="Contact sheet of frames from the Tennis TV one-handed backhand compilation, showing Federer, Dimitrov, Wawrinka and other one-handed backhands at full extension" />
-
-<h2>Executive takeaways</h2>
-<div class="takeaways">
-<ul>
-<li><strong>Three different outliers.</strong> Wawrinka averaged <strong>75 mph</strong> on the backhand at the Australian Open 2014–16 — top of the ATP range (60–75 mph) <span class="label meas">Measured</span>. Dimitrov's topspin backhand averaged <strong>2,625 rpm</strong> over 52 weeks to Dec 2024 vs a tour average of 1,839 rpm, the heaviest backhand in the Top 10 on every surface <span class="label meas">Measured</span>. Federer averaged <strong>66.1 mph</strong> (ATP 2018–2020) with <strong>2,653 rpm</strong> at Wimbledon 2016 and sent <strong>29%</strong> of rally backhands down the line vs 24% for opponents <span class="label meas">Measured</span>.</li>
-<li><strong>Fastest verified singles:</strong> at AO 2021, Dimitrov hit <strong>95.9 mph</strong> and Wawrinka <strong>95.5 mph</strong> — both below the tournament best, Shapovalov's 101.4 mph <span class="label meas">Measured</span>. The viral “Wawrinka 166 km/h in Madrid” figure has no Hawk-Eye source.</li>
-<li><strong>Grips are all Eastern-family — but only Federer's bevel is well documented, and even that is photo-estimated.</strong> No credible source exists for Dimitrov's grip bevel.</li>
-<li><strong>The peer-reviewed elbow at impact is ~164° (topspin) / ~170° (slice) — near-straight, explicitly not locked at 180°</strong> <span class="label bench">Benchmark</span>. Any “locked straight arm” cue contradicts the literature.</li>
-<li><strong>“Never open the chest” is wrong.</strong> Benchmark samples rotate the shoulders ≈51° during acceleration to contact. What good players avoid is over-rotation <em>before</em> contact — Wawrinka opens more than Federer, and Dimitrov finishes chest-open.</li>
-<li><strong>Slice is Dimitrov's defining choice:</strong> ≈55% of his charted backhands, and 71% in one Wimbledon 2026 match vs a 26% men's average <span class="label chart">Charted</span>. Presenting him primarily as a topspin-drive model misleads club players.</li>
-<li><strong>For club players:</strong> copy Federer's early preparation, Wawrinka's committed weight transfer only with time to set, and Dimitrov's slice-as-rally-shot. Injury evidence points to technique faults — not the one-hander itself.</li>
-</ul>
-</div>
-
-<h2>The three archetypes</h2>
-<div class="tabs" role="tablist" aria-label="Choose a player archetype">
-  <button role="tab" id="tab-waw" aria-selected="true" aria-controls="panel-waw" data-tab="waw">Wawrinka — Pace</button>
-  <button role="tab" id="tab-dim" aria-selected="false" aria-controls="panel-dim" data-tab="dim">Dimitrov — Spin + Slice</button>
-  <button role="tab" id="tab-fed" aria-selected="false" aria-controls="panel-fed" data-tab="fed">Federer — Early + Direction</button>
-</div>
-
-<div class="panel" role="tabpanel" id="panel-waw" aria-labelledby="tab-waw">
-<h3>Stan Wawrinka — the pace outlier</h3>
-<div class="stats">
-  <div class="stat"><span class="n">75 mph</span><span class="d">Average backhand, AO 2014–16 — top of the 60–75 mph ATP range · Hawk-Eye <span class="label meas">Measured</span></span></div>
-  <div class="stat"><span class="n">95.5 mph</span><span class="d">Fastest single backhand, AO 2021 (#7 at the event) <span class="label meas">Measured</span></span></div>
-  <div class="stat"><span class="n">~2,500 rpm</span><span class="d">Topspin backhand spin, chart c.2021 — about equal to his forehand (2,490 rpm) · secondary chart</span></div>
-  <div class="stat"><span class="n">31.3%</span><span class="d">Career charted slice share — the lowest of the three in rallies <span class="label chart">Charted</span></span></div>
-</div>
-<p><strong>Technique <span class="label coach">Coaching</span>:</strong> the biggest visible coil of the three — full unit turn, back partly to the opponent, racket high and vertical, chin over the hitting shoulder — then a drop well below the ball. Weight starts back and plants front-foot heel-to-toe through contact, front knee bent. He straightens the arm earlier in the forward swing and hinges more from the shoulder than Federer. Follow-through is long with a high vertical finish; the left hand stays <em>near the hip</em> and the hips open late — the compact counterweight, not the wide sweep.</p>
-<p><strong>Returns:</strong> despite driving rally balls, he chips most backhand returns — 68% sliced vs first serves, 40% vs second serves (charted to 2015) <span class="label chart">Charted</span> — a short, firm block from a low crouch.</p>
-<div class="warn"><strong>Unverified figure:</strong> social compilations credit Wawrinka with a 166 km/h (≈103 mph) backhand in Madrid. No Hawk-Eye or ATP primary source for that reading exists, and it exceeds every verified tournament maximum found (AO 2021 best: Shapovalov 163.2 km/h). Broadcast speed guns on single shots are not calibrated tournament tracking. The defensible statement: verified fastest 95.5 mph (AO 2021), with the highest average — 75 mph — in the AO 2014–16 dataset.</div>
-</div>
-
-<div class="panel" role="tabpanel" id="panel-dim" aria-labelledby="tab-dim" hidden>
-<h3>Grigor Dimitrov — the spin + slice outlier</h3>
-<div class="stats">
-  <div class="stat"><span class="n">2,625 rpm</span><span class="d">Topspin backhand average, 52 weeks to Dec 2024 vs tour average 1,839 rpm · ATP Infosys <span class="label meas">Measured</span></span></div>
-  <div class="stat"><span class="n">95.9 mph</span><span class="d">Fastest single backhand, AO 2021 (#5) — faster than Wawrinka's at that event <span class="label meas">Measured</span></span></div>
-  <div class="stat"><span class="n">~55%</span><span class="d">Charted slice share of backhands (Federer 37%, Wawrinka 31%) <span class="label chart">Charted</span></span></div>
-  <div class="stat"><span class="n">71%</span><span class="d">Slice share in Wimbledon 2026 R3 (81 of 114 backhands) vs a 26% men's average <span class="label chart">Charted</span></span></div>
-</div>
-<p><strong>Surface-by-surface spin</strong> (Top-10 comparison, 3 years to Oct 2024, ATP Infosys TDI via secondary citation) <span class="label meas">Measured</span>: <strong>2,681 rpm clay · 2,580 indoor · 2,576 outdoor hard · 2,399 grass</strong> — the heaviest backhand in the Top 10 on every surface.</p>
-<p><strong>Technique <span class="label coach">Coaching</span>:</strong> shoulder-led takeback with the other hand on the throat, closed-stance base, contact in front of the front leg, and a distinctive finish — arms split wide in opposite directions, chest open, back leg kicking up for balance. Forum analyses note late arm straightening (the arm stays bent well into the forward swing, like Federer), which demands precise timing. No verified career or event average backhand speed was found for Dimitrov — he was not in the AO 2021 top-10 averages — so none is published here.</p>
-<p><strong>The honest caveat:</strong> the slice-first game is the model, not the drive. Charting shows the topspin backhand can be a liability under heavy pressure, and his ATP bio lists the down-the-line backhand as his favourite shot — a preference, not a frequency; no verified DTL% exists.</p>
-</div>
-
-<div class="panel" role="tabpanel" id="panel-fed" aria-labelledby="tab-fed" hidden>
-<h3>Roger Federer — the early-contact / direction outlier</h3>
-<div class="stats">
-  <div class="stat"><span class="n">66.1 mph</span><span class="d">Average backhand, ATP 2018–2020 <span class="label meas">Measured</span></span></div>
-  <div class="stat"><span class="n">2,653 rpm</span><span class="d">Topspin average, Wimbledon 2016 · Hawk-Eye <span class="label meas">Measured</span></span></div>
-  <div class="stat"><span class="n">29%</span><span class="d">Down-the-line share of rally backhands, 20 matches 2018–19, vs 24% for opponents; 47% crosscourt vs their 55% <span class="label meas">Measured</span></span></div>
-  <div class="stat"><span class="n">37.0%</span><span class="d">Career charted slice share <span class="label chart">Charted</span></span></div>
-</div>
-<p><strong>Technique <span class="label coach">Coaching</span>:</strong> compact loop with the racket just above shoulder height, head still, contact early and in front — on the rise or from deep with the same swing path. High finish above the shoulder with the left arm out and behind as counterbalance. The slice works as rally reset, short draw-in and approach shot; in one 2017 match vs Zverev he sliced 64% of backhand returns.</p>
-<p>Full phase-by-phase breakdown: <a href="https://protennis-player.github.io/research/federer-one-handed-backhand-research.html">Federer One-Handed Backhand — Deep Research</a>. See also <a href="https://protennis-player.github.io/research/musetti-one-handed-backhand-research.html">Musetti's one-handed backhand research</a> for the modern heavy-topspin variant.</p>
-<p class="small"><strong>Method warning:</strong> a 548 rpm figure for Federer's backhand in ATP 2018–2020 reporting is incompatible with the ~2,650 rpm topspin averages and must be a net-spin average including slices. Never quote it as topspin rpm.</p>
-</div>
-
-<h3>Side-by-side</h3>
-<table>
-<thead><tr><th>Metric</th><th>Dimitrov</th><th>Wawrinka</th><th>Federer</th></tr></thead>
-<tbody>
-<tr><td data-l="Metric"><strong>Average BH speed</strong></td><td data-l="Dimitrov">No verified average found — do not estimate</td><td data-l="Wawrinka"><strong>75 mph</strong>, AO 2014–16 (top of 60–75 range)</td><td data-l="Federer"><strong>66.1 mph</strong>, ATP 2018–2020</td></tr>
-<tr><td data-l="Metric"><strong>Fastest single BH</strong></td><td data-l="Dimitrov"><strong>95.9 mph</strong> (154.3 km/h), AO 2021</td><td data-l="Wawrinka"><strong>95.5 mph</strong> (153.8 km/h), AO 2021</td><td data-l="Federer">Not in AO 2021 top-10 fastest list</td></tr>
-<tr><td data-l="Metric"><strong>Topspin spin</strong></td><td data-l="Dimitrov"><strong>2,625 rpm</strong> (52 wks to Dec 2024); heaviest in Top 10 on all surfaces</td><td data-l="Wawrinka">~2,500 rpm (chart c.2021, secondary)</td><td data-l="Federer"><strong>2,653 rpm</strong>, Wimbledon 2016</td></tr>
-<tr><td data-l="Metric"><strong>Down-the-line %</strong></td><td data-l="Dimitrov">No verified figure</td><td data-l="Wawrinka">No career figure; 73% crosscourt in one reported match</td><td data-l="Federer"><strong>29%</strong> (20 matches, 2018–19) vs opponents' 24%</td></tr>
-<tr><td data-l="Metric"><strong>Slice share</strong></td><td data-l="Dimitrov"><strong>~55%</strong> charted; 71% in Wimbledon 2026 R3</td><td data-l="Wawrinka"><strong>31.3%</strong> career charted; 68% of returns vs 1st serve sliced</td><td data-l="Federer"><strong>37.0%</strong> career charted</td></tr>
-<tr><td data-l="Metric"><strong>Archetype</strong></td><td data-l="Dimitrov">Slice variety + heavy topspin when he drives</td><td data-l="Wawrinka">Heavier drive — pace + spin through high balls</td><td data-l="Federer">Early contact, direction change, slice as mix-up/approach</td></tr>
-</tbody>
-</table>
-<p class="small">Sources: Tennis Australia Hawk-Eye (AO 2014–16); AO 2021 official stats via compilation; ATP Infosys / Beyond The Numbers; ESPN/Hawk-Eye Wimbledon 2016; Match Charting Project; Brain Game / ESPN Wimbledon 2026. Always cite the dataset with the number — e.g., one ATP-derived table lists Basilashvili's average at 71.2 mph (2018–20) while AO 2021 lists 79.6 mph; different shot inclusion and events, not the same metric.</p>
-
-<h2>Grip comparison — read the confidence labels</h2>
-<p>All bevels below are <strong>photo-estimated by coaches</strong>. No player has published their own grip specification, and none was measured holding the racket for researchers.</p>
-<table>
-<thead><tr><th>Player</th><th>Grip</th><th>Confidence</th></tr></thead>
-<tbody>
-<tr><td data-l="Player"><strong>Federer</strong></td><td data-l="Grip">Eastern backhand — base index knuckle + heel pad on <strong>bevel 1</strong>; index finger slightly separated, pistol-style. Slice shifts toward bevel 2 (continental).</td><td data-l="Confidence">Two independent photo guides agree <span class="label coach">Coaching, photo — high agreement</span></td></tr>
-<tr><td data-l="Player"><strong>Wawrinka</strong></td><td data-l="Grip"><strong>Modified</strong> Eastern — knuckle <strong>between bevels 1–2</strong>, heel pad on <strong>bevel 8</strong>, hammer-style fingers. If anything marginally <em>less</em> extreme than Federer's full bevel-1 Eastern, though the heel pad makes it play stronger.</td><td data-l="Confidence">One detailed source; forums disagree; Clarke: mid-spectrum <span class="label coach">Coaching, photo — moderate</span></td></tr>
-<tr><td data-l="Player"><strong>Dimitrov</strong></td><td data-l="Grip"><strong>Unknown.</strong> A careful traced-footage site explicitly declines to give a grip for lack of a credible source. Forum claims conflict — “very light Eastern” vs “continental / very weak Eastern”. Clarke groups him at the conservative end with Federer and Haas.</td><td data-l="Confidence">Conflicting — <strong>no bevel is published on this page</strong></td></tr>
-</tbody>
-</table>
-<p>General principle <span class="label coach">Coaching</span>: a more extreme Eastern closes the face, suits higher balls and steeper swing paths; conservative grips suit lower balls and flatter drives. Heel-pad position changes how “extreme” a grip plays even with the same knuckle bevel — which is why single-bevel labels mislead.</p>
-
-<h2>The peer-reviewed frame</h2>
-<p>These studies measured <em>other</em> players — collegiate, state-ranked, junior and coach samples. No peer-reviewed study has measured Federer, Wawrinka or Dimitrov themselves. Any per-player joint angle would be invented.</p>
-<ul>
-<li><strong>Genevois et al. 2015</strong> (review, J Sports Sci Med): the 1HBH is driven by upper-limb segmental rotations; the 2HBH by trunk rotation. Racquet/ball velocities are comparable across techniques in elite/national samples. Elbow at impact <strong>~164° topspin / ~170° backspin — not locked</strong>. Power sequence includes elbow extension + forearm supination, wrist extension + radial deviation.</li>
-<li><strong>Reid &amp; Elliott 2002</strong> (Sports Biomechanics; 18 male collegiate players): backswing shoulder alignment larger in the 1BH (≈117° crosscourt / 121° down-the-line) than the 2BH (≈80°/87°); acceleration shoulder rotation ≈51° (1BH) vs ≈65° (2BH); impact significantly further forward in the 1BH. The often-quoted 0.59 m vs 0.40 m contact distance is <em>this collegiate sample</em>, not Federer.</li>
-<li><strong>Stepien et al. 2011</strong> (J Human Kinetics; 10 coaches, lab, sponge ball): 1BH is a 7-degree-of-freedom open chain; 2BH an 8-DOF closed chain with greater trunk contribution. No superiority verdict.</li>
-<li><strong>Ruiz-Malagón et al. 2022</strong> (20 male competition players, inertial sensors): <strong>no significant difference</strong> in ball speed or accuracy between 1BH and 2BH; the 2BH shows higher trunk/arm angular peaks, the 1BH higher arm/forearm peaks and a higher finish. (Abstract verified via index; full PDF was access-denied on retrieval.)</li>
-<li><strong>Supporting:</strong> Fanchiang et al. 2013 — trunk twist 20.1° (1BH) vs 29.4° (2BH); the 2BH needs ~12% more shoulder rotation in acceleration. Akutagawa &amp; Kojima 2005 — the front-leg hip moment dominates trunk rotation in the 1BH; the back leg in the 2BH.</li>
-</ul>
-
-<h3>Slice vs drive — measured differences</h3>
-<ul>
-<li>Elbow: slice ≈170° vs topspin ≈164° at impact — the slice is marginally straighter <span class="label bench">Benchmark</span>.</li>
-<li>Shoulder: topspin = flexion + abduction; slice = extension + abduction (King et al. 2011 via Genevois). Elbow extension supplies ≈25% of racquet velocity in the backspin 1BH.</li>
-<li>Racquet velocity is similar for topspin vs backspin 1BH in Elliott's samples — slice is a different face angle and path, not a “slow swing”. Topspin is impacted further forward than slice; grips associate accordingly (Eastern-family for topspin, continental for backspin).</li>
-<li>Slice trunk: stable at impact, shoulder alignment relatively constant into early follow-through; trunk + upper arm ≈15% of racquet velocity (Elliott &amp; Christmas 1995).</li>
-<li><strong>Not found:</strong> verified per-player slice ball-speed or spin averages for any of the three. A coaching page's claim of 5,300 rpm for Federer's slice has no primary source — unverified, not used here.</li>
-</ul>
-
-<h3>Injury and load — both findings, honestly</h3>
-<ul>
-<li>Older literature links improper 1BH mechanics to ~90% of tennis-elbow cases in players, with low incidence in two-handers. The identified faults: flexed wrist at impact, “leading elbow”, open racket face, contact low on the string bed, tight grip, wrong grip size. A short backswing roughly doubled peak impact force in one study — <strong>330 N vs 181 N</strong> <span class="label bench">Benchmark, via Genevois review</span>.</li>
-<li><strong>The update:</strong> a 2026 cross-sectional study (Colonna et al., Cureus) found elbow pain more common in one-handers in crude analysis (56.5% vs 32.9%) but <strong>no independent association after adjustment</strong> for age, sex, training volume, level and years (PR 1.08, 95% CI 0.80–1.46). Questionnaire data, not clinical diagnoses. Read together: volume, technique and equipment likely matter more than hand count alone.</li>
-<li>Shoulder: follow-through eccentric deceleration (middle deltoid, supraspinatus, infraspinatus, biceps) is a plausible overload site. No comparative 1BH vs 2BH shoulder-injury rates, and no medical data on the three named players, were found.</li>
-<li>Equipment: lower string tension reduced elbow acceleration in a 20-player recreational study (200 N &lt; 222 N &lt; 245 N). Axial spinal loads are reported <em>larger</em> in the 2BH than the 1BH (Kawasaki et al. 2005 via Genevois) — the one-hander is not uniformly “worse” for load.</li>
-</ul>
-
-<h2>Club-player translation (3.0–5.0, juniors, coaches)</h2>
-<h3>Which archetype fits you?</h3>
-<ul>
-<li><strong>Federer model — the best default for most club players.</strong> Conservative Eastern grip, compact loop, in-front contact, slice from similar preparation. Fits early ball-takers, doubles and net players, and anyone who needs a reliable slice return.</li>
-<li><strong>Wawrinka model — power base.</strong> Fits strong, well-conditioned baseliners with time to set (clay, slower hard courts, juniors with good footwork). It punishes late preparation — do not prescribe it to players who are consistently late or cannot hold a closed stance under pace.</li>
-<li><strong>Dimitrov model — slice variety.</strong> Fits touch players, grass and low-bounce courts, and players whose topspin drive breaks down under heavy balls: slice as a <em>planned</em> rally shot. Copy the tactics, not the exact drive timing — coaches flag his late straightening as a poor learner model.</li>
-</ul>
-<h3>Drills (evidence-labelled)</h3>
+<p>Ask three coaches for the perfect one-handed backhand and you will get three different answers, because the shot has three great modern models. Stan Wawrinka is the pace outlier, Grigor Dimitrov the spin-and-slice outlier, and Roger Federer the early-contact, direction-change outlier.</p>
+<p>The useful question is not who is best. It is which of their habits fits the player you actually are.</p>
+<figure><img src="../media/one-handed-backhand-elite/wawrinka-backhand.jpg" alt="Stan Wawrinka driving a one-handed backhand on clay at Roland Garros">
+<figcaption>Wawrinka: the biggest coil of the three, weight driving through the ball. Photo: Carine06, CC BY-SA 2.0, via Wikimedia Commons.</figcaption></figure>
+<h2>Wawrinka: committed weight transfer</h2>
+<p>Wawrinka's backhand averaged about 75 mph across three Australian Opens — the top of the tour range — with spin close to his forehand. The recipe is visible: the biggest coil of the three, back partly to the opponent, racket high, then a drop well below the ball and weight planting from back foot to front through contact.</p>
+<p>Copy the commitment, not the speed. His lesson for club players is that power comes from the turn and the weight transfer, and it only works when he has time to set. Rushed, even Wawrinka chips his returns — most backhand returns against first serves, in charted matches, are sliced blocks from a low crouch.</p>
+<div class="cue"><b>Try this:</b> on rally balls, freeze at the end of your turn. Chin over the front shoulder, racket high, weight back. If you cannot freeze there, you started too late to drive — slice instead.</div>
+<figure><img src="../media/one-handed-backhand-elite/dimitrov-backhand.jpg" alt="Grigor Dimitrov running to a one-handed backhand at the US Open">
+<figcaption>Dimitrov: the slice is a rally shot, not a rescue — over half his charted backhands. Photo: Ian Gampon, CC BY 2.0, via Wikimedia Commons.</figcaption></figure>
+<h2>Dimitrov: spin, slice and variety</h2>
+<p>Dimitrov's topspin backhand has been measured as the heaviest in the top ten, around 2,600 rpm against a tour average near 1,800. But the honest headline is the slice: over half of his charted backhands are slices, and in one Wimbledon match it was seven in ten.</p>
+<p>Presenting him as a topspin-drive model misleads club players. His real lesson is variety — slice as a rally shot that changes height and pace, drive as the surprise. His finish gives him away: arms split wide, chest open, back leg kicking up for balance. Beautiful, and a reminder that the chest does open on a one-hander; what good players avoid is opening before contact.</p>
+<figure><img src="../media/one-handed-backhand-elite/federer-backhand.jpg" alt="Roger Federer hitting a one-handed backhand at Wimbledon">
+<figcaption>Federer: compact preparation, head still, contact early and in front. Photo: Squeaky Knees, CC BY 2.0, via Wikimedia Commons.</figcaption></figure>
+<h2>Federer: early contact, changed direction</h2>
+<p>Federer's backhand was not the fastest — about 66 mph on average in ATP tracking — but he took it earlier than anyone and changed direction with it, sending a higher share of rally backhands down the line than his opponents managed. Compact loop, racket just above shoulder height, head still, contact in front on the rise or from deep with the same swing path.</p>
+<p>His slice did three jobs: rally reset, short ball to draw opponents in, and approach shot. For most club players, Federer is the most copyable model — early preparation and a slice with intent beat raw pace.</p>
+<h2>What all three share</h2>
+<p>Strip away the styles and the common core is small: an Eastern-family grip, a full shoulder turn set by the free hand, contact in front with the arm extended but never locked straight, and a slice they trust. Laboratory studies of one-handers agree on the arm: near-straight at impact, explicitly not locked.</p>
+<p>They also share honesty about returns. All three simplify under time pressure — chip, block, compromise grip. The highlight drive is for balls they have time on.</p>
+<h2>Common mistakes when copying them</h2>
+<div class="mistake"><h3>Locking the elbow like a lever</h3><p>None of the three hits with a rigid straight arm. Extended and soft beats locked and brittle.</p></div>
+<div class="mistake"><h3>Freezing the chest sideways</h3><p>"Never open the chest" is wrong — shoulders rotate substantially by contact. Avoid opening <em>before</em> contact, then let the finish happen.</p></div>
+<div class="mistake"><h3>Driving returns against pace</h3><p>Even Wawrinka chips most first-serve returns. Block and slice first; drive second serves when balanced.</p></div>
+<div class="mistake"><h3>Chasing pro numbers</h3><p>75 mph averages and 2,600 rpm are tour outputs. Judge your backhand by depth, contact quality and errors.</p></div>
+<div class="keys">
+<h2>5 keys to remember</h2>
 <ol>
-<li><strong>Unit-turn freeze</strong> <span class="label coach">Coaching</span> — non-dominant hand stays on the throat until the shoulders turn; chin over the hitting shoulder. Check: the turn is underway before the ball crosses the net on feeds.</li>
-<li><strong>In-front contact gate</strong> <span class="label bench">Benchmark-informed</span> — feed knee-to-waist balls; contact ahead of the hitting shoulder, arm near-straight but soft (≈164° feel, not locked). Film from the side: ball ahead of torso, upper arm not trapped.</li>
-<li><strong>Counterbalance finish</strong> <span class="label coach">Coaching</span> — hitting arm extends to target; non-dominant arm back and wide (Federer/Dimitrov version) <em>or</em> compact to the hip (Wawrinka version). Chest stops facing the contact point, head still.</li>
-<li><strong>Drive/slice same-prep</strong> <span class="label coach">Coaching</span> + <span class="label chart">Charted tactics</span> — identical unit turn, late face-angle choice; slice with a continental shift. The Dimitrov/Federer tactical model.</li>
-<li><strong>Wawrinka weight transfer</strong> <span class="label coach">Coaching</span> — back-foot load → front-foot heel-to-toe plant through contact, only on balls with time to set. From Wawrinka's camp (Magnus Norman, as reported): prepare earlier, keep the grip looser.</li>
-<li><strong>Load management</strong> <span class="label bench">Benchmark</span> — full (not abbreviated) backswing, correct grip size, no leading-elbow or wrist-flexed contact; consider lower string tension if elbow symptoms appear.</li>
+<li><b>Wawrinka for weight transfer.</b> Full coil and forward weight — only with time to set.</li>
+<li><b>Dimitrov for variety.</b> Slice as a chosen rally shot, drive as the surprise.</li>
+<li><b>Federer for early contact.</b> Compact prep, head still, change direction.</li>
+<li><b>Arm extended, never locked.</b> The shared core of all three.</li>
+<li><b>Simplify the return.</b> Chip and block against pace, like the pros do.</li>
 </ol>
-<h3>Do not copy</h3>
-<ul>
-<li>Extreme shoulder turn without the footwork to recover — the benchmark turn is already large; more is not better.</li>
-<li>A locked 180° elbow, a rigid 90° wrist “L”, or a flat inline wrist — all three extremes are criticised in coaching sources, and the locked elbow contradicts the peer-reviewed angles.</li>
-<li>Heavy grip shifts (Eastern drive ↔ continental slice) under time pressure on returns — even pros simplify: Wawrinka chips returns, Federer waits in a compromise grip on defence.</li>
-<li>Dimitrov's late-straightening timing, and Wawrinka's full-power DTL attempts from stretched or late positions — down-the-line crosses the higher net with less court. Earn it from balance.</li>
-<li>Pro spin/speed targets (2,600 rpm, 75 mph averages) as club goals. Judge contact quality, depth and error rates instead.</li>
-</ul>
-
-<h2>Sources</h2>
-<h3>Peer-reviewed (PMC / PubMed)</h3>
-<ul class="sources">
-<li>Genevois C, Reid M, Rogowski I, Crespo M. Performance Factors Related to the Different Tennis Backhand Groundstrokes: A Review. J Sports Sci Med 2015. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4306773/">pmc.ncbi.nlm.nih.gov/articles/PMC4306773</a></li>
-<li>Stępień A, Bober T, Zawadzki J. The Kinematics of Trunk and Upper Extremities in One-Handed and Two-Handed Backhand Stroke. J Hum Kinetics 2011. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3588639/">pmc.ncbi.nlm.nih.gov/articles/PMC3588639</a></li>
-<li>Ruiz-Malagón EJ et al. Kinematics differences between a one-handed and a two-handed tennis backhand using gyroscopes. Int J Racket Sports Sci 2022. <a href="https://digibug.ugr.es/bitstream/handle/10481/76982/v4n1a3.pdf?sequence=1&amp;isAllowed=y">digibug.ugr.es (PDF, index-verified)</a></li>
-<li>Kelley JD et al. Electromyographic and cinematographic analysis of elbow function in tennis players with lateral epicondylitis. Am J Sports Med 1994. <a href="https://pubmed.ncbi.nlm.nih.gov/8037277/">pubmed.ncbi.nlm.nih.gov/8037277</a></li>
-<li>Colonna S et al. Association Between Backhand Technique and Prevalence of Dominant-Arm Elbow Pain and Low Back Pain. Cureus 2026. <a href="https://sports_medicine.cureus.com/articles/475475-association-between-the-backhand-technique-and-the-prevalence-of-dominant-arm-elbow-pain-and-low-back-pain-in-tennis-players-a-cross-sectional-study.pdf">sports_medicine.cureus.com (PDF, index-verified)</a></li>
-</ul>
-<h3>Primary tracking (via official / secondary reporting, as labelled)</h3>
-<ul class="sources">
-<li>Tennis Australia Game Insight Group, AO Hawk-Eye backhand speeds 2014–2016. <a href="http://on-the-t.github.io/2016/10/22/AOLeaderboard-Backhand-Speed/">on-the-t.github.io/2016/10/22/AOLeaderboard-Backhand-Speed</a></li>
-<li>Australian Open 2021 official speed stats (compilation). <a href="https://toomanyrackets.com/backhand-speeds-in-pro-tennis/">toomanyrackets.com/backhand-speeds-in-pro-tennis</a></li>
-<li>ESPN / Hawk-Eye Innovations, Wimbledon 2016 top-5s. <a href="https://www.espn.ph/tennis/story/_/id/16979897/wimbledon-men-2016-5-fascinating-top-5s">espn.ph — Wimbledon men 2016: 5 fascinating top 5s</a></li>
-<li>ATP Beyond The Numbers (O'Shannessy) 2018–2020 backhand speed/spin, via TennisWorldUSA. <a href="https://www.tennisworldusa.org/tennis/news/ATP_Tennis/87421/who-among-roger-federer-nadal-and-djokovic-has-the-most-powerful-backhand/">tennisworldusa.org — Federer/Nadal/Djokovic backhand power</a></li>
-<li>Infosys ATP Beyond The Numbers, Federer 20-match Hawk-Eye direction analysis 2018–19 (mirror). <a href="https://www.tenniscourtsmap.com/forehands-hunting-backhands-through-a-federer-lens/">tenniscourtsmap.com — Federer lens</a></li>
-<li>ATP Infosys Beyond The Numbers, Top-10 groundstroke spin/speed Oct 2024 (Dimitrov figures via Dominating Tennis). <a href="https://www.dominatingtennis.com/pros/dimitrov/backhand">dominatingtennis.com/pros/dimitrov/backhand</a></li>
-</ul>
-<h3>Charting</h3>
-<ul class="sources">
-<li>Tennis Abstract / Match Charting Project, rally statistics (BH slice %). <a href="https://www.tennisabstract.com/blog/category/rally-statistics/">tennisabstract.com/blog/category/rally-statistics</a></li>
-<li>ESPN / Brain Game Tennis, Wimbledon slice analysis, Jul 2026. <a href="https://www.espn.ph/tennis/story/_/id/49291929/wimbledon-slice-novak-djokovic-grigor-dimitrov-matteo-berrettini">espn.ph — Wimbledon slice: Djokovic, Dimitrov, Berrettini</a></li>
-<li>Dominating Tennis traced-footage pages (Dimitrov / Wawrinka), citing Sackmann / Yandell. <a href="https://www.dominatingtennis.com/pros/wawrinka/backhand">dominatingtennis.com/pros/wawrinka/backhand</a></li>
-</ul>
-<h3>Coaching / photo analysis (labelled as such)</h3>
-<ul class="sources">
-<li>TennisCraft, Federer Grip Guide (photo bevel analysis). <a href="https://www.tenniscraft.nyc/blog/roger-federer-grip-guide">tenniscraft.nyc/blog/roger-federer-grip-guide</a></li>
-<li>Sports Centaur, Federer Backhand Grip Analysis. <a href="https://sportscentaur.com/federer-backhand-grip-the-full-analysis/">sportscentaur.com/federer-backhand-grip-the-full-analysis</a></li>
-<li>Sports Centaur, Wawrinka Backhand Grip Analysis. <a href="https://sportscentaur.com/wawrinka-backhand-grip-analysis/">sportscentaur.com/wawrinka-backhand-grip-analysis</a></li>
-<li>Clarke H. The One-Handed Backhand (2024). <a href="https://mickmars.s3.uk.io.cloud.ovh.net/the-one-handed-backhand-by-hugh-clarke.html">mickmars.s3.uk.io.cloud.ovh.net — index-verified only</a></li>
-<li>Feel Tennis, One-Handed Backhand Top View. <a href="https://www.feeltennis.net/one-handed-backhand-topview/">feeltennis.net/one-handed-backhand-topview</a></li>
-</ul>
-<h3>Site model (not endorsed as biomechanics)</h3>
-<ul class="sources">
-<li>TennisKB, 135° Contact Angle page. <a href="https://tenniskb.github.io/stroke-analysis/biomechanics/backhand-135-degree-contact-biomechanics/">tenniskb.github.io — backhand 135° contact biomechanics</a></li>
-</ul>
-<h3>Related deep research on this site</h3>
-<ul class="sources">
-<li><a href="https://protennis-player.github.io/research/federer-one-handed-backhand-research.html">Federer One-Handed Backhand — Deep Research</a></li>
-<li><a href="https://protennis-player.github.io/research/musetti-one-handed-backhand-research.html">Musetti One-Handed Backhand — Deep Research</a></li>
-</ul>
-
-<footer>
-<p>Research compiled 28 Nov 2026 from the sources above. Player-specific tracking is labelled separately from lab benchmarks and coaching opinion throughout; unverified claims are named as such rather than repeated. Video: Tennis TV via Facebook.</p>
-</footer>
 </div>
+<p>Pick your model by your strengths: strong legs and time, choose Wawrinka's commitment; good hands, choose Dimitrov's variety; quick eyes, choose Federer's early contact. The preparation underneath is the same.</p>
+<p class="sources">Friendly rewrite of our earlier deep-research page, drawing on Hawk-Eye and ATP Infosys tracking, Match Charting Project data, and one-hander biomechanics research by Genevois and colleagues. Photos credited in captions.</p>
 
-<script>
-(function(){
-  var tabs = document.querySelectorAll('[role="tab"]');
-  function select(btn){
-    tabs.forEach(function(t){
-      var on = t === btn;
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-      var panel = document.getElementById(t.getAttribute('aria-controls'));
-      if (panel) panel.hidden = !on;
-    });
-  }
-  tabs.forEach(function(t){
-    t.addEventListener('click', function(){ select(t); });
-  });
-})();
-</script>
-<nav class="post-nav">
-  <a href="index.html">&larr; Research Index</a>
-  <a href="index.html">All Research</a>
-  <a href="volley-direction-carving.html">Modern Volley Control &rarr;</a>
-</nav>
-<footer class="tu-footer">
-  <p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
-  <p class="meta">Tennis Unified Library · Tennis Future Lab · Research Index</p>
-</footer>
+</div>
+</div>
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Research navigation">
+      <a href="index.html">← Research Index</a>
+      <a href="index.html">All Research</a>
+      <a href="index.html">All Research →</a>
+    </nav>
+    <footer class="tu-footer">
+      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Future Lab · <a href="index.html">Research Index</a></div>
+    </footer>
+  </div>
 </body>
 </html>
