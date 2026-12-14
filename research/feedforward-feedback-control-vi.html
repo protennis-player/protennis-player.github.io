@@ -1,452 +1,216 @@
 <!doctype html>
 <html lang="vi">
-  <head>
-<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<head>
 <link rel="stylesheet" href="../styles.css">
-<link rel="canonical" href="https://protennis-player.github.io/research/feedforward-feedback-control-vi.html">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Chờ, rồi bùng nổ: Cách các tay vợt chuyên nghiệp thực sự đọc bóng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#eef2ec; --ink:#1a241c; --muted:#5a6b5e; --line:#d8ddd4;
+  --accent:#1f5c3a; --accent2:#b7792b; --accent-soft:#e3efe6; --warn:#8a2f1f; --warn-bg:#fbeae6;
+  --tag-peer:#1f5c3a; --tag-track:#7a4d12; --tag-coach:#315a7a;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121713; --surface:#1b221c; --surface2:#222b23; --ink:#eef2ec; --muted:#a8b8ab; --line:#334037; --accent:#7bc99a; --accent2:#e0a84f; --accent-soft:#24382a; --warn:#ff9a86; --warn-bg:#3a211c; --tag-peer:#7bc99a; --tag-track:#e0a84f; --tag-coach:#8fc1e8; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.15;margin:0}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+.hero{padding:36px 0 8px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:700;margin:10px 0 12px;max-width:18ch}
+.lede{font-size:1.15rem;color:var(--muted);max-width:68ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.meta span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.85rem}
+section{margin-top:44px}
+section>h2{font-size:1.7rem;margin-bottom:6px}
+section>p.intro{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h3{font-size:1.1rem;margin-bottom:8px}
+.card p{margin:0 0 8px}
+.video-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.video-card video{width:100%;display:block;background:#000;aspect-ratio:9/16;max-height:560px;object-fit:contain}
+.video-body{padding:14px 16px}
+.video-body h3{font-size:1.05rem}
+.video-body p{color:var(--muted);font-size:.93rem;margin:6px 0 10px}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;background:var(--accent);color:#10160f;text-decoration:none;font-weight:700;font-size:.92rem}
+@media(prefers-color-scheme:dark){.btn{color:#0f1a12}}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.sheet{width:100%;border-radius:var(--radius);border:1px solid var(--line);display:block}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid var(--line);margin-bottom:8px;font-weight:500}
+.tag.peer{color:var(--tag-peer);border-color:var(--tag-peer)}
+.tag.track{color:var(--tag-track);border-color:var(--tag-track)}
+.tag.coach{color:var(--tag-coach);border-color:var(--tag-coach)}
+.tag.warn{color:var(--warn);border-color:var(--warn)}
+.takeaways{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.takeaways{grid-template-columns:1fr}}
+.take{border-top:3px solid var(--accent);background:var(--surface);padding:16px;border-radius:0 0 var(--radius) var(--radius);border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.take strong{display:block;font-size:1.02rem;margin-bottom:6px}
+.take p{margin:0;color:var(--muted);font-size:.96rem}
+.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+@media(max-width:760px){.statrow{grid-template-columns:1fr 1fr}}
+.stat{background:var(--accent-soft);border-radius:var(--radius);padding:16px;text-align:center}
+.stat b{display:block;font-family:"Fraunces",serif;font-size:1.7rem;line-height:1}
+.stat span{display:block;font-size:.82rem;color:var(--muted);margin-top:6px}
+.phase{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.phase-num{width:48px;height:48px;border-radius:50%;background:var(--accent);color:#10160f;display:flex;align-items:center;justify-content:center;font-family:"Fraunces",serif;font-weight:700;font-size:1.2rem}
+@media(prefers-color-scheme:dark){.phase-num{color:#0f1a12}}
+.phase h3{font-size:1.2rem;margin-bottom:4px}
+.phase p{margin:0 0 8px}
+.phase ul{margin:6px 0;padding-left:20px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:.95rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--surface2);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+caption{text-align:left;font-weight:700;padding:10px 2px}
+.note{background:var(--surface2);border-radius:var(--radius);padding:14px 16px;font-size:.94rem;margin:14px 0}
+.warnbox{background:var(--warn-bg);border:1px solid var(--warn);border-radius:var(--radius);padding:16px 18px}
+.warnbox h3{color:var(--warn)}
+.warnbox ul{margin:8px 0;padding-left:20px}
+.drill{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.drill-num{flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700}
+ol.sources{padding-left:22px}
+ol.sources li{margin-bottom:10px;font-size:.95rem}
+.small{font-size:.88rem;color:var(--muted)}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.9rem}
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:6px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px;display:flex;align-items:center}
+
+/* Header/hero legibility fix (2026-12-03): styles.css is a dark theme - its .hero p / .meta rules use pale var(--ink-muted), and its .brand / .site-nav a.active use var(--accent), which this light template redefines to dark green. Without these, the hero lede + meta chips are pale-on-light and the brand/active nav are dark-on-dark. */
+.hero p.lede{color:var(--ink)}
+.meta{color:var(--ink)}
+.site-top .brand,.site-top .site-nav a.active{color:#d4ff14}
+.site-top .site-nav a:hover{color:#edf4f7}
+.site-top .site-right{color:#c3d2dc}
+</style>
+<style>
+.article{max-width:760px;margin:0 auto}
+.article p{font-size:1.06rem;margin:0 0 16px}
+.article h2{margin:40px 0 12px}
+figure{margin:26px 0}
+figure img{width:100%;border-radius:var(--radius);border:1px solid var(--line)}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:8px}
+.cue{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;padding:14px 18px;margin:20px 0}
+.cue b{color:var(--accent)}
+.keys{background:var(--surface);border:2px solid var(--accent);border-radius:var(--radius);padding:22px 26px;margin:36px 0}
+.keys h2{margin-top:0}
+.keys ol{margin:0;padding-left:22px}
+.keys li{margin:10px 0;font-size:1.05rem}
+.mistake{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin:14px 0}
+.mistake h3{margin-bottom:6px}
+.mistake p{margin:0;color:var(--muted)}
+.sources{font-size:.9rem;color:var(--muted);margin-top:36px}
+</style>
 <link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/feedforward-feedback-control.html">
 <link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/feedforward-feedback-control-vi.html">
 <link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/feedforward-feedback-control.html">
-<style>
-.breadcrumb,.breadcrumb a,.tu-footer,.tu-footer p,.tu-footer a{color:#54656f}
-h1{color:#14201a}
-@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a,.tu-footer,.tu-footer p,.tu-footer a{color:#a7b7c2}h1{color:#edf4f7}}
-</style>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="data:," />
-    <title>Điều khiển Feedforward &amp; Feedback trong quần vợt — Nghiên cứu chuyên sâu</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
-    <style>
-      :root {
-        color-scheme: light dark;
-        --bg: #f7f7f4;
-        --surface: #ffffff;
-        --surface-2: #eef1ea;
-        --ink: #1c2419;
-        --ink-soft: #45503f;
-        --line: #d5dbcd;
-        --accent: #2e6b34;
-        --accent-ink: #ffffff;
-        --amber: #9a6206;
-        --amber-bg: #faf0da;
-        --red: #9c2b1e;
-        --red-bg: #fbeae6;
-        --green-bg: #e6f0e2;
-        --mono: "IBM Plex Mono", ui-monospace, monospace;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #12160f;
-          --surface: #1b2117;
-          --surface-2: #232b1e;
-          --ink: #eef2e6;
-          --ink-soft: #b9c4ac;
-          --line: #39432f;
-          --accent: #7fc487;
-          --accent-ink: #10160e;
-          --amber: #e8b45a;
-          --amber-bg: #33290f;
-          --red: #f0927f;
-          --red-bg: #38201a;
-          --green-bg: #22331f;
-        }
-      }
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-        font-family: "Source Serif 4", Georgia, serif;
-        font-size: 1.06rem;
-        line-height: 1.62;
-      }
-      .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px 72px; }
-      h1, h2, h3, .sans { font-family: "Archivo", system-ui, sans-serif; }
-      h1 { font-size: clamp(1.9rem, 5.4vw, 3rem); line-height: 1.08; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 14px; }
-      h2 { font-size: clamp(1.35rem, 3.4vw, 1.8rem); font-weight: 700; line-height: 1.2; margin: 0 0 12px; }
-      h3 { font-size: 1.08rem; font-weight: 700; margin: 0 0 6px; }
-      p { margin: 0 0 14px; }
-      a { color: var(--accent); text-underline-offset: 3px; }
-      .kicker {
-        font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.14em;
-        text-transform: uppercase; color: var(--accent); margin: 0 0 10px;
-      }
-      header.hero { padding: 44px 0 8px; }
-      .lede { font-size: 1.18rem; color: var(--ink-soft); max-width: 46em; }
-      .meta-line { font-family: var(--mono); font-size: 0.82rem; color: var(--ink-soft); margin-top: 16px; }
-      section { margin-top: 52px; }
-      .sec-head { border-top: 3px solid var(--accent); padding-top: 18px; margin-bottom: 6px; }
-      .sec-num { font-family: var(--mono); font-size: 0.8rem; color: var(--accent); letter-spacing: 0.12em; }
-
-      /* Videos */
-      .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
-      @media (max-width: 640px) { .video-grid { grid-template-columns: 1fr; } }
-      figure.vid { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-      figure.vid video { width: 100%; display: block; aspect-ratio: 9 / 16; max-height: 560px; background: #000; object-fit: contain; }
-      figcaption { padding: 12px 14px; font-size: 0.92rem; color: var(--ink-soft); }
-      figcaption strong { color: var(--ink); font-family: "Archivo", sans-serif; font-size: 0.95rem; }
-      .limits {
-        margin-top: 16px; background: var(--amber-bg); border: 1px solid var(--line);
-        border-radius: 10px; padding: 14px 16px; font-size: 0.97rem;
-      }
-      .limits strong { font-family: "Archivo", sans-serif; color: var(--amber); }
-
-      /* Takeaways */
-      .takeaways { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 12px; }
-      .takeaways li {
-        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
-        padding: 14px 16px 14px 52px; position: relative;
-      }
-      .takeaways .n {
-        position: absolute; left: 14px; top: 13px; font-family: var(--mono);
-        font-weight: 600; color: var(--accent); font-size: 1.05rem;
-      }
-      .takeaways strong { font-family: "Archivo", sans-serif; }
-
-      /* Verdict chips */
-      .chip {
-        display: inline-block; font-family: var(--mono); font-size: 0.72rem; font-weight: 600;
-        letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px;
-        vertical-align: 2px; margin-left: 8px; white-space: nowrap;
-      }
-      .chip.ok { background: var(--green-bg); color: var(--accent); }
-      .chip.mid { background: var(--amber-bg); color: var(--amber); }
-      .chip.no { background: var(--red-bg); color: var(--red); }
-      h3 .chip, h3 .tag { white-space: normal; }
-
-      .claim {
-        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
-        padding: 18px; margin-top: 14px;
-      }
-      .claim .old {
-        font-style: italic; color: var(--ink-soft); border-left: 3px solid var(--line);
-        padding-left: 12px; margin: 0 0 12px;
-      }
-      .claim p:last-child { margin-bottom: 0; }
-      .rewrite {
-        background: var(--surface-2); border-radius: 8px; padding: 12px 14px; margin-top: 12px; font-size: 0.98rem;
-      }
-      .rewrite strong { font-family: "Archivo", sans-serif; font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 4px; }
-
-      /* Tables — stack on phones */
-      .tbl { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.98rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-      .tbl th, .tbl td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
-      .tbl th { font-family: "Archivo", sans-serif; font-size: 0.82rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-soft); background: var(--surface-2); }
-      .tbl tr:last-child td { border-bottom: none; }
-      .tbl td.num { font-family: var(--mono); font-weight: 600; white-space: nowrap; }
-      @media (max-width: 620px) {
-        .tbl, .tbl tbody, .tbl tr, .tbl td { display: block; width: 100%; }
-        .tbl thead { display: none; }
-        .tbl tr { border-bottom: 2px solid var(--line); padding: 6px 0; }
-        .tbl td { border-bottom: none; padding: 4px 14px; }
-        .tbl td.num { white-space: normal; }
-        .tbl td::before {
-          content: attr(data-l); display: block; font-family: "Archivo", sans-serif;
-          font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft);
-        }
-      }
-      .note { font-size: 0.92rem; color: var(--ink-soft); }
-      .tag { font-family: var(--mono); font-size: 0.74rem; padding: 2px 7px; border-radius: 5px; background: var(--surface-2); color: var(--ink-soft); white-space: nowrap; }
-
-      /* Timeline */
-      .timeline { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
-      .tl-row { display: grid; grid-template-columns: 118px 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--line); align-items: baseline; }
-      .tl-row:last-child { border-bottom: none; }
-      .tl-t { font-family: var(--mono); font-weight: 600; color: var(--accent); font-size: 0.98rem; white-space: nowrap; }
-      .tl-row p { margin: 0; font-size: 0.98rem; }
-      @media (max-width: 520px) { .tl-row { grid-template-columns: 92px 1fr; } }
-
-      /* Stat band */
-      .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 16px; }
-      .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
-      .stat .big { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 1.55rem; color: var(--accent); line-height: 1.1; }
-      .stat .lbl { font-size: 0.88rem; color: var(--ink-soft); margin-top: 4px; }
-
-      ul.tight { margin: 8px 0 14px; padding-left: 1.25em; }
-      ul.tight li { margin-bottom: 8px; }
-      .drill { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-top: 12px; }
-      .drill p:last-child { margin-bottom: 0; }
-      .dont { border-color: var(--red); }
-      .callout { background: var(--green-bg); border-radius: 10px; padding: 16px 18px; margin-top: 14px; }
-      .callout p:last-child { margin-bottom: 0; }
-      .sources { font-size: 0.94rem; }
-      .sources li { margin-bottom: 9px; overflow-wrap: anywhere; }
-      footer { margin-top: 60px; border-top: 1px solid var(--line); padding-top: 18px; font-size: 0.9rem; color: var(--ink-soft); }
-      .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-      .toc a {
-        font-family: "Archivo", sans-serif; font-size: 0.85rem; font-weight: 600;
-        text-decoration: none; background: var(--surface); border: 1px solid var(--line);
-        color: var(--ink); border-radius: 999px; padding: 8px 14px; min-height: 36px;
-        display: inline-flex; align-items: center;
-      }
-    </style>
-  </head>
-  <body>
-<header class="site-top">
-<span class="site-brand"><img src="../assets/tfl_logo.png" alt="Tennis Future Lab logo"><span>Tennis Future Lab</span></span>
-<nav class="site-nav" aria-label="Chính">
-<a href="../index-vi.html">Nghiên cứu quần vợt</a>
-<a href="index-vi.html" class="active">Mục lục nghiên cứu</a>
-<a href="../index-vi.html#stroke-guides">Hướng dẫn cú đánh</a>
-<a href="taichi-volley-vi.html">Volley Thái Cực</a>
-<a href="../podcast/index-vi.html">Podcast</a><a href="../library/index-vi.html">Thư Viện Tennis Unified</a>
-<span class="lang-toggle"><a href="feedforward-feedback-control.html">EN</a> | <a href="feedforward-feedback-control-vi.html" aria-current="page">VI</a></span>
-</nav>
-<div class="site-right">Tennis Future Lab</div>
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1{color:#14201a}}</style>
+</head>
+<body>
+  <header class="site-top">
+    <span class="brand">Tennis Future Lab</span>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../index.html">Tennis Research</a>
+      <a class="active" href="index.html">Research Index</a>
+      <a href="../index.html#stroke-guides">Stroke Guides</a>
+      <a href="taichi-volley.html">Taichi Volley</a>
+      <a href="../podcast/index.html">Podcast</a><a href="../library/index.html">Tennis Unified Library</a>
+      <span class="lang-toggle"><a href="feedforward-feedback-control.html">EN</a> | <a href="feedforward-feedback-control-vi.html" aria-current="page">VI</a></span>
+          </nav>
+    <div class="site-right">Tennis Future Lab</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Đọc bóng</div>
+  </div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Đỡ giao bóng · Dự đoán · Bài huấn luyện</div>
+  <h1>Chờ, rồi bùng nổ: Cách các tay vợt chuyên nghiệp thực sự đọc bóng</h1>
+  <p class="lede">Các tay vợt đỉnh cao không đoán sớm. Họ chuẩn bị trung lập, nhảy tách chân đúng lúc bạn đánh, và quyết định dựa trên đường bay đầu tiên của bóng — muộn hơn bạn nghĩ, và nhanh hơn mọi người.</p>
 </header>
-<nav class="breadcrumb"><a href="../index-vi.html">Nghiên cứu quần vợt</a> / <a href="index-vi.html">Mục lục nghiên cứu</a> / Hệ thống điều khiển Feedforward &amp; Feedback trong cơ sinh học quần vợt</nav>
-    <div class="wrap">
+<div class="article">
 
-      <header class="hero">
-        <p class="kicker">Nghiên cứu chuyên sâu · Điều khiển vận động</p>
-        <h1>Điều khiển Feedforward &amp; Feedback trong quần vợt: Điều thực sự được đo lường</h1>
-        <p class="lede">Câu chuyện chuẩn mực cho rằng các tay vợt đỉnh cao dự đoán trái bóng và lập trình sẵn cú vung của mình. Hồ sơ đo lường lại cho thấy điều thú vị hơn: các chuyên gia phần lớn <em>chờ đợi</em> — họ chuẩn bị ở thế trung lập, thực hiện bước nhảy tách chân tại thời điểm đối thủ chạm bóng, và cam kết theo đường bay sớm của bóng, muộn hơn và nhanh hơn mọi người khác. Trang này tách các phép đo quần vợt khỏi lý thuyết phòng thí nghiệm vay mượn, và chỉ giữ lại những gì bằng chứng thực sự nâng đỡ được.</p>
-        <p class="meta-line">Bằng chứng được xác minh ngày 28 tháng Mười Một 2026 · Quần thể hoặc cơ sở bằng chứng được ghi nhãn kèm mỗi con số · Diễn giải cho cấp câu lạc bộ 3.0–5.0 NTRP</p>
-        <nav class="toc" aria-label="Mục lục">
-          <a href="#video">Video</a>
-          <a href="#takeaways">Điểm chính</a>
-          <a href="#budgets">Ngân sách thời gian</a>
-          <a href="#timeline">Dòng thời gian phản ứng</a>
-          <a href="#anticipation">Dự đoán</a>
-          <a href="#cues">Nắm bắt tín hiệu</a>
-          <a href="#feedback">Giới hạn của feedback</a>
-          <a href="#training">Huấn luyện tri giác</a>
-          <a href="#drills">Bài tập</a>
-          
-          <a href="#sources">Nguồn</a>
-        </nav>
-      </header>
+<p>Xem một tay vợt đỡ giao bóng giỏi, trông như họ đọc được suy nghĩ. Bóng vừa rời vợt là họ đã di chuyển đúng hướng, như thể đã biết trước. Rất dễ muốn bắt chước bằng cách đoán sớm hơn — nghiêng người, gian lận vị trí, xuất phát trước.</p>
+<p>Điều bất ngờ từ các số đo: các tay vợt chuyên nghiệp phần lớn <em>chờ đợi</em>. Di chuyển trước khi đối thủ đánh rất hiếm ở đẳng cấp cao nhất, và khi nó xảy ra, đó thường là dấu hiệu của thế bí, không phải thiên tài. Kỹ năng thật sự là tư thế bắt đầu trung lập, bước nhảy tách chân đúng thời điểm, và bước đầu tiên cực nhanh khi bóng cho biết sự thật.</p>
 
-      <!-- 1. VIDEO FIRST -->
-      <section id="video">
-        <div class="sec-head"><span class="sec-num">01</span><h2>Xem trước: đọc bóng, chờ đợi, điều chỉnh</h2></div>
-        <p>Carlos Alcaraz vs Frances Tiafoe, Nitto ATP Finals, Turin — cùng tuyển tập đường bóng được dùng trong <a href="https://protennis-player.github.io/research/alcaraz-pattern-play-research-vi.html">nghiên cứu lối chơi theo mẫu của Alcaraz</a> đi kèm. Hãy quan sát Alcaraz hiếm khi cam kết về một phía trước thời điểm Tiafoe chạm bóng đến mức nào, và phần lớn công việc diễn ra ở bước đầu tiên cùng các bước tạo khoảng cách <em>sau</em> đó. Đó chính là mẫu hình mà các phép đo dưới đây mô tả.</p>
-        <div class="video-grid">
-          <figure class="vid">
-            <video controls preload="metadata" poster="../media/feedforward-feedback-control-research/contact_sheet.jpg" playsinline src="../media/feedforward-feedback-control-research/pattern_reel.mp4"></video>
-            <figcaption><strong>Tốc độ đầy đủ — 46 s.</strong> Nguồn: reel Facebook (Baseline Highlights đăng lại tư liệu Tennis TV / ATP), Alcaraz vs Tiafoe, ATP Finals.</figcaption>
-          </figure>
-          <figure class="vid">
-            <video controls preload="metadata" poster="../media/feedforward-feedback-control-research/contact_sheet.jpg" playsinline src="../media/feedforward-feedback-control-research/pattern_slowmotion_0.5x.mp4"></video>
-            <figcaption><strong>Quay chậm 0.5×.</strong> Dùng để quan sát căn thời điểm bước nhảy tách chân so với thời điểm đối thủ chạm bóng và các bước điều chỉnh sau chuyển động đầu tiên.</figcaption>
-          </figure>
-        </div>
-        
-      </section>
+<figure><img src="../media/feedforward-feedback-control/ready.jpg" alt="Donna Vekic ở tư thế sẵn sàng thấp, trung lập, chờ đỡ giao bóng">
+<figcaption>Trung lập và thấp người, vợt phía trước, trọng lượng sẵn sàng đi cả hai hướng. Đây — chứ không phải nghiêng người — là tư thế bắt đầu của dân chuyên nghiệp. Ảnh: Chris Czermak, CC BY 2.0, qua Wikimedia Commons.</figcaption></figure>
 
-      <!-- 2. TAKEAWAYS -->
-      <section id="takeaways">
-        <div class="sec-head"><span class="sec-num">02</span><h2>Điểm chính điều hành</h2></div>
-        <ol class="takeaways">
-          <li><span class="n">1</span><strong>Quần vợt đỉnh cao phần lớn mang tính phản ứng, không phải dự đoán — theo đúng thiết kế.</strong> Các chuyển động dự đoán công khai (di chuyển trước cú đánh của đối thủ) chỉ xuất hiện trong 6.14–13.42% tình huống thi đấu chuyên nghiệp, gần như chỉ khi đối thủ đã nắm lợi thế chiến thuật lớn — và chúng <em>kém</em> chính xác hơn phản ứng (Triolet 2013). Một tổng quan 40 năm không tìm thấy bằng chứng các chuyên gia di chuyển ngang trước thời điểm chạm bóng của giao bóng một trong điều kiện giống thi đấu (Avilés 2019).</li>
-          <li><span class="n">2</span><strong>"Phản ứng thuần túy là quá chậm" chỉ đúng ở các cực đoan.</strong> Các chuyên gia đỡ các cú giao bóng nhanh bằng cách phản ứng với đường bay sớm: khởi phát thân người theo chiều ngang tại 177 ms, chạm bóng đỡ giao bóng tại 692 ms, không có lỗi hướng sau các bước nhảy tách chân trung lập (Navia 2022). Ở tốc độ giao bóng cấp câu lạc bộ, thời gian bay xấp xỉ gấp đôi giá trị cấp tour và phản ứng rõ ràng đủ cho hầu hết các pha trao đổi cuối sân.</li>
-          <li><span class="n">3</span><strong>Feedforward trong quần vợt có nghĩa là chuẩn bị và tiên nghiệm, không phải cú vung lập trình sẵn.</strong> Điều được đo lường: căn thời điểm bước nhảy tách chân được hiệu chỉnh theo thời điểm đối thủ chạm bóng, và một thiên hướng dịch chuyển trọng lượng ngầm về phía có khả năng cao trước cú giao bóng khi xác suất mạnh (80:20). Các hiệp đồng cơ lập trình sẵn, độ lợi feedback và cài đặt trở kháng chưa từng được đo lường trong quần vợt.</li>
-          <li><span class="n">4</span><strong>Các hiệu chỉnh feedback là có thật nhưng hẹp.</strong> Trong nhiệm vụ với tới ở phòng thí nghiệm, một hiệu chỉnh thị giác chạm tới cơ trong ~100 ms. Ánh xạ lên thời gian bay của quần vợt, điều đó cho phép khoảng một lần điều chỉnh sớm vị trí đặt chân hoặc hướng vợt trong một cú đánh cuối sân — và rất ít hoặc không có trong một cú giao bóng nhanh hay cú volley gần. Nó không thể lập lại kế hoạch cho một cú vung đã khởi phát.</li>
-          <li><span class="n">5</span><strong>Sơ đồ "CNS bốn lớp" không phải là khoa học thần kinh.</strong> Các <em>vòng lặp</em> vỏ não–hạch nền và vỏ não–tiểu não cho học trình tự được công nhận; các bộ tạo mẫu trung ương ở tủy sống chi phối vận động nhịp điệu, không phải các cú đánh rời rạc. Chồng lớp này là một phép ẩn dụ huấn luyện và được ghi nhãn như vậy ở bất cứ nơi nào nó xuất hiện bên dưới.</li>
-          <li><span class="n">6</span><strong>Huấn luyện tri giác cải thiện các bài kiểm tra dự đoán; chuyển giao sang thi đấu còn mỏng.</strong> Phân tích tổng hợp: hiệu ứng lớn trên các bài kiểm tra dự đoán (d = 1.21), kiểm tra thực địa d = 0.85 — nhưng kết cục là điểm kiểm tra, không phải kết quả thi đấu (Müller 2024). Một bản đồ bằng chứng quần vợt năm 2026 chỉ tìm thấy 3 trong 24 đơn vị nghiên cứu đạt tới các kết cục liên kết với thi đấu, 2 trong số đó mang tính khám phá (Zhao &amp; Jiang 2026).</li>
-          <li><span class="n">7</span><strong>Lợi thế có thể rèn luyện là bước đầu tiên nhanh hơn, không phải đoán sớm hơn.</strong> Đôi chân mạnh hơn, cứng hơn cho phép các tay vợt đẳng cấp thế giới cam kết <em>muộn hơn</em> với các cú đỡ giao bóng ngang bằng hoặc tốt hơn (Mecheri 2019). Sức mạnh chân mua thêm thời gian quyết định — ngược lại với "di chuyển sớm hơn."</li>
-        </ol>
-      </section>
-<!-- 3. TIME BUDGETS -->
-      <section id="budgets">
-        <div class="sec-head"><span class="sec-num">03</span><h2>Ngân sách thời gian: bạn thực sự có bao lâu?</h2></div>
-        <p>Thời gian giao bóng đến nơi (Kleinöder 2001, qua Carboch 2014). Lưu ý rằng các định nghĩa thời gian đến nơi — tới điểm nảy so với tới thời điểm người đỡ chạm bóng — khác nhau giữa các nguồn, điều này giải thích một phần độ phân tán.</p>
-        <table class="tbl">
-          <thead><tr><th>Giao bóng</th><th>Đất nện</th><th>Thảm</th><th>Nguồn</th></tr></thead>
-          <tbody>
-            <tr><td data-l="Giao bóng">Giao bóng một</td><td class="num" data-l="Đất nện">913 ms</td><td class="num" data-l="Thảm">720 ms</td><td data-l="Nguồn">Kleinöder 2001 qua Carboch 2014 — giao bóng cấp tour, theo mặt sân</td></tr>
-            <tr><td data-l="Giao bóng">Giao bóng hai</td><td class="num" data-l="Đất nện">1158 ms</td><td class="num" data-l="Thảm">868 ms</td><td data-l="Nguồn">Kleinöder 2001 qua Carboch 2014 — giao bóng cấp tour, theo mặt sân</td></tr>
-            <tr><td data-l="Giao bóng">Giao bóng nhanh phẳng, chạm bóng → phía bên kia</td><td class="num" data-l="Đất nện">~700 ms</td><td class="num" data-l="Thảm">—</td><td data-l="Nguồn">Vaverka 2003, trích trong Navia 2022 — giao bóng nhanh cấp tour</td></tr>
-            <tr><td data-l="Giao bóng">Trước cú giao bóng 200 km/h</td><td class="num" data-l="Đất nện">&lt;600 ms</td><td class="num" data-l="Thảm">—</td><td data-l="Nguồn">Abernethy &amp; Wollstein 1989, trích trong Mecheri 2019 — giao bóng tốc độ cấp tour</td></tr>
-          </tbody>
-        </table>
-        <p class="note">Khoảng thời gian đến nơi tổng thể trên các loại giao bóng và mặt sân: 0.5–1.2 s (Dunlop 2000, qua Carboch 2014). Tốc độ giao bóng quốc tế (phân tích tổng hợp Pluim 2023): nam giao bóng một 182 km/h, giao bóng hai 149 km/h; nữ giao bóng một 156 km/h, giao bóng hai 134 km/h. Các nghiên cứu căn thời điểm dùng các cú giao bóng chậm hơn theo thiết kế (trung bình 154–177 km/h), vì vậy việc ngoại suy căn thời điểm của chúng lên các cú giao bóng 210+ km/h cần thận trọng.</p>
+<h2>Đoán là một vụ trao đổi tệ</h2>
+<p>Trong thi đấu chuyên nghiệp, các di chuyển dự đoán lộ liễu — bước đi trước cú đánh của đối thủ — chỉ xuất hiện khoảng một trong mười tình huống, gần như luôn khi đối thủ đã nắm lợi thế lớn. Và chúng <em>kém</em> chính xác hơn phản ứng. Với cú đỡ giao bóng một, các nhà nghiên cứu không tìm thấy bằng chứng tay vợt giỏi di chuyển ngang trước khi người giao bóng chạm bóng.</p>
+<p>Một nghiên cứu về đỡ giao bóng cho thấy cái giá rất rõ. Những người nhảy tách chân có hướng, cam kết trước một phía, di chuyển sai hướng trong một phần ba số lần đó. Những người nhảy trung lập gần như không bao giờ sai — và họ không hề chậm hơn khi quyết định. Việc đoán không mua được gì mà tốn rất nhiều.</p>
+<div class="cue"><b>Hãy thử:</b> trong game đỡ giao bóng tới, cấm mình nghiêng người. Nhảy tách chân trung lập, tiếp đất thăng bằng, và đạp đi theo những gì bạn thấy. Đếm số lần bạn bị lỡ đà — đa số người chơi ngạc nhiên vì nó hiếm đến vậy.</div>
 
-        <h3 style="margin-top:26px;">Cú volley: nơi phản ứng thực sự eo hẹp</h3>
-        <p>Các tay vợt đại học (n = 30, USTA &gt; 2.5) đối mặt với bóng ở 25.05 m/s (~90 km/h) và 17.56 m/s (~63 km/h) cho thấy tổng thời gian phản ứng khoảng <strong>195–263 ms</strong> trên các điều kiện — thời gian tiền vận động ~151–205 ms, thời gian vận động ~40–52 ms (nghiên cứu volley JSSM). Ở 25 m/s một trái bóng đi 6 m trong 240 ms: một cú volley gần có thể đến <em>bên trong</em> cửa sổ phản ứng. Đó là lý do các tay vợt trên lưới dựa vào định vị và vợt đặt sẵn, không phải một cú vung phản ứng.</p>
+<h2>Bước nhảy tách chân mới là dự đoán thật</h2>
+<p>Điều các tay vợt giỏi làm thay vào đó là căn thời điểm chuẩn bị theo cú chạm bóng của đối thủ. Gót chân nhấc lên trước khi giao bóng được đánh, bàn chân rời mặt đất ngay quanh lúc chạm bóng, và họ tiếp đất đúng khi đường bay đầu tiên của bóng bắt đầu đọc được. Rồi thân người quyết định hướng — trong một nghiên cứu về những người đỡ giao bóng đỉnh cao, khoảng một phần sáu giây sau cú chạm bóng của người giao — và cú đỡ được đánh từ lâu trước khi bóng đến nơi.</p>
+<p>Hãy chú ý điều đó nghĩa là gì: quyết định được đưa ra dựa trên <em>đường bay đầu tiên</em>, không phải một dự đoán. Bước nhảy tách chân không cho bạn biết đi đâu. Nó đưa bạn lên không, thăng bằng, để ngay khi bóng đưa ra đáp án, đôi chân bạn hành động được lập tức.</p>
 
-        <h3 style="margin-top:26px;">Tốc độ cấp câu lạc bộ — dữ liệu nhà cung cấp, độ chắc chắn thấp</h3>
-        <p>Trung bình có trọng số theo buổi tập của SwingVision (NTRP tự khai, &gt;250,000 buổi, không công bố cỡ mẫu theo từng cấp độ — chỉ coi như mang tính chỉ báo): tốc độ giao bóng một 3.0 ≈ 59.5 mph, 3.5 ≈ 62.5, 4.0 ≈ 66.2, 4.5 ≈ 73.6, 5.0 ≈ 74.8 mph; cú thuận tay 43.6–48.2 mph trên 3.0–5.0. Nếu dù chỉ xấp xỉ đúng, các cú giao bóng một cấp câu lạc bộ đến nơi với thời gian bay khoảng 1.5–2× thời gian bay của giao bóng một cấp tour. Đối với độc giả của trang này, "phản ứng thuần túy là quá chậm" nhìn chung là sai ở cuối sân; các ràng buộc quyết định là căn thời điểm bước nhảy tách chân, tốc độ bước đầu tiên và khoảng cách.</p>
-        <div class="callout"><p><strong>Câu trả lời một dòng:</strong> phản ứng với đường bay sớm là đủ cho hầu hết quần vợt cuối sân ở mọi cấp độ — các chuyên gia chứng minh điều đó bằng một cam kết 177 ms. Nó không đủ khi chuyển động yêu cầu lớn và đường bay ngắn: các cú giao bóng một nhanh rộng, các cú volley gần và cú đập, các pha phòng thủ chật vật. Đó chính xác là những tình huống mà dự đoán được đo lường xuất hiện — với cái giá là độ chính xác.</p></div>
-      </section>
+<figure><img src="../media/feedforward-feedback-control/serve-return.jpg" alt="Người giao bóng duỗi hết người trong khi người đỡ chờ bên kia lưới">
+<figcaption>Người giao bóng duỗi hết người, người đỡ vẫn trung lập. Công việc của người đỡ bắt đầu lúc chạm bóng, không phải trước đó. Ảnh: JC, CC BY-SA 2.0, qua Wikimedia Commons.</figcaption></figure>
 
-      <!-- 4. TIMELINE -->
-      <section id="timeline">
-        <div class="sec-head"><span class="sec-num">04</span><h2>Dòng thời gian phản ứng được đo lường</h2></div>
-        <p>Một cú đỡ giao bóng của chuyên gia thực sự trông như thế nào, từng mili giây, so với thời điểm người giao bóng chạm bóng (t = 0). Dữ liệu: Navia 2022 (n = 12, ITN 1–2, 300 Hz, sân cứng) và Mecheri 2019 (n = 22, đẳng cấp thế giới). Xem thêm <a href="https://protennis-player.github.io/research/split-step-neurology-vi.html">nghiên cứu bước nhảy tách chân</a> đi kèm.</p>
-        <div class="timeline">
-          <div class="tl-row"><span class="tl-t">−253 ms</span><p>Nhấc gót bắt đầu — bước nhảy tách chân đã được chuẩn bị trước khi cú giao bóng được đánh (Navia).</p></div>
-          <div class="tl-row"><span class="tl-t">−228 ms</span><p>Xung bước nhảy tách chân bắt đầu (Navia).</p></div>
-          <div class="tl-row"><span class="tl-t">+5 / +9 ms</span><p>Bàn chân cuối cùng rời mặt đất — cất bước về cơ bản <em>tại</em> thời điểm người giao bóng chạm bóng (Navia +5 ms; Mecheri +9 ms). Không phải trước đó.</p></div>
-          <div class="tl-row"><span class="tl-t">131 ms</span><p>Bàn chân đầu tiên đáp xuống (Navia; bàn chân thứ hai 156 ms; Mecheri đáp xuống 152 ms). Tay vợt đáp xuống <em>vào</em> thông tin đường bay sớm của bóng.</p></div>
-          <div class="tl-row"><span class="tl-t">177 ms</span><p>Thân người bắt đầu di chuyển về phía bóng — cam kết theo chiều ngang (Navia). Chuyển động vợt ban đầu tại 187 ms (Mecheri).</p></div>
-          <div class="tl-row"><span class="tl-t">266–311 ms</span><p>Chuyển động chân ban đầu: nhóm trưởng thành 266 ms so với nhóm trẻ 311 ms (Mecheri) — cùng căn thời điểm bước nhảy tách chân, nhóm trẻ biến thiên hơn.</p></div>
-          <div class="tl-row"><span class="tl-t">692 ms</span><p>Chạm bóng đỡ giao bóng (Navia). Thời gian chuyển động trung bình được báo cáo từ khởi phát thân người tới tiếp xúc: 519 ms (một trung bình của phép đo riêng của nó — các trung bình sự kiện không nhất thiết trừ nhau chính xác).</p></div>
-        </div>
-        <p class="note" style="margin-top:12px;">Hai chi tiết quan trọng. <em>Tốc độ</em> giao bóng không làm thay đổi đáng kể căn thời điểm chuẩn bị hay khởi phát thân người — vị trí góc sân và khởi phát thân người muộn hơn dự báo các cú đỡ giao bóng kém hơn. Và các tay vợt đáp xuống bằng chân đối bên trước (60% số lần thử) cam kết sớm hơn: khởi phát thân người 170 so với 190 ms. Việc đáp xuống là một phần của hệ thống điều khiển, không chỉ là một cú nhảy.</p>
-      </section>
+<h2>Bạn có nhiều thời gian hơn bạn nghĩ</h2>
+<p>"Phản ứng thuần túy là quá chậm" nghe rất khoa học, nhưng ở cấp độ phong trào nó phần lớn là sai. Giao bóng một ở cấp phong trào bay với tốc độ khoảng một nửa đến hai phần ba tốc độ giải đấu, nghĩa là bóng cho bạn nhiều thời gian bay hơn hẳn những gì dân chuyên nghiệp có. Nếu các tay vợt đỉnh cao đỡ được giao bóng giải đấu bằng cách phản ứng với đường bay đầu tiên, bạn cũng đỡ được giao bóng phong trào theo cách đó.</p>
+<p>Nơi phản ứng thực sự cạn kiệt thì khác: giao bóng nhanh ra góc kéo bạn đi ngang vài mét, một cú volley gần, một cú đập. Đó chính là những chỗ dân chuyên nghiệp bắt đầu dự đoán — và phải trả giá bằng độ chính xác. Với các loạt đánh cuối sân thông thường, giới hạn của bạn là thời điểm nhảy tách chân, tốc độ bước đầu tiên và khoảng cách tới bóng, không phải thị lực.</p>
 
-      <!-- 5. ANTICIPATION -->
-      <section id="anticipation">
-        <div class="sec-head"><span class="sec-num">05</span><h2>Dự đoán, thực hiện một cách trung thực</h2></div>
-        <div class="stats">
-          <div class="stat"><div class="big">6–13%</div><div class="lbl">tình huống thi đấu chuyên nghiệp cho thấy chuyển động dự đoán công khai (Triolet 2013: 6.14–13.42%)</div></div>
-          <div class="stat"><div class="big">0</div><div class="lbl">bằng chứng về các chuyển động ngang trước tiếp xúc trong đỡ giao bóng một ở các nghiên cứu có tính đại diện cao (Avilés 2019)</div></div>
-          <div class="stat"><div class="big">12 / 36</div><div class="lbl">chuyển động sai hướng sau các bước nhảy tách chân có hướng — so với 2 / 313 sau các bước nhảy trung lập (Navia 2022)</div></div>
-          <div class="stat"><div class="big">−100 ms</div><div class="lbl">thiên hướng dịch chuyển trọng lượng ngầm đã hiện diện trước cú giao bóng dưới tiên nghiệm 80:20 (nghiên cứu Beck XR)</div></div>
-        </div>
-        <p style="margin-top:18px;"><strong>Triolet 2013</strong> (mã hóa thi đấu chuyên nghiệp): dự đoán xuất hiện gần như độc quyền trong các tình huống bất lợi, và điểm chuyển đổi phản ứng/dự đoán nằm tại 140–160 ms sau tiếp xúc — vượt qua nó, độ chính xác hướng là 100%. Các phản ứng rất sớm (&gt;120 ms trước tiếp xúc) lấy lại độ chính xác, được quy cho thông tin đặc thù bối cảnh, không phải đọc bóng.</p>
-        <p><strong>Avilés 2019</strong> (tổng quan hệ thống, 62 nghiên cứu): 87% có tính đại diện trung bình–thấp; trong 8 nghiên cứu có tính đại diện cao không có bằng chứng về chuyển động ngang trước tiếp xúc trong đỡ giao bóng một. Các tay vợt giao bóng đỉnh cao cũng có thể đổi hướng với khác biệt động học rất nhỏ — lý do sinh thái khiến chờ đợi thắng đoán mò.</p>
-        <p><strong>Navia 2022 tinh chỉnh bức tranh:</strong> các bước nhảy tách chân có hướng (ngang trước tiếp xúc) thực sự xảy ra trong 10.2% số lần thử — và chúng là một sự đánh đổi tồi. Chuyển động sai hướng trong 12 trong 36 trường hợp có hướng so với 2 trong 313 trung lập, với <em>không</em> lợi ích thời gian khởi phát thân người (182 so với 176 ms, không có ý nghĩa).</p>
-        <p><strong>Beck et al. (nghiên cứu XR)</strong> cho thấy dự đoán thực sự sống ở đâu: với thiên hướng vị trí giao bóng 80:20, các tay vợt giàu kinh nghiệm (n = 14) cho thấy một thiên hướng dịch chuyển trọng lượng ngầm về phía có khả năng cao đã từ 100 ms trước cú giao bóng, liên tục được cập nhật bởi bằng chứng đến. Tỷ lệ đúng hướng tăng lên 79.1% ở các lần thử đồng nhất nhưng giảm xuống 36.8% ở các lần thử không đồng nhất. Dự đoán ở các chuyên gia là một thiên hướng tư thế theo mức độ cộng với tiên nghiệm — không phải một bước sớm công khai. Lưu ý: căn thời điểm giao bóng XR chậm hơn giao bóng cấp tour; đừng chuyển giao các thời gian tuyệt đối.</p>
-        <div class="callout"><p><strong>Hãy giữ ba ý nghĩa tách biệt:</strong> (1) dự đoán <em>phán đoán</em> — dự đoán hướng trong một nhiệm vụ video; (2) dự đoán <em>tư thế</em> — thiên hướng trọng lượng, căn thời điểm bước nhảy tách chân, tiên nghiệm; (3) chuyển động dự đoán <em>công khai</em> — bước đi trước tiếp xúc. Bằng chứng mạnh cho (1) và (2), yếu đến tiêu cực cho (3) ở giao bóng một. Huấn luyện trích dẫn các nghiên cứu phán đoán như thể chúng đo lường chuyển động thi đấu là đang trộn lẫn các phạm trù.</p></div>
-      </section>
+<h2>Nghiêng theo hiểu biết, không theo hy vọng</h2>
+<p>Có một dạng dự đoán dân chuyên nghiệp thực sự dùng, và nó rất tinh tế. Khi người giao bóng có xu hướng mạnh — chẳng hạn, thường giao ra góc ở điểm break — những người đỡ giàu kinh nghiệm cho thấy một độ lệch trọng lượng nhỏ về phía có khả năng cao trước cú giao. Không phải một bước đi. Một độ nghiêng, liên tục cập nhật khi bóng bay tới.</p>
+<p>Cái bẫy: khi giao bóng đi hướng ngược lại, độ lệch đó gây hại. Vì vậy hãy kiếm nó trước. Ghi lại xu hướng của người giao bóng trong một hai set, rồi mới dịch trọng lượng. Độ lệch dựa trên thông tin thật là chuẩn bị; độ lệch dựa trên linh cảm chỉ là đoán mò đội lốt.</p>
+<div class="cue"><b>Hãy thử:</b> gọi tên cú giao bóng — "góc", "chữ T" hay "vào người" — lúc bóng nảy, không bao giờ trước lúc chạm bóng. Bạn luyện đọc đường bay đầu tiên mà không thưởng cho việc đoán.</div>
 
-      <!-- 6. CUE PICKUP -->
-      <section id="cues">
-        <div class="sec-head"><span class="sec-num">06</span><h2>Nắm bắt tín hiệu: điều các chuyên gia thực sự đọc</h2></div>
-        <p>Đây là các kết quả <em>phán đoán</em> trong phòng thí nghiệm — điều tay vợt có thể dự đoán từ các nhiệm vụ video hoặc che khuất — không phải phép đo chuyển động thi đấu.</p>
-        <ul class="tight">
-          <li><strong>Giao bóng:</strong> các chuyên gia phán đoán hướng trên mức ngẫu nhiên khi video dừng 42 ms trước tiếp xúc (Jones &amp; Miles 1978), và chỉ với cửa sổ 0.3 s ngay trước tiếp xúc (Farrow 2005). Che khuất không gian chỉ ra <strong>cú tung bóng và vùng cánh tay/vợt</strong> là vật mang các phán đoán hướng giao bóng; các chuyên gia bị suy giảm nhiều nhất bởi việc loại bỏ cánh tay/vợt (Jackson &amp; Mogan 2007).</li>
-          <li><strong>Cú đánh cuối sân:</strong> các chuyên gia phán đoán hướng trên mức ngẫu nhiên tại −120 ms trước tiếp xúc, cải thiện tại −80 và −40 ms (Rowe 2009). Chuyển động tương đối vợt + cẳng tay thông tin về <em>loại</em> cú đánh (cú đánh cuối sân so với cú lốp) nhiều hơn về hướng (Shim 2006). Công trình che khuất ngẫu nhiên tìm thấy thông tin sử dụng được chủ yếu <em>ngay trước tiếp xúc</em>; đóng góp của thân người không thuyết phục — đó là lý do "xoay hông" không thuộc danh sách tín hiệu đã thiết lập.</li>
-          <li><strong>Tại chỗ:</strong> với kính chớp trên sân, các chuyên gia phân biệt các cú lốp và cú đánh qua người trên mức ngẫu nhiên với thị giác bị chặn tại tiếp xúc — nhưng các tay vợt đại học <em>không</em> di chuyển trước tiếp xúc trước các cú đánh cuối sân trực tiếp. Các phản ứng sớm hơn trước một đối thủ trực tiếp so với một máy bắn bóng được che phủ: thông tin sớm tăng tốc <em>đồng bộ hóa</em>, không chỉ dự đoán.</li>
-          <li><strong>Bối cảnh:</strong> các chuyên gia khai thác các xác suất tình huống — tỷ số, vị trí sân, xu hướng đối thủ — mà người mới dùng ít hơn. Mặt trái: các chuyên gia <em>dễ</em> bị đánh lừa hơn trong một số mô hình. Dự đoán cắt theo cả hai chiều.</li>
-        </ul>
-      </section>
+<figure><img src="../media/feedforward-feedback-control/return-stance.jpg" alt="Johanna Konta cuộn người trong tư thế đỡ giao bóng, vợt phía trước">
+<figcaption>Vợt phía trước, gối mềm, mắt nhìn người giao bóng: sẵn sàng đọc cú tung bóng và cánh tay, rồi phản ứng với đường bay. Ảnh: Chris Czermak, CC BY 2.0, qua Wikimedia Commons.</figcaption></figure>
 
-      <!-- 7. FEEDBACK -->
-      <section id="feedback">
-        <div class="sec-head"><span class="sec-num">07</span><h2>Feedback có thể — và không thể — làm gì</h2></div>
-        <p>"Độ trễ thị giác–vận động ~50 ms" thường được trích dẫn chỉ là độ trễ <em>dẫn truyền</em> độ trễ dài. Các con số, với định nghĩa của chúng (nghiên cứu với tới tổng quát — không phải quần vợt):</p>
-        <table class="tbl">
-          <thead><tr><th>Đại lượng</th><th>Giá trị</th><th>Định nghĩa · Quần thể</th></tr></thead>
-          <tbody>
-            <tr><td data-l="Đại lượng">Phản ứng kéo giãn độ trễ ngắn</td><td class="num" data-l="Giá trị">~20–50 ms</td><td data-l="Định nghĩa">Độ trễ dẫn truyền tủy sống (Crevecoeur &amp; Scott 2014) · người tham gia với tới/nhiễu loạn trong phòng thí nghiệm — không phải tay vợt</td></tr>
-            <tr><td data-l="Đại lượng">Phản ứng độ trễ dài</td><td class="num" data-l="Giá trị">~50–100 ms</td><td data-l="Định nghĩa">Vòng lặp cảm biến–vận động xuyên vỏ (Crevecoeur &amp; Scott 2014) · người tham gia phòng thí nghiệm — không phải tay vợt</td></tr>
-            <tr><td data-l="Đại lượng">Hiệu chỉnh thị giác → hoạt động cơ</td><td class="num" data-l="Giá trị">~100 ms</td><td data-l="Định nghĩa">Dịch chuyển mục tiêu/bàn tay tới phản ứng EMG (Franklin 2016) · người tham gia với tới trong phòng thí nghiệm — không phải tay vợt</td></tr>
-            <tr><td data-l="Đại lượng">Khởi phát một chuyển động mới</td><td class="num" data-l="Giá trị">~150 ms</td><td data-l="Định nghĩa">Tín hiệu thị giác tới hoạt động cơ (Franklin 2016) · người tham gia với tới trong phòng thí nghiệm — không phải tay vợt</td></tr>
-            <tr><td data-l="Đại lượng">Tính lại độ lợi feedback</td><td class="num" data-l="Giá trị">~160 ms</td><td data-l="Định nghĩa">Thành phần phù hợp nhiệm vụ cho các lỗi phức tạp (Franklin 2016) · người tham gia với tới trong phòng thí nghiệm — không phải tay vợt</td></tr>
-          </tbody>
-        </table>
-        <p style="margin-top:16px;"><strong>Điều này cho phép gì trong quần vợt</strong> (suy luận từ các độ trễ, được ghi nhãn như vậy): trong một cú đánh cuối sân với 600–900 ms bay — các đường bóng cấp câu lạc bộ thường dài hơn — một hiệu chỉnh cỡ ~100 ms đối với vị trí đặt bước hoặc góc vợt là khả thi về thời gian ở giai đoạn <em>sớm</em> của chuyển động. Trong một cú giao bóng một nhanh (khởi phát thân người 177 ms + 519 ms thời gian chuyển động), về cơ bản không có cửa sổ cho một lần lập lại kế hoạch thứ hai do feedback dẫn dắt. Trên lưới, "hiệu chỉnh" là một cây vợt đặt sẵn và một cú chặn ngắn.</p>
-        <p><strong>Điều nó không thể làm:</strong> đảo ngược hướng vung, thay đổi cách cầm vợt, sửa một lỗi khoảng cách lớn, hay thay đổi mục tiêu chiến thuật sau khi cú vung về phía trước đã khởi phát (~160 ms thời lượng — ngắn hơn một độ trễ hiệu chỉnh).</p>
-        <h3 style="margin-top:22px;">Mô hình nội tại và trở kháng: lý thuyết, không phải sự thật quần vợt</h3>
-        <p>Lý thuyết tổng quát hàng đầu cho rằng hệ thần kinh vận hành các mô hình nội tại (thuận) dự đoán các hậu quả cảm giác của một lệnh vận động, bù đắp các độ trễ, và các lệnh feedforward có thể đặt trở kháng cơ — đồng co cơ tăng theo tính không chắc chắn của môi trường, được xác nhận trong một nhiệm vụ chỉ tay bằng cổ tay một khớp (Berret 2024). Các hiệu chỉnh nhanh thậm chí có thể tích hợp động học vật thể mới học trong 105–180 ms trong với tới và nắm bắt (Diamond 2015). Không điều nào trong số này đã được kiểm tra trong quần vợt: không nghiên cứu nào được tìm thấy đo lường đồng co cơ EMG, trở kháng khớp, độ lợi feedback, hay lỗi dự đoán mô hình thuận trong một cú đánh. Các kết quả Beck XR <em>nhất quán với</em> tích hợp Bayes của tiên nghiệm và bằng chứng cảm giác — nhất quán không phải là xác thực. Bất kỳ câu nào dạng "tay vợt đặt sẵn trở kháng cổ tay thành…" đều là suy đoán và nên được đọc như vậy.</p>
-        <p><strong>Và khoảng trống thần kinh là toàn bộ:</strong> trong phạm vi tìm kiếm này, không tồn tại phép đo EEG, fNIRS, fMRI, hay độ lợi EMG nào trong một cú đánh quần vợt thực tế — chỉ tìm thấy <em>tưởng tượng</em> vận động quần vợt và hình ảnh thần kinh bóng bàn. Mọi khẳng định cấp não về các cú đánh thực tế hiện nay đều là ngoại suy.</p>
-      </section>
+<h2>Mắt bạn nên đọc gì</h2>
+<p>Các tay vợt giỏi thực sự thu thập thông tin trước lúc chạm bóng — cú tung bóng cùng cánh tay và vợt của người giao mang manh mối hữu ích nhất về hướng bóng. Với các cú đánh cuối sân, vợt và cẳng tay cho bạn biết loại cú đánh sắp tới nhiều hơn hướng chính xác của nó. Nhưng hãy chú ý cách dân chuyên nghiệp dùng điều này: để đồng bộ và chuẩn bị, không phải để lao đi sớm.</p>
+<p>Và một khi đã vung vợt, hãy quên chuyện lập lại kế hoạch. Một điều chỉnh bằng thị giác mất khoảng một phần mười giây để tới cơ bắp, nên với cú đánh cuối sân bạn có thể chỉnh một bước chân hay góc vợt từ sớm — nhưng không ai đổi được cú vung đã phóng, cách cầm vợt, hay mục tiêu giữa đường bay. Chuẩn bị tốt là thứ khiến điều đó không cần thiết.</p>
 
-      <!-- 8. TRAINING -->
-      <section id="training">
-        <div class="sec-head"><span class="sec-num">08</span><h2>Huấn luyện tri giác: kiểm tra cải thiện, thi đấu chưa được chứng minh</h2></div>
-        <div class="stats">
-          <div class="stat"><div class="big">d = 1.21</div><div class="lbl">hiệu ứng trên các bài kiểm tra dự đoán, phân tích tổng hợp 12 nghiên cứu (Müller 2024)</div></div>
-          <div class="stat"><div class="big">d = 0.85</div><div class="lbl">hiệu ứng kiểm tra thực địa — không khác biệt có ý nghĩa so với kiểm tra video, nhưng vẫn là điểm kiểm tra, không phải kết quả thi đấu</div></div>
-          <div class="stat"><div class="big">3 / 24</div><div class="lbl">đơn vị nghiên cứu quần vợt đạt tới các kết cục liên kết với thi đấu (Zhao &amp; Jiang 2026); 2 trong 3 mang tính khám phá</div></div>
-          <div class="stat"><div class="big">32 ngày</div><div class="lbl">lợi ích huấn luyện video ngầm ở nhóm trẻ đã tiêu tan khi không luyện tập (Farrow &amp; Abernethy 2002)</div></div>
-        </div>
-        <ul class="tight" style="margin-top:18px;">
-          <li><strong>Chuyển giao gần là có thật.</strong> Luyện tập mang tính đại diện, ghép nối tri giác–hành động cải thiện các phán đoán dự đoán và thời gian quyết định trong các kiểm tra thực địa. Luyện tập theo trình tự (bối cảnh đường bóng) tạo ra thời gian quyết định thực địa nhanh hơn luyện tập thứ tự ngẫu nhiên (Broadbent 2017, n = 21 trình độ trung cấp).</li>
-          <li><strong>Chuyển giao xa chưa được chứng minh.</strong> Bản đồ bằng chứng quần vợt của Zhao &amp; Jiang (24 đơn vị, 766 người tham gia): 7 chỉ trong phòng thí nghiệm, 14 chuyển giao gần, 3 liên kết với thi đấu. Các đặc điểm liên quan tới chuyển giao tốt hơn: thông tin mang tính đại diện, ghép nối tri giác–hành động, tính biến thiên của đối thủ và bối cảnh, feedback chủ động, kiểm tra lưu giữ trì hoãn không có feedback.</li>
-          <li><strong>Đặc thù đối thủ thắng tổng quát.</strong> Chỉ huấn luyện trước <em>cùng</em> một đối thủ mới cải thiện độ chính xác của các tay vợt chuyên nghiệp (Triolet &amp; Benguigui 2025, n = 39) — học tập hẹp, đặc thù đối thủ.</li>
-          <li><strong>Cách bạn dạy nó quan trọng.</strong> Khám phá có hướng dẫn thắng hướng dẫn tín hiệu tường minh dưới lo âu (Smeeton 2005). Các danh sách tín hiệu lời nói dài mong manh chính xác khi áp lực tăng.</li>
-          <li><strong>Huấn luyện não tổng quát không có bằng chứng ủng hộ</strong> cho chuyển giao xa sang hiệu suất thể thao (Fransen 2024) — bao gồm đèn chớp, phản hồi thần kinh và các trò chơi chức năng điều hành.</li>
-          <li><strong>Máy bắn bóng thay đổi nhiệm vụ.</strong> Trước một chiếc máy, người đỡ giao bóng khởi phát sớm hơn (0.37 so với 0.42 s) với cú vung về phía sau dài hơn (0.56 so với 0.51 s) so với trước một người giao bóng thực (Carboch 2014) — căn thời điểm bị gián đoạn, không phải sẵn sàng được cải thiện, vì không có thông tin sớm để đọc.</li>
-        </ul>
-      </section>
+<h2>Luyện bước đầu tiên, không luyện đoán</h2>
+<p>Phát hiện hữu ích nhất: đôi chân mạnh và cứng hơn cho phép các tay vợt đẳng cấp thế giới quyết định <em>muộn hơn</em> mà vẫn đỡ tốt như cũ. Sức mạnh chân mua thời gian quyết định. Mỗi chút tốc độ bước đầu tiên bạn xây dựng là thời gian bạn có thể dành để chờ sự thật thay vì đánh bạc vào một dự đoán.</p>
+<p>Cùng logic đó áp dụng cho tập luyện. Kỹ năng đọc bóng cải thiện nhiều nhất trong các loạt đánh sống, giống thi đấu, trước nhiều đối thủ khác nhau — không phải từ các trò chơi luyện não chung chung, và không chỉ trước máy bắn bóng, thứ loại bỏ chính những manh mối bạn cần đọc. Hãy trộn tập máy với người giao bóng thật và loạt đánh thật.</p>
 
-      <!-- 9. DRILLS -->
-      <section id="drills">
-        <div class="sec-head"><span class="sec-num">09</span><h2>Bài tập cho tay vợt câu lạc bộ — được ghi nhãn bằng chứng</h2></div>
-        <p>Nhãn: <span class="tag">Đo lường trong quần vợt</span> dữ liệu quần vợt trực tiếp · <span class="tag">Tổng quát</span> tài liệu điều khiển vận động · <span class="tag">Suy luận huấn luyện</span> hợp lý nhưng chưa được kiểm tra trong quần vợt.</p>
+<h2>Những lỗi thường gặp</h2>
+<div class="mistake"><h3>Gian lận sang một phía</h3><p>Cam kết trước cảm giác nhanh nhưng chơi thì chậm: di chuyển sai hướng nhân lên và người giao giỏi trừng phạt khoảng sân trống. Hãy giữ trung lập cho đến khi đường bay lên tiếng.</p></div>
+<div class="mistake"><h3>Nhảy tách chân quá sớm hoặc quá muộn</h3><p>Tiếp đất trước lúc chạm bóng thì bạn đứng chết khi đáp án đến; tiếp đất muộn thì bạn còn trên không. Nhảy theo cú vung của họ, tiếp đất khi họ đánh.</p></div>
+<div class="mistake"><h3>Đứng chết sau bước nhảy</h3><p>Bước nhảy chỉ khởi đầu cú đỡ. Các bước chỉnh khoảng cách sau bước đầu tiên quyết định bạn đánh thăng bằng hay bị kẹt — hãy tiếp tục chỉnh cho đến lúc chạm bóng.</p></div>
+<div class="mistake"><h3>Đọc quá mức người giao bóng giỏi ngụy trang</h3><p>Trước người giao giấu hướng giỏi, hãy tin đường bay đầu tiên nhiều hơn và xu hướng ít hơn. Ngụy trang càng giỏi, bạn càng nên quyết định muộn.</p></div>
 
-        <div class="drill"><h3>1. Bước nhảy tách chân tại tiếp xúc, đáp xuống vào thông tin <span class="tag">Đo lường trong quần vợt</span></h3>
-        <p>Các chuyên gia cất bước tại ~0 ms và đáp xuống 131–156 ms sau thời điểm đối thủ chạm bóng, cam kết tại ~177 ms. Phiên bản câu lạc bộ: "Nhảy theo cú vung của họ, đáp xuống khi họ đánh, đẩy theo điều bạn thấy." Rèn luyện <em>căn thời điểm</em>, không phải một hướng đoán mò. Kiểm tra nó: quay phim từ phía sau và so sánh khung hình đối thủ chạm bóng với khung hình đáp xuống của bạn.</p></div>
+<div class="keys">
+<h2>5 điều cần nhớ</h2>
+<ol>
+<li><b>Chờ, rồi bùng nổ.</b> Dân chuyên nghiệp phản ứng với đường bay đầu tiên; đoán sớm thì hiếm và thiếu chính xác.</li>
+<li><b>Nhảy tách chân theo cú chạm bóng của họ.</b> Tiếp đất thăng bằng đúng khi bóng bắt đầu nói sự thật.</li>
+<li><b>Trung lập thắng có hướng.</b> Nhảy cam kết trước không mua được thời gian mà tốn những bước sai.</li>
+<li><b>Chỉ lệch khi có bằng chứng.</b> Nghiêng theo xu hướng đã ghi lại, không bao giờ theo linh cảm.</li>
+<li><b>Chân nhanh mua sự kiên nhẫn.</b> Tốc độ bước đầu tiên là thứ cho phép bạn chờ đợi.</li>
+</ol>
+</div>
 
-        <div class="drill"><h3>2. Thiên hướng, đừng đoán mò <span class="tag">Đo lường trong quần vợt</span></h3>
-        <p>Các bước có hướng trước tiếp xúc trong giao bóng một làm tăng tỷ lệ sai hướng từ 2/313 lên 12/36 mà không có lợi ích thời gian (Navia). Điều các chuyên gia làm thay vào đó là một độ nghiêng ngầm về phía một xu hướng <em>đã biết</em> (Beck XR). Quy tắc: chỉ thiên hướng khi có xu hướng thực — ghi biểu đồ 20+ cú giao bóng trước — và giữ chính bước nhảy tách chân ở thế trung lập.</p></div>
+<p>Vậy lần tới khi một người đỡ giao bóng trông như có khả năng ngoại cảm, hãy nhìn lại. Họ không đọc suy nghĩ — họ từ chối đoán, và tin vào chuẩn bị cộng một bước đầu tiên nhanh. Đó là kỹ năng mọi tay vợt phong trào đều luyện được.</p>
+<p class="sources">Bài viết lại thân thiện từ trang nghiên cứu chuyên sâu trước đây của chúng tôi, dựa trên các nghiên cứu mã hóa trận đấu và căn thời điểm đỡ giao bóng của Triolet, Avilés, Navia và Mecheri, và các tổng quan của Müller. Ảnh được ghi nguồn trong chú thích.</p>
 
-        <div class="drill"><h3>3. Gọi tên tại điểm nảy <span class="tag">Tín hiệu đo lường trong quần vợt · hình thức bài tập là suy luận huấn luyện</span></h3>
-        <p>Cú tung bóng và cánh tay/vợt mang dự đoán giao bóng (Jackson &amp; Mogan). Trong các ván đỡ giao bóng, người đỡ gọi "rộng / T / vào người" <em>tại điểm nảy</em>, không bao giờ trước tiếp xúc. Điều này rèn luyện đọc đường bay sớm mà không thưởng cho đoán mò.</p></div>
-
-        <div class="drill"><h3>4. Tri giác bên trong các đường bóng trực tiếp <span class="tag">Đo lường trong quần vợt, chuyển giao gần</span></h3>
-        <p>Luyện tập mang tính đại diện với các đối thủ đa dạng, các phản ứng chuyển động thực, và các kiểm tra trì hoãn không feedback là hồ sơ liên quan tới chuyển giao (Zhao &amp; Jiang; Broadbent). Ưu tiên khám phá có hướng dẫn — "bạn đã thấy gì?" — hơn các danh sách tín hiệu tường minh dài, đặc biệt cho nhóm trẻ dưới áp lực (Smeeton). Kết hợp máy bắn bóng với người giao bóng trực tiếp để thông tin sớm tồn tại.</p></div>
-
-        <div class="drill"><h3>5. Làm bước đầu tiên nhanh để bạn có thể chờ đợi <span class="tag">Đo lường trong quần vợt</span></h3>
-        <p>Đôi chân cứng hơn, mạnh hơn dự báo cam kết ngang <em>muộn hơn</em> với các cú đỡ giao bóng ngang bằng hoặc tốt hơn ở các tay vợt đẳng cấp thế giới (Mecheri, r² = 0.54). Công việc sức mạnh chân và tính phản ứng mua thêm thời gian quyết định. Đây là điều ngược lại với "di chuyển sớm hơn."</p></div>
-
-        <div class="drill"><h3>6. Chuẩn bị đặc thù đối thủ <span class="tag">Đo lường trong quần vợt, chuyên gia</span></h3>
-        <p>Huấn luyện video với cùng đối thủ cải thiện độ chính xác của các tay vợt chuyên nghiệp trong khi huấn luyện với đối thủ đa dạng thì không (Triolet 2025). Phiên bản câu lạc bộ: trước một trận đấu giải, xem 10 phút các mẫu giao bóng của đối thủ và ghi biểu đồ xu hướng — và kỳ vọng một lợi ích hẹp, đặc thù đối thủ.</p></div>
-
-        <h3 style="margin-top:28px;">Đừng sao chép</h3>
-        <div class="drill dont"><h3>Đoán hướng sớm như mặc định</h3><p>Hiếm (6–13%), không chính xác, và được các tay vợt chuyên nghiệp dành cho các tình huống phòng thủ tuyệt vọng (Triolet; Avilés; Navia). Dạy nhóm trẻ "đọc và đi sớm" như chuẩn mực rèn luyện chính xác lỗi mà các tay vợt chuyên nghiệp tránh.</p></div>
-        <div class="drill dont"><h3>Dự đoán quá mức trước sự ngụy trang</h3><p>Các tay vợt giao bóng đỉnh cao đổi hướng với khác biệt động học tối thiểu (Avilés), và các chuyên gia dễ bị đánh lừa hơn trong một số mô hình. Trước một người ngụy trang giỏi, hãy trọng số đường bay sớm <em>nhiều hơn</em> và tiên nghiệm <em>ít hơn</em>.</p></div>
-        <div class="drill dont"><h3>Đóng băng sau bước nhảy tách chân</h3><p>Cú đỡ giao bóng được quyết định bởi các bước tạo khoảng cách sau cam kết đầu tiên — đáp xuống đối bên dẫn tới khởi phát thân người sớm hơn (Navia). Các bài tập chỉ rèn luyện bước nhảy tách chân, hoặc chỉ đoán mò, loại bỏ giai đoạn điều chỉnh nơi các điểm cấp câu lạc bộ thực sự được thắng và thua. <span class="tag">Suy luận huấn luyện</span></p></div>
-        <div class="drill dont"><h3>Huấn luyện não/thị giác tổng quát cho chuyển giao thi đấu</h3><p>Không có bằng chứng ủng hộ cho chuyển giao xa của các công cụ tri giác/nhận thức tổng quát (Fransen 2024). Nếu bạn dùng video che khuất, hãy giữ nó đặc thù quần vợt, ghép nó với một phản ứng chuyển động, và kiểm tra nó trong thi đấu có tính điểm.</p></div>
-        <div class="drill dont"><h3>Gợi ý "lập trình sẵn các hiệp đồng của bạn" hoặc "kích hoạt CPG của bạn"</h3><p>Không có cơ chế được đo lường như vậy để gợi ý. Thay vào đó hãy gợi ý hành vi quan sát được: căn thời điểm bước nhảy tách chân, tư thế sẵn sàng, hướng bước đầu tiên, khoảng cách.</p></div>
-
-        <p class="note" style="margin-top:16px;"><strong>Lưu ý cho nhóm trẻ:</strong> gần như mọi dữ liệu căn thời điểm đều đến từ các chuyên gia trưởng thành. Nhóm trẻ đẳng cấp thế giới cho thấy cùng căn thời điểm bước nhảy tách chân như nhóm trưởng thành nhưng biến thiên hơn (Mecheri). Đối với nhóm trẻ, hãy ưu tiên tính nhất quán căn thời điểm bước nhảy tách chân và các trò chơi đọc trực tiếp hơn đoán dự đoán; các cách tiếp cận ngầm và có hướng dẫn lưu giữ tốt hơn dưới áp lực trong các nghiên cứu được tìm thấy.</p>
-      </section>
-
-      
-
-      
-
-      <!-- 12. SOURCES -->
-      <section id="sources">
-        <div class="sec-head"><span class="sec-num">12</span><h2>Nguồn</h2></div>
-        <h3>Quần vợt — dự đoán, căn thời điểm, đỡ giao bóng</h3>
-        <ul class="sources">
-          <li>Triolet et al. 2013, <em>Journal of Sports Sciences</em> — <a href="https://pubmed.ncbi.nlm.nih.gov/23362917/">pubmed.ncbi.nlm.nih.gov/23362917</a></li>
-          <li>Avilés et al. 2019, <em>Psychology of Sport and Exercise</em> — <a href="http://zenodo.org/records/14650906/files/Avile%CC%81s,%20Navia,%20Ruiz%20&%20Marti%CC%81nez%20de%20Quel%20(2019).pdf?download=1">zenodo.org record 14650906 (PDF)</a></li>
-          <li>Mecheri et al. 2019, <em>Journal of Sports Sciences</em> (bản thảo được chấp nhận) — <a href="https://pure.port.ac.uk/ws/portalfiles/portal/13666713/Mecheri_et_al._Accepted.pdf">pure.port.ac.uk (PDF)</a></li>
-          <li>Navia et al. 2021/2022, <em>Journal of Sports Sciences</em> (bản thảo được chấp nhận) — <a href="https://pure.port.ac.uk/ws/portalfiles/portal/42805036/Navia_et_al._2021.pdf">pure.port.ac.uk (PDF)</a></li>
-          <li>Beck, Hossner &amp; Zahno, <em>Experimental Brain Research</em> (XR: tiên nghiệm / dịch chuyển trọng lượng) — <a href="https://link.springer.com/article/10.1007/s00221-026-07288-9">link.springer.com/article/10.1007/s00221-026-07288-9</a></li>
-          <li>Carboch et al. 2014, <em>Journal of Sports Science &amp; Medicine</em> (máy bắn bóng so với người giao bóng) — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3990883/">pmc.ncbi.nlm.nih.gov/articles/PMC3990883</a></li>
-          <li>Frontiers in Psychology 2019, tích lũy thông tin / "bubbles" (cú đánh cuối sân) — <a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2019.01969/full">frontiersin.org/articles/10.3389/fpsyg.2019.01969</a></li>
-          <li>Triolet &amp; Benguigui 2025, <em>Frontiers in Psychology</em> (huấn luyện với cùng đối thủ) — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11747770/">pmc.ncbi.nlm.nih.gov/articles/PMC11747770</a></li>
-          <li>Broadbent et al. 2017, <em>PLoS ONE</em> (luyện tập theo trình tự) — <a href="https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0174311">journals.plos.org/plosone</a></li>
-          <li>Jackson &amp; Mogan 2007 (bản thảo được chấp nhận, che khuất không gian) — <a href="https://81893c10-553f-4bd1-ad17-4f2eb2377097.filesusr.com/ugd/73be6e_b8adaabb874b4f71b3668f0b64b2e654.pdf">filesusr.com (PDF)</a></li>
-          <li>Nghiên cứu thời gian phản ứng cú volley, <em>Journal of Sports Science &amp; Medicine</em> — <a href="https://jssm.org/jssm-09-56.xml">jssm.org/jssm-09-56</a></li>
-          <li>Pluim et al. 2023, <em>Sports Medicine</em> (phân tích tổng hợp tốc độ giao bóng) — <a href="https://pubmed.ncbi.nlm.nih.gov/36752978/">pubmed.ncbi.nlm.nih.gov/36752978</a></li>
-        </ul>
-        <h3 style="margin-top:22px;">Điều khiển vận động tổng quát / khoa học thần kinh</h3>
-        <ul class="sources">
-          <li>Franklin 2016, <em>Motor Control</em> — <a href="https://www.hs.mh.tum.de/fileadmin/w00bbr/nd/pdf/FranklinMC2016.pdf">hs.mh.tum.de (PDF)</a></li>
-          <li>Crevecoeur &amp; Scott 2014, <em>PLoS Computational Biology</em> — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4191878/">pmc.ncbi.nlm.nih.gov/articles/PMC4191878</a></li>
-          <li>Berret et al. 2024, <em>PLoS Computational Biology</em> (đồng co cơ / trở kháng) — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11616891/">pmc.ncbi.nlm.nih.gov/articles/PMC11616891</a></li>
-          <li>Goulding 2009, <em>Nature Reviews Neuroscience</em> (CPG vận động) — <a href="https://pmc.ncbi.nlm.nih.gov:443/articles/PMC2847453/">pmc.ncbi.nlm.nih.gov/articles/PMC2847453</a></li>
-          <li>Jueptner &amp; Weiller 1998 (hạch nền so với tiểu não) — <a href="https://pubmed.ncbi.nlm.nih.gov/9712006/">pubmed.ncbi.nlm.nih.gov/9712006</a></li>
-          <li>Hikosaka et al. 2002, <em>Current Opinion in Neurobiology</em> (vòng lặp vỏ não–dưới vỏ) — <a href="https://www.sciencedirect.com/science/article/abs/pii/S0959438802003070">sciencedirect.com</a></li>
-        </ul>
-        <h3 style="margin-top:22px;">Huấn luyện tri giác / chuyển giao</h3>
-        <ul class="sources">
-          <li>Müller et al. 2024, <em>Sports Medicine</em> (phân tích tổng hợp) — <a href="https://pubmed.ncbi.nlm.nih.gov/39102157/">pubmed.ncbi.nlm.nih.gov/39102157</a></li>
-          <li>Zhao &amp; Jiang 2026, <em>Studies in China Sport and Exercise</em> (bản đồ bằng chứng quần vợt) — <a href="https://www.sciscanpub.com/index/journals/ainfo/scse/9740.html">sciscanpub.com/index/journals/ainfo/scse/9740</a></li>
-          <li>Fransen 2024, <em>Sports Medicine</em> (phê bình chuyển giao xa) — <a href="http://pmc.ncbi.nlm.nih.gov/articles/PMC11560981/">pmc.ncbi.nlm.nih.gov/articles/PMC11560981</a></li>
-          <li>Williams et al. 2002, <em>Journal of Experimental Psychology: Applied</em> — <a href="https://psycnet.apa.org/record/2003-04288-007">psycnet.apa.org/record/2003-04288-007</a></li>
-        </ul>
-        <h3 style="margin-top:22px;">Tốc độ cấp câu lạc bộ (nhà cung cấp — độ chắc chắn thấp)</h3>
-        <ul class="sources">
-          <li>Thang NTRP của SwingVision — <a href="https://blog.swing.vision/2026/09/01/the-real-data-behind-every-ntrp-level/">blog.swing.vision — dữ liệu thực phía sau mỗi cấp độ NTRP</a></li>
-        </ul>
-        <p class="note">Nghiên cứu liên quan trên trang này: <a href="https://protennis-player.github.io/research/alcaraz-pattern-play-research-vi.html">Lối chơi theo mẫu của Alcaraz</a> · <a href="https://protennis-player.github.io/research/split-step-neurology-vi.html">Bước nhảy tách chân đỉnh cao</a></p>
-      </section>
-
-      <footer>
-        <p>Nghiên cứu chuyên sâu. Mọi con số đều được truy vết tới các nguồn trên cùng quần thể của nó; các cơ chế vay mượn (mô hình nội tại, trở kháng, CPG) được ghi nhãn là lý thuyết tổng quát, không phải phép đo quần vợt. Bằng chứng được xác minh ngày 28 tháng Mười Một 2026.</p>
-      </footer>
-
-    </div>
-  <nav class="post-nav"><a href="tennis-stances-biomechanics-vi.html">← Phân tích cơ sinh học các tư thế đứng trong quần vợt</a><a href="index-vi.html">Tất cả nghiên cứu</a><a href="momentum-control-theory-vi.html">Động lượng &amp; xung lượng góc →</a></nav>
-<footer class="tu-footer">
-<p>Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</p>
-<p class="meta">Tennis Unified Library · Tennis Future Lab · Mục lục nghiên cứu</p>
-</footer>
+</div>
+</div>
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Research navigation">
+      <a href="index.html">← Research Index</a>
+      <a href="index.html">All Research</a>
+      <a href="index.html">All Research →</a>
+    </nav>
+    <footer class="tu-footer">
+      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Future Lab · <a href="index.html">Research Index</a></div>
+    </footer>
+  </div>
 </body>
 </html>
