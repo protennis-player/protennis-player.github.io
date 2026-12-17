@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../styles.css">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Gasquet's One-Hander: Prepare Early, Step In</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#eef2ec; --ink:#1a241c; --muted:#5a6b5e; --line:#d8ddd4;
+  --accent:#1f5c3a; --accent2:#b7792b; --accent-soft:#e3efe6; --warn:#8a2f1f; --warn-bg:#fbeae6;
+  --tag-peer:#1f5c3a; --tag-track:#7a4d12; --tag-coach:#315a7a;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121713; --surface:#1b221c; --surface2:#222b23; --ink:#eef2ec; --muted:#a8b8ab; --line:#334037; --accent:#7bc99a; --accent2:#e0a84f; --accent-soft:#24382a; --warn:#ff9a86; --warn-bg:#3a211c; --tag-peer:#7bc99a; --tag-track:#e0a84f; --tag-coach:#8fc1e8; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.15;margin:0}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+.hero{padding:36px 0 8px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:700;margin:10px 0 12px;max-width:18ch}
+.lede{font-size:1.15rem;color:var(--muted);max-width:68ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.meta span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.85rem}
+section{margin-top:44px}
+section>h2{font-size:1.7rem;margin-bottom:6px}
+section>p.intro{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h3{font-size:1.1rem;margin-bottom:8px}
+.card p{margin:0 0 8px}
+.video-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.video-card video{width:100%;display:block;background:#000;aspect-ratio:9/16;max-height:560px;object-fit:contain}
+.video-body{padding:14px 16px}
+.video-body h3{font-size:1.05rem}
+.video-body p{color:var(--muted);font-size:.93rem;margin:6px 0 10px}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;background:var(--accent);color:#10160f;text-decoration:none;font-weight:700;font-size:.92rem}
+@media(prefers-color-scheme:dark){.btn{color:#0f1a12}}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.sheet{width:100%;border-radius:var(--radius);border:1px solid var(--line);display:block}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid var(--line);margin-bottom:8px;font-weight:500}
+.tag.peer{color:var(--tag-peer);border-color:var(--tag-peer)}
+.tag.track{color:var(--tag-track);border-color:var(--tag-track)}
+.tag.coach{color:var(--tag-coach);border-color:var(--tag-coach)}
+.tag.warn{color:var(--warn);border-color:var(--warn)}
+.takeaways{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.takeaways{grid-template-columns:1fr}}
+.take{border-top:3px solid var(--accent);background:var(--surface);padding:16px;border-radius:0 0 var(--radius) var(--radius);border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.take strong{display:block;font-size:1.02rem;margin-bottom:6px}
+.take p{margin:0;color:var(--muted);font-size:.96rem}
+.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+@media(max-width:760px){.statrow{grid-template-columns:1fr 1fr}}
+.stat{background:var(--accent-soft);border-radius:var(--radius);padding:16px;text-align:center}
+.stat b{display:block;font-family:"Fraunces",serif;font-size:1.7rem;line-height:1}
+.stat span{display:block;font-size:.82rem;color:var(--muted);margin-top:6px}
+.phase{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.phase-num{width:48px;height:48px;border-radius:50%;background:var(--accent);color:#10160f;display:flex;align-items:center;justify-content:center;font-family:"Fraunces",serif;font-weight:700;font-size:1.2rem}
+@media(prefers-color-scheme:dark){.phase-num{color:#0f1a12}}
+.phase h3{font-size:1.2rem;margin-bottom:4px}
+.phase p{margin:0 0 8px}
+.phase ul{margin:6px 0;padding-left:20px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:.95rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--surface2);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+caption{text-align:left;font-weight:700;padding:10px 2px}
+.note{background:var(--surface2);border-radius:var(--radius);padding:14px 16px;font-size:.94rem;margin:14px 0}
+.warnbox{background:var(--warn-bg);border:1px solid var(--warn);border-radius:var(--radius);padding:16px 18px}
+.warnbox h3{color:var(--warn)}
+.warnbox ul{margin:8px 0;padding-left:20px}
+.drill{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.drill-num{flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700}
+ol.sources{padding-left:22px}
+ol.sources li{margin-bottom:10px;font-size:.95rem}
+.small{font-size:.88rem;color:var(--muted)}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.9rem}
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:6px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px;display:flex;align-items:center}
+
+/* Header/hero legibility fix (2026-12-03): styles.css is a dark theme - its .hero p / .meta rules use pale var(--ink-muted), and its .brand / .site-nav a.active use var(--accent), which this light template redefines to dark green. Without these, the hero lede + meta chips are pale-on-light and the brand/active nav are dark-on-dark. */
+.hero p.lede{color:var(--ink)}
+.meta{color:var(--ink)}
+.site-top .brand,.site-top .site-nav a.active{color:#d4ff14}
+.site-top .site-nav a:hover{color:#edf4f7}
+.site-top .site-right{color:#c3d2dc}
+</style>
+<style>
+.article{max-width:760px;margin:0 auto}
+.article p{font-size:1.06rem;margin:0 0 16px}
+.article h2{margin:40px 0 12px}
+figure{margin:26px 0}
+figure img{width:100%;border-radius:var(--radius);border:1px solid var(--line)}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:8px}
+.cue{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;padding:14px 18px;margin:20px 0}
+.cue b{color:var(--accent)}
+.keys{background:var(--surface);border:2px solid var(--accent);border-radius:var(--radius);padding:22px 26px;margin:36px 0}
+.keys h2{margin-top:0}
+.keys ol{margin:0;padding-left:22px}
+.keys li{margin:10px 0;font-size:1.05rem}
+.mistake{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin:14px 0}
+.mistake h3{margin-bottom:6px}
+.mistake p{margin:0;color:var(--muted)}
+.sources{font-size:.9rem;color:var(--muted);margin-top:36px}
+</style>
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/alcaraz-forehand-research.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/alcaraz-forehand-research-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/alcaraz-forehand-research.html">
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1{color:#14201a}}</style>
+</head>
+<body>
+  <header class="site-top">
+    <span class="brand">Tennis Future Lab</span>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../index.html">Tennis Research</a>
+      <a class="active" href="index.html">Research Index</a>
+      <a href="../index.html#stroke-guides">Stroke Guides</a>
+      <a href="taichi-volley.html">Taichi Volley</a>
+      <a href="../podcast/index.html">Podcast</a><a href="../library/index.html">Tennis Unified Library</a>
+      <span class="lang-toggle"><a href="gasquet-one-handed-backhand-preparation.html" aria-current="page">EN</a> | <a href="gasquet-one-handed-backhand-preparation-vi.html">VI</a></span>
+          </nav>
+    <div class="site-right">Tennis Future Lab</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Gasquet One-Handed Backhand Preparation</div>
+  </div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">One-handed backhand · Richard Gasquet · Coaching article</div>
+  <h1>Gasquet's One-Hander: Prepare Early, Step In</h1>
+  <p class="lede">Grip changed, shoulders turned, stepping in — Gasquet finishes his preparation before the ball arrives. Copy that order and your one-hander stops being a rescue shot.</p>
+</header>
+<div class="article">
+
+<p>Watch Richard Gasquet set up his one-handed backhand and the first thing you notice is how early everything is finished. The grip has already changed, the shoulders have already turned, and he is stepping in to meet the ball instead of backing away from it. The swing looks free because the preparation was not rushed.</p>
+<p>That is the part you can borrow. You do not need his timing or his talent — you need his order of operations: grip first, deep quick turn second, step in third. Get those three done early and your one-hander stops feeling like a rescue shot.</p>
+<figure><img src="../media/gasquet-one-handed-backhand-preparation/ready.jpg" alt="Richard Gasquet in ready position, both hands on the racket, whole body set">
+<figcaption>Start connected: both hands on the racket in the ready position, so the grip change and the turn can happen together, not one after the other. Photo: Hameltion, CC BY-SA 4.0, via Wikimedia Commons.</figcaption></figure>
+<h2>Start with a grip that can actually spin it</h2>
+<p>Our library is blunt about this: a strong grip is the basis for turning the one-hander into a weapon with velocity and spin. Gasquet is named there among the strong-grip one-handers whose backhands average more topspin than the top two-handers. The grip is not a detail — it is the foundation the whole preparation stands on.</p>
+<p>The model grip is a Strong Eastern: the index knuckle sits on the top or back edge of the handle, with part of the palm rotated over the top bevel and partially behind the handle. Spread the index and middle fingers slightly up the handle instead of bunching them into a fist, and you keep the feel to adjust the racket face around contact.</p>
+<div class="cue"><b>Try this:</b> in your ready position, have a partner call "backhand" at random. Change to your strong backhand grip and turn in one motion — if the grip change finishes after the turn, it is too late.</div>
+<h2>Turn deep, turn quick, chin to shoulder</h2>
+<p>The first and most important swing element is a quick, deep turn. Deep means your partner across the net can see part of the back of your shirt. Quick means it happens in the blink of an eye, driven by turning the back hip fast, until your chin rests near your front shoulder.</p>
+<p>In the world-class model, the shoulder angle to the baseline can reach up to about 150° in a closed stance, and even on an open stance the shoulders should reach 90° or a little further. You do not need the extreme end of that range — you need a turn that is clearly deeper and earlier than the polite half-turn most club players make.</p>
+<figure><img src="../media/gasquet-one-handed-backhand-preparation/turn.jpg" alt="Richard Gasquet turned sideways preparing his one-handed backhand, racket back, whole body visible">
+<figcaption>The deep turn: shoulders fully sideways, racket taken back by the body turn, free hand still helping on the throat. Photo: Hameltion, CC BY-SA 4.0, via Wikimedia Commons.</figcaption></figure>
+<div class="cue"><b>Try this:</b> shadow ten turns and freeze each one. Check three things — chin near the front shoulder, back of the shirt showing, eyes still on where the ball would be.</div>
+<h2>Step in along the line of the turn</h2>
+<p>Here is why the deep turn pays you back. When you turn that fully, your front foot naturally steps forward along the line the shoulders created, into a closed stance. That step-in moves your weight toward the ball and lets the hips and shoulders rotate into the forward swing as the racket approaches contact.</p>
+<p>Prepare slowly and the opposite happens: you retreat further and further as the pace rises, contact drifts late and beside you, and the one-hander becomes a defensive flick. Prepare early and you can stand in, take the ball on the rise, and hit through it — the whole point of owning a one-hander.</p>
+<figure><img src="../media/gasquet-one-handed-backhand-preparation/step-in.jpg" alt="Richard Gasquet stepping in to hit a one-handed backhand on clay, weight moving forward">
+<figcaption>Stepping in, not backing up: weight moving forward through the shot is what early preparation buys you. Photo: Carine06, CC BY-SA 2.0, via Wikimedia Commons.</figcaption></figure>
+<div class="cue"><b>Try this:</b> the step-in feed drill — a partner feeds balls to your backhand side and you must step in and contact every ball in front of the baseline. If you drift back, the rep does not count.</div>
+<h2>Keep the backswing compact and in the slot</h2>
+<p>Preparation can never be too soon: set the racket early and you can always wait for the ball. Think of the rhythm as two beats — beat one is the start of the turn, beat two is the start of the backswing — with a small "hold" at the top that helps the racket accelerate into contact and disguises direction.</p>
+<p>For club players, keep that backswing compact. The racket tip should stay on your backhand side, pointing back toward the back fence — never wrapping around your body until it is parallel with the baseline. Oversize backswings are exactly what make contact late and hitting on the rise impossible.</p>
+<div class="cue"><b>Try this:</b> rally crosscourt backhands at half pace and count "one-two" out loud — turn on one, backswing on two. If the words and the motion drift apart, slow the rally down, not the preparation.</div>
+<h2>Common mistakes when copying him</h2>
+<div class="mistake"><h3>A grip that drifts weak</h3><p>Sliding toward continental because it feels comfortable on slice. Without the strong grip, the topspin drive has no foundation.</p></div>
+<div class="mistake"><h3>The polite half-turn</h3><p>Shoulders barely turn and the arm drags the racket back. No deep turn means no step-in line and no rotation into contact.</p></div>
+<div class="mistake"><h3>Wrapping the racket around your body</h3><p>A huge horizontal backswing looks like the pros on TV, but for club timing it only buys late contact. Keep the tip in the slot, pointing at the back fence.</p></div>
+<div class="mistake"><h3>Retreating as pace rises</h3><p>Backing up feels safer, but it surrenders the step-in. Early preparation is what lets you hold your ground and take the ball on the rise.</p></div>
+<div class="keys">
+<h2>5 keys to remember</h2>
+<ol>
+<li><b>Grip first.</b> Strong Eastern, knuckle on top, palm partly behind the handle — changed during the turn, not after it.</li>
+<li><b>Turn deep and quick.</b> Back of the shirt showing, chin near the front shoulder, in the blink of an eye.</li>
+<li><b>Step in along the turn.</b> Front foot forward into a closed stance, weight moving toward the ball.</li>
+<li><b>Compact backswing, in the slot.</b> Racket tip pointing at the back fence, never wrapped parallel to the baseline.</li>
+<li><b>Two beats, then hold.</b> Turn on one, backswing on two, small hold — then swing through contact in front.</li>
+</ol>
+</div>
+<p>None of this asks for more strength. It asks for earlier decisions: grip, turn, step in — finished before the ball arrives. Do that for one practice session and notice how much calmer the swing itself feels.</p>
+<p class="sources">Source: Tennis Unified Library, Stroke Analysis, "Building A World Class One Hander: Preparation" (<a href="https://tenniskb.github.io/stroke-analysis/advanced-tennis/john-yandell-novak-djokovic-s-forehand-start-of-the-preparation/">tenniskb.github.io</a>). Photos credited in captions.</p>
+
+</div>
+</div>
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Research navigation">
+      <a href="forehand-force-engines.html" title="Where Forehand Power Really Comes From">← Previous article</a>
+      <a href="index.html">All Articles</a>
+      <a href="djokovic-forehand-unit-turn.html" title="Djokovic's Forehand: Turn Together, Hit Heavier">Next article →</a>
+    </nav>
+    <footer class="tu-footer">
+      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Future Lab · <a href="index.html">Research Index</a></div>
+    </footer>
+  </div>
+</body>
+</html>
