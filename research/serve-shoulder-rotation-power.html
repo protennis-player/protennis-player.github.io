@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../styles.css">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#eef2ec; --ink:#1a241c; --muted:#5a6b5e; --line:#d8ddd4;
+  --accent:#1f5c3a; --accent2:#b7792b; --accent-soft:#e3efe6; --warn:#8a2f1f; --warn-bg:#fbeae6;
+  --tag-peer:#1f5c3a; --tag-track:#7a4d12; --tag-coach:#315a7a;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121713; --surface:#1b221c; --surface2:#222b23; --ink:#eef2ec; --muted:#a8b8ab; --line:#334037; --accent:#7bc99a; --accent2:#e0a84f; --accent-soft:#24382a; --warn:#ff9a86; --warn-bg:#3a211c; --tag-peer:#7bc99a; --tag-track:#e0a84f; --tag-coach:#8fc1e8; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.15;margin:0}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+.hero{padding:36px 0 8px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:700;margin:10px 0 12px;max-width:18ch}
+.lede{font-size:1.15rem;color:var(--muted);max-width:68ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.meta span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.85rem}
+section{margin-top:44px}
+section>h2{font-size:1.7rem;margin-bottom:6px}
+section>p.intro{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h3{font-size:1.1rem;margin-bottom:8px}
+.card p{margin:0 0 8px}
+.video-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.video-card video{width:100%;display:block;background:#000;aspect-ratio:9/16;max-height:560px;object-fit:contain}
+.video-body{padding:14px 16px}
+.video-body h3{font-size:1.05rem}
+.video-body p{color:var(--muted);font-size:.93rem;margin:6px 0 10px}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;background:var(--accent);color:#10160f;text-decoration:none;font-weight:700;font-size:.92rem}
+@media(prefers-color-scheme:dark){.btn{color:#0f1a12}}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.sheet{width:100%;border-radius:var(--radius);border:1px solid var(--line);display:block}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid var(--line);margin-bottom:8px;font-weight:500}
+.tag.peer{color:var(--tag-peer);border-color:var(--tag-peer)}
+.tag.track{color:var(--tag-track);border-color:var(--tag-track)}
+.tag.coach{color:var(--tag-coach);border-color:var(--tag-coach)}
+.tag.warn{color:var(--warn);border-color:var(--warn)}
+.takeaways{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.takeaways{grid-template-columns:1fr}}
+.take{border-top:3px solid var(--accent);background:var(--surface);padding:16px;border-radius:0 0 var(--radius) var(--radius);border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.take strong{display:block;font-size:1.02rem;margin-bottom:6px}
+.take p{margin:0;color:var(--muted);font-size:.96rem}
+.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+@media(max-width:760px){.statrow{grid-template-columns:1fr 1fr}}
+.stat{background:var(--accent-soft);border-radius:var(--radius);padding:16px;text-align:center}
+.stat b{display:block;font-family:"Fraunces",serif;font-size:1.7rem;line-height:1}
+.stat span{display:block;font-size:.82rem;color:var(--muted);margin-top:6px}
+.phase{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.phase-num{width:48px;height:48px;border-radius:50%;background:var(--accent);color:#10160f;display:flex;align-items:center;justify-content:center;font-family:"Fraunces",serif;font-weight:700;font-size:1.2rem}
+@media(prefers-color-scheme:dark){.phase-num{color:#0f1a12}}
+.phase h3{font-size:1.2rem;margin-bottom:4px}
+.phase p{margin:0 0 8px}
+.phase ul{margin:6px 0;padding-left:20px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:.95rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--surface2);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+caption{text-align:left;font-weight:700;padding:10px 2px}
+.note{background:var(--surface2);border-radius:var(--radius);padding:14px 16px;font-size:.94rem;margin:14px 0}
+.warnbox{background:var(--warn-bg);border:1px solid var(--warn);border-radius:var(--radius);padding:16px 18px}
+.warnbox h3{color:var(--warn)}
+.warnbox ul{margin:8px 0;padding-left:20px}
+.drill{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.drill-num{flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700}
+ol.sources{padding-left:22px}
+ol.sources li{margin-bottom:10px;font-size:.95rem}
+.small{font-size:.88rem;color:var(--muted)}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.9rem}
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:6px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px;display:flex;align-items:center}
+
+/* Header/hero legibility fix (2026-12-03): styles.css is a dark theme - its .hero p / .meta rules use pale var(--ink-muted), and its .brand / .site-nav a.active use var(--accent), which this light template redefines to dark green. Without these, the hero lede + meta chips are pale-on-light and the brand/active nav are dark-on-dark. */
+.hero p.lede{color:var(--ink)}
+.meta{color:var(--ink)}
+.site-top .brand,.site-top .site-nav a.active{color:#d4ff14}
+.site-top .site-nav a:hover{color:#edf4f7}
+.site-top .site-right{color:#c3d2dc}
+</style>
+<style>
+.article{max-width:760px;margin:0 auto}
+.article p{font-size:1.06rem;margin:0 0 16px}
+.article h2{margin:40px 0 12px}
+figure{margin:26px 0}
+figure img{width:100%;border-radius:var(--radius);border:1px solid var(--line)}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:8px}
+.cue{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;padding:14px 18px;margin:20px 0}
+.cue b{color:var(--accent)}
+.keys{background:var(--surface);border:2px solid var(--accent);border-radius:var(--radius);padding:22px 26px;margin:36px 0}
+.keys h2{margin-top:0}
+.keys ol{margin:0;padding-left:22px}
+.keys li{margin:10px 0;font-size:1.05rem}
+.mistake{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin:14px 0}
+.mistake h3{margin-bottom:6px}
+.mistake p{margin:0;color:var(--muted)}
+.sources{font-size:.9rem;color:var(--muted);margin-top:36px}
+</style>
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1{color:#14201a}}</style>
+<title>Your Serve Power Is a Turn, Not a Push</title>
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/serve-shoulder-rotation-power.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/serve-shoulder-rotation-power-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/serve-shoulder-rotation-power.html">
+</head>
+<body>
+  <header class="site-top">
+    <span class="brand">Tennis Future Lab</span>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../index.html">Tennis Research</a>
+      <a class="active" href="index.html">Research Index</a>
+      <a href="../index.html#stroke-guides">Stroke Guides</a>
+      <a href="taichi-volley.html">Taichi Volley</a>
+      <a href="../podcast/index.html">Podcast</a><a href="../library/index.html">Tennis Unified Library</a>
+      <span class="lang-toggle"><a href="serve-shoulder-rotation-power.html" aria-current="page">EN</a> | <a href="serve-shoulder-rotation-power-vi.html">VI</a></span>
+          </nav>
+    <div class="site-right">Tennis Future Lab</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Serve Shoulder Rotation Power</div>
+  </div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Serve · John Isner &amp; Andy Roddick · Coaching article</div>
+  <h1>Your Serve Power Is a Turn, Not a Push</h1>
+  <p class="lede">The fastest part of your serve is not a push — it is your upper arm turning. Wind up backward, then let the whole arm rotate and the racket face arrives by itself.</p>
+</header>
+<div class="article">
+
+<p>Watch a big server in slow motion and look at the elbow, not the racket. Our library uses John Isner to show the upper arm rotating as it adds speed to the racket, and Andy Roddick to show the forearm travelling backward as the shoulder winds up. Two different moments, one engine.</p>
+<p>That engine is shoulder rotation. You do not need a pro's shoulder to borrow the idea — you need to stop pushing the racket at the ball with your palm, and let your whole upper arm turn instead. That one change can make your serve feel faster without swinging harder.</p>
+<figure><img style="max-height:760px;object-fit:contain;background:var(--surface2)" src="../media/serve-shoulder-rotation-power/isner-serve.jpg" alt="John Isner serving, whole body stretched up, tossing arm high and racket arm back">
+<figcaption>Look at the whole picture first: tossing arm up, racket arm back, body stretched. The power that follows comes from the upper arm turning, not from a palm pushing forward. Photo: Carine06, CC BY-SA 2.0, via Wikimedia Commons.</figcaption></figure>
+<h2>First, feel the turn with your thumb</h2>
+<p>Internal shoulder rotation is simply the upper arm rotating in the shoulder joint so the racket accelerates forward. External shoulder rotation is the opposite turn — the wind-up that sets it up. The names sound technical, but you can feel both in ten seconds, no ball required.</p>
+<p>Stretch your serving arm out to the side, straight. Rotate the whole arm from the shoulder so your thumb turns forward and down: that is internal rotation. Rotate it back so the thumb turns up and backward: that is external rotation. Bend the elbow to about 90 degrees and repeat — now your forearm shows you how much the upper arm has turned.</p>
+<div class="cue"><b>Try this:</b> do five slow thumb-down, thumb-up turns with a straight arm, then five with the elbow bent. You are not stretching or forcing anything — just learning which joint does the turning.</div>
+<h2>Wind up backward before you go forward</h2>
+<p>Here is the part most club players skip. Great internal rotation depends on what happens before it: the shoulder first rotates externally, ending with the racket deep in the drop position behind you. In the Roddick demo in our library, you follow the forearm backward — that forearm position tells you exactly how much the upper arm has externally rotated.</p>
+<p>Why does the wind-up matter so much? Because it pre-stretches the two big muscles that power the forward turn, the latissimus dorsi (your lat) and the pectoralis major (your pec). A stretched muscle that shortens again quickly returns far more energy than one that starts slack. Think of drawing a bow: the backward part is not wasted time, it is where the power is stored.</p>
+<figure><img style="max-height:760px;object-fit:contain;background:var(--surface2)" src="../media/serve-shoulder-rotation-power/roddick-serve.jpg" alt="Andy Roddick serving on grass, whole body arched, racket dropped low behind him">
+<figcaption>The wind-up: racket dropped low, forearm laid back, body arched and loaded. That backward position is what stretches the muscles that will turn the arm forward. Photo: Carine06, CC BY-SA 2.0, via Wikimedia Commons.</figcaption></figure>
+<div class="cue"><b>Try this:</b> shadow-serve slowly and freeze at your racket drop. Check that your forearm has laid back and the racket tip points down behind you — not that your palm is already facing the net, ready to push.</div>
+<h2>Edge-on first, face-on at the ball</h2>
+<p>Now the forward turn. As your arm straightens on the way up, the shoulder internally rotates explosively and the racket head accelerates. At the checkpoint where the arm is near straight, the racket is roughly edge-on to the ball, like a knife blade. A moment later it is face-on at impact — and that change comes mainly from the upper arm rotating.</p>
+<p>Our library is clear that this is often mislabelled as wrist "pronation." It is not a wrist snap you add at the end. Research by biomechanist Bruce Elliott, cited in the library, found internal shoulder rotation responsible for 40% of forward racket-head speed, with the racket turning over around 180 degrees in about two tenths of a second. Let the arm turn as one unit and the face arrives on time by itself.</p>
+<div class="cue"><b>Try this:</b> half-swing practice from the drop position only — start edge-on, turn the whole arm, and finish with the palm facing out to the side fence. No toss, no jump, just the turn, ten easy reps.</div>
+<h2>Use the stretch quickly, or lose it</h2>
+<p>Timing is the secret ingredient. The pre-stretched lat and pec shorten very rapidly in the last moments before impact — the library puts the explosive shortening at roughly the last 30 milliseconds, with rotation rates that can exceed 3,000 degrees per second in a high-level serve. You will not match those numbers, and you do not need to. The lesson for you is simpler: do not pause at the bottom of the drop.</p>
+<p>A long pause lets the stretch leak away, and then you have to muscle the racket up from a dead stop — which is exactly when the palm-push creeps back in. Keep the wind-up and the upward turn as one continuous motion, like a whip cracking, and the stored energy does the work for you.</p>
+<div class="cue"><b>Try this:</b> serve at 70% effort with one thought — "back and through, no stop." If you feel a hitch at the drop, slow the whole motion down rather than speeding up the hit.</div>
+<h2>Turn from the shoulder, keep the shoulder happy</h2>
+<p>One safety note from the library deserves your respect: the orientation of the upper arm relative to your shoulders matters for minimising shoulder impingement risk when you unleash this force. The turn should come from a well-positioned arm in the throwing line, not from forcing the elbow up behind your head or cranking the joint into an extreme position to chase a deeper drop.</p>
+<p>So borrow the sequence, not the extremes. A comfortable wind-up, a continuous motion, and a whole-arm turn will give you most of the benefit. If your shoulder complains, that is information — ease off and get it checked rather than serving through pain.</p>
+<div class="cue"><b>Try this:</b> film three serves from behind at half pace. Look for two things only — forearm laid back at the drop, and no pause before the upward turn. Ignore ball speed for this session.</div>
+<h2>Common mistakes when copying them</h2>
+<div class="mistake"><h3>Pushing with the palm</h3><p>The racket face points at the net all the way up, like carrying a tray. There is no edge-on phase, so there is no turn — and no free speed.</p></div>
+<div class="mistake"><h3>Snapping the wrist on purpose</h3><p>Trying to add a wrist flick at contact. The face-on position should come from the upper arm rotating; a forced snap only makes timing harder.</p></div>
+<div class="mistake"><h3>Pausing at the racket drop</h3><p>Stopping at the bottom to "aim" lets the stretch in the lat and pec leak away. Wind up and turn through as one motion.</p></div>
+<div class="mistake"><h3>Forcing a deeper and deeper drop</h3><p>Cranking the shoulder into extremes to copy a pro photo. The orientation of the upper arm matters for shoulder safety — comfortable and continuous beats deep and forced.</p></div>
+<div class="keys">
+<h2>5 keys to remember</h2>
+<ol>
+<li><b>Rotation, not push.</b> Internal shoulder rotation — the upper arm turning — is a primary source of racket-head speed.</li>
+<li><b>Wind up first.</b> External rotation lays the forearm back and pre-stretches your lat and pec.</li>
+<li><b>Edge-on, then face-on.</b> The racket arrives face-on because the whole arm turns, not because you snap your wrist.</li>
+<li><b>No pause at the drop.</b> Use the stretch quickly in one continuous motion, or the stored energy leaks away.</li>
+<li><b>Comfortable beats extreme.</b> Keep the upper arm in a sound throwing line and never force the shoulder for a deeper drop.</li>
+</ol>
+</div>
+<p>Next time you serve, give yourself one job: wind up, then let the arm turn. You may be surprised how much pace shows up when you stop pushing and start rotating.</p>
+<p class="sources">Source: Tennis Unified Library, Stroke Analysis, "Internal Shoulder Rotation: Key to Serving Power" (<a href="https://tenniskb.github.io/stroke-analysis/biomechanics/internal-shoulder-rotation-key-to-serving-power/">tenniskb.github.io</a>). Photos credited in captions.</p>
+
+</div>
+</div>
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Research navigation">
+      <a href="gasquet-one-handed-backhand-preparation.html" title="Gasquet's One-Hander: Prepare Early, Step In">← Previous article</a>
+      <a href="index.html">All Articles</a>
+      <a href="djokovic-forehand-unit-turn.html" title="Djokovic's Forehand: Turn Together, Hit Heavier">Next article →</a>
+    </nav>
+    <footer class="tu-footer">
+      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Future Lab · <a href="index.html">Research Index</a></div>
+    </footer>
+  </div>
+</body>
+</html>

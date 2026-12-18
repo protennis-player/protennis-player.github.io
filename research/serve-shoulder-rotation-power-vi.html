@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../styles.css">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#eef2ec; --ink:#1a241c; --muted:#5a6b5e; --line:#d8ddd4;
+  --accent:#1f5c3a; --accent2:#b7792b; --accent-soft:#e3efe6; --warn:#8a2f1f; --warn-bg:#fbeae6;
+  --tag-peer:#1f5c3a; --tag-track:#7a4d12; --tag-coach:#315a7a;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121713; --surface:#1b221c; --surface2:#222b23; --ink:#eef2ec; --muted:#a8b8ab; --line:#334037; --accent:#7bc99a; --accent2:#e0a84f; --accent-soft:#24382a; --warn:#ff9a86; --warn-bg:#3a211c; --tag-peer:#7bc99a; --tag-track:#e0a84f; --tag-coach:#8fc1e8; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.15;margin:0}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+.hero{padding:36px 0 8px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:700;margin:10px 0 12px;max-width:18ch}
+.lede{font-size:1.15rem;color:var(--muted);max-width:68ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.meta span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.85rem}
+section{margin-top:44px}
+section>h2{font-size:1.7rem;margin-bottom:6px}
+section>p.intro{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h3{font-size:1.1rem;margin-bottom:8px}
+.card p{margin:0 0 8px}
+.video-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.video-card video{width:100%;display:block;background:#000;aspect-ratio:9/16;max-height:560px;object-fit:contain}
+.video-body{padding:14px 16px}
+.video-body h3{font-size:1.05rem}
+.video-body p{color:var(--muted);font-size:.93rem;margin:6px 0 10px}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;background:var(--accent);color:#10160f;text-decoration:none;font-weight:700;font-size:.92rem}
+@media(prefers-color-scheme:dark){.btn{color:#0f1a12}}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.sheet{width:100%;border-radius:var(--radius);border:1px solid var(--line);display:block}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid var(--line);margin-bottom:8px;font-weight:500}
+.tag.peer{color:var(--tag-peer);border-color:var(--tag-peer)}
+.tag.track{color:var(--tag-track);border-color:var(--tag-track)}
+.tag.coach{color:var(--tag-coach);border-color:var(--tag-coach)}
+.tag.warn{color:var(--warn);border-color:var(--warn)}
+.takeaways{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.takeaways{grid-template-columns:1fr}}
+.take{border-top:3px solid var(--accent);background:var(--surface);padding:16px;border-radius:0 0 var(--radius) var(--radius);border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.take strong{display:block;font-size:1.02rem;margin-bottom:6px}
+.take p{margin:0;color:var(--muted);font-size:.96rem}
+.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+@media(max-width:760px){.statrow{grid-template-columns:1fr 1fr}}
+.stat{background:var(--accent-soft);border-radius:var(--radius);padding:16px;text-align:center}
+.stat b{display:block;font-family:"Fraunces",serif;font-size:1.7rem;line-height:1}
+.stat span{display:block;font-size:.82rem;color:var(--muted);margin-top:6px}
+.phase{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.phase-num{width:48px;height:48px;border-radius:50%;background:var(--accent);color:#10160f;display:flex;align-items:center;justify-content:center;font-family:"Fraunces",serif;font-weight:700;font-size:1.2rem}
+@media(prefers-color-scheme:dark){.phase-num{color:#0f1a12}}
+.phase h3{font-size:1.2rem;margin-bottom:4px}
+.phase p{margin:0 0 8px}
+.phase ul{margin:6px 0;padding-left:20px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:.95rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--surface2);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+caption{text-align:left;font-weight:700;padding:10px 2px}
+.note{background:var(--surface2);border-radius:var(--radius);padding:14px 16px;font-size:.94rem;margin:14px 0}
+.warnbox{background:var(--warn-bg);border:1px solid var(--warn);border-radius:var(--radius);padding:16px 18px}
+.warnbox h3{color:var(--warn)}
+.warnbox ul{margin:8px 0;padding-left:20px}
+.drill{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.drill-num{flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700}
+ol.sources{padding-left:22px}
+ol.sources li{margin-bottom:10px;font-size:.95rem}
+.small{font-size:.88rem;color:var(--muted)}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.9rem}
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:6px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px;display:flex;align-items:center}
+
+/* Header/hero legibility fix (2026-12-03): styles.css is a dark theme - its .hero p / .meta rules use pale var(--ink-muted), and its .brand / .site-nav a.active use var(--accent), which this light template redefines to dark green. Without these, the hero lede + meta chips are pale-on-light and the brand/active nav are dark-on-dark. */
+.hero p.lede{color:var(--ink)}
+.meta{color:var(--ink)}
+.site-top .brand,.site-top .site-nav a.active{color:#d4ff14}
+.site-top .site-nav a:hover{color:#edf4f7}
+.site-top .site-right{color:#c3d2dc}
+</style>
+<style>
+.article{max-width:760px;margin:0 auto}
+.article p{font-size:1.06rem;margin:0 0 16px}
+.article h2{margin:40px 0 12px}
+figure{margin:26px 0}
+figure img{width:100%;border-radius:var(--radius);border:1px solid var(--line)}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:8px}
+.cue{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;padding:14px 18px;margin:20px 0}
+.cue b{color:var(--accent)}
+.keys{background:var(--surface);border:2px solid var(--accent);border-radius:var(--radius);padding:22px 26px;margin:36px 0}
+.keys h2{margin-top:0}
+.keys ol{margin:0;padding-left:22px}
+.keys li{margin:10px 0;font-size:1.05rem}
+.mistake{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin:14px 0}
+.mistake h3{margin-bottom:6px}
+.mistake p{margin:0;color:var(--muted)}
+.sources{font-size:.9rem;color:var(--muted);margin-top:36px}
+</style>
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1{color:#14201a}}</style>
+<title>Sức Mạnh Giao Bóng Là Một Cú Xoay, Không Phải Cú Đẩy</title>
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/serve-shoulder-rotation-power.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/serve-shoulder-rotation-power-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/serve-shoulder-rotation-power.html">
+</head>
+<body>
+  <header class="site-top">
+    <span class="brand">Tennis Future Lab</span>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../index.html">Tennis Research</a>
+      <a class="active" href="index.html">Research Index</a>
+      <a href="../index.html#stroke-guides">Stroke Guides</a>
+      <a href="taichi-volley.html">Taichi Volley</a>
+      <a href="../podcast/index.html">Podcast</a><a href="../library/index.html">Tennis Unified Library</a>
+      <span class="lang-toggle"><a href="serve-shoulder-rotation-power.html">EN</a> | <a href="serve-shoulder-rotation-power-vi.html" aria-current="page">VI</a></span>
+          </nav>
+    <div class="site-right">Tennis Future Lab</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Sức Mạnh Xoay Vai Khi Giao Bóng</div>
+  </div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Giao bóng · John Isner &amp; Andy Roddick · Bài huấn luyện</div>
+  <h1>Sức Mạnh Giao Bóng Là Một Cú Xoay, Không Phải Cú Đẩy</h1>
+  <p class="lede">Phần nhanh nhất của cú giao bóng không phải cú đẩy — đó là cánh tay trên của bạn xoay. Nạp lực ra sau, rồi để toàn bộ cánh tay xoay và mặt vợt sẽ tự đến đúng lúc.</p>
+</header>
+<div class="article">
+
+<p>Hãy xem một tay vợt giao bóng mạnh trong chuyển động chậm và nhìn vào khuỷu tay, không phải cây vợt. Thư viện của chúng ta dùng John Isner để cho thấy cánh tay trên xoay và cộng thêm tốc độ cho vợt, và Andy Roddick để cho thấy cẳng tay đi ngược ra sau khi khớp vai nạp lực. Hai khoảnh khắc khác nhau, một động cơ duy nhất.</p>
+<p>Động cơ đó là độ xoay của khớp vai. Bạn không cần khớp vai của tay vợt chuyên nghiệp để mượn ý tưởng này — bạn cần ngừng đẩy vợt vào bóng bằng lòng bàn tay, và để toàn bộ cánh tay trên xoay thay vào đó. Chỉ một thay đổi đó có thể giúp cú giao bóng của bạn nhanh hơn mà không cần vung mạnh hơn.</p>
+<figure><img style="max-height:760px;object-fit:contain;background:var(--surface2)" src="../media/serve-shoulder-rotation-power/isner-serve.jpg" alt="John Isner giao bóng, toàn thân vươn cao, tay tung bóng giơ cao và tay cầm vợt đưa ra sau">
+<figcaption>Hãy nhìn toàn cảnh trước: tay tung bóng giơ cao, tay cầm vợt đưa ra sau, cơ thể vươn dài. Sức mạnh tiếp theo đến từ cánh tay trên xoay, không phải từ lòng bàn tay đẩy về phía trước. Ảnh: Carine06, CC BY-SA 2.0, qua Wikimedia Commons.</figcaption></figure>
+<h2>Trước hết, cảm nhận độ xoay bằng ngón tay cái</h2>
+<p>Xoay trong khớp vai đơn giản là cánh tay trên xoay trong khớp vai để vợt tăng tốc về phía trước. Xoay ngoài khớp vai là chiều xoay ngược lại — động tác nạp lực chuẩn bị cho nó. Tên gọi nghe kỹ thuật, nhưng bạn có thể cảm nhận cả hai trong mười giây, không cần bóng.</p>
+<p>Duỗi thẳng tay giao bóng sang ngang. Xoay toàn bộ cánh tay từ khớp vai để ngón tay cái quay về phía trước và xuống dưới: đó là xoay trong. Xoay ngược lại để ngón tay cái quay lên trên và ra sau: đó là xoay ngoài. Gập khuỷu tay khoảng 90 độ và lặp lại — lúc này cẳng tay cho bạn thấy cánh tay trên đã xoay bao nhiêu.</p>
+<div class="cue"><b>Thử thế này:</b> làm năm lần xoay chậm ngón cái xuống, ngón cái lên với tay thẳng, rồi năm lần với khuỷu tay gập. Bạn không kéo giãn hay ép buộc điều gì — chỉ học xem khớp nào thực hiện độ xoay.</div>
+<h2>Nạp lực ra sau trước khi đi về phía trước</h2>
+<p>Đây là phần hầu hết tay vợt phong trào bỏ qua. Xoay trong mạnh mẽ phụ thuộc vào điều xảy ra trước nó: khớp vai trước hết xoay ngoài, kết thúc với vợt rơi sâu ở vị trí thả vợt phía sau bạn. Trong phần trình diễn của Roddick trong thư viện của chúng ta, bạn theo dõi cẳng tay đi ngược ra sau — vị trí cẳng tay đó cho bạn biết chính xác cánh tay trên đã xoay ngoài bao nhiêu.</p>
+<p>Vì sao động tác nạp lực quan trọng đến vậy? Vì nó kéo giãn trước hai nhóm cơ lớn tạo lực cho độ xoay về phía trước, cơ lưng rộng (lat) và cơ ngực lớn (pec). Một cơ đã được kéo giãn rồi rút ngắn nhanh trở lại sẽ trả lại nhiều năng lượng hơn hẳn cơ bắt đầu ở trạng thái chùng. Hãy nghĩ đến việc kéo cung: phần đi ngược ra sau không phải thời gian lãng phí, đó là nơi sức mạnh được tích trữ.</p>
+<figure><img style="max-height:760px;object-fit:contain;background:var(--surface2)" src="../media/serve-shoulder-rotation-power/roddick-serve.jpg" alt="Andy Roddick giao bóng trên sân cỏ, toàn thân cong, vợt thả thấp phía sau">
+<figcaption>Động tác nạp lực: vợt thả thấp, cẳng tay ngửa ra sau, cơ thể cong và đã nạp lực. Vị trí ra sau đó là thứ kéo giãn các cơ sẽ xoay cánh tay về phía trước. Ảnh: Carine06, CC BY-SA 2.0, qua Wikimedia Commons.</figcaption></figure>
+<div class="cue"><b>Thử thế này:</b> giao bóng bóng ma thật chậm và dừng lại ở vị trí thả vợt. Kiểm tra cẳng tay đã ngửa ra sau và đầu vợt hướng xuống phía sau bạn — chứ không phải lòng bàn tay đã hướng về lưới, sẵn sàng đẩy.</div>
+<h2>Cạnh vợt trước, mặt vợt khi chạm bóng</h2>
+<p>Bây giờ là độ xoay về phía trước. Khi cánh tay duỗi thẳng trên đường đi lên, khớp vai xoay trong bùng nổ và đầu vợt tăng tốc. Tại điểm kiểm tra khi cánh tay gần thẳng, vợt gần như dựng cạnh về phía bóng, như lưỡi dao. Một khoảnh khắc sau, mặt vợt hướng thẳng vào bóng khi tiếp xúc — và sự thay đổi đó chủ yếu đến từ cánh tay trên xoay.</p>
+<p>Thư viện của chúng ta nói rõ điều này thường bị gọi nhầm là "pronation" của cổ tay. Đó không phải cú búng cổ tay bạn cộng thêm ở cuối. Nghiên cứu của nhà cơ sinh học Bruce Elliott, được trích trong thư viện, cho thấy xoay trong khớp vai chịu trách nhiệm cho 40% tốc độ đầu vợt về phía trước, với vợt xoay khoảng 180 độ trong khoảng hai phần mười giây. Hãy để cánh tay xoay như một khối thống nhất và mặt vợt sẽ đến đúng lúc tự nhiên.</p>
+<div class="cue"><b>Thử thế này:</b> luyện nửa cú vung chỉ từ vị trí thả vợt — bắt đầu dựng cạnh vợt, xoay toàn bộ cánh tay, và kết thúc với lòng bàn tay hướng ra hàng rào bên. Không tung bóng, không nhảy, chỉ độ xoay, mười lần nhẹ nhàng.</div>
+<h2>Dùng độ kéo giãn thật nhanh, nếu không sẽ mất</h2>
+<p>Căn thời điểm là thành phần bí mật. Cơ lưng rộng và cơ ngực đã kéo giãn trước sẽ rút ngắn rất nhanh trong những khoảnh khắc cuối trước khi tiếp xúc — thư viện đặt độ rút ngắn bùng nổ vào khoảng 30 mili-giây cuối, với tốc độ xoay có thể vượt 3.000 độ mỗi giây trong cú giao bóng đẳng cấp cao. Bạn sẽ không đạt những con số đó, và bạn không cần phải đạt. Bài học cho bạn đơn giản hơn: đừng dừng lại ở đáy của động tác thả vợt.</p>
+<p>Dừng lâu sẽ để độ kéo giãn rò rỉ mất, rồi bạn phải dùng sức cơ bắp đưa vợt lên từ điểm chết — chính là lúc cú đẩy bằng lòng bàn tay quay trở lại. Hãy giữ động tác nạp lực và độ xoay đi lên thành một chuyển động liên tục, như tiếng quất của cây roi, và năng lượng tích trữ sẽ làm việc cho bạn.</p>
+<div class="cue"><b>Thử thế này:</b> giao bóng ở 70% sức với một ý nghĩ duy nhất — "ra sau rồi xuyên qua, không dừng". Nếu bạn cảm thấy khựng ở vị trí thả vợt, hãy làm chậm toàn bộ chuyển động thay vì tăng tốc cú đánh.</div>
+<h2>Xoay từ khớp vai, giữ khớp vai khỏe</h2>
+<p>Một lưu ý an toàn từ thư viện xứng đáng được bạn tôn trọng: hướng của cánh tay trên so với vai quan trọng để giảm thiểu nguy cơ chèn ép khớp vai khi bạn giải phóng lực mạnh này. Độ xoay nên đến từ cánh tay đặt đúng vị trí trên đường ném bóng, không phải từ việc ép khuỷu tay lên sau đầu hay vặn khớp vào vị trí cực đoan để đuổi theo độ thả vợt sâu hơn.</p>
+<p>Vì vậy hãy mượn trình tự, không mượn sự cực đoan. Động tác nạp lực thoải mái, chuyển động liên tục, và độ xoay toàn bộ cánh tay sẽ cho bạn phần lớn lợi ích. Nếu khớp vai lên tiếng, đó là thông tin — hãy giảm tải và đi kiểm tra thay vì giao bóng xuyên qua cơn đau.</p>
+<div class="cue"><b>Thử thế này:</b> quay phim ba cú giao bóng từ phía sau ở nửa tốc độ. Chỉ tìm hai điều — cẳng tay ngửa ra sau ở vị trí thả vợt, và không dừng trước độ xoay đi lên. Bỏ qua tốc độ bóng trong buổi này.</div>
+<h2>Những lỗi thường gặp khi sao chép họ</h2>
+<div class="mistake"><h3>Đẩy bằng lòng bàn tay</h3><p>Mặt vợt hướng về lưới suốt đường đi lên, như bưng một cái khay. Không có giai đoạn dựng cạnh vợt, nên không có độ xoay — và không có tốc độ miễn phí.</p></div>
+<div class="mistake"><h3>Cố ý búng cổ tay</h3><p>Cố cộng thêm cú búng cổ tay khi chạm bóng. Vị trí mặt vợt hướng thẳng nên đến từ cánh tay trên xoay; cú búng ép buộc chỉ khiến căn thời điểm khó hơn.</p></div>
+<div class="mistake"><h3>Dừng lại ở vị trí thả vợt</h3><p>Dừng ở đáy để "ngắm" sẽ để độ kéo giãn trong cơ lưng rộng và cơ ngực rò rỉ mất. Hãy nạp lực và xoay xuyên qua thành một chuyển động.</p></div>
+<div class="mistake"><h3>Ép thả vợt ngày càng sâu</h3><p>Vặn khớp vai vào cực đoan để sao chép ảnh của tay vợt chuyên nghiệp. Hướng của cánh tay trên quan trọng cho an toàn khớp vai — thoải mái và liên tục thắng sâu và ép buộc.</p></div>
+<div class="keys">
+<h2>5 điều cần nhớ</h2>
+<ol>
+<li><b>Xoay, không đẩy.</b> Xoay trong khớp vai — cánh tay trên xoay — là nguồn chính của tốc độ đầu vợt.</li>
+<li><b>Nạp lực trước.</b> Xoay ngoài ngửa cẳng tay ra sau và kéo giãn trước cơ lưng rộng cùng cơ ngực của bạn.</li>
+<li><b>Dựng cạnh, rồi mặt vợt.</b> Vợt đến với mặt hướng thẳng vì toàn bộ cánh tay xoay, không phải vì bạn búng cổ tay.</li>
+<li><b>Không dừng ở vị trí thả vợt.</b> Dùng độ kéo giãn thật nhanh trong một chuyển động liên tục, nếu không năng lượng tích trữ sẽ rò rỉ mất.</li>
+<li><b>Thoải mái thắng cực đoan.</b> Giữ cánh tay trên trên đường ném bóng đúng và không bao giờ ép khớp vai để thả vợt sâu hơn.</li>
+</ol>
+</div>
+<p>Lần tới khi giao bóng, hãy cho mình một nhiệm vụ duy nhất: nạp lực, rồi để cánh tay xoay. Bạn có thể ngạc nhiên về lượng tốc độ xuất hiện khi bạn ngừng đẩy và bắt đầu xoay.</p>
+<p class="sources">Nguồn: Thư Viện Tennis Unified, Phân tích cú đánh, "Internal Shoulder Rotation: Key to Serving Power" (<a href="https://tenniskb.github.io/stroke-analysis/biomechanics/internal-shoulder-rotation-key-to-serving-power/">tenniskb.github.io</a>). Ảnh được ghi nguồn trong chú thích.</p>
+
+</div>
+</div>
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Research navigation">
+      <a href="gasquet-one-handed-backhand-preparation-vi.html" title="Cú Trái Tay Một Tay Của Gasquet: Chuẩn Bị Sớm, Bước Vào">← Bài trước</a>
+      <a href="index-vi.html">Tất cả bài viết</a>
+      <a href="djokovic-forehand-unit-turn-vi.html" title="Cú Thuận Tay Của Djokovic: Xoay Cùng Nhau, Đánh Nặng Hơn">Bài tiếp theo →</a>
+    </nav>
+    <footer class="tu-footer">
+      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Future Lab · <a href="index.html">Research Index</a></div>
+    </footer>
+  </div>
+</body>
+</html>
