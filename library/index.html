@@ -49,6 +49,10 @@
 .library-footer ul { list-style: none; margin: 0; padding: 0; }
 .library-footer li { margin: .45rem 0; }
 @media (max-width: 760px) { .library-footer { grid-template-columns: 1fr; } }
+a.card { color: inherit; cursor: pointer; }
+a.card:hover { color: inherit; text-decoration: none; }
+a.card:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+.card .open-link { margin-top: auto; padding-top: 14px; color: var(--accent); font-weight: 700; }
 </style>
 </head>
 <body>
@@ -73,8 +77,8 @@
     <section class="topic-section" id="featured">
       <div class="section-head"><div><div class="eyebrow">Flagship collections</div><h2>Featured Books &amp; Media</h2></div><p>The two flagship collections of the library: a complete book series you can read or listen to, and a master treatise on doubles.</p></div>
       <div class="grid">
-        <article class="card"><span class="tag">Books · Audiobooks · Podcasts</span><h3>Tennis Future Lab · 11 Volumes</h3><p>An eleven-volume series that rebuilds the modern game from the ground up — from grip and split-step to the full kinetic chain — written for players who want the science behind the swing, not just tips.</p><ul><li>Read it as a book, or listen as an audiobook on YouTube</li><li>A companion podcast: The Tennis Future Lab Podcast</li><li>Every volume pairs biomechanics with a court drill</li></ul></article>
-        <article class="card"><span class="tag">Master Treatise · 16 Chapters</span><h3>Unified Court &amp; The Art of Doubles</h3><p>A 16-chapter master treatise on doubles: formations, partner communication, and the geometry that decides points before the ball is struck — including poach geometry and net positioning.</p><ul><li>Doubles formations for every score and serve pattern</li><li>Poach geometry: when the net player owns the middle</li><li>Court geometry diagrams drawn from real match patterns</li></ul></article>
+        <a class="card" href="https://tenniskb.github.io/books/"><span class="tag">Books · Audiobooks · Podcasts</span><h3>Tennis Future Lab · 11 Volumes</h3><p>An eleven-volume series that rebuilds the modern game from the ground up — from grip and split-step to the full kinetic chain — written for players who want the science behind the swing, not just tips.</p><ul><li>Read it as a book, or listen as an audiobook on YouTube</li><li>A companion podcast: The Tennis Future Lab Podcast</li><li>Every volume pairs biomechanics with a court drill</li></ul><span class="open-link">Open the book library →</span></a>
+        <a class="card" href="https://tenniskb.github.io/book/"><span class="tag">Master Treatise · 16 Chapters</span><h3>Unified Court &amp; The Art of Doubles</h3><p>A 16-chapter master treatise on doubles: formations, partner communication, and the geometry that decides points before the ball is struck — including poach geometry and net positioning.</p><ul><li>Doubles formations for every score and serve pattern</li><li>Poach geometry: when the net player owns the middle</li><li>Court geometry diagrams drawn from real match patterns</li></ul><span class="open-link">Read the 16 chapters →</span></a>
       </div>
     </section>
 
@@ -348,8 +352,8 @@
         <div>
           <h3>Books &amp; Media</h3>
           <ul>
-            <li><a href="#featured">Tennis Future Lab</a></li>
-            <li><a href="#featured">Doubles</a></li>
+            <li><a href="https://tenniskb.github.io/books/">Tennis Future Lab</a></li>
+            <li><a href="https://tenniskb.github.io/book/">Doubles</a></li>
             <li><a href="#glossary">Glossary</a></li>
           </ul>
         </div>

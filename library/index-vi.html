@@ -49,6 +49,10 @@
 .library-footer ul { list-style: none; margin: 0; padding: 0; }
 .library-footer li { margin: .45rem 0; }
 @media (max-width: 760px) { .library-footer { grid-template-columns: 1fr; } }
+a.card { color: inherit; cursor: pointer; }
+a.card:hover { color: inherit; text-decoration: none; }
+a.card:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+.card .open-link { margin-top: auto; padding-top: 14px; color: var(--accent); font-weight: 700; }
 </style>
 </head>
 <body>
@@ -73,8 +77,8 @@
     <section class="topic-section" id="featured">
       <div class="section-head"><div><h2>Bộ Sách &amp; Kênh Đa Phương Tiện</h2></div><p>Hai bộ sưu tập chủ lực của thư viện: một bộ sách hoàn chỉnh để đọc hoặc nghe, và một chuyên luận bậc thầy về đánh đôi.</p></div>
       <div class="grid">
-        <article class="card"><span class="tag">SÁCH · SÁCH NÓI · PODCAST</span><h3>Tennis Future Lab · 11 Tập</h3><ul><li>Đọc dưới dạng sách, hoặc nghe dưới dạng sách nói trên YouTube</li><li>Podcast đồng hành: The Tennis Future Lab Podcast</li><li>Mỗi tập kết hợp cơ sinh học với một bài tập trên sân</li></ul></article>
-        <article class="card"><span class="tag">CHUYÊN LUẬN BẬC THẦY · 16 CHƯƠNG</span><h3>Sân Thống Nhất &amp; Nghệ Thuật Đánh Đôi</h3><ul><li>Đội hình đánh đôi cho mọi tỉ số và mẫu giao bóng</li><li>Hình học cắt lưới: khi nào tay vợt ở lưới làm chủ khu vực giữa sân</li><li>Sơ đồ hình học sân được vẽ từ các mẫu trận đấu thực tế</li></ul></article>
+        <a class="card" href="https://tenniskb.github.io/vi/books/"><span class="tag">SÁCH · SÁCH NÓI · PODCAST</span><h3>Tennis Future Lab · 11 Tập</h3><ul><li>Đọc dưới dạng sách, hoặc nghe dưới dạng sách nói trên YouTube</li><li>Podcast đồng hành: The Tennis Future Lab Podcast</li><li>Mỗi tập kết hợp cơ sinh học với một bài tập trên sân</li></ul><span class="open-link">Mở thư viện sách →</span></a>
+        <a class="card" href="https://tenniskb.github.io/vi/book/"><span class="tag">CHUYÊN LUẬN BẬC THẦY · 16 CHƯƠNG</span><h3>Sân Thống Nhất &amp; Nghệ Thuật Đánh Đôi</h3><ul><li>Đội hình đánh đôi cho mọi tỉ số và mẫu giao bóng</li><li>Hình học cắt lưới: khi nào tay vợt ở lưới làm chủ khu vực giữa sân</li><li>Sơ đồ hình học sân được vẽ từ các mẫu trận đấu thực tế</li></ul><span class="open-link">Đọc 16 chương →</span></a>
       </div>
     </section>
 
@@ -348,8 +352,8 @@
         <div>
           <h3>Sách &amp; Đa Phương Tiện</h3>
           <ul>
-            <li><a href="#featured">Tennis Future Lab · 11 Tập</a></li>
-            <li><a href="#featured">Sân Thống Nhất &amp; Nghệ Thuật Đánh Đôi</a></li>
+            <li><a href="https://tenniskb.github.io/vi/books/">Tennis Future Lab · 11 Tập</a></li>
+            <li><a href="https://tenniskb.github.io/vi/book/">Sân Thống Nhất &amp; Nghệ Thuật Đánh Đôi</a></li>
             <li><a href="#glossary">Thuật ngữ</a></li>
           </ul>
         </div>
