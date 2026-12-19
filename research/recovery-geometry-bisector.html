@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../styles.css">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#eef2ec; --ink:#1a241c; --muted:#5a6b5e; --line:#d8ddd4;
+  --accent:#1f5c3a; --accent2:#b7792b; --accent-soft:#e3efe6; --warn:#8a2f1f; --warn-bg:#fbeae6;
+  --tag-peer:#1f5c3a; --tag-track:#7a4d12; --tag-coach:#315a7a;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121713; --surface:#1b221c; --surface2:#222b23; --ink:#eef2ec; --muted:#a8b8ab; --line:#334037; --accent:#7bc99a; --accent2:#e0a84f; --accent-soft:#24382a; --warn:#ff9a86; --warn-bg:#3a211c; --tag-peer:#7bc99a; --tag-track:#e0a84f; --tag-coach:#8fc1e8; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.15;margin:0}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+.hero{padding:36px 0 8px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:700;margin:10px 0 12px;max-width:18ch}
+.lede{font-size:1.15rem;color:var(--muted);max-width:68ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.meta span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.85rem}
+section{margin-top:44px}
+section>h2{font-size:1.7rem;margin-bottom:6px}
+section>p.intro{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h3{font-size:1.1rem;margin-bottom:8px}
+.card p{margin:0 0 8px}
+.video-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.video-card video{width:100%;display:block;background:#000;aspect-ratio:9/16;max-height:560px;object-fit:contain}
+.video-body{padding:14px 16px}
+.video-body h3{font-size:1.05rem}
+.video-body p{color:var(--muted);font-size:.93rem;margin:6px 0 10px}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;background:var(--accent);color:#10160f;text-decoration:none;font-weight:700;font-size:.92rem}
+@media(prefers-color-scheme:dark){.btn{color:#0f1a12}}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.sheet{width:100%;border-radius:var(--radius);border:1px solid var(--line);display:block}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid var(--line);margin-bottom:8px;font-weight:500}
+.tag.peer{color:var(--tag-peer);border-color:var(--tag-peer)}
+.tag.track{color:var(--tag-track);border-color:var(--tag-track)}
+.tag.coach{color:var(--tag-coach);border-color:var(--tag-coach)}
+.tag.warn{color:var(--warn);border-color:var(--warn)}
+.takeaways{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.takeaways{grid-template-columns:1fr}}
+.take{border-top:3px solid var(--accent);background:var(--surface);padding:16px;border-radius:0 0 var(--radius) var(--radius);border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.take strong{display:block;font-size:1.02rem;margin-bottom:6px}
+.take p{margin:0;color:var(--muted);font-size:.96rem}
+.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+@media(max-width:760px){.statrow{grid-template-columns:1fr 1fr}}
+.stat{background:var(--accent-soft);border-radius:var(--radius);padding:16px;text-align:center}
+.stat b{display:block;font-family:"Fraunces",serif;font-size:1.7rem;line-height:1}
+.stat span{display:block;font-size:.82rem;color:var(--muted);margin-top:6px}
+.phase{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.phase-num{width:48px;height:48px;border-radius:50%;background:var(--accent);color:#10160f;display:flex;align-items:center;justify-content:center;font-family:"Fraunces",serif;font-weight:700;font-size:1.2rem}
+@media(prefers-color-scheme:dark){.phase-num{color:#0f1a12}}
+.phase h3{font-size:1.2rem;margin-bottom:4px}
+.phase p{margin:0 0 8px}
+.phase ul{margin:6px 0;padding-left:20px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:.95rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--surface2);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+caption{text-align:left;font-weight:700;padding:10px 2px}
+.note{background:var(--surface2);border-radius:var(--radius);padding:14px 16px;font-size:.94rem;margin:14px 0}
+.warnbox{background:var(--warn-bg);border:1px solid var(--warn);border-radius:var(--radius);padding:16px 18px}
+.warnbox h3{color:var(--warn)}
+.warnbox ul{margin:8px 0;padding-left:20px}
+.drill{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.drill-num{flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700}
+ol.sources{padding-left:22px}
+ol.sources li{margin-bottom:10px;font-size:.95rem}
+.small{font-size:.88rem;color:var(--muted)}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.9rem}
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:6px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px;display:flex;align-items:center}
+
+/* Header/hero legibility fix (2026-12-03): styles.css is a dark theme - its .hero p / .meta rules use pale var(--ink-muted), and its .brand / .site-nav a.active use var(--accent), which this light template redefines to dark green. Without these, the hero lede + meta chips are pale-on-light and the brand/active nav are dark-on-dark. */
+.hero p.lede{color:var(--ink)}
+.meta{color:var(--ink)}
+.site-top .brand,.site-top .site-nav a.active{color:#d4ff14}
+.site-top .site-nav a:hover{color:#edf4f7}
+.site-top .site-right{color:#c3d2dc}
+</style>
+<style>
+.article{max-width:760px;margin:0 auto}
+.article p{font-size:1.06rem;margin:0 0 16px}
+.article h2{margin:40px 0 12px}
+figure{margin:26px 0}
+figure img{width:100%;border-radius:var(--radius);border:1px solid var(--line)}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:8px}
+.cue{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;padding:14px 18px;margin:20px 0}
+.cue b{color:var(--accent)}
+.keys{background:var(--surface);border:2px solid var(--accent);border-radius:var(--radius);padding:22px 26px;margin:36px 0}
+.keys h2{margin-top:0}
+.keys ol{margin:0;padding-left:22px}
+.keys li{margin:10px 0;font-size:1.05rem}
+.mistake{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin:14px 0}
+.mistake h3{margin-bottom:6px}
+.mistake p{margin:0;color:var(--muted)}
+.sources{font-size:.9rem;color:var(--muted);margin-top:36px}
+</style>
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1{color:#14201a}}</style>
+<title>Stop Running Back to the Center Mark</title>
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/recovery-geometry-bisector.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/recovery-geometry-bisector-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/recovery-geometry-bisector.html">
+</head>
+<body>
+  <header class="site-top">
+    <span class="brand">Tennis Future Lab</span>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../index.html">Tennis Research</a>
+      <a class="active" href="index.html">Research Index</a>
+      <a href="../index.html#stroke-guides">Stroke Guides</a>
+      <a href="taichi-volley.html">Taichi Volley</a>
+      <a href="../podcast/index.html">Podcast</a><a href="../library/index.html">Tennis Unified Library</a>
+      <span class="lang-toggle"><a href="recovery-geometry-bisector.html" aria-current="page">EN</a> | <a href="recovery-geometry-bisector-vi.html">VI</a></span>
+          </nav>
+    <div class="site-right">Tennis Future Lab</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Recovery Geometry: The Bisector</div>
+  </div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Footwork &amp; Movement · Coaching article</div>
+  <h1>Stop Running Back to the Center Mark</h1>
+  <p class="lede">The center mark is a landmark, not a law. Recover onto the bisector of your opponent's reply angles and you will cover more court while running less.</p>
+</header>
+<div class="article">
+
+<p>Here is a habit almost every club player shares: hit the ball, then sprint back to the little center mark on the baseline, as if it were home base. It feels safe. It is also, after most shots, the wrong address — off by 1 to 3 meters, which is exactly the distance that turns a reachable ball into a full-stretch lunge.</p>
+<p>Our library puts it beautifully: most players recover to a spot, elite players recover to a line. That line moves with every shot you play, and once you learn to see it, you will cover more court while running less. No extra fitness required — just better geometry.</p>
+<figure><img style="max-height:760px;object-fit:contain;background:var(--surface2)" src="../media/recovery-geometry-bisector/wide-stretch.jpg" alt="Tennis player stretched wide at full reach, whole body extended toward a ball near the sideline">
+<figcaption>This is what recovering to the wrong spot costs you: a full-stretch lunge instead of a balanced step. Stand on the right line and the widest reply is a run, not a dive. Photo: tripletrouble, CC BY-SA 2.0, via Wikimedia Commons.</figcaption></figure>
+<h2>Recover to a line, not a landmark</h2>
+<p>After your shot crosses the net, your opponent can reply anywhere inside a fan of angles — every line from their contact point to a reachable spot on your side. Stand closer to one edge of that fan and you have just invited them to hit the far edge. The smart place to stand is on the bisector: the line that splits the fan into two equal halves, so the widest reply to either side asks the same distance of you.</p>
+<p>Notice what the bisector depends on: their contact point. And their contact point depends on where you hit the ball. So your shot chooses their contact point, and their contact point chooses your recovery line. Recovery is not something you do after the shot — it is part of the shot.</p>
+<div class="cue"><b>Try this:</b> in your next rally, say "line, not mark" after every ball you hit. Just naming it breaks the autopilot sprint to the center hash.</div>
+<h2>Why "back to center" sometimes works</h2>
+<p>The classic advice is not nonsense — it is just one special case. After a neutral, deep ball hit from near the middle of the baseline, the bisector passes within about 0.5 to 1.0 meters of the center mark. That is why recovering to center feels right in cooperative baseline rallies.</p>
+<p>The trouble starts when your shot is not neutral. The angle fan also changes with depth: when your opponent contacts near their baseline the fan spans roughly 20 degrees, at their service line nearly 40 degrees, and on a short ball at mid-court it exceeds 50 degrees. The further forward they meet the ball, the more court you must defend — and the less the center mark has to do with it.</p>
+<div class="cue"><b>Try this:</b> rally cross-court only for two minutes and notice how little you need to move after each shot. That small drift toward center — not a sprint to the mark — is the bisector doing its job.</div>
+<h2>Cross-court protects you, down the line exposes you</h2>
+<p>Direction changes your recovery more than anything. Hit deep cross-court and the geometry is kind: your opponent's sharpest reply back down your line has to travel the full diagonal to beat you wide. Your recovery is short — often just 1 or 2 steps, staying on the same side of center you hit from.</p>
+<p>Hit deep down the line and everything flips. Now your opponent holds the whole cross-court angle behind you, and recovery becomes the longest run in tennis: commonly 3 to 4 meters of sideways ground, crossing past the center toward the side you attacked. If you admire your line shot from where you hit it, the cross-court reply is already past you.</p>
+<figure><img style="max-height:760px;object-fit:contain;background:var(--surface2)" src="../media/recovery-geometry-bisector/baseline-wide-stance.jpg" alt="Tennis player in a wide balanced stance at the baseline, racket back, ready to move either way">
+<figcaption>Balanced and wide, ready for either edge of the fan — that is what standing on the bisector buys you. You split-step on the line, not on the landmark. Photo: Chris Czermak, CC BY 2.0, via Wikimedia Commons.</figcaption></figure>
+<div class="cue"><b>Try this:</b> cone-based recovery practice — put one cone a step inside your cross-court corner and one past center on the line side. Alternate called shots, "cross" and "line", and finish each recovery standing at the matching cone.</div>
+<h2>Short ball? Recover forward, not sideways</h2>
+<p>When you play a short ball, you have invited your opponent forward, and the fan of angles opens toward both sidelines — plus the lob. Shuffling sideways along the baseline defends none of that. The recovery is forward, roughly 2 to 4 meters inside the baseline, meeting the next ball earlier and shrinking the fan from your side.</p>
+<p>Depth also buys you time. A deep shot gives you about 0.5 to 1.0 seconds more recovery time than a short one. The line you recover to does not change — only how fast you need to travel along it. Deep ball, calm feet. Short ball, urgent feet, forward.</p>
+<div class="cue"><b>Try this:</b> in approach-shot games, make it a rule: two steps inside the baseline before your opponent contacts the ball. If you are still on the baseline, the point does not count.</div>
+<h2>Shadow the ball — the one-image shortcut</h2>
+<p>You cannot calculate angles mid-rally, and you do not need to. Our library's shortcut is called shadow the ball: your recovery path mirrors your own shot's flight line, drifting toward center by roughly half the ball's sideways offset. Cross-court shot, small drift. Line shot, long travel across. Short ball, shadow moves forward along the ball's path.</p>
+<p>The discipline is stopping. Sprinting all the way to the center mark after a cross-court shot wastes 0.5 to 1.0 seconds gaining position geometry says you did not need — and it reopens the line you just closed. In the library's training games, players who recover geometrically reach typically 20 to 30 percent more wide balls. Same legs, better map.</p>
+<div class="cue"><b>Try this:</b> shadow-the-ball rallies with a partner — after each shot, freeze where you recovered and check: does your position mirror your shot? A partner's honest "too far" is the fastest teacher here.</div>
+<h2>Common mistakes when copying this</h2>
+<div class="mistake"><h3>Always recovering to the center mark</h3><p>A fixed landmark replaces the bisector, leaving you 1 to 3 meters wrong after every angled shot. Finish on the line, not the mark.</p></div>
+<div class="mistake"><h3>Over-recovering after cross-court shots</h3><p>Sprinting past the bisector to center wastes half a second or more and reopens the down-the-line reply your cross-court ball had closed.</p></div>
+<div class="mistake"><h3>Admiring the down-the-line shot</h3><p>Treating a line attack as position-neutral. It demands the longest recovery in tennis — 3 to 4 meters across, past center. Hit it and go.</p></div>
+<div class="mistake"><h3>Staying back after a short ball</h3><p>Freezing at the baseline while the angle fan opens past 50 degrees. Recover forward, inside the baseline, and shrink the fan.</p></div>
+<div class="keys">
+<h2>5 keys to remember</h2>
+<ol>
+<li><b>Line, not landmark.</b> Recover onto the bisector of your opponent's reply angles, not the center mark.</li>
+<li><b>Your shot sets the line.</b> Where you hit chooses their contact point; their contact point chooses your bisector.</li>
+<li><b>Cross-court is short, line is long.</b> One or two steps after a deep cross; 3 to 4 meters across after going down the line.</li>
+<li><b>Short ball, move forward.</b> Recover 2 to 4 meters inside the baseline to compress the angle fan.</li>
+<li><b>Shadow the ball, then stop.</b> Mirror your shot's flight line — and stop on the bisector instead of over-running to center.</li>
+</ol>
+</div>
+<p>The center mark is a landmark, not a law. Let your own shot tell you where to stand, and you will arrive at wide balls balanced instead of stretched — that is free court coverage, waiting for you in the very next rally.</p>
+<p class="sources">Source: Tennis Unified Library, Tenniskb-10 Pillars, "ART-0171: Recovery Footwork Geometry — Angles of Return Based on Ball Target Placement" (<a href="https://tenniskb.github.io/Tenniskb-10%20Pillars/ART-0171_FootworkMovementInternalPower.html">tenniskb.github.io</a>). Photos credited in captions.</p>
+
+</div>
+</div>
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Research navigation">
+      <a href="forehand-force-engines.html" title="Where Forehand Power Really Comes From">← Previous article</a>
+      <a href="index.html">All Articles</a>
+      <a href="serve-shoulder-rotation-power.html" title="Your Serve Power Is a Turn, Not a Push">Next article →</a>
+    </nav>
+    <footer class="tu-footer">
+      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Future Lab · <a href="index.html">Research Index</a></div>
+    </footer>
+  </div>
+</body>
+</html>
