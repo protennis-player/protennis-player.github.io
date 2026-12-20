@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../styles.css">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Federer's Footwork: The Distance Between the Legs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#eef2ec; --ink:#1a241c; --muted:#5a6b5e; --line:#d8ddd4;
+  --accent:#1f5c3a; --accent2:#b7792b; --accent-soft:#e3efe6; --warn:#8a2f1f; --warn-bg:#fbeae6;
+  --tag-peer:#1f5c3a; --tag-track:#7a4d12; --tag-coach:#315a7a;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121713; --surface:#1b221c; --surface2:#222b23; --ink:#eef2ec; --muted:#a8b8ab; --line:#334037; --accent:#7bc99a; --accent2:#e0a84f; --accent-soft:#24382a; --warn:#ff9a86; --warn-bg:#3a211c; --tag-peer:#7bc99a; --tag-track:#e0a84f; --tag-coach:#8fc1e8; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.15;margin:0}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+.hero{padding:36px 0 8px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:700;margin:10px 0 12px;max-width:18ch}
+.lede{font-size:1.15rem;color:var(--muted);max-width:68ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.meta span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.85rem}
+section{margin-top:44px}
+section>h2{font-size:1.7rem;margin-bottom:6px}
+section>p.intro{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h3{font-size:1.1rem;margin-bottom:8px}
+.card p{margin:0 0 8px}
+.video-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.video-card video{width:100%;display:block;background:#000;aspect-ratio:9/16;max-height:560px;object-fit:contain}
+.video-body{padding:14px 16px}
+.video-body h3{font-size:1.05rem}
+.video-body p{color:var(--muted);font-size:.93rem;margin:6px 0 10px}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;background:var(--accent);color:#10160f;text-decoration:none;font-weight:700;font-size:.92rem}
+@media(prefers-color-scheme:dark){.btn{color:#0f1a12}}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.sheet{width:100%;border-radius:var(--radius);border:1px solid var(--line);display:block}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid var(--line);margin-bottom:8px;font-weight:500}
+.tag.peer{color:var(--tag-peer);border-color:var(--tag-peer)}
+.tag.track{color:var(--tag-track);border-color:var(--tag-track)}
+.tag.coach{color:var(--tag-coach);border-color:var(--tag-coach)}
+.tag.warn{color:var(--warn);border-color:var(--warn)}
+.takeaways{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.takeaways{grid-template-columns:1fr}}
+.take{border-top:3px solid var(--accent);background:var(--surface);padding:16px;border-radius:0 0 var(--radius) var(--radius);border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.take strong{display:block;font-size:1.02rem;margin-bottom:6px}
+.take p{margin:0;color:var(--muted);font-size:.96rem}
+.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+@media(max-width:760px){.statrow{grid-template-columns:1fr 1fr}}
+.stat{background:var(--accent-soft);border-radius:var(--radius);padding:16px;text-align:center}
+.stat b{display:block;font-family:"Fraunces",serif;font-size:1.7rem;line-height:1}
+.stat span{display:block;font-size:.82rem;color:var(--muted);margin-top:6px}
+.phase{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.phase-num{width:48px;height:48px;border-radius:50%;background:var(--accent);color:#10160f;display:flex;align-items:center;justify-content:center;font-family:"Fraunces",serif;font-weight:700;font-size:1.2rem}
+@media(prefers-color-scheme:dark){.phase-num{color:#0f1a12}}
+.phase h3{font-size:1.2rem;margin-bottom:4px}
+.phase p{margin:0 0 8px}
+.phase ul{margin:6px 0;padding-left:20px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:.95rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--surface2);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+caption{text-align:left;font-weight:700;padding:10px 2px}
+.note{background:var(--surface2);border-radius:var(--radius);padding:14px 16px;font-size:.94rem;margin:14px 0}
+.warnbox{background:var(--warn-bg);border:1px solid var(--warn);border-radius:var(--radius);padding:16px 18px}
+.warnbox h3{color:var(--warn)}
+.warnbox ul{margin:8px 0;padding-left:20px}
+.drill{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.drill-num{flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700}
+ol.sources{padding-left:22px}
+ol.sources li{margin-bottom:10px;font-size:.95rem}
+.small{font-size:.88rem;color:var(--muted)}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.9rem}
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:6px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px;display:flex;align-items:center}
+
+/* Header/hero legibility fix (2026-12-03): styles.css is a dark theme - its .hero p / .meta rules use pale var(--ink-muted), and its .brand / .site-nav a.active use var(--accent), which this light template redefines to dark green. Without these, the hero lede + meta chips are pale-on-light and the brand/active nav are dark-on-dark. */
+.hero p.lede{color:var(--ink)}
+.meta{color:var(--ink)}
+.site-top .brand,.site-top .site-nav a.active{color:#d4ff14}
+.site-top .site-nav a:hover{color:#edf4f7}
+.site-top .site-right{color:#c3d2dc}
+</style>
+<style>
+.article{max-width:760px;margin:0 auto}
+.article p{font-size:1.06rem;margin:0 0 16px}
+.article h2{margin:40px 0 12px}
+figure{margin:26px 0}
+figure img{width:100%;border-radius:var(--radius);border:1px solid var(--line)}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:8px}
+.cue{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;padding:14px 18px;margin:20px 0}
+.cue b{color:var(--accent)}
+.keys{background:var(--surface);border:2px solid var(--accent);border-radius:var(--radius);padding:22px 26px;margin:36px 0}
+.keys h2{margin-top:0}
+.keys ol{margin:0;padding-left:22px}
+.keys li{margin:10px 0;font-size:1.05rem}
+.mistake{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin:14px 0}
+.mistake h3{margin-bottom:6px}
+.mistake p{margin:0;color:var(--muted)}
+.sources{font-size:.9rem;color:var(--muted);margin-top:36px}
+</style>
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/federer-footwork-leg-distance.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/federer-footwork-leg-distance-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/federer-footwork-leg-distance.html">
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1{color:#14201a}}</style>
+</head>
+<body>
+  <header class="site-top">
+    <span class="brand">Tennis Future Lab</span>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../index.html">Tennis Research</a>
+      <a class="active" href="index.html">Research Index</a>
+      <a href="../index.html#stroke-guides">Stroke Guides</a>
+      <a href="taichi-volley.html">Taichi Volley</a>
+      <a href="../podcast/index.html">Podcast</a><a href="../library/index.html">Tennis Unified Library</a>
+      <span class="lang-toggle"><a href="federer-footwork-leg-distance.html" aria-current="page">EN</a> | <a href="federer-footwork-leg-distance-vi.html">VI</a></span>
+          </nav>
+    <div class="site-right">Tennis Future Lab</div>
+  </header>
+  
+  <div class="wrap"><div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Federer Footwork: Leg Distance</div></div>
+<div class="wrap"><header class="hero"><div class="kicker">Footwork · Roger Federer · Coaching article</div><h1>Federer's Footwork: The Distance Between the Legs</h1><p class="lede">Narrow to move, wide to hit, widest to brake — how Federer constantly adjusts leg distance and spacing to the ball, up, down, in, out and sideways.</p></header>
+<div class="article">
+<p>In December 2026 a short reel from Geneva showed Federer, retired and relaxed, warming up for Stan Wawrinka's farewell backhand event. No commentary, no slow motion — just easy rallying. And still the feet give the lesson away: they are almost never close together, and almost never still.</p>
+<p>Our earlier footwork article covered the cycle — split, move, adjust, hit, recover. This one zooms into a single detail inside that cycle: <b>distance</b>. How far apart the legs are, how far the body stands from the ball, and how both distances change going up, down, in, out and sideways.</p>
+<div class="video-card"><iframe title="Federer warming up in Geneva" src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1698858401682326&show_text=false" style="width:100%;aspect-ratio:9/16;max-height:560px;border:0" loading="lazy" allowfullscreen></iframe><div class="video-body"><h3>The Geneva warm-up reel</h3><p>Roger Federer warming up for Stan Wawrinka's “One Last Backhand” event in Geneva — no talk, just art. Watch only the feet: how far apart they land, how low he sinks, and how quickly the base narrows again to move. Video: Laurent Rochette Official, 19 Dec 2026. <a href="https://www.facebook.com/reel/1698858401682326">Watch on Facebook</a></p></div></div>
+<h2>1. Feet apart: narrow to move, wide to hit</h2>
+<p>Think of leg distance as a dial, not a pose. In the ready position the feet sit roughly shoulder-width apart — a coaching range of about 40–55 cm for most adults — knees soft, weight on the balls of the feet. Narrow enough to step either way, wide enough not to wobble.</p>
+<p>The split-step landing is wider. Landing from the little hop, elite players land with a clearly wider base, often in the 60–90 cm coaching range, because that width pre-loads the leg muscles like a spring. Then, at contact on a rally groundstroke, the base is at its widest of the neutral cycle: outside leg loaded, inside leg bracing, trunk free to rotate over a stable platform.</p>
+<figure><svg viewBox="0 0 720 230" role="img" aria-label="Stance width diagram" style="width:100%;background:var(--surface);border:1px solid var(--line);border-radius:14px">
+<g font-family="sans-serif" font-size="15" fill="currentColor"><text x="30" y="30">Ready</text><text x="200" y="30">Split landing</text><text x="390" y="30">Loading</text><text x="570" y="30">Wide defence</text>
+<g fill="#1f5c3a"><ellipse cx="70" cy="110" rx="16" ry="34"/><ellipse cx="125" cy="110" rx="16" ry="34"/>
+<ellipse cx="225" cy="110" rx="16" ry="34"/><ellipse cx="315" cy="110" rx="16" ry="34"/>
+<ellipse cx="420" cy="130" rx="16" ry="34"/><ellipse cx="515" cy="95" rx="16" ry="34"/>
+<ellipse cx="585" cy="130" rx="16" ry="34"/><ellipse cx="695" cy="95" rx="16" ry="34"/></g>
+<g stroke="#b7792b" stroke-width="3"><line x1="70" y1="175" x2="125" y2="175"/><line x1="225" y1="175" x2="315" y2="175"/><line x1="420" y1="175" x2="515" y2="175"/><line x1="585" y1="175" x2="695" y2="175"/></g>
+<text x="38" y="205">shoulder width</text><text x="205" y="205">wider, loaded</text><text x="400" y="205">outside leg loads</text><text x="565" y="205">widest, brake</text></g></svg>
+<figcaption>Coaching ranges, not Federer measurements: the base widens as the shot demands more force or braking. Too narrow and you topple; too wide too early and you cannot move.</figcaption></figure>
+<p>The mistake is freezing one width. Stand wide all the time and the first step is slow — you must unload before you can move. Stand narrow at contact and the swing pushes you over. Federer widens to hit and narrows to travel, several times per rally, without thinking about it.</p>
+<div class="cue"><b>Try this:</b> shadow rally in place — ready narrow, hop and land wide, swing, recover narrow. Feel the dial turn: narrow, wide, narrow, wide.</div>
+<h2>2. Distance to the ball: the spacing the feet must solve</h2>
+<p>Leg distance means little if the whole body is the wrong distance from the ball. Contact should happen at comfortable arm-plus-racket reach in front and to the side: close enough to hit through the ball, far enough that the elbow is not jammed into the ribs.</p>
+<p>Too close and you get crowded — contact beside the body, no leverage, the ball sprays. Too far and you reach — arm straight and weak, weight falling sideways, recovery slow. The small adjustment steps in the last metre are not decoration; they are the feet measuring this distance to the centimetre. When Federer looks “early”, it is usually this: the spacing was solved before the swing started.</p>
+<div class="cue"><b>Try this:</b> freeze at contact in practice and check: could a tennis ball fit between your elbow and your ribs? Yes with room to spare is about right. Elbow touching ribs means your feet stopped one step too close.</div>
+<figure><img src="../media/federer-footwork-leg-distance/federer-wide-base.jpg" alt="Roger Federer in a wide balanced base at Wimbledon" loading="lazy"><figcaption>Wide base, knees soft, weight between the feet: distance between the legs is what lets the trunk rotate without falling. Photo: <a href="https://commons.wikimedia.org/wiki/File:Roger_Federer_at_the_2009_Wimbledon_Championships_07.jpg">Wikimedia Commons</a>.</figcaption></figure>
+<h2>3. Down to load, up to release</h2>
+<p>Vertical distance matters too. Before contact Federer sinks — hips and knees flex, centre of mass drops, outside leg loads like a compressed spring. That “down” is where ground force comes from. Then through contact he extends up: legs drive, hips rise, sometimes the feet leave the ground entirely on a forehand. Down stores, up releases.</p>
+<p>Club players often do the reverse: stand tall and stiff while waiting, then dip during the swing and hit while falling. The order is the skill. Sink early while the ball travels; rise through the hit; land balanced and narrow enough to recover.</p>
+<h2>4. In to attack, out to defend</h2>
+<p>Distance from the baseline is a decision. <b>In</b> — stepping inside the baseline to take the ball early — shortens the opponent's time and opens angles, but demands the spacing be solved faster, with a narrower, quicker base and contact well in front. Federer lived on or inside the baseline for exactly this reason.</p>
+<p><b>Out</b> — pushed wide or deep — the base goes widest of all. The outside leg plants far from the body, brakes the slide or run, and the shot becomes a time-buying lift: higher, deeper, safer. Trying to hit a winner from the widest base is how errors happen; the wide base is for braking and recovering, and the recovery crossover step starts the moment the ball leaves the strings.</p>
+<h2>5. Change of direction: plant, push, cross</h2>
+<p>Changing direction is where leg distance earns its keep. To reverse, the outside foot plants wide of the body's centre — that plant is the brake — then pushes the body back the other way. First recovery step is often a crossover: the far leg crosses in front, covering more ground than a shuffle, before shuffling resumes near the centre.</p>
+<p>Shuffle-only recovery looks tidy and arrives late. Crossover first, shuffle last: big distance first while far from home, small precise steps when close. The same big-then-small logic as approaching the ball, run in reverse.</p>
+<div class="cue"><b>Try this:</b> cone wide on the forehand side. Sprint out, plant the outside foot beyond the cone, crossover back toward centre, shuffle the last steps, split. If you shuffle the whole way, time it — then compare.</div>
+<h2>Common mistakes</h2>
+<div class="mistake"><h3>One width for everything</h3><p>Wide to hit, narrow to move. Freezing either one makes the other job impossible.</p></div>
+<div class="mistake"><h3>Feet together at contact</h3><p>A narrow base at contact means the swing topples you. Widen and load the outside leg first.</p></div>
+<div class="mistake"><h3>Crowding the ball</h3><p>Stopping one step too close jams the elbow. Adjustment steps exist to solve spacing — use them.</p></div>
+<div class="mistake"><h3>Shuffling home</h3><p>Crossover first when far from centre, shuffle only for the final precise steps, then split.</p></div>
+<div class="keys"><h2>5 keys to remember</h2><ol>
+<li><b>Turn the dial.</b> Narrow to travel, wide to hit, widest to brake.</li>
+<li><b>Solve the spacing.</b> Adjustment steps set arm-plus-racket distance before the swing.</li>
+<li><b>Down, then up.</b> Sink to load while the ball travels; extend through contact.</li>
+<li><b>In to attack, out to buy time.</b> Inside the baseline takes time away; the wide base lifts and recovers.</li>
+<li><b>Plant, push, cross.</b> Outside foot brakes, crossover covers ground, shuffle finishes, split resets.</li></ol></div>
+<p>Watch the Geneva reel once more and count how rarely Federer's feet are together. That is the whole article in one observation: distance, constantly adjusted, is what “effortless” is made of.</p>
+<p class="sources">Video: Laurent Rochette Official reel, 19 Dec 2026, credited above. Coaching ranges are general club-player guidance, drawing on our split-step, stance and recovery research and the Tennis Unified Library movement canon. Photo credited in caption.</p>
+</div></div>
+  <div class="wrap"><nav class="post-nav" aria-label="Research navigation">
+      <a href="federer-footwork-research.html" title="Federer's Footwork: Won Between Shots">← Previous article</a><a href="index.html">All Articles</a><a href="djokovic-two-handed-backhand-research.html" title="Djokovic's Two-Handed Backhand">Next article →</a></nav>
+    <footer class="tu-footer"><div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Future Lab · <a href="index.html">Research Index</a></div></footer></div>
+</body></html>

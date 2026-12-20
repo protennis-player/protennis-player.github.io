@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<link rel="stylesheet" href="../styles.css">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Bộ Chân Federer: Khoảng Cách Giữa Hai Chân</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#eef2ec; --ink:#1a241c; --muted:#5a6b5e; --line:#d8ddd4;
+  --accent:#1f5c3a; --accent2:#b7792b; --accent-soft:#e3efe6; --warn:#8a2f1f; --warn-bg:#fbeae6;
+  --tag-peer:#1f5c3a; --tag-track:#7a4d12; --tag-coach:#315a7a;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121713; --surface:#1b221c; --surface2:#222b23; --ink:#eef2ec; --muted:#a8b8ab; --line:#334037; --accent:#7bc99a; --accent2:#e0a84f; --accent-soft:#24382a; --warn:#ff9a86; --warn-bg:#3a211c; --tag-peer:#7bc99a; --tag-track:#e0a84f; --tag-coach:#8fc1e8; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.15;margin:0}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+.hero{padding:36px 0 8px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:700;margin:10px 0 12px;max-width:18ch}
+.lede{font-size:1.15rem;color:var(--muted);max-width:68ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.meta span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.85rem}
+section{margin-top:44px}
+section>h2{font-size:1.7rem;margin-bottom:6px}
+section>p.intro{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h3{font-size:1.1rem;margin-bottom:8px}
+.card p{margin:0 0 8px}
+.video-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.video-card video{width:100%;display:block;background:#000;aspect-ratio:9/16;max-height:560px;object-fit:contain}
+.video-body{padding:14px 16px}
+.video-body h3{font-size:1.05rem}
+.video-body p{color:var(--muted);font-size:.93rem;margin:6px 0 10px}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;background:var(--accent);color:#10160f;text-decoration:none;font-weight:700;font-size:.92rem}
+@media(prefers-color-scheme:dark){.btn{color:#0f1a12}}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.sheet{width:100%;border-radius:var(--radius);border:1px solid var(--line);display:block}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid var(--line);margin-bottom:8px;font-weight:500}
+.tag.peer{color:var(--tag-peer);border-color:var(--tag-peer)}
+.tag.track{color:var(--tag-track);border-color:var(--tag-track)}
+.tag.coach{color:var(--tag-coach);border-color:var(--tag-coach)}
+.tag.warn{color:var(--warn);border-color:var(--warn)}
+.takeaways{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.takeaways{grid-template-columns:1fr}}
+.take{border-top:3px solid var(--accent);background:var(--surface);padding:16px;border-radius:0 0 var(--radius) var(--radius);border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.take strong{display:block;font-size:1.02rem;margin-bottom:6px}
+.take p{margin:0;color:var(--muted);font-size:.96rem}
+.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+@media(max-width:760px){.statrow{grid-template-columns:1fr 1fr}}
+.stat{background:var(--accent-soft);border-radius:var(--radius);padding:16px;text-align:center}
+.stat b{display:block;font-family:"Fraunces",serif;font-size:1.7rem;line-height:1}
+.stat span{display:block;font-size:.82rem;color:var(--muted);margin-top:6px}
+.phase{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.phase-num{width:48px;height:48px;border-radius:50%;background:var(--accent);color:#10160f;display:flex;align-items:center;justify-content:center;font-family:"Fraunces",serif;font-weight:700;font-size:1.2rem}
+@media(prefers-color-scheme:dark){.phase-num{color:#0f1a12}}
+.phase h3{font-size:1.2rem;margin-bottom:4px}
+.phase p{margin:0 0 8px}
+.phase ul{margin:6px 0;padding-left:20px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:.95rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--surface2);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+caption{text-align:left;font-weight:700;padding:10px 2px}
+.note{background:var(--surface2);border-radius:var(--radius);padding:14px 16px;font-size:.94rem;margin:14px 0}
+.warnbox{background:var(--warn-bg);border:1px solid var(--warn);border-radius:var(--radius);padding:16px 18px}
+.warnbox h3{color:var(--warn)}
+.warnbox ul{margin:8px 0;padding-left:20px}
+.drill{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.drill-num{flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700}
+ol.sources{padding-left:22px}
+ol.sources li{margin-bottom:10px;font-size:.95rem}
+.small{font-size:.88rem;color:var(--muted)}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.9rem}
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:6px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px;display:flex;align-items:center}
+
+/* Header/hero legibility fix (2026-12-03): styles.css is a dark theme - its .hero p / .meta rules use pale var(--ink-muted), and its .brand / .site-nav a.active use var(--accent), which this light template redefines to dark green. Without these, the hero lede + meta chips are pale-on-light and the brand/active nav are dark-on-dark. */
+.hero p.lede{color:var(--ink)}
+.meta{color:var(--ink)}
+.site-top .brand,.site-top .site-nav a.active{color:#d4ff14}
+.site-top .site-nav a:hover{color:#edf4f7}
+.site-top .site-right{color:#c3d2dc}
+</style>
+<style>
+.article{max-width:760px;margin:0 auto}
+.article p{font-size:1.06rem;margin:0 0 16px}
+.article h2{margin:40px 0 12px}
+figure{margin:26px 0}
+figure img{width:100%;border-radius:var(--radius);border:1px solid var(--line)}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:8px}
+.cue{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;padding:14px 18px;margin:20px 0}
+.cue b{color:var(--accent)}
+.keys{background:var(--surface);border:2px solid var(--accent);border-radius:var(--radius);padding:22px 26px;margin:36px 0}
+.keys h2{margin-top:0}
+.keys ol{margin:0;padding-left:22px}
+.keys li{margin:10px 0;font-size:1.05rem}
+.mistake{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin:14px 0}
+.mistake h3{margin-bottom:6px}
+.mistake p{margin:0;color:var(--muted)}
+.sources{font-size:.9rem;color:var(--muted);margin-top:36px}
+</style>
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/federer-footwork-leg-distance.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/federer-footwork-leg-distance-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/federer-footwork-leg-distance.html">
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1{color:#14201a}}</style>
+</head>
+<body>
+  <header class="site-top">
+    <span class="brand">Tennis Future Lab</span>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../index.html">Tennis Research</a>
+      <a class="active" href="index.html">Research Index</a>
+      <a href="../index.html#stroke-guides">Stroke Guides</a>
+      <a href="taichi-volley.html">Taichi Volley</a>
+      <a href="../podcast/index.html">Podcast</a><a href="../library/index.html">Tennis Unified Library</a>
+      <span class="lang-toggle"><a href="federer-footwork-leg-distance.html">EN</a> | <a href="federer-footwork-leg-distance-vi.html" aria-current="page">VI</a></span>
+          </nav>
+    <div class="site-right">Tennis Future Lab</div>
+  </header>
+  
+  <div class="wrap"><div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index-vi.html">Research Index</a> / Bộ Chân Federer: Khoảng Cách Hai Chân</div></div>
+<div class="wrap"><header class="hero"><div class="kicker">Bộ chân · Roger Federer · Bài huấn luyện</div><h1>Bộ Chân Federer: Khoảng Cách Giữa Hai Chân</h1><p class="lede">Hẹp để di chuyển, rộng để đánh, rộng nhất để hãm — cách Federer liên tục điều chỉnh khoảng cách hai chân và khoảng cách tới bóng, lên, xuống, vào, ra và đổi hướng.</p></header>
+<div class="article">
+<p>Tháng 12 năm 2026, một đoạn video ngắn từ Geneva cho thấy Federer, đã giải nghệ và thong thả, khởi động cho sự kiện chia tay cú trái tay của Stan Wawrinka. Không bình luận, không quay chậm — chỉ là những pha đánh qua lại nhẹ nhàng. Vậy mà đôi chân vẫn để lộ bài học: hai chân gần như không bao giờ sát nhau, và gần như không bao giờ đứng yên.</p>
+<p>Bài bộ chân trước của chúng ta nói về vòng lặp — split, di chuyển, điều chỉnh, đánh, hồi vị. Bài này phóng to vào một chi tiết duy nhất trong vòng lặp đó: <b>khoảng cách</b>. Hai chân cách nhau bao xa, cơ thể đứng cách bóng bao xa, và cả hai khoảng cách ấy thay đổi thế nào khi đi lên, xuống, vào, ra và đổi hướng.</p>
+<div class="video-card"><iframe title="Federer khởi động ở Geneva" src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1698858401682326&show_text=false" style="width:100%;aspect-ratio:9/16;max-height:560px;border:0" loading="lazy" allowfullscreen></iframe><div class="video-body"><h3>Đoạn khởi động ở Geneva</h3><p>Roger Federer khởi động cho sự kiện “One Last Backhand” của Stan Wawrinka ở Geneva — không lời, chỉ là nghệ thuật. Hãy chỉ nhìn đôi chân: hai chân tiếp đất cách nhau bao xa, anh hạ thấp người thế nào, và đế chân thu hẹp lại nhanh ra sao để di chuyển tiếp. Video: Laurent Rochette Official, 19/12/2026. <a href="https://www.facebook.com/reel/1698858401682326">Xem trên Facebook</a></p></div></div>
+<h2>1. Hai chân cách nhau: hẹp để di chuyển, rộng để đánh</h2>
+<p>Hãy nghĩ khoảng cách hai chân như một núm vặn, không phải một tư thế cố định. Ở vị trí sẵn sàng, hai chân rộng khoảng bằng vai — khoảng huấn luyện tham khảo chừng 40–55 cm với đa số người lớn — gối mềm, trọng lượng trên phần trước bàn chân. Đủ hẹp để bước sang hai bên, đủ rộng để không chao đảo.</p>
+<p>Khi tiếp đất sau bước split, đế chân rộng hơn rõ rệt, thường trong khoảng huấn luyện 60–90 cm, vì độ rộng ấy nạp sẵn cơ chân như một lò xo. Rồi lúc chạm bóng ở cú đánh cuối sân trung lập, đế chân rộng nhất trong vòng lặp thường: chân ngoài nạp lực, chân trong chống đỡ, thân người tự do xoay trên một nền vững.</p>
+<figure><svg viewBox="0 0 720 230" role="img" aria-label="Stance width diagram" style="width:100%;background:var(--surface);border:1px solid var(--line);border-radius:14px">
+<g font-family="sans-serif" font-size="15" fill="currentColor"><text x="30" y="30">Sẵn sàng</text><text x="200" y="30">Tiếp đất split</text><text x="390" y="30">Nạp lực</text><text x="570" y="30">Phòng thủ rộng</text>
+<g fill="#1f5c3a"><ellipse cx="70" cy="110" rx="16" ry="34"/><ellipse cx="125" cy="110" rx="16" ry="34"/>
+<ellipse cx="225" cy="110" rx="16" ry="34"/><ellipse cx="315" cy="110" rx="16" ry="34"/>
+<ellipse cx="420" cy="130" rx="16" ry="34"/><ellipse cx="515" cy="95" rx="16" ry="34"/>
+<ellipse cx="585" cy="130" rx="16" ry="34"/><ellipse cx="695" cy="95" rx="16" ry="34"/></g>
+<g stroke="#b7792b" stroke-width="3"><line x1="70" y1="175" x2="125" y2="175"/><line x1="225" y1="175" x2="315" y2="175"/><line x1="420" y1="175" x2="515" y2="175"/><line x1="585" y1="175" x2="695" y2="175"/></g>
+<text x="38" y="205">rộng bằng vai</text><text x="205" y="205">rộng hơn, đã nạp</text><text x="400" y="205">chân ngoài nạp lực</text><text x="565" y="205">rộng nhất, hãm lại</text></g></svg>
+<figcaption>Khoảng huấn luyện tham khảo, không phải số đo của Federer: đế chân càng rộng khi cú đánh cần nhiều lực hoặc cần hãm lại. Hẹp quá thì đổ người; rộng quá sớm thì không di chuyển được.</figcaption></figure>
+<p>Sai lầm là giữ nguyên một độ rộng. Đứng rộng mọi lúc thì bước đầu tiên chậm — phải xả lực mới di chuyển được. Đứng hẹp lúc chạm bóng thì cú vung đẩy bạn đổ. Federer mở rộng để đánh và thu hẹp để di chuyển, nhiều lần trong một pha bóng, mà không cần nghĩ.</p>
+<div class="cue"><b>Thử ngay:</b> đánh bóng tưởng tượng tại chỗ — sẵn sàng hẹp, nhảy tiếp đất rộng, vung vợt, hồi vị hẹp. Cảm nhận núm vặn xoay: hẹp, rộng, hẹp, rộng.</div>
+<h2>2. Khoảng cách tới bóng: bài toán đôi chân phải giải</h2>
+<p>Khoảng cách hai chân chẳng có nghĩa gì nếu toàn bộ cơ thể đứng sai khoảng cách với bóng. Điểm chạm bóng nên ở tầm tay cộng vợt thoải mái, phía trước và sang bên: đủ gần để đánh xuyên qua bóng, đủ xa để khuỷu tay không bị ép vào sườn.</p>
+<p>Quá gần thì bị chật — chạm bóng sát bên người, không có đòn bẩy, bóng bay lệch. Quá xa thì phải với — tay thẳng và yếu, trọng lượng đổ sang bên, hồi vị chậm. Những bước điều chỉnh nhỏ trong mét cuối cùng không phải để trang trí; đó là đôi chân đo khoảng cách này tới từng centimet. Khi Federer trông “sớm”, thường là vì khoảng cách đã được giải quyết trước khi cú vung bắt đầu.</p>
+<div class="cue"><b>Thử ngay:</b> dừng lại ở điểm chạm bóng khi tập và kiểm tra: một quả bóng có lọt giữa khuỷu tay và sườn không? Lọt thoải mái là vừa. Khuỷu tay chạm sườn nghĩa là đôi chân dừng sớm một bước quá gần.</div>
+<figure><img src="../media/federer-footwork-leg-distance/federer-wide-base.jpg" alt="Roger Federer với đế chân rộng cân bằng ở Wimbledon" loading="lazy"><figcaption>Đế chân rộng, gối mềm, trọng lượng nằm giữa hai chân: khoảng cách hai chân là thứ cho phép thân người xoay mà không đổ. Ảnh: <a href="https://commons.wikimedia.org/wiki/File:Roger_Federer_at_the_2009_Wimbledon_Championships_07.jpg">Wikimedia Commons</a>.</figcaption></figure>
+<h2>3. Xuống để nạp, lên để giải phóng</h2>
+<p>Khoảng cách theo chiều dọc cũng quan trọng. Trước khi chạm bóng, Federer hạ thấp người — hông và gối gập, trọng tâm hạ xuống, chân ngoài nạp lực như lò xo bị nén. Cái “xuống” ấy là nơi lực từ mặt sân sinh ra. Rồi xuyên qua điểm chạm bóng, anh duỗi người lên: chân đẩy, hông nâng, đôi khi hai chân rời hẳn mặt sân ở cú thuận tay. Xuống để tích, lên để giải phóng.</p>
+<p>Người chơi phong trào thường làm ngược lại: đứng cao và cứng khi chờ, rồi hạ người trong lúc vung và đánh khi đang rơi xuống. Thứ tự mới là kỹ năng. Hạ thấp sớm khi bóng đang bay tới; vươn lên xuyên qua cú đánh; tiếp đất cân bằng và đủ hẹp để hồi vị.</p>
+<h2>4. Vào để tấn công, ra để phòng thủ</h2>
+<p>Khoảng cách với đường cuối sân là một quyết định. <b>Vào</b> — bước vào trong đường cuối sân để đón bóng sớm — rút ngắn thời gian của đối thủ và mở góc đánh, nhưng đòi hỏi giải quyết khoảng cách nhanh hơn, với đế chân hẹp và nhanh hơn, điểm chạm bóng ở xa phía trước. Federer sống trên hoặc trong đường cuối sân chính vì lý do đó.</p>
+<p><b>Ra</b> — bị đẩy rộng hoặc sâu — đế chân rộng nhất trong mọi tình huống. Chân ngoài cắm xa khỏi cơ thể, hãm đà chạy hoặc trượt, và cú đánh trở thành cú nâng bóng mua thời gian: cao hơn, sâu hơn, an toàn hơn. Cố đánh ghi điểm từ đế chân rộng nhất là cách lỗi xuất hiện; đế rộng là để hãm và hồi vị, và bước chéo chân hồi vị bắt đầu ngay khi bóng rời mặt vợt.</p>
+<h2>5. Đổi hướng: cắm, đẩy, chéo chân</h2>
+<p>Đổi hướng là nơi khoảng cách hai chân phát huy giá trị. Để đảo chiều, chân ngoài cắm rộng ra ngoài trọng tâm cơ thể — cái cắm ấy là phanh — rồi đẩy cơ thể ngược lại. Bước hồi vị đầu tiên thường là bước chéo: chân xa chéo qua phía trước, bao phủ quãng đường lớn hơn bước trượt ngang, trước khi bước trượt tiếp tục gần trung tâm.</p>
+<p>Chỉ trượt ngang hồi vị trông gọn gàng nhưng đến muộn. Chéo chân trước, trượt ngang sau: khoảng cách lớn trước khi còn xa nhà, bước nhỏ chính xác khi đã gần. Cùng logic lớn-rồi-nhỏ như khi tiến tới bóng, chạy ngược lại.</p>
+<div class="cue"><b>Thử ngay:</b> đặt cọc rộng phía thuận tay. Chạy ra, cắm chân ngoài vượt qua cọc, chéo chân về trung tâm, trượt ngang những bước cuối, rồi split. Nếu trượt ngang suốt đường, hãy bấm giờ — rồi so sánh.</div>
+<h2>Những lỗi thường gặp</h2>
+<div class="mistake"><h3>Một độ rộng cho mọi việc</h3><p>Rộng để đánh, hẹp để di chuyển. Giữ cố định một trong hai khiến việc còn lại không thể làm được.</p></div>
+<div class="mistake"><h3>Hai chân sát nhau lúc chạm bóng</h3><p>Đế hẹp lúc chạm bóng khiến cú vung làm bạn đổ. Mở rộng và nạp lực chân ngoài trước.</p></div>
+<div class="mistake"><h3>Đứng chật với bóng</h3><p>Dừng sớm một bước quá gần làm kẹt khuỷu tay. Bước điều chỉnh sinh ra để giải khoảng cách — hãy dùng chúng.</p></div>
+<div class="mistake"><h3>Trượt ngang về nhà</h3><p>Chéo chân trước khi còn xa trung tâm, chỉ trượt ngang những bước chính xác cuối, rồi split.</p></div>
+<div class="keys"><h2>5 điều cần nhớ</h2><ol>
+<li><b>Vặn núm khoảng cách.</b> Hẹp để di chuyển, rộng để đánh, rộng nhất để hãm.</li>
+<li><b>Giải khoảng cách tới bóng.</b> Bước điều chỉnh đặt đúng tầm tay cộng vợt trước cú vung.</li>
+<li><b>Xuống rồi lên.</b> Hạ thấp nạp lực khi bóng bay tới; duỗi người xuyên qua điểm chạm.</li>
+<li><b>Vào để tấn công, ra để mua thời gian.</b> Trong đường cuối sân lấy mất thời gian; đế rộng nâng bóng và hồi vị.</li>
+<li><b>Cắm, đẩy, chéo chân.</b> Chân ngoài hãm, bước chéo bao phủ quãng đường, trượt ngang kết thúc, split đặt lại.</li></ol></div>
+<p>Hãy xem lại đoạn Geneva một lần nữa và đếm xem hai chân Federer hiếm khi sát nhau đến mức nào. Đó là toàn bộ bài viết trong một quan sát: khoảng cách, được điều chỉnh liên tục, là thứ tạo nên sự “nhẹ nhàng”.</p>
+<p class="sources">Video: đoạn của Laurent Rochette Official, 19/12/2026, ghi nguồn ở trên. Các khoảng số là hướng dẫn huấn luyện chung cho người chơi phong trào, dựa trên nghiên cứu split-step, tư thế đứng và hồi vị của chúng ta cùng hệ thống di chuyển Tennis Unified Library. Ảnh ghi nguồn trong chú thích.</p>
+</div></div>
+  <div class="wrap"><nav class="post-nav" aria-label="Research navigation">
+      <a href="federer-footwork-research-vi.html" title="Bộ Chân Federer">← Bài trước</a><a href="index-vi.html">Tất Cả Bài Viết</a><a href="djokovic-two-handed-backhand-research-vi.html" title="Trái Tay Hai Tay Djokovic">Bài tiếp →</a></nav>
+    <footer class="tu-footer"><div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Future Lab · <a href="index-vi.html">Research Index</a></div></footer></div>
+</body></html>
