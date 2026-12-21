@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../styles.css">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#eef2ec; --ink:#1a241c; --muted:#5a6b5e; --line:#d8ddd4;
+  --accent:#1f5c3a; --accent2:#b7792b; --accent-soft:#e3efe6; --warn:#8a2f1f; --warn-bg:#fbeae6;
+  --tag-peer:#1f5c3a; --tag-track:#7a4d12; --tag-coach:#315a7a;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121713; --surface:#1b221c; --surface2:#222b23; --ink:#eef2ec; --muted:#a8b8ab; --line:#334037; --accent:#7bc99a; --accent2:#e0a84f; --accent-soft:#24382a; --warn:#ff9a86; --warn-bg:#3a211c; --tag-peer:#7bc99a; --tag-track:#e0a84f; --tag-coach:#8fc1e8; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.15;margin:0}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+.hero{padding:36px 0 8px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:700;margin:10px 0 12px;max-width:18ch}
+.lede{font-size:1.15rem;color:var(--muted);max-width:68ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.meta span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.85rem}
+section{margin-top:44px}
+section>h2{font-size:1.7rem;margin-bottom:6px}
+section>p.intro{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h3{font-size:1.1rem;margin-bottom:8px}
+.card p{margin:0 0 8px}
+.video-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.video-card video{width:100%;display:block;background:#000;aspect-ratio:9/16;max-height:560px;object-fit:contain}
+.video-body{padding:14px 16px}
+.video-body h3{font-size:1.05rem}
+.video-body p{color:var(--muted);font-size:.93rem;margin:6px 0 10px}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;background:var(--accent);color:#10160f;text-decoration:none;font-weight:700;font-size:.92rem}
+@media(prefers-color-scheme:dark){.btn{color:#0f1a12}}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.sheet{width:100%;border-radius:var(--radius);border:1px solid var(--line);display:block}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid var(--line);margin-bottom:8px;font-weight:500}
+.tag.peer{color:var(--tag-peer);border-color:var(--tag-peer)}
+.tag.track{color:var(--tag-track);border-color:var(--tag-track)}
+.tag.coach{color:var(--tag-coach);border-color:var(--tag-coach)}
+.tag.warn{color:var(--warn);border-color:var(--warn)}
+.takeaways{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.takeaways{grid-template-columns:1fr}}
+.take{border-top:3px solid var(--accent);background:var(--surface);padding:16px;border-radius:0 0 var(--radius) var(--radius);border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.take strong{display:block;font-size:1.02rem;margin-bottom:6px}
+.take p{margin:0;color:var(--muted);font-size:.96rem}
+.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+@media(max-width:760px){.statrow{grid-template-columns:1fr 1fr}}
+.stat{background:var(--accent-soft);border-radius:var(--radius);padding:16px;text-align:center}
+.stat b{display:block;font-family:"Fraunces",serif;font-size:1.7rem;line-height:1}
+.stat span{display:block;font-size:.82rem;color:var(--muted);margin-top:6px}
+.phase{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.phase-num{width:48px;height:48px;border-radius:50%;background:var(--accent);color:#10160f;display:flex;align-items:center;justify-content:center;font-family:"Fraunces",serif;font-weight:700;font-size:1.2rem}
+@media(prefers-color-scheme:dark){.phase-num{color:#0f1a12}}
+.phase h3{font-size:1.2rem;margin-bottom:4px}
+.phase p{margin:0 0 8px}
+.phase ul{margin:6px 0;padding-left:20px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:.95rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--surface2);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+caption{text-align:left;font-weight:700;padding:10px 2px}
+.note{background:var(--surface2);border-radius:var(--radius);padding:14px 16px;font-size:.94rem;margin:14px 0}
+.warnbox{background:var(--warn-bg);border:1px solid var(--warn);border-radius:var(--radius);padding:16px 18px}
+.warnbox h3{color:var(--warn)}
+.warnbox ul{margin:8px 0;padding-left:20px}
+.drill{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.drill-num{flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700}
+ol.sources{padding-left:22px}
+ol.sources li{margin-bottom:10px;font-size:.95rem}
+.small{font-size:.88rem;color:var(--muted)}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.9rem}
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:6px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px;display:flex;align-items:center}
+
+/* Header/hero legibility fix (2026-12-03): styles.css is a dark theme - its .hero p / .meta rules use pale var(--ink-muted), and its .brand / .site-nav a.active use var(--accent), which this light template redefines to dark green. Without these, the hero lede + meta chips are pale-on-light and the brand/active nav are dark-on-dark. */
+.hero p.lede{color:var(--ink)}
+.meta{color:var(--ink)}
+.site-top .brand,.site-top .site-nav a.active{color:#d4ff14}
+.site-top .site-nav a:hover{color:#edf4f7}
+.site-top .site-right{color:#c3d2dc}
+</style>
+<style>
+.article{max-width:760px;margin:0 auto}
+.article p{font-size:1.06rem;margin:0 0 16px}
+.article h2{margin:40px 0 12px}
+figure{margin:26px 0}
+figure img{width:100%;border-radius:var(--radius);border:1px solid var(--line)}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:8px}
+.cue{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;padding:14px 18px;margin:20px 0}
+.cue b{color:var(--accent)}
+.keys{background:var(--surface);border:2px solid var(--accent);border-radius:var(--radius);padding:22px 26px;margin:36px 0}
+.keys h2{margin-top:0}
+.keys ol{margin:0;padding-left:22px}
+.keys li{margin:10px 0;font-size:1.05rem}
+.mistake{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin:14px 0}
+.mistake h3{margin-bottom:6px}
+.mistake p{margin:0;color:var(--muted)}
+.sources{font-size:.9rem;color:var(--muted);margin-top:36px}
+</style>
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1{color:#14201a}}</style>
+<title>Punch, Don't Swing: Your Forehand Volley</title>
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/forehand-volley-short-punch.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/forehand-volley-short-punch-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/forehand-volley-short-punch.html">
+</head>
+<body>
+  <header class="site-top">
+    <span class="brand">Tennis Future Lab</span>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../index.html">Tennis Research</a>
+      <a class="active" href="index.html">Research Index</a>
+      <a href="../index.html#stroke-guides">Stroke Guides</a>
+      <a href="taichi-volley.html">Taichi Volley</a>
+      <a href="../podcast/index.html">Podcast</a><a href="../library/index.html">Tennis Unified Library</a>
+      <span class="lang-toggle"><a href="forehand-volley-short-punch.html" aria-current="page">EN</a> | <a href="forehand-volley-short-punch-vi.html">VI</a></span>
+          </nav>
+    <div class="site-right">Tennis Future Lab</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Forehand Volley: The Short Punch</div>
+  </div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Net Play · Coaching article</div>
+  <h1>Punch, Don't Swing: Your Forehand Volley</h1>
+  <p class="lede">A forehand volley is a 6-to-12-inch punch, not a swing: hammer grip, contact in front, weight moving forward. Here is how to make the net feel calm.</p>
+</header>
+<div class="article">
+
+<p>Watch a good net player take a forehand volley and notice what is missing: there is almost no swing. The racket is already in front, the ball arrives, and the shot is over — a short punch, not a groundstroke that wandered up to the net.</p>
+<p>That shortness is the whole skill. Our library's forehand-volley article puts numbers on it: the swing is only about 6 to 12 inches long, contact happens in front of your body, and your weight moves forward through the ball. Borrow those three ideas and the net stops feeling rushed.</p>
+<figure><img style="max-height:760px;object-fit:contain;background:var(--surface2)" src="../media/forehand-volley-short-punch/forehand-volley-contact.jpg" alt="Doubles player meeting a forehand volley in front of his body, racket head up, whole body at the net">
+<figcaption>Contact in front, racket head up, free hand balancing: the shot is a punch through the ball, not a swing at it. Photo: Frédéric de Villamil, CC BY-SA 2.0, via Wikimedia Commons.</figcaption></figure>
+<h2>Start with the hammer grip</h2>
+<p>The volley grip is the continental grip — the "hammer" grip, with the base knuckle of your index finger on bevel 2 of the handle. It is the universal grip for every volley, forehand and backhand alike, so you never have to change grips in the split second the ball gives you.</p>
+<p>With this grip the racket face sits slightly open without you twisting your wrist to make it so. Hold it firmly enough to keep the face steady, but not so tightly that your forearm locks up — think of holding an instrument: controlled, yet responsive.</p>
+<div class="cue"><b>Try this:</b> pick the racket up off the ground by its edge, like a hammer. That is your volley grip. Check it before every point you play at the net.</div>
+<h2>Meet the ball in front of you</h2>
+<p>Good volley footwork starts with a split-step timed to your opponent's hit. As you land, turn toward the incoming ball and step in, so contact happens around shoulder height and roughly 12 to 18 inches in front of your front foot.</p>
+<p>Why so far in front? Because a ball met early is a ball you direct, while a ball that gets beside or behind you directs you. Meeting it in front also lets your weight travel from your back foot to your front foot through the shot — that forward transfer is your power source, replacing the swing you do not have time for.</p>
+<div class="cue"><b>Try this:</b> imagine punching the ball through a window frame floating just in front of your contact point. The image keeps contact forward, the swing short, and the direction honest.</div>
+<h2>Keep the punch short and the wrist firm</h2>
+<p>Here is the number to remember: 6 to 12 inches of swing. That is all. The racket head stays above your wrist the whole time, with a firm wrist, so the face does not flop open at contact and pop the ball up for an easy smash.</p>
+<p>A bigger backswing feels powerful, but at the net it mostly buys you late contact and inconsistent direction — and against a fast passing shot, it leaves you exposed. Short is not weak: the incoming ball already brings the pace, and your forward step adds the rest.</p>
+<figure><img style="max-height:760px;object-fit:contain;background:var(--surface2)" src="../media/forehand-volley-short-punch/forehand-volley-wide-base.jpg" alt="Player stretched wide on the forehand side at the net, wide balanced base, whole body reaching toward the ball">
+<figcaption>Stretched wide, the base stays wide and balanced and the body leans toward the ball — stepping in, never falling back. Photo: Carine06, CC BY-SA 2.0, via Wikimedia Commons.</figcaption></figure>
+<div class="cue"><b>Try this:</b> volley with your back near a fence or net post in practice. If your racket would hit it on the take-back, your swing is too long.</div>
+<h2>Where to aim, and when to soften</h2>
+<p>Position yourself in the net player's triangle — about halfway between the net and the service line — so you cut off the most likely passing angle. From there, aim deep at your opponent's feet to deny them a clean reply, or take the sharp angle when the court is open.</p>
+<p>Not every volley is a punch, though. The soft volley — the drop volley and the delicate angle — asks for the opposite touch: a softer grip at contact that absorbs pace, the racket slowing through the ball with the face slightly open. Learning to take speed off a hard passing shot and redirect it gently is a hallmark of advanced net play.</p>
+<div class="cue"><b>Try this:</b> call "deep" or "soft" before each practice volley. Choosing the touch on purpose is how both touches become reliable.</div>
+<h2>The volley-to-volley drill</h2>
+<p>Our library pairs this shot with a simple drill: two players at the net exchanging cooperative volleys, focused on clean contact and a minimal swing. No winners, no swinging — just punch, recover, punch again, keeping the racket in front the whole time.</p>
+<p>Once that feels calm, make it competitive and try to win the exchange. You can also add the approach version: hit an approach shot, close toward the net, and take the forehand volley from no-man's land. Each step keeps the same rule — short punch, contact in front, weight moving forward.</p>
+<div class="cue"><b>Try this:</b> count consecutive cooperative volleys with a partner. Your score only counts while neither of you takes a backswing you could see from the side.</div>
+<h2>Common mistakes when copying this</h2>
+<div class="mistake"><h3>Swinging like a groundstroke</h3><p>A long backswing makes contact late and direction random. Six to twelve inches is the whole swing — punch, do not swing.</p></div>
+<div class="mistake"><h3>Letting the wrist drop</h3><p>When the racket head falls below the wrist, the face opens and the ball pops up. Keep the head up and the wrist firm.</p></div>
+<div class="mistake"><h3>Stepping backward at contact</h3><p>Backing up under pressure kills your forward momentum and floats the volley. Step in and let your weight go through the ball.</p></div>
+<div class="mistake"><h3>Keeping your forehand grip</h3><p>An eastern or semi-western forehand grip leaves the face wrong for volleys. Switch to the continental hammer grip before the point starts.</p></div>
+<div class="keys">
+<h2>5 keys to remember</h2>
+<ol>
+<li><b>Hammer grip, always.</b> Continental, knuckle on bevel 2 — one grip for every volley, no changes mid-point.</li>
+<li><b>Contact in front.</b> Around shoulder height, 12 to 18 inches ahead of your front foot.</li>
+<li><b>Six to twelve inches.</b> That is the entire swing; the ball brings the pace, your step adds the rest.</li>
+<li><b>Head up, wrist firm.</b> Racket head above the wrist keeps the face honest and the ball down.</li>
+<li><b>Weight goes forward.</b> Back foot to front foot through the ball — never step backward at contact.</li>
+</ol>
+</div>
+<p>The forehand volley rewards calm more than strength. Set the hammer grip, meet the ball in front, and punch through your imaginary window — you will be surprised how solid a six-inch swing can feel.</p>
+<p class="sources">Source: Tennis Unified Library, Tenniskb-10 Pillars, Bài 0601, "Volley Tay Thuận" (<a href="https://tenniskb.github.io/vi/Tenniskb-10%20Pillars/article.html?p=ART-0601_VN.md&amp;lang=vi">tenniskb.github.io</a>). Photos credited in captions.</p>
+
+</div>
+</div>
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Research navigation">
+      <a href="forehand-shoulder-rotation-x-factor.html" title="Turn Your Shoulders, Free Your Forehand">← Previous article</a>
+      <a href="index.html">All Articles</a>
+      <a href="serve-shoulder-rotation-power.html" title="Your Serve Power Is a Turn, Not a Push">Next article →</a>
+    </nav>
+    <footer class="tu-footer">
+      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Future Lab · <a href="index.html">Research Index</a></div>
+    </footer>
+  </div>
+</body>
+</html>
