@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../styles.css">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f5f0;--surface:#ffffff;--surface2:#eef2ec;--ink:#1a241c;--muted:#5a6b5e;--line:#d8ddd4;--accent:#1f5c3a;--accent-soft:#e3efe6;--radius:14px}
+@media (prefers-color-scheme: dark){:root{--bg:#121713;--surface:#1b221c;--surface2:#222b23;--ink:#eef2ec;--muted:#a8b8ab;--line:#334037;--accent:#7bc99a;--accent-soft:#24382a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.15;margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+.hero{padding:36px 0 8px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:700;margin:10px 0 12px;max-width:18ch}
+.lede{font-size:1.15rem;color:var(--ink);max-width:68ch;margin:0}
+.article{max-width:760px;margin:0 auto}
+.article p{font-size:1.06rem;margin:0 0 16px}
+.article h2{margin:40px 0 12px;font-size:1.7rem}
+figure{margin:26px 0}
+figure img{width:100%;max-height:760px;object-fit:contain;background:var(--surface2);border-radius:var(--radius);border:1px solid var(--line)}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:8px}
+.cue{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;padding:14px 18px;margin:20px 0}
+.cue b{color:var(--accent)}
+.keys{background:var(--surface);border:2px solid var(--accent);border-radius:var(--radius);padding:22px 26px;margin:36px 0}
+.keys h2{margin-top:0}
+.keys ol{margin:0;padding-left:22px}
+.keys li{margin:10px 0;font-size:1.05rem}
+.mistake{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin:14px 0}
+.mistake h3{margin-bottom:6px;font-size:1.1rem}
+.mistake p{margin:0;color:var(--muted)}
+.sources{font-size:.9rem;color:var(--muted);margin-top:36px}
+.site-top .brand,.site-top .site-nav a.active{color:#d4ff14}
+.site-top .site-nav a:hover{color:#edf4f7}
+.site-top .site-right{color:#c3d2dc}
+.breadcrumb,.breadcrumb a{color:#54656f}
+.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}
+@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}
+@media (prefers-color-scheme: light){h1{color:#14201a}}
+</style>
+<title>Land on the Strings: Split-Step Timing That Buys You Time</title>
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/split-step-landing-window.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/split-step-landing-window-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/split-step-landing-window.html">
+</head>
+<body>
+  <header class="site-top">
+    <span class="brand">Tennis Future Lab</span>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../index.html">Tennis Research</a>
+      <a class="active" href="index.html">Research Index</a>
+      <a href="../index.html#stroke-guides">Stroke Guides</a>
+      <a href="taichi-volley.html">Taichi Volley</a>
+      <a href="../podcast/index.html">Podcast</a><a href="../library/index.html">Tennis Unified Library</a>
+      <span class="lang-toggle"><a href="split-step-landing-window.html" aria-current="page">EN</a> | <a href="split-step-landing-window-vi.html">VI</a></span>
+          </nav>
+    <div class="site-right">Tennis Future Lab</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Footwork &amp; Movement: Split-Step Timing</div>
+  </div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Footwork &amp; Movement · Split-Step Timing</div>
+  <h1>Land on the Strings</h1>
+  <p class="lede">The split-step is not a ritual hop. Land as the ball leaves your opponent's strings and every first step gets easier.</p>
+</header>
+<div class="article">
+
+<p>Watch a good mover between shots and you will see a small hop, over and over. It looks like a ritual. It is not.</p>
+<p>Our library calls the split-step a precisely timed event: your feet should touch the ground just as the ball leaves your opponent's strings. Land in that window and you feel early to everything. Land outside it and the whole match feels rushed.</p>
+<figure><img src="../media/split-step-landing-window/ready-sharapova.jpg" alt="Player in a wide ready stance on clay, knees bent, racket in front with both hands, whole body balanced to move either way" loading="lazy"><figcaption>Wide base, knees bent, racket in front: this is the landing shape that lets you push either way without a first wobble. Photo: Yann Caradec, CC BY-SA 2.0, via Wikimedia Commons.</figcaption></figure>
+<h2>Land on the strings, not after them</h2>
+<p>Here is the library's model. A ball needs roughly 80–150 milliseconds of flight before its direction becomes readable. The sweet spot is to land about 30–80 milliseconds after your opponent's contact, just as that read arrives.</p>
+<p>Land well before contact and your loaded leg spring goes stale while you wait. Land well after it and you are still in the air when the information arrives — and feet in the air cannot push you anywhere.</p>
+<div class="cue"><b>Try this:</b> in your next rally, say "land" quietly each time your feet touch down. If you are saying it after the ball has crossed the net, your hop is starting too late.</div>
+<h2>Start the hop on their swing, not on the ball</h2>
+<p>This is the part most club players miss. Reaction alone takes roughly 180–250 milliseconds, so if you wait to see contact before hopping, you are already late.</p>
+<p>Trigger the hop on your opponent's forward swing instead — the moment their racket starts moving toward the ball. That cue is early, repeatable, and visible on every shot.</p>
+<div class="cue"><b>Try this:</b> ask a partner to shadow-swing at the net, sometimes stopping before contact. Hop on the start of the forward swing every time, and only move when a ball is really struck.</div>
+<h2>Keep the hop small and the landing springy</h2>
+<p>You only need to rise about 5–10 centimetres. The point is not height; it is unweighting, then landing on the front of your feet with knees softly bent.</p>
+<p>Think quiet and springy, like a cat. A heavy heel slap kills the spring, and locked knees send the shock into your joints instead of into your first step.</p>
+<figure><img src="../media/split-step-landing-window/ready-nielsen.jpg" alt="Player on clay caught with one foot just off the ground, racket held in front, whole body light and ready to land and push" loading="lazy"><figcaption>One foot just leaving the clay, racket in front: the hop is small and light — the value is in when you land, not how high you jump. Photo: Sirobi, CC BY-SA 3.0, via Wikimedia Commons.</figcaption></figure>
+<h2>Match the hop to the shot coming at you</h2>
+<p>Against a first serve, keep the hop shorter and flatter, and start it earlier — the window tightens because the ball arrives sooner. Against a slower second serve, you can afford a slightly taller hop.</p>
+<p>For rally balls, a medium hop on the forward swing is your home base. And when a disguised or slow ball fools you, take a second tiny split-step rather than one big desperate jump.</p>
+<div class="cue"><b>Try this:</b> return practice in two gears — low, quick hops against first serves, taller and calmer against second serves. Feel the difference in your first step.</div>
+<h2>Score your landing like a stroke</h2>
+<p>Film yourself side-on with your phone, ideally in slow motion. Freeze the frame at your opponent's contact: your feet should be at, or just before, touchdown — never settled and waiting, never high in the air.</p>
+<p>Score ten balls and aim for seven or more in the window. Then repeat the test when you are tired, because timing that survives fatigue is timing you can trust in a third set.</p>
+<figure><img src="../media/split-step-landing-window/ready-bryan.jpg" alt="Player in side view in a ready stance near the baseline, knees bent, racket in front, whole body set to move" loading="lazy"><figcaption>Side view of the ready shape: chest up, knees bent, weight forward — film yourself from this angle to check your landing. Photo: New014, public domain, via Wikimedia Commons.</figcaption></figure>
+<h2>Common mistakes</h2>
+<div class="mistake"><h3>Hopping when you see the ball</h3><p>By then it is too late. Start on the forward swing so you land as the ball leaves the strings.</p></div>
+<div class="mistake"><h3>Landing early and bouncing twice</h3><p>A second little bounce means the first spring went stale. Delay the hop a fraction and land once, ready.</p></div>
+<div class="mistake"><h3>Jumping too high</h3><p>Height is airtime, and airtime is time you cannot move. Five to ten centimetres is plenty.</p></div>
+<div class="mistake"><h3>Same hop against every shot</h3><p>First serves need a low, early hop; slow balls allow a taller one. Tune the hop to the pace.</p></div>
+<div class="keys">
+<h2>5 keys to remember</h2>
+<ol>
+<li><b>Land on the strings.</b> Feet down just after opponent contact, as the read arrives.</li>
+<li><b>Trigger on the swing.</b> Their forward swing starts your hop, not the ball.</li>
+<li><b>Small and springy.</b> A 5–10 cm hop, front of the feet, knees softly bent.</li>
+<li><b>Match the pace.</b> Low and early vs first serves, taller vs slow balls.</li>
+<li><b>Score it on video.</b> Seven of ten landings in the window, even when tired.</li>
+</ol>
+</div>
+<p>You do not need faster reactions to feel quicker on court. You need to stop giving time away. Land on the strings, and the first step takes care of itself.</p>
+<p class="sources">Source: Tennis Unified Library, Tenniskb-10 Pillars, "ART-0101: Neuromuscular Timing of the Split-Step" (<a href="https://tenniskb.github.io/Tenniskb-10%20Pillars/ART-0101_FootworkMovementInternalPower.html">tenniskb.github.io</a>). Photos credited in captions.</p>
+
+</div>
+</div>
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Research navigation">
+      <a href="t-point-strongest-position.html" title="Own the T, Own the Court: The Strongest Position in Tennis">← Previous article</a>
+      <a href="index.html">All Articles</a>
+      <a href="anticipation-read-cues-early.html" title="Read the Shot Before It Happens: Anticipation in Tennis">Next article →</a>
+    </nav>
+    <footer class="tu-footer">
+      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Future Lab · <a href="index.html">Research Index</a></div>
+    </footer>
+  </div>
+</body>
+</html>
