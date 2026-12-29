@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../styles.css">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f5f0;--surface:#ffffff;--surface2:#eef2ec;--ink:#1a241c;--muted:#5a6b5e;--line:#d8ddd4;--accent:#1f5c3a;--accent-soft:#e3efe6;--radius:14px}
+@media (prefers-color-scheme: dark){:root{--bg:#121713;--surface:#1b221c;--surface2:#222b23;--ink:#eef2ec;--muted:#a8b8ab;--line:#334037;--accent:#7bc99a;--accent-soft:#24382a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.15;margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+.hero{padding:36px 0 8px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:700;margin:10px 0 12px;max-width:18ch}
+.lede{font-size:1.15rem;color:var(--ink);max-width:68ch;margin:0}
+.article{max-width:760px;margin:0 auto}
+.article p{font-size:1.06rem;margin:0 0 16px}
+.article h2{margin:40px 0 12px;font-size:1.7rem}
+figure{margin:26px 0}
+figure img{width:100%;max-height:760px;object-fit:contain;background:var(--surface2);border-radius:var(--radius);border:1px solid var(--line)}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:8px}
+.cue{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;padding:14px 18px;margin:20px 0}
+.cue b{color:var(--accent)}
+.keys{background:var(--surface);border:2px solid var(--accent);border-radius:var(--radius);padding:22px 26px;margin:36px 0}
+.keys h2{margin-top:0}
+.keys ol{margin:0;padding-left:22px}
+.keys li{margin:10px 0;font-size:1.05rem}
+.mistake{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin:14px 0}
+.mistake h3{margin-bottom:6px;font-size:1.1rem}
+.mistake p{margin:0;color:var(--muted)}
+.sources{font-size:.9rem;color:var(--muted);margin-top:36px}
+.site-top .brand,.site-top .site-nav a.active{color:#d4ff14}
+.site-top .site-nav a:hover{color:#edf4f7}
+.site-top .site-right{color:#c3d2dc}
+.breadcrumb,.breadcrumb a{color:#54656f}
+.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}
+@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}
+@media (prefers-color-scheme: light){h1{color:#14201a}}
+</style>
+<title>The Half-Volley: Be a Wall, Not a Swing</title>
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/half-volley-damped-wall.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/half-volley-damped-wall-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/half-volley-damped-wall.html">
+</head>
+<body>
+  <header class="site-top">
+    <span class="brand">Tennis Future Lab</span>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../index.html">Tennis Research</a>
+      <a class="active" href="index.html">Research Index</a>
+      <a href="../index.html#stroke-guides">Stroke Guides</a>
+      <a href="taichi-volley.html">Taichi Volley</a>
+      <a href="../podcast/index.html">Podcast</a><a href="../library/index.html">Tennis Unified Library</a>
+      <span class="lang-toggle"><a href="half-volley-damped-wall.html" aria-current="page">EN</a> | <a href="half-volley-damped-wall-vi.html">VI</a></span>
+          </nav>
+    <div class="site-right">Tennis Future Lab</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index.html">Research Index</a> / Net Play: The Half-Volley</div>
+  </div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Net Play · Half-Volley</div>
+  <h1>Be a Wall, Not a Swing</h1>
+  <p class="lede">The ball at your shoelaces is not a lost point. Set the racket before the bounce, get low, and let the bounce do the work.</p>
+</header>
+<div class="article">
+
+<p>You come in behind a good approach, and the reply dips straight at your shoelaces. It bounces before you can reach it in the air, and for a split second the point feels lost.</p>
+<p>It is not. The half-volley — striking the ball the instant after it bounces at your feet — is a normal net shot against heavy, dipping topspin. Our library's message is simple: stop treating it as a desperation save, and learn to be a wall.</p>
+<figure><img src="../media/half-volley-damped-wall/low-lunge-herbert.jpg" alt="Player in a deep low lunge on grass, front knee bent, back knee dropping toward the court, racket reaching forward, whole body low and balanced" loading="lazy"><figcaption>Get low with your knees, not your waist: a deep hinge and a dropping back knee give you a stable base for a ball at your feet. Photo: Carine06, CC BY-SA 2.0, via Wikimedia Commons.</figcaption></figure>
+<h2>Let the bounce do the work</h2>
+<p>Here is why swinging hurts you. The ball already carries maximum energy from its bounce, so your racket only needs to reflect that energy back toward the baseline, with minimal forward push.</p>
+<p>Add your own power on top and the ball flies long or leaves on a line you cannot control. Keep the racket face slightly more closed than on a standard low volley, to counter the ball's upward momentum off the bounce. This is a reflection, not a drive.</p>
+<div class="cue"><b>Try this:</b> have a partner feed balls at your feet and score yourself only on stillness — racket set, no swing, ball reflected deep. If your arm moves forward, the rep does not count.</div>
+<h2>Set the racket before the bounce</h2>
+<p>This shot reverses the usual volley order. Because the ball rises so fast off the court, any backswing at all makes your contact point late.</p>
+<p>So set the racket in place before the ball even bounces, low and in front of you, and let the ball come to it. Preparation comes first here; the bounce is your trigger, not your starting gun.</p>
+<div class="cue"><b>Try this:</b> on shoelace feeds, call "set" out loud before each bounce. If you cannot say it in time, your racket is starting too late — or too high.</div>
+<figure><img src="../media/half-volley-damped-wall/low-volley-stepanek.jpg" alt="Player at the net reaching down to a low ball beside the racket, whole body visible, eyes on the ball, free arm out for balance" loading="lazy"><figcaption>Eyes down on the low ball and the racket already there: on a half-volley, being early and quiet beats being strong. Photo: robbiesaurus, CC BY-SA 2.0, via Wikimedia Commons.</figcaption></figure>
+<h2>Drop your eyes toward the net cord</h2>
+<p>The half-volley asks for the most extreme lowering in net play. Bring your eyes nearly level with the net cord, close to parallel with the bounce point.</p>
+<p>Looking down at the bounce from height throws off your depth perception and you frame the ball. Hinge deeply at the knees — your back knee should almost touch the court — and that tripod-like base handles the rising ball for you.</p>
+<div class="cue"><b>Try this:</b> shadow the shape without a ball: sink until your back knee nearly brushes the court, racket low in front, eyes level. Hold it for three seconds, then stand. Repeat five times.</div>
+<h2>Send it deep down the middle</h2>
+<p>When you are forced into a difficult half-volley, do not hunt for a corner. Redirect the ball deep down the center of your opponent's court.</p>
+<p>That takes away their angle for a sharp passing shot, buys you roughly 250 milliseconds to close toward the net, and turns a survival shot into a reset that keeps you in the point.</p>
+<div class="cue"><b>Try this:</b> put a cone or towel deep in the middle of the court and aim every practice half-volley at it. Deep and central is a win, even if it looks plain.</div>
+<h2>Know the soft version, too</h2>
+<p>There is a gentler option when the incoming ball is slower. Loosen your grip to around 2/10 at impact and you can deaden the bounce energy, dropping the ball short instead of reflecting it deep.</p>
+<p>Our library calls this the feather touch, and it only works when the incoming ball is under about 50 mph. Against real pace, go back to the firm, quiet wall.</p>
+<figure><img src="../media/half-volley-damped-wall/volley-mahut.jpg" alt="Player stretched wide at the net reaching for a volley, whole body extended, free arm out for balance, eyes on the ball" loading="lazy"><figcaption>Stretched or set, the same rule holds at net: balance first, racket in front, and no extra swing when the ball is low. Photo: ataelw, CC BY 2.0, via Wikimedia Commons.</figcaption></figure>
+<h2>Common mistakes</h2>
+<div class="mistake"><h3>Bending at the waist</h3><p>It opens your racket face and pops the ball up for an easy overhead. Sink with your knees instead.</p></div>
+<div class="mistake"><h3>Adding your own power</h3><p>Your effort compounds the bounce and sends the ball long. Reflect the energy; do not add to it.</p></div>
+<div class="mistake"><h3>Looking up before contact</h3><p>It costs you the extra 100 milliseconds you need. Keep your eyes on the bounce spot a beat longer than feels natural.</p></div>
+<div class="mistake"><h3>Starting the racket after the bounce</h3><p>Any backswing makes contact late. The racket must be set before the ball bounces.</p></div>
+<div class="keys">
+<h2>5 keys to remember</h2>
+<ol>
+<li><b>Be a wall.</b> Reflect the bounce energy with minimal forward push; do not swing.</li>
+<li><b>Face slightly closed.</b> A touch more closed than a low volley tames the upward bounce.</li>
+<li><b>Set before the bounce.</b> Racket low and ready early — preparation comes first.</li>
+<li><b>Get low with your knees.</b> Eyes near net-cord height, back knee almost touching the court.</li>
+<li><b>Deep down the middle.</b> Take away the angle, buy time, and close in for the next ball.</li>
+</ol>
+</div>
+<p>The next ball at your shoelaces is not bad luck; it is an invitation. Set the racket early, sink low, and let the bounce do the work — you will be surprised how often the point is still yours.</p>
+<p class="sources">Source: Tennis Unified Library, "The Half-Volley — Technical Reference" (<a href="https://tenniskb.github.io/en/reference/volley/Half-Volley/">EN</a> · <a href="https://tenniskb.github.io/vi/reference/volley/Half-Volley/">VI</a>). Photos credited in captions.</p>
+
+</div>
+</div>
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Research navigation">
+      <a href="split-step-landing-window.html" title="Land on the Strings: Split-Step Timing That Buys You Time">← Previous article</a>
+      <a href="index.html">All Articles</a>
+      <a href="anticipation-read-cues-early.html" title="Read the Shot Before It Happens: Anticipation in Tennis">Next article →</a>
+    </nav>
+    <footer class="tu-footer">
+      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Future Lab · <a href="index.html">Research Index</a></div>
+    </footer>
+  </div>
+</body>
+</html>

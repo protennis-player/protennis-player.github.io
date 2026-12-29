@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<link rel="stylesheet" href="../styles.css">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f5f0;--surface:#ffffff;--surface2:#eef2ec;--ink:#1a241c;--muted:#5a6b5e;--line:#d8ddd4;--accent:#1f5c3a;--accent-soft:#e3efe6;--radius:14px}
+@media (prefers-color-scheme: dark){:root{--bg:#121713;--surface:#1b221c;--surface2:#222b23;--ink:#eef2ec;--muted:#a8b8ab;--line:#334037;--accent:#7bc99a;--accent-soft:#24382a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.15;margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+.hero{padding:36px 0 8px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:700;margin:10px 0 12px;max-width:18ch}
+.lede{font-size:1.15rem;color:var(--ink);max-width:68ch;margin:0}
+.article{max-width:760px;margin:0 auto}
+.article p{font-size:1.06rem;margin:0 0 16px}
+.article h2{margin:40px 0 12px;font-size:1.7rem}
+figure{margin:26px 0}
+figure img{width:100%;max-height:760px;object-fit:contain;background:var(--surface2);border-radius:var(--radius);border:1px solid var(--line)}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:8px}
+.cue{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;padding:14px 18px;margin:20px 0}
+.cue b{color:var(--accent)}
+.keys{background:var(--surface);border:2px solid var(--accent);border-radius:var(--radius);padding:22px 26px;margin:36px 0}
+.keys h2{margin-top:0}
+.keys ol{margin:0;padding-left:22px}
+.keys li{margin:10px 0;font-size:1.05rem}
+.mistake{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin:14px 0}
+.mistake h3{margin-bottom:6px;font-size:1.1rem}
+.mistake p{margin:0;color:var(--muted)}
+.sources{font-size:.9rem;color:var(--muted);margin-top:36px}
+.site-top .brand,.site-top .site-nav a.active{color:#d4ff14}
+.site-top .site-nav a:hover{color:#edf4f7}
+.site-top .site-right{color:#c3d2dc}
+.breadcrumb,.breadcrumb a{color:#54656f}
+.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}
+@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}
+@media (prefers-color-scheme: light){h1{color:#14201a}}
+</style>
+<title>Half-Volley: Hãy Là Bức Tường, Đừng Vung Vợt</title>
+<link rel="alternate" hreflang="en" href="https://protennis-player.github.io/research/half-volley-damped-wall.html">
+<link rel="alternate" hreflang="vi" href="https://protennis-player.github.io/research/half-volley-damped-wall-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://protennis-player.github.io/research/half-volley-damped-wall.html">
+</head>
+<body>
+  <header class="site-top">
+    <span class="brand">Tennis Future Lab</span>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="../index.html">Tennis Research</a>
+      <a class="active" href="index.html">Research Index</a>
+      <a href="../index.html#stroke-guides">Stroke Guides</a>
+      <a href="taichi-volley.html">Taichi Volley</a>
+      <a href="../podcast/index.html">Podcast</a><a href="../library/index.html">Tennis Unified Library</a>
+      <span class="lang-toggle"><a href="half-volley-damped-wall.html">EN</a> | <a href="half-volley-damped-wall-vi.html" aria-current="page">VI</a></span>
+          </nav>
+    <div class="site-right">Tennis Future Lab</div>
+  </header>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="../index.html">Tennis Research</a> / <a href="index-vi.html">Research Index</a> / Lối Chơi Lưới: Half-Volley</div>
+  </div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Lối Chơi Lưới · Half-Volley</div>
+  <h1>Hãy Là Bức Tường, Đừng Vung Vợt</h1>
+  <p class="lede">Trái bóng ngay dây giày của bạn không phải một điểm đã mất. Đặt vợt trước khi bóng nảy, hạ thấp xuống, và để cú nảy làm việc thay bạn.</p>
+</header>
+<div class="article">
+
+<p>Bạn tiến lên sau một cú đánh tiếp cận tốt, và trái bóng trả lại cắm thẳng xuống ngay dây giày của bạn. Nó nảy lên trước khi bạn kịp với tới trên không, và trong một khoảnh khắc điểm số cảm thấy như đã mất.</p>
+<p>Nhưng không phải vậy. Half-volley — đánh bóng ngay khoảnh khắc sau khi nó nảy dưới chân bạn — là một cú đánh lưới bình thường trước topspin nặng, cắm sâu. Thông điệp của thư viện rất đơn giản: đừng coi nó là cú cứu nguy tuyệt vọng, hãy học cách trở thành một bức tường.</p>
+<figure><img src="../media/half-volley-damped-wall/low-lunge-herbert.jpg" alt="Tay vợt trong tư thế bước dài thấp sâu trên sân cỏ, gối trước cong, gối sau hạ xuống gần mặt sân, vợt vươn về phía trước, toàn thân thấp và cân bằng" loading="lazy"><figcaption>Hạ thấp bằng gối, không phải bằng eo: gập gối sâu và gối sau hạ xuống cho bạn một đế vững chắc cho trái bóng dưới chân. Ảnh: Carine06, CC BY-SA 2.0, qua Wikimedia Commons.</figcaption></figure>
+<h2>Để cú nảy làm việc thay bạn</h2>
+<p>Đây là lý do vung vợt làm hại bạn. Trái bóng đã mang năng lượng tối đa từ cú nảy của nó, nên vợt của bạn chỉ cần phản lại năng lượng đó về phía vạch cuối sân, với lực đẩy về phía trước tối thiểu.</p>
+<p>Thêm lực của chính bạn lên trên và bóng bay dài hoặc rời đi theo quỹ đạo bạn không kiểm soát được. Hãy giữ mặt vợt hơi đóng hơn so với một cú volley thấp tiêu chuẩn, để chống lại động lượng đi lên của bóng khi nảy ra. Đây là một sự phản chiếu, không phải một cú đẩy.</p>
+<div class="cue"><b>Thử ngay:</b> nhờ bạn tập đưa bóng xuống chân bạn và chỉ chấm điểm sự yên tĩnh — vợt đặt sẵn, không vung, bóng phản lại sâu. Nếu tay bạn di chuyển về phía trước, lần tập đó không tính.</div>
+<h2>Đặt vợt sẵn trước khi bóng nảy</h2>
+<p>Cú đánh này đảo ngược thứ tự volley thông thường. Vì bóng nảy lên rất nhanh khỏi mặt sân, bất kỳ động tác kéo vợt ra sau nào cũng khiến điểm tiếp xúc của bạn bị muộn.</p>
+<p>Vì vậy hãy đặt vợt vào vị trí trước cả khi bóng nảy, thấp và ở phía trước bạn, và để bóng đến với vợt. Chuẩn bị đến trước ở đây; cú nảy là tín hiệu của bạn, không phải tiếng súng xuất phát.</p>
+<div class="cue"><b>Thử ngay:</b> với bóng đưa xuống dây giày, hãy nói to "sẵn sàng" trước mỗi cú nảy. Nếu bạn không kịp nói, vợt của bạn bắt đầu quá muộn — hoặc quá cao.</div>
+<figure><img src="../media/half-volley-damped-wall/low-volley-stepanek.jpg" alt="Tay vợt tại lưới vươn xuống trái bóng thấp bên cạnh vợt, toàn thân nhìn thấy được, mắt nhìn bóng, tay còn lại dang ra giữ cân bằng" loading="lazy"><figcaption>Mắt nhìn xuống trái bóng thấp và vợt đã ở sẵn đó: với half-volley, đến sớm và yên tĩnh thắng sức mạnh. Ảnh: robbiesaurus, CC BY-SA 2.0, qua Wikimedia Commons.</figcaption></figure>
+<h2>Hạ mắt xuống gần mép lưới</h2>
+<p>Half-volley đòi hỏi sự hạ thấp cực đoan nhất trong lối chơi lưới. Hãy đưa mắt bạn gần ngang với mép lưới, gần song song với điểm nảy.</p>
+<p>Nhìn xuống điểm nảy từ trên cao làm lệch nhận thức độ sâu của bạn và bạn sẽ đánh trúng khung vợt. Hãy gập gối sâu — đầu gối sau của bạn nên gần chạm mặt sân — và đế vững như chân kiềng đó sẽ xử lý trái bóng đang nảy lên thay bạn.</p>
+<div class="cue"><b>Thử ngay:</b> tập hình dáng không bóng: hạ xuống đến khi gối sau gần chạm mặt sân, vợt thấp ở phía trước, mắt ngang. Giữ ba giây, rồi đứng lên. Lặp lại năm lần.</div>
+<h2>Đưa bóng sâu xuống giữa sân</h2>
+<p>Khi bạn bị buộc vào một cú half-volley khó khăn, đừng tìm góc sân. Hãy chuyển hướng bóng sâu xuống giữa sân của đối thủ.</p>
+<p>Điều đó lấy đi góc độ của họ cho một cú passing shot góc hẹp, mua cho bạn khoảng 250 mili-giây để tiến vào lưới, và biến một cú đánh sinh tồn thành một sự đặt lại giữ bạn trong điểm đấu.</p>
+<div class="cue"><b>Thử ngay:</b> đặt một chiếc nón hoặc khăn sâu ở giữa sân và nhắm mọi cú half-volley luyện tập vào đó. Sâu và ở giữa là một chiến thắng, dù trông có vẻ đơn giản.</div>
+<h2>Hãy biết cả phiên bản mềm</h2>
+<p>Có một lựa chọn nhẹ nhàng hơn khi bóng đến chậm hơn. Nới lỏng cách cầm vợt xuống khoảng 2/10 lúc chạm bóng và bạn có thể triệt tiêu năng lượng nảy, làm bóng rơi ngắn thay vì phản lại sâu.</p>
+<p>Thư viện gọi đây là feather touch, và nó chỉ hiệu quả khi bóng đến dưới khoảng 80 km/giờ. Trước tốc độ thật sự, hãy quay lại bức tường chắc chắn, yên tĩnh.</p>
+<figure><img src="../media/half-volley-damped-wall/volley-mahut.jpg" alt="Tay vợt duỗi rộng tại lưới với tới một cú volley, toàn thân vươn dài, tay còn lại dang ra giữ cân bằng, mắt nhìn bóng" loading="lazy"><figcaption>Dù duỗi rộng hay đã sẵn sàng, cùng một quy tắc tại lưới: cân bằng trước, vợt ở phía trước, và không vung thêm khi bóng thấp. Ảnh: ataelw, CC BY 2.0, qua Wikimedia Commons.</figcaption></figure>
+<h2>Những lỗi thường gặp</h2>
+<div class="mistake"><h3>Gập ở eo</h3><p>Nó mở mặt vợt và làm bóng bật lên cho một cú đập dễ dàng. Thay vào đó hãy hạ thấp bằng gối.</p></div>
+<div class="mistake"><h3>Thêm lực của chính bạn</h3><p>Nỗ lực của bạn cộng dồn vào cú nảy và đưa bóng bay dài. Hãy phản lại năng lượng; đừng cộng thêm vào nó.</p></div>
+<div class="mistake"><h3>Nhìn lên trước khi chạm bóng</h3><p>Nó khiến bạn mất đi 100 mili-giây thêm mà bạn cần. Hãy giữ mắt ở điểm nảy lâu hơn một nhịp so với cảm giác tự nhiên.</p></div>
+<div class="mistake"><h3>Bắt đầu vợt sau khi bóng nảy</h3><p>Bất kỳ động tác kéo vợt ra sau nào cũng khiến chạm bóng muộn. Vợt phải được đặt sẵn trước khi bóng nảy.</p></div>
+<div class="keys">
+<h2>5 điều cần nhớ</h2>
+<ol>
+<li><b>Hãy là bức tường.</b> Phản lại năng lượng nảy với lực đẩy về phía trước tối thiểu; đừng vung vợt.</li>
+<li><b>Mặt vợt hơi đóng.</b> Hơi đóng hơn một cú volley thấp để thuần phục cú nảy đi lên.</li>
+<li><b>Đặt sẵn trước khi nảy.</b> Vợt thấp và sẵn sàng sớm — chuẩn bị đến trước.</li>
+<li><b>Hạ thấp bằng gối.</b> Mắt gần chiều cao mép lưới, gối sau gần chạm mặt sân.</li>
+<li><b>Sâu xuống giữa sân.</b> Lấy đi góc độ, mua thêm thời gian, và tiến vào cho trái bóng tiếp theo.</li>
+</ol>
+</div>
+<p>Trái bóng tiếp theo ngay dây giày của bạn không phải xui xẻo; đó là một lời mời. Đặt vợt sớm, hạ thấp xuống, và để cú nảy làm việc — bạn sẽ ngạc nhiên điểm đấu vẫn thuộc về bạn thường xuyên thế nào.</p>
+<p class="sources">Nguồn: Thư Viện Tennis Unified, "Half-Volley — Tài Liệu Kỹ Thuật" (<a href="https://tenniskb.github.io/vi/reference/volley/Half-Volley/">VI</a> · <a href="https://tenniskb.github.io/en/reference/volley/Half-Volley/">EN</a>). Ảnh được ghi nguồn trong chú thích.</p>
+
+</div>
+</div>
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Research navigation">
+      <a href="split-step-landing-window-vi.html" title="Đáp Xuống Đúng Nhịp: Bước Nhảy Tách Chân Giúp Bạn Nhanh Hơn">← Bài trước</a>
+      <a href="index-vi.html">Tất cả bài viết</a>
+      <a href="anticipation-read-cues-early-vi.html" title="Đọc Cú Đánh Trước Khi Nó Xảy Ra">Bài tiếp theo →</a>
+    </nav>
+    <footer class="tu-footer">
+      <div class="tu-footer__credit">Trang web này được xây dựng với ❤️ cho cộng đồng quần vợt Việt Nam 🎾 by Henry Phạm</div>
+      <div class="tu-footer__meta">Tennis Future Lab · <a href="index-vi.html">Research Index</a></div>
+    </footer>
+  </div>
+</body>
+</html>
